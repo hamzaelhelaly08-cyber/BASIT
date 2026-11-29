@@ -290,9 +290,9 @@ export const Phase1AuthAdminView: React.FC<Phase1AuthAdminViewProps> = ({
   const partnerCards = [
     {
       id: 'merchant',
-      titleAr: 'تاجر ومطعم',
-      titleEn: 'Merchant & Restaurant',
-      descAr: 'اعرض منتجاتك وقوائم الطعام في سوق باسط',
+      titleAr: 'متعهد أو شريك ضيافة',
+      titleEn: 'Catering & Hospitality Partner',
+      descAr: 'قدّم قوائم الإعاشة والضيافة المعتمدة لعملاء باسط',
       icon: Store,
     },
     {

@@ -6,11 +6,13 @@ export const BASIT_WELCOME_VIDEO_SRC = '/assets/aistudio/__________________7__03
 
 interface SplashScreenViewProps {
   onContinue: () => void;
+  onEnterAuthGate?: () => void;
   isReplayMode?: boolean;
 }
 
 export const SplashScreenView: React.FC<SplashScreenViewProps> = ({
   onContinue,
+  onEnterAuthGate,
   isReplayMode = false,
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -144,22 +146,33 @@ export const SplashScreenView: React.FC<SplashScreenViewProps> = ({
             <p className="text-center text-xs font-semibold text-[#FFFDF7]/90 leading-relaxed">
               {isReplayMode
                 ? 'إعادة تشغيل الفيديو الترحيبي الرسمي لمنصة BASIT | باسط'
-                : 'مرحباً بكم في منصة BASIT | باسط — ينتقل التطبيق تلقائياً بعد انتهاء العرض'}
+                : 'اختر طريقة الدخول: تصفح كزائر أو تسجيل دخول الأعضاء والشركات'}
             </p>
           </div>
         </div>
 
-        {/* Bottom Clear Skip / Enter Action */}
-        <div className="w-full pb-2">
+        {/* Bottom Initial Entry Actions (Visitor vs Member/Corporate Gate) */}
+        <div className="w-full pb-2 space-y-2">
           <button
             type="button"
             id="basit-splash-skip-btn"
             onClick={onContinue}
             className="w-full min-h-[48px] px-6 py-3 rounded-2xl bg-[linear-gradient(135deg,#FFE875,#FACC15,#D4AF37)] hover:brightness-105 active:scale-[0.98] text-[#240046] text-sm font-black flex items-center justify-center gap-2 shadow-lg border border-[rgba(212,175,55,0.8)] transition-all cursor-pointer"
           >
-            <span>{isReplayMode ? 'العودة إلى التطبيق' : 'تخطي ودخول المنصة'}</span>
+            <span>{isReplayMode ? 'العودة إلى التطبيق' : 'دخول الزائر — تصفح المنصة'}</span>
             <ArrowLeft className="w-4 h-4 text-[#240046]" strokeWidth={2.2} />
           </button>
+
+          {!isReplayMode && onEnterAuthGate && (
+            <button
+              type="button"
+              id="basit-splash-auth-btn"
+              onClick={onEnterAuthGate}
+              className="w-full min-h-[46px] px-5 py-2.5 rounded-2xl bg-white/12 hover:bg-white/20 active:scale-[0.98] text-white text-xs font-black flex items-center justify-center gap-2 border border-[rgba(212,175,55,0.45)] transition-all cursor-pointer"
+            >
+              <span>دخول الأعضاء والشركات / رمز التفعيل</span>
+            </button>
+          )}
         </div>
       </div>
     </div>

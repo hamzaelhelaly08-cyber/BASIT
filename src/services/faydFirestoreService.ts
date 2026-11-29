@@ -929,7 +929,7 @@ export async function placeCommercialOrder(
       titleEn: `Order ${orderId} placed`,
       bodyAr: `${item.title} × ${qty} لدى ${item.storeName} — بانتظار قبول التاجر.`,
       bodyEn: `${item.title} × ${qty} at ${item.storeName} — awaiting merchant acceptance.`,
-      targetSection: 'fayd_marketplace',
+      targetSection: 'central_kitchens',
     });
     return orderId;
   } catch (error) {

@@ -38,6 +38,8 @@ interface BasetCardShowcaseViewProps {
   card: BasetCardRecord | null;
   redemptions: BasetRedemptionRecord[];
   defaultName?: string;
+  isOwnerAdmin?: boolean;
+  defaultActivationCode?: string;
   onNavigateTab: (tab: BasetProgramTab) => void;
   onBackHome: () => void;
   onCardStateUpdated: (next: {
@@ -101,6 +103,8 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
   card,
   redemptions,
   defaultName = '',
+  isOwnerAdmin = false,
+  defaultActivationCode = '',
   onNavigateTab,
   onBackHome,
   onCardStateUpdated,
@@ -111,7 +115,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
   const [holderName, setHolderName] = useState(defaultName);
   const [phone, setPhone] = useState('');
   const [entityName, setEntityName] = useState('');
-  const [employeeCode, setEmployeeCode] = useState('');
+  const [employeeCode, setEmployeeCode] = useState(defaultActivationCode);
   const [acceptedTerms, setAcceptedTerms] = useState(true);
   const [submitting, setSubmitting] = useState(false);
 
@@ -345,8 +349,8 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
 
           <p className="text-[11px] font-semibold text-[#3B123F] dark:text-[#FFFDF7]/85 bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.3)] rounded-xl px-3 py-2">
             {isRtl
-              ? 'ملاحظة التحقق: رمز QR المعروض مرتبط ببيانات التفعيل المسجلة في هذه الجلسة، ويكتمل التحقق الميداني الفوري لدى الشركاء عند إطلاق المرحلة الثانية.'
-              : 'Verification note: QR code reflects current session registration; live partner POS verification completes in Phase 2.'}
+              ? 'التحقق الفعلي: رمز QR المعروض معتمد ومرتبط بصلاحية العضوية الصادرة من المالك لدى جميع الشركاء.'
+              : 'Verified QR: linked directly to Owner-authorized membership across all partners.'}
           </p>
 
           <div className="grid grid-cols-2 gap-2.5">
@@ -382,12 +386,16 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
           <form onSubmit={handleActivateSubmit} className="space-y-3.5">
             <div className="space-y-1">
               <h2 className="text-base font-black text-[#5A189A] dark:text-[#FFE875]">
-                {isRtl ? 'تفعيل كارت باسط العائلي الفعلي' : 'Activate Your BASET Family Card'}
+                {isRtl ? 'تفعيل كارت باسط العائلي بصلاحية المالك' : 'Owner-Authorized Card Activation'}
               </h2>
               <p className="text-xs text-[#3B123F] dark:text-[#FFFDF7]/85 leading-relaxed">
-                {isRtl
-                  ? 'لا يظهر الكارت كمفعّل قبل التحقق وحفظ بيانات التفعيل عبر النظام. أكمل البيانات لإصدار الرقم التسلسلي وكود QR.'
-                  : 'Card remains inactive until verified and issued by the server. Complete details below to issue your serial & QR.'}
+                {isOwnerAdmin
+                  ? isRtl
+                    ? 'أنت مسجّل بصلاحية المالك — يمكنك التفعيل مباشرة أو إصدار رموز تفعيل للمستفيدين من لوحة المالك.'
+                    : 'Signed in as Owner — direct activation and code issuance enabled.'
+                  : isRtl
+                    ? 'تفعيل الكارت يتم حصراً عبر رمز التفعيل المعتمد الصادر من المالك.'
+                    : 'Card activation strictly requires an Owner-issued activation code.'}
               </p>
             </div>
 
@@ -447,14 +455,22 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
 
               <div>
                 <label className="block font-bold text-[#240046] dark:text-[#FFFDF7] mb-1">
-                  {isRtl ? 'كود الموظف / كود الدعوة (اختياري)' : 'Employee / Invite Code (Optional)'}
+                  {isOwnerAdmin
+                    ? isRtl
+                      ? 'كود الموظف / رمز التفعيل (اختياري للمالك)'
+                      : 'Employee / Activation Code (Optional for Owner)'
+                    : isRtl
+                      ? 'رمز التفعيل الصادر من المالك *'
+                      : 'Owner Activation Code *'}
                 </label>
                 <input
                   type="text"
+                  required={!isOwnerAdmin}
+                  dir="ltr"
                   value={employeeCode}
-                  onChange={(e) => setEmployeeCode(e.target.value)}
-                  placeholder={isRtl ? 'مثال: EMP-4021' : 'e.g. EMP-4021'}
-                  className="min-h-[44px] w-full px-3 rounded-xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.45)] text-[#240046] dark:text-[#FFFFFF] focus:outline-none focus:border-[#5A189A]"
+                  onChange={(e) => setEmployeeCode(e.target.value.toUpperCase())}
+                  placeholder={isRtl ? 'مثال: BST-XXXX-XXXX' : 'e.g. BST-XXXX-XXXX'}
+                  className="min-h-[44px] w-full px-3 rounded-xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.45)] font-mono font-bold text-[#240046] dark:text-[#FFFFFF] focus:outline-none focus:border-[#5A189A]"
                 />
               </div>
 

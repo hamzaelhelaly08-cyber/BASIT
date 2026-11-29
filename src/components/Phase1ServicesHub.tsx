@@ -15,6 +15,12 @@ import {
   CalendarClock,
   FlaskConical,
   ShieldCheck,
+  Search,
+  Clock,
+  UserPlus,
+  Building2,
+  ClipboardCheck,
+  RefreshCw,
 } from 'lucide-react';
 import {
   CountryCode,
@@ -31,6 +37,8 @@ import {
 import { Phase1CartItem } from './Phase1CartDrawer';
 import { OfficialCountryFlag } from './OfficialCountryFlags';
 import { Service3DIcon } from './Service3DIcon';
+import { ActiveContractedClientPortal } from './ActiveContractedClientPortal';
+import { getAccessToken } from '../lib/firebase';
 
 export interface Phase1RfqSubmission {
   id: string;
@@ -45,9 +53,21 @@ export interface Phase1RfqSubmission {
   targetKitchen: string;
   estimatedMealsPerDay: string;
   notes: string;
-  status: 'جديد' | 'قيد المراجعة' | 'تم الاعتماد' | 'بانتظار اعتماد السعر';
+  status: 'جديد' | 'قيد المراجعة' | 'تم الاعتماد' | 'بانتظار اعتماد السعر' | 'مرفوض';
+  reviewNote?: string;
   createdAt: string;
+  updatedAt?: string;
   cartSnapshot?: Phase1CartItem[];
+}
+
+interface TrackedEntityApplication {
+  applicationId: string;
+  entityName: string;
+  requestedKind: string;
+  approvalStatus: string;
+  reviewNote: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 interface Phase1ServicesHubProps {
@@ -65,6 +85,10 @@ interface Phase1ServicesHubProps {
   onSubmitRfq: (rfq: Phase1RfqSubmission) => void;
   rfqSubmissions: Phase1RfqSubmission[];
   onOpenHaccpHub?: () => void;
+  isOwnerAdmin?: boolean;
+  onOpenAuthGate?: () => void;
+  onOpenOwnerFinance?: () => void;
+  onShowToast?: (msg: string) => void;
 }
 
 export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
@@ -79,6 +103,10 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
   onSubmitRfq,
   rfqSubmissions,
   onOpenHaccpHub,
+  isOwnerAdmin = false,
+  onOpenAuthGate,
+  onOpenOwnerFinance,
+  onShowToast,
 }) => {
   const isRtl = lang === 'ar';
   const t = PHASE1_I18N[lang];
@@ -119,11 +147,60 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
   const [notes, setNotes] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [isReviewingBeforeSend, setIsReviewingBeforeSend] = useState(false);
+  const [submittingRfq, setSubmittingRfq] = useState(false);
   const [lastSubmitted, setLastSubmitted] = useState<Phase1RfqSubmission | null>(null);
+
+  // Interactive 3-Button Client Contracting Tabs (Replaces dead 4-stage visual stepper)
+  const [clientFlowTab, setClientFlowTab] = useState<
+    'join_client' | 'pending_review' | 'active_portal'
+  >('join_client');
+
+  // Pending Review Status Tracker State
+  const [trackQuery, setTrackQuery] = useState('');
+  const [trackLoading, setTrackLoading] = useState(false);
+  const [trackedRequests, setTrackedRequests] = useState<Phase1RfqSubmission[]>([]);
+  const [trackedEntities, setTrackedEntities] = useState<TrackedEntityApplication[]>([]);
+  const [hasSearchedTrack, setHasSearchedTrack] = useState(false);
+
+  const loadTrackingStatus = async (queryStr?: string) => {
+    setTrackLoading(true);
+    try {
+      const headers: Record<string, string> = {};
+      const idToken = await getAccessToken().catch(() => null);
+      if (idToken) {
+        headers.Authorization = `Bearer ${idToken}`;
+      }
+      const q = (queryStr !== undefined ? queryStr : trackQuery).trim();
+      const url = q
+        ? `/api/client-requests/track?query=${encodeURIComponent(q)}`
+        : '/api/client-requests/track';
+      const res = await fetch(url, { headers, credentials: 'include' });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        requests?: Phase1RfqSubmission[];
+        entityApplications?: TrackedEntityApplication[];
+      };
+      if (res.ok && data.ok) {
+        setTrackedRequests(Array.isArray(data.requests) ? data.requests : []);
+        setTrackedEntities(Array.isArray(data.entityApplications) ? data.entityApplications : []);
+      }
+    } catch {
+      // ignore transient errors
+    } finally {
+      setTrackLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (clientFlowTab === 'pending_review') {
+      void loadTrackingStatus();
+    }
+  }, [clientFlowTab]);
 
   useEffect(() => {
     if (activeSection === 'join_kitchen') {
       setFormType('join_kitchen');
+      setClientFlowTab('join_client');
       setIsTestSampleMode(false);
     } else if (activeSection === 'quotation') {
       setFormType('quotation');
@@ -145,13 +222,6 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
 
   const isFormView =
     activeSection === 'quotation' || activeSection === 'join_kitchen';
-
-  const currentStageIndex = useMemo(() => {
-    if (rfqSubmissions.some((r) => r.status === 'تم الاعتماد')) return 3;
-    if (rfqSubmissions.some((r) => r.status === 'قيد المراجعة' || r.status === 'بانتظار اعتماد السعر')) return 2;
-    if (rfqSubmissions.length > 0 || lastSubmitted) return 1;
-    return 0;
-  }, [rfqSubmissions, lastSubmitted]);
 
   const handleValidateAndPreview = (e: React.FormEvent) => {
     e.preventDefault();
@@ -181,7 +251,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
     setIsReviewingBeforeSend(true);
   };
 
-  const handleConfirmSendRfq = () => {
+  const handleConfirmSendRfq = async () => {
     const prefix = formType === 'join_kitchen' ? 'KTC' : isTestSampleMode ? 'TST' : 'QT';
     const uniqueNum = Math.floor(1000 + Math.random() * 9000);
     const orderRef = `${prefix}-2026-${uniqueNum}`;
@@ -197,7 +267,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
             }] ${notes.trim()}`.trim()
           : notes.trim();
 
-    const submission: Phase1RfqSubmission = {
+    const payload = {
       id: orderRef,
       type: formType,
       organizationOrKitchenName: orgName.trim(),
@@ -216,20 +286,52 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
         targetKitchen || (isRtl ? 'تحديد تلقائي حسب النطاق' : 'Assigned by region'),
       estimatedMealsPerDay: mealsPerDay.trim(),
       notes: compiledNotes,
-      status: 'جديد',
-      createdAt: new Date().toISOString().replace('T', ' ').slice(0, 16),
-      cartSnapshot: cartItems.length > 0 ? [...cartItems] : undefined,
     };
 
-    onSubmitRfq(submission);
-    setLastSubmitted(submission);
-    setIsReviewingBeforeSend(false);
-    setOrgName('');
-    setContactName('');
-    setPhone('');
-    setEmail('');
-    setMealsPerDay('');
-    setNotes('');
+    setSubmittingRfq(true);
+    setFormError(null);
+    try {
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      const idToken = await getAccessToken().catch(() => null);
+      if (idToken) {
+        headers.Authorization = `Bearer ${idToken}`;
+      }
+      const res = await fetch('/api/client-requests', {
+        method: 'POST',
+        headers,
+        credentials: 'include',
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        request?: Phase1RfqSubmission;
+        messageAr?: string;
+      };
+      if (!res.ok || !data.ok || !data.request) {
+        setFormError(data.messageAr || (isRtl ? 'تعذر حفظ الطلب على الخادم.' : 'Failed to save request.'));
+        return;
+      }
+
+      const savedSubmission: Phase1RfqSubmission = {
+        ...data.request,
+        cartSnapshot: cartItems.length > 0 ? [...cartItems] : undefined,
+      };
+
+      onSubmitRfq(savedSubmission);
+      setLastSubmitted(savedSubmission);
+      setTrackQuery(savedSubmission.id);
+      setIsReviewingBeforeSend(false);
+      setOrgName('');
+      setContactName('');
+      setPhone('');
+      setEmail('');
+      setMealsPerDay('');
+      setNotes('');
+    } catch {
+      setFormError(isRtl ? 'تعذر الاتصال بالخادم لحفظ الطلب.' : 'Network error.');
+    } finally {
+      setSubmittingRfq(false);
+    }
   };
 
   const catalogEntries = useMemo(() => {
@@ -294,90 +396,346 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
     (s) => s.targetSection === activeSection
   );
 
-  // 1) Quotation Request, Test Sample & Join Central Kitchen View
+  // 1) Client Contracting Hub: 3 Real Interactive Action Portals
   if (isFormView) {
-    const stages = [
-      { id: 0, ar: 'زائر المنصة', en: 'Visitor' },
-      { id: 1, ar: 'عميل محتمل / Test', en: 'Prospect' },
-      { id: 2, ar: 'تعاقد قيد المراجعة', en: 'Pending' },
-      { id: 3, ar: 'عميل متعاقد نشط', en: 'Active' },
-    ];
+    const getReviewStepIndex = (status: Phase1RfqSubmission['status']) => {
+      if (status === 'تم الاعتماد' || status === 'مرفوض') return 3;
+      if (status === 'بانتظار اعتماد السعر') return 2;
+      if (status === 'قيد المراجعة') return 1;
+      return 0;
+    };
 
     return (
-      <div className="max-w-3xl mx-auto space-y-5 pb-10">
-        <div className="flex flex-col gap-2.5">
-          <div className="flex items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={() => onNavigateSection('home')}
-              className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[rgba(255,255,255,0.95)] dark:bg-[#240046] border border-[rgba(212,175,55,0.45)] hover:border-[#D4AF37] text-xs font-extrabold text-[#240046] dark:text-[#FFFDF7] cursor-pointer"
-            >
-              <BackIcon className="w-4 h-4 text-[#5A189A] dark:text-[#FFE875]" />
-              <span>{t.nav.home}</span>
-            </button>
-          </div>
+      <div className="max-w-3xl mx-auto space-y-4 pb-10">
+        {/* Top Interactive 3-Button Action Bar */}
+        <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046] border border-[rgba(212,175,55,0.45)] shadow-xs">
+          <button
+            type="button"
+            id="basit-btn-join-client"
+            onClick={() => {
+              setClientFlowTab('join_client');
+              setIsReviewingBeforeSend(false);
+            }}
+            className={`min-h-[48px] px-2 py-2 rounded-xl text-[11px] font-black leading-tight text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
+              clientFlowTab === 'join_client'
+                ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-white shadow-sm border border-[rgba(212,175,55,0.5)]'
+                : 'text-[#240046] dark:text-[#FFFDF7]/85 hover:bg-[#5A189A]/10'
+            }`}
+          >
+            <UserPlus
+              className={`w-4 h-4 shrink-0 ${
+                clientFlowTab === 'join_client' ? 'text-[#FFE875]' : 'text-[#5A189A] dark:text-[#FFE875]'
+              }`}
+            />
+            <span>{isRtl ? 'انضم كعميل' : 'Join as Client'}</span>
+          </button>
 
-          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046] border border-[rgba(212,175,55,0.4)] shadow-xs">
-            <button
-              type="button"
-              onClick={() => {
-                setFormType('quotation');
-                setIsReviewingBeforeSend(false);
-                setLastSubmitted(null);
-              }}
-              className={`min-h-[44px] px-2 py-2 rounded-xl text-[11px] leading-tight text-center font-black transition-colors cursor-pointer flex items-center justify-center ${
-                formType === 'quotation'
-                  ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-white shadow-xs'
-                  : 'text-[#3B123F] dark:text-[#FFFDF7]/85'
+          <button
+            type="button"
+            id="basit-btn-pending-review"
+            onClick={() => setClientFlowTab('pending_review')}
+            className={`min-h-[48px] px-2 py-2 rounded-xl text-[11px] font-black leading-tight text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
+              clientFlowTab === 'pending_review'
+                ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-white shadow-sm border border-[rgba(212,175,55,0.5)]'
+                : 'text-[#240046] dark:text-[#FFFDF7]/85 hover:bg-[#5A189A]/10'
+            }`}
+          >
+            <ClipboardCheck
+              className={`w-4 h-4 shrink-0 ${
+                clientFlowTab === 'pending_review' ? 'text-[#FFE875]' : 'text-[#5A189A] dark:text-[#FFE875]'
               }`}
-            >
-              {t.quoteModalTitle}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFormType('join_kitchen');
-                setIsTestSampleMode(false);
-                setIsReviewingBeforeSend(false);
-                setLastSubmitted(null);
-              }}
-              className={`min-h-[44px] px-2 py-2 rounded-xl text-[11px] leading-tight text-center font-black transition-colors cursor-pointer flex items-center justify-center ${
-                formType === 'join_kitchen'
-                  ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-white shadow-xs'
-                  : 'text-[#3B123F] dark:text-[#FFFDF7]/85'
+            />
+            <span>{isRtl ? 'تعاقد قيد المراجعة' : 'Pending Review'}</span>
+          </button>
+
+          <button
+            type="button"
+            id="basit-btn-active-client"
+            onClick={() => setClientFlowTab('active_portal')}
+            className={`min-h-[48px] px-2 py-2 rounded-xl text-[11px] font-black leading-tight text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
+              clientFlowTab === 'active_portal'
+                ? 'bg-[linear-gradient(135deg,#FFE875,#FACC15,#D4AF37)] text-[#240046] shadow-sm border border-[rgba(212,175,55,0.8)]'
+                : 'text-[#240046] dark:text-[#FFFDF7]/85 hover:bg-[#5A189A]/10'
+            }`}
+          >
+            <Building2
+              className={`w-4 h-4 shrink-0 ${
+                clientFlowTab === 'active_portal' ? 'text-[#240046]' : 'text-[#D4AF37]'
               }`}
-            >
-              {t.joinKitchenTitle}
-            </button>
-          </div>
+            />
+            <span>{isRtl ? 'عميل متعاقد نشط' : 'Active Client'}</span>
+          </button>
         </div>
 
-        {/* Client Classification Progression Stepper */}
-        <div className="p-4 rounded-3xl basit-liquid-glass space-y-2.5">
-          <div className="flex items-center justify-between text-[11px] font-black text-[#62339A] dark:text-[#A34FE8]">
-            <span>
-              {isRtl ? 'تصنيف ومسار العميل والتعاقد:' : 'Client Classification Progression:'}
-            </span>
-            <span>{isRtl ? stages[currentStageIndex].ar : stages[currentStageIndex].en}</span>
-          </div>
-          <div className="grid grid-cols-4 gap-1.5">
-            {stages.map((st, idx) => {
-              const reached = idx <= currentStageIndex;
+        {/* ACTION VIEW 3: ACTIVE CONTRACTED CLIENT FULL PORTAL */}
+        {clientFlowTab === 'active_portal' && (
+          <ActiveContractedClientPortal
+            lang={lang}
+            isOwnerAdmin={isOwnerAdmin}
+            onOpenAuthGate={() => onOpenAuthGate?.()}
+            onOpenJoinClient={() => setClientFlowTab('join_client')}
+            onOpenPendingReview={() => setClientFlowTab('pending_review')}
+            onOpenOwnerFinance={onOpenOwnerFinance}
+            onShowToast={onShowToast}
+          />
+        )}
+
+        {/* ACTION VIEW 2: PENDING CONTRACT REVIEW LIVE TRACKER */}
+        {clientFlowTab === 'pending_review' && (
+          <div className="space-y-4">
+            <div className="p-4 rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046] border border-[rgba(212,175,55,0.45)] space-y-3 shadow-sm">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#240046,#5A189A)] text-[#FFE875] flex items-center justify-center shrink-0">
+                    <Clock className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h2 className="text-sm font-black text-[#240046] dark:text-white">
+                      {isRtl ? 'متابعة حالة التعاقد قيد المراجعة' : 'Track Contract Application Status'}
+                    </h2>
+                    <p className="text-[11px] font-medium text-[#3B123F] dark:text-[#FFFDF7]/75">
+                      {isRtl
+                        ? 'اعرف المرحلة الحالية لطلبك برقم المتابعة أو رقم الهاتف أو البريد'
+                        : 'Check your live approval stage using tracking code, phone, or email'}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void loadTrackingStatus()}
+                  aria-label={isRtl ? 'تحديث الحالة' : 'Refresh'}
+                  className="min-h-[44px] min-w-[44px] rounded-xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.4)] flex items-center justify-center cursor-pointer"
+                >
+                  <RefreshCw
+                    className={`w-4 h-4 text-[#5A189A] dark:text-[#FFE875] ${
+                      trackLoading ? 'animate-spin' : ''
+                    }`}
+                  />
+                </button>
+              </div>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setHasSearchedTrack(true);
+                  void loadTrackingStatus(trackQuery);
+                }}
+                className="flex gap-2"
+              >
+                <div className="relative flex-1">
+                  <Search className="w-4 h-4 text-[#5A189A] absolute top-1/2 -translate-y-1/2 start-3" />
+                  <input
+                    type="text"
+                    value={trackQuery}
+                    onChange={(e) => setTrackQuery(e.target.value)}
+                    placeholder={
+                      isRtl
+                        ? 'رقم المتابعة (مثال: QT-2026-...) أو الهاتف أو الإيميل'
+                        : 'Tracking ID (QT-2026-...), phone, or email'
+                    }
+                    className="w-full min-h-[44px] ps-9 pe-3 rounded-xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.45)] text-xs font-bold text-[#240046] dark:text-white"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={trackLoading}
+                  className="min-h-[44px] px-4 rounded-xl bg-[linear-gradient(135deg,#FFE875,#D4AF37)] text-[#240046] text-xs font-black shrink-0 cursor-pointer disabled:opacity-60"
+                >
+                  {isRtl ? 'فحص الحالة' : 'Check'}
+                </button>
+              </form>
+            </div>
+
+            {/* Entity Registration Status Cards (if pending company/kitchen application exists) */}
+            {trackedEntities.map((ent) => {
+              const statusText =
+                ent.approvalStatus === 'approved'
+                  ? 'معتمد — يمكنك الدخول لبوابة العميل المتعاقد النشط'
+                  : ent.approvalStatus === 'rejected'
+                    ? 'مرفوض'
+                    : 'قيد المراجعة لدى إدارة المنصة';
               return (
                 <div
-                  key={st.id}
-                  className={`p-2 rounded-xl text-center text-[10px] font-black border ${
-                    reached
-                      ? 'bg-[#62339A] text-white border-[#62339A]'
-                      : 'bg-[#F8FAFC] dark:bg-[#1E293B] text-[#64748B] dark:text-[#94A3B8] border-[#E2E8F0] dark:border-[#62339A]/25'
-                  }`}
+                  key={ent.applicationId}
+                  className="p-4 rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046] border border-[rgba(212,175,55,0.5)] space-y-2.5 shadow-sm"
                 >
-                  {idx + 1}. {isRtl ? st.ar : st.en}
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <div className="text-xs font-black text-[#240046] dark:text-white">
+                        {ent.entityName}
+                      </div>
+                      <div className="text-[11px] font-bold text-[#5A189A] dark:text-[#FFE875]">
+                        {ent.requestedKind === 'central_kitchen'
+                          ? 'طلب اعتماد مطبخ مركزي'
+                          : 'طلب تسجيل شركة متعاقدة'}
+                      </div>
+                    </div>
+                    <span
+                      className={`px-2.5 py-1 rounded-full text-[10px] font-black shrink-0 ${
+                        ent.approvalStatus === 'approved'
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : ent.approvalStatus === 'rejected'
+                            ? 'bg-rose-100 text-rose-800'
+                            : 'bg-amber-100 text-amber-800'
+                      }`}
+                    >
+                      {statusText}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#3B123F] dark:text-[#FFFDF7]/85">
+                    {ent.reviewNote}
+                  </p>
+                  {ent.approvalStatus === 'approved' && (
+                    <button
+                      type="button"
+                      onClick={() => setClientFlowTab('active_portal')}
+                      className="w-full min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#5A189A,#240046)] text-white text-xs font-black cursor-pointer"
+                    >
+                      {isRtl ? 'فتح بوابة العميل المتعاقد النشط ←' : 'Open Active Client Portal'}
+                    </button>
+                  )}
                 </div>
               );
             })}
+
+            {/* Matched RFQ / Contracting Requests with Step-by-Step Progression */}
+            {trackedRequests.length > 0 ? (
+              <div className="space-y-3">
+                {trackedRequests.map((reqItem) => {
+                  const stepIdx = getReviewStepIndex(reqItem.status);
+                  const stepLabels = [
+                    'تم الاستلام',
+                    'قيد المراجعة',
+                    'اعتماد التسعير',
+                    reqItem.status === 'مرفوض' ? 'مرفوض' : 'معتمد ونشط',
+                  ];
+                  return (
+                    <div
+                      key={reqItem.id}
+                      className="p-4 rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046] border border-[rgba(212,175,55,0.5)] space-y-3 shadow-sm"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="font-mono text-xs font-black text-[#5A189A] dark:text-[#FFE875] tabular-nums" dir="ltr">
+                            {reqItem.id}
+                          </div>
+                          <div className="text-sm font-black text-[#240046] dark:text-white truncate">
+                            {reqItem.organizationOrKitchenName}
+                          </div>
+                          <div className="text-[11px] font-bold text-[#64748B] dark:text-[#CBD5E1]">
+                            {reqItem.serviceCategory} · {reqItem.targetKitchen}
+                          </div>
+                        </div>
+                        <span
+                          className={`px-2.5 py-1 rounded-full text-[10.5px] font-black shrink-0 ${
+                            reqItem.status === 'تم الاعتماد'
+                              ? 'bg-emerald-100 text-emerald-800'
+                              : reqItem.status === 'مرفوض'
+                                ? 'bg-rose-100 text-rose-800'
+                                : 'bg-amber-100 text-amber-800'
+                          }`}
+                        >
+                          {reqItem.status}
+                        </span>
+                      </div>
+
+                      {/* Real 4-Milestone Visual Progress */}
+                      <div className="grid grid-cols-4 gap-1.5">
+                        {stepLabels.map((lbl, idx) => {
+                          const done = idx <= stepIdx;
+                          return (
+                            <div
+                              key={lbl}
+                              className={`p-2 rounded-xl text-center text-[10px] font-black border ${
+                                done
+                                  ? reqItem.status === 'مرفوض' && idx === 3
+                                    ? 'bg-rose-600 text-white border-rose-600'
+                                    : 'bg-[#5A189A] text-white border-[#5A189A]'
+                                  : 'bg-[#FFFDF7] dark:bg-[#1A052E] text-[#64748B] border-[rgba(212,175,55,0.3)]'
+                              }`}
+                            >
+                              {idx + 1}. {lbl}
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {reqItem.reviewNote && (
+                        <div className="p-2.5 rounded-xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.3)] text-xs font-medium text-[#240046] dark:text-[#FFFDF7]/90">
+                          {reqItem.reviewNote}
+                        </div>
+                      )}
+
+                      <div className="flex items-center justify-between text-[10.5px] font-bold text-[#64748B] tabular-nums">
+                        <span>{isRtl ? `المسؤول: ${reqItem.contactName}` : reqItem.contactName}</span>
+                        <span dir="ltr">{(reqItem.updatedAt || reqItem.createdAt).slice(0, 16)}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              !trackLoading &&
+              trackedEntities.length === 0 && (
+                <div className="p-6 rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046] border border-[rgba(212,175,55,0.4)] text-center space-y-3">
+                  <p className="text-xs font-bold text-[#3B123F] dark:text-[#FFFDF7]/85">
+                    {hasSearchedTrack
+                      ? isRtl
+                        ? 'لم يتم العثور على طلب مطابق لرقم المتابعة أو الهاتف المدخل.'
+                        : 'No request matched your search.'
+                      : isRtl
+                        ? 'أدخل رقم المتابعة (مثال: QT-2026-xxxx) أو رقم الهاتف المسجل لعرض المرحلة الحالية لطلبك.'
+                        : 'Enter your tracking code or phone number to inspect live contract review progress.'}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setClientFlowTab('join_client')}
+                    className="min-h-[44px] px-5 rounded-xl bg-[linear-gradient(135deg,#5A189A,#240046)] text-white text-xs font-black cursor-pointer"
+                  >
+                    {isRtl ? 'تقديم طلب انضمام جديد ←' : 'Submit New Client Request'}
+                  </button>
+                </div>
+              )
+            )}
           </div>
-        </div>
+        )}
+
+        {/* ACTION VIEW 1: JOIN AS CLIENT / QUOTATION / JOIN KITCHEN */}
+        {clientFlowTab === 'join_client' && (
+          <>
+            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046] border border-[rgba(212,175,55,0.4)] shadow-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  setFormType('quotation');
+                  setIsReviewingBeforeSend(false);
+                  setLastSubmitted(null);
+                }}
+                className={`min-h-[44px] px-2 py-2 rounded-xl text-[11px] leading-tight text-center font-black transition-colors cursor-pointer flex items-center justify-center ${
+                  formType === 'quotation'
+                    ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-white shadow-xs'
+                    : 'text-[#3B123F] dark:text-[#FFFDF7]/85'
+                }`}
+              >
+                {isRtl ? 'انضمام شركة / طلب عرض سعر' : t.quoteModalTitle}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setFormType('join_kitchen');
+                  setIsTestSampleMode(false);
+                  setIsReviewingBeforeSend(false);
+                  setLastSubmitted(null);
+                }}
+                className={`min-h-[44px] px-2 py-2 rounded-xl text-[11px] leading-tight text-center font-black transition-colors cursor-pointer flex items-center justify-center ${
+                  formType === 'join_kitchen'
+                    ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-white shadow-xs'
+                    : 'text-[#3B123F] dark:text-[#FFFDF7]/85'
+                }`}
+              >
+                {t.joinKitchenTitle}
+              </button>
+            </div>
 
         {/* Confirmed Order Receipt */}
         {lastSubmitted && (
@@ -390,7 +748,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                   : 'Your request has been saved and confirmed!'}
               </span>
             </div>
-            <div className="text-xs font-bold text-emerald-800 dark:text-emerald-200 leading-relaxed space-y-1">
+            <div className="text-xs font-bold text-emerald-800 dark:text-emerald-200 leading-relaxed space-y-1.5">
               <p>
                 {isRtl ? 'رقم المتابعة المرجعي: ' : 'Tracking Code: '}
                 <span dir="ltr" className="font-mono font-black underline tabular-nums">
@@ -402,6 +760,17 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                   ? `الجهة: ${lastSubmitted.organizationOrKitchenName} · المسؤول: ${lastSubmitted.contactName} (${lastSubmitted.dialCode} ${lastSubmitted.phone})`
                   : `Entity: ${lastSubmitted.organizationOrKitchenName} · Contact: ${lastSubmitted.contactName}`}
               </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setTrackQuery(lastSubmitted.id);
+                  setHasSearchedTrack(true);
+                  setClientFlowTab('pending_review');
+                }}
+                className="min-h-[40px] mt-1 px-4 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer"
+              >
+                {isRtl ? 'متابعة حالة الطلب الآن ←' : 'Track Request Status'}
+              </button>
             </div>
           </div>
         )}
@@ -465,11 +834,20 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
-                onClick={handleConfirmSendRfq}
-                className="min-h-[48px] flex-1 py-3 px-6 rounded-full basit-glass-btn-primary text-xs sm:text-sm font-black flex items-center justify-center gap-2 cursor-pointer"
+                disabled={submittingRfq}
+                onClick={() => void handleConfirmSendRfq()}
+                className="min-h-[48px] flex-1 py-3 px-6 rounded-full basit-glass-btn-primary text-xs sm:text-sm font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <Send className="w-4 h-4" />
-                <span>{isRtl ? 'تأكيد وإرسال الطلب الآن' : 'Confirm & Submit Request'}</span>
+                <span>
+                  {submittingRfq
+                    ? isRtl
+                      ? 'جاري الحفظ والإرسال...'
+                      : 'Submitting...'
+                    : isRtl
+                      ? 'تأكيد وإرسال الطلب الآن'
+                      : 'Confirm & Submit Request'}
+                </span>
               </button>
               <button
                 type="button"
@@ -857,6 +1235,8 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
               ))}
             </div>
           </div>
+        )}
+          </>
         )}
       </div>
     );

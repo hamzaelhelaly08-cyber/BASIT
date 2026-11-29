@@ -5,6 +5,7 @@ import {
   Building2,
   CheckCircle2,
   ChefHat,
+  Crown,
   Eye,
   EyeOff,
   FileText,
@@ -23,20 +24,16 @@ import {
   X,
 } from 'lucide-react';
 import { LanguageCode } from '../data/phase1Data';
-import { CANONICAL_ROLE_META, EXECUTIVE_ACCOUNTS, type CanonicalRole } from '../types/rbac';
+import { CANONICAL_ROLE_META, type CanonicalRole } from '../types/rbac';
 import { BasitBrandMark, BASIT_OFFICIAL_LOGO_PNG } from './BasitBrandMark';
 import {
   MobileCoverWaves,
   BottomRoyalWaveFooter,
 } from './MobileCoverFrame';
-import { auth } from '../lib/firebase';
-import {
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
-  updateProfile,
-  updatePassword,
-  sendPasswordResetEmail,
-} from 'firebase/auth';
+import { getAccessToken } from '../lib/firebase';
+import type { BasetCardRecord } from '../services/basetBenefitsService';
+
+const STRICT_OWNER_EMAIL = 'hamzaelhelaly08@gmail.com';
 
 export interface OtpCustomerSession {
   email: string;
@@ -92,6 +89,7 @@ interface Phase1LoginViewProps {
   otpSession: OtpCustomerSession | null;
   isAuthGateMode?: boolean;
   onOtpVerified: (session: OtpCustomerSession) => void;
+  onActivationCodeRedeemed?: (card: BasetCardRecord | null) => void;
   onClearOtpSession: () => void;
   onGoogleSignIn: () => void;
   onSignOutGoogle: () => void;
@@ -103,7 +101,44 @@ interface Phase1LoginViewProps {
   onShowToast: (msg: string) => void;
 }
 
-type AuthTabMode = 'password_login' | 'otp_login' | 'register' | 'forgot_password';
+type AuthTabMode =
+  | 'password_login'
+  | 'activation_code'
+  | 'otp_login'
+  | 'register'
+  | 'forgot_password';
+
+function buildSessionFromServerUser(
+  user: Record<string, unknown>,
+  isRtl: boolean
+): OtpCustomerSession {
+  return {
+    email: String(user.email || ''),
+    uid: user.uid ? String(user.uid) : undefined,
+    username: user.username ? String(user.username) : undefined,
+    employeeCode: user.employeeCode ? String(user.employeeCode) : undefined,
+    canApproveHabe: Boolean(user.canApproveHabe),
+    fullName: String(user.fullName || 'عضو باسط'),
+    verifiedAt: String(
+      user.verifiedAt ||
+        new Date().toLocaleTimeString(isRtl ? 'ar-EG' : 'en-US')
+    ),
+    role: user.role as OtpCustomerSession['role'],
+    canonicalRole: user.canonicalRole as CanonicalRole | undefined,
+    tenantId: user.tenantId ? String(user.tenantId) : undefined,
+    tenantName: user.tenantName ? String(user.tenantName) : undefined,
+    tenantKind: user.tenantKind as OtpCustomerSession['tenantKind'],
+    contractedKitchenIds: Array.isArray(user.contractedKitchenIds)
+      ? (user.contractedKitchenIds as string[])
+      : undefined,
+    permissions: Array.isArray(user.permissions)
+      ? (user.permissions as string[])
+      : undefined,
+    approvalStatus: user.approvalStatus as OtpCustomerSession['approvalStatus'],
+    authKind: user.authKind as OtpCustomerSession['authKind'],
+    ownerPinVerified: Boolean(user.ownerPinVerified),
+  };
+}
 
 export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
   lang,
@@ -117,6 +152,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
   otpSession,
   isAuthGateMode = false,
   onOtpVerified,
+  onActivationCodeRedeemed,
   onClearOtpSession,
   onGoogleSignIn,
   onSignOutGoogle,
@@ -138,6 +174,11 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
+  // Activation Code Redemption State
+  const [activationCode, setActivationCode] = useState('');
+  const [activationFullName, setActivationFullName] = useState('');
+  const [activationPhone, setActivationPhone] = useState('');
+
   // First-Run Executive Claim Flow
   const [claimPanelOpen, setClaimPanelOpen] = useState(false);
   const [claimIdentifier, setClaimIdentifier] = useState('');
@@ -151,12 +192,24 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
   const [newPasswordInput, setNewPasswordInput] = useState('');
   const [confirmNewPasswordInput, setConfirmNewPasswordInput] = useState('');
   const [changePwBusy, setChangePwBusy] = useState(false);
-  const [changePwFeedback, setChangePwFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+  const [changePwFeedback, setChangePwFeedback] = useState<{
+    kind: 'ok' | 'err';
+    text: string;
+  } | null>(null);
 
-  // Registration State (Company/Entity default on gate CTA, plus Central Kitchen & Customer)
-  const [regAccountKind, setRegAccountKind] = useState<'customer' | 'client_company' | 'central_kitchen'>(
-    'client_company'
-  );
+  // Direct Owner Password Quick Setup (only visible when signed in as Owner)
+  const [ownerDirectPw, setOwnerDirectPw] = useState('');
+  const [ownerDirectPwConfirm, setOwnerDirectPwConfirm] = useState('');
+  const [ownerDirectPwBusy, setOwnerDirectPwBusy] = useState(false);
+  const [ownerDirectPwFeedback, setOwnerDirectPwFeedback] = useState<{
+    kind: 'ok' | 'err';
+    text: string;
+  } | null>(null);
+
+  // Registration State
+  const [regAccountKind, setRegAccountKind] = useState<
+    'customer' | 'client_company' | 'central_kitchen'
+  >('client_company');
   const [regFullName, setRegFullName] = useState('');
   const [regUsername, setRegUsername] = useState('');
   const [regEmail, setRegEmail] = useState('');
@@ -191,22 +244,36 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
   const [ownerCurrentPin, setOwnerCurrentPin] = useState('');
   const [ownerBootstrapSecret, setOwnerBootstrapSecret] = useState('');
   const [ownerBusy, setOwnerBusy] = useState(false);
-  const [ownerFeedback, setOwnerFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+  const [ownerFeedback, setOwnerFeedback] = useState<{
+    kind: 'ok' | 'err';
+    text: string;
+  } | null>(null);
 
   const resetMessages = () => {
     setErrorMessage(null);
     setStatusMessage(null);
   };
 
-  const refreshStatuses = async () => {
-    setOwnerStatus({
-      ok: true,
-      configured: true,
-      ownerEmailHint: 'hamzaelhelaly08@gmail.com',
-      sessionIsOwner: auth.currentUser?.email === 'hamzaelhelaly08@gmail.com',
-      ownerPinVerified: true,
-    });
-  };
+  const refreshStatuses = useCallback(async () => {
+    try {
+      const [mailRes, ownerRes] = await Promise.all([
+        fetch('/api/auth/mail-status', { credentials: 'include' }),
+        fetch('/api/owner/setup-status', { credentials: 'include' }),
+      ]);
+      if (mailRes.ok) {
+        setMailStatus((await mailRes.json()) as MailStatusResponse);
+      }
+      if (ownerRes.ok || ownerRes.status === 403) {
+        setOwnerStatus((await ownerRes.json()) as OwnerSetupStatusResponse);
+      }
+    } catch {
+      // ignore transient status probe errors
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshStatuses();
+  }, [refreshStatuses, otpSession, isGoogleAuthenticated]);
 
   const openGateModal = (tab: AuthTabMode) => {
     resetMessages();
@@ -217,45 +284,61 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
     setGateModalOpen(true);
   };
 
-  const resolveEmailFromIdentifier = (raw: string): string => {
-    const clean = raw.trim().toLowerCase();
-    if (clean.includes('@')) return clean;
-    const found = EXECUTIVE_ACCOUNTS.find(
-      (acc) =>
-        acc.username === clean ||
-        acc.usernameAliases.includes(clean) ||
-        acc.phone === clean
-    );
-    if (found) return found.email.toLowerCase();
-    return `${clean}@basit.eg`;
-  };
-
   const handlePasswordLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     resetMessages();
     setBusy(true);
     try {
-      const email = resolveEmailFromIdentifier(identifier);
-      const cred = await signInWithEmailAndPassword(auth, email, password);
-      const user = cred.user;
-      const isOwner = email === 'hamzaelhelaly08@gmail.com';
-      const sessionObj: OtpCustomerSession = {
-        email: user.email || email,
-        uid: user.uid,
-        fullName: user.displayName || (isOwner ? 'حمزة الهلالي (المالك)' : 'عميل باسط'),
-        verifiedAt: new Date().toLocaleTimeString(isRtl ? 'ar-EG' : 'en-US'),
-        role: isOwner ? 'owner' : 'customer',
-        canonicalRole: isOwner ? 'super_admin' : 'customer',
-        authKind: 'password',
+      const res = await fetch('/api/auth/login-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          identifier: identifier.trim(),
+          password,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        code?: string;
+        canClaimPassword?: boolean;
+        identifierHint?: string;
+        fullName?: string;
+        user?: Record<string, unknown>;
+        messageAr?: string;
+        messageEn?: string;
       };
+
+      if (!res.ok || !data.ok || !data.user) {
+        if (data.code === 'PASSWORD_SETUP_REQUIRED' && data.canClaimPassword) {
+          setClaimPanelOpen(true);
+          setClaimIdentifier(data.identifierHint || identifier.trim());
+          setClaimFullNameHint(data.fullName || '');
+        }
+        setErrorMessage(
+          (isRtl ? data.messageAr : data.messageEn) ||
+            (isRtl
+              ? 'بيانات الدخول غير صحيحة. تأكد من البريد أو اسم المستخدم وكلمة المرور.'
+              : 'Invalid credentials.')
+        );
+        return;
+      }
+
+      const sessionObj = buildSessionFromServerUser(data.user, isRtl);
+      const isOwner =
+        sessionObj.role === 'owner' ||
+        sessionObj.canonicalRole === 'super_admin' ||
+        sessionObj.email.toLowerCase() === STRICT_OWNER_EMAIL;
+
       setGateModalOpen(false);
+      setPassword('');
       onOtpVerified(sessionObj);
       window.dispatchEvent(new CustomEvent('basit:session-updated'));
-      setPassword('');
       onShowToast(
-        isRtl
-          ? 'تم تسجيل الدخول بنجاح وتفعيل صلاحيات حسابك.'
-          : 'Signed in securely — permissions activated.'
+        (isRtl ? data.messageAr : data.messageEn) ||
+          (isRtl
+            ? 'تم تسجيل الدخول بنجاح وتفعيل صلاحيات حسابك.'
+            : 'Signed in securely — permissions activated.')
       );
       if (isOwner) {
         onOpenAdminHub();
@@ -264,9 +347,75 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
       }
     } catch (err) {
       setErrorMessage(
-        isRtl
-          ? 'تعذر تسجيل الدخول. تأكد من صحة البريد/اسم المستخدم وكلمة المرور.'
-          : err instanceof Error ? err.message : 'Sign in failed.'
+        err instanceof Error
+          ? err.message
+          : isRtl
+            ? 'تعذر الاتصال بالخادم.'
+            : 'Network error during login.'
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleActivateCodeSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    resetMessages();
+    const cleanCode = activationCode.trim().toUpperCase();
+    if (cleanCode.length < 4) {
+      setErrorMessage(
+        isRtl ? 'يرجى إدخال رمز التفعيل الصحيح.' : 'Please enter a valid activation code.'
+      );
+      return;
+    }
+    setBusy(true);
+    try {
+      const res = await fetch('/api/auth/activate-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          code: cleanCode,
+          fullName: activationFullName.trim(),
+          phone: activationPhone.trim(),
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        user?: Record<string, unknown>;
+        card?: BasetCardRecord | null;
+        messageAr?: string;
+        messageEn?: string;
+      };
+
+      if (!res.ok || !data.ok || !data.user) {
+        setErrorMessage(
+          (isRtl ? data.messageAr : data.messageEn) ||
+            (isRtl ? 'رمز التفعيل غير صالح.' : 'Invalid activation code.')
+        );
+        return;
+      }
+
+      const sessionObj = buildSessionFromServerUser(data.user, isRtl);
+      setGateModalOpen(false);
+      setActivationCode('');
+      onOtpVerified(sessionObj);
+      onActivationCodeRedeemed?.(data.card || null);
+      window.dispatchEvent(new CustomEvent('basit:session-updated'));
+      onShowToast(
+        (isRtl ? data.messageAr : data.messageEn) ||
+          (isRtl
+            ? 'تم تفعيل حسابك وكارت باسط بنجاح!'
+            : 'Account & BASIT Card activated!')
+      );
+      onBackHome();
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : isRtl
+            ? 'تعذر تفعيل الرمز الآن.'
+            : 'Failed to activate code.'
       );
     } finally {
       setBusy(false);
@@ -278,47 +427,129 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
     resetMessages();
     if (claimPassword !== claimConfirmPassword) {
       setErrorMessage(
-        isRtl ? 'كلمة المرور وتأكيدها غير متطابقين.' : 'Password confirmation does not match.'
+        isRtl
+          ? 'كلمة المرور وتأكيدها غير متطابقين.'
+          : 'Password confirmation does not match.'
       );
       return;
     }
     setBusy(true);
     try {
-      const email = resolveEmailFromIdentifier(claimIdentifier);
-      let user = auth.currentUser;
-      if (!user) {
-        const cred = await createUserWithEmailAndPassword(auth, email, claimPassword);
-        user = cred.user;
-        await updateProfile(user, { displayName: claimFullNameHint || 'مدير تنفيذي' });
-      } else {
-        await updatePassword(user, claimPassword);
-      }
-      const isOwner = email === 'hamzaelhelaly08@gmail.com';
-      const sessionObj: OtpCustomerSession = {
-        email: user.email || email,
-        uid: user.uid,
-        fullName: user.displayName || claimFullNameHint || 'مدير تنفيذي',
-        verifiedAt: new Date().toLocaleTimeString(isRtl ? 'ar-EG' : 'en-US'),
-        role: isOwner ? 'owner' : 'customer',
-        canonicalRole: isOwner ? 'super_admin' : 'customer',
-        authKind: 'password',
+      const res = await fetch('/api/auth/claim-executive-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          identifier: claimIdentifier.trim(),
+          newPassword: claimPassword,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        user?: Record<string, unknown>;
+        messageAr?: string;
+        messageEn?: string;
       };
+      if (!res.ok || !data.ok || !data.user) {
+        setErrorMessage(
+          (isRtl ? data.messageAr : data.messageEn) ||
+            (isRtl ? 'تعذر تعيين كلمة المرور.' : 'Activation failed.')
+        );
+        return;
+      }
+
+      const sessionObj = buildSessionFromServerUser(data.user, isRtl);
       setClaimPassword('');
       setClaimConfirmPassword('');
       setClaimPanelOpen(false);
       setGateModalOpen(false);
       onOtpVerified(sessionObj);
       window.dispatchEvent(new CustomEvent('basit:session-updated'));
-      onShowToast(isRtl ? 'تم تفعيل حسابك وتسجيل الدخول بنجاح.' : 'Account activated.');
-      onBackHome();
+      onShowToast(
+        (isRtl ? data.messageAr : data.messageEn) ||
+          (isRtl ? 'تم تفعيل حسابك وتسجيل الدخول بنجاح.' : 'Account activated.')
+      );
+      if (
+        sessionObj.role === 'owner' ||
+        sessionObj.canonicalRole === 'super_admin' ||
+        sessionObj.email.toLowerCase() === STRICT_OWNER_EMAIL
+      ) {
+        onOpenAdminHub();
+      } else {
+        onBackHome();
+      }
     } catch (err) {
       setErrorMessage(
-        isRtl
-          ? err instanceof Error ? err.message : 'تعذر تفعيل كلمة المرور.'
-          : err instanceof Error ? err.message : 'Activation failed.'
+        err instanceof Error
+          ? err.message
+          : isRtl
+            ? 'تعذر تفعيل كلمة المرور.'
+            : 'Activation failed.'
       );
     } finally {
       setBusy(false);
+    }
+  };
+
+  const handleOwnerSetDirectPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setOwnerDirectPwFeedback(null);
+    if (ownerDirectPw !== ownerDirectPwConfirm) {
+      setOwnerDirectPwFeedback({
+        kind: 'err',
+        text: isRtl
+          ? 'كلمة المرور وتأكيدها غير متطابقين.'
+          : 'Passwords do not match.',
+      });
+      return;
+    }
+    setOwnerDirectPwBusy(true);
+    try {
+      const idToken = await getAccessToken().catch(() => null);
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (idToken) headers.Authorization = `Bearer ${idToken}`;
+      const res = await fetch('/api/auth/owner-set-direct-password', {
+        method: 'POST',
+        headers,
+        credentials: 'include',
+        body: JSON.stringify({ newPassword: ownerDirectPw }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        messageAr?: string;
+        messageEn?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setOwnerDirectPwFeedback({
+          kind: 'err',
+          text:
+            (isRtl ? data.messageAr : data.messageEn) ||
+            (isRtl ? 'تعذر حفظ كلمة المرور.' : 'Failed to save password.'),
+        });
+        return;
+      }
+      setOwnerDirectPw('');
+      setOwnerDirectPwConfirm('');
+      setOwnerDirectPwFeedback({
+        kind: 'ok',
+        text:
+          (isRtl ? data.messageAr : data.messageEn) ||
+          (isRtl
+            ? 'تم حفظ كلمة مرور الدخول المباشر للمالك بنجاح.'
+            : 'Owner direct password saved.'),
+      });
+      onShowToast(
+        isRtl
+          ? 'تم ضبط كلمة مرور الدخول المباشر للمالك.'
+          : 'Owner direct password updated.'
+      );
+    } catch {
+      setOwnerDirectPwFeedback({
+        kind: 'err',
+        text: isRtl ? 'تعذر الاتصال بالخادم.' : 'Network error.',
+      });
+    } finally {
+      setOwnerDirectPwBusy(false);
     }
   };
 
@@ -328,31 +559,50 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
     if (newPasswordInput !== confirmNewPasswordInput) {
       setChangePwFeedback({
         kind: 'err',
-        text: isRtl ? 'كلمة المرور الجديدة وتأكيدها غير متطابقين.' : 'New passwords do not match.',
-      });
-      return;
-    }
-    if (!auth.currentUser) {
-      setChangePwFeedback({
-        kind: 'err',
-        text: isRtl ? 'يرجى تسجيل الدخول أولاً لتغيير كلمة المرور.' : 'Please sign in first.',
+        text: isRtl
+          ? 'كلمة المرور الجديدة وتأكيدها غير متطابقين.'
+          : 'New passwords do not match.',
       });
       return;
     }
     setChangePwBusy(true);
     try {
-      await updatePassword(auth.currentUser, newPasswordInput);
+      const res = await fetch('/api/auth/change-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          currentPassword: currentPasswordInput,
+          newPassword: newPasswordInput,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        messageAr?: string;
+        messageEn?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setChangePwFeedback({
+          kind: 'err',
+          text:
+            (isRtl ? data.messageAr : data.messageEn) ||
+            (isRtl ? 'تعذر تحديث كلمة المرور.' : 'Failed to update password.'),
+        });
+        return;
+      }
       setCurrentPasswordInput('');
       setNewPasswordInput('');
       setConfirmNewPasswordInput('');
       setChangePwFeedback({
         kind: 'ok',
-        text: isRtl ? 'تم تغيير كلمة المرور بنجاح عبر Firebase Auth.' : 'Password updated successfully.',
+        text:
+          (isRtl ? data.messageAr : data.messageEn) ||
+          (isRtl ? 'تم تغيير كلمة المرور بنجاح.' : 'Password updated.'),
       });
-    } catch (err) {
+    } catch {
       setChangePwFeedback({
         kind: 'err',
-        text: isRtl ? (err instanceof Error ? err.message : 'تعذر تحديث كلمة المرور.') : 'Failed to update password.',
+        text: isRtl ? 'تعذر الاتصال بالخادم.' : 'Network error.',
       });
     } finally {
       setChangePwBusy(false);
@@ -364,32 +614,64 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
     resetMessages();
     setBusy(true);
     try {
-      const email = regEmail.trim().toLowerCase() || `${regUsername.trim().toLowerCase() || 'user'}@basit.eg`;
-      const cred = await createUserWithEmailAndPassword(auth, email, regPassword);
-      await updateProfile(cred.user, {
-        displayName: regFullName.trim() || regUsername.trim() || 'عميل باسط',
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          fullName: regFullName.trim(),
+          username: regUsername.trim(),
+          email: regEmail.trim().toLowerCase(),
+          phone: regPhone.trim(),
+          password: regPassword,
+          accountKind: regAccountKind,
+          businessName: regBusinessName.trim(),
+          commercialRegRef: regCommercialRef.trim(),
+          city: regCity.trim() || 'Cairo',
+          inviteToken: showInviteInput ? regInviteToken.trim() : '',
+        }),
       });
-      const sessionObj: OtpCustomerSession = {
-        email: cred.user.email || email,
-        uid: cred.user.uid,
-        fullName: cred.user.displayName || regFullName.trim() || 'عميل باسط',
-        verifiedAt: new Date().toLocaleTimeString(isRtl ? 'ar-EG' : 'en-US'),
-        role: 'customer',
-        canonicalRole: 'customer',
-        authKind: 'password',
+      const data = (await res.json()) as {
+        ok?: boolean;
+        pendingApproval?: boolean;
+        user?: Record<string, unknown>;
+        messageAr?: string;
+        messageEn?: string;
       };
+      if (!res.ok || !data.ok) {
+        setErrorMessage(
+          (isRtl ? data.messageAr : data.messageEn) ||
+            (isRtl ? 'تعذر إتمام التسجيل.' : 'Registration failed.')
+        );
+        return;
+      }
+
+      if (data.pendingApproval || !data.user) {
+        setStatusMessage(
+          (isRtl ? data.messageAr : data.messageEn) ||
+            (isRtl
+              ? 'تم إرسال طلب تسجيل الكيان وهو قيد المراجعة الإدارية.'
+              : 'Registration submitted for review.')
+        );
+        return;
+      }
+
+      const sessionObj = buildSessionFromServerUser(data.user, isRtl);
       setGateModalOpen(false);
       onOtpVerified(sessionObj);
       window.dispatchEvent(new CustomEvent('basit:session-updated'));
       onShowToast(
-        isRtl ? 'تم إنشاء الحساب وتفعيل جلستك الآمنة بنجاح.' : 'Account created successfully.'
+        (isRtl ? data.messageAr : data.messageEn) ||
+          (isRtl ? 'تم إنشاء الحساب وتفعيله بنجاح.' : 'Account created.')
       );
       onBackHome();
     } catch (err) {
       setErrorMessage(
-        isRtl
-          ? err instanceof Error ? err.message : 'تعذر إتمام إنشاء الحساب.'
-          : err instanceof Error ? err.message : 'Registration failed.'
+        err instanceof Error
+          ? err.message
+          : isRtl
+            ? 'تعذر إنشاء الحساب.'
+            : 'Registration failed.'
       );
     } finally {
       setBusy(false);
@@ -399,17 +681,90 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
   const handleRequestOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     resetMessages();
-    setErrorMessage(
-      isRtl
-        ? 'تم توحيد تسجيل الدخول مباشرة عبر Firebase Authentication (كلمة المرور أو حساب Google).'
-        : 'Sign-in is unified directly via Firebase Authentication (Password or Google).'
-    );
+    setBusy(true);
+    try {
+      const res = await fetch('/api/auth/send-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          email: otpEmail.trim().toLowerCase(),
+          fullName: otpFullName.trim(),
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        messageAr?: string;
+        messageEn?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setErrorMessage(
+          (isRtl ? data.messageAr : data.messageEn) ||
+            (isRtl ? 'تعذر إرسال رمز التحقق.' : 'Failed to send OTP.')
+        );
+        return;
+      }
+      setOtpStep('verify');
+      setStatusMessage(
+        (isRtl ? data.messageAr : data.messageEn) ||
+          (isRtl ? 'تم إرسال رمز التحقق إلى بريدك.' : 'Verification code sent.')
+      );
+    } catch {
+      setErrorMessage(isRtl ? 'تعذر الاتصال بالخادم.' : 'Network error.');
+    } finally {
+      setBusy(false);
+    }
   };
 
   const handleVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     resetMessages();
-    setAuthTab('password_login');
+    setBusy(true);
+    try {
+      const res = await fetch('/api/auth/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          email: otpEmail.trim().toLowerCase(),
+          code: otpCode.trim(),
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        user?: Record<string, unknown>;
+        messageAr?: string;
+        messageEn?: string;
+      };
+      if (!res.ok || !data.ok || !data.user) {
+        setErrorMessage(
+          (isRtl ? data.messageAr : data.messageEn) ||
+            (isRtl ? 'رمز التحقق غير صحيح.' : 'Invalid OTP.')
+        );
+        return;
+      }
+      const sessionObj = buildSessionFromServerUser(data.user, isRtl);
+      setGateModalOpen(false);
+      onOtpVerified(sessionObj);
+      window.dispatchEvent(new CustomEvent('basit:session-updated'));
+      onShowToast(
+        (isRtl ? data.messageAr : data.messageEn) ||
+          (isRtl ? 'تم التحقق والدخول بنجاح.' : 'Verified and signed in.')
+      );
+      if (
+        sessionObj.role === 'owner' ||
+        sessionObj.canonicalRole === 'super_admin' ||
+        sessionObj.email.toLowerCase() === STRICT_OWNER_EMAIL
+      ) {
+        onOpenAdminHub();
+      } else {
+        onBackHome();
+      }
+    } catch {
+      setErrorMessage(isRtl ? 'تعذر التحقق من الرمز.' : 'Verification error.');
+    } finally {
+      setBusy(false);
+    }
   };
 
   const handleForgotRequest = async (e: React.FormEvent) => {
@@ -417,19 +772,31 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
     resetMessages();
     setBusy(true);
     try {
-      const targetEmail = resolveEmailFromIdentifier(resetEmail);
-      await sendPasswordResetEmail(auth, targetEmail);
+      const res = await fetch('/api/auth/forgot-password/request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ email: resetEmail.trim().toLowerCase() }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        messageAr?: string;
+        messageEn?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setErrorMessage(
+          (isRtl ? data.messageAr : data.messageEn) ||
+            (isRtl ? 'تعذر إرسال رمز الاستعادة.' : 'Failed to request reset.')
+        );
+        return;
+      }
+      setResetStep('confirm');
       setStatusMessage(
-        isRtl
-          ? `تم إرسال رابط استعادة كلمة المرور مباشرة عبر Firebase إلى ${targetEmail}.`
-          : `Password reset email sent directly via Firebase to ${targetEmail}.`
+        (isRtl ? data.messageAr : data.messageEn) ||
+          (isRtl ? 'تم إرسال رمز استعادة كلمة المرور.' : 'Recovery OTP sent.')
       );
-    } catch (err) {
-      setErrorMessage(
-        isRtl
-          ? err instanceof Error ? err.message : 'تعذر إرسال رابط الاستعادة عبر Firebase.'
-          : err instanceof Error ? err.message : 'Failed to send reset link.'
-      );
+    } catch {
+      setErrorMessage(isRtl ? 'تعذر الاتصال بالخادم.' : 'Network error.');
     } finally {
       setBusy(false);
     }
@@ -437,34 +804,148 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
 
   const handleForgotConfirm = async (e: React.FormEvent) => {
     e.preventDefault();
-    setResetStep('request');
-    setAuthTab('password_login');
+    resetMessages();
+    setBusy(true);
+    try {
+      const res = await fetch('/api/auth/forgot-password/reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          email: resetEmail.trim().toLowerCase(),
+          code: resetCode.trim(),
+          newPassword: resetNewPassword,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        messageAr?: string;
+        messageEn?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setErrorMessage(
+          (isRtl ? data.messageAr : data.messageEn) ||
+            (isRtl ? 'تعذر تحديث كلمة المرور.' : 'Reset failed.')
+        );
+        return;
+      }
+      setResetStep('request');
+      setResetCode('');
+      setResetNewPassword('');
+      setAuthTab('password_login');
+      setStatusMessage(
+        (isRtl ? data.messageAr : data.messageEn) ||
+          (isRtl ? 'تم تحديث كلمة المرور بنجاح.' : 'Password reset complete.')
+      );
+    } catch {
+      setErrorMessage(isRtl ? 'تعذر الاتصال بالخادم.' : 'Network error.');
+    } finally {
+      setBusy(false);
+    }
   };
 
   const handleOwnerSetupSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setOwnerFeedback({
-      kind: 'ok',
-      text: isRtl
-        ? 'يُدار تأمين المالك الثنائي الآن مباشرة من داخل المنصة المالية الخاصة بالمالك.'
-        : 'Owner 2FA security is managed inside the Owner Financial Dashboard.',
-    });
-    await refreshStatuses();
+    setOwnerFeedback(null);
+    setOwnerBusy(true);
+    try {
+      const idToken = await getAccessToken().catch(() => null);
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (idToken) headers.Authorization = `Bearer ${idToken}`;
+      const res = await fetch('/api/owner/setup', {
+        method: 'POST',
+        headers,
+        credentials: 'include',
+        body: JSON.stringify({
+          pin: ownerPin,
+          currentPin: ownerCurrentPin || undefined,
+          bootstrapSecret: ownerBootstrapSecret || undefined,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        messageAr?: string;
+        messageEn?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setOwnerFeedback({
+          kind: 'err',
+          text:
+            (isRtl ? data.messageAr : data.messageEn) ||
+            (isRtl ? 'تعذر حفظ رمز تأمين المالك.' : 'Failed to configure PIN.'),
+        });
+        return;
+      }
+      setOwnerPin('');
+      setOwnerCurrentPin('');
+      setOwnerBootstrapSecret('');
+      setOwnerFeedback({
+        kind: 'ok',
+        text:
+          (isRtl ? data.messageAr : data.messageEn) ||
+          (isRtl ? 'تم تفعيل رمز تأمين المالك بنجاح.' : 'Owner security updated.'),
+      });
+      await refreshStatuses();
+    } catch {
+      setOwnerFeedback({
+        kind: 'err',
+        text: isRtl ? 'تعذر الاتصال بالخادم.' : 'Network error.',
+      });
+    } finally {
+      setOwnerBusy(false);
+    }
   };
 
   const handleOwnerVerifySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setOwnerFeedback({
-      kind: 'ok',
-      text: isRtl ? 'جلسة المالك موثقة عبر Firebase Authentication.' : 'Owner Firebase session active.',
-    });
-    await refreshStatuses();
+    setOwnerFeedback(null);
+    setOwnerBusy(true);
+    try {
+      const idToken = await getAccessToken().catch(() => null);
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (idToken) headers.Authorization = `Bearer ${idToken}`;
+      const res = await fetch('/api/owner/verify-pin', {
+        method: 'POST',
+        headers,
+        credentials: 'include',
+        body: JSON.stringify({ pin: ownerPin }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        messageAr?: string;
+        messageEn?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setOwnerFeedback({
+          kind: 'err',
+          text:
+            (isRtl ? data.messageAr : data.messageEn) ||
+            (isRtl ? 'رمز التأمين غير صحيح.' : 'Invalid security passphrase.'),
+        });
+        return;
+      }
+      setOwnerPin('');
+      setOwnerFeedback({
+        kind: 'ok',
+        text:
+          (isRtl ? data.messageAr : data.messageEn) ||
+          (isRtl ? 'تم توثيق جلسة المالك بالرمز المستقل.' : 'Owner session verified.'),
+      });
+      await refreshStatuses();
+    } catch {
+      setOwnerFeedback({
+        kind: 'err',
+        text: isRtl ? 'تعذر الاتصال بالخادم.' : 'Network error.',
+      });
+    } finally {
+      setOwnerBusy(false);
+    }
   };
 
   const showOwnerCard =
     ownerStatus &&
     ownerStatus.code !== 'FINANCE_ROLE_ISOLATED' &&
-    (isOwnerAdmin || ownerStatus.sessionIsOwner || !ownerStatus.configured);
+    (isOwnerAdmin || ownerStatus.sessionIsOwner);
 
   const activeCanonicalRole = otpSession?.canonicalRole;
   const activeRoleLabel = activeCanonicalRole
@@ -475,49 +956,90 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
 
   const renderAuthFormsBody = () => (
     <div className="space-y-4">
-      {/* Structured Segmented Mode Tabs */}
-      <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#62339A]/15">
+      {/* Structured 2x2 Mode Grid — includes dedicated Activation Code icon tab */}
+      <div className="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#62339A]/15">
         <button
           type="button"
+          id="basit-tab-password-login"
           onClick={() => {
             setAuthTab('password_login');
             resetMessages();
           }}
-          className={`min-h-[44px] px-2 py-2 rounded-xl text-[11px] sm:text-xs font-black transition-all cursor-pointer ${
+          className={`min-h-[46px] px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
             authTab === 'password_login'
               ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-white shadow-sm'
               : 'text-[#3B123F] dark:text-[#FFFDF7]/85 hover:text-[#5A189A]'
           }`}
         >
-          {isRtl ? 'دخول بكلمة المرور' : 'Password'}
+          <Lock
+            className={`w-3.5 h-3.5 shrink-0 ${
+              authTab === 'password_login' ? 'text-[#FFE875]' : 'text-[#5A189A] dark:text-[#D4AF37]'
+            }`}
+          />
+          <span>{isRtl ? 'دخول بكلمة المرور' : 'Password'}</span>
         </button>
+
         <button
           type="button"
+          id="basit-tab-activation-code"
+          onClick={() => {
+            setAuthTab('activation_code');
+            resetMessages();
+          }}
+          className={`min-h-[46px] px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+            authTab === 'activation_code'
+              ? 'bg-[linear-gradient(135deg,#FFE875,#FACC15,#D4AF37)] text-[#240046] shadow-sm border border-[#D4AF37]'
+              : 'text-[#3B123F] dark:text-[#FFFDF7]/85 hover:text-[#5A189A]'
+          }`}
+        >
+          <Ticket
+            className={`w-4 h-4 shrink-0 ${
+              authTab === 'activation_code' ? 'text-[#240046]' : 'text-[#D4AF37]'
+            }`}
+          />
+          <span>{isRtl ? 'رمز التفعيل' : 'Activation Code'}</span>
+        </button>
+
+        <button
+          type="button"
+          id="basit-tab-otp-login"
           onClick={() => {
             setAuthTab('otp_login');
             resetMessages();
           }}
-          className={`min-h-[44px] px-2 py-2 rounded-xl text-[11px] sm:text-xs font-black transition-all cursor-pointer ${
+          className={`min-h-[46px] px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
             authTab === 'otp_login'
               ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-white shadow-sm'
               : 'text-[#3B123F] dark:text-[#FFFDF7]/85 hover:text-[#5A189A]'
           }`}
         >
-          {isRtl ? 'رمز البريد (OTP)' : 'Email OTP'}
+          <Mail
+            className={`w-3.5 h-3.5 shrink-0 ${
+              authTab === 'otp_login' ? 'text-[#FFE875]' : 'text-[#5A189A] dark:text-[#D4AF37]'
+            }`}
+          />
+          <span>{isRtl ? 'رمز البريد (OTP)' : 'Email OTP'}</span>
         </button>
+
         <button
           type="button"
+          id="basit-tab-register"
           onClick={() => {
             setAuthTab('register');
             resetMessages();
           }}
-          className={`min-h-[44px] px-2 py-2 rounded-xl text-[11px] sm:text-xs font-black transition-all cursor-pointer ${
+          className={`min-h-[46px] px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
             authTab === 'register'
               ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-white shadow-sm'
               : 'text-[#3B123F] dark:text-[#FFFDF7]/85 hover:text-[#5A189A]'
           }`}
         >
-          {isRtl ? 'تسجيل حساب جديد' : 'Register'}
+          <UserPlus
+            className={`w-3.5 h-3.5 shrink-0 ${
+              authTab === 'register' ? 'text-[#FFE875]' : 'text-[#5A189A] dark:text-[#D4AF37]'
+            }`}
+          />
+          <span>{isRtl ? 'تسجيل حساب جديد' : 'Register'}</span>
         </button>
       </div>
 
@@ -533,13 +1055,33 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
         </div>
       )}
 
-      {/* TAB 1: USERNAME, EMAIL OR PHONE + PASSWORD LOGIN */}
+      {/* TAB 1: USERNAME, EMAIL OR PHONE + PASSWORD LOGIN (Including Owner Hamza Direct Login) */}
       {authTab === 'password_login' && (
         <div className="space-y-4">
+          {/* Quick identifier fill for Owner Hamza (no hardcoded password) */}
+          <div className="p-3 rounded-2xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.45)] flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-xs font-black text-[#240046] dark:text-[#FFE875]">
+                <Crown className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                <span>{isRtl ? 'دخول المالك المباشر (حمزة)' : 'Direct Owner Sign-In (Hamza)'}</span>
+              </div>
+              <div className="text-[10.5px] font-mono text-[#5A189A] dark:text-[#FFFDF7]/75 truncate" dir="ltr">
+                {STRICT_OWNER_EMAIL} / hamza
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIdentifier(STRICT_OWNER_EMAIL)}
+              className="min-h-[44px] px-3 rounded-xl bg-[linear-gradient(135deg,#5A189A,#4B148C)] text-[#FFE875] text-[11px] font-black shrink-0 cursor-pointer"
+            >
+              {isRtl ? 'تعبئة البريد' : 'Fill Email'}
+            </button>
+          </div>
+
           <form onSubmit={handlePasswordLogin} className="space-y-3.5">
             <div className="space-y-1.5">
               <label className="text-xs font-black text-[#292333] dark:text-white block">
-                {isRtl ? 'اسم المستخدم أو البريد أو رقم الهاتف' : 'Username, Email or Phone Number'}
+                {isRtl ? 'البريد الإلكتروني أو اسم المستخدم أو الهاتف' : 'Email, Username, or Phone'}
               </label>
               <div className="relative" dir="ltr">
                 <Mail className="w-4 h-4 text-[#5A189A] dark:text-[#FFE875] absolute top-1/2 -translate-y-1/2 left-4 pointer-events-none" />
@@ -549,7 +1091,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                   dir="ltr"
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
-                  placeholder="username / name@company.com / +2010..."
+                  placeholder="hamzaelhelaly08@gmail.com / hamza / +2010..."
                   className="w-full min-h-[48px] pl-11 pr-4 rounded-2xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.4)] text-xs sm:text-sm font-mono font-bold text-[#240046] dark:text-white focus:border-[#5A189A] focus:outline-none"
                 />
               </div>
@@ -602,8 +1144,12 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
               <LogIn className="w-4 h-4 text-[#FFC928]" />
               <span>
                 {busy
-                  ? isRtl ? 'جاري التحقق...' : 'Signing in...'
-                  : isRtl ? 'تسجيل الدخول للعملاء' : 'Client Sign In'}
+                  ? isRtl
+                    ? 'جاري التحقق...'
+                    : 'Signing in...'
+                  : isRtl
+                    ? 'تسجيل الدخول المباشر'
+                    : 'Sign In Directly'}
               </span>
             </button>
           </form>
@@ -620,8 +1166,12 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
               className="min-h-[44px] px-3 inline-flex items-center justify-center text-[11px] font-black text-[#5A189A] dark:text-[#FFE875] hover:underline cursor-pointer"
             >
               {claimPanelOpen
-                ? isRtl ? 'إغلاق نموذج التفعيل الأولي' : 'Hide first-run setup'
-                : isRtl ? 'حساب تنفيذي / إداري لأول مرة؟ فعّل كلمة مرورك المستقلة' : 'First-run executive account? Activate password'}
+                ? isRtl
+                  ? 'إغلاق نموذج التفعيل الأولي'
+                  : 'Hide first-run setup'
+                : isRtl
+                  ? 'حساب تنفيذي / إداري لأول مرة؟ فعّل كلمة مرورك المستقلة'
+                  : 'First-run executive account? Activate password'}
             </button>
           </div>
 
@@ -683,14 +1233,100 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 disabled={busy}
                 className="w-full min-h-[46px] rounded-full basit-glass-btn-yellow text-xs font-black cursor-pointer disabled:opacity-60"
               >
-                {busy ? (isRtl ? 'جاري التفعيل...' : 'Activating...') : isRtl ? 'تفعيل الحساب وتسجيل الدخول' : 'Activate & Sign In'}
+                {busy
+                  ? isRtl
+                    ? 'جاري التفعيل...'
+                    : 'Activating...'
+                  : isRtl
+                    ? 'تفعيل الحساب وتسجيل الدخول'
+                    : 'Activate & Sign In'}
               </button>
             </form>
           )}
         </div>
       )}
 
-      {/* TAB 2: EMAIL OTP LOGIN (GMAIL SMTP) */}
+      {/* TAB 2: ACTIVATION CODE LOGIN (Owner-Issued Codes) */}
+      {authTab === 'activation_code' && (
+        <form onSubmit={handleActivateCodeSubmit} className="space-y-3.5">
+          <div className="p-3.5 rounded-2xl bg-[linear-gradient(135deg,#240046,#4B148C,#1A052E)] text-white border border-[rgba(212,175,55,0.55)] flex items-start gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FFE875,#D4AF37)] text-[#240046] flex items-center justify-center shrink-0 shadow-sm">
+              <Ticket className="w-5 h-5" />
+            </div>
+            <div className="space-y-0.5">
+              <div className="text-xs font-black text-[#FFE875]">
+                {isRtl ? 'الدخول والتفعيل برمز التفعيل الرسمي' : 'Sign In with Official Activation Code'}
+              </div>
+              <p className="text-[11px] text-[#FFFDF7]/85 leading-relaxed">
+                {isRtl
+                  ? 'أدخل الرمز الذي أرسله لك مالك منصة BASIT ليتم تفعيل حسابك وكارت باسط فوراً بخصم 10%.'
+                  : 'Enter the code issued by the BASIT Owner to activate your account and BASIT Card immediately.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-black text-[#292333] dark:text-white block">
+              {isRtl ? 'رمز التفعيل (Activation Code)' : 'Activation Code'}
+            </label>
+            <div className="relative" dir="ltr">
+              <Ticket className="w-4 h-4 text-[#5A189A] dark:text-[#FFE875] absolute top-1/2 -translate-y-1/2 left-4 pointer-events-none" />
+              <input
+                type="text"
+                required
+                dir="ltr"
+                value={activationCode}
+                onChange={(e) => setActivationCode(e.target.value.toUpperCase())}
+                placeholder="BST-XXXX-XXXX"
+                className="w-full min-h-[50px] pl-11 pr-4 rounded-2xl bg-[#FFFDF7] dark:bg-[#1A052E] border-2 border-[#D4AF37]/60 text-center font-mono text-base font-black tracking-widest text-[#240046] dark:text-[#FFE875] focus:border-[#5A189A] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="relative">
+              <UserIcon className="w-4 h-4 text-[#62339A] absolute top-1/2 -translate-y-1/2 start-4" />
+              <input
+                type="text"
+                value={activationFullName}
+                onChange={(e) => setActivationFullName(e.target.value)}
+                placeholder={isRtl ? 'اسمك الكامل (اختياري)' : 'Full Name (optional)'}
+                className="w-full min-h-[46px] ps-11 pe-3 rounded-2xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.4)] text-xs font-bold text-[#240046] dark:text-white focus:outline-none"
+              />
+            </div>
+            <div className="relative">
+              <Phone className="w-4 h-4 text-[#62339A] absolute top-1/2 -translate-y-1/2 start-4" />
+              <input
+                type="tel"
+                dir="ltr"
+                value={activationPhone}
+                onChange={(e) => setActivationPhone(e.target.value)}
+                placeholder="+2010xxxxxxxx"
+                className="w-full min-h-[46px] ps-11 pe-3 rounded-2xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.4)] font-mono text-xs font-bold text-[#240046] dark:text-white focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={busy}
+            className="w-full min-h-[50px] py-3 px-5 rounded-full basit-glass-btn-yellow text-sm font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 shadow-md"
+          >
+            <Ticket className="w-4 h-4 text-[#240046]" />
+            <span>
+              {busy
+                ? isRtl
+                  ? 'جاري التحقق والتفعيل...'
+                  : 'Activating...'
+                : isRtl
+                  ? 'تفعيل الرمز والدخول فوراً'
+                  : 'Activate Code & Enter'}
+            </span>
+          </button>
+        </form>
+      )}
+
+      {/* TAB 3: EMAIL OTP LOGIN (GMAIL SMTP) */}
       {authTab === 'otp_login' && (
         <div className="space-y-3.5">
           {mailStatus && !mailStatus.configured && (
@@ -708,6 +1344,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 <UserIcon className="w-4 h-4 text-[#62339A] absolute top-1/2 -translate-y-1/2 start-4" />
                 <input
                   type="text"
+                  required
                   minLength={2}
                   value={otpFullName}
                   onChange={(e) => setOtpFullName(e.target.value)}
@@ -732,7 +1369,13 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 disabled={busy}
                 className="w-full min-h-[48px] py-3 px-5 rounded-full basit-glass-btn-primary text-sm font-black cursor-pointer disabled:opacity-60"
               >
-                {busy ? (isRtl ? 'جاري الإرسال...' : 'Sending...') : isRtl ? 'إرسال رمز التحقق (OTP)' : 'Send Verification Code'}
+                {busy
+                  ? isRtl
+                    ? 'جاري الإرسال...'
+                    : 'Sending...'
+                  : isRtl
+                    ? 'إرسال رمز التحقق (OTP)'
+                    : 'Send Verification Code'}
               </button>
             </form>
           ) : (
@@ -740,7 +1383,11 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
               <div className="space-y-1.5">
                 <label className="text-xs font-extrabold text-[#292333] dark:text-white flex items-center justify-center gap-1.5">
                   <KeyRound className="w-4 h-4 text-[#62339A] dark:text-[#FFC928]" />
-                  <span>{isRtl ? `أدخل الرمز المرسل إلى ${otpEmail}` : `Enter 6-digit OTP sent to ${otpEmail}`}</span>
+                  <span>
+                    {isRtl
+                      ? `أدخل الرمز المرسل إلى ${otpEmail}`
+                      : `Enter 6-digit OTP sent to ${otpEmail}`}
+                  </span>
                 </label>
                 <input
                   type="text"
@@ -761,7 +1408,13 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                   disabled={busy}
                   className="flex-1 min-h-[46px] py-2.5 px-5 rounded-full basit-glass-btn-primary text-xs font-black cursor-pointer disabled:opacity-60"
                 >
-                  {busy ? (isRtl ? 'جاري التحقق...' : 'Verifying...') : isRtl ? 'تأكيد والدخول' : 'Verify & Enter'}
+                  {busy
+                    ? isRtl
+                      ? 'جاري التحقق...'
+                      : 'Verifying...'
+                    : isRtl
+                      ? 'تأكيد والدخول'
+                      : 'Verify & Enter'}
                 </button>
                 <button
                   type="button"
@@ -779,7 +1432,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
         </div>
       )}
 
-      {/* TAB 3: REGISTRATION (Companies & Entities first, plus Kitchens & Individuals) */}
+      {/* TAB 4: REGISTRATION */}
       {authTab === 'register' && (
         <form onSubmit={handleRegisterAccount} className="space-y-3">
           <div className="grid grid-cols-3 gap-2">
@@ -795,13 +1448,17 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                   key={opt.id}
                   type="button"
                   onClick={() => setRegAccountKind(opt.id)}
-                  className={`p-2.5 rounded-2xl border text-center flex flex-col items-center gap-1 text-[11px] font-black transition-all cursor-pointer ${
+                  className={`min-h-[54px] p-2.5 rounded-2xl border text-center flex flex-col items-center justify-center gap-1 text-[11px] font-black transition-all cursor-pointer ${
                     active
                       ? 'bg-[#62339A] text-white border-[#62339A]'
                       : 'bg-[#F7F5FA] dark:bg-[#1F172F] text-[#292333] dark:text-white border-[#E6E0F5] dark:border-[#62339A]/30'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${active ? 'text-[#FFC928]' : 'text-[#62339A] dark:text-[#FFC928]'}`} />
+                  <Icon
+                    className={`w-4 h-4 ${
+                      active ? 'text-[#FFC928]' : 'text-[#62339A] dark:text-[#FFC928]'
+                    }`}
+                  />
                   <span className="line-clamp-1">{isRtl ? opt.ar : opt.en}</span>
                 </button>
               );
@@ -875,8 +1532,12 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 onChange={(e) => setRegBusinessName(e.target.value)}
                 placeholder={
                   regAccountKind === 'central_kitchen'
-                    ? isRtl ? 'اسم المطبخ المركزي' : 'Central Kitchen Name'
-                    : isRtl ? 'اسم الشركة أو المصنع أو الجهة' : 'Company / Factory / Entity Name'
+                    ? isRtl
+                      ? 'اسم المطبخ المركزي'
+                      : 'Central Kitchen Name'
+                    : isRtl
+                      ? 'اسم الشركة أو المصنع أو الجهة'
+                      : 'Company / Factory / Entity Name'
                 }
                 className="w-full min-h-[46px] px-4 rounded-2xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#62339A]/35 text-xs font-bold text-[#292333] dark:text-white focus:outline-none"
               />
@@ -900,7 +1561,11 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 dir="ltr"
                 value={regInviteToken}
                 onChange={(e) => setRegInviteToken(e.target.value)}
-                placeholder={isRtl ? 'رمز دعوة الموظف الصادر من مدير الكيان' : 'Tenant employee invite code'}
+                placeholder={
+                  isRtl
+                    ? 'رمز دعوة الموظف الصادر من مدير الكيان'
+                    : 'Tenant employee invite code'
+                }
                 className="w-full min-h-[46px] ps-11 pe-4 rounded-2xl bg-[#F5F0FF] dark:bg-[#1F172F] border border-[#62339A]/45 font-mono text-xs font-bold text-[#292333] dark:text-white focus:outline-none"
               />
             </div>
@@ -915,27 +1580,33 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
               dir="ltr"
               value={regPassword}
               onChange={(e) => setRegPassword(e.target.value)}
-              placeholder={isRtl ? 'كلمة مرور قوية (8 أحرف فأكثر)' : 'Strong password (8+ chars)'}
+              placeholder={
+                isRtl ? 'كلمة مرور قوية (8 أحرف فأكثر)' : 'Strong password (8+ chars)'
+              }
               className="w-full min-h-[46px] ps-11 pe-4 rounded-2xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#62339A]/35 font-mono text-xs font-bold text-[#292333] dark:text-white focus:outline-none"
             />
           </div>
 
-          <div className="flex items-center justify-between text-[11px] font-bold">
+          <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
             <button
               type="button"
               onClick={() => setShowInviteInput((v) => !v)}
-              className="text-[#62339A] dark:text-[#FFC928] hover:underline cursor-pointer"
+              className="min-h-[44px] px-2 text-[#62339A] dark:text-[#FFC928] hover:underline cursor-pointer text-start"
             >
               {showInviteInput
-                ? isRtl ? 'إلغاء رمز الدعوة' : 'Cancel invite code'
-                : isRtl ? 'لدي رمز دعوة موظف لجهة معتمدة' : 'Have an employee invitation code?'}
+                ? isRtl
+                  ? 'إلغاء رمز الدعوة'
+                  : 'Cancel invite code'
+                : isRtl
+                  ? 'لدي رمز دعوة موظف لجهة معتمدة'
+                  : 'Have an employee invitation code?'}
             </button>
             <input
               type="text"
               value={regCity}
               onChange={(e) => setRegCity(e.target.value)}
               placeholder={isRtl ? 'المدينة' : 'City'}
-              className="w-28 px-3 py-1 rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#E6E0F5] text-xs font-bold text-center"
+              className="w-28 min-h-[44px] px-3 py-1 rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#E6E0F5] text-xs font-bold text-center"
             />
           </div>
 
@@ -945,20 +1616,28 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
             className="w-full min-h-[50px] py-3 px-5 rounded-full basit-glass-btn-yellow text-sm font-black cursor-pointer disabled:opacity-60"
           >
             {busy
-              ? isRtl ? 'جاري التسجيل...' : 'Submitting...'
+              ? isRtl
+                ? 'جاري التسجيل...'
+                : 'Submitting...'
               : regAccountKind === 'customer' || showInviteInput
-                ? isRtl ? 'إنشاء الحساب وتفعيله الآن' : 'Create & Activate Account'
-                : isRtl ? 'إرسال طلب إنشاء الحساب للشركات والجهات' : 'Submit Organization Account'}
+                ? isRtl
+                  ? 'إنشاء الحساب وتفعيله الآن'
+                  : 'Create & Activate Account'
+                : isRtl
+                  ? 'إرسال طلب إنشاء الحساب للشركات والجهات'
+                  : 'Submit Organization Account'}
           </button>
         </form>
       )}
 
-      {/* TAB 4: FORGOT PASSWORD RECOVERY */}
+      {/* TAB 5: FORGOT PASSWORD RECOVERY */}
       {authTab === 'forgot_password' && (
         <div className="space-y-3.5">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-black text-[#292333] dark:text-white">
-              {isRtl ? 'استعادة كلمة المرور عبر البريد المؤمّن' : 'Recover Password via Verified Email'}
+              {isRtl
+                ? 'استعادة كلمة المرور عبر البريد المؤمّن'
+                : 'Recover Password via Verified Email'}
             </h2>
             <button
               type="button"
@@ -966,7 +1645,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 setAuthTab('password_login');
                 resetMessages();
               }}
-              className="text-xs font-black text-[#62339A] dark:text-[#FFC928] cursor-pointer"
+              className="min-h-[44px] px-2 text-xs font-black text-[#62339A] dark:text-[#FFC928] cursor-pointer"
             >
               {isRtl ? 'العودة للدخول' : 'Back to Login'}
             </button>
@@ -988,7 +1667,13 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 disabled={busy}
                 className="w-full min-h-[48px] rounded-full basit-glass-btn-primary text-xs sm:text-sm font-black cursor-pointer"
               >
-                {busy ? (isRtl ? 'جاري الإرسال...' : 'Sending...') : isRtl ? 'إرسال رمز استعادة كلمة المرور' : 'Send Recovery OTP'}
+                {busy
+                  ? isRtl
+                    ? 'جاري الإرسال...'
+                    : 'Sending...'
+                  : isRtl
+                    ? 'إرسال رمز استعادة كلمة المرور'
+                    : 'Send Recovery OTP'}
               </button>
             </form>
           ) : (
@@ -1011,7 +1696,9 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 dir="ltr"
                 value={resetNewPassword}
                 onChange={(e) => setResetNewPassword(e.target.value)}
-                placeholder={isRtl ? 'كلمة المرور الجديدة (8+ أحرف)' : 'New password (8+ chars)'}
+                placeholder={
+                  isRtl ? 'كلمة المرور الجديدة (8+ أحرف)' : 'New password (8+ chars)'
+                }
                 className="w-full min-h-[48px] px-4 rounded-2xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#E6E0F5] font-mono text-xs font-bold"
               />
               <button
@@ -1019,7 +1706,13 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 disabled={busy}
                 className="w-full min-h-[48px] rounded-full basit-glass-btn-primary text-xs sm:text-sm font-black cursor-pointer"
               >
-                {busy ? (isRtl ? 'جاري الحفظ...' : 'Updating...') : isRtl ? 'تحديث كلمة المرور وتأمين الحساب' : 'Update Password'}
+                {busy
+                  ? isRtl
+                    ? 'جاري الحفظ...'
+                    : 'Updating...'
+                  : isRtl
+                    ? 'تحديث كلمة المرور وتأمين الحساب'
+                    : 'Update Password'}
               </button>
             </form>
           )}
@@ -1134,14 +1827,12 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
           <div className="w-full space-y-2.5 pt-1">
             <button
               type="button"
-              onClick={() => openGateModal('register')}
+              onClick={() => openGateModal('activation_code')}
               className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl bg-[linear-gradient(135deg,#FFE875,#FACC15,#D4AF37)] text-[#240046] text-sm font-black shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95 transition-all"
             >
-              <UserPlus className="w-4 h-4 shrink-0" />
+              <Ticket className="w-4 h-4 shrink-0" />
               <span>
-                {isRtl
-                  ? 'إنشاء حساب جديد (للشركات والجهات)'
-                  : 'Create New Account (Companies)'}
+                {isRtl ? 'الدخول برمز التفعيل (BASIT Code)' : 'Sign In with Activation Code'}
               </span>
             </button>
 
@@ -1167,6 +1858,19 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
 
             <button
               type="button"
+              onClick={() => openGateModal('register')}
+              className="w-full min-h-[44px] px-4 py-2 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046]/85 border border-[rgba(212,175,55,0.45)] text-[#240046] dark:text-[#FFFDF7] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all"
+            >
+              <UserPlus className="w-4 h-4 text-[#5A189A] dark:text-[#FFE875] shrink-0" />
+              <span>
+                {isRtl
+                  ? 'إنشاء حساب جديد (للشركات والجهات)'
+                  : 'Create New Account (Companies)'}
+              </span>
+            </button>
+
+            <button
+              type="button"
               onClick={onContinueAsGuest || onBackHome}
               className="w-full min-h-[44px] px-4 py-2 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046]/85 border border-[rgba(212,175,55,0.4)] text-[#5A189A] dark:text-[#FFE875] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all"
             >
@@ -1182,7 +1886,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
               <button
                 type="button"
                 onClick={() => openGateModal('forgot_password')}
-                className="text-xs font-black text-[#FFD54F] hover:underline cursor-pointer"
+                className="min-h-[44px] px-3 text-xs font-black text-[#FFD54F] hover:underline cursor-pointer"
               >
                 {isRtl ? 'نسيت كلمة المرور؟' : 'Forgot password?'}
               </button>
@@ -1223,11 +1927,21 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                   <BasitBrandMark size="xs" isRtl={isRtl} />
                   <div>
                     <h2 className="text-sm sm:text-base font-black text-[#292333] dark:text-white">
-                      {authTab === 'register'
-                        ? isRtl ? 'إنشاء حساب جديد (للشركات والجهات)' : 'Register Organization / Account'
-                        : authTab === 'forgot_password'
-                          ? isRtl ? 'استعادة كلمة المرور' : 'Reset Password'
-                          : isRtl ? 'تسجيل الدخول للعملاء' : 'Client Sign In'}
+                      {authTab === 'activation_code'
+                        ? isRtl
+                          ? 'الدخول برمز التفعيل'
+                          : 'Activation Code Sign-In'
+                        : authTab === 'register'
+                          ? isRtl
+                            ? 'إنشاء حساب جديد (للشركات والجهات)'
+                            : 'Register Organization / Account'
+                          : authTab === 'forgot_password'
+                            ? isRtl
+                              ? 'استعادة كلمة المرور'
+                              : 'Reset Password'
+                            : isRtl
+                              ? 'تسجيل الدخول للعملاء والمالك'
+                              : 'Client & Owner Sign In'}
                     </h2>
                     <p className="text-[11px] font-bold text-[#62339A] dark:text-[#FFC928]">
                       BASIT | باسط — {isRtl ? 'بوابة موثقة' : 'Verified Portal'}
@@ -1238,7 +1952,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                   type="button"
                   onClick={() => setGateModalOpen(false)}
                   aria-label={isRtl ? 'إغلاق' : 'Close'}
-                  className="min-h-[40px] min-w-[40px] rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] flex items-center justify-center cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1258,14 +1972,18 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                   <FileText className="w-4 h-4" />
                   <span>
                     {legalModal === 'privacy'
-                      ? isRtl ? 'سياسة الخصوصية وعزل البيانات' : 'Privacy & Data Isolation Policy'
-                      : isRtl ? 'الشروط والأحكام التعاقدية' : 'Terms & Conditions'}
+                      ? isRtl
+                        ? 'سياسة الخصوصية وعزل البيانات'
+                        : 'Privacy & Data Isolation Policy'
+                      : isRtl
+                        ? 'الشروط والأحكام التعاقدية'
+                        : 'Terms & Conditions'}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setLegalModal(null)}
-                  className="w-8 h-8 rounded-full bg-[#F7F5FA] dark:bg-[#140F1F] flex items-center justify-center cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] rounded-full bg-[#F7F5FA] dark:bg-[#140F1F] flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1334,14 +2052,20 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
       <section className="relative rounded-[28px] overflow-hidden shadow-md border border-[rgba(212,175,55,0.45)] bg-[rgba(255,255,255,0.95)] dark:bg-[#240046]/85">
         <div className="relative bg-[linear-gradient(135deg,#240046,#4B148C,#1A052E)] px-6 py-5 text-center text-[#FFFFFF]">
           <div className="relative z-10 flex flex-col items-center space-y-2">
-            <BasitBrandMark size="md" isRtl={isRtl} className="ring-2 ring-[#FFE875]/75 shadow-lg" />
+            <BasitBrandMark
+              size="md"
+              isRtl={isRtl}
+              className="ring-2 ring-[#FFE875]/75 shadow-lg"
+            />
             <h1 className="text-lg font-black text-[#FFE875]">
-              {isRtl ? 'إدارة الحساب والأمان — باسط | BASIT' : 'Account & Security — BASIT'}
+              {isRtl
+                ? 'تسجيل الدخول ورموز التفعيل — BASIT | باسط'
+                : 'Sign In & Activation Codes — BASIT'}
             </h1>
           </div>
         </div>
 
-        <div className="p-5 sm:p-6 space-y-5">
+        <div className="p-4 sm:p-6 space-y-5">
           {isGoogleAuthenticated && (
             <div className="p-3.5 rounded-2xl bg-[#F5F0FF] dark:bg-[#1F172F] border border-[#62339A]/35 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
@@ -1351,7 +2075,8 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="text-xs font-black text-[#292333] dark:text-white truncate">
-                      {googleDisplayName || (isRtl ? 'حساب Google موثق' : 'Verified Google User')}
+                      {googleDisplayName ||
+                        (isRtl ? 'حساب Google موثق' : 'Verified Google User')}
                     </span>
                     {isOwnerAdmin && (
                       <span className="px-2 py-0.5 rounded-full bg-[#FFC928] text-[#292333] text-[10px] font-black">
@@ -1369,7 +2094,10 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] font-mono text-[#64748B] dark:text-[#C4B5FD] truncate" dir="ltr">
+                  <div
+                    className="text-[11px] font-mono text-[#64748B] dark:text-[#C4B5FD] truncate"
+                    dir="ltr"
+                  >
                     {googleEmail}
                   </div>
                 </div>
@@ -1403,7 +2131,10 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                         </span>
                       )}
                     </div>
-                    <div className="text-[11px] font-mono text-emerald-800 dark:text-emerald-300 truncate" dir="ltr">
+                    <div
+                      className="text-[11px] font-mono text-emerald-800 dark:text-emerald-300 truncate"
+                      dir="ltr"
+                    >
                       {otpSession.email}
                       {otpSession.tenantName ? ` · ${otpSession.tenantName}` : ''}
                     </div>
@@ -1418,15 +2149,22 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 </button>
               </div>
 
-              {(otpSession.tenantId || activeCanonicalRole === 'super_admin' || activeCanonicalRole === 'platform_admin') && (
+              {(otpSession.tenantId ||
+                isOwnerAdmin ||
+                activeCanonicalRole === 'super_admin' ||
+                activeCanonicalRole === 'platform_admin') && (
                 <div className="flex flex-wrap gap-2">
-                  {(activeCanonicalRole === 'super_admin' || activeCanonicalRole === 'platform_admin') && (
+                  {(isOwnerAdmin ||
+                    activeCanonicalRole === 'super_admin' ||
+                    activeCanonicalRole === 'platform_admin') && (
                     <button
                       type="button"
                       onClick={onOpenAdminHub}
                       className="min-h-[44px] px-4 py-2 rounded-full bg-[#62339A] text-white text-xs font-black cursor-pointer"
                     >
-                      {isRtl ? 'فتح لوحة الإدارة الرئيسية' : 'Open Master Admin Dashboard'}
+                      {isRtl
+                        ? 'بوابة المالك وإنشاء رموز التفعيل'
+                        : 'Owner Portal & Activation Codes'}
                     </button>
                   )}
                   {otpSession.tenantId && onOpenTenantWorkspace && (
@@ -1435,7 +2173,9 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                       onClick={onOpenTenantWorkspace}
                       className="min-h-[44px] px-4 py-2 rounded-full bg-[#FFC928] text-[#292333] text-xs font-black cursor-pointer"
                     >
-                      {isRtl ? 'مساحة عمل الجهة / المطبخ المعزولة' : 'Open Isolated Tenant Workspace'}
+                      {isRtl
+                        ? 'مساحة عمل الجهة / المطبخ المعزولة'
+                        : 'Open Isolated Tenant Workspace'}
                     </button>
                   )}
                 </div>
@@ -1448,21 +2188,30 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                     setShowChangePassword((v) => !v);
                     setChangePwFeedback(null);
                   }}
-                  className="min-h-[40px] px-3.5 py-1.5 rounded-full bg-white dark:bg-[#140F1F] border border-emerald-300 text-xs font-black text-[#62339A] dark:text-[#FFC928] flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[44px] px-3.5 py-1.5 rounded-full bg-white dark:bg-[#140F1F] border border-emerald-300 text-xs font-black text-[#62339A] dark:text-[#FFC928] flex items-center gap-1.5 cursor-pointer"
                 >
                   <KeyRound className="w-3.5 h-3.5" />
-                  <span>{isRtl ? 'تغيير كلمة المرور الشخصية' : 'Change Personal Password'}</span>
+                  <span>
+                    {isRtl ? 'تغيير كلمة المرور الشخصية' : 'Change Personal Password'}
+                  </span>
                 </button>
 
                 {showChangePassword && (
-                  <form onSubmit={handleSelfChangePassword} className="p-3.5 rounded-2xl bg-white dark:bg-[#140F1F] border border-[#62339A]/25 space-y-2.5">
+                  <form
+                    onSubmit={handleSelfChangePassword}
+                    className="p-3.5 rounded-2xl bg-white dark:bg-[#140F1F] border border-[#62339A]/25 space-y-2.5"
+                  >
                     <input
                       type="password"
                       dir="ltr"
                       autoComplete="current-password"
                       value={currentPasswordInput}
                       onChange={(e) => setCurrentPasswordInput(e.target.value)}
-                      placeholder={isRtl ? 'كلمة المرور الحالية (إن وجدت)' : 'Current password (if set)'}
+                      placeholder={
+                        isRtl
+                          ? 'كلمة المرور الحالية (إن وجدت)'
+                          : 'Current password (if set)'
+                      }
                       className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#E6E0F5] font-mono text-xs font-bold"
                     />
                     <input
@@ -1473,7 +2222,11 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                       autoComplete="new-password"
                       value={newPasswordInput}
                       onChange={(e) => setNewPasswordInput(e.target.value)}
-                      placeholder={isRtl ? 'كلمة المرور الجديدة (8 أحرف فأكثر)' : 'New strong password (8+ chars)'}
+                      placeholder={
+                        isRtl
+                          ? 'كلمة المرور الجديدة (8 أحرف فأكثر)'
+                          : 'New strong password (8+ chars)'
+                      }
                       className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#E6E0F5] font-mono text-xs font-bold"
                     />
                     <input
@@ -1484,7 +2237,11 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                       autoComplete="new-password"
                       value={confirmNewPasswordInput}
                       onChange={(e) => setConfirmNewPasswordInput(e.target.value)}
-                      placeholder={isRtl ? 'تأكيد كلمة المرور الجديدة' : 'Confirm new password'}
+                      placeholder={
+                        isRtl
+                          ? 'تأكيد كلمة المرور الجديدة'
+                          : 'Confirm new password'
+                      }
                       className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#E6E0F5] font-mono text-xs font-bold"
                     />
                     {changePwFeedback && (
@@ -1503,12 +2260,92 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                       disabled={changePwBusy}
                       className="w-full min-h-[44px] rounded-full basit-glass-btn-primary text-xs font-black cursor-pointer disabled:opacity-60"
                     >
-                      {changePwBusy ? (isRtl ? 'جاري التحديث...' : 'Updating...') : isRtl ? 'حفظ كلمة المرور الجديدة' : 'Save New Password'}
+                      {changePwBusy
+                        ? isRtl
+                          ? 'جاري التحديث...'
+                          : 'Updating...'
+                        : isRtl
+                          ? 'حفظ كلمة المرور الجديدة'
+                          : 'Save New Password'}
                     </button>
                   </form>
                 )}
               </div>
             </div>
+          )}
+
+          {/* Direct Owner Password Setup Card when signed in as Hamza */}
+          {isOwnerAdmin && (
+            <form
+              onSubmit={handleOwnerSetDirectPassword}
+              className="p-4 rounded-2xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.55)] space-y-3"
+            >
+              <div className="flex items-start gap-2.5">
+                <Crown className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
+                <div className="space-y-0.5">
+                  <h2 className="text-xs sm:text-sm font-black text-[#240046] dark:text-[#FFE875]">
+                    {isRtl
+                      ? 'ضبط كلمة مرور الدخول المباشر للمالك (حمزة)'
+                      : 'Set Direct Owner Login Password (Hamza)'}
+                  </h2>
+                  <p className="text-[11px] text-[#3B123F] dark:text-[#FFFDF7]/80 leading-relaxed">
+                    {isRtl
+                      ? `عيّن كلمة مرور جديدة لتدخل بها مباشرة مستقبلاً بالبريد (${STRICT_OWNER_EMAIL}) أو اسم المستخدم hamza دون أي تعقيد.`
+                      : `Set a direct password for ${STRICT_OWNER_EMAIL} / hamza anytime.`}
+                  </p>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input
+                  type="password"
+                  required
+                  minLength={8}
+                  dir="ltr"
+                  autoComplete="new-password"
+                  value={ownerDirectPw}
+                  onChange={(e) => setOwnerDirectPw(e.target.value)}
+                  placeholder={
+                    isRtl ? 'كلمة مرور المالك (8+ أحرف)' : 'Owner password (8+ chars)'
+                  }
+                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#240046] border border-[rgba(212,175,55,0.45)] font-mono text-xs font-bold"
+                />
+                <input
+                  type="password"
+                  required
+                  minLength={8}
+                  dir="ltr"
+                  autoComplete="new-password"
+                  value={ownerDirectPwConfirm}
+                  onChange={(e) => setOwnerDirectPwConfirm(e.target.value)}
+                  placeholder={isRtl ? 'تأكيد كلمة المرور' : 'Confirm password'}
+                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#240046] border border-[rgba(212,175,55,0.45)] font-mono text-xs font-bold"
+                />
+              </div>
+              {ownerDirectPwFeedback && (
+                <div
+                  className={`p-2.5 rounded-xl text-[11px] font-bold border ${
+                    ownerDirectPwFeedback.kind === 'ok'
+                      ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                      : 'bg-rose-50 text-rose-700 border-rose-200'
+                  }`}
+                >
+                  {ownerDirectPwFeedback.text}
+                </div>
+              )}
+              <button
+                type="submit"
+                disabled={ownerDirectPwBusy}
+                className="w-full min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#FFE875,#FACC15,#D4AF37)] text-[#240046] text-xs font-black cursor-pointer disabled:opacity-60"
+              >
+                {ownerDirectPwBusy
+                  ? isRtl
+                    ? 'جاري الحفظ...'
+                    : 'Saving...'
+                  : isRtl
+                    ? 'حفظ كلمة مرور الدخول المباشر للمالك'
+                    : 'Save Owner Direct Password'}
+              </button>
+            </form>
           )}
 
           {renderAuthFormsBody()}
@@ -1525,17 +2362,17 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
               <div>
                 <h2 className="text-sm sm:text-base font-black text-[#292333] dark:text-white">
                   {isRtl
-                    ? 'الوطنية اللوجستية المالية — تأمين حساب المالك المستقل'
-                    : 'Wataniya Financial Logistics — Independent Owner Security'}
+                    ? 'الوطنية اللوجستية المالية — تأمين خزينة المالك (PIN / 2FA)'
+                    : 'Wataniya Financial Logistics — Owner Vault 2FA'}
                 </h2>
                 <p className="text-[11px] font-bold text-[#64748B] dark:text-[#C4B5FD]">
                   {ownerStatus.configured
                     ? isRtl
-                      ? 'رمز تأمين المالك مهيّأ ومشفر (scrypt) على الخادم.'
+                      ? 'رمز تأمين الخزينة مهيّأ ومشفر (scrypt) على الخادم.'
                       : 'Owner security passphrase is configured and scrypt-hashed.'
                     : isRtl
-                      ? 'خطوة مستقلة لإنشاء وتأمين رمز المالك الخاص (8 أحرف/أرقام على الأقل).'
-                      : 'Independent step to configure Owner passphrase (8+ chars).'}
+                      ? 'خطوة مستقلة لإنشاء وتأمين رمز الخزينة (8 أحرف/أرقام على الأقل).'
+                      : 'Independent step to configure Owner vault passphrase (8+ chars).'}
                 </p>
               </div>
             </div>
@@ -1547,7 +2384,9 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
             )}
           </div>
 
-          {ownerStatus.configured && ownerStatus.sessionIsOwner && !ownerStatus.ownerPinVerified ? (
+          {ownerStatus.configured &&
+          ownerStatus.sessionIsOwner &&
+          !ownerStatus.ownerPinVerified ? (
             <form onSubmit={handleOwnerVerifySubmit} className="space-y-3">
               <input
                 type="password"
@@ -1556,8 +2395,10 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 autoComplete="current-password"
                 value={ownerPin}
                 onChange={(e) => setOwnerPin(e.target.value)}
-                placeholder={isRtl ? 'أدخل رمز تأمين المالك المستقل' : 'Enter Owner security passphrase'}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#62339A]/30 text-xs font-mono text-[#292333] dark:text-white focus:border-[#62339A] focus:outline-none"
+                placeholder={
+                  isRtl ? 'أدخل رمز تأمين المالك المستقل' : 'Enter Owner security passphrase'
+                }
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#62339A]/30 text-xs font-mono text-[#292333] dark:text-white focus:border-[#62339A] focus:outline-none"
               />
               <button
                 type="submit"
@@ -1565,8 +2406,12 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 className="min-h-[44px] px-5 py-2 rounded-full basit-glass-btn-primary text-xs font-black cursor-pointer disabled:opacity-60"
               >
                 {ownerBusy
-                  ? isRtl ? 'جاري التحقق...' : 'Verifying...'
-                  : isRtl ? 'توثيق جلسة المالك بالرمز المستقل' : 'Verify Owner Session'}
+                  ? isRtl
+                    ? 'جاري التحقق...'
+                    : 'Verifying...'
+                  : isRtl
+                    ? 'توثيق جلسة المالك بالرمز المستقل'
+                    : 'Verify Owner Session'}
               </button>
             </form>
           ) : (
@@ -1578,8 +2423,10 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                   autoComplete="current-password"
                   value={ownerCurrentPin}
                   onChange={(e) => setOwnerCurrentPin(e.target.value)}
-                  placeholder={isRtl ? 'رمز التأمين الحالي للمالك' : 'Current Owner passphrase'}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#62339A]/30 text-xs font-mono text-[#292333] dark:text-white focus:border-[#62339A] focus:outline-none"
+                  placeholder={
+                    isRtl ? 'رمز التأمين الحالي للمالك' : 'Current Owner passphrase'
+                  }
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#62339A]/30 text-xs font-mono text-[#292333] dark:text-white focus:border-[#62339A] focus:outline-none"
                 />
               )}
               {ownerStatus.requiresBootstrapSecret && !ownerStatus.configured && (
@@ -1593,7 +2440,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                       ? 'مفتاح التهيئة الأولي (OWNER_SETUP_SECRET)'
                       : 'OWNER_SETUP_SECRET'
                   }
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#62339A]/30 text-xs font-mono text-[#292333] dark:text-white focus:border-[#62339A] focus:outline-none"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#62339A]/30 text-xs font-mono text-[#292333] dark:text-white focus:border-[#62339A] focus:outline-none"
                 />
               )}
               <input
@@ -1605,10 +2452,14 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 onChange={(e) => setOwnerPin(e.target.value)}
                 placeholder={
                   ownerStatus.configured
-                    ? isRtl ? 'رمز التأمين الجديد للمالك (8+ أحرف)' : 'New Owner passphrase (8+ chars)'
-                    : isRtl ? 'أنشئ رمز تأمين المالك المستقل (8+ أحرف/أرقام)' : 'Create independent Owner passphrase (8+ chars)'
+                    ? isRtl
+                      ? 'رمز التأمين الجديد للمالك (8+ أحرف)'
+                      : 'New Owner passphrase (8+ chars)'
+                    : isRtl
+                      ? 'أنشئ رمز تأمين المالك المستقل (8+ أحرف/أرقام)'
+                      : 'Create independent Owner passphrase (8+ chars)'
                 }
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#62339A]/30 text-xs font-mono text-[#292333] dark:text-white focus:border-[#62339A] focus:outline-none"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#62339A]/30 text-xs font-mono text-[#292333] dark:text-white focus:border-[#62339A] focus:outline-none"
               />
               <button
                 type="submit"
@@ -1616,10 +2467,16 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 className="min-h-[44px] px-5 py-2 rounded-full basit-glass-btn-primary text-xs font-black cursor-pointer disabled:opacity-60"
               >
                 {ownerBusy
-                  ? isRtl ? 'جاري الحفظ...' : 'Saving...'
+                  ? isRtl
+                    ? 'جاري الحفظ...'
+                    : 'Saving...'
                   : ownerStatus.configured
-                    ? isRtl ? 'تحديث رمز تأمين المالك' : 'Rotate Owner Passphrase'
-                    : isRtl ? 'حفظ وتفعيل رمز المالك المستقل' : 'Initialize Independent Owner Security'}
+                    ? isRtl
+                      ? 'تحديث رمز تأمين المالك'
+                      : 'Rotate Owner Passphrase'
+                    : isRtl
+                      ? 'حفظ وتفعيل رمز المالك المستقل'
+                      : 'Initialize Independent Owner Security'}
               </button>
             </form>
           )}

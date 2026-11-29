@@ -1,8 +1,8 @@
 import React from 'react';
 import {
   Home,
-  ShoppingBag,
-  Briefcase,
+  ChefHat,
+  Handshake,
   CreditCard,
   LayoutGrid,
 } from 'lucide-react';
@@ -32,17 +32,17 @@ const NAV_TABS: NavTabItem[] = [
     matchRoutes: ['home'],
   },
   {
-    id: 'marketplace',
-    labelAr: 'السوق',
-    labelEn: 'Market',
-    icon: ShoppingBag,
-    matchRoutes: ['marketplace'],
+    id: 'central_kitchens',
+    labelAr: 'المطابخ',
+    labelEn: 'Kitchens',
+    icon: ChefHat,
+    matchRoutes: ['central_kitchens'],
   },
   {
     id: 'business',
-    labelAr: 'الأعمال',
-    labelEn: 'Business',
-    icon: Briefcase,
+    labelAr: 'التعاقدات',
+    labelEn: 'Contracts',
+    icon: Handshake,
     matchRoutes: ['business'],
   },
   {
@@ -65,6 +65,7 @@ const NAV_TABS: NavTabItem[] = [
       'al_ain',
       'auth_gate',
       'owner_dashboard',
+      'gnh_export',
     ],
   },
 ];

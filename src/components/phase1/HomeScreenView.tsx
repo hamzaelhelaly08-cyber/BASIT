@@ -37,14 +37,14 @@ export const HomeScreenView: React.FC<HomeScreenViewProps> = ({
           <div className="relative z-10 p-5 sm:p-8 text-white">
             <div className="max-w-xl space-y-2.5">
               <p className="text-xs font-bold text-[#F5C451]">
-                الشركة الوطنية اللوجستية · المرحلة الأولى
+                الشركة الوطنية اللوجستية
               </p>
               <h2 className="text-xl sm:text-3xl font-black leading-snug">
                 منظومة BASIT | باسط للخدمات المتكاملة
               </h2>
               <p className="text-xs sm:text-sm font-medium text-[#EDE9FE]/90 leading-relaxed">
-                تجربة تطبيق موبايل مصممة من الصفر لربط التجارة، الأعمال، البطاقة،
-                الغذاء الصحي، وأنظمة التشغيل.
+                منظومة متعهدي الإعاشة والكاترينج لربط المطابخ المركزية على مستوى
+                الجمهورية بتعاقدات العملاء والمصانع والشركات.
               </p>
               <div className="pt-1">
                 <button

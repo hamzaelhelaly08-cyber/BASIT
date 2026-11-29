@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  ShoppingCart,
+  ClipboardList,
   X,
   Plus,
   Minus,
@@ -91,7 +91,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
         <div className="p-4 border-b border-[rgba(212,175,55,0.4)] flex items-center justify-between bg-[linear-gradient(135deg,#240046,#4B148C,#1A052E)] text-[#FFFFFF]">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-[14px] bg-[linear-gradient(135deg,#FFE875,#D4AF37)] text-[#240046] flex items-center justify-center shadow-sm">
-              <ShoppingCart className="w-5 h-5" strokeWidth={2} />
+              <ClipboardList className="w-5 h-5" strokeWidth={2} />
             </div>
             <div>
               <h3 className="text-base font-black text-[#FFFFFF]">
@@ -119,7 +119,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
           {items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center p-8 space-y-3">
               <div className="w-20 h-20 rounded-[22px] bg-[#F5F3FF] dark:bg-[#1B132B] border border-[#4C1D95]/15 text-[#4C1D95] dark:text-[#F5C451] flex items-center justify-center shadow-sm">
-                <ShoppingCart className="w-9 h-9" strokeWidth={1.85} />
+                <ClipboardList className="w-9 h-9" strokeWidth={1.85} />
               </div>
               <p className="text-sm font-black text-[#1E1633] dark:text-white">{t.cartEmpty}</p>
               <p className="text-xs font-medium text-[#5E5570] dark:text-[#C4B5FD] max-w-xs leading-relaxed">

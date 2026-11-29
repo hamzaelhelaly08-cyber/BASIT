@@ -122,7 +122,7 @@ export const SectorDetailView: React.FC<SectorDetailViewProps> = ({
           }`}
         >
           <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'roadmap' ? 'text-[#FFE875]' : 'text-[#5A189A] dark:text-[#FFE875]'}`} strokeWidth={1.85} />
-          <span>القادم</span>
+          <span>المزايا والتشغيل</span>
         </button>
       </div>
 
@@ -175,10 +175,10 @@ export const SectorDetailView: React.FC<SectorDetailViewProps> = ({
           <div className="space-y-4">
             <div className="space-y-1">
               <h3 className="text-sm font-extrabold text-[#240046] dark:text-[#FFFFFF]">
-                تجهيز المراحل التالية لهذا القطاع
+                مزايا التشغيل والربط الفعلي لهذا القطاع
               </h3>
               <p className="text-xs text-[#3B123F] dark:text-[#FFFDF7]/85">
-                هذه الصفحة هي التأسيس الهيكلي للمرحلة الأولى دون ربط قواعد بيانات أو عمليات مالية حاليًا.
+                وحدات التشغيل والاعتمادات المفعّلة لهذا القطاع عبر منصة باسط.
               </p>
             </div>
             <ul className="space-y-3 pt-2 border-t border-[rgba(212,175,55,0.3)]">

@@ -417,7 +417,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
 
             {cartItems.length === 0 ? (
               <div className="p-3.5 rounded-2xl bg-[#FAF8F5] dark:bg-[#120D1D] text-xs font-bold text-[#5E5570] dark:text-[#C4B5FD] text-center">
-                <p>{isRtl ? 'السلة فارغة — يمكنك استكمال التعاقد أو إضافة أصناف من حصاد النيل.' : 'Cart is empty — add items from Fresh World or submit a facility contract.'}</p>
+                <p>{isRtl ? 'قائمة التوريد فارغة — يمكنك استكمال التعاقد أو إضافة وجبات من المطابخ المركزية.' : 'Supply list is empty — add meals from Central Kitchens or submit a facility contract.'}</p>
               </div>
             ) : (
               <div className="space-y-2 max-h-56 overflow-y-auto">
@@ -468,8 +468,8 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                 </h2>
                 <p className="text-xs font-medium text-[#5E5570] dark:text-[#C4B5FD]">
                   {isRtl
-                    ? 'أضف وجبات من حصاد النيل الأخضر وأكد نموذج التعاقد لبدء التتبع المباشر.'
-                    : 'Add meals from Fresh World and submit B2B checkout to track stages live.'}
+                    ? 'اختر وجبات من المطابخ المركزية وأكد نموذج التعاقد لبدء التتبع المباشر.'
+                    : 'Select meals from Central Kitchens and submit B2B contract to track stages live.'}
                 </p>
               </div>
               <div className="flex flex-wrap justify-center gap-2">
@@ -478,7 +478,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                   onClick={onBrowseFreshWorld}
                   className="min-h-[42px] px-4 rounded-xl bg-[#4C1D95] text-white text-xs font-black cursor-pointer"
                 >
-                  {isRtl ? 'تسوق حصاد النيل الأخضر' : 'Browse Fresh World'}
+                  {isRtl ? 'تصفح المطابخ المركزية' : 'Browse Central Kitchens'}
                 </button>
                 <button
                   type="button"

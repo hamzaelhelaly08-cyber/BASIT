@@ -10,6 +10,8 @@ import {
   CalendarClock,
   FileText,
   ShoppingCart,
+  ExternalLink,
+  Smartphone,
 } from 'lucide-react';
 import {
   EIGHT_CATERING_MENUS,
@@ -18,22 +20,37 @@ import {
   type LanguageCode,
   type OrganizedCateringMenu,
 } from '../../data/phase1Data';
-import { FRESH_WORLD_PRODUCTS } from '../../data/freshWorldData';
+import { CATERING_MEAL_PACKAGES } from '../../data/freshWorldData';
 import factoryHeroImg from '../../assets/images/sector_factory_system_1795835811281.jpg';
 import type { Phase1CartItem } from '../Phase1CartDrawer';
 import { HabeGermanMarketPortal } from '../HabeGermanMarketPortal';
 
+export type FactoryTab = 'lines' | 'kitchens' | 'shifts' | 'habe_portal';
+
 interface FactorySystemSectorViewProps {
   lang: LanguageCode;
   currencyLabel: string;
+  activeTab?: FactoryTab;
+  onTabChange?: (tab: FactoryTab) => void;
+  isOwnerAdmin?: boolean;
+  canApproveHabePurchases?: boolean;
+  isAuthVerified?: boolean;
+  currentAuthUserEmail?: string;
+  currentUsername?: string;
+  currentEmployeeCode?: string;
+  onSessionAuthenticated?: (user: unknown) => void;
+  onGoogleSignIn?: () => void;
+  onSignOut?: () => void;
   onSelectKitchen: (id: CentralKitchenId) => void;
   onSelectMenu: (menu: OrganizedCateringMenu) => void;
   onRequestFactoryQuote: () => void;
+  onOpenOperationsOrder?: () => void;
   onAddToCart: (item: Omit<Phase1CartItem, 'quantity'>) => void;
   onShowToast: (msg: string) => void;
 }
 
-type FactoryTab = 'lines' | 'kitchens' | 'shifts' | 'habe_portal';
+const KITCHEN_PREP_VIDEO_SRC =
+  '/assets/aistudio/AQP2g7nlqo40Rcg_zgkI0HECnJRJ5tE02FKgJ3Xjdl4iP4WHSnL-1KYEGG8GLMJE0CdcgTHV6AmlpWhuoAcV3U7wNghVijE7oltyhaM9zFDpzQ_88bd9bb9.mp4';
 
 const FACTORY_SHIFT_BLOCKS = [
   {
@@ -59,14 +76,31 @@ const FACTORY_SHIFT_BLOCKS = [
 export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = ({
   lang,
   currencyLabel,
+  activeTab: controlledTab,
+  onTabChange,
+  isOwnerAdmin = false,
+  canApproveHabePurchases = false,
+  isAuthVerified = false,
+  currentAuthUserEmail,
+  currentUsername,
+  currentEmployeeCode,
+  onSessionAuthenticated,
+  onGoogleSignIn,
+  onSignOut,
   onSelectKitchen,
   onSelectMenu,
   onRequestFactoryQuote,
+  onOpenOperationsOrder,
   onAddToCart,
   onShowToast,
 }) => {
   const isRtl = lang === 'ar';
-  const [activeTab, setActiveTab] = useState<FactoryTab>('lines');
+  const [internalTab, setInternalTab] = useState<FactoryTab>('lines');
+  const activeTab = controlledTab ?? internalTab;
+  const setActiveTab = (tab: FactoryTab) => {
+    setInternalTab(tab);
+    onTabChange?.(tab);
+  };
 
   const workersMenu = useMemo(
     () =>
@@ -76,12 +110,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
   );
 
   const factoryMealPacks = useMemo(
-    () =>
-      FRESH_WORLD_PRODUCTS.filter(
-        (p) =>
-          p.id === 'fw_factory_microwavable_box' ||
-          p.id === 'fw_microwave_variety_pack'
-      ),
+    () => CATERING_MEAL_PACKAGES.filter((p) => p.segment === 'factory'),
     []
   );
 
@@ -131,6 +160,36 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
             >
               <span>{isRtl ? 'استعراض منيو العمالة' : 'View Workforce Menu'}</span>
             </button>
+            {onOpenOperationsOrder && (
+              <button
+                type="button"
+                onClick={onOpenOperationsOrder}
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black inline-flex items-center gap-1.5 shadow-sm cursor-pointer"
+              >
+                <FileText className="w-4 h-4 shrink-0" />
+                <span>{isRtl ? 'أمر التشغيل النهائي' : 'Final Operating Order'}</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Live Central Kitchen Preparation Video Intro */}
+      <section className="rounded-3xl overflow-hidden bg-black border-2 border-amber-400/50 shadow-xl relative aspect-[16/9]">
+        <video
+          src={KITCHEN_PREP_VIDEO_SRC}
+          autoPlay
+          muted
+          loop
+          playsInline
+          controls
+          preload="metadata"
+          poster={factoryHeroImg}
+          className="w-full h-full object-cover"
+        />
+        <div className="pointer-events-none absolute top-3 start-3 z-10">
+          <div className="px-2.5 py-1 rounded-full bg-amber-400/95 text-[#240046] text-[10px] font-black inline-flex items-center gap-1 shadow-md">
+            <span>{isRtl ? 'تجهيز وتوريد الوجبات — المطبخ المركزي' : 'Central Kitchen Meal Prep'}</span>
           </div>
         </div>
       </section>
@@ -142,7 +201,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
             { id: 'lines', label: isRtl ? 'الوجبات والخطوط' : 'Meal Packs' },
             { id: 'kitchens', label: isRtl ? 'المطابخ الـ 3' : '3 Kitchens' },
             { id: 'shifts', label: isRtl ? 'جداول الورديات' : 'Shift Grid' },
-            { id: 'habe_portal', label: isRtl ? 'بوابة Ha-Be' : 'Ha-Be Portal' },
+            { id: 'habe_portal', label: isRtl ? 'بوابة Ha-Be الألمانية' : 'Ha-Be Germany' },
           ] as { id: FactoryTab; label: string }[]
         ).map((tab) => (
           <button
@@ -210,7 +269,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
                       className="min-h-[44px] px-4 rounded-xl bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] border border-[rgba(212,175,55,0.4)] text-[#FFFFFF] text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <ShoppingCart className="w-4 h-4 text-[#FFE875]" />
-                      <span>{isRtl ? 'إضافة للمعاينة' : 'Add Preview'}</span>
+                      <span>{isRtl ? 'إضافة للسلة' : 'Add to Cart'}</span>
                     </button>
                   </div>
                 </div>
@@ -283,19 +342,19 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
         </div>
       )}
 
-      {/* Tab 3: Illustrative Shift Structure */}
+      {/* Tab 3: Factory Shift Schedule */}
       {activeTab === 'shifts' && (
         <div className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046]/85 border border-[rgba(212,175,55,0.4)] p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h3 className="text-sm font-black text-[#240046] dark:text-[#FFFFFF] flex items-center gap-2">
                 <CalendarClock className="w-4 h-4 text-[#D4AF37]" />
-                <span>{isRtl ? 'هيكل جدول الورديات (توضيحي للمرحلة الأولى)' : 'Factory Shift Structure (Phase 1)'}</span>
+                <span>{isRtl ? 'جدول ورديات توريد المصانع' : 'Factory Shift Schedule'}</span>
               </h3>
               <p className="text-xs text-[#3B123F] dark:text-[#FFFDF7]/80">
                 {isRtl
-                  ? 'يتم ربط الجدول الفعلي للمصانع والعقود المعتمدة في المرحلة القادمة.'
-                  : 'Live contract schedules connect in Phase 2.'}
+                  ? 'توزيع الوجبات الساخنة والمبردة حسب مواعيد كل وردية معتمدة.'
+                  : 'Scheduled hot and thermal meal deliveries per plant shift.'}
               </p>
             </div>
           </div>
@@ -318,19 +377,44 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
         </div>
       )}
 
-      {/* Tab 4: Embedded Ha-Be Factory Catering Portal Preview */}
+      {/* Tab 4: Live Ha-Be Germany Factory Portal & Direct Standalone App */}
       {activeTab === 'habe_portal' && (
-        <div className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046]/85 border border-[rgba(212,175,55,0.4)] p-3 space-y-3">
-          <div className="px-1 text-xs font-bold text-[#3B123F] dark:text-[#FFFDF7]/85">
-            {isRtl
-              ? 'معاينة بوابة مصنع Ha-Be Germany المحفوظة بالمشروع (دون تنفيذ معاملات دفع حقيقية في المرحلة الأولى):'
-              : 'Preserved Ha-Be Germany factory portal preview (live payment disabled in Phase 1):'}
+        <div className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046]/85 border border-[rgba(212,175,55,0.45)] p-3 space-y-3">
+          <div className="rounded-xl bg-[linear-gradient(135deg,#240046,#4B148C)] text-white p-3 flex flex-wrap items-center justify-between gap-2.5 border border-[rgba(212,175,55,0.45)]">
+            <div className="min-w-0 space-y-0.5">
+              <div className="text-xs font-black text-[#FFE875] flex items-center gap-1.5">
+                <Smartphone className="w-4 h-4 shrink-0" />
+                <span>{isRtl ? 'تطبيق Ha-Be الألمانية المستقل' : 'Ha-Be Germany Standalone App'}</span>
+              </div>
+              <div className="text-[11px] text-[#FFFDF7]/85">
+                {isRtl
+                  ? 'فتح وتثبيت تطبيق موظفي Ha-Be بشكل مستقل تماماً'
+                  : 'Launch & install Ha-Be employee app standalone'}
+              </div>
+            </div>
+            <a
+              href="/habe"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[40px] px-3.5 rounded-xl bg-[linear-gradient(135deg,#FFE875,#D4AF37)] text-[#240046] text-[11px] font-black inline-flex items-center gap-1.5 shadow-sm shrink-0"
+            >
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+              <span>{isRtl ? 'فتح / تثبيت Ha-Be المستقل' : 'Open Standalone Ha-Be'}</span>
+            </a>
           </div>
+
           <HabeGermanMarketPortal
             isRtl={isRtl}
             onAddAuditLog={() => {}}
-            isAuthVerified={false}
-            isOwnerAdmin={false}
+            isAuthVerified={isAuthVerified}
+            isOwnerAdmin={isOwnerAdmin}
+            canApproveHabePurchases={canApproveHabePurchases}
+            currentAuthUserEmail={currentAuthUserEmail}
+            currentUsername={currentUsername}
+            currentEmployeeCode={currentEmployeeCode}
+            onSessionAuthenticated={onSessionAuthenticated}
+            onGoogleSignIn={onGoogleSignIn}
+            onSignOut={onSignOut}
             onShowToast={onShowToast}
           />
         </div>

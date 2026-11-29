@@ -14,9 +14,7 @@ import '@fontsource/plus-jakarta-sans/800.css';
 import App from './App.tsx';
 import './index.css';
 
-// Register Service Worker in production builds for offline caching & mobile PWA installability
-if (import.meta.env.PROD) {
-  registerSW({ immediate: true });
-}
+// Register Service Worker for offline caching & standalone WebAPK mobile installability
+registerSW({ immediate: true });
 
 createRoot(document.getElementById('root')!).render(<App />);

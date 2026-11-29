@@ -40,6 +40,7 @@ import {
   PartyPopper,
   Users,
   Lock,
+  Siren,
 } from 'lucide-react';
 import {
   CountryCode,
@@ -53,7 +54,6 @@ import {
   RoleScope,
   CentralKitchenId,
 } from '../data/phase1Data';
-import { FRESH_WORLD_PRODUCTS } from '../data/freshWorldData';
 import type { NotificationDoc } from '../types/faydEcosystem';
 import { OfficialCountryFlag } from './OfficialCountryFlags';
 import { PWAInstallButton } from './PWAInstallButton';
@@ -266,18 +266,6 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
       kitchenId?: CentralKitchenId;
     }[] = [];
 
-    FRESH_WORLD_PRODUCTS.forEach((p) => {
-      items.push({
-        id: `fw_${p.id}`,
-        scope: 'products',
-        title: isRtl ? p.nameAr : p.nameEn,
-        subtitle: isRtl
-          ? `حصاد النيل الأخضر — ${p.priceEgp} ج.م · ${p.unitAr}`
-          : `Green Nile Harvest — ${p.priceEgp} EGP · ${p.unitEn}`,
-        section: 'fresh_world',
-      });
-    });
-
     const b2bCateringCatalog = [
       {
         id: 'b2b_cat_factory',
@@ -346,14 +334,6 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
         subAr: 'بوابة موظفي Ha-Be والمنيو المعتمد وبطاقة الخصم 10%',
         subEn: 'Dedicated Ha-Be employee dining & 10% Basit Card access',
         section: 'al_ain_habe',
-      },
-      {
-        id: 'comp_green_nile',
-        titleAr: 'حصاد النيل الأخضر (توريد خضروات وفواكه 3D)',
-        titleEn: 'Green Nile Harvest (3D Produce Supply)',
-        subAr: 'توريد يومي طازج للشركات والفنادق والمطابخ المركزية',
-        subEn: 'Daily chilled produce supply for B2B facilities',
-        section: 'fresh_world',
       },
     ];
     partnerCompanies.forEach((co) => {
@@ -591,7 +571,8 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
 
     const guestAllowed = (sec: string) =>
       sec === 'home' ||
-      sec === 'fresh_world' ||
+      sec === 'central_kitchens' ||
+      sec === 'quotation' ||
       sec === 'b2b_checkout' ||
       sec === 'b2b_tracking' ||
       sec === 'al_ain_restaurants' ||
@@ -604,7 +585,6 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
       sec === 'service_corporate' ||
       sec === 'service_weddings' ||
       sec === 'logistics_services' ||
-      sec === 'fayd_marketplace' ||
       sec === 'payments' ||
       sec === 'payment_methods' ||
       sec.startsWith('al_ain_restaurant:');
@@ -980,8 +960,8 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                   </h3>
                   <p className="text-xs font-semibold text-[#EDE9FE] leading-relaxed">
                     {isRtl
-                      ? 'تُستخدم بطاقة باسط في جميع مطاعم مول العين، حصاد النيل الأخضر، والمطابخ المركزية المتعاقدة مع المصانع والشركات.'
-                      : 'Valid across Al Ain Mall dining, Green Nile Harvest 3D store, and contracted central kitchens.'}
+                      ? 'تُستخدم بطاقة باسط في جميع مطاعم مول العين، والمطابخ المركزية المتعاقدة مع المصانع والشركات.'
+                      : 'Valid across Al Ain Mall dining and contracted central kitchens.'}
                   </p>
                 </div>
 
@@ -1056,6 +1036,14 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
               <div className="grid grid-cols-1 gap-2">
                 {[
                   {
+                    id: 'b2b_emergency',
+                    icon: Siren,
+                    labelAr: 'وجبات الطوارئ والحالة الطارئة للشركات (الجمهورية)',
+                    labelEn: 'Emergency Corporate Meals (Nationwide)',
+                    isUrgent: true,
+                    action: () => window.dispatchEvent(new CustomEvent('basit:open-catering-modal', { detail: 'emergency_catering' })),
+                  },
+                  {
                     id: 'b2b_factory',
                     icon: Factory,
                     labelAr: 'توريد وجبات المصانع والورديات',
@@ -1093,9 +1081,19 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                         setDrawerOpen(false);
                         srv.action();
                       }}
-                      className="min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] dark:bg-[#231938] hover:bg-[#EDE9FE]/60 border border-[#4C1D95]/10 text-[#1E1633] dark:text-white text-xs font-bold text-start flex items-center gap-2.5 cursor-pointer transition-colors"
+                      className={`min-h-[46px] px-3.5 py-2.5 rounded-xl text-xs font-bold text-start flex items-center gap-2.5 cursor-pointer transition-colors border ${
+                        srv.isUrgent
+                          ? 'bg-red-50 dark:bg-red-950/40 hover:bg-red-100 border-red-300 dark:border-red-700/60 text-red-900 dark:text-red-100 font-black'
+                          : 'bg-[#FAF8F5] dark:bg-[#231938] hover:bg-[#EDE9FE]/60 border-[#4C1D95]/10 text-[#1E1633] dark:text-white'
+                      }`}
                     >
-                      <Icon className="w-4 h-4 text-[#4C1D95] dark:text-[#F5C451] shrink-0" />
+                      <Icon
+                        className={`w-4 h-4 shrink-0 ${
+                          srv.isUrgent
+                            ? 'text-red-600 dark:text-amber-300'
+                            : 'text-[#4C1D95] dark:text-[#F5C451]'
+                        }`}
+                      />
                       <span className="truncate">{isRtl ? srv.labelAr : srv.labelEn}</span>
                     </button>
                   );
@@ -1109,12 +1107,12 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                 type="button"
                 onClick={() => {
                   setDrawerOpen(false);
-                  onNavigateSection('fresh_world');
+                  onNavigateSection('central_kitchens');
                 }}
                 className="min-h-[46px] px-3 rounded-xl bg-white dark:bg-[#1B132B] border border-[#4C1D95]/12 text-[#1E1633] dark:text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
               >
-                <Leaf className="w-4 h-4 text-[#4C1D95] dark:text-[#F5C451] shrink-0" />
-                <span className="truncate">{isRtl ? 'حصاد النيل الأخضر' : 'Green Nile'}</span>
+                <ChefHat className="w-4 h-4 text-[#4C1D95] dark:text-[#F5C451] shrink-0" />
+                <span className="truncate">{isRtl ? 'المطابخ المركزية' : 'Central Kitchens'}</span>
               </button>
 
               <button

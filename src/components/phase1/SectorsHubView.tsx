@@ -71,7 +71,7 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
                 : 'text-[#3B123F] dark:text-[#FFFDF7]/85'
             }`}
           >
-            <span>الأفراد والمزايا</span>
+            <span>البرامج والمزايا</span>
           </button>
           <button
             type="button"
@@ -82,7 +82,7 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
                 : 'text-[#3B123F] dark:text-[#FFFDF7]/85'
             }`}
           >
-            <span>الأعمال والمصانع</span>
+            <span>المطابخ والتعاقدات</span>
           </button>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import React from 'react';
 import {
-  ShoppingBag,
-  Briefcase,
+  ChefHat,
+  Handshake,
   CreditCard,
   HeartPulse,
   Factory,
@@ -21,10 +21,10 @@ export const SectorIcon: React.FC<SectorIconProps> = ({
   const props = { className, strokeWidth: 1.85 };
 
   switch (name) {
-    case 'shopping-bag':
-      return <ShoppingBag {...props} />;
-    case 'briefcase':
-      return <Briefcase {...props} />;
+    case 'chef-hat':
+      return <ChefHat {...props} />;
+    case 'handshake':
+      return <Handshake {...props} />;
     case 'credit-card':
       return <CreditCard {...props} />;
     case 'heart-pulse':

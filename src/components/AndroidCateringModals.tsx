@@ -12,6 +12,9 @@ import {
   Sparkles,
   Mail,
   Lock,
+  Siren,
+  Zap,
+  MapPin,
 } from 'lucide-react';
 import {
   CountryCode,
@@ -24,6 +27,7 @@ import {
 import type { Phase1RfqSubmission } from './Phase1ServicesHub';
 
 export type AndroidModalType =
+  | 'emergency_catering'
   | 'quote_tasting'
   | 'events_conference_quote'
   | 'client_supply_order'
@@ -62,6 +66,33 @@ const EVENT_TYPES_AR = [
   'افتتاح شركة / خط إنتاج',
 ];
 
+const EMERGENCY_REASONS_AR = [
+  'عطل أو توقف مفاجئ بمطبخ مركزي',
+  'اعتذار المورد الأساسي / عدم التوريد اليوم',
+  'وردية عمل إضافية عاجلة بالمصنع أو الموقع',
+  'حالة طوارئ أو التزام فوري للشركة / المستشفى',
+];
+
+const NATIONWIDE_GOVERNORATES_AR = [
+  'القاهرة الكبرى والعاصمة الإدارية',
+  'الجيزة والسادس من أكتوبر والشيخ زايد',
+  'العاشر من رمضان والشرقية',
+  'مدينة بدر والشروق والعبور',
+  'الإسكندرية وبرج العرب',
+  'السويس والعين السخنة والبحر الأحمر',
+  'الدلتا (المنصورة / طنطا / المنوفية / كفر الشيخ)',
+  'مدن القناة (الإسماعيلية / بورسعيد / دمياط)',
+  'الصعيد (المنيا / أسيوط / سوهاج / قنا / أسوان)',
+  'موقع آخر داخل جمهورية مصر العربية',
+];
+
+const EMERGENCY_DISPATCH_WINDOWS_AR = [
+  'طوارئ قصوى — خلال ساعتين',
+  'عاجل جداً — خلال 4 ساعات اليوم',
+  'تغطية الوردية المسائية اليوم',
+  'توريد بديل مبكر غداً صباحاً',
+];
+
 export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
   lang,
   country,
@@ -98,6 +129,11 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
   const [courierVehicle, setCourierVehicle] = useState('دراجة نارية / سكوتر حراري');
   const [partnerCapacity, setPartnerCapacity] = useState('1,500 - 3,000 وجبة يومياً');
   const [hasHaccpCert, setHasHaccpCert] = useState(true);
+  const [emergencyReason, setEmergencyReason] = useState(EMERGENCY_REASONS_AR[1]);
+  const [emergencyGovernorate, setEmergencyGovernorate] = useState(NATIONWIDE_GOVERNORATES_AR[0]);
+  const [emergencyDispatchWindow, setEmergencyDispatchWindow] = useState(
+    EMERGENCY_DISPATCH_WINDOWS_AR[0]
+  );
   const [notes, setNotes] = useState('');
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
@@ -109,6 +145,11 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
   }, [activeModal, preselectedKitchenName]);
 
   const modalTitle = (() => {
+    if (activeModal === 'emergency_catering') {
+      return isRtl
+        ? 'وجبات الطوارئ والحالة الطارئة للشركات'
+        : 'Corporate & Factory Emergency Meals Dispatch';
+    }
     if (activeModal === 'quote_tasting') {
       return isRtl ? 'طلب عرض سعر وتست (تذوق)' : 'Request Quote & Tasting';
     }
@@ -142,24 +183,25 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
       return;
     }
 
-    const prefix =
-      activeModal === 'kitchen_partner_apply'
-        ? 'KTP'
-        : activeModal === 'courier_apply'
-          ? 'DRV'
-          : activeModal === 'events_conference_quote'
-            ? 'EVT'
-            : activeModal === 'client_supply_order'
-              ? 'SUP'
-              : 'QTE';
-
-    const refId = `${prefix}-${Date.now().toString().slice(-6)}`;
+    const uniqueFour = Math.floor(1000 + Math.random() * 9000);
+    const refId =
+      activeModal === 'emergency_catering'
+        ? `EMG-2026-${uniqueFour}`
+        : activeModal === 'kitchen_partner_apply'
+          ? `KTC-2026-${uniqueFour}`
+          : activeModal === 'quote_tasting'
+            ? `TST-2026-${uniqueFour}`
+            : `QT-2026-${uniqueFour}`;
 
     const extraNotesParts = [
-      `${isRtl ? 'النطاق' : 'Zone'}: ${area}`,
+      activeModal === 'emergency_catering'
+        ? `حالة طوارئ: ${emergencyReason} | المحافظة: ${emergencyGovernorate} | التوقيت المطلوب: ${emergencyDispatchWindow}`
+        : `${isRtl ? 'النطاق' : 'Zone'}: ${area}`,
       activeModal === 'events_conference_quote'
         ? `${isRtl ? 'المناسبة' : 'Event'}: ${eventType} · ${preferredDate}`
-        : `${isRtl ? 'التاريخ' : 'Date'}: ${preferredDate}`,
+        : activeModal !== 'emergency_catering'
+          ? `${isRtl ? 'التاريخ' : 'Date'}: ${preferredDate}`
+          : '',
       activeModal === 'quote_tasting'
         ? `${isRtl ? 'طلب تست' : 'Tasting'}: ${includeTasting ? (isRtl ? 'نعم' : 'Yes') : isRtl ? 'لا' : 'No'}`
         : '',
@@ -184,14 +226,19 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
           ? email.trim() || 'hamzaelhelaly08@gmail.com'
           : email.trim(),
       serviceCategory:
-        activeModal === 'events_conference_quote'
-          ? eventType
-          : activeModal === 'courier_apply'
-            ? 'مندوب توصيل'
-            : activeModal === 'kitchen_partner_apply'
-              ? 'شريك مطبخ مركزي'
-              : selectedMenuTitle,
-      targetKitchen,
+        activeModal === 'emergency_catering'
+          ? `وجبات طوارئ (${emergencyReason})`
+          : activeModal === 'events_conference_quote'
+            ? eventType
+            : activeModal === 'courier_apply'
+              ? 'مندوب توصيل'
+              : activeModal === 'kitchen_partner_apply'
+                ? 'شريك مطبخ مركزي'
+                : selectedMenuTitle,
+      targetKitchen:
+        activeModal === 'emergency_catering'
+          ? `أقرب مطبخ طوارئ — ${emergencyGovernorate}`
+          : targetKitchen,
       estimatedMealsPerDay: mealsOrGuests || '100',
       notes: extraNotesParts.join(' · '),
       status: 'جديد',
@@ -208,10 +255,24 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
         <div className="fixed inset-0 z-50 bg-[#1A052E]/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-2.5">
           <div className="w-full max-w-[406px] max-h-[90vh] overflow-y-auto rounded-[28px] bg-[#FFFDF7] dark:bg-[#240046] border border-[rgba(212,175,55,0.45)] shadow-2xl">
             {/* Header */}
-            <div className="sticky top-0 z-10 px-4 py-3.5 bg-[linear-gradient(135deg,#240046,#4B148C,#1A052E)] border-b border-[rgba(212,175,55,0.4)] text-[#FFFFFF] flex items-center justify-between gap-2">
+            <div
+              className={`sticky top-0 z-10 px-4 py-3.5 border-b border-[rgba(212,175,55,0.4)] text-[#FFFFFF] flex items-center justify-between gap-2 ${
+                activeModal === 'emergency_catering'
+                  ? 'bg-[linear-gradient(135deg,#991B1B,#7F1D1D,#240046)]'
+                  : 'bg-[linear-gradient(135deg,#240046,#4B148C,#1A052E)]'
+              }`}
+            >
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FFE875,#D4AF37)] text-[#240046] flex items-center justify-center shrink-0">
-                  {activeModal === 'events_conference_quote' ? (
+                <div
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                    activeModal === 'emergency_catering'
+                      ? 'bg-[#FFE875] text-[#991B1B] shadow-md'
+                      : 'bg-[linear-gradient(135deg,#FFE875,#D4AF37)] text-[#240046]'
+                  }`}
+                >
+                  {activeModal === 'emergency_catering' ? (
+                    <Siren className="w-5 h-5" />
+                  ) : activeModal === 'events_conference_quote' ? (
                     <PartyPopper className="w-5 h-5" />
                   ) : activeModal === 'courier_apply' ? (
                     <Truck className="w-5 h-5" />
@@ -228,13 +289,17 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                     {modalTitle}
                   </h3>
                   <p className="text-[10px] font-bold text-[#FFE875]">
-                    {activeModal === 'kitchen_partner_apply'
+                    {activeModal === 'emergency_catering'
                       ? isRtl
-                        ? 'مراجعة واعتماد الإدارة العليا: hamzaelhelaly08@gmail.com'
-                        : 'Executive Review: hamzaelhelaly08@gmail.com'
-                      : isRtl
-                        ? 'استجابة سريعة من تشغيل باسط | BASIT'
-                        : 'Fast BASIT Operations Desk'}
+                        ? 'غرفة عمليات الطوارئ 24/7 — تغطية جميع أنحاء الجمهورية'
+                        : '24/7 Emergency Catering Desk — Nationwide Coverage'
+                      : activeModal === 'kitchen_partner_apply'
+                        ? isRtl
+                          ? 'مراجعة واعتماد الإدارة العليا: hamzaelhelaly08@gmail.com'
+                          : 'Executive Review: hamzaelhelaly08@gmail.com'
+                        : isRtl
+                          ? 'استجابة سريعة من تشغيل باسط | BASIT'
+                          : 'Fast BASIT Operations Desk'}
                   </p>
                 </div>
               </div>
@@ -293,6 +358,102 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                         <p className="text-[10px] font-bold text-[#FFFDF7]/90" dir="ltr">
                           hamzaelhelaly08@gmail.com
                         </p>
+                      </div>
+                    </div>
+                  )}
+
+                  {activeModal === 'emergency_catering' && (
+                    <div className="p-3 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-700/70 space-y-2">
+                      <div className="flex items-center gap-2 text-xs font-black text-red-800 dark:text-red-200">
+                        <Zap className="w-4 h-4 text-red-600 dark:text-amber-300 shrink-0" />
+                        <span>
+                          {isRtl
+                            ? 'تغطية فورية لاعتذار الموردين أو أعطال المطابخ المركزية أو الورديات الطارئة بكل المحافظات'
+                            : 'Immediate backup supply for supplier no-shows, kitchen outages & extra shifts nationwide'}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-1 gap-2">
+                        <div>
+                          <label className="block text-[11px] font-black text-[#292333] dark:text-[#E2D9F3] mb-1">
+                            {isRtl ? 'سبب الحالة الطارئة *' : 'Emergency Reason *'}
+                          </label>
+                          <select
+                            value={emergencyReason}
+                            onChange={(e) => setEmergencyReason(e.target.value)}
+                            className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#221836] border border-red-300 dark:border-red-700/60 text-xs font-bold text-[#292333] dark:text-white"
+                          >
+                            {EMERGENCY_REASONS_AR.map((r) => (
+                              <option key={r} value={r}>
+                                {r}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          <div>
+                            <label className="block text-[11px] font-black text-[#292333] dark:text-[#E2D9F3] mb-1">
+                              {isRtl ? 'المحافظة (جميع أنحاء الجمهورية) *' : 'Governorate (Nationwide) *'}
+                            </label>
+                            <select
+                              value={emergencyGovernorate}
+                              onChange={(e) => setEmergencyGovernorate(e.target.value)}
+                              className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#221836] border border-red-300 dark:border-red-700/60 text-xs font-bold text-[#292333] dark:text-white"
+                            >
+                              {NATIONWIDE_GOVERNORATES_AR.map((gov) => (
+                                <option key={gov} value={gov}>
+                                  {gov}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+
+                          <div>
+                            <label className="block text-[11px] font-black text-[#292333] dark:text-[#E2D9F3] mb-1">
+                              {isRtl ? 'سرعة التوريد المطلوبة *' : 'Required Dispatch Window *'}
+                            </label>
+                            <select
+                              value={emergencyDispatchWindow}
+                              onChange={(e) => setEmergencyDispatchWindow(e.target.value)}
+                              className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#221836] border border-red-300 dark:border-red-700/60 text-xs font-bold text-[#292333] dark:text-white"
+                            >
+                              {EMERGENCY_DISPATCH_WINDOWS_AR.map((win) => (
+                                <option key={win} value={win}>
+                                  {win}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-[11px] font-black text-[#292333] dark:text-[#E2D9F3] mb-1">
+                            {isRtl ? 'عدد الوجبات الطارئة المطلوبة *' : 'Emergency Meals Quantity *'}
+                          </label>
+                          <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
+                            {['100', '250', '500', '1000'].map((qtyPreset) => (
+                              <button
+                                key={qtyPreset}
+                                type="button"
+                                onClick={() => setMealsOrGuests(qtyPreset)}
+                                className={`min-h-[34px] px-2.5 rounded-lg text-[11px] font-black tabular-nums cursor-pointer border transition-colors ${
+                                  mealsOrGuests === qtyPreset
+                                    ? 'bg-red-700 text-white border-red-700'
+                                    : 'bg-white dark:bg-[#1A052E] text-[#240046] dark:text-white border-red-200 dark:border-red-800'
+                                }`}
+                              >
+                                {qtyPreset} {isRtl ? 'وجبة' : 'meals'}
+                              </button>
+                            ))}
+                          </div>
+                          <input
+                            type="number"
+                            min="20"
+                            value={mealsOrGuests}
+                            onChange={(e) => setMealsOrGuests(e.target.value)}
+                            className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#221836] border border-red-300 dark:border-red-700/60 text-xs font-bold text-[#292333] dark:text-white tabular-nums"
+                          />
+                        </div>
                       </div>
                     </div>
                   )}
@@ -359,22 +520,24 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                       />
                     </div>
 
-                    <div>
-                      <label className="block text-[11px] font-black text-[#292333] dark:text-[#E2D9F3] mb-1">
-                        {isRtl ? 'منطقة الخدمة / النطاق' : 'Coverage Area'}
-                      </label>
-                      <select
-                        value={area}
-                        onChange={(e) => setArea(e.target.value)}
-                        className="min-h-[44px] w-full px-3 rounded-xl bg-[#F7F5FA] dark:bg-[#221836] border border-[#E6E0F5] dark:border-[#62339A]/40 text-xs font-bold text-[#292333] dark:text-white focus:border-[#62339A] focus:outline-none"
-                      >
-                        {COVERAGE_ZONES.map((z) => (
-                          <option key={z} value={z}>
-                            {z}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+                    {activeModal !== 'emergency_catering' && (
+                      <div>
+                        <label className="block text-[11px] font-black text-[#292333] dark:text-[#E2D9F3] mb-1">
+                          {isRtl ? 'منطقة الخدمة / النطاق' : 'Coverage Area'}
+                        </label>
+                        <select
+                          value={area}
+                          onChange={(e) => setArea(e.target.value)}
+                          className="min-h-[44px] w-full px-3 rounded-xl bg-[#F7F5FA] dark:bg-[#221836] border border-[#E6E0F5] dark:border-[#62339A]/40 text-xs font-bold text-[#292333] dark:text-white focus:border-[#62339A] focus:outline-none"
+                        >
+                          {COVERAGE_ZONES.map((z) => (
+                            <option key={z} value={z}>
+                              {z}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
                   </div>
 
                   {activeModal === 'events_conference_quote' && (
@@ -566,10 +729,27 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
 
                   <button
                     type="submit"
-                    className="min-h-[48px] w-full rounded-2xl bg-[linear-gradient(135deg,#FFE875,#FACC15,#D4AF37)] text-[#240046] text-sm font-black shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+                    className={`min-h-[48px] w-full rounded-2xl text-sm font-black shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] ${
+                      activeModal === 'emergency_catering'
+                        ? 'bg-[linear-gradient(135deg,#DC2626,#991B1B)] text-white border border-[#FFE875]/60'
+                        : 'bg-[linear-gradient(135deg,#FFE875,#FACC15,#D4AF37)] text-[#240046]'
+                    }`}
                   >
-                    <Sparkles className="w-4 h-4 text-[#240046]" />
-                    <span>{isRtl ? 'إرسال الطلب الآن' : 'Submit Request'}</span>
+                    {activeModal === 'emergency_catering' ? (
+                      <>
+                        <Siren className="w-4 h-4 text-[#FFE875]" />
+                        <span>
+                          {isRtl
+                            ? 'تفعيل طلب وجبات الطوارئ فوراً'
+                            : 'Dispatch Emergency Meals Now'}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles className="w-4 h-4 text-[#240046]" />
+                        <span>{isRtl ? 'إرسال الطلب الآن' : 'Submit Request'}</span>
+                      </>
+                    )}
                   </button>
                 </form>
               )}

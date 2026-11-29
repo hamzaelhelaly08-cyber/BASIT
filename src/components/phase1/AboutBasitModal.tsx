@@ -40,7 +40,7 @@ export const AboutBasitModal: React.FC<AboutBasitModalProps> = ({
                 عن BASIT | باسط
               </h2>
               <p className="text-xs font-bold text-[#5A189A] dark:text-[#FFE875] leading-snug">
-                الشركة الوطنية اللوجستية — المرحلة الأولى
+                الشركة الوطنية اللوجستية
               </p>
             </div>
           </div>
@@ -97,7 +97,7 @@ export const AboutBasitModal: React.FC<AboutBasitModalProps> = ({
 
         <div className="flex items-center gap-2 text-[11px] font-bold text-[#3B123F] dark:text-[#FFFDF7]/75 pt-1">
           <ShieldCheck className="w-4 h-4 text-[#D4AF37] shrink-0" />
-          <span>الهوية الرسمية والشعار والفيديو وبطاقة باسط معتمدة وفق تعليمات المرحلة الأولى.</span>
+          <span>الهوية الرسمية والشعار والفيديو وبطاقة باسط مفعّلة ومعتمدة من الشركة الوطنية اللوجستية.</span>
         </div>
       </div>
     </div>

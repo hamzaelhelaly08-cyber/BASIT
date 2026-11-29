@@ -15,7 +15,7 @@ import {
   type LanguageCode,
   type OrganizedCateringMenu,
 } from '../../data/phase1Data';
-import { FRESH_WORLD_PRODUCTS } from '../../data/freshWorldData';
+import { CATERING_MEAL_PACKAGES } from '../../data/freshWorldData';
 import healthyHeroImg from '../../assets/images/sector_basit_healthy_1795835812014.jpg';
 import type { Phase1CartItem } from '../Phase1CartDrawer';
 
@@ -29,22 +29,22 @@ interface BasitHealthySectorViewProps {
   onRequestHealthyQuote: () => void;
 }
 
-type HealthyFilter = 'all' | 'produce' | 'plans';
+type HealthyFilter = 'all' | 'meals' | 'plans';
 
-const ILLUSTRATIVE_PLANS = [
+const HEALTHY_PLANS = [
   {
     id: 'plan_balance',
-    titleAr: 'باقة التوازن اليومي (محتوى توضيحي)',
-    titleEn: 'Daily Balance Track (Illustrative)',
-    targetAr: 'وجبة غداء متكاملة + سلطة طازجة + ثمرة فاكهة',
-    targetEn: 'Balanced main dish + fresh greens + seasonal fruit',
+    titleAr: 'باقة التوازن اليومي',
+    titleEn: 'Daily Balance Track',
+    targetAr: 'وجبة غداء متكاملة + سلطة طازجة + مشروب طبيعي',
+    targetEn: 'Balanced main dish + fresh greens + natural drink',
     kcalRange: '1,400 - 1,650 kcal',
     proteinNote: 'غني بالبروتين والألياف',
   },
   {
     id: 'plan_fitness',
-    titleAr: 'باقة الرياضيين والجيم (محتوى توضيحي)',
-    titleEn: 'Active & Gym Track (Illustrative)',
+    titleAr: 'باقة الرياضيين والجيم',
+    titleEn: 'Active & Gym Track',
     targetAr: 'صدور دجاج مشوية بالزعتر أو سلمون مع كينوا وخضار مشوي',
     targetEn: 'Herb chicken or salmon fillet with quinoa & roasted veggies',
     kcalRange: '1,800 - 2,100 kcal',
@@ -72,10 +72,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
   );
 
   const healthyFreshItems = useMemo(
-    () =>
-      FRESH_WORLD_PRODUCTS.filter(
-        (p) => p.category === 'fruits' || p.category === 'vegetables'
-      ).slice(0, 6),
+    () => CATERING_MEAL_PACKAGES.filter((p) => p.segment === 'healthy'),
     []
   );
 
@@ -109,8 +106,8 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
           </h2>
           <p className="text-xs text-[#FFFDF7]/90 leading-relaxed">
             {isRtl
-              ? 'وجبات صحية طازجة، فواكه وخضروات منتقاة من حصاد النيل، ومنيو الهيلثي والجيم المعتمد.'
-              : 'Fresh wholesome bowls, hand-picked Green Nile produce, and our approved Healthy & Gym menu.'}
+              ? 'وجبات صحية طازجة، باقات متوازنة السعرات، ومنيو الهيلثي والجيم المعتمد.'
+              : 'Fresh wholesome bowls, calorie-balanced plans, and our approved Healthy & Gym menu.'}
           </p>
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <button
@@ -151,14 +148,14 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
         </button>
         <button
           type="button"
-          onClick={() => setFilter('produce')}
+          onClick={() => setFilter('meals')}
           className={`min-h-[44px] px-2 py-1.5 rounded-xl text-[11px] font-extrabold transition-colors cursor-pointer text-center leading-tight ${
-            filter === 'produce'
+            filter === 'meals'
               ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-[#FFFFFF] border border-[rgba(212,175,55,0.45)]'
               : 'text-[#3B123F] dark:text-[#FFFDF7]'
           }`}
         >
-          {isRtl ? 'طازج ومعتمد' : 'Fresh Produce'}
+          {isRtl ? 'وجبات جاهزة' : 'Ready Meals'}
         </button>
         <button
           type="button"
@@ -187,7 +184,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
           </div>
 
           <div className="grid grid-cols-1 gap-3">
-            {ILLUSTRATIVE_PLANS.map((plan) => (
+            {HEALTHY_PLANS.map((plan) => (
               <div
                 key={plan.id}
                 className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046]/85 border border-[rgba(212,175,55,0.4)] p-4 space-y-2.5 shadow-2xs"
@@ -224,18 +221,18 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
         </section>
       )}
 
-      {/* Real Approved Fresh Produce from Fresh World */}
-      {(filter === 'all' || filter === 'produce') && (
+      {/* Approved Ready Meals */}
+      {(filter === 'all' || filter === 'meals') && (
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h3 className="text-base font-black text-[#240046] dark:text-[#FFFFFF]">
-                {isRtl ? 'فواكه وخضروات طازجة معتمدة' : 'Approved Fresh Produce'}
+                {isRtl ? 'وجبات جاهزة ومعتمدة' : 'Approved Ready Meals'}
               </h3>
               <p className="text-xs font-medium text-[#3B123F] dark:text-[#FFFDF7]/80">
                 {isRtl
-                  ? 'أصناف طازجة بأسعار معتمدة من كتالوج حصاد النيل الأخضر'
-                  : 'Real catalog items with approved pricing'}
+                  ? 'أصناف وجبات بأسعار التوريد المعتمدة'
+                  : 'Ready meal options with approved pricing'}
               </p>
             </div>
             {cartItems.length > 0 && (
@@ -289,8 +286,8 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
                             id: product.id,
                             nameAr: product.nameAr,
                             nameEn: product.nameEn,
-                            kitchenNameAr: 'باسط هيلثي · حصاد النيل',
-                            kitchenNameEn: 'BASIT Healthy · Fresh World',
+                            kitchenNameAr: 'باسط هيلثي',
+                            kitchenNameEn: 'BASIT Healthy',
                             approvedPrice: product.priceEgp,
                             imageUrl: product.imageUrl,
                           })

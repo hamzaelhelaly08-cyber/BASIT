@@ -32,7 +32,7 @@ export const SectorsDirectoryView: React.FC<SectorsDirectoryViewProps> = ({
             جميع قطاعات باسط
           </h2>
           <p className="text-xs sm:text-sm font-medium text-[#5B5270] dark:text-slate-300">
-            ستة قطاعات مستقلة تغطي التجارة، الأعمال، البطاقة، الغذاء الصحي، والمصانع.
+            ستة قطاعات مستقلة لمنظومة الإعاشة، المطابخ المركزية، التعاقدات، التغذية، والمصانع.
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export const SectorsDirectoryView: React.FC<SectorsDirectoryViewProps> = ({
                 : 'text-[#5B5270] dark:text-slate-300 hover:text-[#3B0764] dark:hover:text-white'
             }`}
           >
-            الخدمات اليومية
+            البرامج والمزايا
           </button>
           <button
             type="button"
@@ -73,7 +73,7 @@ export const SectorsDirectoryView: React.FC<SectorsDirectoryViewProps> = ({
                 : 'text-[#5B5270] dark:text-slate-300 hover:text-[#3B0764] dark:hover:text-white'
             }`}
           >
-            الأعمال والتشغيل
+            المطابخ والتعاقدات
           </button>
         </div>
       </div>

@@ -354,17 +354,17 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
         </section>
 
         <section className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          <div className="rounded-[24px] basit-liquid-glass p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div className="rounded-[24px] basit-liquid-glass p-4 sm:p-5 flex flex-col justify-between gap-3 border border-red-300/60 dark:border-red-700/50">
             <div className="flex items-start gap-3">
               <Service3DIcon iconKey="sahar_meals" size="sm" />
               <div className="space-y-1 min-w-0">
-                <h3 className="text-sm font-black text-[#292333] dark:text-[#F7F5FA]">
-                  {isRtl ? 'وجبات الطوارئ والورديات السريعة' : 'Emergency & Shift Meals'}
+                <h3 className="text-sm font-black text-[#991B1B] dark:text-[#FFE875]">
+                  {isRtl ? 'وجبات الطوارئ والحالة الطارئة للشركات' : 'Corporate & Factory Emergency Meals'}
                 </h3>
                 <p className="text-[11px] text-[#5E5570] dark:text-[#C8BBE0] leading-relaxed">
                   {isRtl
-                    ? 'طلب فوري لدعم الورديات الإضافية أو حالات الطوارئ بالمصانع.'
-                    : '1-tap request for extra factory shifts & urgent meal dispatches.'}
+                    ? 'تغطية فورية لجميع أنحاء الجمهورية عند اعتذار الموردين أو أعطال المطابخ أو الورديات الطارئة.'
+                    : 'Nationwide 24/7 rapid dispatch for supplier no-shows, kitchen outages & extra shifts.'}
                 </p>
               </div>
             </div>
@@ -372,7 +372,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
               <div className="p-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold text-emerald-800 dark:text-emerald-300 flex items-center justify-between gap-2">
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>{isRtl ? 'تم تسجيل طلب وجبة طوارئ' : 'Urgent request logged'}</span>
+                  <span>{isRtl ? 'تم فتح نافذة طوارئ الإعاشة' : 'Emergency dispatch opened'}</span>
                 </span>
                 <span dir="ltr" className="font-mono text-[10px] tabular-nums">{emergencyDispatchedAt}</span>
               </div>
@@ -381,12 +381,12 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
               type="button"
               onClick={() => {
                 setEmergencyDispatchedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-                onNavigateSection('quotation');
+                window.dispatchEvent(new CustomEvent('basit:open-catering-modal', { detail: 'emergency_catering' }));
               }}
-              className="min-h-[44px] w-full px-4 py-2.5 rounded-2xl basit-glass-btn-primary text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
+              className="min-h-[44px] w-full px-4 py-2.5 rounded-2xl bg-[linear-gradient(135deg,#DC2626,#991B1B)] text-white border border-[#FFE875]/50 text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
             >
-              <Clock3 className="w-4 h-4 text-[#FFC928]" strokeWidth={1.85} />
-              <span>{isRtl ? 'طلب وجبة طارئة / استثنائية' : 'Request Emergency Meal'}</span>
+              <Clock3 className="w-4 h-4 text-[#FFE875]" strokeWidth={2} />
+              <span>{isRtl ? 'طلب وجبات طوارئ مستعجلة' : 'Request Emergency Meals'}</span>
             </button>
           </div>
 
@@ -865,28 +865,28 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
           <div className="flex items-start justify-between gap-3">
             <div className="space-y-1">
               <span className="inline-block px-3 py-0.5 rounded-full bg-[#FFC928] text-[#292333] text-[10px] font-black">
-                {shoppingAd ? (isRtl ? shoppingAd.discountBadgeAr : shoppingAd.discountBadgeEn) : isRtl ? 'سوق باسط الموحد' : 'BASIT Marketplace'}
+                {shoppingAd ? (isRtl ? shoppingAd.discountBadgeAr : shoppingAd.discountBadgeEn) : isRtl ? 'شبكة المطابخ المركزية' : 'Central Kitchens Network'}
               </span>
               <h3 className="text-base font-black text-[#62339A] dark:text-[#FFC928] leading-snug pt-1">
-                {shoppingAd ? (isRtl ? shoppingAd.titleAr : shoppingAd.titleEn) : isRtl ? 'تسوق المنتجات والعروض المعتمدة' : 'Shop Verified Merchant Catalogs'}
+                {shoppingAd ? (isRtl ? shoppingAd.titleAr : shoppingAd.titleEn) : isRtl ? 'تشغيل واعتماد المطابخ بالجمهورية' : 'Certified Central Kitchens'}
               </h3>
             </div>
-            <Service3DIcon iconKey="offers" size="md" />
+            <Service3DIcon iconKey="kitchens" size="md" />
           </div>
           <p className="text-xs text-[#5E5570] dark:text-[#C8BBE0] leading-relaxed">
             {shoppingAd?.terms
               ? shoppingAd.terms
               : isRtl
-                ? 'استعراض منتجات التجار وإتمام الدفع عبر فوري وفودافون كاش وإنستا باي.'
-                : 'Browse verified merchant SKUs & pay via Fawry, Vodafone Cash, or InstaPay.'}
+                ? 'استعراض المطابخ المركزية المعتمدة وطلبات التوريد اليومي للشركات والمصانع.'
+                : 'Explore certified central kitchens executing daily B2B catering supply.'}
           </p>
           <button
             type="button"
-            onClick={() => onNavigateSection('fayd_marketplace')}
+            onClick={() => onNavigateSection('central_kitchens')}
             className="min-h-[44px] px-5 py-2 rounded-full basit-glass-btn-primary text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <ShoppingBag className="w-4 h-4 text-[#FFC928]" strokeWidth={1.85} />
-            <span>{shoppingAd ? (isRtl ? shoppingAd.ctaAr : shoppingAd.ctaEn) : isRtl ? 'افتح السوق' : 'Open Market'}</span>
+            <span>{shoppingAd ? (isRtl ? shoppingAd.ctaAr : shoppingAd.ctaEn) : isRtl ? 'عرض المطابخ المركزية' : 'Open Central Kitchens'}</span>
           </button>
         </div>
 

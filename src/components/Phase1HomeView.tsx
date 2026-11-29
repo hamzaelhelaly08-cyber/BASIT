@@ -2,13 +2,14 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   Factory,
   ChefHat,
-  Truck,
+  Handshake,
   UtensilsCrossed,
   Sparkles,
-  Leaf,
   CreditCard,
   ChevronLeft,
   ChevronRight,
+  Siren,
+  Zap,
 } from 'lucide-react';
 import {
   CountryCode,
@@ -79,8 +80,10 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
   };
 
   const handleSlideAction = (slide: B2BHeroSlide) => {
-    if (slide.actionType === 'fresh_world') {
-      onNavigateSection('fresh_world');
+    if (slide.actionType === 'client_contract') {
+      onNavigateSection('quotation');
+    } else if (slide.actionType === 'central_kitchens') {
+      onNavigateSection('central_kitchens');
     } else if (slide.actionType === 'factory_quote') {
       onOpenCateringModal?.('quote_tasting');
     } else if (slide.actionType === 'events_quote') {
@@ -95,41 +98,41 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
 
   const quickServices = [
     {
-      id: 'srv_fresh_world',
-      labelAr: 'حصاد النيل الأخضر',
-      labelEn: 'Green Nile Market',
-      subAr: 'خضروات وفواكه ووجبات',
-      subEn: 'Fresh produce & meals',
-      icon: Leaf,
+      id: 'srv_client_contracting',
+      labelAr: 'استقطاب وتعاقد العملاء',
+      labelEn: 'Client Contracting',
+      subAr: 'انضم كعميل وتابع حالة التعاقد',
+      subEn: 'Join as client & track contract',
+      icon: Handshake,
       featured: true,
-      action: () => onNavigateSection('fresh_world'),
+      action: () => onNavigateSection('quotation'),
+    },
+    {
+      id: 'srv_central_kitchens',
+      labelAr: 'المطابخ المركزية بالجمهورية',
+      labelEn: 'Central Kitchens',
+      subAr: isGuestMode ? 'شبكة المطابخ المعتمدة والتوريد' : 'اعتماد وتشغيل المطابخ المركزية',
+      subEn: isGuestMode ? 'Nationwide kitchen network' : 'Certified kitchens & onboarding',
+      icon: ChefHat,
+      action: () => onNavigateSection('central_kitchens'),
     },
     {
       id: 'srv_factories',
-      labelAr: 'تغذية المصانع والشركات',
-      labelEn: 'Corporate Catering',
-      subAr: 'طلب عرض سعر فوري',
-      subEn: 'Request B2B quote',
+      labelAr: 'إعاشة المصانع والورديات',
+      labelEn: 'Factory Catering',
+      subAr: 'توريد وجبات حرارية يومية HACCP',
+      subEn: 'Daily thermal shift meals',
       icon: Factory,
       action: () => onOpenCateringModal?.('quote_tasting'),
     },
     {
-      id: 'srv_al_ain',
-      labelAr: 'عالم العين والمطاعم',
-      labelEn: 'Al Ain Dining Hub',
-      subAr: 'المطاعم والترفيه',
-      subEn: 'Dining & lifestyle',
+      id: 'srv_events_catering',
+      labelAr: 'كاترينج المؤتمرات والضيافة',
+      labelEn: 'Events & Hospitality',
+      subAr: 'بوفيهات مفتوحة وضيافة مؤسسية',
+      subEn: 'Corporate buffets & events',
       icon: UtensilsCrossed,
-      action: () => onNavigateSection('al_ain_restaurants'),
-    },
-    {
-      id: 'srv_kitchens',
-      labelAr: 'المطابخ المركزية',
-      labelEn: 'Central Kitchens',
-      subAr: isGuestMode ? 'تتبع التوريد والوجبات' : 'بدر · مدينة نصر · بيت العيلة',
-      subEn: isGuestMode ? 'Meal supply tracking' : '3 certified kitchens',
-      icon: isGuestMode ? Truck : ChefHat,
-      action: () => onNavigateSection(isGuestMode ? 'b2b_tracking' : 'kitchens'),
+      action: () => onOpenCateringModal?.('events_conference_quote'),
     },
   ];
 
@@ -225,13 +228,47 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 2. Quick Destinations (2x2 Airy Milky Cards with Rich Colored Icons) */}
-      <section className="space-y-2.5">
+      {/* 2. Quick Destinations (Emergency Meals Banner + 2x2 Airy Milky Cards) */}
+      <section className="space-y-3">
         <div className="flex items-center justify-between px-0.5">
           <h2 className="text-sm font-black text-[#240046] dark:text-[#FFFDF7]">
             {isRtl ? 'استكشف خدمات باسط' : 'Explore BASIT'}
           </h2>
         </div>
+
+        {/* Dedicated Nationwide Emergency Meals & Urgent Corporate Rescue Card */}
+        <button
+          type="button"
+          onClick={() => onOpenCateringModal?.('emergency_catering')}
+          className="w-full p-3.5 rounded-2xl bg-[linear-gradient(135deg,#991B1B,#7F1D1D,#240046)] border border-[#FFE875]/65 text-white text-start shadow-[0_12px_26px_-10px_rgba(153,27,27,0.55)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer flex items-center justify-between gap-3"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-12 h-12 rounded-2xl bg-[#FFE875] text-[#991B1B] border-2 border-white/60 flex items-center justify-center shrink-0 shadow-md">
+              <Siren className="w-6 h-6" strokeWidth={2.2} />
+            </div>
+            <div className="space-y-0.5 min-w-0">
+              <div className="inline-flex items-center gap-1 text-[10px] font-black text-[#FFE875]">
+                <Zap className="w-3 h-3 shrink-0" />
+                <span>
+                  {isRtl
+                    ? 'طوارئ 24/7 — تغطية جميع أنحاء الجمهورية'
+                    : '24/7 Emergency — Nationwide Egypt Coverage'}
+                </span>
+              </div>
+              <div className="text-xs sm:text-sm font-black text-white leading-snug">
+                {isRtl
+                  ? 'وجبات الطوارئ والحالة الطارئة للشركات'
+                  : 'Emergency Meals for Companies & Factories'}
+              </div>
+              <div className="text-[10.5px] font-medium text-white/85 leading-snug line-clamp-2">
+                {isRtl
+                  ? 'تغطية فورية عند عطل المطبخ المركزي أو اعتذار المورد أو الورديات المستعجلة'
+                  : 'Instant backup supply for kitchen outages, supplier no-shows & urgent shifts'}
+              </div>
+            </div>
+          </div>
+          <ForwardArrow className="w-5 h-5 text-[#FFE875] shrink-0" />
+        </button>
 
         <div className="grid grid-cols-2 gap-3">
           {quickServices.map((srv) => {

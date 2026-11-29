@@ -520,6 +520,75 @@ export interface BasetOfferRedemptionRecord {
   createdAt: string;
 }
 
+export interface ServerActivationCodeRecord {
+  codeId: string;
+  code: string;
+  label: string;
+  assignedRole: 'customer' | 'basit_admin';
+  grantBasitCard: boolean;
+  maxUses: number;
+  usedCount: number;
+  active: boolean;
+  expiresAt: string | null;
+  createdByEmail: string;
+  createdAt: string;
+  updatedAt: string;
+  lastRedeemedAt?: string | null;
+  redeemedByLabels: string[];
+}
+
+export interface ServerClientRequestRecord {
+  id: string;
+  type: 'quotation' | 'join_kitchen';
+  organizationOrKitchenName: string;
+  contactName: string;
+  country: 'EG' | 'QA' | 'OM' | 'GB';
+  dialCode: string;
+  phone: string;
+  email: string;
+  serviceCategory: string;
+  targetKitchen: string;
+  estimatedMealsPerDay: string;
+  notes: string;
+  status: 'جديد' | 'قيد المراجعة' | 'بانتظار اعتماد السعر' | 'تم الاعتماد' | 'مرفوض';
+  reviewNote?: string;
+  tenantId?: string;
+  submittedByUid?: string;
+  submittedByEmail?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ServerClientOfferClaimRecord {
+  claimId: string;
+  tenantId: string;
+  tenantName: string;
+  offerId: string;
+  offerTitle: string;
+  offerKind: 'food_offer' | 'entertainment' | 'custom_package';
+  requestedQtyOrScope: string;
+  notes: string;
+  requestedByUid: string;
+  requestedByName: string;
+  requestedByEmail: string;
+  status: 'pending_review' | 'approved' | 'rejected';
+  ownerNote?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ServerClientAnnouncementRecord {
+  announcementId: string;
+  titleAr: string;
+  titleEn: string;
+  bodyAr: string;
+  bodyEn: string;
+  category: 'offer' | 'menu' | 'contract_update';
+  targetTenantId: string;
+  publishedByEmail: string;
+  createdAt: string;
+}
+
 interface PersistedSecurityState {
   ownerPin: OwnerSecurityRecord | null;
   revokedSubjects: Record<string, RevokedSubjectRecord>;
@@ -536,6 +605,10 @@ interface PersistedSecurityState {
   ownerFinance: OwnerFinanceState;
   basetCards: Record<string, BasetCardActivationRecord>;
   basetOfferRedemptions: BasetOfferRedemptionRecord[];
+  activationCodes: ServerActivationCodeRecord[];
+  clientRequests: ServerClientRequestRecord[];
+  clientOfferClaims: ServerClientOfferClaimRecord[];
+  clientAnnouncements: ServerClientAnnouncementRecord[];
 }
 
 function createInitialSecurityState(): PersistedSecurityState {
@@ -701,6 +774,37 @@ function createInitialSecurityState(): PersistedSecurityState {
     },
     basetCards: {},
     basetOfferRedemptions: [],
+    activationCodes: [],
+    clientRequests: [],
+    clientOfferClaims: [],
+    clientAnnouncements: [
+      {
+        announcementId: 'ANN-BASIT-OFFERS-2026',
+        titleAr: 'إطلاق باقة العروض الغذائية والترفيهية للشركات المتعاقدة (خصم 10% بكارت باسط)',
+        titleEn: 'Launch of Corporate Food & Family Leisure Perks (10% BASIT Card Discount)',
+        bodyAr:
+          'أصبح بإمكان الشركات والجهات المتعاقدة النشطة حجز عروض اللحوم الطازجة وكراتين السلع التموينية وتمور زادي والباقات الترفيهية لجميع العاملين من بوابة العميل النشط مباشرة.',
+        bodyEn:
+          'Active contracted corporate clients can now request fresh meat, Ramadan pantry cartons, Zadi dates, and family leisure packages directly from the Active Client Portal.',
+        category: 'offer',
+        targetTenantId: 'all',
+        publishedByEmail: BOOTSTRAPPED_OWNER_EMAIL,
+        createdAt: '2026-11-20T09:00:00.000Z',
+      },
+      {
+        announcementId: 'ANN-BASIT-KITCHENS-2026',
+        titleAr: 'ربط مباشر مع المطابخ المركزية الثلاثة وإدارة قوائم الموظفين',
+        titleEn: 'Direct Central Kitchens Ordering & Staff Activation Tracking Live',
+        bodyAr:
+          'يمكن لمسؤولي الشركات المتعاقدة إرسال طلبات الإعاشة اليومية إلى المطابخ المعتمدة ومتابعة حالة تفعيل كارت باسط لكل موظف بالاسم والرقم التسلسلي.',
+        bodyEn:
+          'Contracted corporate admins can submit daily catering orders to approved kitchens and track employee BASIT Card activation status by name and serial.',
+        category: 'contract_update',
+        targetTenantId: 'all',
+        publishedByEmail: BOOTSTRAPPED_OWNER_EMAIL,
+        createdAt: '2026-11-25T10:30:00.000Z',
+      },
+    ],
   };
 }
 
@@ -811,6 +915,19 @@ function loadSecurityState(): PersistedSecurityState {
         basetOfferRedemptions: Array.isArray(parsed.basetOfferRedemptions)
           ? parsed.basetOfferRedemptions
           : [],
+        activationCodes: Array.isArray(parsed.activationCodes)
+          ? parsed.activationCodes
+          : [],
+        clientRequests: Array.isArray(parsed.clientRequests)
+          ? parsed.clientRequests
+          : [],
+        clientOfferClaims: Array.isArray(parsed.clientOfferClaims)
+          ? parsed.clientOfferClaims
+          : [],
+        clientAnnouncements:
+          Array.isArray(parsed.clientAnnouncements) && parsed.clientAnnouncements.length > 0
+            ? parsed.clientAnnouncements
+            : base.clientAnnouncements,
       };
     }
   } catch {
@@ -838,10 +955,15 @@ function seedExecutiveGovernanceAccounts(state: PersistedSecurityState): void {
 
     let passwordSalt = existing?.passwordSalt || '';
     let passwordHash = existing?.passwordHash || '';
-    if (!passwordHash && envPw.length >= 8) {
-      passwordSalt = crypto.randomBytes(16).toString('hex');
-      passwordHash = crypto.scryptSync(envPw, passwordSalt, 64).toString('hex');
-      changed = true;
+    if (envPw.length >= 8) {
+      const envAlreadyMatches =
+        Boolean(passwordHash && passwordSalt) &&
+        timingSafeHexEquals(hashOwnerPin(envPw, passwordSalt), passwordHash);
+      if (!envAlreadyMatches) {
+        passwordSalt = crypto.randomBytes(16).toString('hex');
+        passwordHash = crypto.scryptSync(envPw, passwordSalt, 64).toString('hex');
+        changed = true;
+      }
     }
 
     const nextAccount: ServerAccountRecord = {
@@ -967,6 +1089,7 @@ const otpEmailRateStore = new Map<string, number[]>();
 const otpIpRateStore = new Map<string, number[]>();
 const ownerPinFailStore = new Map<string, { count: number; lockedUntilMs: number }>();
 const passwordLoginFailStore = new Map<string, { count: number; lockedUntilMs: number }>();
+const activationCodeFailStore = new Map<string, { count: number; lockedUntilMs: number }>();
 
 interface SandboxIntentRecord {
   txId: string;
@@ -1554,9 +1677,11 @@ export async function createConfiguredApp() {
       res.json({ ok: true, authenticated: false, user: null });
       return;
     }
+    const acct = securityState.accountsByEmail[session.email.toLowerCase()];
     res.json({
       ok: true,
       authenticated: true,
+      hasDirectPassword: Boolean(acct?.passwordHash),
       user: serializePublicSessionUser(session),
     });
   });
@@ -5692,13 +5817,485 @@ export async function createConfiguredApp() {
 
   app.get('/api/owner-finance/status', requireStrictAppOwnerSession, (req: AuthenticatedRequest, res: Response) => {
     const sess = req.authSession!;
+    const ownerAcct = securityState.accountsByEmail[BOOTSTRAPPED_OWNER_EMAIL];
     res.json({
       ok: true,
       ownerEmail: sess.email,
+      ownerUsername: ownerAcct?.username || 'hamza',
+      hasDirectPassword: Boolean(ownerAcct?.passwordHash),
       configuredPin: Boolean(securityState.ownerPin),
       webauthnRegisteredCount: securityState.ownerFinance.webauthnCredentials.length,
       registeredCredentialIds: securityState.ownerFinance.webauthnCredentials.map((c) => c.credentialId),
       owner2faVerified: Boolean(sess.ownerPinVerified),
+    });
+  });
+
+  // ===========================================================================
+  // Owner Direct Email/Password Setup & Activation Codes Control (Owner Only)
+  // ===========================================================================
+  app.post('/api/auth/owner-set-direct-password', requireStrictAppOwnerSession, (req: AuthenticatedRequest, res: Response) => {
+    const sess = req.authSession!;
+    const body = (req.body || {}) as { newPassword?: string };
+    const newPassword = String(body.newPassword || '');
+
+    if (!isStrongPassword(newPassword)) {
+      res.status(400).json({
+        ok: false,
+        code: 'WEAK_PASSWORD',
+        messageAr: 'كلمة المرور المباشرة يجب ألا تقل عن 8 أحرف/أرقام وألا تكون شائعة أو ضعيفة.',
+        messageEn: 'Password must be at least 8 non-trivial characters.',
+      });
+      return;
+    }
+
+    const email = BOOTSTRAPPED_OWNER_EMAIL;
+    const existing = securityState.accountsByEmail[email];
+    const salt = crypto.randomBytes(16).toString('hex');
+    const passwordHash = hashOwnerPin(newPassword, salt);
+    const nowIso = new Date().toISOString();
+
+    const updatedAcct: ServerAccountRecord = {
+      uid: existing?.uid || 'exec_hamza_owner',
+      email,
+      username: existing?.username || 'hamza',
+      usernameAliases: existing?.usernameAliases || ['hamzaelhelaly08', 'owner', 'admin'],
+      employeeCode: existing?.employeeCode || 'GOV-OWNER-01',
+      canApproveHabe: true,
+      phone: existing?.phone || '+201010430347',
+      fullName: existing?.fullName || 'حمزة الهلالي (المالك)',
+      passwordSalt: salt,
+      passwordHash,
+      canonicalRole: 'super_admin',
+      requestedKind: 'client_company',
+      approvalStatus: 'approved',
+      tenantId: existing?.tenantId || '',
+      customPermissions: existing?.customPermissions || [],
+      businessName: existing?.businessName || 'BASIT | H-A-B-E Governance',
+      commercialRegRef: existing?.commercialRegRef || 'GOV-OWNER-01',
+      city: existing?.city || 'القاهرة',
+      countryCode: existing?.countryCode || 'EG',
+      reviewNote: 'حساب مالك المنصة المباشر',
+      createdAt: existing?.createdAt || nowIso,
+      updatedAt: nowIso,
+    };
+
+    securityState.accountsByEmail[email] = updatedAcct;
+    passwordLoginFailStore.delete(email);
+    saveSecurityState(securityState);
+
+    appendAuditEntry({
+      actorUid: sess.uid,
+      actorEmail: sess.email,
+      actorRole: sess.canonicalRole,
+      action: 'ضبط/تحديث كلمة مرور الدخول المباشر للمالك',
+      targetType: 'account',
+      targetId: updatedAcct.uid,
+      severity: 'info',
+      details: 'Owner direct password updated cleanly',
+    });
+
+    res.json({
+      ok: true,
+      hasDirectPassword: true,
+      ownerEmail: email,
+      ownerUsername: updatedAcct.username,
+      messageAr: 'تم حفظ كلمة مرور الدخول المباشر للمالك بنجاح — يمكنك الدخول مباشرة بالبريد الإلكتروني أو اسم المستخدم hamza.',
+      messageEn: 'Owner direct login password updated successfully.',
+    });
+  });
+
+  function generateSafeActivationCodeString(): string {
+    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const pickBlock = (len: number) => {
+      let out = '';
+      for (let i = 0; i < len; i += 1) {
+        out += alphabet[crypto.randomInt(0, alphabet.length)];
+      }
+      return out;
+    };
+    return `BST-${pickBlock(4)}-${pickBlock(4)}`;
+  }
+
+  app.get('/api/owner/activation-codes', requireStrictAppOwnerSession, (_req: AuthenticatedRequest, res: Response) => {
+    res.json({
+      ok: true,
+      codes: securityState.activationCodes,
+    });
+  });
+
+  app.post('/api/owner/activation-codes', requireStrictAppOwnerSession, (req: AuthenticatedRequest, res: Response) => {
+    const sess = req.authSession!;
+    const body = (req.body || {}) as {
+      label?: string;
+      customCode?: string;
+      assignedRole?: 'customer' | 'basit_admin';
+      maxUses?: number;
+      expiresInDays?: number | null;
+      grantBasitCard?: boolean;
+    };
+
+    const label = String(body.label || '').trim().slice(0, 120) || 'عضوية مفعلة برمز باسط';
+    const rawCustom = String(body.customCode || '').trim().toUpperCase();
+    let code = '';
+
+    if (rawCustom) {
+      if (!/^[A-Z0-9_-]{4,32}$/.test(rawCustom)) {
+        res.status(400).json({
+          ok: false,
+          messageAr: 'رمز التفعيل المخصص يجب أن يتكون من 4 إلى 32 حرفاً أو رقماً إنجليزياً فقط (أو اتركه فارغاً للتوليد التلقائي).',
+          messageEn: 'Custom activation code must be 4-32 alphanumeric characters.',
+        });
+        return;
+      }
+      if (securityState.activationCodes.some((c) => c.code === rawCustom)) {
+        res.status(409).json({
+          ok: false,
+          messageAr: 'هذا الرمز موجود بالفعل. اختر رمزاً آخر أو اتركه فارغاً.',
+          messageEn: 'Activation code already exists.',
+        });
+        return;
+      }
+      code = rawCustom;
+    } else {
+      do {
+        code = generateSafeActivationCodeString();
+      } while (securityState.activationCodes.some((c) => c.code === code));
+    }
+
+    const assignedRole = body.assignedRole === 'basit_admin' ? 'basit_admin' : 'customer';
+    const parsedMax = Number(body.maxUses || 1);
+    const maxUses = Number.isFinite(parsedMax) ? Math.min(5000, Math.max(1, Math.floor(parsedMax))) : 1;
+    const expiresDays =
+      typeof body.expiresInDays === 'number' && Number.isFinite(body.expiresInDays) && body.expiresInDays > 0
+        ? Math.min(3650, Math.floor(body.expiresInDays))
+        : null;
+    const nowMs = Date.now();
+    const nowIso = new Date(nowMs).toISOString();
+    const expiresAt = expiresDays ? new Date(nowMs + expiresDays * 24 * 60 * 60 * 1000).toISOString() : null;
+
+    const record: ServerActivationCodeRecord = {
+      codeId: `AC-${nowMs.toString(36).toUpperCase()}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`,
+      code,
+      label,
+      assignedRole,
+      grantBasitCard: body.grantBasitCard !== false,
+      maxUses,
+      usedCount: 0,
+      active: true,
+      expiresAt,
+      createdByEmail: sess.email,
+      createdAt: nowIso,
+      updatedAt: nowIso,
+      lastRedeemedAt: null,
+      redeemedByLabels: [],
+    };
+
+    securityState.activationCodes.unshift(record);
+    if (securityState.activationCodes.length > 500) {
+      securityState.activationCodes = securityState.activationCodes.slice(0, 500);
+    }
+    saveSecurityState(securityState);
+
+    appendAuditEntry({
+      actorUid: sess.uid,
+      actorEmail: sess.email,
+      actorRole: sess.canonicalRole,
+      action: `إنشاء رمز تفعيل جديد (${record.code}) — ${label}`,
+      targetType: 'activation_code',
+      targetId: record.codeId,
+      severity: 'info',
+      details: `Max uses: ${maxUses}, role: ${assignedRole}`,
+    });
+
+    res.status(201).json({
+      ok: true,
+      codeRecord: record,
+      codes: securityState.activationCodes,
+      messageAr: `تم إنشاء رمز التفعيل ${record.code} بنجاح.`,
+    });
+  });
+
+  app.patch('/api/owner/activation-codes/:codeId', requireStrictAppOwnerSession, (req: AuthenticatedRequest, res: Response) => {
+    const sess = req.authSession!;
+    const codeId = String(req.params.codeId || '').trim();
+    const record = securityState.activationCodes.find((c) => c.codeId === codeId);
+    if (!record) {
+      res.status(404).json({ ok: false, messageAr: 'رمز التفعيل غير موجود.' });
+      return;
+    }
+
+    const body = (req.body || {}) as { active?: boolean; label?: string; maxUses?: number };
+    if (typeof body.active === 'boolean') {
+      record.active = body.active;
+    }
+    if (typeof body.label === 'string' && body.label.trim()) {
+      record.label = body.label.trim().slice(0, 120);
+    }
+    if (typeof body.maxUses === 'number' && Number.isFinite(body.maxUses)) {
+      record.maxUses = Math.min(5000, Math.max(record.usedCount || 1, Math.floor(body.maxUses)));
+    }
+    record.updatedAt = new Date().toISOString();
+    saveSecurityState(securityState);
+
+    appendAuditEntry({
+      actorUid: sess.uid,
+      actorEmail: sess.email,
+      actorRole: sess.canonicalRole,
+      action: `${record.active ? 'تفعيل' : 'إيقاف'} رمز التفعيل (${record.code})`,
+      targetType: 'activation_code',
+      targetId: record.codeId,
+      severity: 'info',
+      details: `Active: ${record.active}`,
+    });
+
+    res.json({
+      ok: true,
+      codeRecord: record,
+      codes: securityState.activationCodes,
+    });
+  });
+
+  app.delete('/api/owner/activation-codes/:codeId', requireStrictAppOwnerSession, (req: AuthenticatedRequest, res: Response) => {
+    const sess = req.authSession!;
+    const codeId = String(req.params.codeId || '').trim();
+    const idx = securityState.activationCodes.findIndex((c) => c.codeId === codeId);
+    if (idx < 0) {
+      res.status(404).json({ ok: false, messageAr: 'رمز التفعيل غير موجود.' });
+      return;
+    }
+    const [removed] = securityState.activationCodes.splice(idx, 1);
+    saveSecurityState(securityState);
+
+    appendAuditEntry({
+      actorUid: sess.uid,
+      actorEmail: sess.email,
+      actorRole: sess.canonicalRole,
+      action: `حذف رمز التفعيل (${removed.code})`,
+      targetType: 'activation_code',
+      targetId: removed.codeId,
+      severity: 'warning',
+      details: `Removed label: ${removed.label}`,
+    });
+
+    res.json({
+      ok: true,
+      codes: securityState.activationCodes,
+    });
+  });
+
+  // Public rate-limited activation code redemption (logs user in + activates BASIT Card)
+  app.post('/api/auth/activate-code', (req: Request, res: Response) => {
+    const clientIp = req.ip || 'unknown';
+    const nowMs = Date.now();
+    const failRecord = activationCodeFailStore.get(clientIp) || { count: 0, lockedUntilMs: 0 };
+    if (failRecord.lockedUntilMs > nowMs) {
+      const waitMin = Math.ceil((failRecord.lockedUntilMs - nowMs) / 60000);
+      res.status(429).json({
+        ok: false,
+        code: 'ACTIVATION_RATE_LIMITED',
+        messageAr: `محاولات متعددة غير صحيحة. يرجى الانتظار ${waitMin} دقيقة ثم المحاولة مجدداً.`,
+        messageEn: 'Too many invalid activation code attempts. Try again later.',
+      });
+      return;
+    }
+
+    const body = (req.body || {}) as {
+      code?: string;
+      fullName?: string;
+      phone?: string;
+      email?: string;
+    };
+    const rawCode = String(body.code || '').trim().toUpperCase();
+    const fullNameInput = String(body.fullName || '').trim().slice(0, 120);
+    const phoneInput = normalizePhone(String(body.phone || '').trim().slice(0, 30));
+    const emailInput = String(body.email || '').trim().toLowerCase();
+
+    if (!rawCode || rawCode.length < 4 || rawCode.length > 32) {
+      res.status(400).json({
+        ok: false,
+        messageAr: 'يرجى إدخال رمز تفعيل صحيح.',
+        messageEn: 'Please enter a valid activation code.',
+      });
+      return;
+    }
+
+    const matched = securityState.activationCodes.find((c) => timingSafeTextEquals(c.code, rawCode));
+    if (!matched) {
+      const nextCount = failRecord.count + 1;
+      activationCodeFailStore.set(clientIp, {
+        count: nextCount >= 15 ? 0 : nextCount,
+        lockedUntilMs: nextCount >= 15 ? nowMs + 15 * 60 * 1000 : 0,
+      });
+      res.status(404).json({
+        ok: false,
+        code: 'INVALID_ACTIVATION_CODE',
+        messageAr: 'رمز التفعيل غير صحيح أو غير موجود. تأكد من الرمز مع إدارة المنصة.',
+        messageEn: 'Invalid activation code.',
+      });
+      return;
+    }
+
+    if (!matched.active) {
+      res.status(403).json({
+        ok: false,
+        code: 'ACTIVATION_CODE_DISABLED',
+        messageAr: 'تم إيقاف هذا الرمز من قبل مالك المنصة.',
+        messageEn: 'This activation code has been disabled.',
+      });
+      return;
+    }
+
+    if (matched.expiresAt && nowMs > Date.parse(matched.expiresAt)) {
+      res.status(410).json({
+        ok: false,
+        code: 'ACTIVATION_CODE_EXPIRED',
+        messageAr: 'انتهت صلاحية رمز التفعيل. اطلب رمزاً جديداً من الإدارة.',
+        messageEn: 'Activation code has expired.',
+      });
+      return;
+    }
+
+    if (matched.usedCount >= matched.maxUses) {
+      res.status(409).json({
+        ok: false,
+        code: 'ACTIVATION_CODE_EXHAUSTED',
+        messageAr: 'تم استخدام هذا الرمز للحد الأقصى المسموح به بالفعل.',
+        messageEn: 'Activation code maximum uses reached.',
+      });
+      return;
+    }
+
+    activationCodeFailStore.delete(clientIp);
+
+    const effectiveName = fullNameInput.length >= 2 ? fullNameInput : matched.label;
+    const nowIso = new Date(nowMs).toISOString();
+    const useIndex = matched.usedCount + 1;
+    const validEmailInput = emailInput && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput) ? emailInput : '';
+    const memberEmail =
+      validEmailInput ||
+      `member_${matched.codeId.toLowerCase().replace(/[^a-z0-9]/g, '')}_${useIndex}@member.basit.local`;
+
+    if (isSubjectRevoked(memberEmail)) {
+      res.status(403).json({
+        ok: false,
+        code: 'ACCOUNT_REVOKED',
+        messageAr: 'تم حظر هذا الحساب من الدخول.',
+        messageEn: 'Account access revoked.',
+      });
+      return;
+    }
+
+    const canonicalRole: CanonicalRole =
+      matched.assignedRole === 'basit_admin' ? 'platform_admin' : 'customer';
+    const existingAcct = securityState.accountsByEmail[memberEmail];
+    const uid =
+      existingAcct?.uid ||
+      `act_${crypto.createHash('sha256').update(`${matched.codeId}:${useIndex}:${memberEmail}`).digest('hex').slice(0, 20)}`;
+
+    const memberAcct: ServerAccountRecord = {
+      uid,
+      email: memberEmail,
+      username: existingAcct?.username || `basit_${uid.slice(4, 10)}`,
+      usernameAliases: existingAcct?.usernameAliases || [],
+      employeeCode: matched.code,
+      canApproveHabe: existingAcct?.canApproveHabe || false,
+      phone: phoneInput || existingAcct?.phone || '',
+      fullName: effectiveName,
+      passwordSalt: existingAcct?.passwordSalt || '',
+      passwordHash: existingAcct?.passwordHash || '',
+      canonicalRole: existingAcct?.canonicalRole === 'super_admin' ? 'super_admin' : canonicalRole,
+      requestedKind: 'customer',
+      approvalStatus: 'approved',
+      tenantId: existingAcct?.tenantId || '',
+      customPermissions: existingAcct?.customPermissions || [],
+      businessName: matched.label,
+      commercialRegRef: matched.code,
+      city: existingAcct?.city || 'القاهرة',
+      countryCode: existingAcct?.countryCode || 'EG',
+      reviewNote: `مفعّل برمز التفعيل ${matched.code}`,
+      createdAt: existingAcct?.createdAt || nowIso,
+      updatedAt: nowIso,
+    };
+
+    securityState.accountsByEmail[memberEmail] = memberAcct;
+    matched.usedCount = useIndex;
+    matched.lastRedeemedAt = nowIso;
+    matched.updatedAt = nowIso;
+    matched.redeemedByLabels = [`${effectiveName}${phoneInput ? ` (${phoneInput})` : ''}`, ...matched.redeemedByLabels].slice(0, 50);
+
+    const token = crypto.randomBytes(32).toString('base64url');
+    const session: ServerSessionRecord = {
+      sessionId: token,
+      email: memberAcct.email,
+      uid: memberAcct.uid,
+      username: memberAcct.username,
+      employeeCode: matched.code,
+      canApproveHabe: isHabeApproverAccount(memberAcct.email, memberAcct),
+      fullName: memberAcct.fullName,
+      authKind: 'password',
+      role: resolveCanonicalToLegacyServerRole(memberAcct.canonicalRole),
+      canonicalRole: memberAcct.canonicalRole,
+      tenantId: memberAcct.tenantId,
+      tenantName: matched.label,
+      contractedKitchenIds: [],
+      customPermissions: memberAcct.customPermissions,
+      approvalStatus: 'approved',
+      ownerPinVerified: false,
+      createdAtMs: nowMs,
+      expiresAtMs: nowMs + SESSION_TTL_MS,
+    };
+    sessionStore.set(token, session);
+    setSessionCookie(req, res, token);
+
+    let issuedCard: BasetCardActivationRecord | null = null;
+    if (matched.grantBasitCard) {
+      const subjectKey = `auth:${memberAcct.uid.toLowerCase()}`;
+      const existingCard = securityState.basetCards[subjectKey];
+      const cardNumber =
+        existingCard?.cardNumber ||
+        `BASET-FAM-${crypto.randomInt(1000, 9999)}-${crypto.randomInt(1000, 9999)}`;
+      const cardId = existingCard?.cardId || `BC-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+      issuedCard = {
+        cardId,
+        subjectKey,
+        cardNumber,
+        holderName: effectiveName,
+        phone: phoneInput || '01000000000',
+        entityName: matched.label || 'عضوية مفعلة برمز باسط',
+        employeeCode: matched.code,
+        tier: 'family_benefits',
+        discountPct: 10,
+        status: 'active',
+        qrPayload: `BASET:FAM:${cardNumber}:10PCT:VERIFIED`,
+        activatedAt: existingCard?.status === 'active' ? existingCard.activatedAt : nowIso,
+        updatedAt: nowIso,
+      };
+      securityState.basetCards[subjectKey] = issuedCard;
+    }
+
+    saveSecurityState(securityState);
+
+    appendAuditEntry({
+      actorUid: memberAcct.uid,
+      actorEmail: memberAcct.email,
+      actorRole: memberAcct.canonicalRole,
+      action: `تفعيل حساب جديد عبر رمز التفعيل (${matched.code})`,
+      targetType: 'activation_code',
+      targetId: matched.codeId,
+      severity: 'info',
+      details: `Member: ${effectiveName}, use ${matched.usedCount}/${matched.maxUses}`,
+    });
+
+    res.json({
+      ok: true,
+      user: {
+        ...serializePublicSessionUser(session),
+        verifiedAt: new Date(nowMs).toISOString(),
+      },
+      activated: Boolean(issuedCard),
+      card: issuedCard,
+      messageAr: `تم تفعيل حسابك (${effectiveName}) وكارت باسط بنجاح بخصم 10% معتمد.`,
+      messageEn: 'Account and BASIT Card activated cleanly.',
     });
   });
 
@@ -7965,6 +8562,7 @@ export async function createConfiguredApp() {
       phone?: string;
       entityName?: string;
       employeeCode?: string;
+      activationCode?: string;
       acceptedTerms?: boolean;
     };
 
@@ -7972,7 +8570,10 @@ export async function createConfiguredApp() {
     const rawPhone = String(body.phone || '').trim().slice(0, 30);
     const phoneDigits = rawPhone.replace(/[^\d+]/g, '');
     const entityName = String(body.entityName || '').trim().slice(0, 140) || 'عضوية باسط العائلية';
-    const employeeCode = String(body.employeeCode || '').trim().slice(0, 48);
+    const submittedCode = String(body.activationCode || body.employeeCode || '')
+      .trim()
+      .toUpperCase()
+      .slice(0, 48);
 
     if (holderName.length < 3) {
       res.status(400).json({
@@ -7996,6 +8597,15 @@ export async function createConfiguredApp() {
       return;
     }
 
+    const { session, revoked } = await resolveSessionOrFirebaseBearer(req);
+    const isStrictOwnerCaller = Boolean(
+      !revoked &&
+        session &&
+        (session.email.toLowerCase() === BOOTSTRAPPED_OWNER_EMAIL ||
+          session.canonicalRole === 'super_admin' ||
+          session.role === 'owner')
+    );
+
     const resolved = await resolveBasetCardSubject(req);
     let subjectKey = resolved.subjectKey;
     let issuedToken: string | null = null;
@@ -8011,13 +8621,67 @@ export async function createConfiguredApp() {
       setBasetCardCookie(req, res, issuedToken);
     }
 
-    const nowIso = new Date().toISOString();
+    const nowMs = Date.now();
+    const nowIso = new Date(nowMs).toISOString();
     const existing = securityState.basetCards[subjectKey];
+
+    // Strict Owner Authority Check: Only Strict Owner OR holder of an active Owner-issued activation code can activate a card
+    let matchedActivationCode: ServerActivationCodeRecord | null = null;
+    if (!isStrictOwnerCaller && existing?.status !== 'active') {
+      const sessionCode = String(!revoked && session?.employeeCode ? session.employeeCode : '')
+        .trim()
+        .toUpperCase();
+      const candidateCode = submittedCode || sessionCode;
+
+      if (!candidateCode) {
+        res.status(403).json({
+          ok: false,
+          messageAr: 'صلاحية تفعيل كارت باسط تتم حصراً عبر المالك أو برمز التفعيل الصادر من المالك.',
+        });
+        return;
+      }
+
+      const found = securityState.activationCodes.find((c) => c.code === candidateCode) || null;
+      if (!found || !found.active || !found.grantBasitCard) {
+        res.status(403).json({
+          ok: false,
+          messageAr: 'رمز التفعيل غير صالح أو موقوف من المالك. تواصل مع المالك للحصول على رمز تفعيل معتمد.',
+        });
+        return;
+      }
+      if (found.expiresAt && new Date(found.expiresAt).getTime() < nowMs) {
+        res.status(403).json({
+          ok: false,
+          messageAr: 'انتهت صلاحية رمز التفعيل. يرجى طلب رمز جديد من المالك.',
+        });
+        return;
+      }
+      // If submitted directly (not already logged in via this exact code), enforce maxUses check
+      if (submittedCode && found.code !== sessionCode && found.usedCount >= found.maxUses) {
+        res.status(403).json({
+          ok: false,
+          messageAr: 'تم استنفاد الحد الأقصى لاستخدام رمز التفعيل. يرجى طلب رمز جديد من المالك.',
+        });
+        return;
+      }
+      matchedActivationCode = found;
+    }
+
     const cardSerialBlockA = crypto.randomInt(1000, 9999);
     const cardSerialBlockB = crypto.randomInt(1000, 9999);
     const cardNumber = existing?.cardNumber || `BASET-FAM-${cardSerialBlockA}-${cardSerialBlockB}`;
     const cardId = existing?.cardId || `BC-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
     const qrPayload = `BASET:FAM:${cardNumber}:10PCT:VERIFIED`;
+
+    if (matchedActivationCode && submittedCode && matchedActivationCode.code !== (session?.employeeCode || '').toUpperCase()) {
+      matchedActivationCode.usedCount += 1;
+      matchedActivationCode.lastRedeemedAt = nowIso;
+      matchedActivationCode.updatedAt = nowIso;
+      matchedActivationCode.redeemedByLabels = [
+        `${holderName} (${phoneDigits})`,
+        ...matchedActivationCode.redeemedByLabels,
+      ].slice(0, 50);
+    }
 
     const card: BasetCardActivationRecord = {
       cardId,
@@ -8025,8 +8689,8 @@ export async function createConfiguredApp() {
       cardNumber,
       holderName,
       phone: phoneDigits,
-      entityName,
-      employeeCode,
+      entityName: matchedActivationCode?.label || entityName,
+      employeeCode: submittedCode || existing?.employeeCode || (isStrictOwnerCaller ? 'OWNER-APPROVED' : ''),
       tier: 'family_benefits',
       discountPct: 10,
       status: 'active',
@@ -8049,7 +8713,7 @@ export async function createConfiguredApp() {
       card,
       cardToken: issuedToken,
       redemptions,
-      messageAr: 'تم تفعيل كارت باسط العائلي بنجاح — خصم 10% مفعّل الآن على عروض الطعام والترفيه.',
+      messageAr: 'تم تفعيل كارت باسط العائلي باعتماد المالك بنجاح — خصم 10% مفعّل الآن.',
     });
   });
 
@@ -8130,6 +8794,789 @@ export async function createConfiguredApp() {
     res.json({ ok: true, activated: false, status: 'inactive' });
   });
 
+  // ============================================================================
+  // CLIENT ONBOARDING, CONTRACT REVIEW TRACKING & ACTIVE CONTRACTED PORTAL APIs
+  // ============================================================================
+
+  function normalizeClientPhone(raw: string): string {
+    return String(raw || '').replace(/\D/g, '').replace(/^0+/, '');
+  }
+
+  function resolveEffectiveCallerAccount(session: ServerSessionRecord | null) {
+    if (!session) return null;
+    const acct = securityState.accountsByEmail[session.email.toLowerCase()];
+    const isGovernance =
+      session.email.toLowerCase() === BOOTSTRAPPED_OWNER_EMAIL ||
+      session.canonicalRole === 'super_admin' ||
+      session.canonicalRole === 'platform_admin' ||
+      acct?.canonicalRole === 'super_admin' ||
+      acct?.canonicalRole === 'platform_admin';
+    return {
+      session,
+      account: acct || null,
+      canonicalRole: acct?.canonicalRole || session.canonicalRole,
+      approvalStatus: acct?.approvalStatus || session.approvalStatus,
+      tenantId: acct?.tenantId || session.tenantId || '',
+      isGovernance,
+    };
+  }
+
+  // 1) Submit new Client Join / Quotation / Kitchen Application (persisted on server)
+  app.post('/api/client-requests', async (req: Request, res: Response) => {
+    const body = (req.body || {}) as {
+      id?: string;
+      type?: 'quotation' | 'join_kitchen';
+      organizationOrKitchenName?: string;
+      contactName?: string;
+      country?: 'EG' | 'QA' | 'OM' | 'GB';
+      dialCode?: string;
+      phone?: string;
+      email?: string;
+      serviceCategory?: string;
+      targetKitchen?: string;
+      estimatedMealsPerDay?: string;
+      notes?: string;
+    };
+
+    const orgName = String(body.organizationOrKitchenName || '').trim().slice(0, 140);
+    const contactName = String(body.contactName || '').trim().slice(0, 120);
+    const phone = String(body.phone || '').trim().slice(0, 30);
+    if (orgName.length < 2 || contactName.length < 2 || normalizeClientPhone(phone).length < 6) {
+      res.status(400).json({
+        ok: false,
+        messageAr: 'يرجى إدخال اسم الجهة والمسؤول ورقم هاتف صحيح.',
+        messageEn: 'Organization name, contact person, and valid phone required.',
+      });
+      return;
+    }
+
+    const { session, revoked } = await resolveSessionOrFirebaseBearer(req);
+    const activeSession = !revoked ? session : null;
+    const reqType = body.type === 'join_kitchen' ? 'join_kitchen' : 'quotation';
+    const rawCountry = body.country;
+    const country: 'EG' | 'QA' | 'OM' | 'GB' =
+      rawCountry === 'QA' || rawCountry === 'OM' || rawCountry === 'GB' ? rawCountry : 'EG';
+
+    const providedId = String(body.id || '').trim().toUpperCase();
+    const isEmergencyReq =
+      providedId.startsWith('EMG-') ||
+      String(body.serviceCategory || '').includes('طوارئ') ||
+      String(body.notes || '').includes('طوارئ');
+    const safeId =
+      /^(QT|TST|KTC|EMG)-2026-[A-Z0-9]{4,8}$/.test(providedId) &&
+      !securityState.clientRequests.some((r) => r.id === providedId)
+        ? providedId
+        : `${reqType === 'join_kitchen' ? 'KTC' : isEmergencyReq ? 'EMG' : 'QT'}-2026-${crypto.randomInt(1000, 9999)}`;
+
+    const nowIso = new Date().toISOString();
+    const record: ServerClientRequestRecord = {
+      id: safeId,
+      type: reqType,
+      organizationOrKitchenName: orgName,
+      contactName,
+      country,
+      dialCode: String(body.dialCode || '+20').trim().slice(0, 8),
+      phone,
+      email: String(body.email || activeSession?.email || '').trim().toLowerCase().slice(0, 120),
+      serviceCategory: String(body.serviceCategory || 'إعاشة شركات ومصانع').trim().slice(0, 120),
+      targetKitchen: String(body.targetKitchen || 'تحديد تلقائي حسب النطاق').trim().slice(0, 120),
+      estimatedMealsPerDay: String(body.estimatedMealsPerDay || '').trim().slice(0, 60),
+      notes: String(body.notes || '').trim().slice(0, 600),
+      status: 'جديد',
+      reviewNote: isEmergencyReq
+        ? 'بلاغ طوارئ إعاشة مستعجل — جارٍ التوجيه الفوري لأقرب مطبخ مركزي معتمد بالجمهورية.'
+        : 'تم استلام الطلب بنجاح وجارٍ الجدولة للمراجعة الإدارية.',
+      tenantId: activeSession?.tenantId || undefined,
+      submittedByUid: activeSession?.uid || undefined,
+      submittedByEmail: activeSession?.email?.toLowerCase() || undefined,
+      createdAt: nowIso.replace('T', ' ').slice(0, 16),
+      updatedAt: nowIso,
+    };
+
+    securityState.clientRequests.unshift(record);
+    saveSecurityState(securityState);
+
+    appendAuditEntry({
+      actorUid: activeSession?.uid || 'public_applicant',
+      actorEmail: activeSession?.email || record.email || record.phone,
+      actorRole: activeSession?.canonicalRole || 'customer',
+      action:
+        reqType === 'join_kitchen'
+          ? 'طلب انضمام مطبخ/مورد جديد'
+          : isEmergencyReq
+            ? 'طلب وجبات طوارئ مستعجل للشركات (جميع المحافظات)'
+            : 'طلب انضمام عميل / عرض سعر جديد',
+      targetType: 'client_request',
+      targetId: record.id,
+      severity: isEmergencyReq ? 'warning' : 'info',
+      details: `${record.organizationOrKitchenName} (${record.contactName})`,
+    });
+
+    res.status(201).json({
+      ok: true,
+      request: record,
+      messageAr: isEmergencyReq
+        ? `تم تسجيل طلب الطوارئ برقم ${record.id} وتوجيهه للتنفيذ الفوري.`
+        : `تم حفظ طلبك بنجاح برقم متابعة ${record.id}.`,
+    });
+  });
+
+  // 2) Authenticated user's own requests (or Owner seeing all)
+  app.get('/api/client-requests', async (req: Request, res: Response) => {
+    const { session, revoked } = await resolveSessionOrFirebaseBearer(req);
+    if (revoked || !session) {
+      res.json({ ok: true, requests: [] });
+      return;
+    }
+    const caller = resolveEffectiveCallerAccount(session);
+    if (caller?.isGovernance) {
+      res.json({ ok: true, requests: securityState.clientRequests });
+      return;
+    }
+    const emailLower = session.email.toLowerCase();
+    const mine = securityState.clientRequests.filter(
+      (r) =>
+        r.submittedByUid === session.uid ||
+        r.submittedByEmail === emailLower ||
+        (emailLower && r.email.toLowerCase() === emailLower)
+    );
+    res.json({ ok: true, requests: mine });
+  });
+
+  // 3) Pending Contract Review Tracking Lookup (strictly sanitized — never exposes unrequested records)
+  app.get('/api/client-requests/track', async (req: Request, res: Response) => {
+    const rawQuery = String(req.query.query || '').trim();
+    const cleanCode = rawQuery.toUpperCase();
+    const cleanPhone = normalizeClientPhone(rawQuery);
+    const cleanEmail = rawQuery.toLowerCase();
+
+    const { session, revoked } = await resolveSessionOrFirebaseBearer(req);
+    const activeSession = !revoked ? session : null;
+    const caller = resolveEffectiveCallerAccount(activeSession);
+
+    const matchedRequests = new Map<string, ServerClientRequestRecord>();
+
+    if (activeSession) {
+      const emailLower = activeSession.email.toLowerCase();
+      for (const r of securityState.clientRequests) {
+        if (
+          r.submittedByUid === activeSession.uid ||
+          r.submittedByEmail === emailLower ||
+          (emailLower && r.email.toLowerCase() === emailLower)
+        ) {
+          matchedRequests.set(r.id, r);
+        }
+      }
+    }
+
+    if (rawQuery.length >= 4) {
+      for (const r of securityState.clientRequests) {
+        const matchCode = r.id.toUpperCase() === cleanCode;
+        const matchEmail = cleanEmail.includes('@') && r.email.toLowerCase() === cleanEmail;
+        const matchPhone =
+          cleanPhone.length >= 6 &&
+          (normalizeClientPhone(r.phone) === cleanPhone ||
+            normalizeClientPhone(`${r.dialCode}${r.phone}`) === cleanPhone);
+        if (matchCode || matchEmail || matchPhone) {
+          matchedRequests.set(r.id, r);
+        }
+      }
+    }
+
+    const entityApplications: Array<{
+      applicationId: string;
+      entityName: string;
+      requestedKind: string;
+      approvalStatus: string;
+      reviewNote: string;
+      createdAt: string;
+      updatedAt: string;
+    }> = [];
+
+    if (caller?.account && (caller.account.requestedKind === 'client_company' || caller.account.requestedKind === 'central_kitchen')) {
+      entityApplications.push({
+        applicationId: caller.account.uid,
+        entityName: caller.account.businessName || caller.account.fullName,
+        requestedKind: caller.account.requestedKind,
+        approvalStatus: caller.account.approvalStatus,
+        reviewNote:
+          caller.account.reviewNote ||
+          (caller.account.approvalStatus === 'pending_review'
+            ? 'طلب تفعيل حساب الشركة قيد المراجعة لدى إدارة المنصة.'
+            : 'تمت مراجعة الطلب.'),
+        createdAt: caller.account.createdAt,
+        updatedAt: caller.account.updatedAt,
+      });
+    } else if (rawQuery.length >= 6) {
+      for (const acct of Object.values(securityState.accountsByEmail)) {
+        if (acct.requestedKind !== 'client_company' && acct.requestedKind !== 'central_kitchen') continue;
+        const matchEmail = cleanEmail.includes('@') && acct.email.toLowerCase() === cleanEmail;
+        const matchPhone = cleanPhone.length >= 6 && normalizeClientPhone(acct.phone) === cleanPhone;
+        if (matchEmail || matchPhone) {
+          entityApplications.push({
+            applicationId: acct.uid,
+            entityName: acct.businessName || acct.fullName,
+            requestedKind: acct.requestedKind,
+            approvalStatus: acct.approvalStatus,
+            reviewNote:
+              acct.reviewNote ||
+              (acct.approvalStatus === 'pending_review'
+                ? 'طلب تفعيل حساب الشركة قيد المراجعة لدى إدارة المنصة.'
+                : 'تمت مراجعة الطلب.'),
+            createdAt: acct.createdAt,
+            updatedAt: acct.updatedAt,
+          });
+        }
+      }
+    }
+
+    const sanitizedResults = Array.from(matchedRequests.values()).map((r) => ({
+      id: r.id,
+      type: r.type,
+      organizationOrKitchenName: r.organizationOrKitchenName,
+      contactName: r.contactName,
+      serviceCategory: r.serviceCategory,
+      targetKitchen: r.targetKitchen,
+      estimatedMealsPerDay: r.estimatedMealsPerDay,
+      status: r.status,
+      reviewNote: r.reviewNote || '',
+      createdAt: r.createdAt,
+      updatedAt: r.updatedAt,
+    }));
+
+    res.json({
+      ok: true,
+      requests: sanitizedResults,
+      entityApplications,
+    });
+  });
+
+  // 4) Owner / Platform Admin management of Client Requests & Offer Claims
+  app.get('/api/owner/client-requests', async (req: Request, res: Response) => {
+    const { session, revoked } = await resolveSessionOrFirebaseBearer(req);
+    const caller = !revoked ? resolveEffectiveCallerAccount(session) : null;
+    if (!caller || !caller.isGovernance) {
+      res.status(403).json({ ok: false, messageAr: 'صلاحية مالك المنصة مطلوبة.', messageEn: 'Owner access required.' });
+      return;
+    }
+    res.json({
+      ok: true,
+      requests: securityState.clientRequests,
+      offerClaims: securityState.clientOfferClaims,
+      announcements: securityState.clientAnnouncements,
+    });
+  });
+
+  app.patch('/api/owner/client-requests/:id/status', async (req: Request, res: Response) => {
+    const { session, revoked } = await resolveSessionOrFirebaseBearer(req);
+    const caller = !revoked ? resolveEffectiveCallerAccount(session) : null;
+    if (!caller || !caller.isGovernance) {
+      res.status(403).json({ ok: false, messageAr: 'صلاحية مالك المنصة مطلوبة.', messageEn: 'Owner access required.' });
+      return;
+    }
+
+    const requestId = String(req.params.id || '').trim();
+    const idx = securityState.clientRequests.findIndex((r) => r.id === requestId);
+    if (idx < 0) {
+      res.status(404).json({ ok: false, messageAr: 'الطلب غير موجود.', messageEn: 'Request not found.' });
+      return;
+    }
+
+    const body = (req.body || {}) as {
+      status?: ServerClientRequestRecord['status'];
+      reviewNote?: string;
+    };
+    const allowedStatuses: ServerClientRequestRecord['status'][] = [
+      'جديد',
+      'قيد المراجعة',
+      'بانتظار اعتماد السعر',
+      'تم الاعتماد',
+      'مرفوض',
+    ];
+    const nextStatus =
+      body.status && allowedStatuses.includes(body.status)
+        ? body.status
+        : securityState.clientRequests[idx].status;
+
+    const nowIso = new Date().toISOString();
+    securityState.clientRequests[idx] = {
+      ...securityState.clientRequests[idx],
+      status: nextStatus,
+      reviewNote:
+        typeof body.reviewNote === 'string' && body.reviewNote.trim().length > 0
+          ? body.reviewNote.trim().slice(0, 300)
+          : securityState.clientRequests[idx].reviewNote,
+      updatedAt: nowIso,
+    };
+
+    // If approved and caller supplied an applicant email with a pending account, auto-link status cleanly
+    const targetEmail = securityState.clientRequests[idx].email.toLowerCase();
+    if (nextStatus === 'تم الاعتماد' && targetEmail && securityState.accountsByEmail[targetEmail]) {
+      const acct = securityState.accountsByEmail[targetEmail];
+      if (acct.approvalStatus === 'pending_review') {
+        acct.approvalStatus = 'approved';
+        acct.reviewNote =
+          securityState.clientRequests[idx].reviewNote ||
+          'تم الاعتماد وتفعيل المنشأة.';
+        acct.updatedAt = nowIso;
+        securityState.accountsByEmail[targetEmail] = acct;
+      }
+    }
+
+    saveSecurityState(securityState);
+    appendAuditEntry({
+      actorUid: caller.session.uid,
+      actorEmail: caller.session.email,
+      actorRole: caller.canonicalRole,
+      action: `تحديث حالة طلب العميل ${requestId} إلى ${nextStatus}`,
+      targetType: 'client_request',
+      targetId: requestId,
+      severity: 'info',
+      details: securityState.clientRequests[idx].reviewNote || nextStatus,
+    });
+
+    res.json({
+      ok: true,
+      request: securityState.clientRequests[idx],
+      messageAr: `تم تحديث حالة الطلب ${requestId} إلى (${nextStatus}).`,
+    });
+  });
+
+  app.patch('/api/owner/client-offer-claims/:claimId', async (req: Request, res: Response) => {
+    const { session, revoked } = await resolveSessionOrFirebaseBearer(req);
+    const caller = !revoked ? resolveEffectiveCallerAccount(session) : null;
+    if (!caller || !caller.isGovernance) {
+      res.status(403).json({ ok: false, messageAr: 'صلاحية مالك المنصة مطلوبة.', messageEn: 'Owner access required.' });
+      return;
+    }
+
+    const claimId = String(req.params.claimId || '').trim();
+    const idx = securityState.clientOfferClaims.findIndex((c) => c.claimId === claimId);
+    if (idx < 0) {
+      res.status(404).json({ ok: false, messageAr: 'طلب العرض غير موجود.', messageEn: 'Offer claim not found.' });
+      return;
+    }
+    const body = (req.body || {}) as { status?: 'approved' | 'rejected'; ownerNote?: string };
+    const nextStatus = body.status === 'rejected' ? 'rejected' : 'approved';
+    const nowIso = new Date().toISOString();
+
+    securityState.clientOfferClaims[idx] = {
+      ...securityState.clientOfferClaims[idx],
+      status: nextStatus,
+      ownerNote: String(body.ownerNote || (nextStatus === 'approved' ? 'تم اعتماد العرض للمنشأة' : 'تعذر اعتماد العرض')).slice(0, 240),
+      updatedAt: nowIso,
+    };
+    saveSecurityState(securityState);
+
+    res.json({
+      ok: true,
+      claim: securityState.clientOfferClaims[idx],
+      messageAr: nextStatus === 'approved' ? 'تم اعتماد طلب العرض للشركة.' : 'تم رفض طلب العرض.',
+    });
+  });
+
+  app.post('/api/owner/client-announcements', async (req: Request, res: Response) => {
+    const { session, revoked } = await resolveSessionOrFirebaseBearer(req);
+    const caller = !revoked ? resolveEffectiveCallerAccount(session) : null;
+    if (!caller || !caller.isGovernance) {
+      res.status(403).json({ ok: false, messageAr: 'صلاحية مالك المنصة مطلوبة.', messageEn: 'Owner access required.' });
+      return;
+    }
+
+    const body = (req.body || {}) as {
+      titleAr?: string;
+      titleEn?: string;
+      bodyAr?: string;
+      bodyEn?: string;
+      category?: 'offer' | 'menu' | 'contract_update';
+      targetTenantId?: string;
+    };
+    const titleAr = String(body.titleAr || '').trim().slice(0, 160);
+    const bodyAr = String(body.bodyAr || '').trim().slice(0, 600);
+    if (titleAr.length < 3 || bodyAr.length < 5) {
+      res.status(400).json({ ok: false, messageAr: 'يرجى إدخال عنوان ومحتوى التحديث.' });
+      return;
+    }
+
+    const announcement: ServerClientAnnouncementRecord = {
+      announcementId: `ANN-${Date.now().toString(36).toUpperCase()}`,
+      titleAr,
+      titleEn: String(body.titleEn || titleAr).trim().slice(0, 160),
+      bodyAr,
+      bodyEn: String(body.bodyEn || bodyAr).trim().slice(0, 600),
+      category:
+        body.category === 'menu' || body.category === 'contract_update' ? body.category : 'offer',
+      targetTenantId: String(body.targetTenantId || 'all').trim() || 'all',
+      publishedByEmail: caller.session.email,
+      createdAt: new Date().toISOString(),
+    };
+    securityState.clientAnnouncements.unshift(announcement);
+    saveSecurityState(securityState);
+
+    res.status(201).json({ ok: true, announcement, messageAr: 'تم نشر التحديث في بوابة العملاء النشطين.' });
+  });
+
+  // 5) Active Contracted Client Portal Overview & Offer Claims
+  app.get('/api/client-portal/overview', async (req: Request, res: Response) => {
+    const { session, revoked } = await resolveSessionOrFirebaseBearer(req);
+    if (revoked) {
+      res.status(401).json({ ok: false, code: 'SESSION_REVOKED', messageAr: 'تم سحب صلاحية الجلسة.' });
+      return;
+    }
+    if (!session) {
+      res.status(401).json({
+        ok: false,
+        code: 'AUTH_REQUIRED',
+        messageAr: 'يرجى تسجيل الدخول بحساب العميل المتعاقد النشط أو رمز التفعيل.',
+        messageEn: 'Authentication required for Active Client Portal.',
+      });
+      return;
+    }
+
+    const caller = resolveEffectiveCallerAccount(session)!;
+    const requestedTenantId = String(req.query.tenantId || '').trim();
+
+    if (!caller.isGovernance && requestedTenantId && requestedTenantId !== caller.tenantId) {
+      appendAuditEntry({
+        actorUid: session.uid,
+        actorEmail: session.email,
+        actorRole: caller.canonicalRole,
+        action: 'محاولة الوصول لبوابة عميل متعاقد آخر',
+        targetType: 'tenant_isolation',
+        targetId: requestedTenantId,
+        severity: 'security_alert',
+        details: `Blocked ${session.email} (${caller.tenantId || 'none'}) from ${requestedTenantId}`,
+      });
+      res.status(403).json({
+        ok: false,
+        code: 'TENANT_ISOLATION_VIOLATION',
+        messageAr: 'ممنوع: عزل البيانات يمنع الاطلاع على حساب شركة أخرى.',
+      });
+      return;
+    }
+
+    const availableClientTenants = Object.values(securityState.tenantsById).filter(
+      (t) => t.kind === 'client_company' && t.status === 'active'
+    );
+
+    const resolvedTenantId = caller.isGovernance
+      ? requestedTenantId || caller.tenantId || availableClientTenants[0]?.tenantId || ''
+      : caller.tenantId;
+
+    const tenant = resolvedTenantId ? securityState.tenantsById[resolvedTenantId] : undefined;
+
+    if (!caller.isGovernance) {
+      if (caller.approvalStatus !== 'approved' || !tenant || tenant.status !== 'active' || tenant.kind !== 'client_company') {
+        res.status(403).json({
+          ok: false,
+          code: 'CONTRACT_NOT_ACTIVE',
+          approvalStatus: caller.approvalStatus,
+          canonicalRole: caller.canonicalRole,
+          messageAr:
+            caller.approvalStatus === 'pending_review'
+              ? 'حساب جهتك ما زال قيد المراجعة الإدارية. يمكنك متابعة التعاقد من تبويب (تعاقد قيد المراجعة).'
+              : 'هذه البوابة مخصصة للعملاء المتعاقدين النشطين فقط. سجّل الدخول بحساب شركة معتمدة أو انضم كعميل.',
+        });
+        return;
+      }
+    }
+
+    if (!tenant) {
+      res.status(404).json({
+        ok: false,
+        code: 'NO_CLIENT_TENANT',
+        messageAr: 'لا توجد منشأة متعاقدة نشطة مرتبطة حالياً.',
+      });
+      return;
+    }
+
+    const members = Object.values(securityState.accountsByEmail)
+      .filter((a) => a.tenantId === tenant.tenantId)
+      .map(({ passwordHash: _ph, passwordSalt: _ps, ...safe }) => safe);
+
+    const invitations = Object.values(securityState.invitationsById)
+      .filter((inv) => inv.tenantId === tenant.tenantId)
+      .map(({ inviteTokenHash: _th, ...safe }) => safe);
+
+    const orders = Object.values(securityState.tenantOrdersById)
+      .filter((ord) => ord.clientTenantId === tenant.tenantId)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
+    const contractedKitchens = tenant.contractedKitchenIds
+      .map((kid) => securityState.tenantsById[kid])
+      .filter((k): k is ServerTenantRecord => Boolean(k));
+
+    const offerClaims = securityState.clientOfferClaims
+      .filter((c) => c.tenantId === tenant.tenantId)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
+    // Build honest real Names & BASIT Card Activation Roster
+    const allCards = Object.values(securityState.basetCards);
+    const findMatchedCard = (opts: { uid?: string; email?: string; code?: string; phone?: string; name?: string }) => {
+      const uid = opts.uid || '';
+      const emailLower = (opts.email || '').toLowerCase();
+      const codeUpper = (opts.code || '').trim().toUpperCase();
+      const phoneNorm = normalizeClientPhone(opts.phone || '');
+
+      return (
+        allCards.find((card) => {
+          if (uid && (card.subjectKey === `acct:${uid}` || card.subjectKey === `uid:${uid}` || card.subjectKey === uid)) {
+            return true;
+          }
+          if (emailLower && card.subjectKey.toLowerCase() === emailLower) return true;
+          if (codeUpper && card.employeeCode && card.employeeCode.trim().toUpperCase() === codeUpper) return true;
+          if (phoneNorm.length >= 6 && normalizeClientPhone(card.phone) === phoneNorm) return true;
+          return false;
+        }) || null
+      );
+    };
+
+    interface RosterEntry {
+      rosterId: string;
+      fullName: string;
+      departmentOrRole: string;
+      employeeCode: string;
+      phone: string;
+      email: string;
+      cardStatus: 'active' | 'inactive';
+      cardNumber: string | null;
+      activatedAt: string | null;
+      source: 'account' | 'corporate_roster' | 'issued_card';
+    }
+
+    const rosterMap = new Map<string, RosterEntry>();
+    const matchedCardIds = new Set<string>();
+
+    for (const acct of members) {
+      const card = findMatchedCard({
+        uid: acct.uid,
+        email: acct.email,
+        code: acct.employeeCode,
+        phone: acct.phone,
+      });
+      if (card) matchedCardIds.add(card.cardId);
+      const key = (acct.employeeCode || acct.email || acct.uid).toUpperCase();
+      rosterMap.set(key, {
+        rosterId: acct.uid,
+        fullName: acct.fullName,
+        departmentOrRole: acct.canonicalRole,
+        employeeCode: acct.employeeCode || card?.employeeCode || '',
+        phone: acct.phone || card?.phone || '',
+        email: acct.email,
+        cardStatus: card && card.status === 'active' ? 'active' : 'inactive',
+        cardNumber: card && card.status === 'active' ? card.cardNumber : null,
+        activatedAt: card && card.status === 'active' ? card.activatedAt : null,
+        source: 'account',
+      });
+    }
+
+    if (tenant.tenantId === 'tenant_client_habe') {
+      for (const emp of getMergedHabeEmployees()) {
+        const key = (emp.code || emp.id).toUpperCase();
+        if (rosterMap.has(key)) continue;
+        const card = findMatchedCard({
+          email: emp.email,
+          code: emp.code,
+          phone: emp.phone,
+        });
+        if (card) matchedCardIds.add(card.cardId);
+        rosterMap.set(key, {
+          rosterId: emp.id,
+          fullName: emp.name,
+          departmentOrRole: emp.department || 'موظف متعاقد',
+          employeeCode: emp.code,
+          phone: emp.phone || '',
+          email: emp.email || '',
+          cardStatus: card && card.status === 'active' ? 'active' : 'inactive',
+          cardNumber: card && card.status === 'active' ? card.cardNumber : null,
+          activatedAt: card && card.status === 'active' ? card.activatedAt : null,
+          source: 'corporate_roster',
+        });
+      }
+    }
+
+    // Include any BASIT cards explicitly issued/activated with this tenant's name or activation code label
+    for (const card of allCards) {
+      if (matchedCardIds.has(card.cardId)) continue;
+      const entityLower = (card.entityName || '').toLowerCase();
+      const tenantNameLower = tenant.name.toLowerCase();
+      const belongsToTenant =
+        entityLower === tenantNameLower ||
+        (tenant.tenantId === 'tenant_client_habe' && (entityLower.includes('ha-be') || entityLower.includes('ها-بي'))) ||
+        (caller.isGovernance && entityLower.includes(tenantNameLower.slice(0, 8)));
+      if (!belongsToTenant) continue;
+
+      const key = card.cardId;
+      rosterMap.set(key, {
+        rosterId: card.cardId,
+        fullName: card.holderName,
+        departmentOrRole: card.entityName,
+        employeeCode: card.employeeCode || '',
+        phone: card.phone || '',
+        email: '',
+        cardStatus: card.status === 'active' ? 'active' : 'inactive',
+        cardNumber: card.status === 'active' ? card.cardNumber : null,
+        activatedAt: card.status === 'active' ? card.activatedAt : null,
+        source: 'issued_card',
+      });
+    }
+
+    const cardRoster = Array.from(rosterMap.values());
+    const activeCardsCount = cardRoster.filter((r) => r.cardStatus === 'active').length;
+    const inactiveCardsCount = cardRoster.filter((r) => r.cardStatus === 'inactive').length;
+
+    const announcements = securityState.clientAnnouncements.filter(
+      (ann) => ann.targetTenantId === 'all' || ann.targetTenantId === tenant.tenantId
+    );
+
+    const statusLabelsAr: Record<ServerTenantOrderRecord['status'], string> = {
+      pending_kitchen: 'بانتظار قبول المطبخ',
+      preparing: 'قيد التجهيز في المطبخ',
+      dispatched: 'خرج للتوصيل',
+      delivered: 'تم التسليم بنجاح',
+      cancelled: 'ملغى',
+    };
+
+    const updatesFeed = [
+      ...orders.slice(0, 6).map((ord) => ({
+        updateId: `ORD-UPD-${ord.orderId}`,
+        kind: 'order' as const,
+        titleAr: `طلب توريد (${ord.orderId}) — ${statusLabelsAr[ord.status]}`,
+        titleEn: `Order (${ord.orderId}) — ${ord.status}`,
+        bodyAr: `${ord.kitchenTenantName}: ${ord.itemsSummary}`,
+        bodyEn: `${ord.kitchenTenantName}: ${ord.itemsSummary}`,
+        createdAt: ord.updatedAt,
+      })),
+      ...offerClaims.slice(0, 6).map((cl) => ({
+        updateId: `CLM-UPD-${cl.claimId}`,
+        kind: 'offer_claim' as const,
+        titleAr: `طلب عرض: ${cl.offerTitle} (${
+          cl.status === 'approved' ? 'معتمد' : cl.status === 'rejected' ? 'مرفوض' : 'قيد المراجعة'
+        })`,
+        titleEn: `Offer Claim: ${cl.offerTitle} (${cl.status})`,
+        bodyAr: cl.ownerNote || `النطاق المطلوب: ${cl.requestedQtyOrScope}`,
+        bodyEn: cl.ownerNote || `Requested scope: ${cl.requestedQtyOrScope}`,
+        createdAt: cl.updatedAt,
+      })),
+      ...announcements.map((ann) => ({
+        updateId: ann.announcementId,
+        kind: ann.category,
+        titleAr: ann.titleAr,
+        titleEn: ann.titleEn,
+        bodyAr: ann.bodyAr,
+        bodyEn: ann.bodyEn,
+        createdAt: ann.createdAt,
+      })),
+    ].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
+    res.json({
+      ok: true,
+      isOwnerPreview: caller.isGovernance,
+      availableClientTenants: caller.isGovernance ? availableClientTenants : [tenant],
+      tenant,
+      members,
+      invitations,
+      orders,
+      contractedKitchens,
+      offerClaims,
+      cardRoster,
+      rosterSummary: {
+        total: cardRoster.length,
+        active: activeCardsCount,
+        inactive: inactiveCardsCount,
+      },
+      updatesFeed,
+    });
+  });
+
+  app.post('/api/client-portal/offer-claims', async (req: Request, res: Response) => {
+    const { session, revoked } = await resolveSessionOrFirebaseBearer(req);
+    if (revoked || !session) {
+      res.status(401).json({ ok: false, messageAr: 'يرجى تسجيل الدخول لإرسال طلب العرض.' });
+      return;
+    }
+
+    const caller = resolveEffectiveCallerAccount(session)!;
+    const body = (req.body || {}) as {
+      tenantId?: string;
+      offerId?: string;
+      offerTitle?: string;
+      offerKind?: 'food_offer' | 'entertainment' | 'custom_package';
+      requestedQtyOrScope?: string;
+      notes?: string;
+    };
+
+    const requestedTenantId = String(body.tenantId || '').trim();
+    if (!caller.isGovernance && requestedTenantId && requestedTenantId !== caller.tenantId) {
+      res.status(403).json({ ok: false, messageAr: 'ممنوع: لا يمكنك الإرسال باسم منشأة أخرى.' });
+      return;
+    }
+
+    const targetTenantId = caller.isGovernance
+      ? requestedTenantId || caller.tenantId || 'tenant_client_habe'
+      : caller.tenantId;
+    const tenant = targetTenantId ? securityState.tenantsById[targetTenantId] : undefined;
+
+    if (!caller.isGovernance && (caller.approvalStatus !== 'approved' || !tenant || tenant.status !== 'active')) {
+      res.status(403).json({ ok: false, messageAr: 'يتطلب هذا الإجراء حساب عميل متعاقد نشط ومعتمد.' });
+      return;
+    }
+    if (!tenant) {
+      res.status(404).json({ ok: false, messageAr: 'المنشأة المتعاقدة غير موجودة.' });
+      return;
+    }
+
+    const offerId = String(body.offerId || '').trim().slice(0, 80);
+    const offerTitle = String(body.offerTitle || '').trim().slice(0, 180);
+    const requestedQtyOrScope = String(body.requestedQtyOrScope || '').trim().slice(0, 120) || 'باقة تعاقدية للموظفين';
+    if (!offerId || offerTitle.length < 2) {
+      res.status(400).json({ ok: false, messageAr: 'يرجى تحديد العرض المطلوب.' });
+      return;
+    }
+
+    const nowIso = new Date().toISOString();
+    const claim: ServerClientOfferClaimRecord = {
+      claimId: `CLM-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`,
+      tenantId: tenant.tenantId,
+      tenantName: tenant.name,
+      offerId,
+      offerTitle,
+      offerKind:
+        body.offerKind === 'entertainment' || body.offerKind === 'custom_package'
+          ? body.offerKind
+          : 'food_offer',
+      requestedQtyOrScope,
+      notes: String(body.notes || '').trim().slice(0, 400),
+      requestedByUid: session.uid,
+      requestedByName: session.fullName || session.email,
+      requestedByEmail: session.email,
+      status: 'pending_review',
+      ownerNote: 'تم استلام طلب حجز العرض وجارٍ المراجعة والاعتماد.',
+      createdAt: nowIso,
+      updatedAt: nowIso,
+    };
+
+    securityState.clientOfferClaims.unshift(claim);
+    saveSecurityState(securityState);
+
+    appendAuditEntry({
+      actorUid: session.uid,
+      actorEmail: session.email,
+      actorRole: caller.canonicalRole,
+      action: `طلب تفعيل عرض من العميل النشط (${tenant.name})`,
+      targetType: 'client_offer_claim',
+      targetId: claim.claimId,
+      severity: 'info',
+      details: `${claim.offerTitle} — ${claim.requestedQtyOrScope}`,
+    });
+
+    res.status(201).json({
+      ok: true,
+      claim,
+      messageAr: `تم تسجيل طلب العرض (${claim.offerTitle}) بنجاح للمراجعة والتفعيل.`,
+    });
+  });
+
   return app;
 }
 
@@ -8138,19 +9585,60 @@ async function startServer() {
   const port = Number(process.env.PORT || 3000);
   const distDir = path.resolve(__dirname, 'dist');
   const distIndexPath = path.join(distDir, 'index.html');
-  const hasBuiltDist = fs.existsSync(distIndexPath);
+  let mountedViteDev = false;
+  let hasBuiltDist = fs.existsSync(distIndexPath);
   const isBundledServer = path.basename(__filename) === 'server.js';
-  const isCloudRun = Boolean(process.env.K_SERVICE || process.env.CLOUD_RUN_JOB);
   const isProd =
     process.env.NODE_ENV === 'production' ||
-    isBundledServer ||
-    isCloudRun;
+    isBundledServer;
 
   app.get(['/_ah/health', '/healthz'], (_req: Request, res: Response) => {
     res.status(200).json({ ok: true, status: 'healthy', port });
   });
 
-  let mountedViteDev = false;
+  // Always serve a complete standalone Web App Manifest in both Dev and Prod
+  app.get('/manifest.webmanifest', (_req: Request, res: Response) => {
+    res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache');
+    res.json({
+      id: '/',
+      name: 'BASIT | باسط — منظومة الإعاشة والمزايا للشركة الوطنية اللوجستية',
+      short_name: 'BASIT | باسط',
+      description:
+        'الذراع الرقمي للشركة الوطنية اللوجستية لإدارة الإعاشة والتغذية للمصانع والشركات والترفيه والمزايا والخدمات المجتمعية',
+      lang: 'ar',
+      dir: 'rtl',
+      start_url: '/',
+      scope: '/',
+      display: 'standalone',
+      display_override: ['standalone', 'minimal-ui'],
+      orientation: 'portrait',
+      prefer_related_applications: false,
+      theme_color: '#240046',
+      background_color: '#FFFDF7',
+      icons: [
+        {
+          src: '/pwa-192x192.png',
+          sizes: '192x192',
+          type: 'image/png',
+          purpose: 'any',
+        },
+        {
+          src: '/pwa-512x512.png',
+          sizes: '512x512',
+          type: 'image/png',
+          purpose: 'any',
+        },
+        {
+          src: '/pwa-maskable-512x512.png',
+          sizes: '512x512',
+          type: 'image/png',
+          purpose: 'maskable',
+        },
+      ],
+    });
+  });
+
   if (!isProd) {
     try {
       app.get('/@vite/client', (_req: Request, res: Response) => {
@@ -8262,6 +9750,19 @@ export class ErrorOverlay extends BaseHTMLElement {
       console.warn(
         'Vite dev middleware unavailable; falling back to static dist serving:',
         viteErr instanceof Error ? viteErr.message : String(viteErr)
+      );
+    }
+  }
+
+  if (!mountedViteDev && !hasBuiltDist) {
+    try {
+      const { build: viteBuild } = await import('vite');
+      await viteBuild();
+      hasBuiltDist = fs.existsSync(distIndexPath);
+    } catch (buildErr) {
+      console.warn(
+        'Auto Vite build failed while dist/ was missing:',
+        buildErr instanceof Error ? buildErr.message : String(buildErr)
       );
     }
   }

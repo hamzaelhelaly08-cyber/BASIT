@@ -278,36 +278,52 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
       default:
         base = {
           type: 'operations_order',
-          titleAr: 'أمر تشغيل مطبخ وتوريد موقع معتمد',
-          documentNumber: 'OPS-ORD-2026-312',
+          titleAr: 'أمر التشغيل النهائي — التوريد والتعبئة المعتمدة',
+          documentNumber: 'OP-FINAL-2026',
           issueDate: todayStr,
-          recipientName: 'شيف / سامي عبد القوي (مشرف مطبخ بدر)',
-          recipientOrg:
-            customData?.recipientOrg || 'موقع شركة صناعية متعاقدة — السخنة',
-          recipientLocation: 'المنطقة الصناعية — طريق السويس',
+          recipientName: 'عناية: مستر / أحمد شوقي',
+          recipientOrg: customData?.recipientOrg || 'إدارة التشغيل والتوريد التنفيذية',
+          recipientLocation: 'تسليم مباشر — خطوط الإنتاج والتعبئة',
           items: [
             {
               description:
-                'وجبات إفطار وردية الصباح (فول، بيض، جبن، عيش بلدي ساخن)',
-              portionSpec: 'تسليم 06:00 ص',
-              quantity: '1,400 وجبة',
-              unitPrice: 'أمر تشغيل',
-              totalPrice: 'خط إنتاج بدر',
+                'وجبات الإفطار الصباحية القياسية (فول بالزيت والطحينة + بيض مسلوق + خبز بلدي طازج)',
+              portionSpec: 'عبوة صباحية محكمة',
+              quantity: 'حسب خطة الوردية',
+              unitPrice: 'توريد معتمد',
+              totalPrice: 'المرحلة 01',
             },
             {
               description:
-                'وجبات غداء ساخنة بروتين عالي وردية الظهر (لحوم، خضار، أرز)',
-              portionSpec: 'تسليم 13:00 م',
-              quantity: '1,400 وجبة',
-              unitPrice: 'أمر تشغيل',
-              totalPrice: 'خط إنتاج هنجر',
+                'وجبات الغداء الحرارية الساخنة (بروتين مطهو + أرز بسمتي + خضار سوتيه + سلطة)',
+              portionSpec: 'عبوة حرارية +68° م',
+              quantity: 'حسب خطة الوردية',
+              unitPrice: 'توريد معتمد',
+              totalPrice: 'المرحلة 02',
+            },
+            {
+              description:
+                'جبنة نستون — مرفق المواصفات: علبة جبنة نستون معتمدة مغلفة صحياً ومؤمّنة بالكامل ضمن البند (تغليف محكم الغلق وحفظ مبرد ضمن البند 3 فقط دون تكرار)',
+              portionSpec: 'علبة جبنة نستون قياسية مبردة',
+              quantity: 'بند موحد',
+              unitPrice: 'معتمد نهائياً',
+              totalPrice: 'البند 03',
+            },
+            {
+              description:
+                'التعبئة النهائية وسلسلة التبريد والنقل المبرد حتى بوابة التسليم في الموعد المحدد',
+              portionSpec: '+1° إلى +4° م',
+              quantity: 'تشغيل يومي',
+              unitPrice: 'جاهز للتنفيذ',
+              totalPrice: 'المرحلة 04',
             },
           ],
           notes: [
-            'الالتزام الصارم بمواعيد تسليم السيارات المبردة عند بوابات المصنع.',
+            'يُنفّذ أمر التشغيل النهائي فوراً بالبنود الأربعة المعتمدة فقط، مع دمج شرح ومواصفات علبة جبنة نستون داخل البند (3) وإلغاء البند (5) نهائياً.',
+            'الالتزام التام بمعايير السلامة الغذائية والحفظ المبرد أثناء التعبئة والتسليم.',
           ],
-          preparedBy: 'مستر / أحمد ديب (مدير التشغيل والمحتوى)',
-          approvedBy: 'م/ مصطفى شعبان (مدير العمليات المركزية)',
+          preparedBy: '',
+          approvedBy: '',
         };
         break;
     }
@@ -540,33 +556,67 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
               >
                 <div>
                   {/* Repeating Official Header on Every A4 Page */}
-                  <div className="flex items-center justify-between border-b-2 border-[#62339A] pb-4 mb-5">
+                  <div
+                    className={`flex items-center justify-between pb-4 mb-5 ${
+                      doc.type === 'operations_order'
+                        ? 'rounded-2xl bg-[linear-gradient(135deg,#240046,#4B148C)] text-white p-4 border-b-4 border-[#D4AF37]'
+                        : 'border-b-2 border-[#62339A]'
+                    }`}
+                  >
                     <div className="flex items-center gap-3.5">
                       <BasitBrandMark size="md" isRtl />
                       <div>
-                        <div className="text-lg sm:text-xl font-black text-[#292333] leading-tight">
+                        <div
+                          className={`text-lg sm:text-xl font-black leading-tight ${
+                            doc.type === 'operations_order' ? 'text-[#FFE875]' : 'text-[#292333]'
+                          }`}
+                        >
                           BASIT | باسط
                         </div>
-                        <div className="text-xs font-extrabold text-[#62339A]">
-                          الشركة الوطنية اللوجستية — منظومة الإعاشة والمطابخ المركزية
-                        </div>
-                        <div className="text-[10px] text-slate-500 font-mono mt-0.5">
-                          س.ت: 19132 · ب.ض: 725-995-758 · ISO 22000 & HACCP
-                        </div>
+                        {doc.type !== 'operations_order' ? (
+                          <>
+                            <div className="text-xs font-extrabold text-[#62339A]">
+                              الشركة الوطنية اللوجستية — منظومة الإعاشة والمطابخ المركزية
+                            </div>
+                            <div className="text-[10px] text-slate-500 font-mono mt-0.5">
+                              س.ت: 19132 · ب.ض: 725-995-758 · ISO 22000 & HACCP
+                            </div>
+                          </>
+                        ) : (
+                          <div className="text-xs font-extrabold text-white/90 mt-0.5">
+                            أمر التشغيل النهائي المعتمد للتنفيذ الفوري
+                          </div>
+                        )}
                       </div>
                     </div>
 
-                    <div className="text-end text-xs space-y-1">
-                      <div className="font-bold text-slate-900">
+                    <div
+                      className={`text-end text-xs space-y-1 ${
+                        doc.type === 'operations_order' ? 'text-white' : ''
+                      }`}
+                    >
+                      <div className="font-bold">
                         رقم المستند:{' '}
-                        <span className="font-mono text-[#62339A]">
+                        <span
+                          className={`font-mono ${
+                            doc.type === 'operations_order' ? 'text-[#FFE875]' : 'text-[#62339A]'
+                          }`}
+                        >
                           {doc.documentNumber}
                         </span>
                       </div>
-                      <div className="text-slate-600 font-mono">
+                      <div
+                        className={`font-mono ${
+                          doc.type === 'operations_order' ? 'text-white/85' : 'text-slate-600'
+                        }`}
+                      >
                         التاريخ: {doc.issueDate}
                       </div>
-                      <div className="text-[11px] font-bold text-slate-500">
+                      <div
+                        className={`text-[11px] font-bold ${
+                          doc.type === 'operations_order' ? 'text-[#FFE875]/90' : 'text-slate-500'
+                        }`}
+                      >
                         صفحة {pageIndex + 1} من {itemPages.length}
                       </div>
                     </div>
@@ -575,33 +625,39 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                   {/* Document Title & Recipient on Page 1 (or Continuation Banner on Page 2+) */}
                   {isFirstPage ? (
                     <>
-                      <div className="bg-[#F7F5FA]/70 border border-[#62339A]/20 rounded-xl p-3.5 text-center mb-5">
-                        <h2 className="text-base sm:text-lg font-black text-slate-900">
+                      <div
+                        className={`rounded-xl p-3.5 text-center mb-5 border ${
+                          doc.type === 'operations_order'
+                            ? 'bg-[linear-gradient(135deg,#FEF9C3,#FDE68A)] border-[#D4AF37] text-[#240046]'
+                            : 'bg-[#F7F5FA]/70 border-[#62339A]/20 text-slate-900'
+                        }`}
+                      >
+                        <h2 className="text-base sm:text-lg font-black">
                           {doc.titleAr}
                         </h2>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-4 text-xs mb-5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs mb-5 bg-[#F7F5FA] p-3.5 rounded-xl border border-[#5A189A]/20">
                         <div>
-                          <span className="text-slate-500 font-bold block">
-                            الجهة الموجه إليها:
+                          <span className="text-[#5A189A] font-bold block">
+                            {doc.type === 'operations_order' ? 'الموجه إليه:' : 'الجهة الموجه إليها:'}
                           </span>
-                          <div className="font-black text-slate-900 text-sm mt-0.5">
-                            {doc.recipientOrg}
-                          </div>
-                          <div className="text-slate-700 mt-0.5">
+                          <div className="font-black text-[#240046] text-sm mt-0.5">
                             {doc.recipientName}
                           </div>
+                          <div className="text-slate-700 font-bold mt-0.5">
+                            {doc.recipientOrg}
+                          </div>
                         </div>
-                        <div className="text-end">
-                          <span className="text-slate-500 font-bold block">
-                            موقع التسليم والتشغيل:
+                        <div className="sm:text-end">
+                          <span className="text-[#5A189A] font-bold block">
+                            نطاق التشغيل والتسليم:
                           </span>
                           <div className="font-bold text-slate-900 mt-0.5">
                             {doc.recipientLocation}
                           </div>
                           <div className="text-emerald-700 font-bold mt-0.5">
-                            سلسلة توريد مبردة معتمدة
+                            جاهز للتشغيل الفوري
                           </div>
                         </div>
                       </div>
@@ -618,7 +674,13 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                   {/* Line Items Table (Zero horizontal overflow / never clipped) */}
                   <div className="border border-slate-300 rounded-xl overflow-hidden mb-5">
                     <table className="w-full text-start text-xs border-collapse table-fixed">
-                      <thead className="bg-slate-900 text-white font-bold">
+                      <thead
+                        className={`text-white font-bold ${
+                          doc.type === 'operations_order'
+                            ? 'bg-[linear-gradient(135deg,#240046,#5A189A)]'
+                            : 'bg-slate-900'
+                        }`}
+                      >
                         <tr>
                           <th className="p-2.5 w-10 text-center">م</th>
                           <th className="p-2.5 w-[38%] text-start">
@@ -628,17 +690,17 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                             المعيار / الوزن
                           </th>
                           <th className="p-2.5 w-[14%] text-center">الكمية</th>
-                          <th className="p-2.5 w-[14%] text-end">سعر الوحدة</th>
-                          <th className="p-2.5 w-[16%] text-end">الإجمالي</th>
+                          <th className="p-2.5 w-[14%] text-end">الحالة</th>
+                          <th className="p-2.5 w-[16%] text-end">المرجع</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-200">
                         {pageRows.map((item, idx) => (
                           <tr
                             key={`row-${pageIndex}-${idx}`}
-                            className="even:bg-slate-50/60"
+                            className="even:bg-[#F7F5FA]/70"
                           >
-                            <td className="p-2.5 text-center font-mono text-slate-500 tabular-nums">
+                            <td className="p-2.5 text-center font-mono font-bold text-[#5A189A] tabular-nums">
                               {startingRowNumber + idx}
                             </td>
                             <td className="p-2.5 font-bold text-slate-900 leading-relaxed break-words">
@@ -650,7 +712,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                             <td className="p-2.5 text-center font-bold text-slate-900 tabular-nums">
                               {item.quantity}
                             </td>
-                            <td className="p-2.5 text-end font-mono text-slate-700 tabular-nums">
+                            <td className="p-2.5 text-end font-bold text-emerald-700 tabular-nums">
                               {item.unitPrice || '—'}
                             </td>
                             <td className="p-2.5 text-end font-extrabold text-[#62339A] tabular-nums">
@@ -662,14 +724,14 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                     </table>
                   </div>
 
-                  {/* Notes & Official Signatures only on Last Page */}
+                  {/* Notes & Official Signatures only on Last Page (No signatures on Final Operating Order) */}
                   {isLastPage && (
                     <div className="ce-keep-together space-y-5">
-                      <div>
-                        <h4 className="text-xs font-black text-slate-800 mb-1.5">
+                      <div className="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3.5">
+                        <h4 className="text-xs font-black text-emerald-950 mb-1.5">
                           الملاحظات والاشتراطات الفنية:
                         </h4>
-                        <ul className="space-y-1 text-xs text-slate-700 list-disc list-inside">
+                        <ul className="space-y-1 text-xs text-emerald-900 list-disc list-inside">
                           {doc.notes.map((note, idx) => (
                             <li key={idx} className="leading-relaxed">
                               {note}
@@ -678,31 +740,33 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                         </ul>
                       </div>
 
-                      <div className="border-t-2 border-slate-200 pt-4 grid grid-cols-2 gap-8 text-xs text-center">
-                        <div className="space-y-2">
-                          <div className="font-bold text-slate-600">
-                            إعداد ومراجعة:
+                      {doc.type !== 'operations_order' && (
+                        <div className="border-t-2 border-slate-200 pt-4 grid grid-cols-2 gap-8 text-xs text-center">
+                          <div className="space-y-2">
+                            <div className="font-bold text-slate-600">
+                              إعداد ومراجعة:
+                            </div>
+                            <div className="text-slate-900 font-black">
+                              {doc.preparedBy}
+                            </div>
+                            <div className="text-[10px] text-slate-500">
+                              توقيع تشغيلي معتمد
+                            </div>
                           </div>
-                          <div className="text-slate-900 font-black">
-                            {doc.preparedBy}
-                          </div>
-                          <div className="text-[10px] text-slate-500">
-                            توقيع تشغيلي معتمد
-                          </div>
-                        </div>
 
-                        <div className="space-y-2">
-                          <div className="font-bold text-slate-600">
-                            اعتماد إدارة العمليات المركزية:
-                          </div>
-                          <div className="text-[#62339A] font-black">
-                            {doc.approvedBy}
-                          </div>
-                          <div className="text-[10px] text-slate-500">
-                            BASIT | باسط — الشركة الوطنية اللوجستية
+                          <div className="space-y-2">
+                            <div className="font-bold text-slate-600">
+                              اعتماد إدارة العمليات المركزية:
+                            </div>
+                            <div className="text-[#62339A] font-black">
+                              {doc.approvedBy}
+                            </div>
+                            <div className="text-[10px] text-slate-500">
+                              BASIT | باسط — الشركة الوطنية اللوجستية
+                            </div>
                           </div>
                         </div>
-                      </div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -710,7 +774,9 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                 {/* Official Footer on Every Page */}
                 <div className="mt-6 pt-3 border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-500 font-medium">
                   <span>
-                    BASIT | باسط — الشركة الوطنية اللوجستية | {doc.documentNumber}
+                    {doc.type === 'operations_order'
+                      ? `BASIT | باسط — أمر التشغيل النهائي | ${doc.documentNumber}`
+                      : `BASIT | باسط — الشركة الوطنية اللوجستية | ${doc.documentNumber}`}
                   </span>
                   <span>
                     تاريخ الإصدار: {doc.issueDate} · صفحة {pageIndex + 1} من{' '}

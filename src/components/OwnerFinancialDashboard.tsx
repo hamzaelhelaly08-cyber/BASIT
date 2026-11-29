@@ -965,15 +965,16 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
     });
 
     // Pending RFQ & VIP Order Status breakdown
-    const statusCounts: Record<'جديد' | 'قيد المراجعة' | 'بانتظار اعتماد السعر' | 'تم الاعتماد', number> = {
+    const statusCounts: Record<'جديد' | 'قيد المراجعة' | 'بانتظار اعتماد السعر' | 'تم الاعتماد' | 'مرفوض', number> = {
       'جديد': 0,
       'قيد المراجعة': 0,
       'بانتظار اعتماد السعر': 0,
       'تم الاعتماد': 0,
+      'مرفوض': 0,
     };
 
     rfqSubmissions.forEach((rfq) => {
-      if (rfq.status in statusCounts) {
+      if (rfq.status === 'جديد' || rfq.status === 'قيد المراجعة' || rfq.status === 'بانتظار اعتماد السعر' || rfq.status === 'تم الاعتماد' || rfq.status === 'مرفوض') {
         statusCounts[rfq.status] += 1;
       } else {
         statusCounts['جديد'] += 1;
@@ -991,6 +992,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
       { key: 'قيد المراجعة', name: isRtl ? 'قيد المراجعة' : 'In Review', value: statusCounts['قيد المراجعة'], color: '#38BDF8' },
       { key: 'بانتظار اعتماد السعر', name: isRtl ? 'بانتظار التسعير' : 'Awaiting Price', value: statusCounts['بانتظار اعتماد السعر'], color: '#F97316' },
       { key: 'تم الاعتماد', name: isRtl ? 'تم الاعتماد' : 'Approved', value: statusCounts['تم الاعتماد'], color: '#34D399' },
+      { key: 'مرفوض', name: isRtl ? 'مرفوض' : 'Rejected', value: statusCounts['مرفوض'], color: '#F43F5E' },
     ].filter((s) => s.value > 0);
 
     const pendingRfqCount =
