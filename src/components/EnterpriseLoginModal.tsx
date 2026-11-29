@@ -146,9 +146,9 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
           <BrandLogo size="lg" className="mx-auto" showGlow={true} />
           <div>
             <h2 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-              CATERING <span className="text-[#62339A]">EGYPT</span>
+              CATERING <span className="text-[#FF4D8D]">EGYPT</span>
             </h2>
-            <p className="text-xs text-[#62339A] dark:text-[#FFC928] font-bold mt-0.5">
+            <p className="text-xs text-[#FF4D8D] dark:text-[#FF4D8D] font-bold mt-0.5">
               {isRtl ? 'المنظومة المركزية للشركة الوطنية اللوجستية' : 'ELWATANYA LOGISTICS Central Platform'}
             </p>
           </div>
@@ -196,7 +196,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                     value={loginInput}
                     onChange={(e) => setLoginInput(e.target.value)}
                     placeholder="mostafa.shaaban"
-                    className="w-full pr-10 pl-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#62339A]"
+                    className="w-full pr-10 pl-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#FF4D8D]"
                   />
                 </div>
               </div>
@@ -207,7 +207,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setAuthView('forgot')}
-                    className="text-[11px] text-[#62339A] dark:text-[#FFC928] hover:underline cursor-pointer"
+                    className="text-[11px] text-[#FF4D8D] dark:text-[#FF4D8D] hover:underline cursor-pointer"
                   >
                     {isRtl ? 'نسيت كلمة المرور؟' : 'Forgot Password?'}
                   </button>
@@ -223,7 +223,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                     value={passwordInput}
                     onChange={(e) => setPasswordInput(e.target.value)}
                     placeholder="••••••••••••"
-                    className="w-full pr-10 pl-10 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#62339A]"
+                    className="w-full pr-10 pl-10 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#FF4D8D]"
                   />
                   {/* Eye Toggle */}
                   <button
@@ -244,7 +244,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="rounded text-[#62339A] focus:ring-[#62339A]"
+                    className="rounded text-[#FF4D8D] focus:ring-[#FF4D8D]"
                   />
                   <span>{isRtl ? 'تذكرني على هذا الجهاز' : 'Remember me'}</span>
                 </label>
@@ -257,7 +257,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
               {/* Login Button */}
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#62339A] to-[#4A2378] hover:from-[#4A2378] hover:to-[#62339A] text-white font-black text-xs sm:text-sm shadow-xl shadow-[#62339A]/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#E63975] hover:from-[#E63975] hover:to-[#FF4D8D] text-white font-black text-xs sm:text-sm shadow-xl shadow-[#FF4D8D]/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <LogIn className="w-4 h-4" />
                 <span>{isRtl ? 'تسجيل الدخول للمنظومة' : 'Login to System'}</span>
@@ -281,14 +281,14 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                 }}
                 className="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-bold flex items-center gap-1 cursor-pointer"
               >
-                <Globe className="w-3.5 h-3.5 text-[#62339A]" />
+                <Globe className="w-3.5 h-3.5 text-[#FF4D8D]" />
                 <span>{isRtl ? 'دخول زائر (تصفح عام)' : 'Guest Access'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setAuthView('register')}
-                className="text-[#62339A] dark:text-[#FFC928] hover:underline font-bold flex items-center gap-1 cursor-pointer"
+                className="text-[#FF4D8D] dark:text-[#FF4D8D] hover:underline font-bold flex items-center gap-1 cursor-pointer"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>{isRtl ? 'طلب فتح حساب للشركات' : 'Register Company'}</span>
@@ -302,7 +302,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
         {authView === 'force_change' && (
           <div className="space-y-4">
             <div className="text-center pb-2 border-b border-slate-200 dark:border-slate-800">
-              <span className="w-10 h-10 rounded-full bg-amber-500/20 text-amber-500 mx-auto flex items-center justify-center mb-2">
+              <span className="w-10 h-10 rounded-full bg-[#F9F9FB]0/20 text-amber-500 mx-auto flex items-center justify-center mb-2">
                 <KeyRound className="w-5 h-5" />
               </span>
               <h3 className="text-base font-bold text-slate-800 dark:text-slate-200">
@@ -332,7 +332,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#62339A]"
+                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#FF4D8D]"
                 />
               </div>
 
@@ -346,13 +346,13 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#62339A]"
+                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#FF4D8D]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#62339A] to-[#4A2378] text-white font-black text-xs shadow-md transition-all cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-white font-black text-xs shadow-md transition-all cursor-pointer"
               >
                 {isRtl ? 'حفظ كلمة المرور وتفعيل الحساب' : 'Save & Activate Account'}
               </button>
@@ -412,14 +412,14 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                     value={forgotEmail}
                     onChange={(e) => setForgotEmail(e.target.value)}
                     placeholder="user@company.com"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#62339A]"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#FF4D8D]"
                   />
                 </div>
 
                 <div className="flex items-center gap-2 pt-2">
                   <button
                     type="submit"
-                    className="flex-1 py-2.5 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white font-bold text-xs shadow-md transition-colors cursor-pointer"
+                    className="flex-1 py-2.5 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-bold text-xs shadow-md transition-colors cursor-pointer"
                   >
                     {isRtl ? 'إرسال طلب الاستعادة' : 'Send Reset Request'}
                   </button>
@@ -465,7 +465,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                     setRegSuccessId(null);
                     setAuthView('login');
                   }}
-                  className="mt-2 px-4 py-1.5 rounded-xl bg-[#62339A] text-white font-bold text-xs"
+                  className="mt-2 px-4 py-1.5 rounded-xl bg-[#FF4D8D] text-white font-bold text-xs"
                 >
                   {isRtl ? 'العودة لشاشة الدخول' : 'Back to Login'}
                 </button>
@@ -581,7 +581,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                 <div className="flex items-center gap-2 pt-2">
                   <button
                     type="submit"
-                    className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#62339A] to-[#4A2378] text-white font-black text-xs shadow-md transition-all cursor-pointer"
+                    className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-white font-black text-xs shadow-md transition-all cursor-pointer"
                   >
                     {isRtl ? 'إرسال طلب فتح الحساب' : 'Submit Request'}
                   </button>

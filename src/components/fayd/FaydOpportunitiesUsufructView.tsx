@@ -153,10 +153,10 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
       <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 space-y-4 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="text-xs font-extrabold text-[#62339A] dark:text-[#A34FE8]">
+            <span className="text-xs font-extrabold text-[#FF4D8D] dark:text-[#A34FE8]">
               BASIT OPPORTUNITIES &amp; USUFRUCT — تقنية الانتفاع والفرص
             </span>
-            <h2 className="text-lg sm:text-xl font-black text-[#292333] dark:text-white mt-0.5">
+            <h2 className="text-lg sm:text-xl font-black text-[#1F1F24] dark:text-white mt-0.5">
               {isRtl
                 ? 'قسم الفرص ومنظومة تقنية الانتفاع وتوزيع الأرباح'
                 : 'BASIT Opportunities & Usufruct Profit-Share System'}
@@ -177,8 +177,8 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                 onClick={() => setSubTab(id)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-black cursor-pointer ${
                   subTab === id
-                    ? 'bg-[#62339A] text-white'
-                    : 'bg-[#F8FAFC] dark:bg-slate-800 text-[#292333] dark:text-slate-200 border border-[#E2E8F0] dark:border-slate-700'
+                    ? 'bg-[#FF4D8D] text-white'
+                    : 'bg-[#F8FAFC] dark:bg-slate-800 text-[#1F1F24] dark:text-slate-200 border border-[#E2E8F0] dark:border-slate-700'
                 }`}
               >
                 {label}
@@ -187,8 +187,8 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
           </div>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-[#0EA5E9]/10 dark:bg-[#1E293B] border border-[#0EA5E9]/40 dark:border-[#62339A] text-xs text-[#292333] dark:text-slate-200 flex items-start gap-2.5 font-bold">
-          <AlertTriangle className="w-4 h-4 text-[#62339A] dark:text-[#A34FE8] shrink-0 mt-0.5" />
+        <div className="p-3.5 rounded-2xl bg-[#0EA5E9]/10 dark:bg-[#1E293B] border border-[#0EA5E9]/40 dark:border-[#FF4D8D] text-xs text-[#1F1F24] dark:text-slate-200 flex items-start gap-2.5 font-bold">
+          <AlertTriangle className="w-4 h-4 text-[#FF4D8D] dark:text-[#A34FE8] shrink-0 mt-0.5" />
           <span>
             {isRtl
               ? 'الضابط التعاقدي الصارم: لا توجد مواقع أو موارد مجانية مفترضة، ولا ينشأ أي التزام مالي أو شراكة انتفاع إلا بعد موافقة الطرفين واعتماد الإدارة المركزية وإصدار عقد الانتفاع الرسمي.'
@@ -202,8 +202,8 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
         <div className="space-y-5">
           {/* Approved Public Opportunities Grid */}
           <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-base font-black text-[#292333] dark:text-white flex items-center gap-2">
-              <Briefcase className="w-4 h-4 text-[#62339A]" />
+            <h3 className="text-base font-black text-[#1F1F24] dark:text-white flex items-center gap-2">
+              <Briefcase className="w-4 h-4 text-[#FF4D8D]" />
               <span>{isRtl ? 'الفرص والمواقع المعتمدة للشراكة' : 'Admin-Approved Commercial Opportunities'}</span>
             </h3>
 
@@ -221,19 +221,19 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                     className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-[#E2E8F0] dark:border-slate-700 space-y-2.5 text-xs"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#62339A] text-white font-bold text-[10px]">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#FF4D8D] text-white font-bold text-[10px]">
                         {opp.oppKind === 'commercial_site'
                           ? isRtl ? 'موقع / مساحة تجارية' : 'Commercial Site'
                           : isRtl ? 'مشروع / خبرة تشغيل' : 'Project / Expertise'}
                       </span>
                       <span className="text-[11px] font-bold text-[#64748B] dark:text-slate-400 flex items-center gap-1">
-                        <MapPin className="w-3 h-3 text-[#62339A]" /> {opp.city}
+                        <MapPin className="w-3 h-3 text-[#FF4D8D]" /> {opp.city}
                       </span>
                     </div>
-                    <h4 className="text-sm font-black text-[#292333] dark:text-white">{opp.title}</h4>
+                    <h4 className="text-sm font-black text-[#1F1F24] dark:text-white">{opp.title}</h4>
                     <p className="text-[#64748B] dark:text-slate-300 leading-relaxed">{opp.description}</p>
                     <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700 space-y-1">
-                      <div className="font-bold text-[#292333] dark:text-white">
+                      <div className="font-bold text-[#1F1F24] dark:text-white">
                         {isRtl
                           ? `القيمة التجارية / الاستثمارية المحددة: ${opp.costOrInvestmentEGP.toLocaleString()} ج.م`
                           : `Required Value / Capital: ${opp.costOrInvestmentEGP.toLocaleString()} EGP`}
@@ -248,7 +248,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                           setProposerPct(50);
                           setSiteOwnerPct(Math.max(1, 50 - platformPct));
                         }}
-                        className="w-full py-2 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white font-black flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="w-full py-2 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-black flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <Handshake className="w-4 h-4" />
                         <span>{isRtl ? 'تقديم مسودة شراكة تقنية الانتفاع' : 'Propose Usufruct Partnership'}</span>
@@ -262,14 +262,14 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
 
           {/* Submit New Opportunity Form */}
           <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-base font-black text-[#292333] dark:text-white flex items-center gap-2">
-              <Plus className="w-4 h-4 text-[#62339A]" />
+            <h3 className="text-base font-black text-[#1F1F24] dark:text-white flex items-center gap-2">
+              <Plus className="w-4 h-4 text-[#FF4D8D]" />
               <span>{isRtl ? 'طرح مشروع / خبرة أو موقع تجاري جديد' : 'Submit New Project or Commercial Site'}</span>
             </h3>
 
             <form onSubmit={handleSubmitOpp} className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <div>
-                <label className="block font-bold mb-1 text-[#292333] dark:text-slate-200">{isRtl ? 'نوع الطرح *' : 'Opportunity Kind *'}</label>
+                <label className="block font-bold mb-1 text-[#1F1F24] dark:text-slate-200">{isRtl ? 'نوع الطرح *' : 'Opportunity Kind *'}</label>
                 <select
                   value={oppKind}
                   onChange={(e) => setOppKind(e.target.value as OpportunityKind)}
@@ -281,7 +281,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
               </div>
 
               <div>
-                <label className="block font-bold mb-1 text-[#292333] dark:text-slate-200">{isRtl ? 'عنوان الفرصة *' : 'Opportunity Title *'}</label>
+                <label className="block font-bold mb-1 text-[#1F1F24] dark:text-slate-200">{isRtl ? 'عنوان الفرصة *' : 'Opportunity Title *'}</label>
                 <input
                   type="text"
                   required
@@ -293,7 +293,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
               </div>
 
               <div>
-                <label className="block font-bold mb-1 text-[#292333] dark:text-slate-200">{isRtl ? 'القطاع / النشاط *' : 'Category *'}</label>
+                <label className="block font-bold mb-1 text-[#1F1F24] dark:text-slate-200">{isRtl ? 'القطاع / النشاط *' : 'Category *'}</label>
                 <input
                   type="text"
                   required
@@ -304,7 +304,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
               </div>
 
               <div>
-                <label className="block font-bold mb-1 text-[#292333] dark:text-slate-200">{isRtl ? 'المدينة / الموقع الجغرافي *' : 'City *'}</label>
+                <label className="block font-bold mb-1 text-[#1F1F24] dark:text-slate-200">{isRtl ? 'المدينة / الموقع الجغرافي *' : 'City *'}</label>
                 <input
                   type="text"
                   required
@@ -316,7 +316,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
               </div>
 
               <div className="md:col-span-2">
-                <label className="block font-bold mb-1 text-[#292333] dark:text-slate-200">
+                <label className="block font-bold mb-1 text-[#1F1F24] dark:text-slate-200">
                   {isRtl ? 'القيمة التجارية / التكلفة أو رأس المال المطلوب (ج.م) — إلزامي > 0 *' : 'Commercial Cost / Required Capital (EGP > 0) *'}
                 </label>
                 <input
@@ -330,7 +330,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
               </div>
 
               <div>
-                <label className="block font-bold mb-1 text-[#292333] dark:text-slate-200">{isRtl ? 'وصف الفرصة والتجهيزات *' : 'Description *'}</label>
+                <label className="block font-bold mb-1 text-[#1F1F24] dark:text-slate-200">{isRtl ? 'وصف الفرصة والتجهيزات *' : 'Description *'}</label>
                 <textarea
                   rows={3}
                   required
@@ -342,7 +342,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
               </div>
 
               <div>
-                <label className="block font-bold mb-1 text-[#292333] dark:text-slate-200">
+                <label className="block font-bold mb-1 text-[#1F1F24] dark:text-slate-200">
                   {isRtl ? 'الشروط التجارية والالتزامات التعاقدية الصريحة *' : 'Explicit Commercial & Contractual Terms *'}
                 </label>
                 <textarea
@@ -360,7 +360,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                 <button
                   type="submit"
                   disabled={submittingOpp}
-                  className="px-6 py-2.5 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white font-black cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-black cursor-pointer"
                 >
                   {isRtl ? 'إرسال الفرصة لاعتماد الإدارة المركزية' : 'Submit Opportunity for Admin Review'}
                 </button>
@@ -369,7 +369,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
 
             {user && myOpportunities.length > 0 && (
               <div className="pt-4 border-t border-[#E2E8F0] dark:border-slate-800 space-y-2">
-                <div className="text-xs font-black text-[#292333] dark:text-slate-200">
+                <div className="text-xs font-black text-[#1F1F24] dark:text-slate-200">
                   {isRtl ? 'الفرص التي طرحتها وحالة اعتمادها' : 'My Submitted Opportunities'}
                 </div>
                 {myOpportunities.map((o) => (
@@ -378,7 +378,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                     className="p-3 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/60 flex items-center justify-between text-xs border border-[#E2E8F0] dark:border-slate-700"
                   >
                     <span className="font-bold">{o.title}</span>
-                    <span className="font-extrabold text-[#62339A] dark:text-[#A34FE8]">{o.approvalStatus}</span>
+                    <span className="font-extrabold text-[#FF4D8D] dark:text-[#A34FE8]">{o.approvalStatus}</span>
                   </div>
                 ))}
               </div>
@@ -390,8 +390,8 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
       {/* SUBTAB 2: USUFRUCT PROPOSALS */}
       {subTab === 'usufruct_proposals' && (
         <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 space-y-5 shadow-xs">
-          <h3 className="text-base font-black text-[#292333] dark:text-white flex items-center gap-2">
-            <Scale className="w-4 h-4 text-[#62339A]" />
+          <h3 className="text-base font-black text-[#1F1F24] dark:text-white flex items-center gap-2">
+            <Scale className="w-4 h-4 text-[#FF4D8D]" />
             <span>{isRtl ? 'مسودات شراكات الانتفاع والاعتمادات الثنائية' : 'Usufruct Proposals & Party Approvals'}</span>
           </h3>
 
@@ -406,12 +406,12 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                 className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-[#E2E8F0] dark:border-slate-700 space-y-2 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="font-black text-[#292333] dark:text-white">
+                  <div className="font-black text-[#1F1F24] dark:text-white">
                     {p.proposerName} — ({p.proposalId})
                   </div>
-                  <span className="font-bold text-[#62339A] dark:text-[#A34FE8]">{p.status}</span>
+                  <span className="font-bold text-[#FF4D8D] dark:text-[#A34FE8]">{p.status}</span>
                 </div>
-                <div className="font-bold text-[#292333] dark:text-slate-200">
+                <div className="font-bold text-[#1F1F24] dark:text-slate-200">
                   {isRtl
                     ? `نسب الأرباح: صاحب المشروع ${p.proposerProfitPct}% · صاحب الموقع ${p.siteOwnerProfitPct}% · منصة باسط ${p.platformUsufructPct}%`
                     : `Split: Proposer ${p.proposerProfitPct}% · Owner ${p.siteOwnerProfitPct}% · BASIT ${p.platformUsufructPct}%`}
@@ -457,12 +457,12 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                 className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-[#E2E8F0] dark:border-slate-700 flex items-center justify-between text-xs"
               >
                 <div>
-                  <div className="font-bold text-[#292333] dark:text-white">
+                  <div className="font-bold text-[#1F1F24] dark:text-white">
                     {p.proposalId} ({p.proposerProfitPct}% / {p.siteOwnerProfitPct}% / {p.platformUsufructPct}%)
                   </div>
                   <div className="text-[#64748B] dark:text-slate-400">{p.termsSummary}</div>
                 </div>
-                <span className="font-black text-[#62339A] dark:text-[#A34FE8]">{p.status}</span>
+                <span className="font-black text-[#FF4D8D] dark:text-[#A34FE8]">{p.status}</span>
               </div>
             ))}
           </div>
@@ -472,8 +472,8 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
       {/* SUBTAB 3: OFFICIAL APPROVED USUFRUCT CONTRACTS */}
       {subTab === 'active_contracts' && (
         <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 space-y-4 shadow-xs">
-          <h3 className="text-base font-black text-[#292333] dark:text-white flex items-center gap-2">
-            <FileCheck2 className="w-4 h-4 text-[#62339A]" />
+          <h3 className="text-base font-black text-[#1F1F24] dark:text-white flex items-center gap-2">
+            <FileCheck2 className="w-4 h-4 text-[#FF4D8D]" />
             <span>{isRtl ? 'عقود تقنية الانتفاع الموثقة والمفعّلة' : 'Official Approved Usufruct Contracts'}</span>
           </h3>
 
@@ -493,12 +493,12 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                      <span className="font-mono font-black text-[#292333] dark:text-white">{cnt.contractId}</span>
+                      <span className="font-mono font-black text-[#1F1F24] dark:text-white">{cnt.contractId}</span>
                       <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">
                         {cnt.contractStatus}
                       </span>
                     </div>
-                    <div className="font-bold text-[#292333] dark:text-slate-200">
+                    <div className="font-bold text-[#1F1F24] dark:text-slate-200">
                       {isRtl
                         ? `التوزيع المعتمد: مشروع ${cnt.proposerProfitPct}% · موقع ${cnt.siteOwnerProfitPct}% · المنصة ${cnt.platformUsufructPct}%`
                         : `Approved Split: ${cnt.proposerProfitPct}% / ${cnt.siteOwnerProfitPct}% / ${cnt.platformUsufructPct}%`}
@@ -511,7 +511,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                     onClick={() =>
                       onExportContractPdf(`عقد انتفاع BASIT | باسط رقم ${cnt.contractId}`)
                     }
-                    className="px-4 py-2 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white font-bold flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-bold flex items-center gap-1.5 cursor-pointer"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     <span>{isRtl ? 'إصدار مستند العقد PDF' : 'Export Contract PDF'}</span>
@@ -530,7 +530,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
             onSubmit={handleSubmitProposal}
             className="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700 p-6 space-y-4 text-xs shadow-2xl"
           >
-            <h3 className="text-base font-black text-[#292333] dark:text-white">
+            <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
               {isRtl ? `مسودة اتفاق انتفاع على: ${proposalTargetOpp.title}` : `Usufruct Proposal: ${proposalTargetOpp.title}`}
             </h3>
             <div className="grid grid-cols-3 gap-2">
@@ -566,7 +566,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                 />
               </div>
             </div>
-            <div className="font-bold text-[#62339A] dark:text-[#A34FE8]">
+            <div className="font-bold text-[#FF4D8D] dark:text-[#A34FE8]">
               {isRtl
                 ? `الإجمالي: ${proposerPct + siteOwnerPct + platformPct}% (يجب أن يساوي 100%)`
                 : `Total: ${proposerPct + siteOwnerPct + platformPct}% (must equal 100%)`}
@@ -592,7 +592,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white font-black cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-black cursor-pointer"
               >
                 {isRtl ? 'إرسال لموافقة الطرف الآخر' : 'Send Proposal'}
               </button>

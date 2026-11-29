@@ -5,27 +5,38 @@
   --font-arabic: 'Cairo', system-ui, sans-serif;
   --font-latin: 'Plus Jakarta Sans', system-ui, sans-serif;
 
-  /* Royal Purple & Neon sRGB Palette */
-  --basit-purple-neon: #A855F7;
-  --basit-purple-vivid: #852BEB;
-  --basit-purple: #5A189A;
-  --basit-purple-dark: #4B148C;
-  --basit-purple-deep: #240046;
-  --basit-purple-edge: #1A052E;
-  --basit-purple-icon: #3B123F;
+  /* Requested Central Design Tokens */
+  --color-primary: #FF4D8D;
+  --color-primary-dark: #E63975;
+  --color-soft-pink: #FFB3CE;
+  --color-peach: #FF9E7D;
+  --color-mint: #A8E6CF;
+  --color-success: #2ECC71;
+  --color-background: #FFFFFF;
+  --color-surface: #F9F9FB;
+  --color-text-primary: #1F1F24;
+  --color-text-secondary: #6E6E77;
+  --color-border: #ECECF2;
 
-  /* Luxury Gold sRGB Palette */
-  --basit-gold-bright: #FFE875;
-  --basit-gold-yellow: #FACC15;
-  --basit-gold: #EAB308;
-  --basit-gold-classic: #D4AF37;
+  /* Backward Compatibility Aliases */
+  --basit-purple-neon: #FF4D8D;
+  --basit-purple-vivid: #E63975;
+  --basit-purple: #FF4D8D;
+  --basit-purple-dark: #E63975;
+  --basit-purple-deep: #1F1F24;
+  --basit-purple-edge: #1F1F24;
+  --basit-purple-icon: #6E6E77;
 
-  /* Pure & Milky White sRGB Palette */
+  --basit-gold-bright: #FFB3CE;
+  --basit-gold-yellow: #FF9E7D;
+  --basit-gold: #FF4D8D;
+  --basit-gold-classic: #E63975;
+
   --basit-white: #FFFFFF;
-  --basit-ivory: #FFFDF7;
-  --basit-ink: #240046;
-  --basit-muted: #4B148C;
-  --basit-border: rgba(212, 175, 55, 0.4);
+  --basit-ivory: #F9F9FB;
+  --basit-ink: #1F1F24;
+  --basit-muted: #6E6E77;
+  --basit-border: #ECECF2;
 }
 
 html {
@@ -36,15 +47,15 @@ html {
 
 body {
   font-family: var(--font-arabic);
-  background-color: #FFFDF7;
-  color: #240046;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
   overflow-x: clip;
   min-height: 100dvh;
 }
 
 .dark body {
-  background-color: #1A052E;
-  color: #FFFDF7;
+  background-color: #120D1D;
+  color: #F9F9FB;
 }
 
 .font-latin,
@@ -69,82 +80,81 @@ a,
 }
 
 /* =========================================================
-   BASIT | باسط — EXPLICIT sRGB SURFACES & GOLD BORDERS
+   BASIT | باسط — UNIFIED DESIGN TOKENS & SURFACES
    ========================================================= */
 .basit-liquid-glass,
 .basit-glass-card,
 .basit-porcelain-card {
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(212, 175, 55, 0.4);
-  box-shadow: 0 10px 26px -12px rgba(36, 0, 70, 0.14);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 10px 26px -12px rgba(255, 77, 141, 0.12);
 }
 
 .dark .basit-liquid-glass,
 .dark .basit-glass-card,
 .dark .basit-porcelain-card {
-  background: rgba(36, 0, 70, 0.92);
-  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(31, 25, 48, 0.95);
+  border: 1px solid rgba(255, 77, 141, 0.25);
   box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.6);
 }
 
 .basit-glass-tile {
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(90, 24, 154, 0.14);
-  box-shadow: 0 4px 16px -8px rgba(36, 0, 70, 0.12);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 16px -8px rgba(31, 31, 36, 0.08);
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .basit-glass-tile:hover {
   transform: translateY(-1px);
-  border-color: rgba(212, 175, 55, 0.55);
-  box-shadow: 0 10px 24px -10px rgba(90, 24, 154, 0.2);
+  border-color: var(--color-primary);
+  box-shadow: 0 10px 24px -10px rgba(255, 77, 141, 0.2);
 }
 
 .dark .basit-glass-tile {
-  background: rgba(36, 0, 70, 0.9);
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.55);
+  background: rgba(31, 25, 48, 0.9);
+  border: 1px solid rgba(255, 77, 141, 0.25);
 }
 
 .basit-glass-pill {
-  background: #FFFDF7;
-  border: 1px solid rgba(212, 175, 55, 0.4);
-  box-shadow: 0 2px 8px -4px rgba(36, 0, 70, 0.1);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px -4px rgba(31, 31, 36, 0.08);
 }
 
 .dark .basit-glass-pill {
-  background: #240046;
-  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: #1F1930;
+  border: 1px solid rgba(255, 77, 141, 0.25);
 }
 
 .basit-glass-search {
-  background: #FFFFFF;
-  border: 1.5px solid rgba(90, 24, 154, 0.25);
-  box-shadow: 0 4px 14px -6px rgba(36, 0, 70, 0.1);
+  background: var(--color-background);
+  border: 1.5px solid var(--color-border);
+  box-shadow: 0 4px 14px -6px rgba(31, 31, 36, 0.08);
 }
 
 .dark .basit-glass-search {
-  background: #240046;
-  border: 1.5px solid rgba(212, 175, 55, 0.4);
+  background: #1F1930;
+  border: 1.5px solid rgba(255, 77, 141, 0.3);
 }
 
 .basit-glass-btn-primary {
-  background: linear-gradient(135deg, #5A189A 0%, #4B148C 55%, #240046 100%);
-  border: 1px solid rgba(212, 175, 55, 0.45);
-  box-shadow: 0 8px 18px -6px rgba(36, 0, 70, 0.42);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  border: 1px solid var(--color-primary-dark);
+  box-shadow: 0 8px 18px -6px rgba(255, 77, 141, 0.4);
   color: #FFFFFF;
   transition: filter 0.18s ease, transform 0.18s ease;
 }
 
 .basit-glass-btn-primary:hover {
-  filter: brightness(1.06);
+  filter: brightness(1.05);
 }
 
 .basit-glass-btn-yellow {
-  background: linear-gradient(135deg, #FFE875 0%, #FACC15 55%, #D4AF37 100%);
-  border: 1px solid rgba(212, 175, 55, 0.75);
-  box-shadow: 0 8px 20px -8px rgba(212, 175, 55, 0.5);
-  color: #240046;
+  background: linear-gradient(135deg, var(--color-peach) 0%, var(--color-primary) 100%);
+  border: 1px solid var(--color-primary);
+  box-shadow: 0 8px 20px -8px rgba(255, 158, 125, 0.4);
+  color: #FFFFFF;
   transition: filter 0.18s ease, transform 0.18s ease;
 }
 
@@ -153,14 +163,14 @@ a,
 }
 
 .basit-glass-icon-halo {
-  background: #FFFDF7;
-  border: 1px solid rgba(212, 175, 55, 0.4);
-  box-shadow: 0 4px 12px -4px rgba(36, 0, 70, 0.12);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 12px -4px rgba(31, 31, 36, 0.08);
 }
 
 .dark .basit-glass-icon-halo {
-  background: #240046;
-  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: #1F1930;
+  border: 1px solid rgba(255, 77, 141, 0.25);
 }
 
 .pt-safe {
@@ -189,14 +199,14 @@ a,
   width: 20px;
   height: 20px;
   border-radius: 9999px;
-  background-color: #FFFDF7;
+  background-color: var(--color-background);
   top: 50%;
   transform: translateY(-50%);
   z-index: 10;
 }
 .dark .ce-coupon-notch::before,
 .dark .ce-coupon-notch::after {
-  background-color: #1A052E;
+  background-color: #120D1D;
 }
 .ce-coupon-notch::before {
   inset-inline-start: -10px;

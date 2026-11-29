@@ -165,8 +165,8 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
 
   if (loading) {
     return (
-      <div className="max-w-[430px] w-full mx-auto p-6 text-center text-xs font-black text-[#3B0764]">
-        <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2 text-[#4C1D95]" />
+      <div className="max-w-[430px] w-full mx-auto p-6 text-center text-xs font-black text-[#1F1F24]">
+        <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2 text-[#FF4D8D]" />
         جاري التحقق من بوابة المدير المالي...
       </div>
     );
@@ -181,18 +181,18 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
         <button
           type="button"
           onClick={onBack}
-          className="min-h-[40px] px-3.5 rounded-xl bg-[#EDE9FE] border border-[#4C1D95]/30 text-xs font-black text-[#3B0764] flex items-center gap-1.5 cursor-pointer"
+          className="min-h-[40px] px-3.5 rounded-xl bg-[#EDE9FE] border border-[#FF4D8D]/30 text-xs font-black text-[#1F1F24] flex items-center gap-1.5 cursor-pointer"
         >
           <ArrowRight className="w-4 h-4" />
           <span>العودة للشاشة الرئيسية</span>
         </button>
 
-        <div className="rounded-[28px] bg-gradient-to-b from-[#3B0764] via-[#4C1D95] to-[#581C87] border-2 border-[#FFD54F] p-5 text-white shadow-xl space-y-4">
+        <div className="rounded-[28px] bg-gradient-to-b from-[#1F1F24] via-[#E63975] to-[#6E6E77] border-2 border-[#FFB3CE] p-5 text-white shadow-xl space-y-4">
           <div className="flex flex-col items-center text-center space-y-2">
             <div className="p-1.5 rounded-2xl bg-white shadow-[0_10px_28px_rgba(255,213,79,0.55)]">
               <BasitBrandMark size="md" isRtl />
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFD54F] text-[#3B0764] text-[11px] font-black">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFB3CE] text-[#1F1F24] text-[11px] font-black">
               <Shield className="w-3.5 h-3.5" />
               <span>بوابة المدير المالي (الخزينة الفرعية)</span>
             </div>
@@ -203,7 +203,7 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
 
           <form onSubmit={handleLogin} className="space-y-3">
             <div>
-              <label className="block text-[11px] font-black text-[#FFD54F] mb-1">
+              <label className="block text-[11px] font-black text-[#FF4D8D] mb-1">
                 اسم المستخدم (Username)
               </label>
               <input
@@ -213,12 +213,12 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="مثال: fm_cairo1"
                 dir="ltr"
-                className="w-full min-h-[44px] px-3 rounded-xl bg-white text-[#3B0764] text-xs font-black border-2 border-[#FFD54F]/70"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white text-[#1F1F24] text-xs font-black border-2 border-[#FFB3CE]/70"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-black text-[#FFD54F] mb-1">
+              <label className="block text-[11px] font-black text-[#FF4D8D] mb-1">
                 كلمة المرور
               </label>
               <input
@@ -228,14 +228,14 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 dir="ltr"
-                className="w-full min-h-[44px] px-3 rounded-xl bg-white text-[#3B0764] text-xs font-black border-2 border-[#FFD54F]/70"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white text-[#1F1F24] text-xs font-black border-2 border-[#FFB3CE]/70"
               />
             </div>
 
             <button
               type="submit"
               disabled={loggingIn}
-              className="w-full min-h-[46px] rounded-2xl bg-gradient-to-r from-[#FFD54F] via-[#FACC15] to-[#EAB308] text-[#3B0764] text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+              className="w-full min-h-[46px] rounded-2xl bg-gradient-to-r from-[#FFB3CE] via-[#FACC15] to-[#EAB308] text-[#1F1F24] text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-lg"
             >
               {loggingIn ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
               <span>دخول بوابة المدير المالي</span>
@@ -252,9 +252,9 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
       className="max-w-[430px] w-full mx-auto p-3 space-y-3.5 overflow-x-hidden pb-16"
     >
       {/* Top Bar */}
-      <div className="rounded-2xl bg-gradient-to-r from-[#3B0764] via-[#4C1D95] to-[#581C87] border border-[#FFD54F]/75 p-3 text-white flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-2xl bg-gradient-to-r from-[#1F1F24] via-[#E63975] to-[#6E6E77] border border-[#FFB3CE]/75 p-3 text-white flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
-          <div className="text-xs font-black text-[#FFD54F] truncate">
+          <div className="text-xs font-black text-[#FF4D8D] truncate">
             {manager.fullName} (@{manager.username})
           </div>
           <div className="text-[10px] font-bold text-[#EDE9FE]">
@@ -265,7 +265,7 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
           <button
             type="button"
             onClick={() => setShowPwdForm((p) => !p)}
-            className="min-h-[36px] px-2.5 rounded-xl bg-[#FFD54F] text-[#3B0764] text-[10px] font-black flex items-center gap-1 cursor-pointer"
+            className="min-h-[36px] px-2.5 rounded-xl bg-[#FFB3CE] text-[#1F1F24] text-[10px] font-black flex items-center gap-1 cursor-pointer"
           >
             <KeyRound className="w-3.5 h-3.5" />
             <span>كلمة المرور</span>
@@ -282,14 +282,14 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
       </div>
 
       {/* Sub-Treasury Isolated Counter (NEVER shows Owner Balances) */}
-      <div className="rounded-2xl bg-gradient-to-r from-[#FEF9C3] to-[#FFD54F] border-2 border-[#3B0764] p-3 flex flex-wrap items-center justify-between gap-2 text-[#3B0764]">
+      <div className="rounded-2xl bg-gradient-to-r from-[#F9F9FB] to-[#FFB3CE] border-2 border-[#1F1F24] p-3 flex flex-wrap items-center justify-between gap-2 text-[#1F1F24]">
         <div>
           <div className="text-[10px] font-black">إجمالي عمليات خزينتك الفرعية</div>
           <div className="text-lg font-black tabular-nums">
             {(workspace?.subTreasuryTotalEGP || 0).toLocaleString()} ج.م
           </div>
         </div>
-        <div className="text-[10px] font-black px-2.5 py-1 rounded-lg bg-[#3B0764] text-[#FFD54F]">
+        <div className="text-[10px] font-black px-2.5 py-1 rounded-lg bg-[#1F1F24] text-[#FF4D8D]">
           مراقبة ذكية كل 45 يوماً
         </div>
       </div>
@@ -297,16 +297,16 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
       {showPwdForm && (
         <form
           onSubmit={handlePasswordChange}
-          className="rounded-2xl border-2 border-[#3B0764] bg-[#FFFBEB] p-3 space-y-2"
+          className="rounded-2xl border-2 border-[#1F1F24] bg-[#F9F9FB] p-3 space-y-2"
         >
-          <div className="text-xs font-black text-[#3B0764]">تغيير كلمة المرور الخاصة بك</div>
+          <div className="text-xs font-black text-[#1F1F24]">تغيير كلمة المرور الخاصة بك</div>
           <input
             type="password"
             required
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
             placeholder="كلمة المرور الحالية"
-            className="w-full min-h-[38px] px-2.5 rounded-xl border border-[#4C1D95]/35 bg-white text-xs font-bold"
+            className="w-full min-h-[38px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold"
           />
           <input
             type="password"
@@ -315,12 +315,12 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             placeholder="كلمة المرور الجديدة (8 أحرف على الأقل)"
-            className="w-full min-h-[38px] px-2.5 rounded-xl border border-[#4C1D95]/35 bg-white text-xs font-bold"
+            className="w-full min-h-[38px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold"
           />
           <button
             type="submit"
             disabled={changingPwd}
-            className="w-full min-h-[40px] rounded-xl bg-[#3B0764] text-[#FFD54F] text-xs font-black cursor-pointer"
+            className="w-full min-h-[40px] rounded-xl bg-[#1F1F24] text-[#FF4D8D] text-xs font-black cursor-pointer"
           >
             {changingPwd ? 'جاري التحديث...' : 'حفظ كلمة المرور الجديدة'}
           </button>
@@ -330,9 +330,9 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
       {/* Strictly Allowed 4 Scope Actions */}
       <form
         onSubmit={handleOperationSubmit}
-        className="rounded-2xl border-2 border-[#3B0764] bg-[#FFFBEB] p-3 space-y-2.5"
+        className="rounded-2xl border-2 border-[#1F1F24] bg-[#F9F9FB] p-3 space-y-2.5"
       >
-        <div className="text-xs font-black text-[#3B0764]">
+        <div className="text-xs font-black text-[#1F1F24]">
           تسجيل حركة جديدة (الخزينة الفرعية)
         </div>
 
@@ -352,8 +352,8 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
                 onClick={() => setActionType(btn.id)}
                 className={`min-h-[42px] px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer ${
                   active
-                    ? 'bg-[#3B0764] text-[#FFD54F] border border-[#FFD54F]'
-                    : 'bg-white text-[#3B0764] border border-[#4C1D95]/30'
+                    ? 'bg-[#1F1F24] text-[#FF4D8D] border border-[#FFB3CE]'
+                    : 'bg-white text-[#1F1F24] border border-[#FF4D8D]/30'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -380,7 +380,7 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
           value={partyName}
           onChange={(e) => setPartyName(e.target.value)}
           placeholder="اسم العميل أو المورد"
-          className="w-full min-h-[40px] px-3 rounded-xl border border-[#4C1D95]/35 bg-white text-xs font-bold text-[#3B0764]"
+          className="w-full min-h-[40px] px-3 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
         />
         <input
           type="text"
@@ -388,7 +388,7 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="تفاصيل العملية أو بنود عرض السعر"
-          className="w-full min-h-[40px] px-3 rounded-xl border border-[#4C1D95]/35 bg-white text-xs font-bold text-[#3B0764]"
+          className="w-full min-h-[40px] px-3 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
         />
 
         <div className="grid grid-cols-2 gap-2">
@@ -400,12 +400,12 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
             value={amountEGP}
             onChange={(e) => setAmountEGP(e.target.value)}
             placeholder="المبلغ (ج.م)"
-            className="min-h-[40px] px-2.5 rounded-xl border border-[#4C1D95]/35 bg-white text-xs font-bold text-[#3B0764] tabular-nums"
+            className="min-h-[40px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24] tabular-nums"
           />
           <select
             value={channel}
             onChange={(e) => setChannel(e.target.value as OwnerFinanceChannel)}
-            className="min-h-[40px] px-2 rounded-xl border border-[#4C1D95]/35 bg-white text-xs font-bold text-[#3B0764]"
+            className="min-h-[40px] px-2 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
           >
             <option value="treasury">الخزينة الفرعية</option>
             <option value="bank">تحويل بنكي</option>
@@ -421,7 +421,7 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
                 e.target.value === 'whatsapp' || e.target.value === 'email' ? e.target.value : 'none'
               )
             }
-            className="min-h-[40px] px-2 rounded-xl border border-[#4C1D95]/35 bg-white text-xs font-bold text-[#3B0764]"
+            className="min-h-[40px] px-2 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
           >
             <option value="none">تسجيل فقط</option>
             <option value="whatsapp">تجهيز إرسال واتساب</option>
@@ -432,14 +432,14 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
             value={shareTarget}
             onChange={(e) => setShareTarget(e.target.value)}
             placeholder={sharedVia === 'email' ? 'البريد المستلم' : 'رقم الواتساب (اختياري)'}
-            className="min-h-[40px] px-2.5 rounded-xl border border-[#4C1D95]/35 bg-white text-xs font-bold text-[#3B0764]"
+            className="min-h-[40px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
           />
         </div>
 
         <button
           type="submit"
           disabled={submitting}
-          className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#3B0764] to-[#4C1D95] text-[#FFD54F] text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-[#FF4D8D] text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
         >
           {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
           <span>ترحيل الحركة إلى الخزينة الفرعية</span>
@@ -458,7 +458,7 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
             </a>
             <a
               href={lastShareLinks.mailtoUrl}
-              className="flex-1 min-h-[38px] px-3 rounded-xl bg-[#4C1D95] text-[#FFD54F] text-[11px] font-black flex items-center justify-center gap-1.5"
+              className="flex-1 min-h-[38px] px-3 rounded-xl bg-[#E63975] text-[#FF4D8D] text-[11px] font-black flex items-center justify-center gap-1.5"
             >
               <Mail className="w-4 h-4 shrink-0" />
               <span>إرسال بالإيميل</span>
@@ -469,15 +469,15 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
 
       {/* Sub-Treasury Operations Log */}
       <div className="space-y-2">
-        <div className="text-xs font-black text-[#3B0764] px-1">
+        <div className="text-xs font-black text-[#1F1F24] px-1">
           سجل حركات الخزينة الفرعية ({workspace?.entries.length || 0})
         </div>
         {(workspace?.entries || []).map((entry) => (
           <div
             key={entry.entryId}
-            className="p-3 rounded-xl border border-[#3B0764]/30 bg-white space-y-1"
+            className="p-3 rounded-xl border border-[#1F1F24]/30 bg-white space-y-1"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-black text-[#3B0764]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-black text-[#1F1F24]">
               <span>
                 {entry.actionType === 'purchase'
                   ? 'مشتريات'
@@ -490,9 +490,9 @@ export const FinanceManagerPortalView: React.FC<FinanceManagerPortalViewProps> =
               </span>
               <span className="tabular-nums">{entry.amountEGP.toLocaleString()} ج.م</span>
             </div>
-            <div className="text-[11px] font-bold text-[#581C87]">{entry.description}</div>
+            <div className="text-[11px] font-bold text-[#6E6E77]">{entry.description}</div>
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[10px] font-black">
-              <span className="text-[#581C87]">{entry.entryDate}</span>
+              <span className="text-[#6E6E77]">{entry.entryDate}</span>
               <span
                 className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${
                   entry.aiAuditStatus === 'flagged'

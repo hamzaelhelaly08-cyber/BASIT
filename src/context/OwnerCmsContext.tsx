@@ -35,8 +35,8 @@ interface OwnerCmsContextValue {
 }
 
 const DEFAULT_CONTEXT: OwnerCmsContextValue = {
-  primaryPurple: '#62339A',
-  accentYellow: '#FFC928',
+  primaryPurple: '#FF4D8D',
+  accentYellow: '#FF4D8D',
   heroBadgeAr: DEFAULT_HERO_BADGE_AR,
   heroTitleAr: DEFAULT_HERO_TITLE_AR,
   heroSubtitleAr: DEFAULT_HERO_SUBTITLE_AR,
@@ -82,11 +82,11 @@ export const OwnerCmsProvider: React.FC<{
 }> = ({ settings, children }) => {
   const primaryPurple = isTrueRoyalPurpleHex(settings?.cmsPrimaryPurple)
     ? settings!.cmsPrimaryPurple!.trim().toUpperCase()
-    : '#62339A';
+    : '#FF4D8D';
 
   const accentYellow = isGoldYellowHex(settings?.cmsAccentYellow)
     ? settings!.cmsAccentYellow!.trim().toUpperCase()
-    : '#FFC928';
+    : '#FF4D8D';
 
   const heroBadgeAr =
     settings?.cmsHeroBadgeAr && settings.cmsHeroBadgeAr.trim().length >= 2

@@ -31,7 +31,7 @@ export const OfficialCountryFlag: React.FC<OfficialCountryFlagProps> = ({
         <g transform="translate(18, 12)">
           <path d="M-3.4,-1.3 L-1.6,-1.6 L-1.4,1.2 L-3.1,0.8 Z" fill="#C09300" />
           <path d="M3.4,-1.3 L1.6,-1.6 L1.4,1.2 L3.1,0.8 Z" fill="#C09300" />
-          <path d="M-1.9,-2.2 L1.9,-2.2 L1.5,1.2 L0,2.4 L-1.5,1.2 Z" fill="#D4AF37" stroke="#9A7200" strokeWidth="0.25" />
+          <path d="M-1.9,-2.2 L1.9,-2.2 L1.5,1.2 L0,2.4 L-1.5,1.2 Z" fill="#FFB3CE" stroke="#9A7200" strokeWidth="0.25" />
           <circle cx="0" cy="-2.75" r="0.7" fill="#C09300" />
           <path d="M0.3,-2.95 L1.35,-2.7 L0.45,-2.35 Z" fill="#9A7200" />
           <rect x="-0.85" y="-1.1" width="1.7" height="0.65" fill="#CE1126" />

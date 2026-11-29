@@ -161,7 +161,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
   return (
     <div className="space-y-4 pb-8">
       {/* Header Banner */}
-      <section className="rounded-[24px] bg-gradient-to-br from-[#3B0764] via-[#4C1D95] to-[#581C87] text-white p-4 shadow-lg border border-[#FFD54F]/40 space-y-3">
+      <section className="rounded-[24px] bg-gradient-to-br from-[#1F1F24] via-[#E63975] to-[#6E6E77] text-white p-4 shadow-lg border border-[#FFB3CE]/40 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <button
@@ -169,10 +169,10 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
               onClick={onBackHome}
               className="min-h-[36px] px-3 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-black flex items-center gap-1.5 cursor-pointer"
             >
-              <BackIcon className="w-4 h-4 text-[#FFD54F]" />
+              <BackIcon className="w-4 h-4 text-[#FF4D8D]" />
               <span>{isRtl ? 'الرئيسية' : 'Home'}</span>
             </button>
-            <span className="px-2.5 py-1 rounded-full bg-[#FFD54F]/20 text-[#FFD54F] text-[10px] font-black">
+            <span className="px-2.5 py-1 rounded-full bg-[#FFB3CE]/20 text-[#FF4D8D] text-[10px] font-black">
               B2B
             </span>
           </div>
@@ -183,7 +183,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
               onClick={() => onSwitchMode('checkout')}
               className={`min-h-[36px] px-3 rounded-xl text-[11px] font-black cursor-pointer transition-colors ${
                 mode === 'checkout'
-                  ? 'bg-[#FFD54F] text-[#3B0764]'
+                  ? 'bg-[#FFB3CE] text-[#1F1F24]'
                   : 'bg-white/15 text-white hover:bg-white/25'
               }`}
             >
@@ -194,7 +194,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
               onClick={() => onSwitchMode('tracking')}
               className={`min-h-[36px] px-3 rounded-xl text-[11px] font-black cursor-pointer transition-colors ${
                 mode === 'tracking'
-                  ? 'bg-[#FFD54F] text-[#3B0764]'
+                  ? 'bg-[#FFB3CE] text-[#1F1F24]'
                   : 'bg-white/15 text-white hover:bg-white/25'
               }`}
             >
@@ -203,7 +203,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
           </div>
         </div>
 
-        <h1 className="text-lg font-black text-[#FFD54F]">
+        <h1 className="text-lg font-black text-[#FF4D8D]">
           {mode === 'checkout'
             ? isRtl
               ? 'استكمال التعاقد وعنوان التوريد B2B'
@@ -219,7 +219,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
           {/* Form */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-[24px] bg-white dark:bg-[#1B132B] border border-[#4C1D95]/15 dark:border-[#C084FC]/20 p-4 shadow-xs space-y-4"
+            className="rounded-[24px] bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/15 dark:border-[#C084FC]/20 p-4 shadow-xs space-y-4"
           >
             {formError && (
               <div className="p-3 rounded-2xl bg-rose-50 border border-rose-300 text-rose-800 text-xs font-bold flex items-center gap-2">
@@ -231,10 +231,10 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
             {/* Map Pin Location Selector */}
             <div className="space-y-2">
               <label className="text-xs font-black text-[#1E1633] dark:text-white flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-[#4C1D95] dark:text-[#F5C451]" />
+                <MapPin className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D]" />
                 <span>{isRtl ? 'تحديد الموقع (Pin Location)' : 'Select Delivery Zone Pin'}</span>
               </label>
-              <div className="rounded-2xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#4C1D95]/12 p-3 space-y-2.5">
+              <div className="rounded-2xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/12 p-3 space-y-2.5">
                 <div className="flex flex-wrap gap-1.5">
                   {B2B_MAP_PINS.map((pin) => {
                     const active = pin.id === selectedPinId;
@@ -250,8 +250,8 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                         }}
                         className={`min-h-[38px] px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-all ${
                           active
-                            ? 'bg-[#4C1D95] text-white shadow-xs'
-                            : 'bg-white dark:bg-[#1B132B] text-[#1E1633] dark:text-[#EDE9FE] border border-[#4C1D95]/15'
+                            ? 'bg-[#E63975] text-white shadow-xs'
+                            : 'bg-white dark:bg-[#1B132B] text-[#1E1633] dark:text-[#EDE9FE] border border-[#FF4D8D]/15'
                         }`}
                       >
                         <Navigation className="w-3 h-3 shrink-0" />
@@ -260,7 +260,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                     );
                   })}
                 </div>
-                <div className="text-[11px] font-mono text-[#4C1D95] dark:text-[#F5C451] flex items-center gap-1.5" dir="ltr">
+                <div className="text-[11px] font-mono text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center gap-1.5" dir="ltr">
                   <MapPin className="w-3.5 h-3.5" />
                   <span>GPS Pin Locked: {selectedPin.coords}</span>
                 </div>
@@ -271,7 +271,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
             <div className="grid grid-cols-1 gap-3">
               <div className="space-y-1">
                 <label className="text-xs font-black text-[#1E1633] dark:text-white flex items-center gap-1.5">
-                  <Building2 className="w-4 h-4 text-[#4C1D95] dark:text-[#F5C451]" />
+                  <Building2 className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D]" />
                   <span>{isRtl ? 'اسم الشركة / المصنع *' : 'Company / Factory Name *'}</span>
                 </label>
                 <input
@@ -280,7 +280,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
                   placeholder={isRtl ? 'مثال: مصنع السويدي أو شركة XD EGEMAC' : 'e.g. El Sewedy Electric / Factory B'}
-                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#4C1D95]/20 text-xs font-bold text-[#1E1633] dark:text-white focus:outline-none focus:border-[#4C1D95]"
+                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/20 text-xs font-bold text-[#1E1633] dark:text-white focus:outline-none focus:border-[#FF4D8D]"
                 />
               </div>
 
@@ -291,7 +291,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                 <select
                   value={locationType}
                   onChange={(e) => setLocationType(e.target.value as B2BLocationType)}
-                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#4C1D95]/20 text-xs font-bold text-[#1E1633] dark:text-white focus:outline-none focus:border-[#4C1D95]"
+                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/20 text-xs font-bold text-[#1E1633] dark:text-white focus:outline-none focus:border-[#FF4D8D]"
                 >
                   {B2B_LOCATION_TYPES.map((lt) => (
                     <option key={lt.id} value={lt.id}>
@@ -314,7 +314,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder={isRtl ? 'القطعة، المحور، البوابة الرئيسية' : 'Plot number, main gate, landmark'}
-                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#4C1D95]/20 text-xs font-bold text-[#1E1633] dark:text-white focus:outline-none focus:border-[#4C1D95]"
+                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/20 text-xs font-bold text-[#1E1633] dark:text-white focus:outline-none focus:border-[#FF4D8D]"
                 />
               </div>
 
@@ -327,7 +327,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                   value={floor}
                   onChange={(e) => setFloor(e.target.value)}
                   placeholder={isRtl ? 'الأرضي / 2' : 'Ground / 2nd'}
-                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#4C1D95]/20 text-xs font-bold text-[#1E1633] dark:text-white focus:outline-none focus:border-[#4C1D95]"
+                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/20 text-xs font-bold text-[#1E1633] dark:text-white focus:outline-none focus:border-[#FF4D8D]"
                 />
               </div>
 
@@ -340,7 +340,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                   value={apartment}
                   onChange={(e) => setApartment(e.target.value)}
                   placeholder={isRtl ? 'مكتب 4 / عنبر ب' : 'Office 4 / Gate B'}
-                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#4C1D95]/20 text-xs font-bold text-[#1E1633] dark:text-white focus:outline-none focus:border-[#4C1D95]"
+                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/20 text-xs font-bold text-[#1E1633] dark:text-white focus:outline-none focus:border-[#FF4D8D]"
                 />
               </div>
             </div>
@@ -349,7 +349,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
             <div className="grid grid-cols-2 gap-2.5">
               <div className="space-y-1">
                 <label className="text-xs font-black text-[#1E1633] dark:text-white flex items-center gap-1">
-                  <User className="w-3.5 h-3.5 text-[#4C1D95] dark:text-[#F5C451]" />
+                  <User className="w-3.5 h-3.5 text-[#FF4D8D] dark:text-[#FF4D8D]" />
                   <span>{isRtl ? 'مسؤول الاستلام' : 'Receiving Officer'}</span>
                 </label>
                 <input
@@ -357,13 +357,13 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
                   placeholder={isRtl ? 'الاسم الثلاثي' : 'Full name'}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#4C1D95]/20 text-xs font-bold text-[#1E1633] dark:text-white focus:outline-none focus:border-[#4C1D95]"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/20 text-xs font-bold text-[#1E1633] dark:text-white focus:outline-none focus:border-[#FF4D8D]"
                 />
               </div>
 
               <div className="space-y-1">
                 <label className="text-xs font-black text-[#1E1633] dark:text-white flex items-center gap-1">
-                  <Phone className="w-3.5 h-3.5 text-[#4C1D95] dark:text-[#F5C451]" />
+                  <Phone className="w-3.5 h-3.5 text-[#FF4D8D] dark:text-[#FF4D8D]" />
                   <span>{isRtl ? 'الهاتف' : 'Phone'}</span>
                 </label>
                 <input
@@ -372,17 +372,17 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+20 10..."
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#4C1D95]/20 text-xs font-bold text-[#1E1633] dark:text-white focus:outline-none focus:border-[#4C1D95]"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/20 text-xs font-bold text-[#1E1633] dark:text-white focus:outline-none focus:border-[#FF4D8D]"
                 />
               </div>
             </div>
 
-            <label className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#F5F3FF] dark:bg-[#241B38] border border-[#4C1D95]/15 cursor-pointer">
+            <label className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#F5F3FF] dark:bg-[#241B38] border border-[#FF4D8D]/15 cursor-pointer">
               <input
                 type="checkbox"
                 checked={createCorporateAccount}
                 onChange={(e) => setCreateCorporateAccount(e.target.checked)}
-                className="w-4 h-4 accent-[#4C1D95]"
+                className="w-4 h-4 accent-[#E63975]"
               />
               <span className="text-[11px] font-bold text-[#1E1633] dark:text-[#EDE9FE]">
                 {isRtl
@@ -393,15 +393,15 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
 
             <button
               type="submit"
-              className="w-full min-h-[50px] rounded-2xl bg-[#4C1D95] hover:bg-[#3B0764] text-white font-black text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-all active:scale-99"
+              className="w-full min-h-[50px] rounded-2xl bg-[#E63975] hover:bg-[#1F1F24] text-white font-black text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-all active:scale-99"
             >
-              <CheckCircle2 className="w-5 h-5 text-[#F5C451]" />
+              <CheckCircle2 className="w-5 h-5 text-[#FF4D8D]" />
               <span>{isRtl ? 'تأكيد التعاقد والانتقال لتتبع الوجبات' : 'Confirm Order & Open Meal Tracker'}</span>
             </button>
           </form>
 
           {/* Summary Card */}
-          <aside className="rounded-[24px] bg-white dark:bg-[#1B132B] border border-[#4C1D95]/15 dark:border-[#C084FC]/20 p-4 shadow-xs space-y-3">
+          <aside className="rounded-[24px] bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/15 dark:border-[#C084FC]/20 p-4 shadow-xs space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-black text-[#1E1633] dark:text-white">
                 {isRtl ? 'ملخص أمر التوريد' : 'Order Summary'}
@@ -409,7 +409,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
               <button
                 type="button"
                 onClick={onBrowseFreshWorld}
-                className="text-xs font-black text-[#4C1D95] dark:text-[#F5C451] cursor-pointer hover:underline"
+                className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D] cursor-pointer hover:underline"
               >
                 {isRtl ? '+ إضافة منتجات' : '+ Add Items'}
               </button>
@@ -424,7 +424,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                 {cartItems.map((item) => (
                   <div
                     key={item.id}
-                    className="p-2.5 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#4C1D95]/10 flex items-center justify-between gap-2 text-xs"
+                    className="p-2.5 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/10 flex items-center justify-between gap-2 text-xs"
                   >
                     <div className="min-w-0">
                       <div className="font-black text-[#1E1633] dark:text-white truncate">
@@ -434,7 +434,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                         x{item.quantity}
                       </div>
                     </div>
-                    <div className="font-black text-[#4C1D95] dark:text-[#F5C451] shrink-0 tabular-nums" dir="ltr">
+                    <div className="font-black text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0 tabular-nums" dir="ltr">
                       {typeof item.approvedPrice === 'number'
                         ? `${(item.approvedPrice * item.quantity).toLocaleString()} ${currencyLabel}`
                         : isRtl
@@ -446,11 +446,11 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
               </div>
             )}
 
-            <div className="pt-2.5 border-t border-[#4C1D95]/12 flex items-center justify-between">
+            <div className="pt-2.5 border-t border-[#FF4D8D]/12 flex items-center justify-between">
               <span className="text-xs font-bold text-[#5E5570] dark:text-[#C4B5FD]">
                 {isRtl ? 'الإجمالي المبدئي' : 'Subtotal'}
               </span>
-              <span className="text-base font-black text-[#3B0764] dark:text-[#F5C451] tabular-nums" dir="ltr">
+              <span className="text-base font-black text-[#1F1F24] dark:text-[#FF4D8D] tabular-nums" dir="ltr">
                 {pricedTotal.toLocaleString()} {currencyLabel}
               </span>
             </div>
@@ -460,8 +460,8 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
         /* Tracking Mode */
         <section className="space-y-4">
           {!activeOrder ? (
-            <div className="rounded-[24px] bg-white dark:bg-[#1B132B] border border-[#4C1D95]/15 dark:border-[#C084FC]/20 p-6 text-center space-y-3 shadow-xs">
-              <Truck className="w-10 h-10 text-[#4C1D95] dark:text-[#F5C451] mx-auto" />
+            <div className="rounded-[24px] bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/15 dark:border-[#C084FC]/20 p-6 text-center space-y-3 shadow-xs">
+              <Truck className="w-10 h-10 text-[#FF4D8D] dark:text-[#FF4D8D] mx-auto" />
               <div className="space-y-1">
                 <h2 className="text-sm font-black text-[#1E1633] dark:text-white">
                   {isRtl ? 'لا توجد شحنات قيد التتبع حالياً' : 'No active tracked B2B orders yet'}
@@ -476,14 +476,14 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                 <button
                   type="button"
                   onClick={onBrowseFreshWorld}
-                  className="min-h-[42px] px-4 rounded-xl bg-[#4C1D95] text-white text-xs font-black cursor-pointer"
+                  className="min-h-[42px] px-4 rounded-xl bg-[#E63975] text-white text-xs font-black cursor-pointer"
                 >
                   {isRtl ? 'تصفح المطابخ المركزية' : 'Browse Central Kitchens'}
                 </button>
                 <button
                   type="button"
                   onClick={() => onSwitchMode('checkout')}
-                  className="min-h-[42px] px-4 rounded-xl bg-[#F5C451] text-[#2A0E4D] text-xs font-black cursor-pointer"
+                  className="min-h-[42px] px-4 rounded-xl bg-[#FFB3CE] text-[#2A0E4D] text-xs font-black cursor-pointer"
                 >
                   {isRtl ? 'نموذج تعاقد جديد' : 'New B2B Order Form'}
                 </button>
@@ -500,8 +500,8 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                       onClick={() => setSelectedOrderId(ord.id)}
                       className={`min-h-[38px] px-3 rounded-xl text-xs font-black shrink-0 cursor-pointer transition-colors ${
                         ord.id === activeOrder.id
-                          ? 'bg-[#4C1D95] text-white'
-                          : 'bg-white dark:bg-[#1B132B] text-[#1E1633] dark:text-white border border-[#4C1D95]/15'
+                          ? 'bg-[#E63975] text-white'
+                          : 'bg-white dark:bg-[#1B132B] text-[#1E1633] dark:text-white border border-[#FF4D8D]/15'
                       }`}
                     >
                       {ord.id} · {ord.companyName}
@@ -510,17 +510,17 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                 </div>
               )}
 
-              <div className="rounded-[24px] bg-white dark:bg-[#1B132B] border border-[#4C1D95]/15 dark:border-[#C084FC]/20 p-4 shadow-xs space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#4C1D95]/12">
+              <div className="rounded-[24px] bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/15 dark:border-[#C084FC]/20 p-4 shadow-xs space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#FF4D8D]/12">
                   <div className="space-y-1">
-                    <div className="text-[11px] font-mono font-black text-[#4C1D95] dark:text-[#F5C451]">
+                    <div className="text-[11px] font-mono font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
                       {activeOrder.id} · {activeOrder.createdAt}
                     </div>
                     <h2 className="text-base font-black text-[#1E1633] dark:text-white">
                       {activeOrder.companyName}
                     </h2>
                     <div className="text-[11px] font-bold text-[#5E5570] dark:text-[#C4B5FD] flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#4C1D95] dark:text-[#F5C451]" />
+                      <MapPin className="w-3.5 h-3.5 text-[#FF4D8D] dark:text-[#FF4D8D]" />
                       <span>
                         {activeOrder.mapPinLabel} — {activeOrder.address}
                       </span>
@@ -531,9 +531,9 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                     <button
                       type="button"
                       onClick={() => onAdvanceOrderStage(activeOrder.id)}
-                      className="min-h-[40px] px-3.5 rounded-xl bg-[#4C1D95] hover:bg-[#3B0764] text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-xs active:scale-95 transition-all"
+                      className="min-h-[40px] px-3.5 rounded-xl bg-[#E63975] hover:bg-[#1F1F24] text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-xs active:scale-95 transition-all"
                     >
-                      <Sparkles className="w-4 h-4 text-[#F5C451]" />
+                      <Sparkles className="w-4 h-4 text-[#FF4D8D]" />
                       <span>{isRtl ? 'المرحلة التالية' : 'Advance Stage'}</span>
                     </button>
                   )}
@@ -551,18 +551,18 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                         key={stage.id}
                         className={`p-3.5 rounded-2xl border transition-all space-y-1.5 ${
                           isCurrent
-                            ? 'bg-[#F5F3FF] dark:bg-[#241B38] border-[#4C1D95] shadow-xs'
+                            ? 'bg-[#F5F3FF] dark:bg-[#241B38] border-[#FF4D8D] shadow-xs'
                             : completed
-                              ? 'bg-[#FAF8F5] dark:bg-[#120D1D] border-[#4C1D95]/30'
-                              : 'bg-[#FAF8F5] dark:bg-[#120D1D] border-[#4C1D95]/10 opacity-75'
+                              ? 'bg-[#FAF8F5] dark:bg-[#120D1D] border-[#FF4D8D]/30'
+                              : 'bg-[#FAF8F5] dark:bg-[#120D1D] border-[#FF4D8D]/10 opacity-75'
                         }`}
                       >
                         <div className="flex items-center justify-between">
                           <div
                             className={`w-9 h-9 rounded-xl flex items-center justify-center ${
                               completed
-                                ? 'bg-[#4C1D95] text-[#F5C451]'
-                                : 'bg-white dark:bg-[#1B132B] text-[#4C1D95] dark:text-[#C4B5FD]'
+                                ? 'bg-[#E63975] text-[#FF4D8D]'
+                                : 'bg-white dark:bg-[#1B132B] text-[#FF4D8D] dark:text-[#C4B5FD]'
                             }`}
                           >
                             <StageIcon className="w-4 h-4" />

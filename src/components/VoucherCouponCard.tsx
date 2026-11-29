@@ -193,7 +193,7 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
     available: {
       labelAr: 'متاح للاستخدام',
       labelEn: 'Available',
-      cls: 'bg-[#F7F5FA] text-[#4A2378]',
+      cls: 'bg-[#F9F9FB] text-[#E63975]',
       icon: <CheckCircle2 className="w-3.5 h-3.5" />,
     },
     used: {
@@ -205,7 +205,7 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
     expired: {
       labelAr: 'منتهي الصلاحية',
       labelEn: 'Expired',
-      cls: 'bg-amber-500 text-white',
+      cls: 'bg-[#F9F9FB]0 text-white',
       icon: <Clock className="w-3.5 h-3.5" />,
     },
     cancelled: {
@@ -222,7 +222,7 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
   return (
     <div className="ce-coupon-notch basit-liquid-glass rounded-3xl overflow-hidden flex flex-col">
       {/* Top BASIT | باسط Indigo Voucher Stub */}
-      <div className="bg-gradient-to-br from-[#62339A] to-[#4A2378] p-3.5 sm:p-4 text-white relative">
+      <div className="bg-gradient-to-br from-[#FF4D8D] to-[#E63975] p-3.5 sm:p-4 text-white relative">
         <div className="flex items-start justify-between gap-2.5">
           <div className="flex items-center gap-2.5 min-w-0">
             <Service3DIcon iconKey={coupon.iconKey} size="sm" />
@@ -249,7 +249,7 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
 
         {/* Pre-Expiry Warning Strip */}
         {couponState.status === 'available' && (
-          <div className="mt-2.5 px-2.5 py-1 rounded-xl bg-white/12 border border-white/20 flex items-center gap-1.5 text-[10px] font-bold text-[#F7F5FA]">
+          <div className="mt-2.5 px-2.5 py-1 rounded-xl bg-white/12 border border-white/20 flex items-center gap-1.5 text-[10px] font-bold text-[#F9F9FB]">
             <AlertTriangle className="w-3.5 h-3.5 text-[#7DD3FC] shrink-0" />
             <span>
               {isRtl
@@ -271,10 +271,10 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
                 value={customDiscountInput}
                 onChange={(e) => setCustomDiscountInput(e.target.value)}
                 placeholder={isRtl ? 'مثال: عرض تجريبي' : 'e.g. Demo Offer'}
-                className="mt-1 px-3 py-2 min-h-[44px] rounded-xl bg-white text-[#292333] text-xs font-black w-48 focus:outline-none"
+                className="mt-1 px-3 py-2 min-h-[44px] rounded-xl bg-white text-[#1F1F24] text-xs font-black w-48 focus:outline-none"
               />
             ) : (
-              <div className="inline-block mt-1 px-3 py-1 rounded-xl bg-white text-[#4A2378] text-xs sm:text-sm font-black shadow-xs">
+              <div className="inline-block mt-1 px-3 py-1 rounded-xl bg-white text-[#E63975] text-xs sm:text-sm font-black shadow-xs">
                 {customDiscountInput.trim() ||
                   (isRtl
                     ? coupon.defaultDiscountLabelAr
@@ -303,7 +303,7 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
       </div>
 
       {/* Bottom Voucher Perforated Body */}
-      <div className="p-3.5 sm:p-4 bg-white dark:bg-[#292333] flex-1 flex flex-col justify-between gap-3 border-t-2 border-dashed border-[#E2E8F0] dark:border-[#1E293B]">
+      <div className="p-3.5 sm:p-4 bg-white dark:bg-[#1F1F24] flex-1 flex flex-col justify-between gap-3 border-t-2 border-dashed border-[#E2E8F0] dark:border-[#1E293B]">
         <div className="flex items-center justify-between gap-3">
           <div className="flex-1 min-w-0">
             <span className="text-[10px] font-bold text-[#64748B] dark:text-[#94A3B8] block">
@@ -312,19 +312,19 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
             <div className="mt-1 flex flex-wrap items-center gap-2">
               <code
                 dir="ltr"
-                className="px-3 py-2 rounded-xl bg-[#F7F5FA] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] text-xs font-mono font-black text-[#62339A] dark:text-[#A34FE8] tabular-nums"
+                className="px-3 py-2 rounded-xl bg-[#F9F9FB] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] text-xs font-mono font-black text-[#FF4D8D] dark:text-[#A34FE8] tabular-nums"
               >
                 {coupon.code}
               </code>
               <button
                 type="button"
                 onClick={handleCopyCode}
-                className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] text-xs font-bold text-[#292333] dark:text-white flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] text-xs font-bold text-[#1F1F24] dark:text-white flex items-center gap-1.5 cursor-pointer"
               >
                 {copied ? (
                   <Check className="w-4 h-4 text-emerald-600" />
                 ) : (
-                  <Copy className="w-4 h-4 text-[#62339A] dark:text-[#A34FE8]" />
+                  <Copy className="w-4 h-4 text-[#FF4D8D] dark:text-[#A34FE8]" />
                 )}
                 <span>
                   {copied
@@ -345,8 +345,8 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
             title={isRtl ? 'عرض / إخفاء رمز التحقق QR' : 'Toggle QR Verification'}
             className={`min-w-[52px] min-h-[52px] rounded-2xl border flex flex-col items-center justify-center p-2 shrink-0 cursor-pointer transition-all ${
               showQrVerifier
-                ? 'bg-[#62339A] text-white border-[#62339A]'
-                : 'bg-[#F7F5FA] dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155] text-[#62339A] dark:text-[#A34FE8]'
+                ? 'bg-[#FF4D8D] text-white border-[#FF4D8D]'
+                : 'bg-[#F9F9FB] dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155] text-[#FF4D8D] dark:text-[#A34FE8]'
             }`}
           >
             <QrCode className="w-5 h-5" />
@@ -361,7 +361,7 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
               <RealQrCode
                 value={qrPayload}
                 size={128}
-                darkColor="#4A2378"
+                darkColor="#E63975"
                 alt={`Coupon QR ${coupon.code}`}
               />
               <div className="flex-1 space-y-1.5 text-center sm:text-start">
@@ -390,13 +390,13 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
             </div>
 
             {feedbackNotice && (
-              <div className="px-3 py-2 rounded-xl bg-[#F7F5FA] dark:bg-[#111827] text-[11px] font-bold text-[#62339A] dark:text-[#A34FE8]">
+              <div className="px-3 py-2 rounded-xl bg-[#F9F9FB] dark:bg-[#111827] text-[11px] font-bold text-[#FF4D8D] dark:text-[#A34FE8]">
                 {feedbackNotice}
               </div>
             )}
 
             {/* Idempotent 2-Step Cashier Verification Controls */}
-            <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[#E2E8F0] dark:border-[#62339A]/25">
+            <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[#E2E8F0] dark:border-[#FF4D8D]/25">
               {couponState.status === 'available' ? (
                 !cashierStepArmed ? (
                   <>
@@ -410,7 +410,7 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
                           'Step 1 started: armed for cashier confirmation'
                         );
                       }}
-                      className="min-h-[44px] flex-1 px-3 py-2 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="min-h-[44px] flex-1 px-3 py-2 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <ScanLine className="w-4 h-4 text-[#A34FE8]" />
                       <span>{isRtl ? 'تحقق الكاشير (خطوة ١)' : 'Cashier Verify (Step 1)'}</span>
@@ -418,7 +418,7 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
                     <button
                       type="button"
                       onClick={handleCancelVoucher}
-                      className="min-h-[44px] px-3 py-2 rounded-xl bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#62339A]/30 text-rose-600 text-xs font-bold cursor-pointer"
+                      className="min-h-[44px] px-3 py-2 rounded-xl bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 text-rose-600 text-xs font-bold cursor-pointer"
                     >
                       {isRtl ? 'إلغاء' : 'Cancel'}
                     </button>
@@ -438,7 +438,7 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
                     <button
                       type="button"
                       onClick={() => setCashierStepArmed(false)}
-                      className="min-h-[44px] px-3 py-2 rounded-xl bg-white dark:bg-[#111827] border border-[#E2E8F0] text-xs font-bold text-[#292333] dark:text-white cursor-pointer"
+                      className="min-h-[44px] px-3 py-2 rounded-xl bg-white dark:bg-[#111827] border border-[#E2E8F0] text-xs font-bold text-[#1F1F24] dark:text-white cursor-pointer"
                     >
                       {isRtl ? 'تراجع' : 'Back'}
                     </button>
@@ -458,7 +458,7 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
                   <button
                     type="button"
                     onClick={handleResetDemo}
-                    className="min-h-[44px] px-3 py-1.5 rounded-xl bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#62339A]/30 text-[11px] font-bold text-[#62339A] dark:text-[#A34FE8] cursor-pointer"
+                    className="min-h-[44px] px-3 py-1.5 rounded-xl bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 text-[11px] font-bold text-[#FF4D8D] dark:text-[#A34FE8] cursor-pointer"
                   >
                     {isRtl ? 'إعادة ضبط المعاينة' : 'Reset Preview'}
                   </button>
@@ -470,13 +470,13 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
 
         <div className="space-y-1 text-[11px] text-[#64748B] dark:text-[#94A3B8]">
           <div>
-            <strong className="text-[#292333] dark:text-white">
+            <strong className="text-[#1F1F24] dark:text-white">
               {isRtl ? 'الصلاحية: ' : 'Validity: '}
             </strong>
             <span>{isRtl ? coupon.validityAr : coupon.validityEn}</span>
           </div>
           <p className="leading-relaxed">
-            <strong className="text-[#292333] dark:text-white">
+            <strong className="text-[#1F1F24] dark:text-white">
               {isRtl ? 'الشروط: ' : 'Terms: '}
             </strong>
             <span>{isRtl ? coupon.termsAr : coupon.termsEn}</span>
@@ -484,15 +484,15 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
         </div>
 
         {/* Audit Trail Toggle */}
-        <div className="pt-2 border-t border-[#E2E8F0] dark:border-[#62339A]/25 space-y-2">
+        <div className="pt-2 border-t border-[#E2E8F0] dark:border-[#FF4D8D]/25 space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[10px] font-extrabold text-[#62339A] dark:text-[#A34FE8]">
+            <span className="text-[10px] font-extrabold text-[#FF4D8D] dark:text-[#A34FE8]">
               {isRtl ? EXPERIMENTAL_TAG_AR : EXPERIMENTAL_TAG_EN}
             </span>
             <button
               type="button"
               onClick={() => setShowAuditLog((p) => !p)}
-              className="min-h-[44px] px-2.5 py-1 rounded-xl text-[11px] font-bold text-[#62339A] dark:text-[#A34FE8] hover:bg-[#F7F5FA] dark:hover:bg-[#1E293B] flex items-center gap-1 cursor-pointer shrink-0"
+              className="min-h-[44px] px-2.5 py-1 rounded-xl text-[11px] font-bold text-[#FF4D8D] dark:text-[#A34FE8] hover:bg-[#F9F9FB] dark:hover:bg-[#1E293B] flex items-center gap-1 cursor-pointer shrink-0"
             >
               <History className="w-3.5 h-3.5" />
               <span>
@@ -502,13 +502,13 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
           </div>
 
           {showAuditLog && (
-            <div className="space-y-1.5 max-h-36 overflow-y-auto p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#62339A]/30">
+            <div className="space-y-1.5 max-h-36 overflow-y-auto p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#FF4D8D]/30">
               {couponState.auditTrail.map((log) => (
                 <div
                   key={log.id}
-                  className="text-[10px] flex flex-wrap items-center justify-between gap-1 pb-1 border-b last:border-b-0 border-[#E2E8F0] dark:border-[#62339A]/20"
+                  className="text-[10px] flex flex-wrap items-center justify-between gap-1 pb-1 border-b last:border-b-0 border-[#E2E8F0] dark:border-[#FF4D8D]/20"
                 >
-                  <span className="font-bold text-[#292333] dark:text-white">
+                  <span className="font-bold text-[#1F1F24] dark:text-white">
                     {isRtl ? log.actionAr : log.actionEn}
                   </span>
                   <span dir="ltr" className="text-[#64748B] dark:text-[#94A3B8] tabular-nums">

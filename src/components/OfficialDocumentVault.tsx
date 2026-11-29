@@ -200,14 +200,14 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
     <div className="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl text-white">
       
       {/* Top Header & Security Banner */}
-      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-[#4A2378]/70 p-6 border-b border-[#62339A]/35 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-[#E63975]/70 p-6 border-b border-[#FF4D8D]/35 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-[#62339A]/10 border border-[#62339A]/35 flex items-center justify-center text-[#62339A] shadow-inner">
+          <div className="w-14 h-14 rounded-2xl bg-[#FF4D8D]/10 border border-[#FF4D8D]/35 flex items-center justify-center text-[#FF4D8D] shadow-inner">
             <Lock className="w-7 h-7" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs uppercase tracking-widest font-bold px-2 py-0.5 rounded bg-[#62339A]/20 text-[#FFC928] border border-[#62339A]/40">
+              <span className="text-xs uppercase tracking-widest font-bold px-2 py-0.5 rounded bg-[#FF4D8D]/20 text-[#FF4D8D] border border-[#FF4D8D]/40">
                 خزينة الأمان والوثائق الرسمية
               </span>
               <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1 font-semibold">
@@ -229,7 +229,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
         <div className="flex items-center gap-2 self-end md:self-auto">
           <button
             onClick={() => setIsUploadModalOpen(true)}
-            className="px-4 py-2 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white font-bold text-xs flex items-center gap-2 transition-all shadow-lg shadow-[#62339A]/25 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-bold text-xs flex items-center gap-2 transition-all shadow-lg shadow-[#FF4D8D]/25 cursor-pointer"
           >
             <Upload className="w-4 h-4" />
             <span>{isRtl ? 'رفع أو استبدال أصل' : 'Upload Original'}</span>
@@ -260,7 +260,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={isRtl ? 'بحث في المستندات والجهات...' : 'Search documents...'}
-                className="w-full bg-slate-900 border border-slate-800 rounded-xl pr-9 pl-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#62339A] transition-colors"
+                className="w-full bg-slate-900 border border-slate-800 rounded-xl pr-9 pl-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#FF4D8D] transition-colors"
               />
             </div>
 
@@ -268,7 +268,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
               <button
                 onClick={() => setCategoryFilter('all')}
                 className={`px-2.5 py-1 rounded-lg transition-colors shrink-0 ${
-                  categoryFilter === 'all' ? 'bg-[#62339A] text-white font-bold' : 'bg-slate-900 hover:text-white'
+                  categoryFilter === 'all' ? 'bg-[#FF4D8D] text-white font-bold' : 'bg-slate-900 hover:text-white'
                 }`}
               >
                 {isRtl ? 'الكل (7 خانات)' : 'All (7 Slots)'}
@@ -276,7 +276,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
               <button
                 onClick={() => setCategoryFilter('commercial_registry')}
                 className={`px-2.5 py-1 rounded-lg transition-colors shrink-0 ${
-                  categoryFilter === 'commercial_registry' ? 'bg-[#62339A] text-white font-bold' : 'bg-slate-900 hover:text-white'
+                  categoryFilter === 'commercial_registry' ? 'bg-[#FF4D8D] text-white font-bold' : 'bg-slate-900 hover:text-white'
                 }`}
               >
                 {isRtl ? 'السجل التجاري' : 'Registry'}
@@ -284,7 +284,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
               <button
                 onClick={() => setCategoryFilter('vat_tax_card')}
                 className={`px-2.5 py-1 rounded-lg transition-colors shrink-0 ${
-                  categoryFilter === 'vat_tax_card' ? 'bg-[#62339A] text-white font-bold' : 'bg-slate-900 hover:text-white'
+                  categoryFilter === 'vat_tax_card' ? 'bg-[#FF4D8D] text-white font-bold' : 'bg-slate-900 hover:text-white'
                 }`}
               >
                 {isRtl ? 'الضرائب' : 'Tax'}
@@ -292,7 +292,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
               <button
                 onClick={() => setCategoryFilter('exporter_card')}
                 className={`px-2.5 py-1 rounded-lg transition-colors shrink-0 ${
-                  categoryFilter === 'exporter_card' ? 'bg-[#62339A] text-white font-bold' : 'bg-slate-900 hover:text-white'
+                  categoryFilter === 'exporter_card' ? 'bg-[#FF4D8D] text-white font-bold' : 'bg-slate-900 hover:text-white'
                 }`}
               >
                 {isRtl ? 'المصدرين' : 'Exporter'}
@@ -310,18 +310,18 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                   onClick={() => handleSelectDoc(doc)}
                   className={`p-3.5 rounded-2xl border transition-all cursor-pointer relative group ${
                     isSelected
-                      ? 'bg-[#62339A]/15 border-[#62339A] shadow-md shadow-[#62339A]/25'
+                      ? 'bg-[#FF4D8D]/15 border-[#FF4D8D] shadow-md shadow-[#FF4D8D]/25'
                       : 'bg-slate-900/80 hover:bg-slate-900 border-slate-800/80 hover:border-slate-700'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <div className={`w-7 h-7 rounded-lg flex items-center justify-center font-black text-xs ${
-                        isSelected ? 'bg-[#62339A] text-white' : 'bg-slate-800 text-slate-300'
+                        isSelected ? 'bg-[#FF4D8D] text-white' : 'bg-slate-800 text-slate-300'
                       }`}>
                         #{doc.slotNumber}
                       </div>
-                      <span className="text-[11px] font-bold text-[#FFC928]">
+                      <span className="text-[11px] font-bold text-[#FF4D8D]">
                         {doc.categoryNameAr}
                       </span>
                     </div>
@@ -329,7 +329,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                     <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold flex items-center gap-1 ${
                       doc.reviewStatus === 'معتمد ومفهرس'
                         ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                        : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
+                        : 'bg-[#F9F9FB]0/20 text-[#FF4D8D] border border-amber-500/30'
                     }`}>
                       {doc.reviewStatus === 'معتمد ومفهرس' ? (
                         <>
@@ -345,7 +345,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                     </span>
                   </div>
 
-                  <h3 className="text-xs font-bold text-white mt-2 group-hover:text-[#FFC928] transition-colors">
+                  <h3 className="text-xs font-bold text-white mt-2 group-hover:text-[#FF4D8D] transition-colors">
                     {doc.titleAr}
                   </h3>
 
@@ -360,7 +360,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
 
                   {/* OCR badge if pending review */}
                   {doc.ocrNeedsReview && (
-                    <div className="mt-1.5 flex items-center gap-1 text-[10px] text-amber-400 font-semibold bg-amber-500/10 px-2 py-0.5 rounded">
+                    <div className="mt-1.5 flex items-center gap-1 text-[10px] text-[#FF4D8D] font-semibold bg-[#F9F9FB]0/10 px-2 py-0.5 rounded">
                       <AlertTriangle className="w-3 h-3 shrink-0" />
                       <span>يحتاج مراجعة ومطابقة الأصل بالبيانات</span>
                     </div>
@@ -381,7 +381,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
               
               {/* Document Info */}
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-[#62339A]/20 text-[#FFC928] flex items-center justify-center font-bold text-xs">
+                <div className="w-8 h-8 rounded-lg bg-[#FF4D8D]/20 text-[#FF4D8D] flex items-center justify-center font-bold text-xs">
                   #{selectedDoc.slotNumber}
                 </div>
                 <div>
@@ -402,7 +402,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                   <button
                     onClick={() => setScannerFilter('enhanced')}
                     className={`px-2 py-1 rounded-lg transition-colors cursor-pointer ${
-                      scannerFilter === 'enhanced' && !isComparingOriginal ? 'bg-[#62339A] text-white' : 'text-slate-400 hover:text-white'
+                      scannerFilter === 'enhanced' && !isComparingOriginal ? 'bg-[#FF4D8D] text-white' : 'text-slate-400 hover:text-white'
                     }`}
                     title="تحسين التباين والإضاءة"
                   >
@@ -411,7 +411,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                   <button
                     onClick={() => setScannerFilter('bw')}
                     className={`px-2 py-1 rounded-lg transition-colors cursor-pointer ${
-                      scannerFilter === 'bw' && !isComparingOriginal ? 'bg-[#62339A] text-white' : 'text-slate-400 hover:text-white'
+                      scannerFilter === 'bw' && !isComparingOriginal ? 'bg-[#FF4D8D] text-white' : 'text-slate-400 hover:text-white'
                     }`}
                     title="أبيض وأسود عالي الوضوح"
                   >
@@ -420,7 +420,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                   <button
                     onClick={() => setScannerFilter('grayscale')}
                     className={`px-2 py-1 rounded-lg transition-colors cursor-pointer ${
-                      scannerFilter === 'grayscale' && !isComparingOriginal ? 'bg-[#62339A] text-white' : 'text-slate-400 hover:text-white'
+                      scannerFilter === 'grayscale' && !isComparingOriginal ? 'bg-[#FF4D8D] text-white' : 'text-slate-400 hover:text-white'
                     }`}
                     title="تدرج رمادي مستندي"
                   >
@@ -429,7 +429,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                   <button
                     onClick={() => setScannerFilter('invert')}
                     className={`px-2 py-1 rounded-lg transition-colors cursor-pointer ${
-                      scannerFilter === 'invert' && !isComparingOriginal ? 'bg-[#62339A] text-white' : 'text-slate-400 hover:text-white'
+                      scannerFilter === 'invert' && !isComparingOriginal ? 'bg-[#FF4D8D] text-white' : 'text-slate-400 hover:text-white'
                     }`}
                     title="عكس الألوان لفحص الأختام"
                   >
@@ -497,7 +497,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                 {/* Share Link Button */}
                 <button
                   onClick={() => setIsShareModalOpen(true)}
-                  className="p-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[#FFC928] hover:text-[#FFC928] cursor-pointer"
+                  className="p-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[#FF4D8D] hover:text-[#FF4D8D] cursor-pointer"
                   title="مشاركة رابط مؤقت مشفر"
                 >
                   <Share2 className="w-4 h-4" />
@@ -530,7 +530,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
               {/* Optical Scanning Beam Animation */}
               {isScanningBeamActive && (
                 <div 
-                  className="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#FFC928] to-transparent shadow-[0_0_15px_3px_#FFC928] z-20 pointer-events-none animate-bounce"
+                  className="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#FF4D8D] to-transparent shadow-[0_0_15px_3px_#FF4D8D] z-20 pointer-events-none animate-bounce"
                   style={{ animationDuration: '3s' }}
                 />
               )}
@@ -561,7 +561,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                     <p className="text-[11px] font-black text-slate-900">
                       {selectedDoc.issuingAuthority || 'الجهة الحكومية المعتمدة'}
                     </p>
-                    <p className="text-[10px] font-bold text-[#4A2378] mt-0.5">
+                    <p className="text-[10px] font-bold text-[#E63975] mt-0.5">
                       {selectedDoc.categoryNameAr}
                     </p>
                   </div>
@@ -630,16 +630,16 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
               <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-slate-300 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#FFC928]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#FF4D8D]" />
                     <span>دقة الفحص البصري OCR</span>
                   </span>
-                  <span className="font-black text-[#FFC928]">
+                  <span className="font-black text-[#FF4D8D]">
                     {selectedDoc.ocrConfidence || 92}%
                   </span>
                 </div>
                 <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
                   <div 
-                    className="bg-[#F7F5FA]0 h-full rounded-full transition-all"
+                    className="bg-[#F9F9FB]0 h-full rounded-full transition-all"
                     style={{ width: `${selectedDoc.ocrConfidence || 92}%` }}
                   />
                 </div>
@@ -653,7 +653,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                 <div>
                   <span className="text-[10px] text-slate-400 block">حالة الفهرسة</span>
                   <span className={`text-xs font-bold ${
-                    selectedDoc.reviewStatus === 'معتمد ومفهرس' ? 'text-emerald-400' : 'text-amber-400'
+                    selectedDoc.reviewStatus === 'معتمد ومفهرس' ? 'text-emerald-400' : 'text-[#FF4D8D]'
                   }`}>
                     {selectedDoc.reviewStatus}
                   </span>
@@ -673,7 +673,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                 </div>
                 <button
                   onClick={handleOpenEdit}
-                  className="px-2 py-1 bg-[#62339A]/20 hover:bg-[#62339A]/30 text-[#FFC928] border border-[#62339A]/40 rounded-lg text-[10px] font-bold"
+                  className="px-2 py-1 bg-[#FF4D8D]/20 hover:bg-[#FF4D8D]/30 text-[#FF4D8D] border border-[#FF4D8D]/40 rounded-lg text-[10px] font-bold"
                 >
                   فهرسة
                 </button>
@@ -696,7 +696,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
           <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 text-white space-y-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-[#62339A]" />
+                <Sliders className="w-4 h-4 text-[#FF4D8D]" />
                 <span>فهرسة وتحديث بيانات المستند #{selectedDoc?.slotNumber}</span>
               </h3>
               <button onClick={() => setIsEditModalOpen(false)} className="text-slate-400 hover:text-white">
@@ -712,7 +712,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                   value={editForm.documentNumber}
                   onChange={(e) => setEditForm({ ...editForm, documentNumber: e.target.value })}
                   placeholder="مثال: 104523 أو بانتظار فحص الأصل"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-[#62339A]"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-[#FF4D8D]"
                 />
               </div>
 
@@ -722,7 +722,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                   type="text"
                   value={editForm.issuingAuthority}
                   onChange={(e) => setEditForm({ ...editForm, issuingAuthority: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-[#62339A]"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-[#FF4D8D]"
                 />
               </div>
 
@@ -734,7 +734,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                     value={editForm.issueDate}
                     onChange={(e) => setEditForm({ ...editForm, issueDate: e.target.value })}
                     placeholder="YYYY-MM-DD"
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-[#62339A]"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-[#FF4D8D]"
                   />
                 </div>
                 <div>
@@ -744,7 +744,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                     value={editForm.expiryDate}
                     onChange={(e) => setEditForm({ ...editForm, expiryDate: e.target.value })}
                     placeholder="ساري / تاريخ"
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-[#62339A]"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-[#FF4D8D]"
                   />
                 </div>
               </div>
@@ -754,7 +754,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                 <select
                   value={editForm.reviewStatus}
                   onChange={(e) => setEditForm({ ...editForm, reviewStatus: e.target.value as any })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-[#62339A]"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-[#FF4D8D]"
                 >
                   <option value="معتمد ومفهرس">معتمد ومفهرس</option>
                   <option value="بانتظار الفحص والمراجعة">بانتظار الفحص والمراجعة</option>
@@ -772,7 +772,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
               </button>
               <button
                 onClick={handleSaveEdit}
-                className="px-4 py-2 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white text-xs font-bold"
+                className="px-4 py-2 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white text-xs font-bold"
               >
                 حفظ التعديلات
               </button>
@@ -787,7 +787,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
           <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 text-white space-y-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <Share2 className="w-4 h-4 text-[#62339A]" />
+                <Share2 className="w-4 h-4 text-[#FF4D8D]" />
                 <span>مشاركة مستند رسمي برابط مشفر مؤقت</span>
               </h3>
               <button onClick={() => { setIsShareModalOpen(false); setGeneratedShareLink(null); }} className="text-slate-400 hover:text-white">
@@ -796,7 +796,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
             </div>
 
             <p className="text-xs text-slate-300">
-              المستند: <span className="font-bold text-[#FFC928]">{selectedDoc?.titleAr}</span>
+              المستند: <span className="font-bold text-[#FF4D8D]">{selectedDoc?.titleAr}</span>
             </p>
 
             <div className="space-y-2">
@@ -804,19 +804,19 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
               <div className="grid grid-cols-3 gap-2">
                 <button
                   onClick={() => handleGenerateShareLink(24)}
-                  className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-[#62339A] text-xs font-bold text-center"
+                  className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-[#FF4D8D] text-xs font-bold text-center"
                 >
                   24 ساعة
                 </button>
                 <button
                   onClick={() => handleGenerateShareLink(48)}
-                  className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-[#62339A] text-xs font-bold text-center"
+                  className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-[#FF4D8D] text-xs font-bold text-center"
                 >
                   48 ساعة
                 </button>
                 <button
                   onClick={() => handleGenerateShareLink(168)}
-                  className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-[#62339A] text-xs font-bold text-center"
+                  className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-[#FF4D8D] text-xs font-bold text-center"
                 >
                   7 أيام
                 </button>
@@ -824,7 +824,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
             </div>
 
             {generatedShareLink && (
-              <div className="bg-slate-950 border border-[#62339A]/35 rounded-xl p-3 space-y-2">
+              <div className="bg-slate-950 border border-[#FF4D8D]/35 rounded-xl p-3 space-y-2">
                 <div className="flex items-center justify-between text-[11px] text-slate-400">
                   <span>صالح حتى: {generatedShareLink.expiresAt}</span>
                   <span className="text-emerald-400 font-bold">مشفر بـ Token</span>
@@ -838,7 +838,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                   />
                   <button
                     onClick={handleCopyLink}
-                    className="px-3 py-2 rounded-lg bg-[#62339A] hover:bg-[#4A2378] text-white text-xs font-bold shrink-0 flex items-center gap-1"
+                    className="px-3 py-2 rounded-lg bg-[#FF4D8D] hover:bg-[#E63975] text-white text-xs font-bold shrink-0 flex items-center gap-1"
                   >
                     <Copy className="w-3.5 h-3.5" />
                     <span>{copyFeedback ? 'تم النسخ!' : 'نسخ'}</span>
@@ -860,7 +860,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
           <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 text-white space-y-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <Upload className="w-4 h-4 text-[#62339A]" />
+                <Upload className="w-4 h-4 text-[#FF4D8D]" />
                 <span>رفع المستند الأصلي للخانة #{selectedDoc?.slotNumber}</span>
               </h3>
               <button onClick={() => setIsUploadModalOpen(false)} className="text-slate-400 hover:text-white">
@@ -868,8 +868,8 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
               </button>
             </div>
 
-            <div className="p-6 border-2 border-dashed border-[#62339A]/35 rounded-2xl bg-slate-950 text-center space-y-3">
-              <div className="w-12 h-12 mx-auto rounded-full bg-[#62339A]/10 text-[#62339A] flex items-center justify-center">
+            <div className="p-6 border-2 border-dashed border-[#FF4D8D]/35 rounded-2xl bg-slate-950 text-center space-y-3">
+              <div className="w-12 h-12 mx-auto rounded-full bg-[#FF4D8D]/10 text-[#FF4D8D] flex items-center justify-center">
                 <Upload className="w-6 h-6" />
               </div>
               <div>
@@ -880,13 +880,13 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
               <div className="grid grid-cols-2 gap-2 pt-2">
                 <button
                   onClick={() => handleSimulatedUpload(`${selectedDoc?.titleAr.replace(/\s+/g, '_')}_أصل.pdf`, 'pdf')}
-                  className="p-2.5 rounded-xl bg-slate-900 hover:bg-[#62339A]/20 border border-slate-800 hover:border-[#62339A] text-xs font-bold text-white transition-colors"
+                  className="p-2.5 rounded-xl bg-slate-900 hover:bg-[#FF4D8D]/20 border border-slate-800 hover:border-[#FF4D8D] text-xs font-bold text-white transition-colors"
                 >
                   رفع كملف PDF رسمي
                 </button>
                 <button
                   onClick={() => handleSimulatedUpload(`${selectedDoc?.titleAr.replace(/\s+/g, '_')}_سكان.jpg`, 'jpg')}
-                  className="p-2.5 rounded-xl bg-slate-900 hover:bg-[#62339A]/20 border border-slate-800 hover:border-[#62339A] text-xs font-bold text-white transition-colors"
+                  className="p-2.5 rounded-xl bg-slate-900 hover:bg-[#FF4D8D]/20 border border-slate-800 hover:border-[#FF4D8D] text-xs font-bold text-white transition-colors"
                 >
                   رفع كسكان صورة JPG
                 </button>

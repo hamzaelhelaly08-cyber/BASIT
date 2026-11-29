@@ -274,13 +274,13 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
     if (st === 'in_progress') {
       return {
         label: isRtl ? 'قيد المعالجة' : 'In Progress',
-        cls: 'bg-[#FFC928]/25 text-[#4A2378] dark:text-[#FFC928]',
+        cls: 'bg-[#FF4D8D]/25 text-[#E63975] dark:text-[#FF4D8D]',
         icon: <Clock className="w-3 h-3" />,
       };
     }
     return {
       label: isRtl ? 'جديد' : 'Open',
-      cls: 'bg-[#F5F0FF] text-[#62339A] dark:bg-[#2D2145] dark:text-[#FFC928]',
+      cls: 'bg-[#F5F0FF] text-[#FF4D8D] dark:bg-[#2D2145] dark:text-[#FF4D8D]',
       icon: <Sparkles className="w-3 h-3" />,
     };
   };
@@ -305,19 +305,19 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
           left: `${pos.x}px`,
           top: `${pos.y}px`,
           touchAction: 'none',
-          background: 'linear-gradient(145deg, #4C1D95 0%, #3B0764 60%, #581C87 100%)',
+          background: 'linear-gradient(145deg, #E63975 0%, #1F1F24 60%, #6E6E77 100%)',
           boxShadow:
             '0 10px 22px -6px rgba(59, 7, 100, 0.55), inset 0 2px 4px rgba(255, 213, 79, 0.35)',
         }}
         aria-label={t.supportFloatingTitle}
         title={isRtl ? 'اسحب أيقونة الدعم لأي مكان أو اضغط للفتح' : 'Drag support button or tap to open'}
-        className={`fixed ${isOpen ? 'z-50' : 'z-30'} w-11 h-11 rounded-full text-white flex flex-col items-center justify-center cursor-grab active:cursor-grabbing select-none transition-transform hover:scale-105 ring-2 ring-[#FFD54F]`}
+        className={`fixed ${isOpen ? 'z-50' : 'z-30'} w-11 h-11 rounded-full text-white flex flex-col items-center justify-center cursor-grab active:cursor-grabbing select-none transition-transform hover:scale-105 ring-2 ring-[#FFB3CE]`}
       >
         {isOpen ? (
           <X className="w-4 h-4" />
         ) : (
           <>
-            <Headphones className="w-4 h-4 text-[#FFD54F]" />
+            <Headphones className="w-4 h-4 text-[#FF4D8D]" />
             <span className="text-[7px] font-black tracking-tight leading-none mt-0.5 flex items-center gap-0.5">
               <Move className="w-2 h-2" />
               <span>{isRtl ? 'دعم' : 'HELP'}</span>
@@ -328,10 +328,10 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
 
       {isOpen && (
         <div className="fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 max-w-[430px] w-full mx-auto px-3 pointer-events-none flex justify-end">
-          <div className="pointer-events-auto w-full rounded-3xl bg-[#FAF8F5] dark:bg-[#1B132B] border border-[#4C1D95]/20 shadow-2xl overflow-hidden flex flex-col max-h-[min(78vh,620px)]">
-            <div className="p-3.5 bg-gradient-to-r from-[#3B0764] via-[#4C1D95] to-[#5B21B6] text-white flex items-center justify-between shrink-0">
+          <div className="pointer-events-auto w-full rounded-3xl bg-[#FAF8F5] dark:bg-[#1B132B] border border-[#FF4D8D]/20 shadow-2xl overflow-hidden flex flex-col max-h-[min(78vh,620px)]">
+            <div className="p-3.5 bg-gradient-to-r from-[#1F1F24] via-[#E63975] to-[#5B21B6] text-white flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-[#F5C451] text-[#2A0E4D] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[#FFB3CE] text-[#2A0E4D] flex items-center justify-center">
                 {activeMode === 'ai_assistant' ? <Bot className="w-5 h-5" /> : <Headphones className="w-5 h-5" />}
               </div>
               <div>
@@ -351,24 +351,24 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label={isRtl ? 'إغلاق الدعم' : 'Close support'}
-              className="min-h-[44px] min-w-[44px] text-white hover:text-[#F5C451] flex items-center justify-center cursor-pointer"
+              className="min-h-[44px] min-w-[44px] text-white hover:text-[#FF4D8D] flex items-center justify-center cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Dual Mode Switcher: AI Assistant vs Support Tickets */}
-          <div className="p-2 bg-white dark:bg-[#120D1D] border-b border-[#4C1D95]/12 grid grid-cols-2 gap-1.5 shrink-0">
+          <div className="p-2 bg-white dark:bg-[#120D1D] border-b border-[#FF4D8D]/12 grid grid-cols-2 gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => setActiveMode('ai_assistant')}
               className={`min-h-[40px] rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                 activeMode === 'ai_assistant'
-                  ? 'bg-[#4C1D95] text-white shadow-xs'
-                  : 'bg-[#FAF8F5] dark:bg-[#241B38] text-[#4C1D95] dark:text-[#EDE9FE]'
+                  ? 'bg-[#E63975] text-white shadow-xs'
+                  : 'bg-[#FAF8F5] dark:bg-[#241B38] text-[#FF4D8D] dark:text-[#EDE9FE]'
               }`}
             >
-              <Bot className="w-3.5 h-3.5 text-[#F5C451]" />
+              <Bot className="w-3.5 h-3.5 text-[#FF4D8D]" />
               <span>{isRtl ? 'المساعد الذكي' : 'AI Assistant'}</span>
             </button>
             <button
@@ -376,11 +376,11 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
               onClick={() => setActiveMode('tickets')}
               className={`min-h-[40px] rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                 activeMode === 'tickets'
-                  ? 'bg-[#4C1D95] text-white shadow-xs'
-                  : 'bg-[#FAF8F5] dark:bg-[#241B38] text-[#4C1D95] dark:text-[#EDE9FE]'
+                  ? 'bg-[#E63975] text-white shadow-xs'
+                  : 'bg-[#FAF8F5] dark:bg-[#241B38] text-[#FF4D8D] dark:text-[#EDE9FE]'
               }`}
             >
-              <Headphones className="w-3.5 h-3.5 text-[#F5C451]" />
+              <Headphones className="w-3.5 h-3.5 text-[#FF4D8D]" />
               <span>{isRtl ? `تذاكر الدعم (${messages.length})` : `Tickets (${messages.length})`}</span>
             </button>
           </div>
@@ -391,7 +391,7 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
                 ref={aiScrollRef}
                 className="p-3.5 flex-1 overflow-y-auto space-y-2.5 bg-[#FAF8F5] dark:bg-[#120D1D]"
               >
-                <div className="p-3 rounded-2xl bg-white dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#62339A]/35 text-[11px] text-[#292333] dark:text-white leading-relaxed font-semibold space-y-2">
+                <div className="p-3 rounded-2xl bg-white dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 text-[11px] text-[#1F1F24] dark:text-white leading-relaxed font-semibold space-y-2">
                   <p>
                     {isRtl
                       ? 'أهلاً بك في المساعد الذكي لمنصة باسط! اسألني عن المطابخ المركزية، المنيوهات الـ 8، عروض الأسعار والتست للمصانع والشركات.'
@@ -404,7 +404,7 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
                         type="button"
                         disabled={aiLoading}
                         onClick={() => void sendAiPrompt(qp)}
-                        className="px-2.5 py-1.5 rounded-xl bg-[#F5F0FF] dark:bg-[#2A1C42] border border-[#62339A]/25 text-[10px] font-black text-[#4A2378] dark:text-[#FFC928] cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-xl bg-[#F5F0FF] dark:bg-[#2A1C42] border border-[#FF4D8D]/25 text-[10px] font-black text-[#E63975] dark:text-[#FF4D8D] cursor-pointer"
                       >
                         {qp}
                       </button>
@@ -417,8 +417,8 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
                     key={idx}
                     className={`p-3 rounded-2xl text-xs leading-relaxed whitespace-pre-wrap ${
                       item.role === 'user'
-                        ? 'bg-[#62339A] text-white ms-6 font-bold'
-                        : 'bg-white dark:bg-[#1F172F] text-[#292333] dark:text-white border border-[#E6E0F5] dark:border-[#62339A]/30 me-4 font-semibold'
+                        ? 'bg-[#FF4D8D] text-white ms-6 font-bold'
+                        : 'bg-white dark:bg-[#1F172F] text-[#1F1F24] dark:text-white border border-[#E6E0F5] dark:border-[#FF4D8D]/30 me-4 font-semibold'
                     }`}
                   >
                     {item.text}
@@ -426,7 +426,7 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
                 ))}
 
                 {aiLoading && (
-                  <div className="p-3 rounded-2xl bg-white dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#62339A]/30 text-xs font-bold text-[#62339A] dark:text-[#FFC928] flex items-center gap-2">
+                  <div className="p-3 rounded-2xl bg-white dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/30 text-xs font-bold text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center gap-2">
                     <Loader2 className="w-4 h-4 animate-spin" />
                     <span>{isRtl ? 'جاري تجهيز الرد...' : 'Thinking...'}</span>
                   </div>
@@ -445,7 +445,7 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
                   e.preventDefault();
                   void sendAiPrompt(aiInput);
                 }}
-                className="p-3 bg-white dark:bg-[#140F1F] border-t border-[#E6E0F5] dark:border-[#62339A]/30 flex items-center gap-1.5 shrink-0"
+                className="p-3 bg-white dark:bg-[#140F1F] border-t border-[#E6E0F5] dark:border-[#FF4D8D]/30 flex items-center gap-1.5 shrink-0"
               >
                 <input
                   type="text"
@@ -453,31 +453,31 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
                   value={aiInput}
                   onChange={(e) => setAiInput(e.target.value)}
                   placeholder={isRtl ? 'اكتب سؤالك لمساعد باسط...' : 'Ask BASIT AI...'}
-                  className="min-h-[44px] flex-1 px-3 py-2 rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#62339A]/35 text-xs text-[#292333] dark:text-white focus:border-[#62339A] focus:outline-none"
+                  className="min-h-[44px] flex-1 px-3 py-2 rounded-xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 text-xs text-[#1F1F24] dark:text-white focus:border-[#FF4D8D] focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={aiLoading}
                   aria-label={t.supportSend}
-                  className="min-h-[44px] min-w-[44px] rounded-xl bg-[#62339A] hover:bg-[#4A2378] disabled:opacity-60 text-white flex items-center justify-center cursor-pointer shrink-0"
+                  className="min-h-[44px] min-w-[44px] rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] disabled:opacity-60 text-white flex items-center justify-center cursor-pointer shrink-0"
                 >
-                  <Send className="w-4 h-4 text-[#FFC928]" />
+                  <Send className="w-4 h-4 text-[#FF4D8D]" />
                 </button>
               </form>
             </>
           ) : (
             <>
               {onQuickNavigate && (
-                <div className="px-3.5 py-2.5 flex items-center gap-1.5 overflow-x-auto scrollbar-none bg-[#F7F5FA] dark:bg-[#1F172F] border-b border-[#E6E0F5] dark:border-[#62339A]/30 shrink-0">
+                <div className="px-3.5 py-2.5 flex items-center gap-1.5 overflow-x-auto scrollbar-none bg-[#F9F9FB] dark:bg-[#1F172F] border-b border-[#E6E0F5] dark:border-[#FF4D8D]/30 shrink-0">
                   <button
                     type="button"
                     onClick={() => {
                       onQuickNavigate('quotation');
                       setIsOpen(false);
                     }}
-                    className="min-h-[40px] shrink-0 px-3 py-1.5 rounded-xl bg-white dark:bg-[#140F1F] border border-[#E6E0F5] dark:border-[#62339A]/35 text-[11px] font-bold text-[#292333] dark:text-white flex items-center gap-1.5 cursor-pointer"
+                    className="min-h-[40px] shrink-0 px-3 py-1.5 rounded-xl bg-white dark:bg-[#140F1F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 text-[11px] font-bold text-[#1F1F24] dark:text-white flex items-center gap-1.5 cursor-pointer"
                   >
-                    <FileText className="w-3.5 h-3.5 text-[#62339A] dark:text-[#FFC928]" />
+                    <FileText className="w-3.5 h-3.5 text-[#FF4D8D] dark:text-[#FF4D8D]" />
                     <span>{isRtl ? 'عرض سعر' : 'Quote'}</span>
                   </button>
                   <button
@@ -486,9 +486,9 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
                       onQuickNavigate('kitchens');
                       setIsOpen(false);
                     }}
-                    className="min-h-[40px] shrink-0 px-3 py-1.5 rounded-xl bg-white dark:bg-[#140F1F] border border-[#E6E0F5] dark:border-[#62339A]/35 text-[11px] font-bold text-[#292333] dark:text-white flex items-center gap-1.5 cursor-pointer"
+                    className="min-h-[40px] shrink-0 px-3 py-1.5 rounded-xl bg-white dark:bg-[#140F1F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 text-[11px] font-bold text-[#1F1F24] dark:text-white flex items-center gap-1.5 cursor-pointer"
                   >
-                    <ChefHat className="w-3.5 h-3.5 text-[#62339A] dark:text-[#FFC928]" />
+                    <ChefHat className="w-3.5 h-3.5 text-[#FF4D8D] dark:text-[#FF4D8D]" />
                     <span>{t.nav.kitchens}</span>
                   </button>
                   <button
@@ -497,16 +497,16 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
                       onQuickNavigate('fayd_merchant_workspace');
                       setIsOpen(false);
                     }}
-                    className="min-h-[40px] shrink-0 px-3 py-1.5 rounded-xl bg-white dark:bg-[#140F1F] border border-[#E6E0F5] dark:border-[#62339A]/35 text-[11px] font-bold text-[#292333] dark:text-white flex items-center gap-1.5 cursor-pointer"
+                    className="min-h-[40px] shrink-0 px-3 py-1.5 rounded-xl bg-white dark:bg-[#140F1F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 text-[11px] font-bold text-[#1F1F24] dark:text-white flex items-center gap-1.5 cursor-pointer"
                   >
-                    <Factory className="w-3.5 h-3.5 text-[#62339A] dark:text-[#FFC928]" />
+                    <Factory className="w-3.5 h-3.5 text-[#FF4D8D] dark:text-[#FF4D8D]" />
                     <span>{isRtl ? 'بوابة الشركاء' : 'Partners'}</span>
                   </button>
                 </div>
               )}
 
-              <div className="p-3.5 flex-1 overflow-y-auto space-y-2.5 bg-[#F7F5FA] dark:bg-[#110D1B]">
-                <div className="p-3 rounded-2xl bg-white dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#62339A]/35 text-[11px] text-[#292333] dark:text-white leading-relaxed font-medium">
+              <div className="p-3.5 flex-1 overflow-y-auto space-y-2.5 bg-[#F9F9FB] dark:bg-[#110D1B]">
+                <div className="p-3 rounded-2xl bg-white dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 text-[11px] text-[#1F1F24] dark:text-white leading-relaxed font-medium">
                   {t.supportWelcome}
                 </div>
 
@@ -515,10 +515,10 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
                   return (
                     <div
                       key={m.id}
-                      className="p-3 rounded-2xl bg-white dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#62339A]/30 text-xs space-y-2"
+                      className="p-3 rounded-2xl bg-white dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/30 text-xs space-y-2"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] font-bold">
-                        <span className="text-[#62339A] dark:text-[#FFC928]">
+                        <span className="text-[#FF4D8D] dark:text-[#FF4D8D]">
                           {m.senderName} ·{' '}
                           <span dir="ltr" className="tabular-nums">
                             {m.id}
@@ -530,12 +530,12 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
                       </div>
 
                       {m.category && (
-                        <span className="inline-block px-2 py-0.5 rounded-lg bg-[#F5F0FF] dark:bg-[#140F1F] text-[10px] font-bold text-[#62339A] dark:text-[#FFC928]">
+                        <span className="inline-block px-2 py-0.5 rounded-lg bg-[#F5F0FF] dark:bg-[#140F1F] text-[10px] font-bold text-[#FF4D8D] dark:text-[#FF4D8D]">
                           {getCategoryLabel(m.category)}
                         </span>
                       )}
 
-                      <p className="text-[#292333] dark:text-white leading-relaxed">{m.text}</p>
+                      <p className="text-[#1F1F24] dark:text-white leading-relaxed">{m.text}</p>
 
                       {m.attachmentPreviewUrl && (
                         <img
@@ -550,7 +550,7 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
                         </div>
                       )}
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#E6E0F5] dark:border-[#62339A]/20">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#E6E0F5] dark:border-[#FF4D8D]/20">
                         <button
                           type="button"
                           onClick={() =>
@@ -575,7 +575,7 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
                               <Star
                                 className={`w-3.5 h-3.5 ${
                                   (m.rating || 0) >= star
-                                    ? 'fill-[#FFC928] text-[#FFC928]'
+                                    ? 'fill-[#FF4D8D] text-[#FF4D8D]'
                                     : 'text-[#E6E0F5] dark:text-slate-600'
                                 }`}
                               />
@@ -590,7 +590,7 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
 
               <form
                 onSubmit={handleSubmit}
-                className="p-3 bg-white dark:bg-[#140F1F] border-t border-[#E6E0F5] dark:border-[#62339A]/30 space-y-2 shrink-0"
+                className="p-3 bg-white dark:bg-[#140F1F] border-t border-[#E6E0F5] dark:border-[#FF4D8D]/30 space-y-2 shrink-0"
               >
                 <div className="grid grid-cols-2 gap-2">
                   <input
@@ -598,12 +598,12 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
                     placeholder={isRtl ? 'الاسم أو الجهة' : 'Name (optional)'}
-                    className="min-h-[44px] w-full px-3 py-2 rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#62339A]/35 text-xs text-[#292333] dark:text-white focus:border-[#62339A] focus:outline-none"
+                    className="min-h-[44px] w-full px-3 py-2 rounded-xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 text-xs text-[#1F1F24] dark:text-white focus:border-[#FF4D8D] focus:outline-none"
                   />
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as SupportTicketCategory)}
-                    className="min-h-[44px] w-full px-2.5 py-2 rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#62339A]/35 text-[11px] font-bold text-[#292333] dark:text-white focus:border-[#62339A] focus:outline-none"
+                    className="min-h-[44px] w-full px-2.5 py-2 rounded-xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 text-[11px] font-bold text-[#1F1F24] dark:text-white focus:border-[#FF4D8D] focus:outline-none"
                   >
                     {TICKET_CATEGORIES.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -614,7 +614,7 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                  <label className="min-h-[44px] min-w-[44px] rounded-xl bg-[#F5F0FF] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#62339A]/35 flex items-center justify-center cursor-pointer text-[#62339A] dark:text-[#FFC928] shrink-0">
+                  <label className="min-h-[44px] min-w-[44px] rounded-xl bg-[#F5F0FF] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 flex items-center justify-center cursor-pointer text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0">
                     <Paperclip className="w-4 h-4" />
                     <input
                       type="file"
@@ -630,20 +630,20 @@ export const Phase1SupportDrawer: React.FC<Phase1SupportDrawerProps> = ({
                     value={messageText}
                     onChange={(e) => setMessageText(e.target.value)}
                     placeholder={isRtl ? 'اكتب تفاصيل التذكرة...' : 'Write ticket details...'}
-                    className="min-h-[44px] flex-1 px-3 py-2 rounded-xl bg-[#F7F5FA] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#62339A]/35 text-xs text-[#292333] dark:text-white focus:border-[#62339A] focus:outline-none"
+                    className="min-h-[44px] flex-1 px-3 py-2 rounded-xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 text-xs text-[#1F1F24] dark:text-white focus:border-[#FF4D8D] focus:outline-none"
                   />
 
                   <button
                     type="submit"
                     aria-label={t.supportSend}
-                    className="min-h-[44px] min-w-[44px] rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white flex items-center justify-center cursor-pointer shrink-0"
+                    className="min-h-[44px] min-w-[44px] rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white flex items-center justify-center cursor-pointer shrink-0"
                   >
-                    <Send className="w-4 h-4 text-[#FFC928]" />
+                    <Send className="w-4 h-4 text-[#FF4D8D]" />
                   </button>
                 </div>
 
                 {attachmentName && (
-                  <div className="text-[10px] font-bold text-[#62339A] dark:text-[#FFC928] flex items-center justify-between">
+                  <div className="text-[10px] font-bold text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center justify-between">
                     <span className="truncate">📎 {attachmentName}</span>
                     <button
                       type="button"

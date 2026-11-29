@@ -169,14 +169,14 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
   return (
     <div className="space-y-3 min-w-0">
       {/* Marine Bill of Lading Master Header Block */}
-      <div className="border-2 border-[#3B0764] rounded-2xl overflow-hidden bg-gradient-to-b from-[#FFFBEB] to-[#EDE9FE] shadow-md">
-        <div className="bg-gradient-to-r from-[#3B0764] via-[#4C1D95] to-[#581C87] text-white p-3 border-b-2 border-[#FFD54F] flex flex-wrap items-center justify-between gap-2">
+      <div className="border-2 border-[#1F1F24] rounded-2xl overflow-hidden bg-gradient-to-b from-[#F9F9FB] to-[#EDE9FE] shadow-md">
+        <div className="bg-gradient-to-r from-[#1F1F24] via-[#E63975] to-[#6E6E77] text-white p-3 border-b-2 border-[#FFB3CE] flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-9 h-9 rounded-lg bg-[#FFD54F] text-[#3B0764] flex items-center justify-center shrink-0 border border-white/60">
+            <div className="w-9 h-9 rounded-lg bg-[#FFB3CE] text-[#1F1F24] flex items-center justify-center shrink-0 border border-white/60">
               <Anchor className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-xs font-black text-[#FFD54F] truncate">
+              <h3 className="text-xs font-black text-[#FF4D8D] truncate">
                 بوليصة البيانات المالية الموحدة — BASIT B/L LEDGER
               </h3>
               <p className="text-[10px] font-bold text-[#EDE9FE]">
@@ -187,7 +187,7 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
           <button
             type="button"
             onClick={() => setShowAddForm((v) => !v)}
-            className="min-h-[36px] px-3 rounded-xl bg-[#FFD54F] text-[#3B0764] text-[11px] font-black flex items-center gap-1 cursor-pointer shrink-0"
+            className="min-h-[36px] px-3 rounded-xl bg-[#FFB3CE] text-[#1F1F24] text-[11px] font-black flex items-center gap-1 cursor-pointer shrink-0"
           >
             <PlusCircle className="w-3.5 h-3.5" />
             <span>{showAddForm ? 'إغلاق النموذج' : 'قيد بوليصة جديدة'}</span>
@@ -195,22 +195,22 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
         </div>
 
         {/* 3-Box Bill-of-Lading Summary Grid */}
-        <div className="grid grid-cols-3 divide-x divide-x-reverse divide-[#3B0764]/30 border-b-2 border-[#3B0764]/40 bg-[#FEF9C3]/75 text-center">
+        <div className="grid grid-cols-3 divide-x divide-x-reverse divide-[#1F1F24]/30 border-b-2 border-[#1F1F24]/40 bg-[#F9F9FB]/75 text-center">
           <div className="p-2 min-w-0">
-            <div className="text-[10px] font-black text-[#581C87]">إجمالي مدين</div>
+            <div className="text-[10px] font-black text-[#6E6E77]">إجمالي مدين</div>
             <div className="text-xs font-black text-rose-700 tabular-nums truncate">
               {totals.debit.toLocaleString()} ج.م
             </div>
           </div>
           <div className="p-2 min-w-0">
-            <div className="text-[10px] font-black text-[#581C87]">إجمالي دائن</div>
+            <div className="text-[10px] font-black text-[#6E6E77]">إجمالي دائن</div>
             <div className="text-xs font-black text-emerald-700 tabular-nums truncate">
               {totals.credit.toLocaleString()} ج.م
             </div>
           </div>
           <div className="p-2 min-w-0">
-            <div className="text-[10px] font-black text-[#581C87]">صافي الباقي</div>
-            <div className="text-xs font-black text-[#3B0764] tabular-nums truncate">
+            <div className="text-[10px] font-black text-[#6E6E77]">صافي الباقي</div>
+            <div className="text-xs font-black text-[#1F1F24] tabular-nums truncate">
               {totals.remaining.toLocaleString()} ج.م
             </div>
           </div>
@@ -225,8 +225,8 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
               onClick={() => setFilterType(t)}
               className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[10px] font-black cursor-pointer transition-colors ${
                 filterType === t
-                  ? 'bg-[#3B0764] text-[#FFD54F] shadow-xs'
-                  : 'bg-[#FFFBEB] text-[#3B0764] border border-[#4C1D95]/30'
+                  ? 'bg-[#1F1F24] text-[#FF4D8D] shadow-xs'
+                  : 'bg-[#F9F9FB] text-[#1F1F24] border border-[#FF4D8D]/30'
               }`}
             >
               {t === 'all' ? 'كافة الوثائق' : DOC_TYPE_LABELS[t]}
@@ -238,7 +238,7 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
             className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[10px] font-black flex items-center gap-1 cursor-pointer ${
               onlyUrgent
                 ? 'bg-rose-600 text-white'
-                : 'bg-[#FFFBEB] text-rose-700 border border-rose-400'
+                : 'bg-[#F9F9FB] text-rose-700 border border-rose-400'
             }`}
           >
             <AlertTriangle className="w-3 h-3" />
@@ -251,11 +251,11 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
       {showAddForm && (
         <form
           onSubmit={handleCreateRow}
-          className="border-2 border-[#3B0764] rounded-2xl p-3 bg-[#FFFBEB] space-y-2.5 shadow-sm"
+          className="border-2 border-[#1F1F24] rounded-2xl p-3 bg-[#F9F9FB] space-y-2.5 shadow-sm"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3B0764]/20 pb-2">
-            <span className="text-xs font-black text-[#3B0764] flex items-center gap-1.5">
-              <FileSpreadsheet className="w-4 h-4 text-[#4C1D95]" />
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1F1F24]/20 pb-2">
+            <span className="text-xs font-black text-[#1F1F24] flex items-center gap-1.5">
+              <FileSpreadsheet className="w-4 h-4 text-[#FF4D8D]" />
               إدراج ترويسة بوليصة جديدة
             </span>
           </div>
@@ -286,7 +286,7 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
             <select
               value={newDocType}
               onChange={(e) => setNewDocType(e.target.value as BolDocumentType)}
-              className="min-h-[40px] px-2.5 rounded-xl border border-[#4C1D95]/35 bg-white text-xs font-bold text-[#3B0764]"
+              className="min-h-[40px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
             >
               <option value="owners_balances">تقرير أرصدة الملاك</option>
               <option value="expenses">كشف المصروفات</option>
@@ -296,7 +296,7 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
             <select
               value={newUrgency}
               onChange={(e) => setNewUrgency(e.target.value as FinancialUrgencyLevel)}
-              className="min-h-[40px] px-2.5 rounded-xl border border-[#4C1D95]/35 bg-white text-xs font-bold text-[#3B0764]"
+              className="min-h-[40px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
             >
               <option value="normal">أولوية: عادي</option>
               <option value="urgent">أولوية: عاجل</option>
@@ -310,7 +310,7 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
             value={newParty}
             onChange={(e) => setNewParty(e.target.value)}
             placeholder="الطرف / المالك / المورد / الجهة"
-            className="w-full min-h-[40px] px-3 rounded-xl border border-[#4C1D95]/35 bg-white text-xs font-bold text-[#3B0764]"
+            className="w-full min-h-[40px] px-3 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
           />
           <input
             type="text"
@@ -318,14 +318,14 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
             value={newStatement}
             onChange={(e) => setNewStatement(e.target.value)}
             placeholder="البيان التفصيلي للوثيقة"
-            className="w-full min-h-[40px] px-3 rounded-xl border border-[#4C1D95]/35 bg-white text-xs font-bold text-[#3B0764]"
+            className="w-full min-h-[40px] px-3 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
           />
           <input
             type="text"
             value={newOrigin}
             onChange={(e) => setNewOrigin(e.target.value)}
             placeholder="هذا دخل من إيه؟ / هذا مصروف بتاع إيه؟"
-            className="w-full min-h-[40px] px-3 rounded-xl border border-[#4C1D95]/35 bg-white text-xs font-bold text-[#3B0764]"
+            className="w-full min-h-[40px] px-3 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
           />
 
           <div className="grid grid-cols-3 gap-2">
@@ -336,7 +336,7 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
               value={newDebit}
               onChange={(e) => setNewDebit(e.target.value)}
               placeholder="مدين"
-              className="w-full min-h-[40px] px-2 rounded-xl border border-[#4C1D95]/35 bg-white text-xs font-bold text-[#3B0764] tabular-nums"
+              className="w-full min-h-[40px] px-2 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24] tabular-nums"
             />
             <input
               type="number"
@@ -345,7 +345,7 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
               value={newCredit}
               onChange={(e) => setNewCredit(e.target.value)}
               placeholder="دائن"
-              className="w-full min-h-[40px] px-2 rounded-xl border border-[#4C1D95]/35 bg-white text-xs font-bold text-[#3B0764] tabular-nums"
+              className="w-full min-h-[40px] px-2 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24] tabular-nums"
             />
             <input
               type="number"
@@ -353,14 +353,14 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
               value={newRemaining}
               onChange={(e) => setNewRemaining(e.target.value)}
               placeholder="باقي (تلقائي)"
-              className="w-full min-h-[40px] px-2 rounded-xl border border-[#4C1D95]/35 bg-white text-xs font-bold text-[#3B0764] tabular-nums"
+              className="w-full min-h-[40px] px-2 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24] tabular-nums"
             />
           </div>
 
           <button
             type="submit"
             disabled={creating}
-            className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#3B0764] to-[#4C1D95] text-[#FFD54F] text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-[#FF4D8D] text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
           >
             {creating ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
             <span>اعتماد وإدراج داخل البوليصة</span>
@@ -371,7 +371,7 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
       {/* Bill of Lading Structured Grid Boxes */}
       <div className="space-y-3">
         {visibleRows.length === 0 ? (
-          <div className="p-6 text-center rounded-2xl border-2 border-dashed border-[#4C1D95]/30 bg-[#FFFBEB] text-xs font-bold text-[#581C87]">
+          <div className="p-6 text-center rounded-2xl border-2 border-dashed border-[#FF4D8D]/30 bg-[#F9F9FB] text-xs font-bold text-[#6E6E77]">
             لا توجد مستندات بوليصة مطابقة للفلتر الحالي.
           </div>
         ) : (
@@ -382,15 +382,15 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
             return (
               <div
                 key={row.rowId}
-                className="border-2 border-[#3B0764] rounded-xl overflow-hidden bg-white shadow-sm"
+                className="border-2 border-[#1F1F24] rounded-xl overflow-hidden bg-white shadow-sm"
               >
                 {/* BoL Box Top Strip */}
-                <div className="px-2.5 py-2 bg-[#EDE9FE] border-b border-[#3B0764]/40 flex flex-wrap items-center justify-between gap-2">
+                <div className="px-2.5 py-2 bg-[#EDE9FE] border-b border-[#1F1F24]/40 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                    <span className="px-2 py-0.5 rounded bg-[#3B0764] text-[#FFD54F] text-[10px] font-black font-mono">
+                    <span className="px-2 py-0.5 rounded bg-[#1F1F24] text-[#FF4D8D] text-[10px] font-black font-mono">
                       {row.docNumber}
                     </span>
-                    <span className="px-2 py-0.5 rounded bg-[#FFD54F] text-[#3B0764] text-[10px] font-black">
+                    <span className="px-2 py-0.5 rounded bg-[#FFB3CE] text-[#1F1F24] text-[10px] font-black">
                       {DOC_TYPE_LABELS[row.docType]}
                     </span>
                     <span
@@ -398,7 +398,7 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
                         row.urgency === 'emergency'
                           ? 'bg-rose-600 text-white'
                           : row.urgency === 'urgent'
-                            ? 'bg-amber-500 text-[#3B0764]'
+                            ? 'bg-[#F9F9FB]0 text-[#1F1F24]'
                             : 'bg-emerald-100 text-emerald-800'
                       }`}
                     >
@@ -407,14 +407,14 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
                   </div>
 
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] font-mono font-bold text-[#581C87]">
+                    <span className="text-[10px] font-mono font-bold text-[#6E6E77]">
                       {row.entryDate}
                     </span>
                     {!isEditing ? (
                       <button
                         type="button"
                         onClick={() => startInlineEdit(row)}
-                        className="min-h-[30px] px-2.5 py-1 rounded-lg bg-[#3B0764] text-[#FFD54F] text-[10px] font-black flex items-center gap-1 cursor-pointer"
+                        className="min-h-[30px] px-2.5 py-1 rounded-lg bg-[#1F1F24] text-[#FF4D8D] text-[10px] font-black flex items-center gap-1 cursor-pointer"
                       >
                         <Pencil className="w-3 h-3" />
                         <span>تعديل مباشر</span>
@@ -443,10 +443,10 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
                 </div>
 
                 {/* BoL Data Blocks (Party / Statement / Origin) */}
-                <div className="grid grid-cols-1 divide-y divide-[#3B0764]/25 bg-[#FFFBEB]/60">
+                <div className="grid grid-cols-1 divide-y divide-[#1F1F24]/25 bg-[#F9F9FB]/60">
                   <div className="p-2.5 grid grid-cols-1 gap-1.5">
                     <div>
-                      <div className="text-[9px] font-black text-[#581C87]">
+                      <div className="text-[9px] font-black text-[#6E6E77]">
                         اسم الطرف / الحساب (CONSIGNEE / PARTY)
                       </div>
                       {isEditing ? (
@@ -454,17 +454,17 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
                           type="text"
                           value={draft.partyName}
                           onChange={(e) => setDraft({ ...draft, partyName: e.target.value })}
-                          className="w-full mt-0.5 px-2 py-1 rounded border border-[#3B0764] bg-white text-xs font-black text-[#3B0764]"
+                          className="w-full mt-0.5 px-2 py-1 rounded border border-[#1F1F24] bg-white text-xs font-black text-[#1F1F24]"
                         />
                       ) : (
-                        <div className="text-xs font-black text-[#3B0764] break-words">
+                        <div className="text-xs font-black text-[#1F1F24] break-words">
                           {row.partyName}
                         </div>
                       )}
                     </div>
 
                     <div>
-                      <div className="text-[9px] font-black text-[#581C87]">
+                      <div className="text-[9px] font-black text-[#6E6E77]">
                         البيان التفصيلي (DESCRIPTION OF PARTICULARS)
                       </div>
                       {isEditing ? (
@@ -472,17 +472,17 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
                           type="text"
                           value={draft.statement}
                           onChange={(e) => setDraft({ ...draft, statement: e.target.value })}
-                          className="w-full mt-0.5 px-2 py-1 rounded border border-[#3B0764] bg-white text-xs font-bold text-[#3B0764]"
+                          className="w-full mt-0.5 px-2 py-1 rounded border border-[#1F1F24] bg-white text-xs font-bold text-[#1F1F24]"
                         />
                       ) : (
-                        <div className="text-[11px] font-bold text-[#3B0764] break-words">
+                        <div className="text-[11px] font-bold text-[#1F1F24] break-words">
                           {row.statement}
                         </div>
                       )}
                     </div>
 
                     <div>
-                      <div className="text-[9px] font-black text-[#581C87]">
+                      <div className="text-[9px] font-black text-[#6E6E77]">
                         تصنيف الأصل (هذا دخل من إيه؟ / بتاع إيه؟)
                       </div>
                       {isEditing ? (
@@ -491,7 +491,7 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
                             type="text"
                             value={draft.originLabel}
                             onChange={(e) => setDraft({ ...draft, originLabel: e.target.value })}
-                            className="flex-1 min-w-[140px] px-2 py-1 rounded border border-[#3B0764] bg-white text-[11px] font-bold text-[#3B0764]"
+                            className="flex-1 min-w-[140px] px-2 py-1 rounded border border-[#1F1F24] bg-white text-[11px] font-bold text-[#1F1F24]"
                           />
                           <select
                             value={draft.urgency}
@@ -501,7 +501,7 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
                                 urgency: e.target.value as FinancialUrgencyLevel,
                               })
                             }
-                            className="px-2 py-1 rounded border border-[#3B0764] bg-white text-[11px] font-black text-[#3B0764]"
+                            className="px-2 py-1 rounded border border-[#1F1F24] bg-white text-[11px] font-black text-[#1F1F24]"
                           >
                             <option value="normal">عادي</option>
                             <option value="urgent">عاجل</option>
@@ -509,7 +509,7 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
                           </select>
                         </div>
                       ) : (
-                        <div className="text-[11px] font-extrabold text-[#4C1D95] break-words">
+                        <div className="text-[11px] font-extrabold text-[#FF4D8D] break-words">
                           {row.originLabel}
                         </div>
                       )}
@@ -517,7 +517,7 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
                   </div>
 
                   {/* 3-Cell Numeric Accounting Block: مدين | دائن | باقى */}
-                  <div className="grid grid-cols-3 divide-x divide-x-reverse divide-[#3B0764]/35 bg-white">
+                  <div className="grid grid-cols-3 divide-x divide-x-reverse divide-[#1F1F24]/35 bg-white">
                     <div className="p-2 min-w-0">
                       <div className="text-[9px] font-black text-rose-700">مدين (DEBIT)</div>
                       {isEditing ? (
@@ -536,7 +536,7 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
                               remainingEGP: String(cVal - dVal),
                             });
                           }}
-                          className="w-full mt-0.5 px-1.5 py-1 rounded border-2 border-[#FFD54F] bg-[#FFFBEB] text-xs font-black text-rose-700 tabular-nums"
+                          className="w-full mt-0.5 px-1.5 py-1 rounded border-2 border-[#FFB3CE] bg-[#F9F9FB] text-xs font-black text-rose-700 tabular-nums"
                         />
                       ) : (
                         <div className="text-xs font-black text-rose-700 tabular-nums truncate">
@@ -563,7 +563,7 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
                               remainingEGP: String(cVal - dVal),
                             });
                           }}
-                          className="w-full mt-0.5 px-1.5 py-1 rounded border-2 border-[#FFD54F] bg-[#FFFBEB] text-xs font-black text-emerald-700 tabular-nums"
+                          className="w-full mt-0.5 px-1.5 py-1 rounded border-2 border-[#FFB3CE] bg-[#F9F9FB] text-xs font-black text-emerald-700 tabular-nums"
                         />
                       ) : (
                         <div className="text-xs font-black text-emerald-700 tabular-nums truncate">
@@ -573,17 +573,17 @@ export const OwnerBolFinancialGrid: React.FC<OwnerBolFinancialGridProps> = ({
                     </div>
 
                     <div className="p-2 min-w-0 bg-[#EDE9FE]/50">
-                      <div className="text-[9px] font-black text-[#3B0764]">باقى (BALANCE)</div>
+                      <div className="text-[9px] font-black text-[#1F1F24]">باقى (BALANCE)</div>
                       {isEditing ? (
                         <input
                           type="number"
                           step="0.01"
                           value={draft.remainingEGP}
                           onChange={(e) => setDraft({ ...draft, remainingEGP: e.target.value })}
-                          className="w-full mt-0.5 px-1.5 py-1 rounded border-2 border-[#3B0764] bg-white text-xs font-black text-[#3B0764] tabular-nums"
+                          className="w-full mt-0.5 px-1.5 py-1 rounded border-2 border-[#1F1F24] bg-white text-xs font-black text-[#1F1F24] tabular-nums"
                         />
                       ) : (
-                        <div className="text-xs font-black text-[#3B0764] tabular-nums truncate">
+                        <div className="text-xs font-black text-[#1F1F24] tabular-nums truncate">
                           {row.remainingEGP.toLocaleString()}
                         </div>
                       )}

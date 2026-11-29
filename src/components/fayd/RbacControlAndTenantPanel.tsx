@@ -305,20 +305,20 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
   };
 
   return (
-    <section className="rounded-3xl bg-white dark:bg-[#1F172F] border-2 border-[#62339A]/25 shadow-sm overflow-hidden">
+    <section className="rounded-3xl bg-white dark:bg-[#1F172F] border-2 border-[#FF4D8D]/25 shadow-sm overflow-hidden">
       {/* Header */}
-      <div className="p-5 sm:p-6 bg-[#FFC928] text-[#292333] flex flex-wrap items-center justify-between gap-3">
+      <div className="p-5 sm:p-6 bg-[#FF4D8D] text-[#1F1F24] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#62339A] text-[#FFC928] flex items-center justify-center shadow-sm shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-[#FF4D8D] text-[#FF4D8D] flex items-center justify-center shadow-sm shrink-0">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-[11px] font-black text-[#4A2378] block">
+            <span className="text-[11px] font-black text-[#E63975] block">
               {isRtl
                 ? 'نظام الصلاحيات المعتمد (10 أدوار) واعتماد الجهات وسجل التدقيق'
                 : '10-Role Configurable RBAC, Entity Approvals & Immutable Audit'}
             </span>
-            <h3 className="text-base sm:text-lg font-black text-[#292333]">
+            <h3 className="text-base sm:text-lg font-black text-[#1F1F24]">
               {isRtl ? 'حوكمة المنصة والعزل الإداري الكامل' : 'Master Governance & Tenant Isolation'}
             </h3>
           </div>
@@ -327,7 +327,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
         <button
           type="button"
           onClick={() => void loadAllGovernance()}
-          className="px-4 py-2 rounded-full bg-white text-[#62339A] text-xs font-black flex items-center gap-1.5 shadow-xs cursor-pointer"
+          className="px-4 py-2 rounded-full bg-white text-[#FF4D8D] text-xs font-black flex items-center gap-1.5 shadow-xs cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           <span>{isRtl ? 'تحديث البيانات' : 'Refresh'}</span>
@@ -335,7 +335,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
       </div>
 
       {/* Sub-Tabs */}
-      <div className="p-3 bg-[#F7F5FA] dark:bg-[#140F1F] border-b border-[#62339A]/15 flex items-center gap-2 overflow-x-auto">
+      <div className="p-3 bg-[#F9F9FB] dark:bg-[#140F1F] border-b border-[#FF4D8D]/15 flex items-center gap-2 overflow-x-auto">
         {[
           {
             id: 'approvals' as const,
@@ -369,11 +369,11 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
               onClick={() => setSubTab(tab.id)}
               className={`px-4 py-2 rounded-full text-xs font-black flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-all ${
                 active
-                  ? 'bg-[#62339A] text-white shadow-sm'
-                  : 'bg-white dark:bg-[#271E3B] text-[#292333] dark:text-slate-200 border border-[#62339A]/20 hover:border-[#62339A]'
+                  ? 'bg-[#FF4D8D] text-white shadow-sm'
+                  : 'bg-white dark:bg-[#271E3B] text-[#1F1F24] dark:text-slate-200 border border-[#FF4D8D]/20 hover:border-[#FF4D8D]'
               }`}
             >
-              <Icon className={`w-3.5 h-3.5 ${active ? 'text-[#FFC928]' : 'text-[#62339A] dark:text-[#FFC928]'}`} />
+              <Icon className={`w-3.5 h-3.5 ${active ? 'text-[#FF4D8D]' : 'text-[#FF4D8D] dark:text-[#FF4D8D]'}`} />
               <span>{tab.label}</span>
             </button>
           );
@@ -385,9 +385,9 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
         {subTab === 'approvals' && (
           <div className="space-y-4">
             {pendingApprovals.length === 0 ? (
-              <div className="p-6 rounded-2xl bg-[#F7F5FA] dark:bg-[#271E3B] border border-[#62339A]/15 text-center space-y-1.5">
+              <div className="p-6 rounded-2xl bg-[#F9F9FB] dark:bg-[#271E3B] border border-[#FF4D8D]/15 text-center space-y-1.5">
                 <CheckCircle2 className="w-7 h-7 text-emerald-600 mx-auto" />
-                <p className="text-xs font-black text-[#292333] dark:text-white">
+                <p className="text-xs font-black text-[#1F1F24] dark:text-white">
                   {isRtl
                     ? 'لا توجد طلبات تسجيل شركات أو مطابخ مركزية معلقة حالياً.'
                     : 'No pending company or central kitchen approvals.'}
@@ -406,12 +406,12 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                   return (
                     <div
                       key={acct.uid}
-                      className="p-4 rounded-2xl bg-[#F7F5FA] dark:bg-[#271E3B] border border-[#62339A]/25 space-y-3"
+                      className="p-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#271E3B] border border-[#FF4D8D]/25 space-y-3"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="space-y-0.5">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#FFC928] text-[#292333] text-[10px] font-black">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#FF4D8D] text-[#1F1F24] text-[10px] font-black">
                               {acct.requestedKind === 'central_kitchen'
                                 ? isRtl
                                   ? 'مطبخ مركزي'
@@ -420,11 +420,11 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                                   ? 'شركة / مصنع'
                                   : 'Company / Factory'}
                             </span>
-                            <span className="text-sm font-black text-[#292333] dark:text-white">
+                            <span className="text-sm font-black text-[#1F1F24] dark:text-white">
                               {acct.businessName || acct.fullName}
                             </span>
                           </div>
-                          <p className="text-xs font-bold text-[#62339A] dark:text-[#C4B5FD]">
+                          <p className="text-xs font-bold text-[#FF4D8D] dark:text-[#C4B5FD]">
                             {acct.fullName} · <span dir="ltr">{acct.email}</span>
                             {acct.phone ? ` · ${acct.phone}` : ''}
                           </p>
@@ -442,7 +442,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
 
                       {acct.requestedKind === 'client_company' && centralKitchens.length > 0 && (
                         <div className="space-y-1.5">
-                          <span className="text-[11px] font-black text-[#292333] dark:text-white block">
+                          <span className="text-[11px] font-black text-[#1F1F24] dark:text-white block">
                             {isRtl
                               ? 'تحديد المطابخ المركزية المتعاقد معها لهذه الشركة فقط:'
                               : 'Assign Approved Contracted Kitchens:'}
@@ -455,8 +455,8 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                                   key={k.tenantId}
                                   className={`px-3 py-1.5 rounded-xl border text-[11px] font-bold flex items-center gap-1.5 cursor-pointer ${
                                     checked
-                                      ? 'bg-[#62339A] text-white border-[#62339A]'
-                                      : 'bg-white dark:bg-[#1F172F] text-[#292333] dark:text-slate-200 border-[#62339A]/20'
+                                      ? 'bg-[#FF4D8D] text-white border-[#FF4D8D]'
+                                      : 'bg-white dark:bg-[#1F172F] text-[#1F1F24] dark:text-slate-200 border-[#FF4D8D]/20'
                                   }`}
                                 >
                                   <input
@@ -471,7 +471,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                                         return { ...prev, [acct.uid]: next };
                                       });
                                     }}
-                                    className="accent-[#FFC928]"
+                                    className="accent-[#FF4D8D]"
                                   />
                                   <span>{k.name}</span>
                                 </label>
@@ -481,7 +481,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                         </div>
                       )}
 
-                      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#62339A]/15">
+                      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#FF4D8D]/15">
                         <input
                           type="text"
                           value={reviewNotes[acct.uid] || ''}
@@ -489,7 +489,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                             setReviewNotes((prev) => ({ ...prev, [acct.uid]: e.target.value }))
                           }
                           placeholder={isRtl ? 'ملاحظة الاعتماد أو الرفض (اختياري)...' : 'Review note...'}
-                          className="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#62339A]/20 text-xs text-[#292333] dark:text-white focus:outline-none"
+                          className="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#FF4D8D]/20 text-xs text-[#1F1F24] dark:text-white focus:outline-none"
                         />
                         <button
                           type="button"
@@ -522,7 +522,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
         {subTab === 'users' && (
           <div className="space-y-3">
             {users.length === 0 ? (
-              <div className="p-6 rounded-2xl bg-[#F7F5FA] dark:bg-[#271E3B] text-center text-xs font-bold text-[#64748B]">
+              <div className="p-6 rounded-2xl bg-[#F9F9FB] dark:bg-[#271E3B] text-center text-xs font-bold text-[#64748B]">
                 {isRtl
                   ? 'لا توجد حسابات مسجلة بكلمة مرور بعد. عند تسجيل العملاء والشركات سيظهرون هنا لإدارتهم.'
                   : 'No registered password accounts yet.'}
@@ -535,14 +535,14 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                 return (
                   <div
                     key={u.uid}
-                    className="p-4 rounded-2xl bg-[#F7F5FA] dark:bg-[#271E3B] border border-[#62339A]/20 flex flex-wrap items-center justify-between gap-3"
+                    className="p-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#271E3B] border border-[#FF4D8D]/20 flex flex-wrap items-center justify-between gap-3"
                   >
                     <div className="space-y-1 min-w-[220px]">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-black text-[#292333] dark:text-white">
+                        <span className="text-sm font-black text-[#1F1F24] dark:text-white">
                           {u.fullName}
                         </span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#62339A] text-white text-[10px] font-black">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#FF4D8D] text-white text-[10px] font-black">
                           {isRtl ? roleMeta.labelAr : roleMeta.labelEn}
                         </span>
                         <span
@@ -561,7 +561,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                         {u.email} {u.phone ? `· ${u.phone}` : ''}
                       </p>
                       {u.tenantId && (
-                        <p className="text-[11px] font-bold text-[#62339A] dark:text-[#FFC928]">
+                        <p className="text-[11px] font-bold text-[#FF4D8D] dark:text-[#FF4D8D]">
                           Tenant: {u.businessName || u.tenantId} ({u.tenantId})
                         </p>
                       )}
@@ -576,7 +576,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                             [u.uid]: e.target.value as CanonicalRole,
                           }))
                         }
-                        className="px-3 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#62339A]/25 text-xs font-bold text-[#292333] dark:text-white"
+                        className="px-3 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#FF4D8D]/25 text-xs font-bold text-[#1F1F24] dark:text-white"
                       >
                         {ALL_CANONICAL_ROLES.filter((r) => isSuperAdmin || r !== 'super_admin').map((r) => (
                           <option key={r} value={r}>
@@ -590,7 +590,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                         onClick={() =>
                           void handleUpdateUserRoleOrStatus(u, { canonicalRole: draftRole })
                         }
-                        className="px-3.5 py-2 rounded-xl bg-[#62339A] text-white text-xs font-black cursor-pointer"
+                        className="px-3.5 py-2 rounded-xl bg-[#FF4D8D] text-white text-xs font-black cursor-pointer"
                       >
                         {isRtl ? 'تطبيق الدور' : 'Apply Role'}
                       </button>
@@ -629,8 +629,8 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
         {/* TAB 3: 10-ROLE PERMISSION MATRIX */}
         {subTab === 'matrix' && (
           <div className="space-y-4">
-            <div className="p-3.5 rounded-2xl bg-[#F7F5FA] dark:bg-[#271E3B] border border-[#62339A]/20 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="font-bold text-[#292333] dark:text-slate-200">
+            <div className="p-3.5 rounded-2xl bg-[#F9F9FB] dark:bg-[#271E3B] border border-[#FF4D8D]/20 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="font-bold text-[#1F1F24] dark:text-slate-200">
                 {isSuperAdmin
                   ? isRtl
                     ? 'اختر أي دور من الأدوار العشرة لتخصيص صلاحياته الدقيقة وحفظها على الخادم.'
@@ -644,9 +644,9 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                   type="button"
                   disabled={busyKey === 'save_matrix'}
                   onClick={() => void handleSaveMatrix()}
-                  className="px-4 py-2 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white font-black flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-black flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Save className="w-3.5 h-3.5 text-[#FFC928]" />
+                  <Save className="w-3.5 h-3.5 text-[#FF4D8D]" />
                   <span>{isRtl ? 'حفظ مصفوفة الصلاحيات' : 'Save Matrix'}</span>
                 </button>
               )}
@@ -663,8 +663,8 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                     onClick={() => setSelectedMatrixRole(r)}
                     className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
                       active
-                        ? 'bg-[#FFC928] text-[#292333] ring-2 ring-[#62339A]'
-                        : 'bg-[#F7F5FA] dark:bg-[#271E3B] text-[#292333] dark:text-slate-200 border border-[#62339A]/15'
+                        ? 'bg-[#FF4D8D] text-[#1F1F24] ring-2 ring-[#FF4D8D]'
+                        : 'bg-[#F9F9FB] dark:bg-[#271E3B] text-[#1F1F24] dark:text-slate-200 border border-[#FF4D8D]/15'
                     }`}
                   >
                     {isRtl ? CANONICAL_ROLE_META[r].labelAr : CANONICAL_ROLE_META[r].labelEn} ({count})
@@ -673,10 +673,10 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
               })}
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#F7F5FA] dark:bg-[#271E3B] border border-[#62339A]/20 space-y-3">
+            <div className="p-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#271E3B] border border-[#FF4D8D]/20 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h4 className="text-sm font-black text-[#62339A] dark:text-[#FFC928]">
+                  <h4 className="text-sm font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
                     {isRtl
                       ? CANONICAL_ROLE_META[selectedMatrixRole].labelAr
                       : CANONICAL_ROLE_META[selectedMatrixRole].labelEn}
@@ -688,8 +688,8 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                   </p>
                 </div>
                 {selectedMatrixRole === 'super_admin' && (
-                  <span className="px-3 py-1 rounded-full bg-[#62339A] text-white text-[10px] font-black flex items-center gap-1">
-                    <Lock className="w-3 h-3 text-[#FFC928]" />
+                  <span className="px-3 py-1 rounded-full bg-[#FF4D8D] text-white text-[10px] font-black flex items-center gap-1">
+                    <Lock className="w-3 h-3 text-[#FF4D8D]" />
                     <span>{isRtl ? 'صلاحيات كاملة دائمة' : 'Locked Full Access'}</span>
                   </span>
                 )}
@@ -706,8 +706,8 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                         disabled ? 'opacity-80 cursor-not-allowed' : 'cursor-pointer'
                       } ${
                         checked
-                          ? 'bg-white dark:bg-[#1F172F] border-[#62339A] text-[#292333] dark:text-white'
-                          : 'bg-white/60 dark:bg-[#140F1F]/60 border-[#62339A]/15 text-[#64748B] dark:text-slate-400'
+                          ? 'bg-white dark:bg-[#1F172F] border-[#FF4D8D] text-[#1F1F24] dark:text-white'
+                          : 'bg-white/60 dark:bg-[#140F1F]/60 border-[#FF4D8D]/15 text-[#64748B] dark:text-slate-400'
                       }`}
                     >
                       <input
@@ -715,7 +715,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                         checked={checked}
                         disabled={disabled}
                         onChange={() => handleToggleMatrixPerm(selectedMatrixRole, perm.key)}
-                        className="mt-0.5 accent-[#62339A]"
+                        className="mt-0.5 accent-[#FF4D8D]"
                       />
                       <div>
                         <div className="font-black">
@@ -736,9 +736,9 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
         {/* TAB 4: IMMUTABLE AUDIT LOGS */}
         {subTab === 'audit' && (
           <div className="space-y-4">
-            <div className="p-3.5 rounded-2xl bg-[#F7F5FA] dark:bg-[#271E3B] border border-[#62339A]/25 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#292333] dark:text-slate-200">
-                <Lock className="w-4 h-4 text-[#62339A] dark:text-[#FFC928] shrink-0" />
+            <div className="p-3.5 rounded-2xl bg-[#F9F9FB] dark:bg-[#271E3B] border border-[#FF4D8D]/25 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#1F1F24] dark:text-slate-200">
+                <Lock className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0" />
                 <span>
                   {isRtl
                     ? 'سجل تدقيق أمني للإضافة فقط (Append-Only): يمنع الخادم وقاعدة البيانات أي تعديل أو حذف.'
@@ -749,7 +749,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                 type="button"
                 disabled={busyKey === 'audit_probe'}
                 onClick={() => void handleProbeImmutableAudit()}
-                className="px-3.5 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#62339A]/30 text-xs font-black text-[#62339A] dark:text-[#FFC928] cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#FF4D8D]/30 text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D] cursor-pointer"
               >
                 {isRtl ? 'اختبار منع الحذف (403)' : 'Test Immutable Guard'}
               </button>
@@ -774,8 +774,8 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                       log.severity === 'security_alert'
                         ? 'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800'
                         : log.severity === 'warning'
-                          ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800'
-                          : 'bg-[#F7F5FA] dark:bg-[#271E3B] border-[#62339A]/15'
+                          ? 'bg-[#F9F9FB] dark:bg-amber-950/30 border-[#ECECF2] dark:border-amber-800'
+                          : 'bg-[#F9F9FB] dark:bg-[#271E3B] border-[#FF4D8D]/15'
                     }`}
                   >
                     <div className="space-y-0.5">
@@ -783,10 +783,10 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                         {log.severity === 'security_alert' && (
                           <AlertTriangle className="w-3.5 h-3.5 text-rose-600 shrink-0" />
                         )}
-                        <span className="font-black text-[#292333] dark:text-white">
+                        <span className="font-black text-[#1F1F24] dark:text-white">
                           {log.action}
                         </span>
-                        <span className="px-2 py-0.5 rounded-full bg-white dark:bg-[#1F172F] text-[10px] font-mono font-bold text-[#62339A] dark:text-[#FFC928]">
+                        <span className="px-2 py-0.5 rounded-full bg-white dark:bg-[#1F172F] text-[10px] font-mono font-bold text-[#FF4D8D] dark:text-[#FF4D8D]">
                           {log.actorRole}
                         </span>
                       </div>
@@ -1005,7 +1005,7 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
 
   if (!tenant) {
     return (
-      <div className="p-5 rounded-3xl bg-white dark:bg-[#1F172F] border border-[#62339A]/20 text-xs font-bold text-[#64748B]">
+      <div className="p-5 rounded-3xl bg-white dark:bg-[#1F172F] border border-[#FF4D8D]/20 text-xs font-bold text-[#64748B]">
         {loading
           ? isRtl
             ? 'جاري تحميل مساحة العمل المعزولة...'
@@ -1018,15 +1018,15 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
   }
 
   return (
-    <section className="rounded-3xl bg-white dark:bg-[#1F172F] border-2 border-[#62339A]/25 shadow-sm overflow-hidden">
+    <section className="rounded-3xl bg-white dark:bg-[#1F172F] border-2 border-[#FF4D8D]/25 shadow-sm overflow-hidden">
       {/* Header */}
-      <div className="p-5 sm:p-6 bg-[#62339A] text-white flex flex-wrap items-center justify-between gap-3">
+      <div className="p-5 sm:p-6 bg-[#FF4D8D] text-white flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#FFC928] text-[#292333] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-[#FF4D8D] text-[#1F1F24] flex items-center justify-center shrink-0">
             {isKitchen ? <ChefHat className="w-5 h-5" /> : <Building2 className="w-5 h-5" />}
           </div>
           <div>
-            <span className="text-[11px] font-black text-[#FFC928] block">
+            <span className="text-[11px] font-black text-[#FF4D8D] block">
               {isKitchen
                 ? isRtl
                   ? 'بوابة المطبخ المركزي المعزولة'
@@ -1048,7 +1048,7 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
           onClick={() => void handleTestCrossTenantIsolation()}
           className="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer"
         >
-          <Lock className="w-3.5 h-3.5 text-[#FFC928]" />
+          <Lock className="w-3.5 h-3.5 text-[#FF4D8D]" />
           <span>{isRtl ? 'اختبار عزل الجهات' : 'Verify Isolation'}</span>
         </button>
       </div>
@@ -1062,8 +1062,8 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
 
         {/* Contracted Kitchens */}
         {!isKitchen && (
-          <div className="p-4 rounded-2xl bg-[#F7F5FA] dark:bg-[#271E3B] border border-[#62339A]/15 space-y-2">
-            <h4 className="text-xs font-black text-[#62339A] dark:text-[#FFC928]">
+          <div className="p-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#271E3B] border border-[#FF4D8D]/15 space-y-2">
+            <h4 className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
               {isRtl
                 ? `المطابخ المركزية المتعاقدة والمعتمدة لجهتكم فقط (${contractedKitchens.length})`
                 : `Contracted Central Kitchens (${contractedKitchens.length})`}
@@ -1072,7 +1072,7 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
               {contractedKitchens.map((k) => (
                 <span
                   key={k.tenantId}
-                  className="px-3 py-1.5 rounded-full bg-white dark:bg-[#1F172F] border border-[#62339A]/25 text-xs font-black text-[#292333] dark:text-white"
+                  className="px-3 py-1.5 rounded-full bg-white dark:bg-[#1F172F] border border-[#FF4D8D]/25 text-xs font-black text-[#1F1F24] dark:text-white"
                 >
                   {k.name}
                 </span>
@@ -1085,10 +1085,10 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
         {canPlaceOrders && contractedKitchens.length > 0 && (
           <form
             onSubmit={handlePlaceScopedOrder}
-            className="p-4 rounded-2xl bg-[#F7F5FA] dark:bg-[#271E3B] border border-[#62339A]/20 space-y-3"
+            className="p-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#271E3B] border border-[#FF4D8D]/20 space-y-3"
           >
-            <h4 className="text-xs font-black text-[#292333] dark:text-white flex items-center gap-1.5">
-              <ClipboardList className="w-4 h-4 text-[#62339A] dark:text-[#FFC928]" />
+            <h4 className="text-xs font-black text-[#1F1F24] dark:text-white flex items-center gap-1.5">
+              <ClipboardList className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D]" />
               <span>
                 {isRtl
                   ? 'إنشاء طلب إعاشة ضمن العقود المعتمدة فقط'
@@ -1099,7 +1099,7 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
               <select
                 value={orderKitchenId}
                 onChange={(e) => setOrderKitchenId(e.target.value)}
-                className="px-3 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#62339A]/20 font-bold"
+                className="px-3 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#FF4D8D]/20 font-bold"
               >
                 {contractedKitchens.map((k) => (
                   <option key={k.tenantId} value={k.tenantId}>
@@ -1113,7 +1113,7 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
                 value={orderSummary}
                 onChange={(e) => setOrderSummary(e.target.value)}
                 placeholder={isRtl ? 'تفاصيل الوجبات (مثال: 50 وجبة غداء)...' : 'Meals summary...'}
-                className="sm:col-span-2 px-3 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#62339A]/20"
+                className="sm:col-span-2 px-3 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#FF4D8D]/20"
               />
               <div className="flex gap-2">
                 <input
@@ -1122,12 +1122,12 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
                   required
                   value={orderAmount}
                   onChange={(e) => setOrderAmount(e.target.value)}
-                  className="w-24 px-3 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#62339A]/20 font-black"
+                  className="w-24 px-3 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#FF4D8D]/20 font-black"
                 />
                 <button
                   type="submit"
                   disabled={busy}
-                  className="flex-1 px-4 py-2 rounded-xl bg-[#FFC928] text-[#292333] font-black cursor-pointer"
+                  className="flex-1 px-4 py-2 rounded-xl bg-[#FF4D8D] text-[#1F1F24] font-black cursor-pointer"
                 >
                   {isRtl ? 'إرسال' : 'Order'}
                 </button>
@@ -1138,7 +1138,7 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
 
         {/* Scoped Orders List */}
         <div className="space-y-2">
-          <h4 className="text-xs font-black text-[#292333] dark:text-white">
+          <h4 className="text-xs font-black text-[#1F1F24] dark:text-white">
             {isRtl ? `طلبات النطاق المعزول (${orders.length})` : `Tenant Orders (${orders.length})`}
           </h4>
           {orders.length === 0 ? (
@@ -1150,18 +1150,18 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
               {orders.map((ord) => (
                 <div
                   key={ord.orderId}
-                  className="p-3 rounded-2xl bg-[#F7F5FA] dark:bg-[#271E3B] border border-[#62339A]/15 flex flex-wrap items-center justify-between gap-2 text-xs"
+                  className="p-3 rounded-2xl bg-[#F9F9FB] dark:bg-[#271E3B] border border-[#FF4D8D]/15 flex flex-wrap items-center justify-between gap-2 text-xs"
                 >
                   <div>
-                    <span className="font-mono font-black text-[#62339A] dark:text-[#FFC928]">
+                    <span className="font-mono font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
                       {ord.orderId}
                     </span>{' '}
-                    · <strong className="text-[#292333] dark:text-white">{ord.itemsSummary}</strong>
+                    · <strong className="text-[#1F1F24] dark:text-white">{ord.itemsSummary}</strong>
                     <div className="text-[11px] text-[#64748B] dark:text-slate-300">
                       {ord.clientTenantName} → {ord.kitchenTenantName}
                     </div>
                   </div>
-                  <div className="text-end font-black text-[#62339A] dark:text-[#FFC928]">
+                  <div className="text-end font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
                     {ord.totalEGP} EGP · {ord.status}
                   </div>
                 </div>
@@ -1174,10 +1174,10 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
         {canInviteMembers && (
           <form
             onSubmit={handleInviteMember}
-            className="p-4 rounded-2xl bg-[#F7F5FA] dark:bg-[#271E3B] border border-[#62339A]/20 space-y-3"
+            className="p-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#271E3B] border border-[#FF4D8D]/20 space-y-3"
           >
-            <h4 className="text-xs font-black text-[#292333] dark:text-white flex items-center gap-1.5">
-              <UserPlus className="w-4 h-4 text-[#62339A] dark:text-[#FFC928]" />
+            <h4 className="text-xs font-black text-[#1F1F24] dark:text-white flex items-center gap-1.5">
+              <UserPlus className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D]" />
               <span>
                 {isKitchen
                   ? isRtl
@@ -1195,7 +1195,7 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
                 value={invitedName}
                 onChange={(e) => setInvitedName(e.target.value)}
                 placeholder={isRtl ? 'اسم الموظف *' : 'Employee Name *'}
-                className="px-3 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#62339A]/20"
+                className="px-3 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#FF4D8D]/20"
               />
               <input
                 type="email"
@@ -1204,12 +1204,12 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
                 value={invitedEmail}
                 onChange={(e) => setInvitedEmail(e.target.value)}
                 placeholder="employee@company.com"
-                className="px-3 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#62339A]/20 font-mono"
+                className="px-3 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#FF4D8D]/20 font-mono"
               />
               <select
                 value={invitedRole}
                 onChange={(e) => setInvitedRole(e.target.value as CanonicalRole)}
-                className="px-3 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#62339A]/20 font-bold"
+                className="px-3 py-2 rounded-xl bg-white dark:bg-[#1F172F] border border-[#FF4D8D]/20 font-bold"
               >
                 {(isKitchen
                   ? (['kitchen_manager', 'kitchen_staff'] as CanonicalRole[])
@@ -1223,16 +1223,16 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
               <button
                 type="submit"
                 disabled={busy}
-                className="px-4 py-2 rounded-xl bg-[#62339A] text-white font-black cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#FF4D8D] text-white font-black cursor-pointer"
               >
                 {isRtl ? 'إصدار رمز دعوة' : 'Issue Invite'}
               </button>
             </div>
 
             {latestInviteCode && (
-              <div className="p-3 rounded-xl bg-white dark:bg-[#1F172F] border border-[#FFC928] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="p-3 rounded-xl bg-white dark:bg-[#1F172F] border border-[#FF4D8D] flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div>
-                  <span className="font-black text-[#62339A] dark:text-[#FFC928]">
+                  <span className="font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
                     {isRtl ? 'رمز الدعوة للموظف (يُستخدم مرة واحدة عند التسجيل):' : 'One-Time Invite Code:'}
                   </span>{' '}
                   <code className="font-mono font-black select-all" dir="ltr">
@@ -1245,7 +1245,7 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
                     void navigator.clipboard?.writeText(latestInviteCode);
                     onShowToast(isRtl ? 'تم نسخ رمز الدعوة.' : 'Invite code copied.');
                   }}
-                  className="px-3 py-1 rounded-lg bg-[#FFC928] text-[#292333] font-black flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1 rounded-lg bg-[#FF4D8D] text-[#1F1F24] font-black flex items-center gap-1 cursor-pointer"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>{isRtl ? 'نسخ' : 'Copy'}</span>
@@ -1258,16 +1258,16 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
         {/* Tenant Members & Pending Invites */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <h4 className="text-xs font-black text-[#292333] dark:text-white">
+            <h4 className="text-xs font-black text-[#1F1F24] dark:text-white">
               {isRtl ? `أعضاء الكيان (${members.length})` : `Tenant Members (${members.length})`}
             </h4>
             {members.map((m) => (
               <div
                 key={m.uid}
-                className="p-3 rounded-2xl bg-[#F7F5FA] dark:bg-[#271E3B] border border-[#62339A]/15 flex items-center justify-between gap-2 text-xs"
+                className="p-3 rounded-2xl bg-[#F9F9FB] dark:bg-[#271E3B] border border-[#FF4D8D]/15 flex items-center justify-between gap-2 text-xs"
               >
                 <div className="min-w-0">
-                  <div className="font-black text-[#292333] dark:text-white truncate">
+                  <div className="font-black text-[#1F1F24] dark:text-white truncate">
                     {m.fullName}
                   </div>
                   <div className="text-[11px] font-mono text-[#64748B] truncate" dir="ltr">
@@ -1299,7 +1299,7 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
           </div>
 
           <div className="space-y-2">
-            <h4 className="text-xs font-black text-[#292333] dark:text-white">
+            <h4 className="text-xs font-black text-[#1F1F24] dark:text-white">
               {isRtl ? `الدعوات الصادرة (${invitations.length})` : `Issued Invitations (${invitations.length})`}
             </h4>
             {invitations.length === 0 ? (
@@ -1310,17 +1310,17 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
               invitations.map((inv) => (
                 <div
                   key={inv.inviteId}
-                  className="p-3 rounded-2xl bg-[#F7F5FA] dark:bg-[#271E3B] border border-[#62339A]/15 flex items-center justify-between gap-2 text-xs"
+                  className="p-3 rounded-2xl bg-[#F9F9FB] dark:bg-[#271E3B] border border-[#FF4D8D]/15 flex items-center justify-between gap-2 text-xs"
                 >
                   <div className="min-w-0">
-                    <div className="font-black text-[#292333] dark:text-white truncate">
+                    <div className="font-black text-[#1F1F24] dark:text-white truncate">
                       {inv.invitedName}
                     </div>
                     <div className="text-[11px] font-mono text-[#64748B] truncate" dir="ltr">
                       {inv.invitedEmail} · {inv.assignedRole}
                     </div>
                   </div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-[#1F172F] text-[10px] font-black text-[#62339A] dark:text-[#FFC928]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-[#1F172F] text-[10px] font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
                     {inv.status}
                   </span>
                 </div>

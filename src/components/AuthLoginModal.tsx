@@ -101,7 +101,7 @@ export const AuthLoginModal: React.FC<AuthLoginModalProps> = ({
               <select
                 value={selectedUsername}
                 onChange={(e) => setSelectedUsername(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold outline-none focus:ring-1 focus:ring-[#62339A]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold outline-none focus:ring-1 focus:ring-[#FF4D8D]"
               >
                 {USER_ROLES.filter(r => r.id !== 'public_visitor').map((r) => (
                   <option key={r.id} value={r.username}>
@@ -120,7 +120,7 @@ export const AuthLoginModal: React.FC<AuthLoginModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsChangingPassword(true)}
-                  className="text-[11px] text-[#62339A] dark:text-[#FFC928] hover:underline font-bold"
+                  className="text-[11px] text-[#FF4D8D] dark:text-[#FF4D8D] hover:underline font-bold"
                 >
                   تغيير كلمة المرور
                 </button>
@@ -136,12 +136,12 @@ export const AuthLoginModal: React.FC<AuthLoginModalProps> = ({
 
             <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 leading-relaxed">
               <span className="font-bold text-slate-800 dark:text-slate-200 block mb-0.5">ضوابط الأمان الإلزامية:</span>
-              صلاحيات الأمان وإدارة المستخدمين وإيقاف وتفعيل الحسابات محصورة حصرياً بمدير العمليات <strong className="text-[#62339A]">م/ مصطفى شعبان</strong>.
+              صلاحيات الأمان وإدارة المستخدمين وإيقاف وتفعيل الحسابات محصورة حصرياً بمدير العمليات <strong className="text-[#FF4D8D]">م/ مصطفى شعبان</strong>.
             </div>
 
             <button
               type="submit"
-              className="w-full py-3 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white font-extrabold text-xs shadow-lg shadow-[#62339A]/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-extrabold text-xs shadow-lg shadow-[#FF4D8D]/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Lock className="w-4 h-4" />
               <span>تسجيل الدخول الآمن</span>
@@ -180,7 +180,7 @@ export const AuthLoginModal: React.FC<AuthLoginModalProps> = ({
             <div className="flex items-center gap-2">
               <button
                 type="submit"
-                className="flex-1 py-2.5 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white font-bold text-xs"
+                className="flex-1 py-2.5 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-bold text-xs"
               >
                 تأكيد الحفظ والتشفير
               </button>

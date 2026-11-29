@@ -289,7 +289,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
         <section className="space-y-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h1 className="text-lg sm:text-xl font-black text-[#292333] dark:text-[#F7F5FA]">
+              <h1 className="text-lg sm:text-xl font-black text-[#1F1F24] dark:text-[#F9F9FB]">
                 {isRtl ? 'خدمات باسط الأساسية — الإعاشة والتشغيل والتوريد' : 'BASIT Core B2B Catering, Ops & Supply Services'}
               </h1>
               <p className="text-xs font-medium text-[#5E5570] dark:text-[#C8BBE0]">
@@ -302,7 +302,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
               <button
                 type="button"
                 onClick={onOpenIconsGuide}
-                className="min-h-[44px] px-4 py-1.5 rounded-full bg-white dark:bg-[#1F172F] border border-[#62339A]/20 text-[#62339A] dark:text-[#FFC928] text-xs font-black flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                className="min-h-[44px] px-4 py-1.5 rounded-full bg-white dark:bg-[#1F172F] border border-[#FF4D8D]/20 text-[#FF4D8D] dark:text-[#FF4D8D] text-xs font-black flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
                 <Info className="w-4 h-4" strokeWidth={1.85} />
                 <span>{isRtl ? 'دليل الأيقونات' : 'Icons Guide'}</span>
@@ -316,16 +316,16 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
                 key={card.id}
                 type="button"
                 onClick={() => onNavigateSection(card.targetSection)}
-                className="group text-start rounded-[24px] overflow-hidden bg-white dark:bg-[#1F172F] border border-[#62339A]/15 dark:border-[#A34FE8]/25 shadow-[0_12px_28px_-16px_rgba(98,51,154,0.22)] hover:border-[#62339A]/50 transition-all cursor-pointer flex flex-col sm:flex-row"
+                className="group text-start rounded-[24px] overflow-hidden bg-white dark:bg-[#1F172F] border border-[#FF4D8D]/15 dark:border-[#A34FE8]/25 shadow-[0_12px_28px_-16px_rgba(98,51,154,0.22)] hover:border-[#FF4D8D]/50 transition-all cursor-pointer flex flex-col sm:flex-row"
               >
-                <div className="relative sm:w-48 h-44 sm:h-auto shrink-0 overflow-hidden bg-[#292333]">
+                <div className="relative sm:w-48 h-44 sm:h-auto shrink-0 overflow-hidden bg-[#1F1F24]">
                   <img
                     src={card.imageUrl}
                     alt={isRtl ? card.titleAr : card.titleEn}
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-full bg-[#FFC928] text-[#292333] text-[10px] font-black shadow-xs">
+                  <span className="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-full bg-[#FF4D8D] text-[#1F1F24] text-[10px] font-black shadow-xs">
                     {isRtl ? card.badgeAr : card.badgeEn}
                   </span>
                 </div>
@@ -333,7 +333,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
                   <div className="space-y-2">
                     <div className="flex items-center gap-2.5">
                       <Service3DIcon iconKey={card.iconKey} size="md" />
-                      <h2 className="text-sm sm:text-base font-black text-[#292333] dark:text-[#F7F5FA] group-hover:text-[#62339A] dark:group-hover:text-[#FFC928] transition-colors leading-snug">
+                      <h2 className="text-sm sm:text-base font-black text-[#1F1F24] dark:text-[#F9F9FB] group-hover:text-[#FF4D8D] dark:group-hover:text-[#FF4D8D] transition-colors leading-snug">
                         {isRtl ? card.titleAr : card.titleEn}
                       </h2>
                     </div>
@@ -341,7 +341,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
                       {isRtl ? card.descAr : card.descEn}
                     </p>
                   </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-[#62339A]/10 dark:border-[#A34FE8]/20 text-xs font-black text-[#62339A] dark:text-[#FFC928]">
+                  <div className="flex items-center justify-between pt-2 border-t border-[#FF4D8D]/10 dark:border-[#A34FE8]/20 text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
                     <span>{isRtl ? card.ctaAr : card.ctaEn}</span>
                     <ArrowUpRight className="w-4 h-4 shrink-0" strokeWidth={1.85} />
                   </div>
@@ -358,7 +358,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
             <div className="flex items-start gap-3">
               <Service3DIcon iconKey="sahar_meals" size="sm" />
               <div className="space-y-1 min-w-0">
-                <h3 className="text-sm font-black text-[#991B1B] dark:text-[#FFE875]">
+                <h3 className="text-sm font-black text-[#991B1B] dark:text-[#FF4D8D]">
                   {isRtl ? 'وجبات الطوارئ والحالة الطارئة للشركات' : 'Corporate & Factory Emergency Meals'}
                 </h3>
                 <p className="text-[11px] text-[#5E5570] dark:text-[#C8BBE0] leading-relaxed">
@@ -383,9 +383,9 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
                 setEmergencyDispatchedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
                 window.dispatchEvent(new CustomEvent('basit:open-catering-modal', { detail: 'emergency_catering' }));
               }}
-              className="min-h-[44px] w-full px-4 py-2.5 rounded-2xl bg-[linear-gradient(135deg,#DC2626,#991B1B)] text-white border border-[#FFE875]/50 text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+              className="min-h-[44px] w-full px-4 py-2.5 rounded-2xl bg-[linear-gradient(135deg,#DC2626,#991B1B)] text-white border border-[#FFB3CE]/50 text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
             >
-              <Clock3 className="w-4 h-4 text-[#FFE875]" strokeWidth={2} />
+              <Clock3 className="w-4 h-4 text-[#FF4D8D]" strokeWidth={2} />
               <span>{isRtl ? 'طلب وجبات طوارئ مستعجلة' : 'Request Emergency Meals'}</span>
             </button>
           </div>
@@ -394,7 +394,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
             <div className="flex items-start gap-3">
               <Service3DIcon iconKey="chef" size="sm" />
               <div className="space-y-1 min-w-0">
-                <h3 className="text-sm font-black text-[#292333] dark:text-[#F7F5FA]">
+                <h3 className="text-sm font-black text-[#1F1F24] dark:text-[#F9F9FB]">
                   {isRtl ? 'تقييم جودة الوجبة السريع (HR)' : 'Instant HR Meal Quality Rating'}
                 </h3>
                 <p className="text-[11px] text-[#5E5570] dark:text-[#C8BBE0] leading-relaxed">
@@ -405,7 +405,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-1 bg-[#F7F5FA] dark:bg-[#140F1F] p-2 rounded-2xl border border-[#62339A]/15">
+            <div className="flex items-center justify-between gap-1 bg-[#F9F9FB] dark:bg-[#140F1F] p-2 rounded-2xl border border-[#FF4D8D]/15">
               <div className="flex items-center gap-1" dir="ltr">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <button
@@ -418,14 +418,14 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
                     <Star
                       className={`w-5 h-5 ${
                         star <= hrRating
-                          ? 'text-[#FFC928] fill-[#FFC928]'
-                          : 'text-[#C9C4D6] dark:text-[#4A2378]'
+                          ? 'text-[#FF4D8D] fill-[#FF4D8D]'
+                          : 'text-[#C9C4D6] dark:text-[#E63975]'
                       }`}
                     />
                   </button>
                 ))}
               </div>
-              <span className="text-xs font-black text-[#62339A] dark:text-[#FFC928] px-2 tabular-nums" dir="ltr">
+              <span className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D] px-2 tabular-nums" dir="ltr">
                 {hrRating > 0 ? `${hrRating}/5` : isRtl ? 'اختر' : 'Rate'}
               </span>
             </div>
@@ -445,7 +445,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
                 className="w-12 h-12 rounded-2xl border-2 border-red-600 bg-white shadow-xs shrink-0"
               />
               <div className="min-w-0">
-                <h3 className="text-sm font-black text-[#292333] dark:text-[#F7F5FA]">
+                <h3 className="text-sm font-black text-[#1F1F24] dark:text-[#F9F9FB]">
                   {isRtl ? 'تطبيق ومطعم مصنع Ha-Be' : 'Ha-Be Factory Standalone App'}
                 </h3>
                 <p className="text-[11px] text-[#5E5570] dark:text-[#C8BBE0]">
@@ -467,7 +467,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateSection('al_ain_habe')}
-                className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-[#292333] hover:bg-black text-white text-xs font-black cursor-pointer"
+                className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-[#1F1F24] hover:bg-black text-white text-xs font-black cursor-pointer"
               >
                 {isRtl ? 'فتح بوابة Ha-Be ←' : 'Open Ha-Be →'}
               </button>
@@ -481,9 +481,9 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
   if (section === 'al_ain_hub') {
     return (
       <div className="space-y-5 pb-6">
-        <section className="rounded-[28px] basit-liquid-glass overflow-hidden border border-[#62339A]/25">
+        <section className="rounded-[28px] basit-liquid-glass overflow-hidden border border-[#FF4D8D]/25">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            <div className="lg:col-span-5 relative min-h-[220px] bg-[#292333] overflow-hidden">
+            <div className="lg:col-span-5 relative min-h-[220px] bg-[#1F1F24] overflow-hidden">
               <img
                 src={AL_AIN_WORLD_ACTIVITIES_COVER}
                 alt={isRtl ? 'بوابة عالم العين — 13 نشاطاً' : 'Al Ain World Gateway'}
@@ -492,7 +492,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1F172F]/90 via-black/30 to-transparent" />
               <div className="absolute bottom-4 inset-x-4 text-white space-y-1">
-                <span className="inline-block px-3 py-0.5 rounded-full bg-[#FFC928] text-[#292333] text-[10px] font-black">
+                <span className="inline-block px-3 py-0.5 rounded-full bg-[#FF4D8D] text-[#1F1F24] text-[10px] font-black">
                   AL AIN WORLD · 13 {isRtl ? 'نشاطاً مستقلاً' : 'Distinct Activities'}
                 </span>
                 <h1 className="text-lg sm:text-xl font-black text-white">
@@ -503,7 +503,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
 
             <div className="lg:col-span-7 p-4 sm:p-6 flex flex-col justify-between gap-4">
               <div className="space-y-3">
-                <div className="flex items-center gap-2 text-[#62339A] dark:text-[#FFC928] text-xs font-black">
+                <div className="flex items-center gap-2 text-[#FF4D8D] dark:text-[#FF4D8D] text-xs font-black">
                   <Compass className="w-4 h-4" strokeWidth={1.85} />
                   <span>{isRtl ? 'منطقة مستقلة عن الإعاشة المؤسسية BASIT' : 'Dedicated Section Separate from B2B Catering'}</span>
                 </div>
@@ -519,34 +519,34 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
                       key={act.id}
                       type="button"
                       onClick={() => onNavigateSection(act.targetSection)}
-                      className="min-h-[44px] px-3 py-2 rounded-xl bg-[#F7F5FA] dark:bg-[#271E3B] border border-[#62339A]/15 hover:border-[#62339A] text-start text-xs font-bold text-[#292333] dark:text-[#F7F5FA] cursor-pointer transition-colors flex items-center justify-between gap-2"
+                      className="min-h-[44px] px-3 py-2 rounded-xl bg-[#F9F9FB] dark:bg-[#271E3B] border border-[#FF4D8D]/15 hover:border-[#FF4D8D] text-start text-xs font-bold text-[#1F1F24] dark:text-[#F9F9FB] cursor-pointer transition-colors flex items-center justify-between gap-2"
                     >
                       <span>
-                        <span className="text-[#62339A] dark:text-[#FFC928] font-black tabular-nums me-1.5">
+                        <span className="text-[#FF4D8D] dark:text-[#FF4D8D] font-black tabular-nums me-1.5">
                           {act.orderNumber}.
                         </span>
                         {isRtl ? act.nameAr : act.nameEn}
                       </span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#62339A] dark:text-[#FFC928] shrink-0" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0" />
                     </button>
                   ))}
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[#62339A]/10 dark:border-[#A34FE8]/20">
+              <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[#FF4D8D]/10 dark:border-[#A34FE8]/20">
                 <button
                   type="button"
                   onClick={() => onNavigateSection('al_ain_restaurants')}
                   className="min-h-[44px] px-6 py-2.5 rounded-full basit-glass-btn-primary text-xs font-black flex items-center gap-2 cursor-pointer"
                 >
-                  <Sparkles className="w-4 h-4 text-[#FFC928]" strokeWidth={1.85} />
+                  <Sparkles className="w-4 h-4 text-[#FF4D8D]" strokeWidth={1.85} />
                   <span>{isRtl ? 'دخول عالم العين الكامل (13 نشاطاً)' : 'Enter Full Al Ain World'}</span>
                   {isRtl ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigateSection('al_ain_majlis')}
-                  className="min-h-[44px] px-5 py-2.5 rounded-full basit-glass-pill text-xs font-black text-[#62339A] dark:text-[#FFC928] cursor-pointer"
+                  className="min-h-[44px] px-5 py-2.5 rounded-full basit-glass-pill text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D] cursor-pointer"
                 >
                   {isRtl ? 'مجالس كبار الزوار والكبدة الجملي' : 'VIP Majlis & Camel Liver'}
                 </button>
@@ -564,7 +564,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
         <section className="rounded-[24px] basit-liquid-glass p-4 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h1 className="text-lg sm:text-xl font-black text-[#292333] dark:text-[#F7F5FA]">
+              <h1 className="text-lg sm:text-xl font-black text-[#1F1F24] dark:text-[#F9F9FB]">
                 {isRtl ? 'الترفيه المتعاقد والعروض العائلية والسبا' : 'Contracted Entertainment, Cinemas & Wellness'}
               </h1>
               <p className="text-xs font-medium text-[#5E5570] dark:text-[#C8BBE0]">
@@ -590,7 +590,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
                 onClick={() => onNavigateSection(venue.targetSection)}
                 className="group text-start rounded-[20px] overflow-hidden basit-glass-tile cursor-pointer flex flex-col"
               >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[#292333]">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[#1F1F24]">
                   <img
                     src={venue.imageUrl}
                     alt={isRtl ? venue.nameAr : venue.nameEn}
@@ -599,10 +599,10 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
                   />
                 </div>
                 <div className="p-3.5 space-y-1">
-                  <div className="text-[10px] font-black text-[#62339A] dark:text-[#FFC928]">
+                  <div className="text-[10px] font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
                     {isRtl ? venue.categoryAr : venue.categoryEn}
                   </div>
-                  <h2 className="text-xs sm:text-sm font-black text-[#292333] dark:text-[#F7F5FA] leading-snug">
+                  <h2 className="text-xs sm:text-sm font-black text-[#1F1F24] dark:text-[#F9F9FB] leading-snug">
                     {isRtl ? venue.nameAr : venue.nameEn}
                   </h2>
                 </div>
@@ -614,18 +614,18 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
         <section
           className="rounded-[24px] p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4"
           style={{
-            background: `linear-gradient(125deg, ${cms.primaryPurple} 0%, #4A2378 100%)`,
+            background: `linear-gradient(125deg, ${cms.primaryPurple} 0%, #E63975 100%)`,
           }}
         >
           <div className="flex items-start gap-3.5">
             <div
-              className="w-10 h-10 rounded-xl text-[#292333] flex items-center justify-center shrink-0 shadow-sm"
+              className="w-10 h-10 rounded-xl text-[#1F1F24] flex items-center justify-center shrink-0 shadow-sm"
               style={{ backgroundColor: cms.accentYellow }}
             >
               <BadgePercent className="w-5 h-5" strokeWidth={1.85} />
             </div>
             <div className="space-y-1">
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FFC928] text-[#292333] text-[10px] font-black">
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FF4D8D] text-[#1F1F24] text-[10px] font-black">
                 {isRtl ? 'مزايا العاملين بالقطاعات المتعاقدة + عروض حتى 10% موسمياً' : 'Contracted Employee 10% Perks'}
               </span>
               <h3 className="text-sm sm:text-base font-black text-white leading-snug">
@@ -637,7 +637,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
           <button
             type="button"
             onClick={() => onNavigateSection('al_ain_coupons')}
-            className="min-h-[44px] px-5 py-2.5 rounded-full text-[#292333] text-xs font-black shadow-sm flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[44px] px-5 py-2.5 rounded-full text-[#1F1F24] text-xs font-black shadow-sm flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
             style={{ backgroundColor: cms.accentYellow }}
           >
             <Ticket className="w-4 h-4" strokeWidth={1.85} />
@@ -652,11 +652,11 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
     return (
       <div className="space-y-5 pb-6">
         <section className="rounded-[24px] basit-liquid-glass overflow-hidden">
-          <div className="p-4 sm:p-5 bg-gradient-to-l from-[#4A2378] to-[#62339A] text-white flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 sm:p-5 bg-gradient-to-l from-[#E63975] to-[#FF4D8D] text-white flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <Service3DIcon iconKey="portfolio" size="md" />
               <div>
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FFC928] text-[#292333] text-[10px] font-black mb-1">
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FF4D8D] text-[#1F1F24] text-[10px] font-black mb-1">
                   {isRtl ? 'سابقة أعمال ممتدة على مدار سنوات ومكملين' : 'Multi-Year Continuous Partnerships'}
                 </span>
                 <h1 className="text-base sm:text-lg font-black text-white">
@@ -674,7 +674,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
           </div>
 
           <div className="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-            <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-[#62339A]/20 bg-[#292333] shadow-sm">
+            <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-[#FF4D8D]/20 bg-[#1F1F24] shadow-sm">
               <img
                 src={PARTNERS_PORTFOLIO_BOARD_IMG}
                 alt={isRtl ? 'شعارات الشركات والمؤسسات الشريكة' : 'Partner Corporate Logos Portfolio'}
@@ -706,16 +706,16 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
                   key={item.titleEn}
                   type="button"
                   onClick={() => onNavigateSection(item.section)}
-                  className="group text-start rounded-2xl overflow-hidden bg-white dark:bg-[#1F172F] border border-[#62339A]/15 hover:border-[#62339A]/45 cursor-pointer flex flex-col"
+                  className="group text-start rounded-2xl overflow-hidden bg-white dark:bg-[#1F172F] border border-[#FF4D8D]/15 hover:border-[#FF4D8D]/45 cursor-pointer flex flex-col"
                 >
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#292333]">
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#1F1F24]">
                     <img
                       src={item.img}
                       alt={isRtl ? item.titleAr : item.titleEn}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  <div className="p-2.5 text-xs font-black text-[#292333] dark:text-[#F7F5FA] group-hover:text-[#62339A] dark:group-hover:text-[#FFC928] flex items-center justify-between gap-1">
+                  <div className="p-2.5 text-xs font-black text-[#1F1F24] dark:text-[#F9F9FB] group-hover:text-[#FF4D8D] dark:group-hover:text-[#FF4D8D] flex items-center justify-between gap-1">
                     <span className="truncate">{isRtl ? item.titleAr : item.titleEn}</span>
                     <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.85} />
                   </div>
@@ -728,11 +728,11 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
             {CORPORATE_PORTFOLIO_SECTORS.map((sec) => (
               <div
                 key={sec.id}
-                className="p-3.5 rounded-2xl bg-[#F7F5FA] dark:bg-[#140F1F] border border-[#62339A]/12 space-y-2"
+                className="p-3.5 rounded-2xl bg-[#F9F9FB] dark:bg-[#140F1F] border border-[#FF4D8D]/12 space-y-2"
               >
                 <div className="flex items-center gap-2">
                   <Service3DIcon iconKey={sec.iconKey} size="sm" />
-                  <h3 className="text-xs font-black text-[#62339A] dark:text-[#FFC928] leading-snug">
+                  <h3 className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D] leading-snug">
                     {isRtl ? sec.sectorTitleAr : sec.sectorTitleEn}
                   </h3>
                 </div>
@@ -752,7 +752,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
       <div className="space-y-5 pb-6">
         <section className="rounded-[24px] basit-liquid-glass p-4 sm:p-6 space-y-4">
           <div>
-            <h1 className="text-lg sm:text-xl font-black text-[#292333] dark:text-[#F7F5FA]">
+            <h1 className="text-lg sm:text-xl font-black text-[#1F1F24] dark:text-[#F9F9FB]">
               {isRtl ? 'الأقسام المستقلة — المزايا والخير وكفارة اليمين' : 'Auxiliary Services & Standalone Portals'}
             </h1>
             <p className="text-xs text-[#5E5570] dark:text-[#C8BBE0]">
@@ -768,12 +768,12 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
                 key={row.section}
                 type="button"
                 onClick={() => onNavigateSection(row.section)}
-                className="group w-full text-start min-h-[72px] p-4 rounded-2xl bg-white dark:bg-[#1F172F] border border-[#62339A]/15 hover:border-[#62339A]/50 transition-all flex items-center justify-between gap-3 cursor-pointer"
+                className="group w-full text-start min-h-[72px] p-4 rounded-2xl bg-white dark:bg-[#1F172F] border border-[#FF4D8D]/15 hover:border-[#FF4D8D]/50 transition-all flex items-center justify-between gap-3 cursor-pointer"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <Service3DIcon iconKey={row.iconKey} size="sm" />
                   <div className="min-w-0 space-y-0.5">
-                    <div className="text-xs sm:text-sm font-black text-[#292333] dark:text-[#F7F5FA] group-hover:text-[#62339A] dark:group-hover:text-[#FFC928]">
+                    <div className="text-xs sm:text-sm font-black text-[#1F1F24] dark:text-[#F9F9FB] group-hover:text-[#FF4D8D] dark:group-hover:text-[#FF4D8D]">
                       {isRtl ? row.titleAr : row.titleEn}
                     </div>
                     <div className="text-[11px] font-medium text-[#5E5570] dark:text-[#C8BBE0]">
@@ -782,10 +782,10 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-[#F7F5FA] dark:bg-[#2A2040] text-[#62339A] dark:text-[#FFC928] text-[10px] font-black whitespace-nowrap">
+                  <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-[#F9F9FB] dark:bg-[#2A2040] text-[#FF4D8D] dark:text-[#FF4D8D] text-[10px] font-black whitespace-nowrap">
                     {row.badgeAr}
                   </span>
-                  <ArrowUpRight className="w-4 h-4 text-[#62339A] dark:text-[#FFC928]" strokeWidth={1.85} />
+                  <ArrowUpRight className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D]" strokeWidth={1.85} />
                 </div>
               </button>
             ))}
@@ -796,7 +796,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
           <div className="flex items-center gap-3">
             <Service3DIcon iconKey="gift" size="sm" />
             <div>
-              <h2 className="text-sm font-black text-[#292333] dark:text-[#F7F5FA]">
+              <h2 className="text-sm font-black text-[#1F1F24] dark:text-[#F9F9FB]">
                 {isRtl ? 'إهداء قسائم رقمية وحجز المناسبات' : 'Digital Gift Cards & Events'}
               </h2>
               <p className="text-[11px] text-[#5E5570] dark:text-[#C8BBE0]">
@@ -818,7 +818,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
             <button
               type="button"
               onClick={() => onNavigateSection('logistics_services')}
-              className="min-h-[44px] px-4 py-2 rounded-2xl basit-glass-pill text-xs font-black text-[#62339A] dark:text-[#FFC928] cursor-pointer"
+              className="min-h-[44px] px-4 py-2 rounded-2xl basit-glass-pill text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D] cursor-pointer"
             >
               {isRtl ? 'حجز فعالية' : 'Book Event'}
             </button>
@@ -832,10 +832,10 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
   return (
     <div className="space-y-5 pb-6">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="rounded-[24px] bg-gradient-to-br from-[#62339A] to-[#4A2378] text-white p-5 shadow-md flex flex-col justify-between gap-4">
+        <div className="rounded-[24px] bg-gradient-to-br from-[#FF4D8D] to-[#E63975] text-white p-5 shadow-md flex flex-col justify-between gap-4">
           <div className="flex items-start justify-between gap-3">
             <div className="space-y-1">
-              <span className="inline-block px-3 py-0.5 rounded-full bg-[#FFC928] text-[#292333] text-[10px] font-black">
+              <span className="inline-block px-3 py-0.5 rounded-full bg-[#FF4D8D] text-[#1F1F24] text-[10px] font-black">
                 {foodAd ? (isRtl ? foodAd.discountBadgeAr : foodAd.discountBadgeEn) : isRtl ? 'بوابة عالم العين' : 'Al Ain Gateway'}
               </span>
               <h3 className="text-base font-black text-white leading-snug pt-1">
@@ -861,13 +861,13 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
           </button>
         </div>
 
-        <div className="rounded-[24px] basit-liquid-glass text-[#292333] dark:text-[#F7F5FA] p-5 flex flex-col justify-between gap-4">
+        <div className="rounded-[24px] basit-liquid-glass text-[#1F1F24] dark:text-[#F9F9FB] p-5 flex flex-col justify-between gap-4">
           <div className="flex items-start justify-between gap-3">
             <div className="space-y-1">
-              <span className="inline-block px-3 py-0.5 rounded-full bg-[#FFC928] text-[#292333] text-[10px] font-black">
+              <span className="inline-block px-3 py-0.5 rounded-full bg-[#FF4D8D] text-[#1F1F24] text-[10px] font-black">
                 {shoppingAd ? (isRtl ? shoppingAd.discountBadgeAr : shoppingAd.discountBadgeEn) : isRtl ? 'شبكة المطابخ المركزية' : 'Central Kitchens Network'}
               </span>
-              <h3 className="text-base font-black text-[#62339A] dark:text-[#FFC928] leading-snug pt-1">
+              <h3 className="text-base font-black text-[#FF4D8D] dark:text-[#FF4D8D] leading-snug pt-1">
                 {shoppingAd ? (isRtl ? shoppingAd.titleAr : shoppingAd.titleEn) : isRtl ? 'تشغيل واعتماد المطابخ بالجمهورية' : 'Certified Central Kitchens'}
               </h3>
             </div>
@@ -885,15 +885,15 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
             onClick={() => onNavigateSection('central_kitchens')}
             className="min-h-[44px] px-5 py-2 rounded-full basit-glass-btn-primary text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer"
           >
-            <ShoppingBag className="w-4 h-4 text-[#FFC928]" strokeWidth={1.85} />
+            <ShoppingBag className="w-4 h-4 text-[#FF4D8D]" strokeWidth={1.85} />
             <span>{shoppingAd ? (isRtl ? shoppingAd.ctaAr : shoppingAd.ctaEn) : isRtl ? 'عرض المطابخ المركزية' : 'Open Central Kitchens'}</span>
           </button>
         </div>
 
-        <div className="rounded-[24px] bg-gradient-to-br from-[#292333] to-[#4A2378] text-white p-5 shadow-md flex flex-col justify-between gap-4">
+        <div className="rounded-[24px] bg-gradient-to-br from-[#1F1F24] to-[#E63975] text-white p-5 shadow-md flex flex-col justify-between gap-4">
           <div className="flex items-start justify-between gap-3">
             <div className="space-y-1">
-              <span className="inline-block px-3 py-0.5 rounded-full bg-[#FFC928] text-[#292333] text-[10px] font-black">
+              <span className="inline-block px-3 py-0.5 rounded-full bg-[#FF4D8D] text-[#1F1F24] text-[10px] font-black">
                 {factoryAd ? (isRtl ? factoryAd.discountBadgeAr : factoryAd.discountBadgeEn) : isRtl ? 'بوابة المصانع والجهات المتعاقدة' : 'B2B Factory & Entity Portal'}
               </span>
               <h3 className="text-base font-black text-white leading-snug pt-1">
@@ -923,7 +923,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
       <div className="space-y-4 rounded-[24px] basit-liquid-glass p-4 sm:p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <h1 className="text-base sm:text-lg font-black text-[#292333] dark:text-[#F7F5FA]">
+            <h1 className="text-base sm:text-lg font-black text-[#1F1F24] dark:text-[#F9F9FB]">
               {t.servicesHeading}
             </h1>
             <p className="text-xs font-medium text-[#5E5570] dark:text-[#C8BBE0] mt-0.5">
@@ -948,7 +948,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
                 className={`min-h-[44px] md:min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-all whitespace-nowrap shrink-0 ${
                   fnFilter === key
                     ? 'basit-glass-btn-primary text-white'
-                    : 'basit-glass-pill text-[#292333] dark:text-[#EFE9F9] hover:text-[#62339A]'
+                    : 'basit-glass-pill text-[#1F1F24] dark:text-[#EFE9F9] hover:text-[#FF4D8D]'
                 }`}
               >
                 {label}
@@ -965,17 +965,17 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
               onClick={() => onNavigateSection(fn.targetSection)}
               className={`group text-start p-3.5 sm:p-4 rounded-[22px] basit-glass-tile cursor-pointer flex flex-col justify-between gap-3 ${
                 fn.highlighted
-                  ? 'ring-2 ring-[#62339A]/25 dark:ring-[#FFC928]/40'
+                  ? 'ring-2 ring-[#FF4D8D]/25 dark:ring-[#FF4D8D]/40'
                   : ''
               }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <Service3DIcon iconKey={fn.iconKey} size="md" />
-                <ArrowUpRight className="w-4 h-4 text-[#5E5570] dark:text-[#C8BBE0] group-hover:text-[#62339A] dark:group-hover:text-[#FFC928] transition-colors shrink-0" strokeWidth={1.85} />
+                <ArrowUpRight className="w-4 h-4 text-[#5E5570] dark:text-[#C8BBE0] group-hover:text-[#FF4D8D] dark:group-hover:text-[#FF4D8D] transition-colors shrink-0" strokeWidth={1.85} />
               </div>
 
               <div className="space-y-1">
-                <h2 className="text-xs sm:text-sm font-black text-[#292333] dark:text-[#F7F5FA] leading-snug group-hover:text-[#62339A] dark:group-hover:text-[#FFC928] transition-colors">
+                <h2 className="text-xs sm:text-sm font-black text-[#1F1F24] dark:text-[#F9F9FB] leading-snug group-hover:text-[#FF4D8D] dark:group-hover:text-[#FF4D8D] transition-colors">
                   {isRtl ? fn.titleAr : fn.titleEn}
                 </h2>
                 <p className="text-[11px] font-medium text-[#5E5570] dark:text-[#C8BBE0] leading-relaxed line-clamp-2">
@@ -988,7 +988,7 @@ export const Phase1ShowcaseSubpages: React.FC<Phase1ShowcaseSubpagesProps> = ({
       </div>
 
       <section className="rounded-[24px] basit-liquid-glass p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs font-black text-[#62339A] dark:text-[#FFC928]">
+        <div className="flex items-center gap-2 text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
           <ShieldCheck className="w-4 h-4" />
           <span>{isRtl ? 'مرتبط بنظام الصلاحيات المعزولة (RBAC)' : 'Protected by Role-Based Access Governance'}</span>
         </div>

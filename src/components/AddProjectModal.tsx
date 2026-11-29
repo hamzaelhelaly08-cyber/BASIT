@@ -70,7 +70,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#62339A] text-white flex items-center justify-center shadow-md shadow-[#62339A]/25">
+            <div className="w-10 h-10 rounded-xl bg-[#FF4D8D] text-white flex items-center justify-center shadow-md shadow-[#FF4D8D]/25">
               <Plus className="w-5 h-5" />
             </div>
             <div>
@@ -105,7 +105,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
                 value={projectName}
                 onChange={(e) => setProjectName(e.target.value)}
                 placeholder={isRtl ? 'مثال: توريد إعاشة مصنع الأدوية' : 'e.g. Pharma Factory Catering'}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#62339A] outline-none"
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#FF4D8D] outline-none"
               />
             </div>
 
@@ -120,7 +120,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
                 placeholder={isRtl ? 'مثال: شركة يونيفرسال للصناعات' : 'e.g. Universal Industries Co.'}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#62339A] outline-none"
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#FF4D8D] outline-none"
               />
             </div>
           </div>
@@ -134,7 +134,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
               <select
                 value={industry}
                 onChange={(e) => setIndustry(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#62339A] outline-none"
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#FF4D8D] outline-none"
               >
                 <option value="مستشفيات ورعاية صحية">مستشفيات ورعاية صحية</option>
                 <option value="صناعات ومصانع ثقيلة">صناعات ومصانع ثقيلة</option>
@@ -153,7 +153,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
               <select
                 value={serviceType}
                 onChange={(e) => setServiceType(e.target.value as ClientServiceType)}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#62339A] outline-none"
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#FF4D8D] outline-none"
               >
                 <option value="catering">إعاشة ومطابخ (Catering)</option>
                 <option value="market">ماركت وكنتين (Market)</option>
@@ -169,7 +169,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as OpportunityStatus)}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold focus:ring-1 focus:ring-[#62339A] outline-none text-[#62339A] dark:text-[#FFC928]"
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold focus:ring-1 focus:ring-[#FF4D8D] outline-none text-[#FF4D8D] dark:text-[#FF4D8D]"
               >
                 <option value="فرصة جديدة">فرصة جديدة</option>
                 <option value="تم التواصل">تم التواصل</option>
@@ -193,7 +193,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder={isRtl ? 'مثال: مدينة بدر — المنطقة الصناعية' : 'e.g. Badr City'}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#62339A] outline-none"
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#FF4D8D] outline-none"
               />
             </div>
 
@@ -207,7 +207,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
                 value={contactPerson}
                 onChange={(e) => setContactPerson(e.target.value)}
                 placeholder={isRtl ? 'مثال: أ/ كمال توفيق' : 'e.g. Kamal Tawfik'}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#62339A] outline-none"
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#FF4D8D] outline-none"
               />
             </div>
 
@@ -221,7 +221,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
                 value={contactPhone}
                 onChange={(e) => setContactPhone(e.target.value)}
                 placeholder="010XXXXXXXX"
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#62339A] outline-none"
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#FF4D8D] outline-none"
               />
             </div>
           </div>
@@ -237,7 +237,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
                 value={expectedContractSize}
                 onChange={(e) => setExpectedContractSize(e.target.value)}
                 placeholder={isRtl ? 'مثال: 1,500 وجبة يومياً (5.5M ج.م)' : 'e.g. 1,500 meals/day'}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#62339A] outline-none"
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#FF4D8D] outline-none"
               />
             </div>
 
@@ -250,7 +250,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
                 type="date"
                 value={followUpDate}
                 onChange={(e) => setFollowUpDate(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#62339A] outline-none"
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#FF4D8D] outline-none"
               />
             </div>
           </div>
@@ -265,7 +265,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder={isRtl ? 'تفاصيل الوجبات، المواعيد، عدد الورديات، واشتراطات النقل...' : 'Scope details, meal delivery times, shifts...'}
-              className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#62339A] outline-none resize-none"
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#FF4D8D] outline-none resize-none"
             />
           </div>
 
@@ -280,7 +280,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder={isRtl ? 'ملاحظات وتوجيهات خاصة' : 'Special remarks'}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#62339A] outline-none"
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#FF4D8D] outline-none"
               />
             </div>
             <div>
@@ -292,7 +292,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
                 value={attachmentsText}
                 onChange={(e) => setAttachmentsText(e.target.value)}
                 placeholder="كراسة_الشروط.pdf, العرض_الفني.pdf"
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#62339A] outline-none"
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#FF4D8D] outline-none"
               />
             </div>
           </div>
@@ -308,7 +308,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white font-bold shadow-md shadow-[#62339A]/25 transition-all flex items-center gap-1.5"
+              className="px-5 py-2 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-bold shadow-md shadow-[#FF4D8D]/25 transition-all flex items-center gap-1.5"
             >
               <Plus className="w-4 h-4" />
               <span>{isRtl ? 'حفظ المشروع وإدراجه' : 'Save Project Opportunity'}</span>

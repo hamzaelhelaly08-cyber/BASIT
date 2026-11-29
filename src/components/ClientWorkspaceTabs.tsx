@@ -111,9 +111,9 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
   if (activeTab === 'client_schedule') {
     return (
       <div className="space-y-4">
-        <div className="p-4 rounded-[24px] bg-gradient-to-r from-[#2D0E4E] to-[#62339A] text-white flex flex-wrap items-center justify-between gap-3 shadow-md">
+        <div className="p-4 rounded-[24px] bg-gradient-to-r from-[#2D0E4E] to-[#FF4D8D] text-white flex flex-wrap items-center justify-between gap-3 shadow-md">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#FFC928] text-[#22093A] flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-[#FF4D8D] text-[#22093A] flex items-center justify-center shrink-0">
               <CalendarClock className="w-6 h-6" />
             </div>
             <div>
@@ -131,7 +131,7 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
           <button
             type="button"
             onClick={() => onOpenModal('client_supply_order')}
-            className="min-h-[44px] px-4 rounded-xl bg-[#FFC928] text-[#22093A] text-xs font-black flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[44px] px-4 rounded-xl bg-[#FF4D8D] text-[#22093A] text-xs font-black flex items-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>{isRtl ? 'طلب توريد جديد' : 'New Supply Order'}</span>
@@ -141,16 +141,16 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
         {/* Add Weekly Schedule Slot */}
         <form
           onSubmit={handleAddSchedule}
-          className="p-4 rounded-[24px] bg-white dark:bg-[#1B132B] border border-[#4C1D95]/15 dark:border-[#C084FC]/20 shadow-xs space-y-3"
+          className="p-4 rounded-[24px] bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/15 dark:border-[#C084FC]/20 shadow-xs space-y-3"
         >
-          <div className="text-xs font-black text-[#4C1D95] dark:text-[#F5C451]">
+          <div className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
             {isRtl ? 'إضافة موعد توريد أسبوعي للجدول:' : 'Add Weekly Catering Schedule Slot:'}
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <select
               value={dayAr}
               onChange={(e) => setDayAr(e.target.value)}
-              className="min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#4C1D95]/20 dark:border-[#C084FC]/30 text-xs font-bold text-[#1E1633] dark:text-white"
+              className="min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/20 dark:border-[#C084FC]/30 text-xs font-bold text-[#1E1633] dark:text-white"
             >
               {WEEK_DAYS_AR.map((d) => (
                 <option key={d} value={d}>
@@ -161,7 +161,7 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
             <select
               value={kitchenAr}
               onChange={(e) => setKitchenAr(e.target.value)}
-              className="min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#4C1D95]/20 dark:border-[#C084FC]/30 text-xs font-bold text-[#1E1633] dark:text-white"
+              className="min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/20 dark:border-[#C084FC]/30 text-xs font-bold text-[#1E1633] dark:text-white"
             >
               <option value="مطبخ العين المركزي">مول العين (مدينة بدر)</option>
               <option value="مطبخ أنجر ستيشن المركزي">هنجر ستيشن</option>
@@ -173,13 +173,13 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
               value={mealsCount}
               onChange={(e) => setMealsCount(e.target.value)}
               placeholder={isRtl ? 'عدد الوجبات' : 'Meals'}
-              className="min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#4C1D95]/20 dark:border-[#C084FC]/30 text-xs font-bold text-[#1E1633] dark:text-white tabular-nums"
+              className="min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/20 dark:border-[#C084FC]/30 text-xs font-bold text-[#1E1633] dark:text-white tabular-nums"
             />
             <button
               type="submit"
-              className="min-h-[44px] px-4 rounded-xl bg-[#4C1D95] hover:bg-[#3B0764] text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+              className="min-h-[44px] px-4 rounded-xl bg-[#E63975] hover:bg-[#1F1F24] text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
             >
-              <Plus className="w-4 h-4 text-[#F5C451]" />
+              <Plus className="w-4 h-4 text-[#FF4D8D]" />
               <span>{isRtl ? 'جدولة' : 'Schedule'}</span>
             </button>
           </div>
@@ -188,7 +188,7 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
             value={shiftAr}
             onChange={(e) => setShiftAr(e.target.value)}
             placeholder={isRtl ? 'تفاصيل الوردية أو عنوان التسليم' : 'Shift details'}
-            className="min-h-[44px] w-full px-3 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#4C1D95]/20 dark:border-[#C084FC]/30 text-xs font-bold text-[#1E1633] dark:text-white"
+            className="min-h-[44px] w-full px-3 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/20 dark:border-[#C084FC]/30 text-xs font-bold text-[#1E1633] dark:text-white"
           />
         </form>
 
@@ -198,7 +198,7 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
             {isRtl ? `جدول الأسبوع المسجل (${scheduleEntries.length}):` : `Weekly Slots (${scheduleEntries.length}):`}
           </h3>
           {scheduleEntries.length === 0 ? (
-            <div className="p-4 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#4C1D95]/12 dark:border-[#C084FC]/20 text-xs font-bold text-[#5E5570] dark:text-[#C4B5FD] text-center">
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/12 dark:border-[#C084FC]/20 text-xs font-bold text-[#5E5570] dark:text-[#C4B5FD] text-center">
               {isRtl
                 ? 'الجدول فارغ حالياً — أضف مواعيد التوريد الأسبوعية من الأعلى.'
                 : 'No scheduled slots yet — add a recurring delivery above.'}
@@ -208,10 +208,10 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
               {scheduleEntries.map((item) => (
                 <div
                   key={item.id}
-                  className="p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#4C1D95]/12 dark:border-[#C084FC]/20 flex items-center justify-between gap-2 shadow-xs"
+                  className="p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/12 dark:border-[#C084FC]/20 flex items-center justify-between gap-2 shadow-xs"
                 >
                   <div className="space-y-0.5 min-w-0">
-                    <div className="text-xs font-black text-[#4C1D95] dark:text-[#F5C451]">
+                    <div className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
                       {item.dayAr} · {item.mealsCount} {isRtl ? 'وجبة' : 'meals'}
                     </div>
                     <div className="text-xs font-bold text-[#1E1633] dark:text-white truncate">
@@ -243,7 +243,7 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
             {isRtl ? `سجل طلبات التوريد وعروض الأسعار (${rfqSubmissions.length}):` : `Active Requests (${rfqSubmissions.length}):`}
           </h3>
           {rfqSubmissions.length === 0 ? (
-            <div className="p-4 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#4C1D95]/12 dark:border-[#C084FC]/20 text-xs font-bold text-[#5E5570] dark:text-[#C4B5FD] text-center">
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/12 dark:border-[#C084FC]/20 text-xs font-bold text-[#5E5570] dark:text-[#C4B5FD] text-center">
               {isRtl ? 'لا توجد طلبات مسجلة بعد.' : 'No active requests yet.'}
             </div>
           ) : (
@@ -251,7 +251,7 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
               {rfqSubmissions.slice(0, 8).map((rfq) => (
                 <div
                   key={rfq.id}
-                  className="p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#4C1D95]/12 dark:border-[#C084FC]/20 flex items-center justify-between gap-3 shadow-xs"
+                  className="p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/12 dark:border-[#C084FC]/20 flex items-center justify-between gap-3 shadow-xs"
                 >
                   <div className="min-w-0 space-y-0.5">
                     <div className="text-xs font-black text-[#1E1633] dark:text-white truncate">
@@ -262,7 +262,7 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
                     </div>
                   </div>
                   <div className="text-end shrink-0">
-                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#F5F3FF] dark:bg-[#241B38] text-[#4C1D95] dark:text-[#F5C451] text-[10px] font-black">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#F5F3FF] dark:bg-[#241B38] text-[#FF4D8D] dark:text-[#FF4D8D] text-[10px] font-black">
                       {rfq.status}
                     </span>
                     <div className="text-[10px] font-mono text-[#64748B] mt-0.5" dir="ltr">
@@ -281,14 +281,14 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
   if (activeTab === 'client_wallet') {
     return (
       <div className="space-y-4">
-        <div className="p-5 rounded-[26px] bg-gradient-to-br from-[#3B0764] via-[#4C1D95] to-[#5B21B6] text-white border border-[#F5C451]/40 shadow-md space-y-3">
+        <div className="p-5 rounded-[26px] bg-gradient-to-br from-[#1F1F24] via-[#E63975] to-[#5B21B6] text-white border border-[#FFB3CE]/40 shadow-md space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-11 h-11 rounded-2xl bg-[#F5C451] text-[#2A0E4D] flex items-center justify-center">
+              <div className="w-11 h-11 rounded-2xl bg-[#FFB3CE] text-[#2A0E4D] flex items-center justify-center">
                 <Wallet className="w-6 h-6" />
               </div>
               <div>
-                <div className="text-xs font-bold text-[#F5C451]">
+                <div className="text-xs font-bold text-[#FF4D8D]">
                   {isRtl ? 'رصيد المحفظة والفواتير (البداية النظيفة)' : 'Clean Account Balance'}
                 </div>
                 <div className="text-2xl font-black text-white tabular-nums" dir="ltr">
@@ -296,7 +296,7 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
                 </div>
               </div>
             </div>
-            <CheckCircle2 className="w-6 h-6 text-[#F5C451]" />
+            <CheckCircle2 className="w-6 h-6 text-[#FF4D8D]" />
           </div>
 
           <p className="text-[11px] font-bold text-[#EDE9FE]">
@@ -309,7 +309,7 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
             <button
               type="button"
               onClick={onOpenPayments}
-              className="min-h-[44px] px-4 rounded-xl bg-[#F5C451] hover:bg-[#EAB308] text-[#2A0E4D] text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="min-h-[44px] px-4 rounded-xl bg-[#FFB3CE] hover:bg-[#EAB308] text-[#2A0E4D] text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <CreditCard className="w-4 h-4" />
               <span>{isRtl ? 'وسائل الدفع المعتمدة' : 'Payment Gateways'}</span>
@@ -320,20 +320,20 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
               onClick={() => onOpenModal('quote_tasting')}
               className="min-h-[44px] px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors"
             >
-              <ClipboardList className="w-4 h-4 text-[#F5C451]" />
+              <ClipboardList className="w-4 h-4 text-[#FF4D8D]" />
               <span>{isRtl ? 'طلب فاتورة / عرض سعر' : 'Request Quotation'}</span>
             </button>
           </div>
         </div>
 
         {isStrictAppOwner && (
-          <div className="p-4 rounded-[24px] bg-gradient-to-br from-[#3B0764] via-[#4C1D95] to-[#5B21B6] border border-[#F5C451]/60 shadow-md flex flex-wrap items-center justify-between gap-3 text-white">
+          <div className="p-4 rounded-[24px] bg-gradient-to-br from-[#1F1F24] via-[#E63975] to-[#5B21B6] border border-[#FFB3CE]/60 shadow-md flex flex-wrap items-center justify-between gap-3 text-white">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-full bg-[#F5C451] text-[#2A0E4D] flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-full bg-[#FFB3CE] text-[#2A0E4D] flex items-center justify-center shrink-0">
                 <Lock className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-xs sm:text-sm font-black text-[#F5C451]">
+                <h3 className="text-xs sm:text-sm font-black text-[#FF4D8D]">
                   {isRtl ? 'المنصة المالية الخاصة بالمالك' : 'App Owner Executive Finance'}
                 </h3>
                 <p className="text-[11px] font-bold text-[#EDE9FE]">
@@ -346,7 +346,7 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
             <button
               type="button"
               onClick={() => (onOpenOwnerExecutiveFinance ? onOpenOwnerExecutiveFinance() : onOpenFinancialHub())}
-              className="min-h-[44px] px-4 rounded-xl bg-[#F5C451] text-[#2A0E4D] text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
+              className="min-h-[44px] px-4 rounded-xl bg-[#FFB3CE] text-[#2A0E4D] text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
             >
               <ShieldCheck className="w-4 h-4" />
               <span>{isRtl ? 'فتح الإدارة المالية' : 'Open Owner Finance'}</span>
@@ -359,15 +359,15 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
 
   return (
     <div className="space-y-3.5">
-      <div className="p-4 rounded-[24px] bg-gradient-to-r from-[#3B0764] to-[#4C1D95] text-white flex items-center gap-3 shadow-sm">
-        <div className="w-11 h-11 rounded-2xl bg-[#F5C451] text-[#2A0E4D] flex items-center justify-center shrink-0">
+      <div className="p-4 rounded-[24px] bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-white flex items-center gap-3 shadow-sm">
+        <div className="w-11 h-11 rounded-2xl bg-[#FFB3CE] text-[#2A0E4D] flex items-center justify-center shrink-0">
           <Settings className="w-6 h-6" />
         </div>
         <div className="min-w-0">
           <h2 className="text-base font-black text-white truncate">
             {userDisplayName || (isRtl ? 'حساب وإعدادات المنشأة' : 'Account & Settings')}
           </h2>
-          <p className="text-[11px] font-bold text-[#F5C451] truncate" dir="ltr">
+          <p className="text-[11px] font-bold text-[#FF4D8D] truncate" dir="ltr">
             {userEmail || 'BASIT Account'}
           </p>
         </div>
@@ -377,9 +377,9 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
         <button
           type="button"
           onClick={() => onNavigateSection('login')}
-          className="min-h-[54px] p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#4C1D95]/12 dark:border-[#C084FC]/20 text-start flex items-center gap-3 cursor-pointer hover:border-[#4C1D95] transition-colors shadow-xs"
+          className="min-h-[54px] p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/12 dark:border-[#C084FC]/20 text-start flex items-center gap-3 cursor-pointer hover:border-[#FF4D8D] transition-colors shadow-xs"
         >
-          <Users className="w-5 h-5 text-[#4C1D95] dark:text-[#F5C451] shrink-0" />
+          <Users className="w-5 h-5 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0" />
           <div>
             <div className="text-xs font-black text-[#1E1633] dark:text-white">
               {isRtl ? 'تفاصيل الحساب والأمان' : 'Account & Security'}
@@ -393,9 +393,9 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
         <button
           type="button"
           onClick={onOpenOperationalTasks}
-          className="min-h-[54px] p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#4C1D95]/12 dark:border-[#C084FC]/20 text-start flex items-center gap-3 cursor-pointer hover:border-[#4C1D95] transition-colors shadow-xs"
+          className="min-h-[54px] p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/12 dark:border-[#C084FC]/20 text-start flex items-center gap-3 cursor-pointer hover:border-[#FF4D8D] transition-colors shadow-xs"
         >
-          <ClipboardList className="w-5 h-5 text-[#4C1D95] dark:text-[#F5C451] shrink-0" />
+          <ClipboardList className="w-5 h-5 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0" />
           <div>
             <div className="text-xs font-black text-[#1E1633] dark:text-white">
               {isRtl ? 'مهام التشغيل والمتابعة' : 'Operational Tasks'}
@@ -410,9 +410,9 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
           <button
             type="button"
             onClick={() => onNavigateSection('admin')}
-            className="min-h-[54px] p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#4C1D95]/12 dark:border-[#C084FC]/20 text-start flex items-center gap-3 cursor-pointer hover:border-[#4C1D95] transition-colors shadow-xs"
+            className="min-h-[54px] p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/12 dark:border-[#C084FC]/20 text-start flex items-center gap-3 cursor-pointer hover:border-[#FF4D8D] transition-colors shadow-xs"
           >
-            <ShieldCheck className="w-5 h-5 text-[#4C1D95] dark:text-[#F5C451] shrink-0" />
+            <ShieldCheck className="w-5 h-5 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0" />
             <div>
               <div className="text-xs font-black text-[#1E1633] dark:text-white">
                 {isRtl ? 'بوابة الشركة والفريق' : 'Team & Enterprise Hub'}
@@ -427,9 +427,9 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
         <button
           type="button"
           onClick={onToggleLang}
-          className="min-h-[54px] p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#4C1D95]/12 dark:border-[#C084FC]/20 text-start flex items-center gap-3 cursor-pointer hover:border-[#4C1D95] transition-colors shadow-xs"
+          className="min-h-[54px] p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/12 dark:border-[#C084FC]/20 text-start flex items-center gap-3 cursor-pointer hover:border-[#FF4D8D] transition-colors shadow-xs"
         >
-          <Languages className="w-5 h-5 text-[#4C1D95] dark:text-[#F5C451] shrink-0" />
+          <Languages className="w-5 h-5 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0" />
           <div>
             <div className="text-xs font-black text-[#1E1633] dark:text-white">
               {isRtl ? 'تغيير اللغة (العربية / EN)' : 'Switch Language (AR / EN)'}
@@ -440,12 +440,12 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
         <button
           type="button"
           onClick={onToggleTheme}
-          className="min-h-[54px] p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#4C1D95]/12 dark:border-[#C084FC]/20 text-start flex items-center gap-3 cursor-pointer hover:border-[#4C1D95] transition-colors shadow-xs"
+          className="min-h-[54px] p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/12 dark:border-[#C084FC]/20 text-start flex items-center gap-3 cursor-pointer hover:border-[#FF4D8D] transition-colors shadow-xs"
         >
           {isDark ? (
-            <Sun className="w-5 h-5 text-[#F5C451] shrink-0" />
+            <Sun className="w-5 h-5 text-[#FF4D8D] shrink-0" />
           ) : (
-            <Moon className="w-5 h-5 text-[#4C1D95] shrink-0" />
+            <Moon className="w-5 h-5 text-[#FF4D8D] shrink-0" />
           )}
           <div>
             <div className="text-xs font-black text-[#1E1633] dark:text-white">

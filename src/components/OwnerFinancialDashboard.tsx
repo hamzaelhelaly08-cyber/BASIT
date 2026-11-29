@@ -136,7 +136,7 @@ type OwnerFinanceTab =
 type PdfPeriod = 'day' | 'week' | 'month';
 
 const EXPENSE_CATEGORIES: { id: Exclude<OwnerExpenseCategory, 'none'>; labelAr: string; color: string }[] = [
-  { id: 'salaries', labelAr: 'رواتب', color: '#D4AF37' },
+  { id: 'salaries', labelAr: 'رواتب', color: '#FFB3CE' },
   { id: 'raw_materials', labelAr: 'مواد خام', color: '#38BDF8' },
   { id: 'marketing', labelAr: 'تسويق', color: '#A78BFA' },
   { id: 'commissions', labelAr: 'عمولات', color: '#F59E0B' },
@@ -336,7 +336,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
   // Strict RBAC Isolation Guard — never render data to non-owners
   if (!isStrictAppOwner) {
     return (
-      <div className="w-full max-w-[430px] mx-auto min-h-[60vh] rounded-3xl bg-[#0B132B] border border-[#D4AF37]/30 p-5 flex flex-col items-center justify-center text-center space-y-4 text-white shadow-2xl overflow-x-hidden">
+      <div className="w-full max-w-[430px] mx-auto min-h-[60vh] rounded-3xl bg-[#0B132B] border border-[#FFB3CE]/30 p-5 flex flex-col items-center justify-center text-center space-y-4 text-white shadow-2xl overflow-x-hidden">
         <div className="w-16 h-16 rounded-full bg-rose-500/20 border-2 border-rose-400/50 flex items-center justify-center text-rose-300">
           <Lock className="w-8 h-8" />
         </div>
@@ -351,7 +351,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
         <button
           type="button"
           onClick={onBackHome}
-          className="min-h-[44px] px-6 rounded-full bg-[#D4AF37] text-[#0B132B] font-black text-xs cursor-pointer"
+          className="min-h-[44px] px-6 rounded-full bg-[#FF4D8D] text-[#0B132B] font-black text-xs cursor-pointer"
         >
           {isRtl ? 'العودة للرئيسية' : 'Back Home'}
         </button>
@@ -1075,7 +1075,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
   // Loading Gate
   if (statusLoading) {
     return (
-      <div className="w-full max-w-[430px] mx-auto min-h-[60vh] rounded-3xl bg-[#0B132B] border border-[#D4AF37]/30 p-6 flex flex-col items-center justify-center text-white space-y-3 overflow-x-hidden">
+      <div className="w-full max-w-[430px] mx-auto min-h-[60vh] rounded-3xl bg-[#0B132B] border border-[#FFB3CE]/30 p-6 flex flex-col items-center justify-center text-white space-y-3 overflow-x-hidden">
         <Loader2 className="w-8 h-8 animate-spin text-[#F5D061]" />
         <p className="text-sm font-bold text-slate-300 text-center">جاري فحص بوابة الحماية الخاصة بالمالك...</p>
       </div>
@@ -1087,25 +1087,25 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
     return (
       <div
         dir={isRtl ? 'rtl' : 'ltr'}
-        className="w-full max-w-[430px] mx-auto rounded-3xl bg-gradient-to-br from-[#0B132B] via-[#111C3A] to-[#161F33] border border-[#D4AF37]/40 p-4 text-white shadow-2xl space-y-5 overflow-x-hidden"
+        className="w-full max-w-[430px] mx-auto rounded-3xl bg-gradient-to-br from-[#0B132B] via-[#111C3A] to-[#161F33] border border-[#FFB3CE]/40 p-4 text-white shadow-2xl space-y-5 overflow-x-hidden"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
           <button
             type="button"
             onClick={onBackHome}
-            className="min-h-[40px] px-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-[#D4AF37]/30 text-xs font-black text-[#F5D061] flex items-center gap-1.5 cursor-pointer shrink-0"
+            className="min-h-[40px] px-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-[#FFB3CE]/30 text-xs font-black text-[#F5D061] flex items-center gap-1.5 cursor-pointer shrink-0"
           >
             <BackIcon className="w-4 h-4" />
             <span>{isRtl ? 'الرجوع للرئيسية' : 'Back Home'}</span>
           </button>
-          <span className="px-2.5 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[10px] font-mono text-[#F5D061] truncate max-w-full" dir="ltr">
+          <span className="px-2.5 py-1 rounded-full bg-[#FF4D8D]/15 border border-[#FFB3CE]/40 text-[10px] font-mono text-[#F5D061] truncate max-w-full" dir="ltr">
             {ownerEmail}
           </span>
         </div>
 
         <div className="w-full py-2 text-center space-y-4">
           {/* Circular Gold Lock Icon */}
-          <div className="w-16 h-16 rounded-full mx-auto bg-gradient-to-br from-[#D4AF37]/25 to-[#D4AF37]/5 border-2 border-[#D4AF37] flex items-center justify-center shadow-[0_0_40px_-8px_rgba(212,175,55,0.55)]">
+          <div className="w-16 h-16 rounded-full mx-auto bg-gradient-to-br from-[#FFB3CE]/25 to-[#FFB3CE]/5 border-2 border-[#FFB3CE] flex items-center justify-center shadow-[0_0_40px_-8px_rgba(212,175,55,0.55)]">
             <Lock className="w-7 h-7 text-[#F5D061]" />
           </div>
 
@@ -1135,7 +1135,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
               type="button"
               disabled={authBusy}
               onClick={handleBiometricAction}
-              className="w-full min-h-[48px] px-4 rounded-2xl bg-gradient-to-r from-[#D4AF37] via-[#F5D061] to-[#D4AF37] text-[#0B132B] font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-[#D4AF37]/25 cursor-pointer hover:brightness-105 disabled:opacity-60 transition-all"
+              className="w-full min-h-[48px] px-4 rounded-2xl bg-gradient-to-r from-[#FFB3CE] via-[#F5D061] to-[#FFB3CE] text-[#0B132B] font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-[#FFB3CE]/25 cursor-pointer hover:brightness-105 disabled:opacity-60 transition-all"
             >
               {authBusy ? (
                 <Loader2 className="w-4 h-4 animate-spin shrink-0" />
@@ -1164,7 +1164,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                 : 'إعداد رمز أمان ثنائي جديد للخزينة (8 أحرف/أرقام فأكثر):'}
             </label>
             <div className="relative">
-              <KeyRound className="w-4 h-4 text-[#D4AF37] absolute top-1/2 -translate-y-1/2 start-3.5" />
+              <KeyRound className="w-4 h-4 text-[#FF4D8D] absolute top-1/2 -translate-y-1/2 start-3.5" />
               <input
                 type="password"
                 required
@@ -1172,7 +1172,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                 value={pinInput}
                 onChange={(e) => setPinInput(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full min-h-[44px] ps-10 pe-4 rounded-xl bg-[#0B132B] border border-[#D4AF37]/30 text-white text-sm font-mono focus:outline-none focus:border-[#F5D061]"
+                className="w-full min-h-[44px] ps-10 pe-4 rounded-xl bg-[#0B132B] border border-[#FFB3CE]/30 text-white text-sm font-mono focus:outline-none focus:border-[#F5D061]"
               />
             </div>
 
@@ -1188,7 +1188,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                   value={pinConfirmInput}
                   onChange={(e) => setPinConfirmInput(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full min-h-[44px] px-4 rounded-xl bg-[#0B132B] border border-[#D4AF37]/30 text-white text-sm font-mono focus:outline-none focus:border-[#F5D061]"
+                  className="w-full min-h-[44px] px-4 rounded-xl bg-[#0B132B] border border-[#FFB3CE]/30 text-white text-sm font-mono focus:outline-none focus:border-[#F5D061]"
                 />
               </div>
             )}
@@ -1196,7 +1196,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
             <button
               type="submit"
               disabled={authBusy}
-              className="w-full min-h-[44px] rounded-xl bg-white/10 hover:bg-white/15 border border-[#D4AF37]/40 text-[#F5D061] font-black text-xs cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
+              className="w-full min-h-[44px] rounded-xl bg-white/10 hover:bg-white/15 border border-[#FFB3CE]/40 text-[#F5D061] font-black text-xs cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {authBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4" />}
               <span>
@@ -1216,10 +1216,10 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
   return (
     <div dir={isRtl ? 'rtl' : 'ltr'} className="w-full max-w-[430px] mx-auto space-y-4 pb-24 overflow-x-hidden min-w-0">
       {/* Executive Top Header Banner (Strictly Wrapped Inside 430px Mobile Viewport) */}
-      <section className="rounded-3xl bg-gradient-to-br from-[#0B132B] via-[#111C3A] to-[#161F33] border border-[#D4AF37]/40 p-4 text-white shadow-2xl min-w-0 overflow-hidden">
+      <section className="rounded-3xl bg-gradient-to-br from-[#0B132B] via-[#111C3A] to-[#161F33] border border-[#FFB3CE]/40 p-4 text-white shadow-2xl min-w-0 overflow-hidden">
         <div className="flex flex-col gap-3 min-w-0">
           <div className="flex items-start gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#D4AF37]/30 to-[#D4AF37]/10 border-2 border-[#D4AF37] flex items-center justify-center shrink-0 shadow-[0_0_24px_-4px_rgba(212,175,55,0.5)]">
+            <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#FFB3CE]/30 to-[#FFB3CE]/10 border-2 border-[#FFB3CE] flex items-center justify-center shrink-0 shadow-[0_0_24px_-4px_rgba(212,175,55,0.5)]">
               <Lock className="w-5 h-5 text-[#F5D061]" />
             </div>
             <div className="min-w-0 flex-1">
@@ -1248,7 +1248,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
             <button
               type="button"
               onClick={() => setPdfModalOpen(true)}
-              className="flex-1 min-w-[140px] min-h-[40px] px-3 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F5D061] text-[#0B132B] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-md"
+              className="flex-1 min-w-[140px] min-h-[40px] px-3 rounded-full bg-gradient-to-r from-[#FFB3CE] to-[#F5D061] text-[#0B132B] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-md"
             >
               <Download className="w-3.5 h-3.5 shrink-0" />
               <span>استخراج تقرير PDF</span>
@@ -1282,8 +1282,8 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                 onClick={() => setActiveTab(tab.id as OwnerFinanceTab)}
                 className={`min-h-[38px] px-2.5 py-1.5 rounded-full text-[11px] font-black flex items-center gap-1 cursor-pointer transition-all shrink-0 max-w-full ${
                   active
-                    ? 'bg-gradient-to-r from-[#D4AF37] to-[#F5D061] text-[#0B132B] shadow-sm'
-                    : 'bg-[#161F33] text-slate-300 border border-white/10 hover:border-[#D4AF37]/40'
+                    ? 'bg-gradient-to-r from-[#FFB3CE] to-[#F5D061] text-[#0B132B] shadow-sm'
+                    : 'bg-[#161F33] text-slate-300 border border-white/10 hover:border-[#FFB3CE]/40'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -1299,10 +1299,10 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
           {/* Circular Icon KPI Summary Grid (Clean Single-Column Mobile Stack) */}
           <section className="grid grid-cols-1 gap-3 min-w-0">
             {/* 1. صافي الأرصدة الحالية */}
-            <div className="rounded-3xl bg-[#111C3A] border border-[#D4AF37]/35 p-4 text-white shadow-lg flex flex-col justify-between space-y-3 min-w-0">
+            <div className="rounded-3xl bg-[#111C3A] border border-[#FFB3CE]/35 p-4 text-white shadow-lg flex flex-col justify-between space-y-3 min-w-0">
               <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-11 h-11 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/50 text-[#F5D061] flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-full bg-[#FF4D8D]/20 border border-[#FFB3CE]/50 text-[#F5D061] flex items-center justify-center shrink-0">
                     <Coins className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
@@ -1315,7 +1315,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                 <button
                   type="button"
                   onClick={() => setAdjustModalOpen(true)}
-                  className="min-h-[36px] px-3 py-1 rounded-full bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 text-[#F5D061] text-[11px] font-black cursor-pointer shrink-0"
+                  className="min-h-[36px] px-3 py-1 rounded-full bg-[#FF4D8D]/20 hover:bg-[#FF4D8D]/30 text-[#F5D061] text-[11px] font-black cursor-pointer shrink-0"
                 >
                   تعديل الأرصدة
                 </button>
@@ -1371,9 +1371,9 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     {fmtEgp(dashboard.totals.totalInflowsGross)} ج.م
                   </span>
                 </div>
-                <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-400/25 min-w-0">
-                  <span className="text-[10px] text-amber-300 block truncate">العمولات المخصومة</span>
-                  <span className="font-black text-amber-300 tabular-nums block truncate" dir="ltr">
+                <div className="p-2 rounded-xl bg-[#F9F9FB]0/10 border border-amber-400/25 min-w-0">
+                  <span className="text-[10px] text-[#FF4D8D] block truncate">العمولات المخصومة</span>
+                  <span className="font-black text-[#FF4D8D] tabular-nums block truncate" dir="ltr">
                     {fmtEgp(dashboard.totals.totalCommissionsDeducted)} ج.م
                   </span>
                 </div>
@@ -1401,8 +1401,8 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                   </span>
                 </div>
                 <div className="p-2 rounded-xl bg-[#161F33] min-w-0">
-                  <span className="text-[10px] text-amber-300 block truncate">علينا بره (الموردين)</span>
-                  <span className="font-black text-amber-300 tabular-nums block truncate" dir="ltr">
+                  <span className="text-[10px] text-[#FF4D8D] block truncate">علينا بره (الموردين)</span>
+                  <span className="font-black text-[#FF4D8D] tabular-nums block truncate" dir="ltr">
                     {fmtEgp(dashboard.totals.totalPayablesOpen)} ج.م
                   </span>
                 </div>
@@ -1414,10 +1414,10 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
           {activeTab === 'overview' && (
             <div className="space-y-4 min-w-0">
               {/* 7. TOTAL AVAILABLE FUNDS MULTI-MODAL GATE (Fingerprint / Iris / Live Camera Face) */}
-              <section className="rounded-3xl bg-gradient-to-br from-[#1B1035] via-[#111C3A] to-[#0B132B] border-2 border-[#D4AF37]/60 p-4 text-white space-y-3 min-w-0 shadow-xl">
+              <section className="rounded-3xl bg-gradient-to-br from-[#1B1035] via-[#111C3A] to-[#0B132B] border-2 border-[#FFB3CE]/60 p-4 text-white space-y-3 min-w-0 shadow-xl">
                 <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-10 h-10 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37] text-[#F5D061] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-[#FF4D8D]/20 border border-[#FFB3CE] text-[#F5D061] flex items-center justify-center shrink-0">
                       {dashboard.totalFundsGate.unlocked ? (
                         <Unlock className="w-5 h-5" />
                       ) : (
@@ -1455,7 +1455,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                         setTotalFundsError(null);
                         setTotalFundsModalOpen(true);
                       }}
-                      className="min-h-[36px] px-3.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F5D061] text-[#0B132B] text-[11px] font-black cursor-pointer shrink-0 shadow"
+                      className="min-h-[36px] px-3.5 rounded-full bg-gradient-to-r from-[#FFB3CE] to-[#F5D061] text-[#0B132B] text-[11px] font-black cursor-pointer shrink-0 shadow"
                     >
                       فتح العرض الآمن
                     </button>
@@ -1481,8 +1481,8 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                         onClick={() => void handleSwitchTotalFundsPolicy(m.id)}
                         className={`min-h-[38px] px-2 rounded-xl border flex items-center justify-center gap-1 cursor-pointer transition-all min-w-0 ${
                           active
-                            ? 'bg-[#D4AF37] text-[#0B132B] border-[#F5D061]'
-                            : 'bg-[#161F33] text-slate-300 border-white/10 hover:border-[#D4AF37]/40'
+                            ? 'bg-[#FF4D8D] text-[#0B132B] border-[#F5D061]'
+                            : 'bg-[#161F33] text-slate-300 border-white/10 hover:border-[#FFB3CE]/40'
                         }`}
                       >
                         <MIcon className="w-3.5 h-3.5 shrink-0" />
@@ -1509,7 +1509,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                       </div>
                       <div>
                         <span className="text-slate-400 block">الخزينة المقفولة 10%:</span>
-                        <span className="font-black text-amber-300 tabular-nums" dir="ltr">
+                        <span className="font-black text-[#FF4D8D] tabular-nums" dir="ltr">
                           {fmtEgp(dashboard.totalFundsGate.lockedFundsEGP || 0)} ج.م
                         </span>
                       </div>
@@ -1526,10 +1526,10 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
               </section>
 
               {/* Real-Time KPI Overview Header + 4 Live Metric Strip */}
-              <section className="rounded-3xl bg-[#111C3A] border border-[#D4AF37]/30 p-4 text-white space-y-3.5 min-w-0">
+              <section className="rounded-3xl bg-[#111C3A] border border-[#FFB3CE]/30 p-4 text-white space-y-3.5 min-w-0">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-10 h-10 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/50 text-[#F5D061] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-[#FF4D8D]/20 border border-[#FFB3CE]/50 text-[#F5D061] flex items-center justify-center shrink-0">
                       <TrendingUp className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
@@ -1583,7 +1583,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
 
                   <div className="p-3 rounded-2xl bg-[#161F33] border border-white/10 min-w-0">
                     <div className="text-[10px] font-bold text-slate-400 truncate">تغطية التزامات الموردين</div>
-                    <div className="text-sm font-black text-amber-300 tabular-nums mt-0.5" dir="ltr">
+                    <div className="text-sm font-black text-[#FF4D8D] tabular-nums mt-0.5" dir="ltr">
                       {dashboard.totals.totalPayablesOpen > 0
                         ? `${Math.min(999, Math.round((dashboard.accounts.totalNetBalance / dashboard.totals.totalPayablesOpen) * 100))}%`
                         : '100%'}
@@ -1598,7 +1598,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
               {/* Chart 1: Monthly Catering Volume (BarChart) */}
               <section className="rounded-3xl bg-[#111C3A] border border-white/10 p-4 text-white space-y-3 min-w-0">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-full bg-amber-500/15 border border-[#D4AF37]/40 text-[#F5D061] flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-full bg-[#F9F9FB]0/15 border border-[#FFB3CE]/40 text-[#F5D061] flex items-center justify-center shrink-0">
                     <BarChart3 className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
@@ -1615,7 +1615,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                       <Tooltip
                         contentStyle={{
                           backgroundColor: '#0B132B',
-                          borderColor: '#D4AF37',
+                          borderColor: '#FFB3CE',
                           borderRadius: '12px',
                           color: '#fff',
                           fontSize: '11px',
@@ -1801,7 +1801,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                               return (
                                 <Cell
                                   key={entry.key}
-                                  fill={matched?.color || ['#D4AF37', '#38BDF8', '#A78BFA', '#34D399'][idx % 4]}
+                                  fill={matched?.color || ['#FFB3CE', '#38BDF8', '#A78BFA', '#34D399'][idx % 4]}
                                 />
                               );
                             })}
@@ -1809,7 +1809,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                           <Tooltip
                             contentStyle={{
                               backgroundColor: '#0B132B',
-                              borderColor: '#D4AF37',
+                              borderColor: '#FFB3CE',
                               borderRadius: '12px',
                               color: '#fff',
                               fontSize: '11px',
@@ -1845,12 +1845,12 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
               </div>
 
               {/* AI Smart Investor Launch Card */}
-              <div className="rounded-3xl bg-gradient-to-br from-[#161F33] to-[#0B132B] border border-[#D4AF37]/40 p-4 text-white flex flex-col justify-between space-y-3.5 min-w-0">
+              <div className="rounded-3xl bg-gradient-to-br from-[#161F33] to-[#0B132B] border border-[#FFB3CE]/40 p-4 text-white flex flex-col justify-between space-y-3.5 min-w-0">
                 <div className="space-y-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-full bg-[#D4AF37]/25 border border-[#D4AF37] text-[#F5D061] flex items-center justify-center relative shrink-0">
+                    <div className="w-11 h-11 rounded-full bg-[#FF4D8D]/25 border border-[#FFB3CE] text-[#F5D061] flex items-center justify-center relative shrink-0">
                       <BrainCircuit className="w-5 h-5" />
-                      <Lightbulb className="w-3.5 h-3.5 text-amber-200 absolute -top-1 -end-1" />
+                      <Lightbulb className="w-3.5 h-3.5 text-[#FFB3CE] absolute -top-1 -end-1" />
                     </div>
                     <div className="min-w-0">
                       <h2 className="text-sm font-black text-[#F5D061]">المستثمر الذكي AI</h2>
@@ -1883,7 +1883,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     setActiveTab('analytics_ai');
                     void handleRunSmartInvestor();
                   }}
-                  className="w-full min-h-[44px] rounded-2xl bg-gradient-to-r from-[#D4AF37] to-[#F5D061] text-[#0B132B] font-black text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:brightness-105 disabled:opacity-60"
+                  className="w-full min-h-[44px] rounded-2xl bg-gradient-to-r from-[#FFB3CE] to-[#F5D061] text-[#0B132B] font-black text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:brightness-105 disabled:opacity-60"
                 >
                   {aiLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                   <span>تشغيل المستثمر الذكي الآن</span>
@@ -1941,7 +1941,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     placeholder="المصدر (مثال: مصنع السويدي / عميل مباشر)"
                     value={inSource}
                     onChange={(e) => setInSource(e.target.value)}
-                    className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-white/15 text-white outline-none focus:border-[#D4AF37]"
+                    className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-white/15 text-white outline-none focus:border-[#FFB3CE]"
                   />
                   <input
                     type="text"
@@ -1949,7 +1949,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     placeholder="الغرض (مثال: توريد وجبات وردية)"
                     value={inPurpose}
                     onChange={(e) => setInPurpose(e.target.value)}
-                    className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-white/15 text-white outline-none focus:border-[#D4AF37]"
+                    className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-white/15 text-white outline-none focus:border-[#FFB3CE]"
                   />
                   <input
                     type="text"
@@ -1957,7 +1957,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     placeholder="هذا دخل من إيه؟ (مثال: دفعة تعاقد شهر نوفمبر / بيع فائض)"
                     value={inOriginLabel}
                     onChange={(e) => setInOriginLabel(e.target.value)}
-                    className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-emerald-400/40 text-white outline-none focus:border-[#D4AF37]"
+                    className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-emerald-400/40 text-white outline-none focus:border-[#FFB3CE]"
                   />
                   <div className="grid grid-cols-2 gap-2">
                     <input
@@ -1967,7 +1967,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                       placeholder="الإجمالي (ج.م)"
                       value={inGross}
                       onChange={(e) => setInGross(e.target.value)}
-                      className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-white/15 text-white outline-none focus:border-[#D4AF37] tabular-nums"
+                      className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-white/15 text-white outline-none focus:border-[#FFB3CE] tabular-nums"
                     />
                     <input
                       type="number"
@@ -1977,7 +1977,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                       placeholder="نسبة العمولة %"
                       value={inCommPct}
                       onChange={(e) => setInCommPct(e.target.value)}
-                      className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-white/15 text-white outline-none focus:border-[#D4AF37] tabular-nums"
+                      className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-white/15 text-white outline-none focus:border-[#FFB3CE] tabular-nums"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -2012,7 +2012,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     <button
                       type="submit"
                       disabled={actionBusy}
-                      className="min-h-[42px] px-5 rounded-xl bg-[#D4AF37] text-[#0B132B] font-black cursor-pointer shrink-0"
+                      className="min-h-[42px] px-5 rounded-xl bg-[#FF4D8D] text-[#0B132B] font-black cursor-pointer shrink-0"
                     >
                       حفظ
                     </button>
@@ -2050,7 +2050,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                         <span aria-hidden="true">·</span>
                         <span>{getChannelLabel(row.channel)}</span>
                         <span aria-hidden="true">·</span>
-                        <span className="text-amber-300 font-bold tabular-nums" dir="ltr">
+                        <span className="text-[#FF4D8D] font-bold tabular-nums" dir="ltr">
                           عمولة: {fmtEgp(row.commissionEGP)} ({row.commissionPct}%)
                         </span>
                       </div>
@@ -2110,7 +2110,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     placeholder="المستفيد (مثال: مورد لحوم / رواتب فريق المطبخ)"
                     value={outBeneficiary}
                     onChange={(e) => setOutBeneficiary(e.target.value)}
-                    className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-white/15 text-white outline-none focus:border-[#D4AF37]"
+                    className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-white/15 text-white outline-none focus:border-[#FFB3CE]"
                   />
                   <input
                     type="text"
@@ -2118,7 +2118,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     placeholder="الغرض من الصرف"
                     value={outPurpose}
                     onChange={(e) => setOutPurpose(e.target.value)}
-                    className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-white/15 text-white outline-none focus:border-[#D4AF37]"
+                    className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-white/15 text-white outline-none focus:border-[#FFB3CE]"
                   />
                   <input
                     type="text"
@@ -2126,7 +2126,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     placeholder="هذا مصروف بتاع إيه؟ (مثال: صيانة طارئة / فاتورة كهرباء المطبخ)"
                     value={outOriginLabel}
                     onChange={(e) => setOutOriginLabel(e.target.value)}
-                    className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-rose-400/40 text-white outline-none focus:border-[#D4AF37]"
+                    className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-rose-400/40 text-white outline-none focus:border-[#FFB3CE]"
                   />
                   <input
                     type="number"
@@ -2135,7 +2135,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     placeholder="المبلغ (ج.م)"
                     value={outAmount}
                     onChange={(e) => setOutAmount(e.target.value)}
-                    className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-white/15 text-white outline-none focus:border-[#D4AF37] tabular-nums"
+                    className="w-full min-h-[42px] px-3 rounded-xl bg-[#0B132B] border border-white/15 text-white outline-none focus:border-[#FFB3CE] tabular-nums"
                   />
                   <div className="grid grid-cols-2 gap-2">
                     <select
@@ -2180,7 +2180,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     <button
                       type="submit"
                       disabled={actionBusy}
-                      className="min-h-[42px] px-5 rounded-xl bg-[#D4AF37] text-[#0B132B] font-black cursor-pointer shrink-0"
+                      className="min-h-[42px] px-5 rounded-xl bg-[#FF4D8D] text-[#0B132B] font-black cursor-pointer shrink-0"
                     >
                       حفظ
                     </button>
@@ -2295,7 +2295,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     <button
                       type="submit"
                       disabled={actionBusy}
-                      className="min-h-[42px] px-5 rounded-xl bg-[#D4AF37] text-[#0B132B] font-black cursor-pointer shrink-0"
+                      className="min-h-[42px] px-5 rounded-xl bg-[#FF4D8D] text-[#0B132B] font-black cursor-pointer shrink-0"
                     >
                       إضافة
                     </button>
@@ -2369,7 +2369,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
             <section className="rounded-3xl bg-[#111C3A] border border-amber-400/30 p-4 text-white space-y-4 min-w-0">
               <div className="flex flex-wrap items-center justify-between gap-3 min-w-0">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#F9F9FB]0/20 border border-[#FFB3CE]/50 text-[#FF4D8D] flex items-center justify-center shrink-0">
                     <ReceiptText className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
@@ -2382,7 +2382,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                 <button
                   type="button"
                   onClick={() => setShowPayForm((p) => !p)}
-                  className="w-full min-h-[42px] px-4 rounded-full bg-amber-400 text-[#0B132B] font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full min-h-[42px] px-4 rounded-full bg-[#FF4D8D] text-white text-[#0B132B] font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Plus className="w-4 h-4 shrink-0" />
                   <span>جدولة سداد مورد</span>
@@ -2451,7 +2451,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     <button
                       type="submit"
                       disabled={actionBusy}
-                      className="min-h-[42px] px-5 rounded-xl bg-[#D4AF37] text-[#0B132B] font-black cursor-pointer shrink-0"
+                      className="min-h-[42px] px-5 rounded-xl bg-[#FF4D8D] text-[#0B132B] font-black cursor-pointer shrink-0"
                     >
                       جدولة
                     </button>
@@ -2489,7 +2489,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                           </div>
                           <span
                             className={`text-[10px] font-black shrink-0 ${
-                              remaining === 0 ? 'text-emerald-300' : 'text-amber-300'
+                              remaining === 0 ? 'text-emerald-300' : 'text-[#FF4D8D]'
                             }`}
                           >
                             {remaining === 0 ? 'مسدد بالكامل' : 'دفعة مجدولة'}
@@ -2500,7 +2500,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                             <Calendar className="w-3.5 h-3.5 text-[#F5D061] shrink-0" />
                             <span>السداد: <strong dir="ltr">{p.scheduledPaymentDate}</strong></span>
                           </div>
-                          <div className="font-black text-amber-300 tabular-nums" dir="ltr">
+                          <div className="font-black text-[#FF4D8D] tabular-nums" dir="ltr">
                             {fmtEgp(remaining)} / {fmtEgp(p.totalAmountEGP)} EGP
                           </div>
                         </div>
@@ -2509,7 +2509,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                             type="button"
                             disabled={actionBusy}
                             onClick={() => void handlePayPayable(p.payableId, remaining)}
-                            className="min-h-[40px] w-full rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                            className="min-h-[40px] w-full rounded-xl bg-[#F9F9FB]0/20 hover:bg-[#F9F9FB]0/30 border border-amber-400/40 text-[#FFB3CE] font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                           >
                             <CheckCircle2 className="w-4 h-4 shrink-0" />
                             <span>تنفيذ سداد الدفعة من البنك</span>
@@ -2548,7 +2548,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
           {activeTab === 'commissions' && (
             <section className="rounded-3xl bg-[#111C3A] border border-amber-400/35 p-4 text-white space-y-4 min-w-0">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#F9F9FB]0/20 border border-[#FFB3CE]/50 text-[#FF4D8D] flex items-center justify-center shrink-0">
                   <Percent className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -2561,7 +2561,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
 
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="p-3 rounded-2xl bg-[#161F33] border border-amber-400/30">
-                  <span className="text-[10px] text-amber-300 block">إجمالي العمولات</span>
+                  <span className="text-[10px] text-[#FF4D8D] block">إجمالي العمولات</span>
                   <span className="text-sm font-black text-white tabular-nums" dir="ltr">
                     {fmtEgp(dashboard.totals.totalCommissionsDeducted)} EGP
                   </span>
@@ -2589,7 +2589,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                         <span className="font-black text-white break-words flex-1">{item.labelAr}</span>
                         <span
                           className={`font-black tabular-nums shrink-0 ${
-                            item.kind === 'commission' ? 'text-amber-300' : 'text-rose-300'
+                            item.kind === 'commission' ? 'text-[#FF4D8D]' : 'text-rose-300'
                           }`}
                           dir="ltr"
                         >
@@ -2612,9 +2612,9 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
 
           {/* TAB 4: LOCKED TREASURY (10% AUTOMATIC PROFIT DEDUCTION) */}
           {activeTab === 'locked_treasury' && (
-            <section className="rounded-3xl bg-gradient-to-br from-[#1B1035] via-[#111C3A] to-[#0B132B] border-2 border-[#D4AF37]/55 p-4 text-white space-y-4 min-w-0">
+            <section className="rounded-3xl bg-gradient-to-br from-[#1B1035] via-[#111C3A] to-[#0B132B] border-2 border-[#FFB3CE]/55 p-4 text-white space-y-4 min-w-0">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-11 h-11 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37] text-[#F5D061] flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-full bg-[#FF4D8D]/20 border border-[#FFB3CE] text-[#F5D061] flex items-center justify-center shrink-0">
                   <Vault className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -2628,8 +2628,8 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
               </div>
 
               {!dashboard.lockedTreasury.unlocked ? (
-                <div className="p-4 rounded-2xl bg-[#161F33] border border-[#D4AF37]/30 space-y-3">
-                  <div className="text-xs font-bold text-amber-200 flex items-center gap-2">
+                <div className="p-4 rounded-2xl bg-[#161F33] border border-[#FFB3CE]/30 space-y-3">
+                  <div className="text-xs font-bold text-[#FFB3CE] flex items-center gap-2">
                     <Lock className="w-4 h-4 shrink-0" />
                     <span>الرصيد وسجل التحويلات محجوبان بالكامل — {dashboard.lockedTreasury.transfersCount} عملية استقطاع مسجلة.</span>
                   </div>
@@ -2638,7 +2638,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                       type="button"
                       disabled={ltBusy}
                       onClick={() => void handleUnlockLockedTreasuryBiometric()}
-                      className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5D061] text-[#0B132B] font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#FFB3CE] to-[#F5D061] text-[#0B132B] font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Fingerprint className="w-4 h-4" />
                       <span>فتح الخزينة المقفولة بالبصمة</span>
@@ -2656,7 +2656,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     <button
                       type="submit"
                       disabled={ltBusy}
-                      className="min-h-[42px] px-4 rounded-xl bg-white/15 border border-[#D4AF37]/40 text-[#F5D061] font-black text-xs cursor-pointer shrink-0"
+                      className="min-h-[42px] px-4 rounded-xl bg-white/15 border border-[#FFB3CE]/40 text-[#F5D061] font-black text-xs cursor-pointer shrink-0"
                     >
                       فتح
                     </button>
@@ -2706,7 +2706,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     <button
                       type="submit"
                       disabled={ltBusy}
-                      className="w-full min-h-[42px] rounded-xl bg-[#D4AF37] text-[#0B132B] font-black cursor-pointer"
+                      className="w-full min-h-[42px] rounded-xl bg-[#FF4D8D] text-[#0B132B] font-black cursor-pointer"
                     >
                       اعتماد التحويل
                     </button>
@@ -2786,8 +2786,8 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                   </div>
 
                   {emergencyScan.lowStockCount > 0 && (
-                    <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-xs space-y-1">
-                      <div className="font-black text-amber-300">
+                    <div className="p-3 rounded-2xl bg-[#F9F9FB]0/10 border border-amber-400/40 text-xs space-y-1">
+                      <div className="font-black text-[#FF4D8D]">
                         أصناف مخزون وصلت لحد إعادة الطلب ({emergencyScan.lowStockCount}):
                       </div>
                       {emergencyScan.lowStockItems.map((it) => (
@@ -2839,10 +2839,10 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
 
           {/* TAB 5 & 9: TWO FINANCE MANAGERS GOVERNANCE + 45-DAY AI AUDIT */}
           {activeTab === 'managers' && (
-            <section className="rounded-3xl bg-[#111C3A] border border-violet-400/40 p-4 text-white space-y-4 min-w-0">
+            <section className="rounded-3xl bg-[#111C3A] border border-[#FFB3CE]/40 p-4 text-white space-y-4 min-w-0">
               <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-10 h-10 rounded-full bg-violet-500/20 border border-violet-400/60 text-violet-300 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#FF4D8D]/20 border border-[#FFB3CE]/60 text-[#FFB3CE] flex items-center justify-center shrink-0">
                     <Users className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
@@ -2859,7 +2859,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                   type="button"
                   disabled={mgrBusy}
                   onClick={() => void handleRunAiManagerAudit()}
-                  className="w-full min-h-[42px] px-4 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F5D061] text-[#0B132B] font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full min-h-[42px] px-4 rounded-full bg-gradient-to-r from-[#FFB3CE] to-[#F5D061] text-[#0B132B] font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {mgrBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                   <span>تشغيل فحص AI لحركات المديرين الآن</span>
@@ -2874,10 +2874,10 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     .map((al) => (
                       <div
                         key={al.alertId}
-                        className="p-3 rounded-2xl bg-amber-500/15 border border-amber-400/50 text-xs space-y-1"
+                        className="p-3 rounded-2xl bg-[#F9F9FB]0/15 border border-[#FFB3CE]/50 text-xs space-y-1"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-black text-amber-300 flex items-center gap-1.5">
+                          <span className="font-black text-[#FF4D8D] flex items-center gap-1.5">
                             <Bell className="w-3.5 h-3.5 shrink-0" />
                             <span>{al.titleAr}</span>
                           </span>
@@ -2911,7 +2911,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     onClick={() => setMgrViewSubTab(st.id)}
                     className={`min-h-[36px] px-1.5 rounded-xl border cursor-pointer truncate ${
                       mgrViewSubTab === st.id
-                        ? 'bg-[#D4AF37] text-[#0B132B] border-[#F5D061]'
+                        ? 'bg-[#FF4D8D] text-[#0B132B] border-[#F5D061]'
                         : 'bg-[#161F33] text-slate-300 border-white/10'
                     }`}
                   >
@@ -2942,7 +2942,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                             </div>
                             <span
                               className={`text-[10px] font-black shrink-0 ${
-                                m.status === 'active' ? 'text-emerald-300' : 'text-amber-300'
+                                m.status === 'active' ? 'text-emerald-300' : 'text-[#FF4D8D]'
                               }`}
                             >
                               {m.status === 'active' ? 'نشط' : 'موقوف مؤقتاً'}
@@ -2958,7 +2958,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                                   m.status === 'active' ? 'suspended' : 'active'
                                 )
                               }
-                              className="flex-1 min-h-[36px] px-3 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 font-black text-[11px] flex items-center justify-center gap-1 cursor-pointer"
+                              className="flex-1 min-h-[36px] px-3 rounded-xl bg-[#F9F9FB]0/20 border border-amber-400/40 text-[#FFB3CE] font-black text-[11px] flex items-center justify-center gap-1 cursor-pointer"
                             >
                               {m.status === 'active' ? <UserX className="w-3.5 h-3.5" /> : <UserCheck className="w-3.5 h-3.5" />}
                               <span>{m.status === 'active' ? 'إيقاف مؤقت' : 'إعادة تفعيل'}</span>
@@ -2980,7 +2980,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                   {/* Create / Replace Slot Form */}
                   <form
                     onSubmit={handleSaveFinanceManager}
-                    className="p-3.5 rounded-2xl bg-[#161F33] border border-violet-400/35 space-y-2.5 text-xs"
+                    className="p-3.5 rounded-2xl bg-[#161F33] border border-[#FFB3CE]/35 space-y-2.5 text-xs"
                   >
                     <div className="font-black text-[#F5D061] flex items-center gap-1.5">
                       <UserPlus className="w-4 h-4" />
@@ -3022,7 +3022,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     <button
                       type="submit"
                       disabled={mgrBusy}
-                      className="w-full min-h-[42px] rounded-xl bg-[#D4AF37] text-[#0B132B] font-black cursor-pointer"
+                      className="w-full min-h-[42px] rounded-xl bg-[#FF4D8D] text-[#0B132B] font-black cursor-pointer"
                     >
                       حفظ وتفعيل حساب المدير المالي
                     </button>
@@ -3057,7 +3057,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
 
               {mgrViewSubTab === 'archive' && (
                 <div className="space-y-2 max-h-[380px] overflow-y-auto">
-                  <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/30 text-[11px] text-amber-200 flex items-center gap-1.5">
+                  <div className="p-2.5 rounded-xl bg-[#F9F9FB]0/10 border border-amber-400/30 text-[11px] text-[#FFB3CE] flex items-center gap-1.5">
                     <Archive className="w-4 h-4 shrink-0" />
                     <span>الأرشيف العام محفوظ 100% حتى بعد حذف حساب أي مدير مالي.</span>
                   </div>
@@ -3089,7 +3089,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     </div>
                   ) : (
                     dashboard.aiManagerAuditReports.map((rep) => (
-                      <div key={rep.reportId} className="p-3.5 rounded-2xl bg-[#161F33] border border-[#D4AF37]/30 text-xs space-y-1.5">
+                      <div key={rep.reportId} className="p-3.5 rounded-2xl bg-[#161F33] border border-[#FFB3CE]/30 text-xs space-y-1.5">
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-black text-[#F5D061]">
                             تقرير مراجعة ({rep.totalEntriesReviewed} قيد)
@@ -3099,7 +3099,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                           </span>
                         </div>
                         <p className="text-slate-200 leading-relaxed">{rep.summaryAr}</p>
-                        <div className="text-[11px] text-amber-300 font-bold">
+                        <div className="text-[11px] text-[#FF4D8D] font-bold">
                           إجمالي المبالغ المراجعة: {fmtEgp(rep.totalVolumeEGP)} ج.م · الملاحظات: {rep.flaggedCount}
                         </div>
                       </div>
@@ -3143,7 +3143,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                         <Tooltip
                           contentStyle={{
                             backgroundColor: '#0B132B',
-                            borderColor: '#D4AF37',
+                            borderColor: '#FFB3CE',
                             borderRadius: '12px',
                             color: '#fff',
                             fontSize: '11px',
@@ -3155,7 +3155,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                             return (
                               <Cell
                                 key={entry.key}
-                                fill={matched?.color || ['#D4AF37', '#38BDF8', '#A78BFA', '#34D399'][idx % 4]}
+                                fill={matched?.color || ['#FFB3CE', '#38BDF8', '#A78BFA', '#34D399'][idx % 4]}
                               />
                             );
                           })}
@@ -3167,12 +3167,12 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
               </section>
 
               {/* AI Smart Investor Full Panel */}
-              <section className="rounded-3xl bg-gradient-to-br from-[#161F33] via-[#111C3A] to-[#0B132B] border border-[#D4AF37]/45 p-4 text-white space-y-4 min-w-0">
+              <section className="rounded-3xl bg-gradient-to-br from-[#161F33] via-[#111C3A] to-[#0B132B] border border-[#FFB3CE]/45 p-4 text-white space-y-4 min-w-0">
                 <div className="flex flex-col gap-3 min-w-0">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-11 h-11 rounded-full bg-[#D4AF37]/25 border-2 border-[#D4AF37] text-[#F5D061] flex items-center justify-center relative shrink-0">
+                    <div className="w-11 h-11 rounded-full bg-[#FF4D8D]/25 border-2 border-[#FFB3CE] text-[#F5D061] flex items-center justify-center relative shrink-0">
                       <BrainCircuit className="w-5 h-5" />
-                      <Lightbulb className="w-3.5 h-3.5 text-amber-200 absolute -top-1 -end-1" />
+                      <Lightbulb className="w-3.5 h-3.5 text-[#FFB3CE] absolute -top-1 -end-1" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <h2 className="text-base font-black text-[#F5D061]">
@@ -3188,7 +3188,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     type="button"
                     disabled={aiLoading}
                     onClick={() => void handleRunSmartInvestor()}
-                    className="w-full min-h-[44px] px-4 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F5D061] text-[#0B132B] font-black text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg disabled:opacity-60"
+                    className="w-full min-h-[44px] px-4 rounded-full bg-gradient-to-r from-[#FFB3CE] to-[#F5D061] text-[#0B132B] font-black text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg disabled:opacity-60"
                   >
                     {aiLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                     <span>{aiAnalysis ? 'إعادة التحليل الذكي' : 'تحليل الفائض النقدي الآن'}</span>
@@ -3213,7 +3213,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
 
                 {aiAnalysis && (
                   <div className="space-y-3 min-w-0">
-                    <div className="p-3.5 rounded-2xl bg-[#0B132B]/80 border border-[#D4AF37]/30 space-y-2">
+                    <div className="p-3.5 rounded-2xl bg-[#0B132B]/80 border border-[#FFB3CE]/30 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-xs font-black text-[#F5D061]">
                           الملخص الاستراتيجي ({aiGeneratedAt?.slice(0, 10) || todayStr})
@@ -3226,7 +3226,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                         {aiAnalysis.summaryAr}
                       </p>
                       {aiAnalysis.lockedTreasuryAdviceAr && (
-                        <p className="text-[11px] font-bold text-amber-300 pt-1 border-t border-white/10">
+                        <p className="text-[11px] font-bold text-[#FF4D8D] pt-1 border-t border-white/10">
                           توصية الخزينة المقفولة (10%): {aiAnalysis.lockedTreasuryAdviceAr}
                         </p>
                       )}
@@ -3268,7 +3268,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                       {(aiAnalysis.opportunities || []).map((opp, idx) => (
                         <div
                           key={idx}
-                          className="p-3.5 rounded-2xl bg-[#161F33] border border-[#D4AF37]/30 space-y-1.5 flex flex-col justify-between min-w-0"
+                          className="p-3.5 rounded-2xl bg-[#161F33] border border-[#FFB3CE]/30 space-y-1.5 flex flex-col justify-between min-w-0"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-xs font-black text-[#F5D061]">{opp.titleAr}</span>
@@ -3290,8 +3290,8 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     </div>
 
                     {Array.isArray(aiAnalysis.cashflowWarnings) && aiAnalysis.cashflowWarnings.length > 0 && (
-                      <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/30 space-y-1">
-                        <div className="text-xs font-black text-amber-300">تنبيهات وتحسينات التدفق النقدي:</div>
+                      <div className="p-3.5 rounded-2xl bg-[#F9F9FB]0/10 border border-amber-400/30 space-y-1">
+                        <div className="text-xs font-black text-[#FF4D8D]">تنبيهات وتحسينات التدفق النقدي:</div>
                         <ul className="space-y-1 text-xs text-slate-200 list-disc ps-5">
                           {aiAnalysis.cashflowWarnings.map((w, idx) => (
                             <li key={idx} className="break-words">{w}</li>
@@ -3309,7 +3309,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
           {activeTab === 'audit' && (
             <section className="rounded-3xl bg-[#111C3A] border border-white/15 p-4 text-white space-y-4 min-w-0">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-10 h-10 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/50 text-[#F5D061] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#FF4D8D]/20 border border-[#FFB3CE]/50 text-[#F5D061] flex items-center justify-center shrink-0">
                   <History className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -3357,7 +3357,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
           <form
             onSubmit={handleAdjustBalance}
             onClick={(e) => e.stopPropagation()}
-            className="w-full rounded-3xl bg-[#111C3A] border border-[#D4AF37]/40 p-5 text-white space-y-4 shadow-2xl"
+            className="w-full rounded-3xl bg-[#111C3A] border border-[#FFB3CE]/40 p-5 text-white space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-sm font-black text-[#F5D061]">تعديل أو تغذية صافي الأرصدة</h3>
@@ -3410,7 +3410,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
             <button
               type="submit"
               disabled={actionBusy}
-              className="w-full min-h-[44px] rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5D061] text-[#0B132B] font-black text-xs cursor-pointer"
+              className="w-full min-h-[44px] rounded-xl bg-gradient-to-r from-[#FFB3CE] to-[#F5D061] text-[#0B132B] font-black text-xs cursor-pointer"
             >
               اعتماد التسوية
             </button>
@@ -3429,7 +3429,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full rounded-3xl bg-[#111C3A] border-2 border-[#D4AF37]/60 p-5 text-white space-y-4 shadow-2xl"
+            className="w-full rounded-3xl bg-[#111C3A] border-2 border-[#FFB3CE]/60 p-5 text-white space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -3473,7 +3473,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                   <button
                     type="button"
                     onClick={() => void startTotalFundsCamera()}
-                    className="w-full min-h-[44px] rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5D061] text-[#0B132B] font-black cursor-pointer"
+                    className="w-full min-h-[44px] rounded-xl bg-gradient-to-r from-[#FFB3CE] to-[#F5D061] text-[#0B132B] font-black cursor-pointer"
                   >
                     تشغيل الكاميرا الحية
                   </button>
@@ -3495,7 +3495,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                     type="button"
                     disabled={totalFundsBusy}
                     onClick={() => void handleUnlockTotalFundsBiometric()}
-                    className="w-full min-h-[44px] rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5D061] text-[#0B132B] font-black flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full min-h-[44px] rounded-xl bg-gradient-to-r from-[#FFB3CE] to-[#F5D061] text-[#0B132B] font-black flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {dashboard.totalFundsGate.authMethod === 'iris' ? (
                       <Eye className="w-4 h-4" />
@@ -3521,7 +3521,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                   <button
                     type="submit"
                     disabled={totalFundsBusy}
-                    className="w-full min-h-[42px] rounded-xl bg-white/15 border border-[#D4AF37]/40 text-[#F5D061] font-black cursor-pointer"
+                    className="w-full min-h-[42px] rounded-xl bg-white/15 border border-[#FFB3CE]/40 text-[#F5D061] font-black cursor-pointer"
                   >
                     {totalFundsBusy ? 'جاري الفتح...' : 'فتح برمز المالك'}
                   </button>
@@ -3537,7 +3537,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
         <button
           type="button"
           onClick={() => setPdfModalOpen(true)}
-          className="pointer-events-auto h-11 px-3.5 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F5D061] to-[#D4AF37] text-[#0B132B] font-black text-xs shadow-[0_12px_28px_-6px_rgba(212,175,55,0.65)] ring-2 ring-[#0B132B] flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
+          className="pointer-events-auto h-11 px-3.5 rounded-full bg-gradient-to-r from-[#FFB3CE] via-[#F5D061] to-[#FFB3CE] text-[#0B132B] font-black text-xs shadow-[0_12px_28px_-6px_rgba(212,175,55,0.65)] ring-2 ring-[#0B132B] flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
         >
           <Download className="w-4 h-4 shrink-0" />
           <span>تقرير PDF</span>
@@ -3552,7 +3552,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full rounded-3xl bg-[#111C3A] border border-[#D4AF37]/45 p-5 text-white space-y-4 shadow-2xl"
+            className="w-full rounded-3xl bg-[#111C3A] border border-[#FFB3CE]/45 p-5 text-white space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-sm font-black text-[#F5D061]">استخراج كشف الحساب التنفيذي PDF</h3>
@@ -3581,7 +3581,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                   onClick={() => setPdfPeriod(p.id)}
                   className={`min-h-[44px] rounded-xl text-xs font-black cursor-pointer border ${
                     pdfPeriod === p.id
-                      ? 'bg-[#D4AF37] text-[#0B132B] border-[#F5D061]'
+                      ? 'bg-[#FF4D8D] text-[#0B132B] border-[#F5D061]'
                       : 'bg-[#161F33] text-slate-300 border-white/15'
                   }`}
                 >
@@ -3592,7 +3592,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
             <button
               type="button"
               onClick={() => void handleTriggerPdfPrint()}
-              className="w-full min-h-[46px] rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5D061] text-[#0B132B] font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full min-h-[46px] rounded-xl bg-gradient-to-r from-[#FFB3CE] to-[#F5D061] text-[#0B132B] font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>طباعة / حفظ بصيغة PDF (A4)</span>
@@ -3636,7 +3636,7 @@ export const OwnerFinancialDashboard: React.FC<OwnerFinancialDashboardProps> = (
                   {fmtEgp(periodFilteredReport.inflowsNet)} EGP
                 </div>
               </div>
-              <div className="p-3 rounded-xl border border-amber-300 bg-amber-50">
+              <div className="p-3 rounded-xl border border-[#ECECF2] bg-[#F9F9FB]">
                 <div className="text-[11px] font-bold text-amber-800">العمولات المخصومة (منفصلة)</div>
                 <div className="text-base font-black text-amber-900 tabular-nums" dir="ltr">
                   {fmtEgp(periodFilteredReport.inflowsCommissions)} EGP

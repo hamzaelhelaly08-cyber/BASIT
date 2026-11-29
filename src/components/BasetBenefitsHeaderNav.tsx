@@ -67,13 +67,13 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
   return (
     <div className="space-y-3">
       {/* Top Status + Back Bar */}
-      <div className="rounded-2xl bg-[linear-gradient(135deg,#240046,#4B148C,#1A052E)] border border-[rgba(212,175,55,0.4)] p-2.5 shadow-md flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] border border-[#FF4D8D] p-2.5 shadow-md flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
           onClick={onBackHome}
-          className="min-h-[44px] px-3.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/15 text-[#FFFFFF] text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors"
+          className="min-h-[44px] px-3.5 rounded-xl bg-white/20 hover:bg-white/30 border border-white/20 text-[#FFFFFF] text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors"
         >
-          <BackIcon className="w-4 h-4 text-[#FFE875]" />
+          <BackIcon className="w-4 h-4 text-white" />
           <span>{isRtl ? 'الرئيسية' : 'Home'}</span>
         </button>
 
@@ -82,16 +82,16 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
           onClick={() => onNavigateTab('baset_card')}
           className={`min-h-[44px] px-3.5 py-1.5 rounded-xl text-[11px] font-black flex items-center gap-1.5 cursor-pointer transition-all max-w-full ${
             cardLoading
-              ? 'bg-white/15 text-[#FFFDF7]'
+              ? 'bg-white/20 text-white'
               : cardActivated
-                ? 'bg-[linear-gradient(135deg,#FFE875,#FACC15,#D4AF37)] text-[#240046] shadow-xs'
-                : 'bg-[#1A052E] text-[#FFE875] border border-[rgba(212,175,55,0.55)] hover:bg-[#3B123F]'
+                ? 'bg-white text-[#E63975] shadow-xs'
+                : 'bg-black/20 text-white border border-white/30 hover:bg-black/30'
           }`}
         >
           {cardActivated ? (
-            <ShieldCheck className="w-4 h-4 text-[#240046] shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-[#E63975] shrink-0" />
           ) : (
-            <Lock className="w-4 h-4 text-[#FFE875] shrink-0" />
+            <Lock className="w-4 h-4 text-white shrink-0" />
           )}
           <span className="leading-tight text-start">
             {cardLoading
@@ -109,11 +109,11 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
         </button>
       </div>
 
-      {/* 3-Destination Switcher Tabs on Crisp Milky Cream Surface */}
+      {/* 3-Destination Switcher Tabs on Clean Surface */}
       <div
         role="tablist"
         aria-label={isRtl ? 'وجهات برنامج مزايا كارت باسط العائلي' : 'BASET Family Benefits Destinations'}
-        className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046]/85 border border-[rgba(212,175,55,0.4)] shadow-xs"
+        className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] shadow-xs"
       >
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -127,11 +127,11 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
               onClick={() => onNavigateTab(tab.id)}
               className={`min-h-[48px] px-1.5 py-2 rounded-xl text-[11px] font-black flex flex-col items-center justify-center gap-1 cursor-pointer transition-all min-w-0 leading-tight text-center ${
                 active
-                  ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-[#FFFFFF] shadow-sm border border-[rgba(212,175,55,0.45)]'
-                  : 'text-[#3B123F] dark:text-[#FFFDF7] hover:bg-[#FFFDF7] dark:hover:bg-[#1A052E]'
+                  ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#FFFFFF] shadow-sm'
+                  : 'text-[#6E6E77] dark:text-[#F9F9FB] hover:bg-[#F9F9FB] dark:hover:bg-[#2A1B28]'
               }`}
             >
-              <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#FFE875]' : 'text-[#5A189A] dark:text-[#FFE875]'}`} />
+              <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#FF4D8D]'}`} />
               <span className="leading-tight break-words">{isRtl ? tab.labelAr : tab.labelEn}</span>
             </button>
           );

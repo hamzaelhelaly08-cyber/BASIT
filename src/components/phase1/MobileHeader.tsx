@@ -46,7 +46,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
   const displayTitle = isRtl ? titleAr : titleEn || titleAr;
 
   return (
-    <header className="sticky top-0 z-30 min-h-[54px] pt-safe bg-[rgba(255,255,255,0.95)] dark:bg-[rgba(26,5,46,0.95)] backdrop-blur-md border-b border-[rgba(212,175,55,0.4)]">
+    <header className="sticky top-0 z-30 min-h-[54px] pt-safe bg-[rgba(255,255,255,0.98)] dark:bg-[rgba(31,31,36,0.98)] backdrop-blur-md border-b border-[#ECECF2]">
       <div className="w-full h-[54px] px-2 flex items-center justify-between gap-1">
         {/* Zone 1: Back button + Official BASIT Logo */}
         <div className="flex items-center gap-1 min-w-0 shrink-0">
@@ -55,7 +55,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
               type="button"
               onClick={onBack}
               aria-label={isRtl ? 'العودة' : 'Back'}
-              className="min-h-[44px] min-w-[40px] min-[360px]:min-w-[44px] rounded-xl flex items-center justify-center text-[#5A189A] dark:text-[#FFE875] hover:bg-[#5A189A]/8 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+              className="min-h-[44px] min-w-[40px] min-[360px]:min-w-[44px] rounded-xl flex items-center justify-center text-[#FF4D8D] hover:bg-[#FF4D8D]/10 transition-colors cursor-pointer shrink-0"
             >
               <BackArrow className="w-5 h-5" strokeWidth={2.2} />
             </button>
@@ -66,7 +66,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
             aria-label="BASIT | باسط"
             className="min-h-[44px] flex items-center gap-1.5 text-start cursor-pointer shrink-0 px-0.5"
           >
-            <span className="w-8 h-8 min-[360px]:w-9 min-[360px]:h-9 rounded-xl bg-white p-0.5 border border-[rgba(212,175,55,0.45)] shadow-xs flex items-center justify-center overflow-hidden shrink-0">
+            <span className="w-8 h-8 min-[360px]:w-9 min-[360px]:h-9 rounded-xl bg-white p-0.5 border border-[#ECECF2] shadow-xs flex items-center justify-center overflow-hidden shrink-0">
               <img
                 src={BASIT_OFFICIAL_LOGO_PNG}
                 alt="BASIT | باسط — الشعار الرسمي"
@@ -75,8 +75,8 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
               />
             </span>
             {isRoot && (
-              <span className="text-xs min-[360px]:text-sm font-black text-[#240046] dark:text-[#FFFDF7] tracking-tight leading-none whitespace-nowrap">
-                BASIT <span className="text-[#D4AF37]">| باسط</span>
+              <span className="text-xs min-[360px]:text-sm font-black text-[#1F1F24] dark:text-[#F9F9FB] tracking-tight leading-none whitespace-nowrap">
+                BASIT <span className="text-[#FF4D8D]">| باسط</span>
               </span>
             )}
           </button>
@@ -85,7 +85,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
         {/* Zone 2: Concise Screen Title on sub-screens */}
         <div className="min-w-0 flex-1 flex items-center justify-center px-1">
           {!isRoot && (
-            <h1 className="text-xs min-[360px]:text-[13px] font-black text-[#240046] dark:text-[#FFFDF7] text-center leading-tight truncate max-w-full">
+            <h1 className="text-xs min-[360px]:text-[13px] font-black text-[#1F1F24] dark:text-[#F9F9FB] text-center leading-tight truncate max-w-full">
               {displayTitle}
             </h1>
           )}
@@ -99,9 +99,9 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
             onClick={onToggleLanguage}
             aria-label={isRtl ? 'Switch to English' : 'التبديل للعربية'}
             title={isRtl ? 'EN' : 'AR'}
-            className="min-h-[44px] min-w-[38px] min-[360px]:min-w-[44px] px-1 rounded-xl flex items-center justify-center gap-0.5 text-[#3B123F] dark:text-[#FFE875] hover:bg-[#5A189A]/8 dark:hover:bg-white/10 transition-colors cursor-pointer"
+            className="min-h-[44px] min-w-[38px] min-[360px]:min-w-[44px] px-1 rounded-xl flex items-center justify-center gap-0.5 text-[#6E6E77] hover:bg-[#FF4D8D]/10 transition-colors cursor-pointer"
           >
-            <Globe className="w-4 h-4 text-[#5A189A] dark:text-[#D4AF37] shrink-0" strokeWidth={2} />
+            <Globe className="w-4 h-4 text-[#FF4D8D] shrink-0" strokeWidth={2} />
             <span className="text-[10px] font-black leading-none">{isRtl ? 'EN' : 'ع'}</span>
           </button>
 
@@ -111,7 +111,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
             onClick={onOpenAbout}
             aria-label={isRtl ? 'عن BASIT' : 'About BASIT'}
             title={isRtl ? 'عن BASIT' : 'About BASIT'}
-            className="min-h-[44px] min-w-[38px] min-[360px]:min-w-[44px] rounded-xl flex items-center justify-center text-[#5A189A] dark:text-[#FFE875] hover:bg-[#5A189A]/8 dark:hover:bg-white/10 transition-colors cursor-pointer"
+            className="min-h-[44px] min-w-[38px] min-[360px]:min-w-[44px] rounded-xl flex items-center justify-center text-[#FF4D8D] hover:bg-[#FF4D8D]/10 transition-colors cursor-pointer"
           >
             <Info className="w-[19px] h-[19px]" strokeWidth={2} />
           </button>
@@ -121,11 +121,11 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
             id="basit-header-cart-btn"
             onClick={onOpenCart}
             aria-label={isRtl ? 'قائمة التوريد وعرض السعر' : 'Supply Quote List'}
-            className="relative min-h-[44px] min-w-[38px] min-[360px]:min-w-[44px] rounded-xl flex items-center justify-center text-[#5A189A] dark:text-[#FFE875] hover:bg-[#5A189A]/8 dark:hover:bg-white/10 transition-colors cursor-pointer"
+            className="relative min-h-[44px] min-w-[38px] min-[360px]:min-w-[44px] rounded-xl flex items-center justify-center text-[#FF4D8D] hover:bg-[#FF4D8D]/10 transition-colors cursor-pointer"
           >
             <ClipboardList className="w-[19px] h-[19px]" strokeWidth={2} />
             {cartCount > 0 && (
-              <span className="absolute top-1.5 end-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[linear-gradient(135deg,#FFE875,#D4AF37)] text-[#240046] text-[10px] font-black flex items-center justify-center tabular-nums shadow-xs">
+              <span className="absolute top-1.5 end-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-[10px] font-black flex items-center justify-center tabular-nums shadow-xs">
                 {cartCount}
               </span>
             )}
@@ -135,12 +135,12 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
             type="button"
             onClick={onToggleDarkMode}
             aria-label={darkMode ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن'}
-            className="min-h-[44px] min-w-[38px] min-[360px]:min-w-[44px] rounded-xl flex items-center justify-center text-[#3B123F] dark:text-[#FFE875] hover:bg-[#5A189A]/8 dark:hover:bg-white/10 transition-colors cursor-pointer"
+            className="min-h-[44px] min-w-[38px] min-[360px]:min-w-[44px] rounded-xl flex items-center justify-center text-[#6E6E77] hover:bg-[#FF4D8D]/10 transition-colors cursor-pointer"
           >
             {darkMode ? (
-              <Sun className="w-[19px] h-[19px] text-[#FFE875]" strokeWidth={2} />
+              <Sun className="w-[19px] h-[19px] text-[#FF9E7D]" strokeWidth={2} />
             ) : (
-              <Moon className="w-[19px] h-[19px] text-[#5A189A]" strokeWidth={2} />
+              <Moon className="w-[19px] h-[19px] text-[#FF4D8D]" strokeWidth={2} />
             )}
           </button>
         </div>

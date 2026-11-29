@@ -52,7 +52,7 @@ export async function downloadHabeBrandedQrCard(targetUrl: string): Promise<void
     width: 560,
     margin: 2,
     errorCorrectionLevel: 'H',
-    color: { dark: '#292333', light: '#ffffff' },
+    color: { dark: '#1F1F24', light: '#ffffff' },
   });
 
   const canvas = document.createElement('canvas');
@@ -92,7 +92,7 @@ export async function downloadHabeBrandedQrCard(targetUrl: string): Promise<void
   ctx.fillText('EMPLOYEE FOOD & BEVERAGE POINT', 450, 178);
 
   // Arabic Headline
-  ctx.fillStyle = '#292333';
+  ctx.fillStyle = '#1F1F24';
   ctx.font = '900 34px Cairo, system-ui, sans-serif';
   ctx.fillText('تطبيق موظفي Ha-Be المباشر', 450, 276);
   ctx.fillStyle = '#dc2626';
@@ -102,7 +102,7 @@ export async function downloadHabeBrandedQrCard(targetUrl: string): Promise<void
   // Draw QR Frame
   ctx.fillStyle = '#f8fafc';
   ctx.fillRect(150, 355, 600, 600);
-  ctx.strokeStyle = '#292333';
+  ctx.strokeStyle = '#1F1F24';
   ctx.lineWidth = 6;
   ctx.strokeRect(150, 355, 600, 600);
 
@@ -115,7 +115,7 @@ export async function downloadHabeBrandedQrCard(targetUrl: string): Promise<void
   ctx.drawImage(qrImg, 175, 380, 550, 550);
 
   // Bottom strip
-  ctx.fillStyle = '#292333';
+  ctx.fillStyle = '#1F1F24';
   ctx.fillRect(24, 995, 852, 121);
   ctx.fillStyle = '#ffffff';
   ctx.font = '700 22px Cairo, system-ui, sans-serif';

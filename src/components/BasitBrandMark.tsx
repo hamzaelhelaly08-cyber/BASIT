@@ -38,7 +38,7 @@ export const BasitBrandMark: React.FC<BasitBrandMarkProps> = ({
   return (
     <div className="inline-flex items-center gap-3 shrink-0">
       <div
-        className={`relative shrink-0 ${sizeClass} bg-white border border-[#4C1D95]/15 shadow-sm flex items-center justify-center overflow-hidden ${className}`}
+        className={`relative shrink-0 ${sizeClass} bg-white border border-[#FF4D8D]/15 shadow-sm flex items-center justify-center overflow-hidden ${className}`}
       >
         <img
           src={customLogoDataUrl || BASIT_OFFICIAL_LOGO_PNG}
@@ -50,10 +50,10 @@ export const BasitBrandMark: React.FC<BasitBrandMarkProps> = ({
       {showBadgeWordmark && (
         <div className="min-w-0 text-start">
           <div className="flex items-center gap-1.5">
-            <span className="text-sm sm:text-base font-black tracking-tight text-[#292333] dark:text-white">
+            <span className="text-sm sm:text-base font-black tracking-tight text-[#1F1F24] dark:text-white">
               BASIT
             </span>
-            <span className="text-xs font-extrabold text-[#62339A] dark:text-[#FFC928]">
+            <span className="text-xs font-extrabold text-[#FF4D8D] dark:text-[#FF4D8D]">
               | باسط
             </span>
           </div>

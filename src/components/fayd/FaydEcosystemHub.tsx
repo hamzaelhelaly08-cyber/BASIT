@@ -122,9 +122,9 @@ export const FaydEcosystemHub: React.FC<FaydEcosystemHubProps> = ({
         <button
           type="button"
           onClick={onBackHome}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700 hover:border-[#62339A] text-xs font-extrabold text-[#292333] dark:text-white shadow-xs cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700 hover:border-[#FF4D8D] text-xs font-extrabold text-[#1F1F24] dark:text-white shadow-xs cursor-pointer"
         >
-          <BackIcon className="w-4 h-4 text-[#62339A]" />
+          <BackIcon className="w-4 h-4 text-[#FF4D8D]" />
           <span>{isRtl ? 'العودة للرئيسية' : 'Back Home'}</span>
         </button>
 
@@ -132,10 +132,10 @@ export const FaydEcosystemHub: React.FC<FaydEcosystemHubProps> = ({
           {eco.firebaseUser ? (
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700 text-xs">
               <div className="min-w-0">
-                <span className="font-black text-[#292333] dark:text-white block truncate max-w-[180px]">
+                <span className="font-black text-[#1F1F24] dark:text-white block truncate max-w-[180px]">
                   {eco.firebaseUser.displayName || eco.firebaseUser.email}
                 </span>
-                <span className="text-[10px] font-bold text-[#62339A] dark:text-[#A34FE8]">
+                <span className="text-[10px] font-bold text-[#FF4D8D] dark:text-[#A34FE8]">
                   {eco.isAdmin
                     ? isRtl ? 'مدير المنصة المركزي' : 'Central Super Admin'
                     : eco.userProfile?.role || 'customer'}
@@ -155,7 +155,7 @@ export const FaydEcosystemHub: React.FC<FaydEcosystemHubProps> = ({
               type="button"
               disabled={eco.authLoading}
               onClick={handleRequireSignIn}
-              className="px-4 py-2 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white text-xs font-black flex items-center gap-1.5 shadow-sm cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white text-xs font-black flex items-center gap-1.5 shadow-sm cursor-pointer"
             >
               <LogIn className="w-4 h-4 text-[#BAE6FD]" />
               <span>
@@ -180,11 +180,11 @@ export const FaydEcosystemHub: React.FC<FaydEcosystemHubProps> = ({
                 onClick={() => onSelectPortal(tab.id)}
                 className={`px-3.5 py-2.5 rounded-xl text-xs font-black flex items-center gap-2 transition-all whitespace-nowrap cursor-pointer ${
                   active
-                    ? 'bg-[#62339A] text-white shadow-sm'
-                    : 'text-[#292333] dark:text-slate-200 hover:bg-[#F8FAFC] dark:hover:bg-slate-800 hover:text-[#62339A]'
+                    ? 'bg-[#FF4D8D] text-white shadow-sm'
+                    : 'text-[#1F1F24] dark:text-slate-200 hover:bg-[#F8FAFC] dark:hover:bg-slate-800 hover:text-[#FF4D8D]'
                 }`}
               >
-                <span className={active ? 'text-[#BAE6FD]' : 'text-[#62339A]'}>{tab.icon}</span>
+                <span className={active ? 'text-[#BAE6FD]' : 'text-[#FF4D8D]'}>{tab.icon}</span>
                 <span>{isRtl ? tab.labelAr : tab.labelEn}</span>
               </button>
             );

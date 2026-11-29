@@ -59,13 +59,13 @@ export const SplashScreenView: React.FC<SplashScreenViewProps> = ({
   return (
     <div
       dir="rtl"
-      className="fixed inset-0 z-50 flex justify-center bg-[linear-gradient(135deg,#240046,#4B148C,#1A052E)] text-white overflow-y-auto"
+      className="fixed inset-0 z-50 flex justify-center bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white overflow-y-auto"
     >
-      <div className="w-full max-w-[430px] min-h-dvh flex flex-col justify-between px-3.5 py-5 pt-safe pb-safe bg-[linear-gradient(180deg,#240046,#4B148C,#1A052E)] sm:border-x sm:border-[rgba(212,175,55,0.4)] sm:shadow-2xl">
+      <div className="w-full max-w-[430px] min-h-dvh flex flex-col justify-between px-3.5 py-5 pt-safe pb-safe bg-[linear-gradient(180deg,#1F1F24,#E63975,#1F1F24)] sm:border-x sm:border-[#ECECF2] sm:shadow-2xl">
         {/* Top Official Brand Header */}
         <div className="w-full flex items-center justify-between gap-2 pt-1">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-white p-1 border border-[rgba(212,175,55,0.55)] shadow-md shrink-0 overflow-hidden">
+            <div className="w-11 h-11 rounded-2xl bg-white p-1 border border-[#ECECF2] shadow-md shrink-0 overflow-hidden">
               <img
                 src={BASIT_OFFICIAL_LOGO_PNG}
                 alt="BASIT | باسط — الشعار الرسمي"
@@ -74,9 +74,9 @@ export const SplashScreenView: React.FC<SplashScreenViewProps> = ({
             </div>
             <div className="min-w-0">
               <div className="text-sm font-black text-white tracking-tight leading-snug">
-                BASIT <span className="text-[#FFE875]">|</span> باسط
+                BASIT <span className="text-[#FF4D8D]">|</span> باسط
               </div>
-              <div className="text-[11px] font-bold text-[#FFE875] leading-snug">
+              <div className="text-[11px] font-bold text-[#FF4D8D] leading-snug">
                 الشركة الوطنية اللوجستية
               </div>
             </div>
@@ -86,16 +86,16 @@ export const SplashScreenView: React.FC<SplashScreenViewProps> = ({
             type="button"
             onClick={handleToggleSound}
             aria-label={isMuted ? 'تفعيل صوت الفيديو' : 'كتم صوت الفيديو'}
-            className="min-h-[44px] min-w-[44px] px-2.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-[rgba(212,175,55,0.4)] text-white text-[11px] font-extrabold flex items-center justify-center gap-1 cursor-pointer shrink-0 transition-colors"
+            className="min-h-[44px] min-w-[44px] px-2.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-[#ECECF2] text-white text-[11px] font-extrabold flex items-center justify-center gap-1 cursor-pointer shrink-0 transition-colors"
           >
             {isMuted ? (
               <>
-                <VolumeX className="w-4 h-4 text-[#FFE875] shrink-0" />
+                <VolumeX className="w-4 h-4 text-[#FF4D8D] shrink-0" />
                 <span className="hidden xs:inline sm:inline">الصوت</span>
               </>
             ) : (
               <>
-                <Volume2 className="w-4 h-4 text-[#FFE875] shrink-0" />
+                <Volume2 className="w-4 h-4 text-[#FF4D8D] shrink-0" />
                 <span className="hidden xs:inline sm:inline">كتم</span>
               </>
             )}
@@ -104,7 +104,7 @@ export const SplashScreenView: React.FC<SplashScreenViewProps> = ({
 
         {/* Main 16:9 Official Welcome Video Container */}
         <div className="w-full my-auto py-4 flex flex-col items-center space-y-4">
-          <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-[rgba(212,175,55,0.5)] shadow-2xl">
+          <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-[#ECECF2] shadow-2xl">
             {!videoError ? (
               <video
                 ref={videoRef}
@@ -120,7 +120,7 @@ export const SplashScreenView: React.FC<SplashScreenViewProps> = ({
                 className="w-full h-full object-contain bg-black"
               />
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#240046] space-y-3">
+              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#1F1F24] space-y-3">
                 <div className="w-20 h-20 rounded-2xl bg-white p-1.5 shadow-lg">
                   <img
                     src={BASIT_OFFICIAL_LOGO_PNG}
@@ -128,7 +128,7 @@ export const SplashScreenView: React.FC<SplashScreenViewProps> = ({
                     className="w-full h-full object-contain"
                   />
                 </div>
-                <p className="text-sm font-bold text-[#FFFDF7]">
+                <p className="text-sm font-bold text-[#F9F9FB]">
                   أهلاً بكم في منصة BASIT | باسط — الشركة الوطنية اللوجستية
                 </p>
               </div>
@@ -139,11 +139,11 @@ export const SplashScreenView: React.FC<SplashScreenViewProps> = ({
           <div className="w-full space-y-1.5">
             <div className="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
               <div
-                className="h-full rounded-full bg-[linear-gradient(90deg,#D4AF37,#FFE875)] transition-all duration-150"
+                className="h-full rounded-full bg-[linear-gradient(90deg,#FFB3CE,#FFB3CE)] transition-all duration-150"
                 style={{ width: `${videoProgress}%` }}
               />
             </div>
-            <p className="text-center text-xs font-semibold text-[#FFFDF7]/90 leading-relaxed">
+            <p className="text-center text-xs font-semibold text-[#F9F9FB]/90 leading-relaxed">
               {isReplayMode
                 ? 'إعادة تشغيل الفيديو الترحيبي الرسمي لمنصة BASIT | باسط'
                 : 'اختر طريقة الدخول: تصفح كزائر أو تسجيل دخول الأعضاء والشركات'}
@@ -157,10 +157,10 @@ export const SplashScreenView: React.FC<SplashScreenViewProps> = ({
             type="button"
             id="basit-splash-skip-btn"
             onClick={onContinue}
-            className="w-full min-h-[48px] px-6 py-3 rounded-2xl bg-[linear-gradient(135deg,#FFE875,#FACC15,#D4AF37)] hover:brightness-105 active:scale-[0.98] text-[#240046] text-sm font-black flex items-center justify-center gap-2 shadow-lg border border-[rgba(212,175,55,0.8)] transition-all cursor-pointer"
+            className="w-full min-h-[48px] px-6 py-3 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] hover:brightness-105 active:scale-[0.98] text-[#1F1F24] text-sm font-black flex items-center justify-center gap-2 shadow-lg border border-[#ECECF2] transition-all cursor-pointer"
           >
             <span>{isReplayMode ? 'العودة إلى التطبيق' : 'دخول الزائر — تصفح المنصة'}</span>
-            <ArrowLeft className="w-4 h-4 text-[#240046]" strokeWidth={2.2} />
+            <ArrowLeft className="w-4 h-4 text-[#1F1F24]" strokeWidth={2.2} />
           </button>
 
           {!isReplayMode && onEnterAuthGate && (
@@ -168,7 +168,7 @@ export const SplashScreenView: React.FC<SplashScreenViewProps> = ({
               type="button"
               id="basit-splash-auth-btn"
               onClick={onEnterAuthGate}
-              className="w-full min-h-[46px] px-5 py-2.5 rounded-2xl bg-white/12 hover:bg-white/20 active:scale-[0.98] text-white text-xs font-black flex items-center justify-center gap-2 border border-[rgba(212,175,55,0.45)] transition-all cursor-pointer"
+              className="w-full min-h-[46px] px-5 py-2.5 rounded-2xl bg-white/12 hover:bg-white/20 active:scale-[0.98] text-white text-xs font-black flex items-center justify-center gap-2 border border-[#ECECF2] transition-all cursor-pointer"
             >
               <span>دخول الأعضاء والشركات / رمز التفعيل</span>
             </button>

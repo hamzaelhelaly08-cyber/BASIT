@@ -50,14 +50,14 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
   if (!user) {
     return (
       <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 text-center space-y-3 shadow-xs">
-        <Lock className="w-8 h-8 text-[#62339A] mx-auto" />
-        <h3 className="text-base font-black text-[#292333] dark:text-white">
+        <Lock className="w-8 h-8 text-[#FF4D8D] mx-auto" />
+        <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
           {isRtl ? 'بوابة مندوبي التوصيل BASIT | باسط' : 'BASIT Courier Portal'}
         </h3>
         <button
           type="button"
           onClick={onRequireSignIn}
-          className="px-5 py-2.5 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white text-xs font-black cursor-pointer"
+          className="px-5 py-2.5 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white text-xs font-black cursor-pointer"
         >
           {isRtl ? 'تسجيل الدخول بحساب Google' : 'Sign in with Google'}
         </button>
@@ -68,8 +68,8 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
   if (!myCourierProfile || !myCourierProfile.isApproved) {
     return (
       <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 text-center space-y-3 shadow-xs">
-        <Truck className="w-8 h-8 text-[#62339A] mx-auto" />
-        <h3 className="text-base font-black text-[#292333] dark:text-white">
+        <Truck className="w-8 h-8 text-[#FF4D8D] mx-auto" />
+        <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
           {isRtl ? 'بوابة مندوبي التوصيل (تتطلب اعتماد الحساب)' : 'Courier Portal (Requires Admin Approval)'}
         </h3>
         <p className="text-xs text-[#64748B] dark:text-slate-300 max-w-md mx-auto">
@@ -80,7 +80,7 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
         <button
           type="button"
           onClick={onGoToOnboarding}
-          className="px-5 py-2.5 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white text-xs font-black cursor-pointer"
+          className="px-5 py-2.5 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white text-xs font-black cursor-pointer"
         >
           {isRtl ? 'تقديم طلب الانضمام كمندوب' : 'Apply as Courier'}
         </button>
@@ -131,10 +131,10 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
       <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 space-y-4 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="text-xs font-extrabold text-[#62339A] dark:text-[#A34FE8]">
+            <span className="text-xs font-extrabold text-[#FF4D8D] dark:text-[#A34FE8]">
               {isRtl ? 'بوابة المندوب المعتمدة — BASIT | باسط' : 'Approved Courier Console — BASIT'}
             </span>
-            <h2 className="text-lg font-black text-[#292333] dark:text-white mt-0.5">
+            <h2 className="text-lg font-black text-[#1F1F24] dark:text-white mt-0.5">
               {myCourierProfile.fullName} — {myCourierProfile.zone}
             </h2>
           </div>
@@ -145,7 +145,7 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
               value={zoneInput}
               onChange={(e) => setZoneInput(e.target.value)}
               placeholder={myCourierProfile.zone}
-              className="px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-slate-950 border border-[#E2E8F0] dark:border-slate-700 text-xs w-36 text-[#292333] dark:text-white"
+              className="px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-slate-950 border border-[#E2E8F0] dark:border-slate-700 text-xs w-36 text-[#1F1F24] dark:text-white"
             />
             <button
               type="button"
@@ -153,7 +153,7 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
               className={`px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer ${
                 myCourierProfile.isOnline
                   ? 'bg-emerald-600 text-white'
-                  : 'bg-[#F8FAFC] dark:bg-slate-800 text-[#292333] dark:text-slate-200 border border-[#E2E8F0]'
+                  : 'bg-[#F8FAFC] dark:bg-slate-800 text-[#1F1F24] dark:text-slate-200 border border-[#E2E8F0]'
               }`}
             >
               <Power className="w-3.5 h-3.5" />
@@ -169,7 +169,7 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
           <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-[#E2E8F0] dark:border-slate-700">
             <div className="text-[#64748B] dark:text-slate-400 flex items-center gap-1">
-              <Wallet className="w-3.5 h-3.5 text-[#62339A]" />
+              <Wallet className="w-3.5 h-3.5 text-[#FF4D8D]" />
               <span>{isRtl ? 'محفظة مستحقات المندوب' : 'Courier Wallet'}</span>
             </div>
             <div className="text-lg font-black text-emerald-600 mt-1 tabular-nums">
@@ -179,10 +179,10 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
 
           <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-[#E2E8F0] dark:border-slate-700">
             <div className="text-[#64748B] dark:text-slate-400 flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#62339A]" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#FF4D8D]" />
               <span>{isRtl ? 'شحنات مكتملة' : 'Completed Trips'}</span>
             </div>
-            <div className="text-lg font-black text-[#292333] dark:text-white mt-1 tabular-nums">
+            <div className="text-lg font-black text-[#1F1F24] dark:text-white mt-1 tabular-nums">
               {myCourierProfile.completedDeliveries}
             </div>
           </div>
@@ -191,7 +191,7 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
             <div className="text-[#64748B] dark:text-slate-400">
               {isRtl ? 'المهام المسندة لي حالياً' : 'My Assigned Tasks'}
             </div>
-            <div className="text-lg font-black text-[#62339A] dark:text-[#A34FE8] mt-1 tabular-nums">
+            <div className="text-lg font-black text-[#FF4D8D] dark:text-[#A34FE8] mt-1 tabular-nums">
               {myAssignedDeliveries.length}
             </div>
           </div>
@@ -200,7 +200,7 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
 
       {/* Assigned Courier Task Queue */}
       <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 space-y-4 shadow-xs">
-        <h3 className="text-base font-black text-[#292333] dark:text-white">
+        <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
           {isRtl ? 'مهام التوصيل المخصصة لي فقط' : 'My Isolated Courier Task Queue'}
         </h3>
 
@@ -218,8 +218,8 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <span className="font-mono text-[10px] text-[#64748B]">{del.deliveryId}</span>
-                    <div className="text-sm font-black text-[#292333] dark:text-white flex items-center gap-1.5 mt-0.5">
-                      <MapPin className="w-4 h-4 text-[#62339A]" />
+                    <div className="text-sm font-black text-[#1F1F24] dark:text-white flex items-center gap-1.5 mt-0.5">
+                      <MapPin className="w-4 h-4 text-[#FF4D8D]" />
                       <span>
                         {del.pickupLocation} ← {del.dropoffLocation}
                       </span>
@@ -227,7 +227,7 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
                   </div>
                   <div className="text-end">
                     <div className="font-black text-emerald-600">{del.courierShareEGP} ج.م حصة المندوب</div>
-                    <span className="text-[11px] font-bold text-[#62339A] dark:text-[#A34FE8]">{del.status}</span>
+                    <span className="text-[11px] font-bold text-[#FF4D8D] dark:text-[#A34FE8]">{del.status}</span>
                   </div>
                 </div>
 
@@ -245,7 +245,7 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
                         type="button"
                         disabled={busyId === del.deliveryId}
                         onClick={() => handleAdvance(del, 'picked_up')}
-                        className="px-4 py-2 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white font-black flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-black flex items-center gap-1.5 cursor-pointer"
                       >
                         <PackageCheck className="w-4 h-4" />
                         <span>{isRtl ? 'تأكيد استلام الشحنة' : 'Mark Picked Up'}</span>

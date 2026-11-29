@@ -24,7 +24,7 @@ export const USER_ROLES: RoleProfile[] = [
     titleEn: 'Chief Operations Officer (Supreme Admin)',
     username: 'mostafa.shaaban',
     avatarText: 'MS',
-    badgeColor: 'bg-[#62339A] text-white',
+    badgeColor: 'bg-[#FF4D8D] text-white',
     descriptionAr: 'المسؤول الأعلى عن التطبيق - الصلاحيات الكاملة بنسبة 100% في الموافقة على تسجيل الحسابات، إنشاء وتفعيل وإيقاف المستخدمين، إدارة الصلاحيات، التحكم في فتح وإغلاق الوحدات، الحافظة الرسمية للمستندات، وإعدادات الأمان.',
     canManageUsers: true,
     canApproveContracts: true,
@@ -45,7 +45,7 @@ export const USER_ROLES: RoleProfile[] = [
     titleEn: 'Chief Financial Officer (Finance & Accounts)',
     username: 'abdelmegid.rakhawy',
     avatarText: 'AR',
-    badgeColor: 'bg-purple-600 text-white',
+    badgeColor: 'bg-[#FF4D8D] text-white',
     descriptionAr: 'حساب مستقل للاطلاع على الوحدات المالية المصرح بها، مراجعة التقارير المالية، متابعة الحسابات والفواتير والمدفوعات والمخزون، دون صلاحية تغيير إعدادات الأمان أو إدارة صلاحيات المدير الأعلى.',
     canManageUsers: false,
     canApproveContracts: false,
@@ -98,7 +98,7 @@ export const USER_ROLES: RoleProfile[] = [
     titleEn: 'Guest Public Portal',
     username: 'guest',
     avatarText: 'GST',
-    badgeColor: 'bg-[#62339A] text-white',
+    badgeColor: 'bg-[#FF4D8D] text-white',
     descriptionAr: 'دخول حر للزائرين دون حساب - استعراض المينيوهات، عروض الوجبات، طلب عرض سعر، طلب عينة TEST، واقتراح منيو مخصص دون الوصول للبيانات الخاصة.',
     canManageUsers: false,
     canApproveContracts: false,
@@ -1398,7 +1398,7 @@ export const SERRATED_COUPONS = [
     usedCount: 420,
     maxUses: 1000,
     siteRestriction: 'عملاء الوطنية اللوجستية المتعاقدون',
-    color: 'from-[#62339A] to-[#4A2378]'
+    color: 'from-[#FF4D8D] to-[#E63975]'
   },
   {
     id: 'cp-102',
@@ -1431,6 +1431,6 @@ export const SERRATED_COUPONS = [
     usedCount: 310,
     maxUses: 1500,
     siteRestriction: 'عملاء هابي ماركت — مدينة بدر',
-    color: 'from-purple-600 to-pink-600'
+    color: 'from-[#FF4D8D] to-pink-600'
   }
 ];

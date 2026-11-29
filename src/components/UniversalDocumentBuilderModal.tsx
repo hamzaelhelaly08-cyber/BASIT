@@ -380,7 +380,7 @@ export const UniversalDocumentBuilderModal: React.FC<
           <div className="flex items-center gap-3">
             <div
               className={`w-10 h-10 rounded-2xl ${
-                isLandscapeMenu ? 'bg-red-600' : 'bg-[#62339A]'
+                isLandscapeMenu ? 'bg-red-600' : 'bg-[#FF4D8D]'
               } text-white flex items-center justify-center shadow-md`}
             >
               <Receipt className="w-5 h-5" />
@@ -406,7 +406,7 @@ export const UniversalDocumentBuilderModal: React.FC<
                 onClick={() => setIsEditing((p) => !p)}
                 className={`px-3 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer ${
                   isEditing
-                    ? 'bg-amber-400 text-slate-950'
+                    ? 'bg-[#FF4D8D] text-white text-slate-950'
                     : 'bg-slate-800 text-white hover:bg-slate-700'
                 }`}
               >
@@ -444,7 +444,7 @@ export const UniversalDocumentBuilderModal: React.FC<
               className={`px-4 py-2 rounded-xl ${
                 isLandscapeMenu
                   ? 'bg-red-600 hover:bg-red-700'
-                  : 'bg-[#62339A] hover:bg-[#4A2378]'
+                  : 'bg-[#FF4D8D] hover:bg-[#E63975]'
               } text-white text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer`}
             >
               <Printer className="w-3.5 h-3.5" />
@@ -497,7 +497,7 @@ export const UniversalDocumentBuilderModal: React.FC<
                   docType === type
                     ? type === 'wide_habe_menu'
                       ? 'bg-red-600 text-white shadow-xs'
-                      : 'bg-[#62339A] text-white shadow-xs'
+                      : 'bg-[#FF4D8D] text-white shadow-xs'
                     : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
                 }`}
               >
@@ -510,7 +510,7 @@ export const UniversalDocumentBuilderModal: React.FC<
             <button
               type="button"
               onClick={handleAddItem}
-              className="px-3 py-1.5 rounded-xl bg-[#62339A]/15 text-[#62339A] font-extrabold flex items-center gap-1 cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-[#FF4D8D]/15 text-[#FF4D8D] font-extrabold flex items-center gap-1 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>إضافة بند للاختبار ({items.length})</span>
@@ -707,7 +707,7 @@ export const UniversalDocumentBuilderModal: React.FC<
                         <RealQrCode
                           value={`${wideMenuUrl}&install=1`}
                           size={130}
-                          darkColor="#292333"
+                          darkColor="#1F1F24"
                           lightColor="#ffffff"
                           downloadFilename="habe-install-app-qr.png"
                           downloadLabel="تحميل QR التطبيق"
@@ -969,12 +969,12 @@ export const UniversalDocumentBuilderModal: React.FC<
               >
                 <div className="space-y-5">
                   {/* Letterhead Header */}
-                  <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b-2 border-[#62339A] pb-4">
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b-2 border-[#FF4D8D] pb-4">
                     <div className="text-right">
-                      <h2 className="font-black text-lg sm:text-xl text-[#292333] leading-tight">
+                      <h2 className="font-black text-lg sm:text-xl text-[#1F1F24] leading-tight">
                         BASIT | باسط — الشركة الوطنية اللوجستية
                       </h2>
-                      <p className="text-xs font-bold text-[#62339A] mt-0.5">
+                      <p className="text-xs font-bold text-[#FF4D8D] mt-0.5">
                         {titles[docType].ar}
                       </p>
                       <div className="text-[11px] text-slate-600 space-y-0.5 mt-1 font-medium">
@@ -1018,7 +1018,7 @@ export const UniversalDocumentBuilderModal: React.FC<
                               className="font-mono font-black text-xs text-slate-900 bg-white px-2 py-1 rounded border w-full mt-0.5"
                             />
                           ) : (
-                            <span className="font-mono font-black text-sm text-[#62339A]">
+                            <span className="font-mono font-black text-sm text-[#FF4D8D]">
                               {docNumber}
                             </span>
                           )}
@@ -1294,7 +1294,7 @@ export const UniversalDocumentBuilderModal: React.FC<
                           )}
                           <div className="flex justify-between font-black text-sm text-slate-950 pt-2 border-t border-slate-300">
                             <span>الإجمالي المستحق:</span>
-                            <span className="text-[#62339A]">
+                            <span className="text-[#FF4D8D]">
                               {grandTotal.toLocaleString()} ج.م
                             </span>
                           </div>

@@ -97,7 +97,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
       {/* Top Multi-Tenant Switcher Ribbon */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#62339A] text-white flex items-center justify-center font-bold text-sm shadow-md shadow-[#62339A]/25">
+          <div className="w-10 h-10 rounded-xl bg-[#FF4D8D] text-white flex items-center justify-center font-bold text-sm shadow-md shadow-[#FF4D8D]/25">
             APP
           </div>
           <div>
@@ -112,8 +112,8 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
 
         {/* Client Selector Pills or Locked Tenant Badge */}
         {isLockedToTenant ? (
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#62339A]/10 border border-[#62339A]/35 text-[#FFC928] text-xs font-bold shadow-inner">
-            <Lock className="w-3.5 h-3.5 text-[#62339A] shrink-0" />
+          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FF4D8D]/10 border border-[#FF4D8D]/35 text-[#FF4D8D] text-xs font-bold shadow-inner">
+            <Lock className="w-3.5 h-3.5 text-[#FF4D8D] shrink-0" />
             <span>{isRtl ? `بوابة مستقلة مشفرة: ${selectedTenant.nameAr}` : `Encrypted Tenant Space: ${selectedTenant.nameEn}`}</span>
           </div>
         ) : (
@@ -126,7 +126,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
                   onClick={() => setActiveTenantId(t.id)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                     isSelected
-                      ? 'bg-[#62339A] text-white shadow-md shadow-[#62339A]/25 ring-2 ring-[#62339A]/30'
+                      ? 'bg-[#FF4D8D] text-white shadow-md shadow-[#FF4D8D]/25 ring-2 ring-[#FF4D8D]/30'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                   }`}
                 >
@@ -147,13 +147,13 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center text-[#FFC928] font-black text-xl shadow-inner">
+              <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center text-[#FF4D8D] font-black text-xl shadow-inner">
                 {selectedTenant.code.split('-')[0]}
               </div>
 
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-[#62339A]/20 text-[#FFC928] border border-[#62339A]/35 font-bold">
+                  <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-[#FF4D8D]/20 text-[#FF4D8D] border border-[#FF4D8D]/35 font-bold">
                     {selectedTenant.code}
                   </span>
                   <span className="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-semibold">
@@ -185,10 +185,10 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
               <div className="h-7 w-px bg-white/20" />
 
               <div>
-                <div className="text-[10px] text-amber-300">
+                <div className="text-[10px] text-[#FF4D8D]">
                   {isRtl ? 'خصم العقد السنوي' : 'Contract Perk'}
                 </div>
-                <div className="text-sm font-black text-[#FFC928]">
+                <div className="text-sm font-black text-[#FF4D8D]">
                   {selectedTenant.contractDiscountRate}% خصم معتمد
                 </div>
               </div>
@@ -203,7 +203,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
             onClick={() => setActiveTab('services')}
             className={`py-3 px-3 border-b-2 transition-all whitespace-nowrap flex items-center gap-1.5 ${
               activeTab === 'services'
-                ? 'border-[#62339A] text-[#62339A] dark:text-[#FFC928]'
+                ? 'border-[#FF4D8D] text-[#FF4D8D] dark:text-[#FF4D8D]'
                 : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
@@ -215,7 +215,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
             onClick={() => setActiveTab('orders')}
             className={`py-3 px-3 border-b-2 transition-all whitespace-nowrap flex items-center gap-1.5 ${
               activeTab === 'orders'
-                ? 'border-[#62339A] text-[#62339A] dark:text-[#FFC928]'
+                ? 'border-[#FF4D8D] text-[#FF4D8D] dark:text-[#FF4D8D]'
                 : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
@@ -228,7 +228,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
               onClick={() => setActiveTab('staff')}
               className={`py-3 px-3 border-b-2 transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'staff'
-                  ? 'border-[#62339A] text-[#62339A] dark:text-[#FFC928]'
+                  ? 'border-[#FF4D8D] text-[#FF4D8D] dark:text-[#FF4D8D]'
                   : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
               }`}
             >
@@ -241,7 +241,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
             onClick={() => setActiveTab('complaints')}
             className={`py-3 px-3 border-b-2 transition-all whitespace-nowrap flex items-center gap-1.5 ${
               activeTab === 'complaints'
-                ? 'border-[#62339A] text-[#62339A] dark:text-[#FFC928]'
+                ? 'border-[#FF4D8D] text-[#FF4D8D] dark:text-[#FF4D8D]'
                 : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
@@ -284,7 +284,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
                       أسعار بيع التجزئة المعتمدة وعروض التوريد للكنتين والماركت
                     </p>
                   </div>
-                  <span className="text-xs bg-[#F7F5FA] dark:bg-[#2A2040] text-[#62339A] font-bold px-2.5 py-1 rounded-xl">
+                  <span className="text-xs bg-[#F9F9FB] dark:bg-[#2A2040] text-[#FF4D8D] font-bold px-2.5 py-1 rounded-xl">
                     142 صنف متاح
                   </span>
                 </div>
@@ -307,10 +307,10 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
                         <h5 className="text-xs font-bold text-slate-900 dark:text-white mt-1">{item.name}</h5>
                       </div>
                       <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800 text-xs">
-                        <span className="font-extrabold text-[#62339A] dark:text-[#FFC928]">{item.price}</span>
+                        <span className="font-extrabold text-[#FF4D8D] dark:text-[#FF4D8D]">{item.price}</span>
                         <button
                           onClick={() => handlePlaceOrder(item.name)}
-                          className="px-2.5 py-1 rounded-lg bg-[#62339A] hover:bg-[#4A2378] text-white font-semibold text-[11px] transition-colors"
+                          className="px-2.5 py-1 rounded-lg bg-[#FF4D8D] hover:bg-[#E63975] text-white font-semibold text-[11px] transition-colors"
                         >
                           طلب الصنف
                         </button>
@@ -341,7 +341,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
                     <div key={idx} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/30 space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-black text-slate-900 dark:text-white">{tier}</span>
-                        <span className="text-[10px] text-[#62339A] font-bold bg-[#F7F5FA] dark:bg-[#2A2040] px-2 py-0.5 rounded">
+                        <span className="text-[10px] text-[#FF4D8D] font-bold bg-[#F9F9FB] dark:bg-[#2A2040] px-2 py-0.5 rounded">
                           معتمد بالعقد
                         </span>
                       </div>
@@ -352,7 +352,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
                         <span className="text-slate-400 text-[11px]">مطبخ التجهيز: هنجر استيشن ومول العين</span>
                         <button
                           onClick={() => handlePlaceOrder(tier)}
-                          className="px-3 py-1 rounded-lg bg-[#62339A] hover:bg-[#4A2378] text-white font-semibold text-xs shadow-xs"
+                          className="px-3 py-1 rounded-lg bg-[#FF4D8D] hover:bg-[#E63975] text-white font-semibold text-xs shadow-xs"
                         >
                           طلب حصة إضافية
                         </button>
@@ -382,7 +382,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
                 <div>
                   <div className="font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                     <span>{del.batch}</span>
-                    <span className="font-mono text-[10px] text-[#62339A] font-bold">{del.id}</span>
+                    <span className="font-mono text-[10px] text-[#FF4D8D] font-bold">{del.id}</span>
                   </div>
                   <div className="text-slate-500 text-[11px] mt-0.5">
                     موعد التسليم: {del.time} · حرارة التوريد: {del.temp} · إشراف: {del.chef}
@@ -438,7 +438,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenSupport}
-                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#F7F5FA] dark:hover:bg-slate-700 text-[#62339A] font-bold text-xs border border-slate-200 dark:border-slate-700 cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#F9F9FB] dark:hover:bg-slate-700 text-[#FF4D8D] font-bold text-xs border border-slate-200 dark:border-slate-700 cursor-pointer"
               >
                 فتح طلب مساندة / عرض تشغيل مباشر
               </button>
@@ -485,7 +485,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
 
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white font-bold transition-all shadow-md flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-bold transition-all shadow-md flex items-center gap-1.5"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>إرسال التذكرة للإدارة</span>

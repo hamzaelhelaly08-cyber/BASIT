@@ -56,7 +56,7 @@ export const FleetControlIcons: React.FC<FleetControlIconsProps> = ({
     >
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h2 className="text-base sm:text-lg font-black text-[#292333] dark:text-[#F7F5FA]">
+          <h2 className="text-base sm:text-lg font-black text-[#1F1F24] dark:text-[#F9F9FB]">
             {isRtl ? 'منظومة إدارة الأسطول والتحكم التشغيلي' : 'Fleet & Operational Control'}
           </h2>
           <p className="text-xs font-medium text-[#5E5570] dark:text-[#C8BBE0]">
@@ -75,18 +75,18 @@ export const FleetControlIcons: React.FC<FleetControlIconsProps> = ({
               key={item.id}
               type="button"
               onClick={() => onNavigateSection?.(item.targetSection)}
-              className="group text-start rounded-[22px] bg-white dark:bg-[#1F172F] border border-[#62339A]/15 dark:border-[#A34FE8]/25 p-5 shadow-[0_8px_22px_-14px_rgba(98,51,154,0.18)] hover:border-[#62339A]/45 dark:hover:border-[#FFC928]/60 transition-all cursor-pointer flex flex-col justify-between gap-4"
+              className="group text-start rounded-[22px] bg-white dark:bg-[#1F172F] border border-[#FF4D8D]/15 dark:border-[#A34FE8]/25 p-5 shadow-[0_8px_22px_-14px_rgba(98,51,154,0.18)] hover:border-[#FF4D8D]/45 dark:hover:border-[#FF4D8D]/60 transition-all cursor-pointer flex flex-col justify-between gap-4"
             >
               <div className="flex items-center justify-between gap-3">
                 <Icon
-                  className="w-9 h-9 text-[#62339A] dark:text-[#A34FE8] shrink-0 transition-transform duration-200 group-hover:scale-105"
+                  className="w-9 h-9 text-[#FF4D8D] dark:text-[#A34FE8] shrink-0 transition-transform duration-200 group-hover:scale-105"
                   strokeWidth={1.85}
                 />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FFC928] shrink-0" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FF4D8D] shrink-0" />
               </div>
 
               <div className="space-y-1.5">
-                <h3 className="text-sm font-black text-[#292333] dark:text-[#F7F5FA] group-hover:text-[#62339A] dark:group-hover:text-[#FFC928] transition-colors">
+                <h3 className="text-sm font-black text-[#1F1F24] dark:text-[#F9F9FB] group-hover:text-[#FF4D8D] dark:group-hover:text-[#FF4D8D] transition-colors">
                   {isRtl ? item.titleAr : item.titleEn}
                 </h3>
                 <p className="text-xs font-medium text-[#5E5570] dark:text-[#C8BBE0] leading-relaxed">
@@ -94,7 +94,7 @@ export const FleetControlIcons: React.FC<FleetControlIconsProps> = ({
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-[#62339A]/10 dark:border-[#A34FE8]/15 flex items-center justify-between text-xs font-black text-[#62339A] dark:text-[#FFC928]">
+              <div className="pt-2 border-t border-[#FF4D8D]/10 dark:border-[#A34FE8]/15 flex items-center justify-between text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
                 <span>{isRtl ? item.actionAr : item.actionEn}</span>
                 <span aria-hidden="true">{isRtl ? '←' : '→'}</span>
               </div>

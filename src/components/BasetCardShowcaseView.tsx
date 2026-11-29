@@ -64,7 +64,7 @@ function VerifiedCardQrImg({ payload }: { payload: string }) {
       width: 192,
       margin: 1,
       color: {
-        dark: '#2A0548',
+        dark: '#1F1F24',
         light: '#FFFFFF',
       },
     })
@@ -81,8 +81,8 @@ function VerifiedCardQrImg({ payload }: { payload: string }) {
 
   if (!qrDataUrl) {
     return (
-      <div className="w-24 h-24 rounded-xl bg-white p-2 flex items-center justify-center border border-[#4C1D95]/15">
-        <QrCode className="w-8 h-8 text-[#4C1D95]" />
+      <div className="w-24 h-24 rounded-xl bg-white p-2 flex items-center justify-center border border-[#ECECF2]">
+        <QrCode className="w-8 h-8 text-[#FF4D8D]" />
       </div>
     );
   }
@@ -91,7 +91,7 @@ function VerifiedCardQrImg({ payload }: { payload: string }) {
     <img
       src={qrDataUrl}
       alt="BASIT Card Activation QR"
-      className="w-24 h-24 rounded-xl bg-white p-1.5 shadow-inner shrink-0 object-contain border border-[#4C1D95]/15"
+      className="w-24 h-24 rounded-xl bg-white p-1.5 shadow-inner shrink-0 object-contain border border-[#ECECF2]"
     />
   );
 }
@@ -148,8 +148,8 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
       onToast(
         resp.messageAr ||
           (isRtl
-            ? 'تم تفعيل كارت باسط العائلي بنجاح — خصم 10% نشط الآن.'
-            : 'BASET Family Benefits Card activated — 10% discount unlocked.')
+            ? 'تم تفعيل كارت باسط بنجاح — خصم 10% نشط الآن.'
+            : 'BASIT Benefits Card activated — 10% discount unlocked.')
       );
     } catch (err) {
       onToast(
@@ -191,26 +191,26 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
         onBackHome={onBackHome}
       />
 
-      {/* Interactive 3D BASET Family Benefits Card Stage */}
-      <section className="relative overflow-hidden rounded-[26px] bg-[linear-gradient(135deg,#240046,#4B148C,#1A052E)] text-[#FFFFFF] border border-[rgba(212,175,55,0.5)] shadow-[0_24px_56px_-16px_rgba(36,0,70,0.78)] p-4 space-y-4">
+      {/* Interactive 3D BASIT Benefits Card Stage */}
+      <section className="relative overflow-hidden rounded-[26px] bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#FFFFFF] border border-[#FF4D8D] shadow-[0_20px_48px_-12px_rgba(255,77,141,0.45)] p-4 space-y-4">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-12 -end-12 w-48 h-48 rounded-full bg-[#FFE875]/20 blur-3xl"
+          className="pointer-events-none absolute -top-12 -end-12 w-48 h-48 rounded-full bg-white/20 blur-3xl"
         />
 
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-[rgba(212,175,55,0.45)] text-[#FFE875] text-[10px] font-black">
-            <Sparkles className="w-3.5 h-3.5 text-[#FFE875]" />
-            <span>{isRtl ? 'برنامج مزايا كارت باسط العائلي' : 'BASET Family Benefits Program'}</span>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 border border-white/25 text-white text-[10px] font-black">
+            <Sparkles className="w-3.5 h-3.5 text-white" />
+            <span>{isRtl ? 'برنامج مزايا كارت باسط' : 'BASIT Benefits Program'}</span>
           </span>
           <span
             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black ${
               cardActivated
-                ? 'bg-[linear-gradient(135deg,#FFE875,#FACC15,#D4AF37)] text-[#240046]'
-                : 'bg-[#1A052E] text-[#FFE875] border border-[rgba(212,175,55,0.5)]'
+                ? 'bg-white text-[#E63975]'
+                : 'bg-black/20 text-white border border-white/25'
             }`}
           >
-            {cardActivated ? <ShieldCheck className="w-3.5 h-3.5 text-[#240046]" /> : <Lock className="w-3.5 h-3.5 text-[#FFE875]" />}
+            {cardActivated ? <ShieldCheck className="w-3.5 h-3.5 text-[#E63975]" /> : <Lock className="w-3.5 h-3.5 text-white" />}
             <span>
               {cardActivated
                 ? isRtl ? 'حالة الكارت: مفعّل ونشط' : 'Status: Active'
@@ -223,7 +223,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
         <div
           onPointerMove={handleCardPointerMove}
           onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
-          className="relative rounded-3xl bg-[#1A052E] border border-[rgba(212,175,55,0.45)] p-3 flex flex-col items-center justify-center overflow-hidden space-y-3"
+          className="relative rounded-3xl bg-white/10 backdrop-blur-md border border-white/30 p-3 flex flex-col items-center justify-center overflow-hidden space-y-3"
           style={{ perspective: '900px' }}
         >
           <div
@@ -234,43 +234,43 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
           >
             <img
               src={BASIT_OFFICIAL_CARD_ASSET}
-              alt="كارت BASIT الرسمي المعتمد — الوجه الأمامي والخلفي"
+              alt="كارت BASIT باسط الرسمي المعتمد — الوجه الأمامي والخلفي"
               className="w-full max-w-[400px] h-auto rounded-2xl object-contain shadow-2xl"
             />
           </div>
 
           <div className="w-full grid grid-cols-1 gap-2 text-[11px]">
-            <div className="rounded-xl bg-white/8 border border-[rgba(212,175,55,0.25)] px-3 py-2">
-              <div className="font-black text-[#FFE875]">
+            <div className="rounded-xl bg-white/15 border border-white/20 px-3 py-2">
+              <div className="font-black text-white">
                 {isRtl ? 'الوجه الأمامي (Front)' : 'Card Front'}
               </div>
-              <div className="text-[#FFFDF7]/90">
+              <div className="text-white/90">
                 {isRtl
-                  ? 'الشركة الوطنية اللوجستية | BASIT CARD · الاسم، رقم العضوية، الشركة، وحالة ACTIVE'
-                  : 'Al Watania Logistics | BASIT CARD · Member Name, ID, Company & ACTIVE status'}
+                  ? 'BASIT باسط · كارت تفعيل | هدايا ومفاجآت · نقاط ومكافآت · خصم 10% · مصايف ورحلات'
+                  : 'BASIT Activation Card · Gifts, Points, 10% Discount & Travel Benefits'}
               </div>
             </div>
-            <div className="rounded-xl bg-white/8 border border-[rgba(212,175,55,0.25)] px-3 py-2">
-              <div className="font-black text-[#FFE875]">
+            <div className="rounded-xl bg-white/15 border border-white/20 px-3 py-2">
+              <div className="font-black text-white">
                 {isRtl ? 'الوجه الخلفي (Back)' : 'Card Back'}
               </div>
-              <div className="text-[#FFFDF7]/90">
+              <div className="text-white/90">
                 {isRtl
-                  ? 'MORE BENEFITS. MORE SAVINGS · العروض الحصرية والموسمية والكاش باك · BASIT.SA'
-                  : 'MORE BENEFITS. MORE SAVINGS · Exclusive, Seasonal & Cashback · BASIT.SA'}
+                  ? 'طريقة التفعيل: امسح رمز QR أو ادخل على تطبيق باسط واستمتع بمزاياك الحصرية'
+                  : 'How to Activate: Scan QR Code or Open BASIT App and unlock your exclusive perks'}
               </div>
             </div>
           </div>
 
           {/* Linked Live Membership Summary Bar */}
-          <div className="w-full rounded-xl bg-white/10 border border-[rgba(212,175,55,0.4)] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="w-full rounded-xl bg-white/20 border border-white/25 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span className="text-[#FFFDF7]">
-                <strong className="text-[#FFE875]">{isRtl ? 'العضو:' : 'Member:'}</strong>{' '}
+              <span className="text-white">
+                <strong className="text-white/90">{isRtl ? 'العضو:' : 'Member:'}</strong>{' '}
                 {cardActivated && card ? card.holderName : isRtl ? 'غير مرتبط بعد' : 'Not linked yet'}
               </span>
-              <span className="text-[#FFFDF7]">
-                <strong className="text-[#FFE875]">{isRtl ? 'رقم العضوية:' : 'ID:'}</strong>{' '}
+              <span className="text-white">
+                <strong className="text-white/90">{isRtl ? 'رقم العضوية:' : 'ID:'}</strong>{' '}
                 <span className="font-mono" dir="ltr">
                   {cardActivated && card ? card.cardNumber : '---'}
                 </span>
@@ -279,8 +279,8 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
             <span
               className={`px-2.5 py-0.5 rounded-full text-[10px] font-black ${
                 cardActivated && card?.status === 'active'
-                  ? 'bg-[#FFE875] text-[#240046]'
-                  : 'bg-white/15 text-[#FFFFFF]'
+                  ? 'bg-white text-[#E63975]'
+                  : 'bg-white/20 text-white'
               }`}
             >
               {cardActivated && card?.status === 'active'
@@ -293,35 +293,35 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
 
       {/* Real Server-Backed Activation OR Active Credential Panel */}
       {cardActivated && card ? (
-        <section className="rounded-[24px] bg-[rgba(255,255,255,0.95)] dark:bg-[#240046]/85 text-[#240046] dark:text-[#FFFDF7] border border-[rgba(212,175,55,0.4)] p-4 shadow-sm space-y-4">
+        <section className="rounded-[24px] bg-[#FFFFFF] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] border border-[#ECECF2] p-4 shadow-sm space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <div className="w-11 h-11 rounded-xl bg-[linear-gradient(135deg,#FFE875,#FACC15,#D4AF37)] text-[#240046] flex items-center justify-center shrink-0">
-                <BadgeCheck className="w-5 h-5" />
+              <div className="w-11 h-11 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white flex items-center justify-center shrink-0">
+                <BadgeCheck className="w-5 h-5 text-white" />
               </div>
               <div>
-                <h2 className="text-base font-black text-[#240046] dark:text-[#FFFDF7]">
-                  {isRtl ? 'كارت باسط العائلي مفعّل الآن' : 'BASET Family Card Activated'}
+                <h2 className="text-base font-black text-[#1F1F24] dark:text-[#F9F9FB]">
+                  {isRtl ? 'كارت باسط مفعّل الآن' : 'BASIT Card Activated'}
                 </h2>
-                <p className="text-[11px] font-bold text-[#5A189A] dark:text-[#FFE875]">
+                <p className="text-[11px] font-bold text-[#FF4D8D]">
                   {isRtl ? 'خصم 10% متاح فوراً على جميع العروض' : '10% instant savings unlocked'}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.35)] p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-2xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-1.5 min-w-0 flex-1">
-              <div className="text-[10px] font-bold text-[#3B123F] dark:text-[#FFE875]">
+              <div className="text-[10px] font-bold text-[#6E6E77] dark:text-[#F9F9FB]/80">
                 {isRtl ? 'رقم الكارت التسلسلي المعتمد' : 'Verified Card Serial'}
               </div>
-              <div className="font-mono text-sm font-black text-[#5A189A] dark:text-[#FFE875] tracking-wider" dir="ltr">
+              <div className="font-mono text-sm font-black text-[#FF4D8D] tracking-wider" dir="ltr">
                 {card.cardNumber}
               </div>
-              <div className="text-xs font-extrabold text-[#240046] dark:text-[#FFFFFF] leading-snug">
+              <div className="text-xs font-extrabold text-[#1F1F24] dark:text-[#FFFFFF] leading-snug">
                 {card.holderName}
               </div>
-              <div className="text-[11px] font-semibold text-[#3B123F] dark:text-[#FFFDF7]/85 leading-snug">
+              <div className="text-[11px] font-semibold text-[#6E6E77] dark:text-[#F9F9FB]/85 leading-snug">
                 {card.entityName}
                 {card.employeeCode ? ` · #${card.employeeCode}` : ''}
               </div>
@@ -331,23 +331,23 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
                   void navigator.clipboard?.writeText(card.cardNumber);
                   onToast(isRtl ? 'تم نسخ رقم الكارت.' : 'Card serial copied.');
                 }}
-                className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FFFFFF] dark:bg-[#240046] hover:bg-[#FFFDF7] border border-[rgba(212,175,55,0.4)] text-[11px] font-black text-[#5A189A] dark:text-[#FFE875] inline-flex items-center gap-1.5 cursor-pointer mt-1"
+                className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] hover:bg-[#F9F9FB] border border-[#ECECF2] text-[11px] font-black text-[#FF4D8D] inline-flex items-center gap-1.5 cursor-pointer mt-1"
               >
-                <Copy className="w-4 h-4 text-[#D4AF37]" />
+                <Copy className="w-4 h-4 text-[#FF4D8D]" />
                 <span>{isRtl ? 'نسخ رقم الكارت' : 'Copy Serial'}</span>
               </button>
             </div>
 
             <div className="flex flex-col items-center gap-1">
               <VerifiedCardQrImg payload={card.qrPayload} />
-              <span className="text-[9px] font-black text-[#5A189A] dark:text-[#FFE875] flex items-center gap-1 text-center">
-                <QrCode className="w-3 h-3 shrink-0" />
+              <span className="text-[9px] font-black text-[#6E6E77] flex items-center gap-1 text-center">
+                <QrCode className="w-3 h-3 shrink-0 text-[#FF4D8D]" />
                 <span>{isRtl ? 'رمز الجلسة المسجلة' : 'Session Issued QR'}</span>
               </span>
             </div>
           </div>
 
-          <p className="text-[11px] font-semibold text-[#3B123F] dark:text-[#FFFDF7]/85 bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.3)] rounded-xl px-3 py-2">
+          <p className="text-[11px] font-semibold text-[#6E6E77] dark:text-[#F9F9FB]/85 bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] rounded-xl px-3 py-2">
             {isRtl
               ? 'التحقق الفعلي: رمز QR المعروض معتمد ومرتبط بصلاحية العضوية الصادرة من المالك لدى جميع الشركاء.'
               : 'Verified QR: linked directly to Owner-authorized membership across all partners.'}
@@ -357,17 +357,17 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigateTab('baset_food_benefits')}
-              className="min-h-[48px] px-3 rounded-xl bg-[linear-gradient(135deg,#FFE875,#FACC15,#D4AF37)] text-[#240046] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+              className="min-h-[48px] px-3 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
             >
-              <UtensilsCrossed className="w-4 h-4 text-[#240046] shrink-0" />
-              <span>{isRtl ? 'عروض الطعام (4)' : 'Food Offers (4)'}</span>
+              <UtensilsCrossed className="w-4 h-4 text-white shrink-0" />
+              <span>{isRtl ? 'عروض الوجبات (4)' : 'Food Offers (4)'}</span>
             </button>
             <button
               type="button"
               onClick={() => onNavigateTab('baset_family_entertainment')}
-              className="min-h-[48px] px-3 rounded-xl bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-[#FFFFFF] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-xs border border-[rgba(212,175,55,0.4)]"
+              className="min-h-[48px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] text-[#1F1F24] dark:text-[#F9F9FB] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
             >
-              <Gift className="w-4 h-4 text-[#FFE875] shrink-0" />
+              <Gift className="w-4 h-4 text-[#FF4D8D] shrink-0" />
               <span>{isRtl ? 'ترفيه العائلة (8)' : 'Family Fun (8)'}</span>
             </button>
           </div>
@@ -376,19 +376,19 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
             type="button"
             disabled={submitting}
             onClick={() => void handleDeactivate()}
-            className="w-full min-h-[44px] rounded-xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.35)] hover:bg-rose-50 text-[11px] font-bold text-[#3B123F] dark:text-[#FFFDF7] cursor-pointer"
+            className="w-full min-h-[44px] rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] hover:bg-rose-50 hover:border-rose-200 text-[11px] font-bold text-[#6E6E77] dark:text-[#F9F9FB] cursor-pointer"
           >
             {isRtl ? 'إلغاء ربط وتفعيل الكارت على هذا الجهاز' : 'Deactivate Card on This Session'}
           </button>
         </section>
       ) : (
-        <section className="rounded-[24px] bg-[rgba(255,255,255,0.95)] dark:bg-[#240046]/85 text-[#240046] dark:text-[#FFFDF7] border border-[rgba(212,175,55,0.4)] p-4 shadow-sm">
+        <section className="rounded-[24px] bg-[#FFFFFF] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] border border-[#ECECF2] p-4 shadow-sm">
           <form onSubmit={handleActivateSubmit} className="space-y-3.5">
             <div className="space-y-1">
-              <h2 className="text-base font-black text-[#5A189A] dark:text-[#FFE875]">
-                {isRtl ? 'تفعيل كارت باسط العائلي بصلاحية المالك' : 'Owner-Authorized Card Activation'}
+              <h2 className="text-base font-black text-[#FF4D8D]">
+                {isRtl ? 'تفعيل كارت باسط بصلاحية المالك' : 'Owner-Authorized Card Activation'}
               </h2>
-              <p className="text-xs text-[#3B123F] dark:text-[#FFFDF7]/85 leading-relaxed">
+              <p className="text-xs text-[#6E6E77] dark:text-[#F9F9FB]/85 leading-relaxed">
                 {isOwnerAdmin
                   ? isRtl
                     ? 'أنت مسجّل بصلاحية المالك — يمكنك التفعيل مباشرة أو إصدار رموز تفعيل للمستفيدين من لوحة المالك.'
@@ -401,11 +401,11 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
 
             <div className="space-y-2.5 text-xs">
               <div>
-                <label className="block font-bold text-[#240046] dark:text-[#FFFDF7] mb-1">
+                <label className="block font-bold text-[#1F1F24] dark:text-[#F9F9FB] mb-1">
                   {isRtl ? 'الاسم الكامل لصاحب الكارت *' : 'Card Holder Full Name *'}
                 </label>
                 <div className="relative">
-                  <UserRound className="w-4 h-4 text-[#5A189A] dark:text-[#FFE875] absolute top-3.5 start-3 pointer-events-none" />
+                  <UserRound className="w-4 h-4 text-[#FF4D8D] absolute top-3.5 start-3 pointer-events-none" />
                   <input
                     type="text"
                     required
@@ -413,17 +413,17 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
                     value={holderName}
                     onChange={(e) => setHolderName(e.target.value)}
                     placeholder={isRtl ? 'الاسم ثلاثي كما بالبطاقة' : 'Full Name'}
-                    className="min-h-[44px] w-full ps-9 pe-3 rounded-xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.45)] text-[#240046] dark:text-[#FFFFFF] focus:outline-none focus:border-[#5A189A]"
+                    className="min-h-[44px] w-full ps-9 pe-3 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] text-[#1F1F24] dark:text-[#FFFFFF] focus:outline-none focus:border-[#FF4D8D]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold text-[#240046] dark:text-[#FFFDF7] mb-1">
+                <label className="block font-bold text-[#1F1F24] dark:text-[#F9F9FB] mb-1">
                   {isRtl ? 'رقم الموبايل *' : 'Mobile Number *'}
                 </label>
                 <div className="relative">
-                  <Phone className="w-4 h-4 text-[#5A189A] dark:text-[#FFE875] absolute top-3.5 start-3 pointer-events-none" />
+                  <Phone className="w-4 h-4 text-[#FF4D8D] absolute top-3.5 start-3 pointer-events-none" />
                   <input
                     type="tel"
                     required
@@ -432,59 +432,57 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="010XXXXXXXX"
                     dir="ltr"
-                    className="min-h-[44px] w-full ps-9 pe-3 rounded-xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.45)] text-[#240046] dark:text-[#FFFFFF] focus:outline-none focus:border-[#5A189A]"
+                    className="min-h-[44px] w-full ps-9 pe-3 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] text-[#1F1F24] dark:text-[#FFFFFF] focus:outline-none focus:border-[#FF4D8D]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold text-[#240046] dark:text-[#FFFDF7] mb-1">
+                <label className="block font-bold text-[#1F1F24] dark:text-[#F9F9FB] mb-1">
                   {isRtl ? 'جهة العمل / الشركة المتعاقدة (أو عضوية عائلية)' : 'Employer / Contracted Entity (or Family)'}
                 </label>
                 <div className="relative">
-                  <Building2 className="w-4 h-4 text-[#5A189A] dark:text-[#FFE875] absolute top-3.5 start-3 pointer-events-none" />
+                  <Building2 className="w-4 h-4 text-[#FF4D8D] absolute top-3.5 start-3 pointer-events-none" />
                   <input
                     type="text"
                     value={entityName}
                     onChange={(e) => setEntityName(e.target.value)}
                     placeholder={isRtl ? 'مثال: السويدي إليكتريك / XD EGEMAC / Ha-Be / عائلي' : 'e.g. El Sewedy / Ha-Be / Family Member'}
-                    className="min-h-[44px] w-full ps-9 pe-3 rounded-xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.45)] text-[#240046] dark:text-[#FFFFFF] focus:outline-none focus:border-[#5A189A]"
+                    className="min-h-[44px] w-full ps-9 pe-3 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] text-[#1F1F24] dark:text-[#FFFFFF] focus:outline-none focus:border-[#FF4D8D]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold text-[#240046] dark:text-[#FFFDF7] mb-1">
-                  {isOwnerAdmin
-                    ? isRtl
-                      ? 'كود الموظف / رمز التفعيل (اختياري للمالك)'
-                      : 'Employee / Activation Code (Optional for Owner)'
-                    : isRtl
-                      ? 'رمز التفعيل الصادر من المالك *'
-                      : 'Owner Activation Code *'}
+                <label className="block font-bold text-[#1F1F24] dark:text-[#F9F9FB] mb-1">
+                  {isRtl ? 'رمز التفعيل المعتمد (من المالك) *' : 'Owner-Issued Activation Code *'}
                 </label>
                 <input
                   type="text"
-                  required={!isOwnerAdmin}
-                  dir="ltr"
+                  required
                   value={employeeCode}
                   onChange={(e) => setEmployeeCode(e.target.value.toUpperCase())}
-                  placeholder={isRtl ? 'مثال: BST-XXXX-XXXX' : 'e.g. BST-XXXX-XXXX'}
-                  className="min-h-[44px] w-full px-3 rounded-xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.45)] font-mono font-bold text-[#240046] dark:text-[#FFFFFF] focus:outline-none focus:border-[#5A189A]"
+                  placeholder={
+                    isOwnerAdmin
+                      ? 'DIRECT-VIP أو كود العميل'
+                      : 'مثال: BASIT-VIP-XXXX أو كود الشركة'
+                  }
+                  dir="ltr"
+                  className="min-h-[44px] w-full px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] font-mono font-bold text-[#1F1F24] dark:text-[#FFFFFF] focus:outline-none focus:border-[#FF4D8D]"
                 />
               </div>
 
-              <label className="flex items-start gap-2 pt-1 cursor-pointer min-h-[44px]">
+              <label className="flex items-start gap-2 cursor-pointer pt-1">
                 <input
                   type="checkbox"
                   checked={acceptedTerms}
                   onChange={(e) => setAcceptedTerms(e.target.checked)}
-                  className="mt-1 accent-[#5A189A] w-4 h-4"
+                  className="mt-1 accent-[#FF4D8D] w-4 h-4"
                 />
-                <span className="text-[11px] text-[#3B123F] dark:text-[#FFFDF7]/85 leading-relaxed">
+                <span className="text-[11px] text-[#6E6E77] dark:text-[#F9F9FB]/85 leading-relaxed">
                   {isRtl
-                    ? 'أوافق على شروط استخدام برنامج مزايا كارت باسط العائلي والتحقق من الصلاحية لدى الشركاء.'
-                    : 'I agree to BASET Family Benefits Program terms and partner QR verification.'}
+                    ? 'أقر بصحة البيانات ومطابقتها للشروط المعتمدة للاستفادة من خصم 10% لكارت باسط.'
+                    : 'I agree to the verified membership terms for 10% BASIT card savings.'}
                 </span>
               </label>
             </div>
@@ -492,11 +490,15 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
             <button
               type="submit"
               disabled={submitting || !acceptedTerms}
-              className="min-h-[48px] w-full rounded-xl bg-[linear-gradient(135deg,#FFE875,#FACC15,#D4AF37)] text-[#240046] text-sm font-black shadow-md cursor-pointer disabled:opacity-60 transition-transform active:scale-[0.99]"
+              className="min-h-[48px] w-full rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-sm font-black shadow-md cursor-pointer disabled:opacity-60 transition-transform active:scale-[0.99]"
             >
               {submitting
-                ? isRtl ? 'جاري التفعيل والتحقق...' : 'Activating & Verifying...'
-                : isRtl ? 'تفعيل كارت باسط الآن' : 'Activate BASET Card Now'}
+                ? isRtl
+                  ? 'جاري التحقق والتفعيل...'
+                  : 'Verifying...'
+                : isRtl
+                  ? 'تفعيل الكارت الآن (خصم 10%)'
+                  : 'Activate Card Now (10% Off)'}
             </button>
           </form>
         </section>
@@ -504,23 +506,23 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
 
       {/* Recorded Redemptions History */}
       {redemptions.length > 0 && (
-        <section className="rounded-[24px] bg-[rgba(255,255,255,0.95)] dark:bg-[#240046]/85 border border-[rgba(212,175,55,0.4)] p-4 text-[#240046] dark:text-[#FFFDF7] space-y-2.5 shadow-xs">
-          <h3 className="text-xs font-black text-[#5A189A] dark:text-[#FFE875]">
+        <section className="rounded-[24px] bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] p-4 text-[#1F1F24] dark:text-[#F9F9FB] space-y-2.5 shadow-xs">
+          <h3 className="text-xs font-black text-[#FF4D8D]">
             {isRtl ? 'سجل الاستفادة والخصومات المسجلة بالكارت' : 'Verified Card Redemptions'}
           </h3>
           <div className="space-y-2">
             {redemptions.slice(0, 6).map((r) => (
               <div
                 key={r.redemptionId}
-                className="p-2.5 rounded-xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.3)] flex items-center justify-between gap-2 text-[11px]"
+                className="p-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] flex items-center justify-between gap-2 text-[11px]"
               >
                 <div className="min-w-0">
-                  <div className="font-black text-[#240046] dark:text-[#FFFFFF] leading-snug">{r.offerTitle}</div>
-                  <div className="text-[10px] text-[#3B123F] dark:text-[#FFFDF7]/80 leading-snug">
+                  <div className="font-black text-[#1F1F24] dark:text-[#FFFFFF] leading-snug">{r.offerTitle}</div>
+                  <div className="text-[10px] text-[#6E6E77] dark:text-[#F9F9FB]/80 leading-snug">
                     {r.partnerName} · {r.redemptionId}
                   </div>
                 </div>
-                <span className="shrink-0 px-2 py-0.5 rounded-full bg-[linear-gradient(135deg,#FFE875,#D4AF37)] text-[#240046] font-black text-[10px]">
+                <span className="shrink-0 px-2 py-0.5 rounded-full bg-[#2ECC71] text-white font-black text-[10px]">
                   -{r.discountAppliedPct}%
                 </span>
               </div>
@@ -530,9 +532,9 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
       )}
 
       {/* Explicit Terms Breakdown per Offer & Destination */}
-      <section className="rounded-[24px] bg-[rgba(255,255,255,0.95)] dark:bg-[#240046]/85 border border-[rgba(212,175,55,0.4)] p-4 text-[#240046] dark:text-[#FFFDF7] space-y-3 shadow-xs">
-        <h3 className="text-sm font-black text-[#5A189A] dark:text-[#FFE875] flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
+      <section className="rounded-[24px] bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] p-4 text-[#1F1F24] dark:text-[#F9F9FB] space-y-3 shadow-xs">
+        <h3 className="text-sm font-black text-[#FF4D8D] flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-[#2ECC71]" />
           <span>{isRtl ? 'ملخص العروض والشروط المشمولة بالكارت' : 'Eligible Offers & Explicit Terms'}</span>
         </h3>
 
@@ -540,23 +542,23 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
           {FOOD_BENEFIT_OFFERS.map((offer) => (
             <div
               key={offer.id}
-              className="p-3 rounded-xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.3)] space-y-1 text-xs"
+              className="p-3 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] space-y-1 text-xs"
             >
-              <div className="font-black text-[#240046] dark:text-[#FFFFFF]">
+              <div className="font-black text-[#1F1F24] dark:text-[#FFFFFF]">
                 {isRtl ? offer.titleAr : offer.titleEn}
               </div>
-              <div className="text-[11px] text-[#3B123F] dark:text-[#FFFDF7]/85">
+              <div className="text-[11px] text-[#6E6E77] dark:text-[#F9F9FB]/85">
                 {isRtl ? offer.termsAr[0] : offer.termsEn[0]}
               </div>
             </div>
           ))}
-          <div className="p-3 rounded-xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.3)] space-y-1 text-xs">
-            <div className="font-black text-[#240046] dark:text-[#FFFFFF]">
+          <div className="p-3 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] space-y-1 text-xs">
+            <div className="font-black text-[#1F1F24] dark:text-[#FFFFFF]">
               {isRtl
                 ? `وجهات الترفيه العائلي (${FAMILY_ENTERTAINMENT_CATEGORIES.length} وجهات)`
                 : `Family Entertainment (${FAMILY_ENTERTAINMENT_CATEGORIES.length} Categories)`}
             </div>
-            <div className="text-[11px] text-[#3B123F] dark:text-[#FFFDF7]/85">
+            <div className="text-[11px] text-[#6E6E77] dark:text-[#F9F9FB]/85">
               {isRtl
                 ? 'السيرك، السينمات وأحدث الأفلام، الشاشات والترفيه، القرى السياحية، السبا، بيت الملح، الرحلات، والشاليهات — تُطبّق المزايا بعد التحقق الفعلي من تفعيل الكارت.'
                 : 'Circus, Cinemas, Screens, Tourist Resorts, Spa, Salt House, Trips & Chalets — perks apply after server-verified card activation.'}

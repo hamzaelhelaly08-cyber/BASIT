@@ -82,7 +82,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
   return (
     <div className="space-y-5 pb-8">
       {/* 16:9 Healthy Living Hero */}
-      <section className="relative rounded-[24px] overflow-hidden bg-[#240046] border border-[rgba(212,175,55,0.45)] shadow-md min-h-[236px] flex flex-col justify-end">
+      <section className="relative rounded-[24px] overflow-hidden bg-[#1F1F24] border border-[#ECECF2] shadow-md min-h-[236px] flex flex-col justify-end">
         <img
           src={healthyHeroImg}
           alt={isRtl ? 'باسط هيلثي للوجبات الصحية المتوازنة' : 'BASIT Healthy Bowls'}
@@ -92,11 +92,11 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_top,rgba(26,5,46,0.96),rgba(36,0,70,0.82),rgba(26,5,46,0.45))]"
+          className="absolute inset-0 bg-[linear-gradient(to_top,rgba(26,5,46,0.96),rgba(255,77,141,0.25),rgba(26,5,46,0.45))]"
         />
         <div className="relative z-10 p-4 text-[#FFFFFF] space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-extrabold text-[#FFE875]">
-            <HeartPulse className="w-4 h-4 text-[#FFE875] shrink-0" />
+          <div className="flex items-center gap-2 text-xs font-extrabold text-[#FF4D8D]">
+            <HeartPulse className="w-4 h-4 text-[#FF4D8D] shrink-0" />
             <span className="font-latin tracking-wide">BASIT HEALTHY</span>
             <span aria-hidden="true">·</span>
             <span>{isRtl ? 'محسوب السعرات والبروتين' : 'Macro & Calorie Tracked'}</span>
@@ -104,7 +104,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
           <h2 className="text-xl font-black leading-tight text-[#FFFFFF]">
             {isRtl ? 'باسط هيلثي — التغذية الصحية المتوازنة' : 'BASIT HEALTHY — Balanced Nutrition'}
           </h2>
-          <p className="text-xs text-[#FFFDF7]/90 leading-relaxed">
+          <p className="text-xs text-[#F9F9FB]/90 leading-relaxed">
             {isRtl
               ? 'وجبات صحية طازجة، باقات متوازنة السعرات، ومنيو الهيلثي والجيم المعتمد.'
               : 'Fresh wholesome bowls, calorie-balanced plans, and our approved Healthy & Gym menu.'}
@@ -113,9 +113,9 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
             <button
               type="button"
               onClick={() => onSelectMenu(healthyMenu)}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#FFE875,#FACC15,#D4AF37)] text-[#240046] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
             >
-              <Dumbbell className="w-4 h-4 text-[#240046]" />
+              <Dumbbell className="w-4 h-4 text-[#1F1F24]" />
               <span>{isRtl ? 'عرض منيو الهيلثي والجيم' : 'Open Healthy Menu'}</span>
             </button>
             <button
@@ -133,15 +133,15 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
       <div
         role="tablist"
         aria-label={isRtl ? 'أقسام باسط هيلثي' : 'Healthy Sections'}
-        className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046]/85 border border-[rgba(212,175,55,0.4)] shadow-2xs"
+        className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] shadow-2xs"
       >
         <button
           type="button"
           onClick={() => setFilter('all')}
           className={`min-h-[44px] px-2 py-1.5 rounded-xl text-[11px] font-extrabold transition-colors cursor-pointer text-center leading-tight ${
             filter === 'all'
-              ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-[#FFFFFF] border border-[rgba(212,175,55,0.45)]'
-              : 'text-[#3B123F] dark:text-[#FFFDF7]'
+              ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#FFFFFF] border border-[#ECECF2]'
+              : 'text-[#6E6E77] dark:text-[#F9F9FB]'
           }`}
         >
           {isRtl ? 'الكل' : 'All'}
@@ -151,8 +151,8 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
           onClick={() => setFilter('meals')}
           className={`min-h-[44px] px-2 py-1.5 rounded-xl text-[11px] font-extrabold transition-colors cursor-pointer text-center leading-tight ${
             filter === 'meals'
-              ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-[#FFFFFF] border border-[rgba(212,175,55,0.45)]'
-              : 'text-[#3B123F] dark:text-[#FFFDF7]'
+              ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#FFFFFF] border border-[#ECECF2]'
+              : 'text-[#6E6E77] dark:text-[#F9F9FB]'
           }`}
         >
           {isRtl ? 'وجبات جاهزة' : 'Ready Meals'}
@@ -162,8 +162,8 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
           onClick={() => setFilter('plans')}
           className={`min-h-[44px] px-2 py-1.5 rounded-xl text-[11px] font-extrabold transition-colors cursor-pointer text-center leading-tight ${
             filter === 'plans'
-              ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-[#FFFFFF] border border-[rgba(212,175,55,0.45)]'
-              : 'text-[#3B123F] dark:text-[#FFFDF7]'
+              ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#FFFFFF] border border-[#ECECF2]'
+              : 'text-[#6E6E77] dark:text-[#F9F9FB]'
           }`}
         >
           {isRtl ? 'مسارات هيلثي' : 'Meal Plans'}
@@ -174,11 +174,11 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
       {(filter === 'all' || filter === 'plans') && (
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-base font-black text-[#240046] dark:text-[#FFFFFF] flex items-center gap-2">
-              <Salad className="w-4 h-4 text-[#5A189A] dark:text-[#FFE875]" />
+            <h3 className="text-base font-black text-[#1F1F24] dark:text-[#FFFFFF] flex items-center gap-2">
+              <Salad className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D]" />
               <span>{isRtl ? healthyMenu.titleAr : healthyMenu.titleEn}</span>
             </h3>
-            <span className="text-[11px] font-bold text-[#3B123F] dark:text-[#FFE875]">
+            <span className="text-[11px] font-bold text-[#6E6E77] dark:text-[#FF4D8D]">
               {isRtl ? 'منيو معتمد' : 'Approved Menu'}
             </span>
           </div>
@@ -187,31 +187,31 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
             {HEALTHY_PLANS.map((plan) => (
               <div
                 key={plan.id}
-                className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046]/85 border border-[rgba(212,175,55,0.4)] p-4 space-y-2.5 shadow-2xs"
+                className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] p-4 space-y-2.5 shadow-2xs"
               >
-                <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#5A189A] dark:text-[#FFE875]">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#FF4D8D] dark:text-[#FF4D8D]">
                   <span className="inline-flex items-center gap-1">
-                    <Flame className="w-3.5 h-3.5 text-[#D4AF37]" />
+                    <Flame className="w-3.5 h-3.5 text-[#FF4D8D]" />
                     <span className="tabular-nums">{plan.kcalRange}</span>
                   </span>
                   <span>{plan.proteinNote}</span>
                 </div>
-                <h4 className="text-sm font-black text-[#240046] dark:text-[#FFFFFF]">
+                <h4 className="text-sm font-black text-[#1F1F24] dark:text-[#FFFFFF]">
                   {isRtl ? plan.titleAr : plan.titleEn}
                 </h4>
-                <p className="text-xs text-[#3B123F] dark:text-[#FFFDF7]/85 leading-relaxed">
+                <p className="text-xs text-[#6E6E77] dark:text-[#F9F9FB]/85 leading-relaxed">
                   {isRtl ? plan.targetAr : plan.targetEn}
                 </p>
-                <div className="pt-2 border-t border-[rgba(212,175,55,0.3)] flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold text-[#3B123F] dark:text-[#FFFDF7]/75">
+                <div className="pt-2 border-t border-[#ECECF2] flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold text-[#6E6E77] dark:text-[#F9F9FB]/75">
                     {isRtl ? 'الأسعار حسب التعاقد' : 'Pricing upon contract'}
                   </span>
                   <button
                     type="button"
                     onClick={onRequestHealthyQuote}
-                    className="min-h-[44px] px-3.5 rounded-xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.45)] text-[#5A189A] dark:text-[#FFE875] text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="min-h-[44px] px-3.5 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-[#FF4D8D] dark:text-[#FF4D8D] text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
                   >
-                    <CalendarClock className="w-3.5 h-3.5 text-[#D4AF37]" />
+                    <CalendarClock className="w-3.5 h-3.5 text-[#FF4D8D]" />
                     <span>{isRtl ? 'استفسار' : 'Inquire'}</span>
                   </button>
                 </div>
@@ -226,10 +226,10 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h3 className="text-base font-black text-[#240046] dark:text-[#FFFFFF]">
+              <h3 className="text-base font-black text-[#1F1F24] dark:text-[#FFFFFF]">
                 {isRtl ? 'وجبات جاهزة ومعتمدة' : 'Approved Ready Meals'}
               </h3>
-              <p className="text-xs font-medium text-[#3B123F] dark:text-[#FFFDF7]/80">
+              <p className="text-xs font-medium text-[#6E6E77] dark:text-[#F9F9FB]/80">
                 {isRtl
                   ? 'أصناف وجبات بأسعار التوريد المعتمدة'
                   : 'Ready meal options with approved pricing'}
@@ -239,7 +239,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenCart}
-                className="min-h-[44px] px-3 rounded-xl bg-[linear-gradient(135deg,#240046,#4B148C)] border border-[rgba(212,175,55,0.45)] text-[#FFE875] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                className="min-h-[44px] px-3 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] border border-[#ECECF2] text-[#FF4D8D] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0"
               >
                 <ShoppingCart className="w-4 h-4" />
                 <span className="tabular-nums">
@@ -255,9 +255,9 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
               return (
                 <div
                   key={product.id}
-                  className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046]/85 border border-[rgba(212,175,55,0.4)] overflow-hidden shadow-2xs flex flex-col justify-between"
+                  className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] overflow-hidden shadow-2xs flex flex-col justify-between"
                 >
-                  <div className="relative aspect-[4/3] bg-[#FFFDF7] dark:bg-[#1A052E] overflow-hidden">
+                  <div className="relative aspect-[4/3] bg-[#FFFFFF] dark:bg-[#1F1F24] overflow-hidden">
                     <img
                       src={product.imageUrl}
                       alt={isRtl ? product.nameAr : product.nameEn}
@@ -268,15 +268,15 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
                   </div>
                   <div className="p-2.5 flex-1 flex flex-col justify-between gap-2">
                     <div>
-                      <h4 className="text-xs font-black text-[#240046] dark:text-[#FFFFFF] leading-snug line-clamp-2">
+                      <h4 className="text-xs font-black text-[#1F1F24] dark:text-[#FFFFFF] leading-snug line-clamp-2">
                         {isRtl ? product.nameAr : product.nameEn}
                       </h4>
-                      <p className="text-[10px] font-medium text-[#3B123F] dark:text-[#FFFDF7]/75 mt-0.5 line-clamp-1">
+                      <p className="text-[10px] font-medium text-[#6E6E77] dark:text-[#F9F9FB]/75 mt-0.5 line-clamp-1">
                         {isRtl ? product.unitAr : product.unitEn}
                       </p>
                     </div>
-                    <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[rgba(212,175,55,0.3)]">
-                      <span className="text-xs font-black text-[#5A189A] dark:text-[#FFE875] tabular-nums">
+                    <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[#ECECF2]">
+                      <span className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D] tabular-nums">
                         {product.priceEgp} {currencyLabel}
                       </span>
                       <button
@@ -295,8 +295,8 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
                         aria-label={isRtl ? `إضافة ${product.nameAr}` : `Add ${product.nameEn}`}
                         className={`min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center transition-colors cursor-pointer ${
                           qty > 0
-                            ? 'bg-[linear-gradient(135deg,#FFE875,#D4AF37)] text-[#240046] font-black px-2 gap-1 text-[11px]'
-                            : 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-[#FFFFFF] border border-[rgba(212,175,55,0.4)]'
+                            ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] font-black px-2 gap-1 text-[11px]'
+                            : 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#FFFFFF] border border-[#ECECF2]'
                         }`}
                       >
                         {qty > 0 ? (
@@ -305,7 +305,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
                             <span className="tabular-nums">{qty}</span>
                           </>
                         ) : (
-                          <Plus className="w-4 h-4 text-[#FFE875]" />
+                          <Plus className="w-4 h-4 text-[#FF4D8D]" />
                         )}
                       </button>
                     </div>
@@ -318,24 +318,24 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
       )}
 
       {/* Healthy Menu Dishes List */}
-      <section className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046]/85 border border-[rgba(212,175,55,0.4)] p-4 space-y-2.5">
+      <section className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] p-4 space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-black text-[#240046] dark:text-[#FFFFFF]">
+          <h3 className="text-sm font-black text-[#1F1F24] dark:text-[#FFFFFF]">
             {isRtl ? 'أطباق معتمدة في منيو الهيلثي والجيم' : 'Approved Dishes'}
           </h3>
           <button
             type="button"
             onClick={() => onSelectMenu(healthyMenu)}
-            className="min-h-[44px] px-3 rounded-xl text-xs font-bold text-[#5A189A] dark:text-[#FFE875] inline-flex items-center gap-1 cursor-pointer"
+            className="min-h-[44px] px-3 rounded-xl text-xs font-bold text-[#FF4D8D] dark:text-[#FF4D8D] inline-flex items-center gap-1 cursor-pointer"
           >
             <span>{isRtl ? 'التفاصيل' : 'Details'}</span>
             <ArrowLeft className="w-3.5 h-3.5" />
           </button>
         </div>
-        <ul className="divide-y divide-[rgba(212,175,55,0.25)] text-xs font-semibold text-[#240046] dark:text-[#FFFDF7]">
+        <ul className="divide-y divide-[rgba(212,175,55,0.25)] text-xs font-semibold text-[#1F1F24] dark:text-[#F9F9FB]">
           {(isRtl ? healthyMenu.sampleDishesAr : healthyMenu.sampleDishesEn).map((dish) => (
             <li key={dish} className="py-2.5 flex items-center gap-2">
-              <HeartPulse className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+              <HeartPulse className="w-3.5 h-3.5 text-[#FF4D8D] shrink-0" />
               <span>{dish}</span>
             </li>
           ))}

@@ -18,7 +18,7 @@ export const MobileCoverWaves: React.FC<MobileCoverWavesProps> = ({ className = 
     />
     <path
       d="M0,22 C125,32 250,10 375,24 C400,27 416,25 430,22 L430,32 L0,32 Z"
-      className="fill-[#FFFDF7] dark:fill-[#1A052E]"
+      className="fill-[#FFFFFF] dark:fill-[#1F1F24]"
     />
   </svg>
 );
@@ -34,21 +34,21 @@ export const MobileGeometricNotchBar: React.FC<MobileGeometricNotchBarProps> = (
     dir="ltr"
     className="relative z-20 flex items-center justify-between px-4 pt-1.5 pb-1 select-none"
   >
-    <span className="text-[10px] font-black tracking-wider text-[#FFE875] w-14 text-start tabular-nums">
+    <span className="text-[10px] font-black tracking-wider text-[#FF4D8D] w-14 text-start tabular-nums">
       {statusText}
     </span>
 
     <div
       aria-hidden="true"
-      className="relative flex items-center justify-center gap-2 px-5 py-1.5 rounded-full bg-[#240046] border border-[rgba(212,175,55,0.45)] shadow-[inset_0_1px_2px_rgba(255,232,117,0.38),0_4px_12px_rgba(26,5,46,0.5)]"
+      className="relative flex items-center justify-center gap-2 px-5 py-1.5 rounded-full bg-[#1F1F24] border border-[#ECECF2] shadow-[inset_0_1px_2px_rgba(255,232,117,0.38),0_4px_12px_rgba(26,5,46,0.5)]"
     >
       <span className="w-8 h-1 rounded-full bg-[#A855F7]/55" />
-      <span className="w-2 h-2 rounded-full bg-[linear-gradient(135deg,#FFE875,#D4AF37)] shadow-[0_0_6px_rgba(255,232,117,0.85)]" />
+      <span className="w-2 h-2 rounded-full bg-[linear-gradient(135deg,#FF4D8D,#E63975)] shadow-[0_0_6px_rgba(255,232,117,0.85)]" />
     </div>
 
     <div className="flex items-center justify-end gap-1 w-14" aria-hidden="true">
-      <span className="w-1.5 h-1.5 rounded-full bg-[#FFE875]" />
-      <span className="w-3.5 h-1.5 rounded-full bg-[#FFFDF7]/85" />
+      <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D8D]" />
+      <span className="w-3.5 h-1.5 rounded-full bg-[#FFFFFF]/85" />
     </div>
   </div>
 );
@@ -72,7 +72,7 @@ export const BottomRoyalWaveFooter: React.FC<BottomRoyalWaveFooterProps> = ({ ch
       />
       <path
         d="M0,34 C120,52 245,8 365,30 C396,36 416,32 430,26 L430,56 L0,56 Z"
-        fill="#D4AF37"
+        fill="#FFB3CE"
         fillOpacity="0.5"
       />
       <path
@@ -81,13 +81,13 @@ export const BottomRoyalWaveFooter: React.FC<BottomRoyalWaveFooterProps> = ({ ch
       />
       <defs>
         <linearGradient id="basitBottomCoverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#5A189A" />
-          <stop offset="55%" stopColor="#4B148C" />
-          <stop offset="100%" stopColor="#240046" />
+          <stop offset="0%" stopColor="#FF4D8D" />
+          <stop offset="55%" stopColor="#E63975" />
+          <stop offset="100%" stopColor="#1F1F24" />
         </linearGradient>
       </defs>
     </svg>
-    <div className="bg-[linear-gradient(180deg,#4B148C,#240046,#1A052E)] text-white px-5 pb-6 pb-safe pt-2">
+    <div className="bg-[linear-gradient(180deg,#E63975,#1F1F24,#1F1F24)] text-white px-5 pb-6 pb-safe pt-2">
       {children}
     </div>
   </div>

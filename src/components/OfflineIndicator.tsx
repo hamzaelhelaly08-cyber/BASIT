@@ -32,7 +32,7 @@ export const OfflineIndicator: React.FC<{ isRtl?: boolean }> = ({ isRtl = true }
       role="status"
       className="fixed bottom-20 inset-x-0 mx-auto max-w-[380px] px-3 z-50 pointer-events-none"
     >
-      <div className="pointer-events-auto flex items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#240046,#4B148C)] border border-[rgba(212,175,55,0.65)] px-3.5 py-2 text-[11px] font-black text-[#FFE875] shadow-xl">
+      <div className="pointer-events-auto flex items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] border border-[#ECECF2] px-3.5 py-2 text-[11px] font-black text-[#FF4D8D] shadow-xl">
         <WifiOff className="w-3.5 h-3.5 shrink-0" />
         <span>
           {isRtl

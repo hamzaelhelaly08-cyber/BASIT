@@ -132,14 +132,14 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
 
           {/* Slogan & Titles */}
           <div className="absolute bottom-4 right-4 z-10 max-w-xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#62339A] text-white text-[11px] font-black shadow-lg mb-1.5">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF4D8D] text-white text-[11px] font-black shadow-lg mb-1.5">
               <PartyPopper className="w-3.5 h-3.5" />
               <span>وجبات مناسبتك · بوفيه مفتوح وأفراح ومؤتمرات كبرى</span>
             </span>
             <h3 className="text-xl sm:text-2xl font-black text-white leading-tight">
               12 وجهة بوفيه مفتوح مع إمكانية تفصيل وجبتك بالسعر المناسب
             </h3>
-            <p className="text-xs text-[#F6D95B] mt-1">
+            <p className="text-xs text-[#FFB3CE] mt-1">
               تنظيم حفلات · مؤتمرات طبية وصناعية · أعياد ميلاد · عزائم عائلية
             </p>
           </div>
@@ -151,7 +151,7 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
             onClick={() => setActiveTab('twelve_buffets')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'twelve_buffets'
-                ? 'bg-[#62339A] text-white shadow-sm'
+                ? 'bg-[#FF4D8D] text-white shadow-sm'
                 : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
             }`}
           >
@@ -163,11 +163,11 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
             onClick={() => setActiveTab('custom_wedding')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'custom_wedding'
-                ? 'bg-[#62339A] text-white shadow-sm'
+                ? 'bg-[#FF4D8D] text-white shadow-sm'
                 : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+            <Sparkles className="w-3.5 h-3.5 text-[#FF4D8D]" />
             <span>فصّل وجبة فرحك بنفسك (وهنسند معاك بالسعر)</span>
           </button>
 
@@ -175,7 +175,7 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
             onClick={() => setActiveTab('family_invite')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'family_invite'
-                ? 'bg-[#62339A] text-white shadow-sm'
+                ? 'bg-[#FF4D8D] text-white shadow-sm'
                 : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
             }`}
           >
@@ -203,12 +203,12 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
                       onClick={() => setSelectedTheme(theme)}
                       className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                         isSelected
-                          ? 'bg-[#F7F5FA] dark:bg-[#2A2040] border-[#62339A] shadow-sm'
+                          ? 'bg-[#F9F9FB] dark:bg-[#2A2040] border-[#FF4D8D] shadow-sm'
                           : 'bg-white dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-slate-300'
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <span className="w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-700 font-black text-xs flex items-center justify-center text-[#62339A]">
+                        <span className="w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-700 font-black text-xs flex items-center justify-center text-[#FF4D8D]">
                           {theme.number}
                         </span>
                         <div>
@@ -218,7 +218,7 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
                       </div>
 
                       <div className="text-left shrink-0">
-                        <span className="font-black text-xs text-[#62339A]">{theme.basePricePerPlateEGP} ج.م</span>
+                        <span className="font-black text-xs text-[#FF4D8D]">{theme.basePricePerPlateEGP} ج.م</span>
                         <span className="text-[9px] text-slate-400 block">/ فرد</span>
                       </div>
                     </div>
@@ -230,7 +230,7 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
               <div className="md:col-span-7 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-4">
                 <div className="flex items-start justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                   <div>
-                    <span className="text-[10px] bg-[#F7F5FA] text-[#62339A] font-bold px-2 py-0.5 rounded-full border border-[#62339A]/20">
+                    <span className="text-[10px] bg-[#F9F9FB] text-[#FF4D8D] font-bold px-2 py-0.5 rounded-full border border-[#FF4D8D]/20">
                       الباقة رقم #{selectedTheme.number} — {selectedTheme.category}
                     </span>
                     <h3 className="font-black text-lg text-slate-900 dark:text-white mt-1">
@@ -240,13 +240,13 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
                   </div>
 
                   <div className="text-left">
-                    <span className="text-2xl font-black text-[#62339A]">{selectedTheme.basePricePerPlateEGP}</span>
+                    <span className="text-2xl font-black text-[#FF4D8D]">{selectedTheme.basePricePerPlateEGP}</span>
                     <span className="text-xs text-slate-400 block">ج.م / للفرد</span>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-[#F7F5FA] dark:bg-[#2A2040] border border-[#62339A]/20 dark:border-[#A34FE8]/30">
-                  <span className="text-[10px] font-bold text-[#62339A] block mb-0.5">الطبق الرئيسي والنجم:</span>
+                <div className="p-3.5 rounded-2xl bg-[#F9F9FB] dark:bg-[#2A2040] border border-[#FF4D8D]/20 dark:border-[#A34FE8]/30">
+                  <span className="text-[10px] font-bold text-[#FF4D8D] block mb-0.5">الطبق الرئيسي والنجم:</span>
                   <p className="text-xs font-bold text-slate-800 dark:text-slate-200 leading-relaxed flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                     <span>{selectedTheme.highlightDish}</span>
@@ -279,7 +279,7 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
                       if (onOpenPrintQuotation) onOpenPrintQuotation(selectedTheme.nameAr);
                       onShowToast(`تم تجهيز عرض سعر لباقة: ${selectedTheme.nameAr}`);
                     }}
-                    className="flex-1 py-2.5 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white font-black text-xs shadow-md shadow-[#62339A]/25 transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                    className="flex-1 py-2.5 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-black text-xs shadow-md shadow-[#FF4D8D]/25 transition-all cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     <span>طلب عرض سعر رسمي للباقة PDF</span>
                   </button>
@@ -288,7 +288,7 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
                     href="tel:01010430347"
                     className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-bold hover:bg-slate-200 cursor-pointer flex items-center gap-1.5"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#62339A]" />
+                    <Phone className="w-3.5 h-3.5 text-[#FF4D8D]" />
                     <span>حجز مباشر</span>
                   </a>
                 </div>
@@ -301,21 +301,21 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
         {/* Tab 2: Custom Wedding Meal Builder ("فصّل وجبة فرحك بنفسك") */}
         {activeTab === 'custom_wedding' && (
           <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
-            <div className="p-4 rounded-3xl bg-gradient-to-r from-[#62339A] via-[#4A2378] to-[#62339A] text-white shadow-lg flex items-center justify-between">
+            <div className="p-4 rounded-3xl bg-gradient-to-r from-[#FF4D8D] via-[#E63975] to-[#FF4D8D] text-white shadow-lg flex items-center justify-between">
               <div>
                 <span className="text-[10px] bg-white/20 px-2.5 py-0.5 rounded-full font-bold">
                   مبادرة كاترينج مصر لدعم الشباب والأفراح
                 </span>
                 <h3 className="font-black text-lg mt-1">فصّل وجبة فرحك بنفسك .. وهنسند معاك ونديك السعر اللي يناسبك!</h3>
-                <p className="text-xs text-[#F7F5FA] mt-0.5">
+                <p className="text-xs text-[#F9F9FB] mt-0.5">
                   اختر أصناف السفرة والمعازيم واحصل على خصم فوري يصل إلى 18% مع جودة 5 نجوم.
                 </p>
               </div>
 
               <div className="text-center bg-white/10 p-3 rounded-2xl backdrop-blur-md shrink-0 hidden sm:block">
-                <span className="text-[10px] text-[#F7F5FA] block">سعر الوجبة بعد الدعم</span>
+                <span className="text-[10px] text-[#F9F9FB] block">سعر الوجبة بعد الدعم</span>
                 <span className="text-2xl font-black text-white">{finalPlatePrice}</span>
-                <span className="text-xs text-[#F6D95B] block">ج.م / للفرد</span>
+                <span className="text-xs text-[#FFB3CE] block">ج.م / للفرد</span>
               </div>
             </div>
 
@@ -328,7 +328,7 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
                 <div className="space-y-1.5">
                   <label className="font-black text-slate-900 dark:text-white flex items-center justify-between">
                     <span>1. طبق البروتين واللحوم الرئيسي:</span>
-                    <span className="text-[#62339A] font-bold">{baseProteinPrices[selectedProtein]} ج.م</span>
+                    <span className="text-[#FF4D8D] font-bold">{baseProteinPrices[selectedProtein]} ج.م</span>
                   </label>
                   <div className="grid grid-cols-2 gap-2">
                     {Object.keys(baseProteinPrices).map((p) => (
@@ -338,7 +338,7 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
                         onClick={() => setSelectedProtein(p as any)}
                         className={`p-2.5 rounded-xl border text-right transition-all cursor-pointer ${
                           selectedProtein === p
-                            ? 'bg-[#F7F5FA] dark:bg-[#2A2040] border-[#62339A] font-bold text-[#4A2378] dark:text-[#FFC928]'
+                            ? 'bg-[#F9F9FB] dark:bg-[#2A2040] border-[#FF4D8D] font-bold text-[#E63975] dark:text-[#FF4D8D]'
                             : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                         }`}
                       >
@@ -359,7 +359,7 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
                         onClick={() => setSelectedCarb(c as any)}
                         className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
                           selectedCarb === c
-                            ? 'bg-[#F7F5FA] dark:bg-[#2A2040] border-[#62339A] font-bold text-[#4A2378] dark:text-[#FFC928]'
+                            ? 'bg-[#F9F9FB] dark:bg-[#2A2040] border-[#FF4D8D] font-bold text-[#E63975] dark:text-[#FF4D8D]'
                             : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                         }`}
                       >
@@ -441,7 +441,7 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
                     >
                       -
                     </button>
-                    <span className="font-black text-base w-12 text-center text-[#62339A]">{weddingGuestCount}</span>
+                    <span className="font-black text-base w-12 text-center text-[#FF4D8D]">{weddingGuestCount}</span>
                     <button
                       type="button"
                       onClick={() => setWeddingGuestCount(weddingGuestCount + 50)}
@@ -474,11 +474,11 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
 
                     <div className="flex justify-between font-black text-sm pt-2 border-t border-slate-200 dark:border-slate-800">
                       <span>سعر الوجبة النهائي للفرد:</span>
-                      <span className="text-[#62339A]">{finalPlatePrice} ج.م</span>
+                      <span className="text-[#FF4D8D]">{finalPlatePrice} ج.م</span>
                     </div>
 
-                    <div className="p-3 rounded-2xl bg-[#62339A] text-white text-center font-black mt-3">
-                      <span className="text-[10px] text-[#F6D95B] block">إجمالي تكلفة الفرح لـ {weddingGuestCount} فرد:</span>
+                    <div className="p-3 rounded-2xl bg-[#FF4D8D] text-white text-center font-black mt-3">
+                      <span className="text-[10px] text-[#FFB3CE] block">إجمالي تكلفة الفرح لـ {weddingGuestCount} فرد:</span>
                       <span className="text-xl">{totalWeddingCost.toLocaleString()} ج.م</span>
                     </div>
                   </div>
@@ -515,7 +515,7 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
 
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-2xl bg-[#62339A] hover:bg-[#4A2378] text-white font-black text-xs shadow-lg shadow-[#62339A]/25 transition-all cursor-pointer flex items-center justify-center gap-2 mt-3"
+                  className="w-full py-3 rounded-2xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-black text-xs shadow-lg shadow-[#FF4D8D]/25 transition-all cursor-pointer flex items-center justify-center gap-2 mt-3"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>تثبيت سعر وجبة الفرح وطلب معاينة وتذوق</span>
@@ -529,7 +529,7 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
         {/* Tab 3: Family Invitation & Gathering Coupon */}
         {activeTab === 'family_invite' && (
           <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
-            <div className="p-6 rounded-3xl bg-gradient-to-r from-[#62339A] to-[#4A2378] text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="p-6 rounded-3xl bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <span className="text-[10px] bg-white/20 px-3 py-1 rounded-full font-bold">
                   عزومات العائلة ولمة الأحباب
@@ -611,7 +611,7 @@ export const EventWeddingBuffetModal: React.FC<EventWeddingBuffetModalProps> = (
                     );
                     onShowToast('تم استلام تفاصيل العزومة العائلية، وسيتصل بكم شيف الحفلات للتأكيد!');
                   }}
-                  className="px-6 py-2.5 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white font-black cursor-pointer shadow-md"
+                  className="px-6 py-2.5 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-black cursor-pointer shadow-md"
                 >
                   تأكيد حجز العزومة
                 </button>

@@ -167,8 +167,8 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
       dir={isRtl ? 'rtl' : 'ltr'}
     >
       {/* 1. Mobile-First Luxury Header */}
-      <div className="p-4 sm:p-6 rounded-[28px] bg-gradient-to-r from-[#62339A] via-[#4A2378] to-[#292333] text-white shadow-[0_16px_36px_-12px_rgba(98,51,154,0.45)] relative overflow-hidden">
-        <div className="pointer-events-none absolute -bottom-12 -start-10 w-48 h-48 rounded-full bg-[#FFC928] opacity-20 blur-2xl" />
+      <div className="p-4 sm:p-6 rounded-[28px] bg-gradient-to-r from-[#FF4D8D] via-[#E63975] to-[#1F1F24] text-white shadow-[0_16px_36px_-12px_rgba(98,51,154,0.45)] relative overflow-hidden">
+        <div className="pointer-events-none absolute -bottom-12 -start-10 w-48 h-48 rounded-full bg-[#FF4D8D] opacity-20 blur-2xl" />
 
         <div className="relative flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -182,7 +182,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                 {isRtl ? <ArrowRight className="w-5 h-5" /> : <ArrowLeft className="w-5 h-5" />}
               </button>
             )}
-            <div className="w-11 h-11 rounded-2xl bg-[#FFC928] text-[#292333] flex items-center justify-center font-black shadow-md shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-[#FF4D8D] text-[#1F1F24] flex items-center justify-center font-black shadow-md shrink-0">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
@@ -194,7 +194,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                   {isRtl ? 'مؤمن 100%' : '100% Secure'}
                 </span>
               </div>
-              <p className="text-xs text-[#FFC928] font-bold mt-0.5">
+              <p className="text-xs text-[#FF4D8D] font-bold mt-0.5">
                 {isRtl
                   ? `منظومة باسط والوطنية اللوجستية · رقم الإشارة: ${activeOrderRef}`
                   : `BASIT & Elwataniya Logistics · Ref: ${activeOrderRef}`}
@@ -208,7 +208,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                 {isRtl ? 'المبلغ المطلوب سداده:' : 'Payable Amount:'}
               </span>
               <div className="flex items-baseline gap-1.5">
-                <span className="text-xl sm:text-2xl font-black text-[#FFC928] tabular-nums">
+                <span className="text-xl sm:text-2xl font-black text-[#FF4D8D] tabular-nums">
                   {payableAmount.toLocaleString()}
                 </span>
                 <span className="text-xs font-black text-white">{currencyLabel}</span>
@@ -226,7 +226,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <h2 className="text-xl sm:text-2xl font-black text-[#292333] dark:text-white">
+            <h2 className="text-xl sm:text-2xl font-black text-[#1F1F24] dark:text-white">
               {isRtl ? 'تم تأكيد عملية الدفع وتسجيل الطلب بنجاح!' : 'Payment Confirmed Successfully!'}
             </h2>
             <p className="text-xs sm:text-sm text-[#5E5570] dark:text-[#C4B5FD] max-w-md mx-auto leading-relaxed">
@@ -236,18 +236,18 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
             </p>
           </div>
 
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#F7F5FA] dark:bg-[#1E162F] border border-[#62339A]/20 max-w-md mx-auto space-y-2.5 text-xs text-start">
-            <div className="flex items-center justify-between pb-2 border-b border-[#62339A]/15">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#F9F9FB] dark:bg-[#1E162F] border border-[#FF4D8D]/20 max-w-md mx-auto space-y-2.5 text-xs text-start">
+            <div className="flex items-center justify-between pb-2 border-b border-[#FF4D8D]/15">
               <span className="text-slate-500">{isRtl ? 'رقم الطلب:' : 'Order ID:'}</span>
-              <span className="font-mono font-black text-[#292333] dark:text-white">{activeOrderRef}</span>
+              <span className="font-mono font-black text-[#1F1F24] dark:text-white">{activeOrderRef}</span>
             </div>
-            <div className="flex items-center justify-between pb-2 border-b border-[#62339A]/15">
+            <div className="flex items-center justify-between pb-2 border-b border-[#FF4D8D]/15">
               <span className="text-slate-500">{isRtl ? 'كود التحقق المرجعي:' : 'Reference Code:'}</span>
-              <span className="font-mono font-black text-[#62339A] dark:text-[#FFC928]">{confirmedRef}</span>
+              <span className="font-mono font-black text-[#FF4D8D] dark:text-[#FF4D8D]">{confirmedRef}</span>
             </div>
-            <div className="flex items-center justify-between pb-2 border-b border-[#62339A]/15">
+            <div className="flex items-center justify-between pb-2 border-b border-[#FF4D8D]/15">
               <span className="text-slate-500">{isRtl ? 'طريقة السداد:' : 'Payment Method:'}</span>
-              <span className="font-black text-[#292333] dark:text-white uppercase">{selectedMethod}</span>
+              <span className="font-black text-[#1F1F24] dark:text-white uppercase">{selectedMethod}</span>
             </div>
             {payableAmount > 0 && (
               <div className="flex items-center justify-between pt-1">
@@ -275,7 +275,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
       ) : (
         <>
           {/* 3. Mandatory Clean Separation: Retail vs Corporate */}
-          <div className="p-1.5 rounded-2xl bg-slate-100 dark:bg-[#1E162F] border border-slate-200 dark:border-[#62339A]/30 grid grid-cols-2 gap-2 text-xs font-black">
+          <div className="p-1.5 rounded-2xl bg-slate-100 dark:bg-[#1E162F] border border-slate-200 dark:border-[#FF4D8D]/30 grid grid-cols-2 gap-2 text-xs font-black">
             <button
               type="button"
               onClick={() => {
@@ -284,8 +284,8 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
               }}
               className={`min-h-[44px] px-4 py-2 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all ${
                 category === 'retail'
-                  ? 'bg-white dark:bg-[#2F2148] text-[#62339A] dark:text-[#FFC928] shadow-sm border border-[#62339A]/30'
-                  : 'text-[#5E5570] dark:text-[#C4B5FD] hover:text-[#292333]'
+                  ? 'bg-white dark:bg-[#2F2148] text-[#FF4D8D] dark:text-[#FF4D8D] shadow-sm border border-[#FF4D8D]/30'
+                  : 'text-[#5E5570] dark:text-[#C4B5FD] hover:text-[#1F1F24]'
               }`}
             >
               <Smartphone className="w-4 h-4" />
@@ -300,8 +300,8 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
               }}
               className={`min-h-[44px] px-4 py-2 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all ${
                 category === 'corporate'
-                  ? 'bg-white dark:bg-[#2F2148] text-[#62339A] dark:text-[#FFC928] shadow-sm border border-[#62339A]/30'
-                  : 'text-[#5E5570] dark:text-[#C4B5FD] hover:text-[#292333]'
+                  ? 'bg-white dark:bg-[#2F2148] text-[#FF4D8D] dark:text-[#FF4D8D] shadow-sm border border-[#FF4D8D]/30'
+                  : 'text-[#5E5570] dark:text-[#C4B5FD] hover:text-[#1F1F24]'
               }`}
             >
               <Building className="w-4 h-4" />
@@ -319,8 +319,8 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                   onClick={() => setSelectedMethod('instapay')}
                   className={`p-4 rounded-2xl border-2 text-start flex flex-col justify-between gap-3 cursor-pointer transition-all ${
                     selectedMethod === 'instapay'
-                      ? 'border-[#FFC928] bg-[#FAF7FD] dark:bg-[#261B3B] shadow-[0_8px_24px_-8px_rgba(255,201,40,0.4)]'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1326] hover:border-[#62339A]/40'
+                      ? 'border-[#FF4D8D] bg-[#FAF7FD] dark:bg-[#261B3B] shadow-[0_8px_24px_-8px_rgba(255,201,40,0.4)]'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1326] hover:border-[#FF4D8D]/40'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -332,14 +332,14 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                         {isRtl ? 'مفعّل ولحظي' : 'Live & Instant'}
                       </span>
                       {selectedMethod === 'instapay' && (
-                        <span className="w-5 h-5 rounded-full bg-[#62339A] text-white flex items-center justify-center">
+                        <span className="w-5 h-5 rounded-full bg-[#FF4D8D] text-white flex items-center justify-center">
                           <Check className="w-3.5 h-3.5" strokeWidth={3} />
                         </span>
                       )}
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-sm font-black text-[#292333] dark:text-white">
+                    <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
                       {isRtl ? 'شبكة إنستاباي اللحظية (IPA)' : 'InstaPay Instant Network'}
                     </h3>
                     <p className="text-[11px] text-[#5E5570] dark:text-[#C4B5FD] mt-0.5">
@@ -354,8 +354,8 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                   onClick={() => setSelectedMethod('vodafone_cash')}
                   className={`p-4 rounded-2xl border-2 text-start flex flex-col justify-between gap-3 cursor-pointer transition-all ${
                     selectedMethod === 'vodafone_cash'
-                      ? 'border-[#FFC928] bg-[#FAF7FD] dark:bg-[#261B3B] shadow-[0_8px_24px_-8px_rgba(255,201,40,0.4)]'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1326] hover:border-[#62339A]/40'
+                      ? 'border-[#FF4D8D] bg-[#FAF7FD] dark:bg-[#261B3B] shadow-[0_8px_24px_-8px_rgba(255,201,40,0.4)]'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1326] hover:border-[#FF4D8D]/40'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -367,14 +367,14 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                         {isRtl ? 'مفعّل 24/7' : 'Live & Active'}
                       </span>
                       {selectedMethod === 'vodafone_cash' && (
-                        <span className="w-5 h-5 rounded-full bg-[#62339A] text-white flex items-center justify-center">
+                        <span className="w-5 h-5 rounded-full bg-[#FF4D8D] text-white flex items-center justify-center">
                           <Check className="w-3.5 h-3.5" strokeWidth={3} />
                         </span>
                       )}
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-sm font-black text-[#292333] dark:text-white">
+                    <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
                       {isRtl ? 'محفظة فودافون كاش الرسمية' : 'Official Vodafone Cash Wallet'}
                     </h3>
                     <p className="text-[11px] text-[#5E5570] dark:text-[#C4B5FD] mt-0.5">
@@ -389,8 +389,8 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                   onClick={() => setSelectedMethod('fawry')}
                   className={`p-4 rounded-2xl border-2 text-start flex flex-col justify-between gap-3 cursor-pointer transition-all ${
                     selectedMethod === 'fawry'
-                      ? 'border-[#FFC928] bg-[#FAF7FD] dark:bg-[#261B3B] shadow-[0_8px_24px_-8px_rgba(255,201,40,0.4)]'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1326] hover:border-[#62339A]/40'
+                      ? 'border-[#FF4D8D] bg-[#FAF7FD] dark:bg-[#261B3B] shadow-[0_8px_24px_-8px_rgba(255,201,40,0.4)]'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1326] hover:border-[#FF4D8D]/40'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -402,14 +402,14 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                         {isRtl ? 'كود 72 ساعة' : '72h Code'}
                       </span>
                       {selectedMethod === 'fawry' && (
-                        <span className="w-5 h-5 rounded-full bg-[#62339A] text-white flex items-center justify-center">
+                        <span className="w-5 h-5 rounded-full bg-[#FF4D8D] text-white flex items-center justify-center">
                           <Check className="w-3.5 h-3.5" strokeWidth={3} />
                         </span>
                       )}
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-sm font-black text-[#292333] dark:text-white">
+                    <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
                       {isRtl ? 'منافذ فوري باي (Fawry Pay)' : 'Fawry Pay Outlets'}
                     </h3>
                     <p className="text-[11px] text-[#5E5570] dark:text-[#C4B5FD] mt-0.5">
@@ -424,8 +424,8 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                   onClick={() => setSelectedMethod('cards')}
                   className={`p-4 rounded-2xl border-2 text-start flex flex-col justify-between gap-3 cursor-pointer transition-all ${
                     selectedMethod === 'cards'
-                      ? 'border-[#FFC928] bg-[#FAF7FD] dark:bg-[#261B3B] shadow-[0_8px_24px_-8px_rgba(255,201,40,0.4)]'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1326] hover:border-[#62339A]/40'
+                      ? 'border-[#FF4D8D] bg-[#FAF7FD] dark:bg-[#261B3B] shadow-[0_8px_24px_-8px_rgba(255,201,40,0.4)]'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1326] hover:border-[#FF4D8D]/40'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -439,14 +439,14 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                         3D Secure
                       </span>
                       {selectedMethod === 'cards' && (
-                        <span className="w-5 h-5 rounded-full bg-[#62339A] text-white flex items-center justify-center">
+                        <span className="w-5 h-5 rounded-full bg-[#FF4D8D] text-white flex items-center justify-center">
                           <Check className="w-3.5 h-3.5" strokeWidth={3} />
                         </span>
                       )}
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-sm font-black text-[#292333] dark:text-white">
+                    <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
                       {isRtl ? 'البطاقات البنكية (فيزا / ماستركارد / ميزة)' : 'Bank Cards (Visa/Mastercard/Meeza)'}
                     </h3>
                     <p className="text-[11px] text-[#5E5570] dark:text-[#C4B5FD] mt-0.5">
@@ -461,12 +461,12 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                   onClick={() => setSelectedMethod('cash_on_delivery')}
                   className={`p-4 rounded-2xl border-2 text-start flex flex-col justify-between gap-3 cursor-pointer transition-all ${
                     selectedMethod === 'cash_on_delivery'
-                      ? 'border-[#FFC928] bg-[#FAF7FD] dark:bg-[#261B3B] shadow-[0_8px_24px_-8px_rgba(255,201,40,0.4)]'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1326] hover:border-[#62339A]/40'
+                      ? 'border-[#FF4D8D] bg-[#FAF7FD] dark:bg-[#261B3B] shadow-[0_8px_24px_-8px_rgba(255,201,40,0.4)]'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1326] hover:border-[#FF4D8D]/40'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 flex items-center justify-center font-black">
+                    <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-[#FF4D8D] flex items-center justify-center font-black">
                       <Banknote className="w-6 h-6" />
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -474,14 +474,14 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                         {isRtl ? 'عند الاستلام' : 'On Delivery'}
                       </span>
                       {selectedMethod === 'cash_on_delivery' && (
-                        <span className="w-5 h-5 rounded-full bg-[#62339A] text-white flex items-center justify-center">
+                        <span className="w-5 h-5 rounded-full bg-[#FF4D8D] text-white flex items-center justify-center">
                           <Check className="w-3.5 h-3.5" strokeWidth={3} />
                         </span>
                       )}
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-sm font-black text-[#292333] dark:text-white">
+                    <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
                       {isRtl ? 'الدفع نقداً عند الاستلام (COD)' : 'Cash on Delivery'}
                     </h3>
                     <p className="text-[11px] text-[#5E5570] dark:text-[#C4B5FD] mt-0.5">
@@ -492,12 +492,12 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
               </div>
 
               {/* Active Retail Gateway Operational Panel */}
-              <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#1E162F] border-2 border-[#62339A]/20 space-y-4 shadow-sm">
+              <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#1E162F] border-2 border-[#FF4D8D]/20 space-y-4 shadow-sm">
                 {selectedMethod === 'instapay' && (
                   <div className="space-y-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <h4 className="text-sm font-black text-[#292333] dark:text-white">
+                        <h4 className="text-sm font-black text-[#1F1F24] dark:text-white">
                           {isRtl ? 'بيانات التحويل عبر إنستاباي الرسمي:' : 'Official InstaPay Transfer Details:'}
                         </h4>
                         <p className="text-[11px] text-slate-500">
@@ -509,19 +509,19 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                       </span>
                     </div>
 
-                    <div className="p-3.5 rounded-2xl bg-[#F7F5FA] dark:bg-[#140E20] border border-[#62339A]/25 flex flex-wrap items-center justify-between gap-2">
+                    <div className="p-3.5 rounded-2xl bg-[#F9F9FB] dark:bg-[#140E20] border border-[#FF4D8D]/25 flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <span className="text-[10px] font-bold text-slate-500 block">
                           {isRtl ? 'عنوان الدفع اللحظي (IPA):' : 'Instant Payment Address (IPA):'}
                         </span>
-                        <span className="font-mono font-black text-sm text-[#62339A] dark:text-[#FFC928]" dir="ltr">
+                        <span className="font-mono font-black text-sm text-[#FF4D8D] dark:text-[#FF4D8D]" dir="ltr">
                           wataniya.logistics@instapay
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => copyToClipboard('wataniya.logistics@instapay', 'instapay_ipa')}
-                        className="px-3.5 py-2 rounded-xl bg-[#62339A] text-white hover:bg-[#7E3FD6] text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
+                        className="px-3.5 py-2 rounded-xl bg-[#FF4D8D] text-white hover:bg-[#7E3FD6] text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
                       >
                         {copiedKey === 'instapay_ipa' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                         <span>{copiedKey === 'instapay_ipa' ? (isRtl ? 'تم النسخ!' : 'Copied!') : (isRtl ? 'نسخ العنوان' : 'Copy')}</span>
@@ -529,7 +529,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-black text-[#292333] dark:text-white block">
+                      <label className="text-xs font-black text-[#1F1F24] dark:text-white block">
                         {isRtl ? 'رقم العملية / كود التحويل المرجعي (Reference Code):' : 'Transaction Reference Code:'}
                       </label>
                       <input
@@ -537,7 +537,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                         value={transferRef}
                         onChange={(e) => setTransferRef(e.target.value)}
                         placeholder={isRtl ? 'مثال: 984021948 أو الصق نص رسالة البنك' : 'e.g. 984021948'}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#140E20] border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-[#292333] dark:text-white focus:outline-none focus:border-[#62339A]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#140E20] border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-[#1F1F24] dark:text-white focus:outline-none focus:border-[#FF4D8D]"
                       />
                     </div>
                   </div>
@@ -547,7 +547,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                   <div className="space-y-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <h4 className="text-sm font-black text-[#292333] dark:text-white">
+                        <h4 className="text-sm font-black text-[#1F1F24] dark:text-white">
                           {isRtl ? 'التحويل لمحفظة فودافون كاش المعتمدة:' : 'Vodafone Cash Wallet Transfer:'}
                         </h4>
                         <p className="text-[11px] text-slate-500">
@@ -577,7 +577,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-black text-[#292333] dark:text-white block">
+                        <label className="text-xs font-black text-[#1F1F24] dark:text-white block">
                           {isRtl ? 'رقم هاتفك المحول منه:' : 'Your Sender Phone Number:'}
                         </label>
                         <input
@@ -586,11 +586,11 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                           onChange={(e) => setSenderPhone(e.target.value)}
                           placeholder="01xxxxxxxxx"
                           dir="ltr"
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#140E20] border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-[#292333] dark:text-white focus:outline-none focus:border-[#62339A]"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#140E20] border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-[#1F1F24] dark:text-white focus:outline-none focus:border-[#FF4D8D]"
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-xs font-black text-[#292333] dark:text-white block">
+                        <label className="text-xs font-black text-[#1F1F24] dark:text-white block">
                           {isRtl ? 'رقم العملية (Reference ID):' : 'Transaction Reference:'}
                         </label>
                         <input
@@ -598,7 +598,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                           value={transferRef}
                           onChange={(e) => setTransferRef(e.target.value)}
                           placeholder={isRtl ? 'كود رسالة فودافون' : 'SMS Reference'}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#140E20] border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-[#292333] dark:text-white focus:outline-none focus:border-[#62339A]"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#140E20] border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-[#1F1F24] dark:text-white focus:outline-none focus:border-[#FF4D8D]"
                         />
                       </div>
                     </div>
@@ -607,12 +607,12 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
 
                 {selectedMethod === 'fawry' && (
                   <div className="space-y-3.5">
-                    <div className="p-4 rounded-2xl bg-[#FAF8F5] dark:bg-[#1B132B] border border-[#E6E0F5] dark:border-[#3B0764]/50 flex flex-wrap items-center justify-between gap-3">
+                    <div className="p-4 rounded-2xl bg-[#FAF8F5] dark:bg-[#1B132B] border border-[#E6E0F5] dark:border-[#1F1F24]/50 flex flex-wrap items-center justify-between gap-3">
                       <div>
                         <span className="text-[11px] font-bold text-slate-500 block">
                           {isRtl ? 'كود السداد بمنافذ فوري باي (صالح 72 ساعة):' : 'Fawry Payment Code (Valid 72h):'}
                         </span>
-                        <span className="font-mono font-black text-xl text-[#005596] dark:text-[#FFC928]" dir="ltr">
+                        <span className="font-mono font-black text-xl text-[#005596] dark:text-[#FF4D8D]" dir="ltr">
                           982{activeOrderRef.replace(/\D/g, '').padEnd(6, '7')}
                         </span>
                       </div>
@@ -641,7 +641,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                 {selectedMethod === 'cards' && (
                   <div className="space-y-3">
                     <div className="space-y-1">
-                      <label className="text-xs font-black text-[#292333] dark:text-white block">
+                      <label className="text-xs font-black text-[#1F1F24] dark:text-white block">
                         {isRtl ? 'الاسم المدون على البطاقة:' : 'Cardholder Name:'}
                       </label>
                       <input
@@ -649,12 +649,12 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                         value={cardHolder}
                         onChange={(e) => setCardHolder(e.target.value)}
                         placeholder="e.g. AHMED MOHAMED"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#140E20] border border-slate-200 dark:border-slate-800 text-xs font-bold text-[#292333] dark:text-white focus:outline-none focus:border-[#62339A]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#140E20] border border-slate-200 dark:border-slate-800 text-xs font-bold text-[#1F1F24] dark:text-white focus:outline-none focus:border-[#FF4D8D]"
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-black text-[#292333] dark:text-white block">
+                      <label className="text-xs font-black text-[#1F1F24] dark:text-white block">
                         {isRtl ? 'رقم البطاقة (16 رقماً):' : 'Card Number:'}
                       </label>
                       <input
@@ -664,13 +664,13 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                         maxLength={19}
                         placeholder="xxxx xxxx xxxx xxxx"
                         dir="ltr"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#140E20] border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-[#292333] dark:text-white focus:outline-none focus:border-[#62339A]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#140E20] border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-[#1F1F24] dark:text-white focus:outline-none focus:border-[#FF4D8D]"
                       />
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <label className="text-xs font-black text-[#292333] dark:text-white block">
+                        <label className="text-xs font-black text-[#1F1F24] dark:text-white block">
                           {isRtl ? 'تاريخ الانتهاء:' : 'Expiry Date:'}
                         </label>
                         <input
@@ -680,11 +680,11 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                           maxLength={5}
                           placeholder="MM/YY"
                           dir="ltr"
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#140E20] border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-[#292333] dark:text-white focus:outline-none focus:border-[#62339A]"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#140E20] border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-[#1F1F24] dark:text-white focus:outline-none focus:border-[#FF4D8D]"
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-xs font-black text-[#292333] dark:text-white block">
+                        <label className="text-xs font-black text-[#1F1F24] dark:text-white block">
                           {isRtl ? 'رمز الأمان (CVV):' : 'Security Code (CVV):'}
                         </label>
                         <input
@@ -694,7 +694,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                           maxLength={4}
                           placeholder="***"
                           dir="ltr"
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#140E20] border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-[#292333] dark:text-white focus:outline-none focus:border-[#62339A]"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#140E20] border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-[#1F1F24] dark:text-white focus:outline-none focus:border-[#FF4D8D]"
                         />
                       </div>
                     </div>
@@ -702,12 +702,12 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                 )}
 
                 {selectedMethod === 'cash_on_delivery' && (
-                  <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-700 space-y-1 text-xs">
-                    <div className="font-black text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
+                  <div className="p-4 rounded-2xl bg-[#F9F9FB] dark:bg-amber-950/30 border border-[#ECECF2] dark:border-amber-700 space-y-1 text-xs">
+                    <div className="font-black text-amber-900 dark:text-[#FFB3CE] flex items-center gap-1.5">
                       <AlertCircle className="w-4 h-4" />
                       <span>{isRtl ? 'تأكيد السداد عند استلام الوجبات' : 'Cash Payment on Delivery'}</span>
                     </div>
-                    <p className="text-amber-800 dark:text-amber-300 font-medium leading-relaxed">
+                    <p className="text-amber-800 dark:text-[#FF4D8D] font-medium leading-relaxed">
                       {isRtl
                         ? 'يرجى تحضير المبلغ المحدد بدقة لمندوب التوصيل عند الاستلام. سيتم إرسال إشعار بوصول المندوب مع الفاتورة الضريبية المطبوعة.'
                         : 'Please prepare the exact cash amount for our logistics courier upon delivery.'}
@@ -726,12 +726,12 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                   onClick={() => setSelectedMethod('bank_wire')}
                   className={`p-4 rounded-2xl border-2 text-start flex flex-col justify-between gap-3 cursor-pointer transition-all ${
                     selectedMethod === 'bank_wire'
-                      ? 'border-[#FFC928] bg-[#FAF7FD] dark:bg-[#261B3B] shadow-[0_8px_24px_-8px_rgba(255,201,40,0.4)]'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1326] hover:border-[#62339A]/40'
+                      ? 'border-[#FF4D8D] bg-[#FAF7FD] dark:bg-[#261B3B] shadow-[0_8px_24px_-8px_rgba(255,201,40,0.4)]'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1326] hover:border-[#FF4D8D]/40'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/50 text-[#62339A] dark:text-[#FFC928] flex items-center justify-center font-black">
+                    <div className="w-10 h-10 rounded-xl bg-pink-50 dark:bg-[#1F1F24]/50 text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center justify-center font-black">
                       <Building className="w-6 h-6" />
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -739,14 +739,14 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                         {isRtl ? 'حسابات رسمية' : 'Verified Accounts'}
                       </span>
                       {selectedMethod === 'bank_wire' && (
-                        <span className="w-5 h-5 rounded-full bg-[#62339A] text-white flex items-center justify-center">
+                        <span className="w-5 h-5 rounded-full bg-[#FF4D8D] text-white flex items-center justify-center">
                           <Check className="w-3.5 h-3.5" strokeWidth={3} />
                         </span>
                       )}
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-sm font-black text-[#292333] dark:text-white">
+                    <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
                       {isRtl ? 'التحويل البنكي المباشر (IBAN / Swift)' : 'Direct Bank Wire (IBAN)'}
                     </h3>
                     <p className="text-[11px] text-[#5E5570] dark:text-[#C4B5FD] mt-0.5">
@@ -761,8 +761,8 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                   onClick={() => setSelectedMethod('corporate_ledger')}
                   className={`p-4 rounded-2xl border-2 text-start flex flex-col justify-between gap-3 cursor-pointer transition-all ${
                     selectedMethod === 'corporate_ledger'
-                      ? 'border-[#FFC928] bg-[#FAF7FD] dark:bg-[#261B3B] shadow-[0_8px_24px_-8px_rgba(255,201,40,0.4)]'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1326] hover:border-[#62339A]/40'
+                      ? 'border-[#FF4D8D] bg-[#FAF7FD] dark:bg-[#261B3B] shadow-[0_8px_24px_-8px_rgba(255,201,40,0.4)]'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1326] hover:border-[#FF4D8D]/40'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -774,14 +774,14 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                         {isRtl ? 'عقد الشركات' : 'B2B Contract'}
                       </span>
                       {selectedMethod === 'corporate_ledger' && (
-                        <span className="w-5 h-5 rounded-full bg-[#62339A] text-white flex items-center justify-center">
+                        <span className="w-5 h-5 rounded-full bg-[#FF4D8D] text-white flex items-center justify-center">
                           <Check className="w-3.5 h-3.5" strokeWidth={3} />
                         </span>
                       )}
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-sm font-black text-[#292333] dark:text-white">
+                    <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
                       {isRtl ? 'التسوية عبر حساب العقد المؤسسي' : 'Corporate Credit Ledger'}
                     </h3>
                     <p className="text-[11px] text-[#5E5570] dark:text-[#C4B5FD] mt-0.5">
@@ -796,8 +796,8 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                   onClick={() => setSelectedMethod('payroll_deduction')}
                   className={`p-4 rounded-2xl border-2 text-start flex flex-col justify-between gap-3 cursor-pointer transition-all ${
                     selectedMethod === 'payroll_deduction'
-                      ? 'border-[#FFC928] bg-[#FAF7FD] dark:bg-[#261B3B] shadow-[0_8px_24px_-8px_rgba(255,201,40,0.4)]'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1326] hover:border-[#62339A]/40'
+                      ? 'border-[#FF4D8D] bg-[#FAF7FD] dark:bg-[#261B3B] shadow-[0_8px_24px_-8px_rgba(255,201,40,0.4)]'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1326] hover:border-[#FF4D8D]/40'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -809,14 +809,14 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                         H-A-B-E
                       </span>
                       {selectedMethod === 'payroll_deduction' && (
-                        <span className="w-5 h-5 rounded-full bg-[#62339A] text-white flex items-center justify-center">
+                        <span className="w-5 h-5 rounded-full bg-[#FF4D8D] text-white flex items-center justify-center">
                           <Check className="w-3.5 h-3.5" strokeWidth={3} />
                         </span>
                       )}
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-sm font-black text-[#292333] dark:text-white">
+                    <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
                       {isRtl ? 'الخصم المباشر من الراتب (H-A-B-E)' : 'Payroll Deduction (H-A-B-E)'}
                     </h3>
                     <p className="text-[11px] text-[#5E5570] dark:text-[#C4B5FD] mt-0.5">
@@ -827,11 +827,11 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
               </div>
 
               {/* Corporate Operational Sub-Panel */}
-              <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#1E162F] border-2 border-[#62339A]/20 space-y-4 shadow-sm">
+              <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#1E162F] border-2 border-[#FF4D8D]/20 space-y-4 shadow-sm">
                 {selectedMethod === 'bank_wire' && (
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-sm font-black text-[#292333] dark:text-white">
+                      <h4 className="text-sm font-black text-[#1F1F24] dark:text-white">
                         {isRtl ? 'اختر البنك للتحويل لحساب الشركة الوطنية الرسمي:' : 'Select Destination Bank:'}
                       </h4>
                     </div>
@@ -850,7 +850,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                           onClick={() => setSelectedBankKey(b.key)}
                           className={`p-2 rounded-xl border flex items-center gap-2 cursor-pointer transition-all ${
                             selectedBankKey === b.key
-                              ? 'border-[#62339A] bg-[#62339A]/10 text-[#62339A] dark:text-[#FFC928] font-black'
+                              ? 'border-[#FF4D8D] bg-[#FF4D8D]/10 text-[#FF4D8D] dark:text-[#FF4D8D] font-black'
                               : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#140E20] text-slate-700 dark:text-slate-300'
                           }`}
                         >
@@ -863,22 +863,22 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                     </div>
 
                     {/* Bank Details Card with Instant Copy Buttons */}
-                    <div className="p-4 rounded-2xl bg-[#F7F5FA] dark:bg-[#140E20] border border-[#62339A]/25 space-y-3 text-xs">
-                      <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#62339A]/15">
+                    <div className="p-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#140E20] border border-[#FF4D8D]/25 space-y-3 text-xs">
+                      <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#FF4D8D]/15">
                         <span className="font-bold text-slate-500">{isRtl ? 'اسم المستفيد:' : 'Beneficiary:'}</span>
-                        <span className="font-black text-[#292333] dark:text-white">{activeBank.beneficiary}</span>
+                        <span className="font-black text-[#1F1F24] dark:text-white">{activeBank.beneficiary}</span>
                       </div>
 
-                      <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#62339A]/15">
+                      <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#FF4D8D]/15">
                         <span className="font-bold text-slate-500">{isRtl ? 'رقم الحساب:' : 'Account No:'}</span>
                         <div className="flex items-center gap-2">
-                          <span className="font-mono font-black text-[#62339A] dark:text-[#FFC928]" dir="ltr">
+                          <span className="font-mono font-black text-[#FF4D8D] dark:text-[#FF4D8D]" dir="ltr">
                             {activeBank.accNo}
                           </span>
                           <button
                             type="button"
                             onClick={() => copyToClipboard(activeBank.accNo, 'acc_no')}
-                            className="p-1 text-slate-500 hover:text-[#62339A] cursor-pointer"
+                            className="p-1 text-slate-500 hover:text-[#FF4D8D] cursor-pointer"
                             title="Copy Account Number"
                           >
                             {copiedKey === 'acc_no' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -886,16 +886,16 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#62339A]/15">
+                      <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#FF4D8D]/15">
                         <span className="font-bold text-slate-500">{isRtl ? 'رقم الآيبان (IBAN):' : 'IBAN:'}</span>
                         <div className="flex items-center gap-2">
-                          <span className="font-mono font-black text-xs text-[#62339A] dark:text-[#FFC928]" dir="ltr">
+                          <span className="font-mono font-black text-xs text-[#FF4D8D] dark:text-[#FF4D8D]" dir="ltr">
                             {activeBank.iban}
                           </span>
                           <button
                             type="button"
                             onClick={() => copyToClipboard(activeBank.iban, 'iban_no')}
-                            className="p-1 text-slate-500 hover:text-[#62339A] cursor-pointer"
+                            className="p-1 text-slate-500 hover:text-[#FF4D8D] cursor-pointer"
                             title="Copy IBAN"
                           >
                             {copiedKey === 'iban_no' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -913,7 +913,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-black text-[#292333] dark:text-white block">
+                      <label className="text-xs font-black text-[#1F1F24] dark:text-white block">
                         {isRtl ? 'رقم إشعار التحويل البنكي أو رقم الشيك:' : 'Bank Transfer Slip / Cheque Ref:'}
                       </label>
                       <input
@@ -921,7 +921,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                         value={transferRef}
                         onChange={(e) => setTransferRef(e.target.value)}
                         placeholder={isRtl ? 'أدخل رقم العملية البنكية' : 'Wire Reference ID'}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#140E20] border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-[#292333] dark:text-white focus:outline-none focus:border-[#62339A]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#140E20] border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-[#1F1F24] dark:text-white focus:outline-none focus:border-[#FF4D8D]"
                       />
                     </div>
                   </div>
@@ -972,7 +972,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
           )}
 
           {/* 6. Mobile Fixed-Comfort Sticky Action Bar */}
-          <div className="p-4 rounded-3xl bg-white dark:bg-[#1E162F] border-2 border-[#62339A]/20 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="p-4 rounded-3xl bg-white dark:bg-[#1E162F] border-2 border-[#FF4D8D]/20 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-3 text-xs font-bold text-[#5E5570] dark:text-[#C4B5FD]">
               <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span>

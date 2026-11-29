@@ -210,7 +210,7 @@ export const HabeDirectInstallModal: React.FC<HabeDirectInstallModalProps> = ({
               <RealQrCode
                 value={installAppUrl}
                 size={165}
-                darkColor="#292333"
+                darkColor="#1F1F24"
                 lightColor="#ffffff"
                 alt="QR Install Ha-Be"
                 downloadFilename="Ha-Be-QR-Only.png"

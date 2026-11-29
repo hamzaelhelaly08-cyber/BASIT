@@ -1166,9 +1166,9 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
     const unclaimedExecs = executivesStatus.filter((ex) => !ex.hasPassword);
     return (
       <div dir={dir} className="w-full max-w-xl mx-auto px-2 py-4 sm:py-8 font-sans">
-        <div className="rounded-[28px] overflow-hidden border-2 border-[#0f172a] shadow-2xl bg-gradient-to-br from-[#F6D95B] via-[#FFC928] to-[#F59E0B] text-slate-950">
+        <div className="rounded-[28px] overflow-hidden border-2 border-[#0f172a] shadow-2xl bg-gradient-to-br from-[#FFB3CE] via-[#FF4D8D] to-[#F59E0B] text-slate-950">
           {/* Top Golden Header Bar */}
-          <div className="px-4 py-3 bg-white/90 backdrop-blur-md border-b border-amber-300 flex items-center justify-between gap-2">
+          <div className="px-4 py-3 bg-white/90 backdrop-blur-md border-b border-[#ECECF2] flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               {onClose ? (
                 <button
@@ -1209,7 +1209,7 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
 
           <div className="p-5 sm:p-7 space-y-5">
             <div className="text-center space-y-2">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950 text-[#FFC928] text-[11px] font-black">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950 text-[#FF4D8D] text-[11px] font-black">
                 <Lock className="w-3.5 h-3.5" />
                 <span>H-A-B-E Portal · بوابة موظفي وإدارة ها-بي</span>
               </div>
@@ -1230,7 +1230,7 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
             )}
 
             {!claimMode ? (
-              <form onSubmit={(e) => void handleAuthGatePasswordLogin(e)} className="p-4 sm:p-5 rounded-3xl bg-white/95 border border-amber-200 shadow-lg space-y-3.5">
+              <form onSubmit={(e) => void handleAuthGatePasswordLogin(e)} className="p-4 sm:p-5 rounded-3xl bg-white/95 border border-[#ECECF2] shadow-lg space-y-3.5">
                 <div>
                   <label className="block text-xs font-black text-slate-900 mb-1">
                     اسم المستخدم أو البريد أو رقم الموبايل
@@ -1318,7 +1318,7 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
                 )}
               </form>
             ) : (
-              <form onSubmit={(e) => void handleClaimExecutivePassword(e)} className="p-4 sm:p-5 rounded-3xl bg-white/95 border border-amber-200 shadow-lg space-y-3">
+              <form onSubmit={(e) => void handleClaimExecutivePassword(e)} className="p-4 sm:p-5 rounded-3xl bg-white/95 border border-[#ECECF2] shadow-lg space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-black text-red-600">تعيين كلمة المرور لأول مرة</span>
                   <button
@@ -2939,7 +2939,7 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
                 </div>
 
                 {!canApproveHabePurchases && (
-                  <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-amber-950">
+                  <div className="p-4 rounded-2xl bg-[#F9F9FB] border border-[#ECECF2] flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-amber-950">
                     <div className="flex items-center gap-2.5">
                       <Lock className="w-5 h-5 text-red-600 shrink-0" />
                       <span>

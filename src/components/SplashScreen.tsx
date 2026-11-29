@@ -50,21 +50,21 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className={`fixed inset-0 max-w-[430px] w-full mx-auto z-[100] flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#2A1459] via-[#4C1D95] to-[#3B0764] text-white transition-opacity duration-300 ${
+      className={`fixed inset-0 max-w-[430px] w-full mx-auto z-[100] flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#2A1459] via-[#E63975] to-[#1F1F24] text-white transition-opacity duration-300 ${
         exiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
       {/* Top Royal Purple Cover */}
-      <div className="relative z-20 bg-gradient-to-b from-[#2A1459] via-[#3B0764] to-[#4C1D95] pt-safe">
+      <div className="relative z-20 bg-gradient-to-b from-[#2A1459] via-[#1F1F24] to-[#E63975] pt-safe">
         <div className="px-4 pt-3 pb-2 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#FFD54F]/45 text-[10px] font-black text-[#FFD54F]">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#FFB3CE]/45 text-[10px] font-black text-[#FF4D8D]">
             <CreditCard className="w-3.5 h-3.5" />
             <span>{isRtl ? 'برنامج مزايا كارت باسط العائلي' : 'BASET Family Benefits'}</span>
           </span>
           <button
             type="button"
             onClick={handleSkip}
-            className="min-h-[36px] px-4 py-1 rounded-full bg-gradient-to-r from-[#FFD54F] to-[#FACC15] hover:brightness-105 text-[#2A1459] text-xs font-black shadow-sm transition-all cursor-pointer"
+            className="min-h-[36px] px-4 py-1 rounded-full bg-gradient-to-r from-[#FFB3CE] to-[#FACC15] hover:brightness-105 text-[#2A1459] text-xs font-black shadow-sm transition-all cursor-pointer"
           >
             {isRtl ? 'تخطي' : 'Skip'}
           </button>
@@ -78,7 +78,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
           {/* Distant Luminous Golden & Royal Purple Halo */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute w-64 h-64 rounded-full bg-[#FFD54F]/35 blur-3xl ce-splash-ring"
+            className="pointer-events-none absolute w-64 h-64 rounded-full bg-[#FFB3CE]/35 blur-3xl ce-splash-ring"
           />
           <div
             aria-hidden="true"
@@ -86,7 +86,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
           />
 
           {/* Frosted Glassmorphism Card Showcase Pedestal */}
-          <div className="relative w-full rounded-[28px] p-2.5 bg-[#16082E] border border-[#FFD54F]/60 shadow-[0_24px_60px_rgba(0,0,0,0.5),0_0_32px_rgba(255,213,79,0.28)] overflow-hidden">
+          <div className="relative w-full rounded-[28px] p-2.5 bg-[#16082E] border border-[#FFB3CE]/60 shadow-[0_24px_60px_rgba(0,0,0,0.5),0_0_32px_rgba(255,213,79,0.28)] overflow-hidden">
             <img
               src={BASET_FAMILY_CARD_ASSET}
               alt="كارت باسط الرسمي المعتمد"
@@ -96,7 +96,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
         </div>
 
         <div className="space-y-1.5 mb-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px] font-black text-[#FFD54F]">
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px] font-black text-[#FF4D8D]">
             <Sparkles className="w-3 h-3" />
             <span>BASET | باسط</span>
           </div>
@@ -106,7 +106,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
         </div>
 
         <div className="space-y-2 max-w-xs">
-          <div className="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-[#FFD54F] via-[#FACC15] to-[#EAB308] border border-white/80 shadow-[0_8px_24px_rgba(234,179,8,0.45)]">
+          <div className="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-[#FFB3CE] via-[#FACC15] to-[#EAB308] border border-white/80 shadow-[0_8px_24px_rgba(234,179,8,0.45)]">
             <ShieldCheck className="w-5 h-5 text-[#2A1459]" />
             <span className="text-sm font-black text-[#2A1459]">
               {isRtl ? 'خصومات ومزايا تصل إلى 10%' : 'Up to 10% Family Discounts'}
@@ -123,15 +123,15 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
       <BottomRoyalWaveFooter>
         <div className="flex flex-col items-center gap-2">
           <div
-            className="w-7 h-7 rounded-full border-[3px] border-[#FFD54F]/30 border-t-[#FFD54F] animate-spin"
+            className="w-7 h-7 rounded-full border-[3px] border-[#FFB3CE]/30 border-t-[#FFB3CE] animate-spin"
             style={{ animationDuration: '1.15s' }}
             aria-hidden="true"
           />
-          <span className="text-xs font-extrabold text-[#FFD54F] tracking-wide">
+          <span className="text-xs font-extrabold text-[#FF4D8D] tracking-wide">
             {isRtl ? 'جاري تجهيز برنامج مزايا كارت باسط...' : 'Preparing BASET Family Benefits...'}
           </span>
           <div className="w-40 h-1.5 rounded-full bg-[#D8B4FE]/25 overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-[#FFD54F] via-[#FACC15] to-white ce-splash-5s-bar" />
+            <div className="h-full bg-gradient-to-r from-[#FFB3CE] via-[#FACC15] to-white ce-splash-5s-bar" />
           </div>
         </div>
       </BottomRoyalWaveFooter>

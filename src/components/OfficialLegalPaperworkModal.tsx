@@ -137,7 +137,7 @@ export const OfficialLegalPaperworkModal: React.FC<OfficialLegalPaperworkModalPr
         'توريدات المواد الغذائية الجافة والمجمدة وإدارة الكنتين'
       ],
       qrCodeData: '2464216260238295',
-      badgeColor: 'bg-purple-600'
+      badgeColor: 'bg-[#FF4D8D]'
     },
     {
       id: 'food_safety_nfsa',
@@ -257,9 +257,9 @@ export const OfficialLegalPaperworkModal: React.FC<OfficialLegalPaperworkModalPr
       <div className="w-full max-w-4xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden my-auto">
         
         {/* Header Ribbon */}
-        <div className="p-4 sm:p-6 bg-gradient-to-r from-[#292333] via-[#4A2378] to-[#292333] text-white border-b border-[#62339A]/40 flex items-center justify-between">
+        <div className="p-4 sm:p-6 bg-gradient-to-r from-[#1F1F24] via-[#E63975] to-[#1F1F24] text-white border-b border-[#FF4D8D]/40 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-[#62339A] text-white flex items-center justify-center shadow-lg shadow-[#62339A]/30">
+            <div className="w-12 h-12 rounded-2xl bg-[#FF4D8D] text-white flex items-center justify-center shadow-lg shadow-[#FF4D8D]/30">
               <Building2 className="w-6 h-6 text-[#BAE6FD]" />
             </div>
             <div>
@@ -294,7 +294,7 @@ export const OfficialLegalPaperworkModal: React.FC<OfficialLegalPaperworkModalPr
               onClick={() => setActiveTab('documents')}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'documents'
-                  ? 'bg-[#62339A] text-white shadow-sm'
+                  ? 'bg-[#FF4D8D] text-white shadow-sm'
                   : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
               }`}
             >
@@ -306,7 +306,7 @@ export const OfficialLegalPaperworkModal: React.FC<OfficialLegalPaperworkModalPr
               onClick={() => setActiveTab('profile')}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'profile'
-                  ? 'bg-[#62339A] text-white shadow-sm'
+                  ? 'bg-[#FF4D8D] text-white shadow-sm'
                   : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
               }`}
             >
@@ -318,7 +318,7 @@ export const OfficialLegalPaperworkModal: React.FC<OfficialLegalPaperworkModalPr
               onClick={() => setActiveTab('packaging')}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'packaging'
-                  ? 'bg-[#62339A] text-white shadow-sm'
+                  ? 'bg-[#FF4D8D] text-white shadow-sm'
                   : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
               }`}
             >
@@ -341,7 +341,7 @@ export const OfficialLegalPaperworkModal: React.FC<OfficialLegalPaperworkModalPr
             <button
               type="button"
               onClick={handlePrintDoc}
-              className="px-3 py-1.5 rounded-xl bg-slate-900 text-white dark:bg-slate-800 hover:bg-[#62339A] text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
+              className="px-3 py-1.5 rounded-xl bg-slate-900 text-white dark:bg-slate-800 hover:bg-[#FF4D8D] text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>طباعة A4</span>
@@ -383,13 +383,13 @@ export const OfficialLegalPaperworkModal: React.FC<OfficialLegalPaperworkModalPr
                       onClick={() => setSelectedDocId(doc.id)}
                       className={`p-3 rounded-2xl border transition-all cursor-pointer ${
                         isSelected
-                          ? 'bg-[#F7F5FA] dark:bg-[#2A2040] border-[#62339A] shadow-sm'
+                          ? 'bg-[#F9F9FB] dark:bg-[#2A2040] border-[#FF4D8D] shadow-sm'
                           : 'bg-white dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-slate-300'
                       }`}
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-xs text-slate-900 dark:text-white line-clamp-1">{doc.titleAr}</span>
-                        {isSelected && <span className="w-2 h-2 rounded-full bg-[#62339A]" />}
+                        {isSelected && <span className="w-2 h-2 rounded-full bg-[#FF4D8D]" />}
                       </div>
                       <p className="text-[10px] text-slate-500 line-clamp-1 mt-0.5">{doc.authorityAr.split('—')[0]}</p>
                       <div className="flex items-center justify-between text-[9px] text-slate-400 mt-2 pt-1 border-t border-slate-100 dark:border-slate-700/60">
@@ -413,7 +413,7 @@ export const OfficialLegalPaperworkModal: React.FC<OfficialLegalPaperworkModalPr
                 {/* Document Certificate Header */}
                 <div className="border-b border-slate-200 dark:border-slate-800 pb-3 flex items-start justify-between gap-3">
                   <div>
-                    <span className="text-[10px] font-mono font-bold text-[#62339A] uppercase">وثيقة رسمية معتمدة — جمهورية مصر العربية</span>
+                    <span className="text-[10px] font-mono font-bold text-[#FF4D8D] uppercase">وثيقة رسمية معتمدة — جمهورية مصر العربية</span>
                     <h4 className="font-black text-base text-slate-900 dark:text-white mt-0.5">{activeDoc.titleAr}</h4>
                     <p className="text-xs text-slate-500">{activeDoc.authorityAr}</p>
                   </div>
@@ -491,14 +491,14 @@ export const OfficialLegalPaperworkModal: React.FC<OfficialLegalPaperworkModalPr
           {/* TAB 2: COMPANY PROFILE (التعريف الشامل) */}
           {activeTab === 'profile' && (
             <div ref={profileCardRef} className="space-y-5 bg-white dark:bg-slate-900 rounded-3xl p-2">
-              <div className="p-5 rounded-3xl bg-gradient-to-br from-[#62339A] via-[#4A2378] to-[#62339A] text-white shadow-xl space-y-3">
+              <div className="p-5 rounded-3xl bg-gradient-to-br from-[#FF4D8D] via-[#E63975] to-[#FF4D8D] text-white shadow-xl space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center p-2">
                     <Building2 className="w-8 h-8 text-white" />
                   </div>
                   <div>
                     <h3 className="font-black text-xl">الشركة الوطنية اللوجستية لتوريدات المواد الغذائية</h3>
-                    <p className="text-xs text-[#F7F5FA] font-medium">
+                    <p className="text-xs text-[#F9F9FB] font-medium">
                       ALWATANIYA LOGISTICS · إحدى كبرى المنظومات الوطنية للخدمات الغذائية والزراعية
                     </p>
                   </div>
@@ -512,13 +512,13 @@ export const OfficialLegalPaperworkModal: React.FC<OfficialLegalPaperworkModalPr
               {/* Company Metrics Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
-                  <span className="text-2xl font-black text-[#62339A] block">3</span>
+                  <span className="text-2xl font-black text-[#FF4D8D] block">3</span>
                   <span className="text-xs font-bold text-slate-800 dark:text-white">مطابخ مركزية كبرى</span>
                   <span className="text-[10px] text-slate-400 block mt-0.5">هنجر استيشن · بدر · بني سويف</span>
                 </div>
 
                 <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
-                  <span className="text-2xl font-black text-[#62339A] block">18,500</span>
+                  <span className="text-2xl font-black text-[#FF4D8D] block">18,500</span>
                   <span className="text-xs font-bold text-slate-800 dark:text-white">وجبة يومية</span>
                   <span className="text-[10px] text-slate-400 block mt-0.5">طاقة إنتاجية معتمدة</span>
                 </div>
@@ -530,7 +530,7 @@ export const OfficialLegalPaperworkModal: React.FC<OfficialLegalPaperworkModalPr
                 </div>
 
                 <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
-                  <span className="text-2xl font-black text-[#62339A] block">2,400</span>
+                  <span className="text-2xl font-black text-[#FF4D8D] block">2,400</span>
                   <span className="text-xs font-bold text-slate-800 dark:text-white">فدان مزارع تعاقدية</span>
                   <span className="text-[10px] text-slate-400 block mt-0.5">سيوة والوادي الجديد</span>
                 </div>
@@ -551,7 +551,7 @@ export const OfficialLegalPaperworkModal: React.FC<OfficialLegalPaperworkModalPr
                 <div className="flex items-center gap-3 text-xs">
                   <a
                     href="tel:01010430347"
-                    className="px-3.5 py-2 rounded-xl bg-[#62339A] text-white font-bold flex items-center gap-1.5 hover:bg-[#4A2378] transition-colors"
+                    className="px-3.5 py-2 rounded-xl bg-[#FF4D8D] text-white font-bold flex items-center gap-1.5 hover:bg-[#E63975] transition-colors"
                   >
                     <Phone className="w-3.5 h-3.5" />
                     <span>01010430347</span>
@@ -572,7 +572,7 @@ export const OfficialLegalPaperworkModal: React.FC<OfficialLegalPaperworkModalPr
           {activeTab === 'packaging' && (
             <div ref={packagingCardRef} className="space-y-4 text-center">
               <div className="p-6 rounded-3xl bg-slate-950 text-white border border-slate-800 shadow-xl space-y-4 max-w-xl mx-auto">
-                <span className="text-xs font-bold text-[#FFC928] tracking-widest uppercase">
+                <span className="text-xs font-bold text-[#FF4D8D] tracking-widest uppercase">
                   الشعار والختم الرسمي للباكينج والتعبئة والمواسم
                 </span>
 
@@ -594,7 +594,7 @@ export const OfficialLegalPaperworkModal: React.FC<OfficialLegalPaperworkModalPr
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-amber-400">
+                <div className="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-[#FF4D8D]">
                   <span className="inline-flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /><span>كرتونة وشنطة رمضان</span></span>
                   <span>·</span>
                   <span className="inline-flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /><span>عبوات تمور سيوة والمجدول</span></span>

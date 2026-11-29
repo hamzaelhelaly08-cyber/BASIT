@@ -425,9 +425,9 @@ export default function App() {
     <OwnerCmsProvider>
       <div
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
-        className="min-h-dvh w-full bg-[linear-gradient(135deg,#240046,#4B148C,#1A052E)] flex justify-center"
+        className="min-h-dvh w-full bg-[#FFFFFF] dark:bg-[#120D1D] flex justify-center"
       >
-        <div className="relative w-full max-w-[430px] mx-auto min-h-dvh bg-[#FFFDF7] dark:bg-[#1A052E] text-[#240046] dark:text-[#FFFDF7] flex flex-col shadow-2xl sm:border-x sm:border-[rgba(212,175,55,0.4)] overflow-x-clip">
+        <div className="relative w-full max-w-[430px] mx-auto min-h-dvh bg-[#FFFFFF] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] flex flex-col shadow-2xl sm:border-x sm:border-[#ECECF2] overflow-x-clip">
           <MobileHeader
             activeRoute={activeRoute}
             titleAr={ROUTE_TITLES_AR[activeRoute]}
@@ -448,21 +448,21 @@ export default function App() {
             {activeRoute === 'home' && (
               <div className="space-y-5">
                 {/* Quick Access Strip: Account / Owner / Activation Code + Standalone App Install */}
-                <section className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046] border border-[rgba(212,175,55,0.45)] p-3 shadow-xs space-y-2.5">
+                <section className="rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] p-3 shadow-xs space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <button
                       type="button"
                       id="basit-home-auth-btn"
                       onClick={() => navigateTo(isOwnerAdmin ? 'owner_finance' : 'auth_gate')}
-                      className="min-h-[44px] flex-1 px-3 py-2 rounded-xl bg-[linear-gradient(135deg,#240046,#4B148C)] border border-[rgba(212,175,55,0.45)] text-white text-xs font-black flex items-center justify-between gap-2 cursor-pointer"
+                      className="min-h-[44px] flex-1 px-3 py-2 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] border border-[#E63975] text-white text-xs font-black flex items-center justify-between gap-2 cursor-pointer shadow-xs"
                     >
                       <span className="flex items-center gap-2 min-w-0">
                         {isOwnerAdmin ? (
-                          <ShieldCheck className="w-4 h-4 text-[#FFE875] shrink-0" />
+                          <ShieldCheck className="w-4 h-4 text-white shrink-0" />
                         ) : otpSession || firebaseUser ? (
-                          <KeyRound className="w-4 h-4 text-[#FFE875] shrink-0" />
+                          <KeyRound className="w-4 h-4 text-white shrink-0" />
                         ) : (
-                          <Ticket className="w-4 h-4 text-[#FFE875] shrink-0" />
+                          <Ticket className="w-4 h-4 text-white shrink-0" />
                         )}
                         <span className="truncate">
                           {isOwnerAdmin
@@ -476,7 +476,7 @@ export default function App() {
                                 : 'Sign In / Activation Code'}
                         </span>
                       </span>
-                      <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#FFE875] text-[#240046] shrink-0">
+                      <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-white text-[#E63975] shrink-0">
                         {isOwnerAdmin
                           ? lang === 'ar'
                             ? 'المالك'
@@ -495,7 +495,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => navigateTo('auth_gate')}
-                        className="min-h-[44px] px-3 rounded-xl bg-[#FFFDF7] dark:bg-[#1A052E] border border-[rgba(212,175,55,0.45)] text-xs font-black text-[#5A189A] dark:text-[#FFE875] shrink-0 cursor-pointer"
+                        className="min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] text-xs font-black text-[#FF4D8D] dark:text-[#FFB3CE] shrink-0 cursor-pointer"
                       >
                         {lang === 'ar' ? 'الحساب' : 'Account'}
                       </button>
@@ -521,7 +521,7 @@ export default function App() {
                 />
 
                 {/* Direct Ha-Be Germany Factory Portal & Standalone App Launcher */}
-                <section className="rounded-2xl bg-[linear-gradient(135deg,#240046,#4B148C)] text-white p-3.5 border border-[rgba(212,175,55,0.5)] shadow-md flex items-center justify-between gap-2.5">
+                <section className="rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white p-3.5 border border-[#FF4D8D] shadow-md flex items-center justify-between gap-2.5">
                   <button
                     type="button"
                     onClick={() => {
@@ -533,13 +533,13 @@ export default function App() {
                     <img
                       src="/habe-icon-192.png"
                       alt="Ha-Be Germany"
-                      className="w-11 h-11 rounded-xl bg-white p-1 border border-[#FFE875]/60 object-contain shrink-0"
+                      className="w-11 h-11 rounded-xl bg-white p-1 border border-white/60 object-contain shrink-0"
                     />
                     <div className="min-w-0">
-                      <div className="text-xs font-black text-[#FFE875] truncate">
+                      <div className="text-xs font-black text-white truncate">
                         {lang === 'ar' ? 'بوابة مصنع Ha-Be الألمانية' : 'Ha-Be Germany Portal'}
                       </div>
-                      <div className="text-[11px] text-[#FFFDF7]/85 truncate">
+                      <div className="text-[11px] text-white/90 truncate">
                         {lang === 'ar' ? 'الوجبات والماركت واعتماد الموظفين' : 'Staff meals, market & payroll'}
                       </div>
                     </div>
@@ -548,7 +548,7 @@ export default function App() {
                     href="/habe"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[40px] px-3 rounded-xl bg-[linear-gradient(135deg,#FFE875,#D4AF37)] text-[#240046] text-[11px] font-black flex items-center justify-center shrink-0 shadow-xs"
+                    className="min-h-[40px] px-3 rounded-xl bg-white text-[#E63975] text-[11px] font-black flex items-center justify-center shrink-0 shadow-xs"
                   >
                     {lang === 'ar' ? 'فتح مستقل' : 'Standalone'}
                   </a>
@@ -560,7 +560,7 @@ export default function App() {
                     type="button"
                     onClick={() => navigateTo('gnh_export')}
                     aria-label={lang === 'ar' ? 'الوطنية اللوجيستية لتصدير الحاصلات الزراعية المصرية — قريباً' : 'Green Nile Harvest Export — Coming Soon'}
-                    className="relative w-28 h-28 rounded-3xl bg-white p-2.5 shadow-xl border-2 border-[#D4AF37] overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform flex items-center justify-center"
+                    className="relative w-28 h-28 rounded-3xl bg-white p-2.5 shadow-xl border-2 border-[#FFB3CE] overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform flex items-center justify-center"
                   >
                     <img
                       src="/assets/aistudio/Gemini_Generated_Image_ef6bz4ef6bz4ef6b_bd9c7b43.png"
@@ -584,18 +584,18 @@ export default function App() {
                     <div>
                       <h2
                         id="six-sectors-grid"
-                        className="text-sm font-black text-[#240046] dark:text-[#FFFDF7]"
+                        className="text-sm font-black text-[#1F1F24] dark:text-[#F9F9FB]"
                       >
                         {lang === 'ar' ? 'قطاعات منصة BASIT | باسط الستة' : 'BASIT 6 Independent Sectors'}
                       </h2>
-                      <p className="text-[11px] font-medium text-[#4B148C] dark:text-[#FFFDF7]/75">
+                      <p className="text-[11px] font-medium text-[#6E6E77] dark:text-[#F9F9FB]/75">
                         {lang === 'ar' ? 'انتقال مباشر إلى الصفحة المستقلة لكل قطاع' : 'Direct access to each standalone sector'}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => navigateTo('sectors')}
-                      className="min-h-[44px] px-3 text-xs font-black text-[#5A189A] dark:text-[#FFE875] hover:underline cursor-pointer shrink-0 flex items-center"
+                      className="min-h-[44px] px-3 text-xs font-black text-[#FF4D8D] hover:underline cursor-pointer shrink-0 flex items-center"
                     >
                       {lang === 'ar' ? 'عرض الدليل' : 'Directory'}
                     </button>
@@ -607,7 +607,7 @@ export default function App() {
                         key={sector.id}
                         type="button"
                         onClick={() => navigateTo(sector.id as SectorId)}
-                        className="group text-start rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046] border border-[rgba(212,175,55,0.4)] shadow-xs hover:shadow-md overflow-hidden flex flex-col cursor-pointer transition-all active:scale-[0.98]"
+                        className="group text-start rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] shadow-xs hover:shadow-md overflow-hidden flex flex-col cursor-pointer transition-all active:scale-[0.98]"
                       >
                         <SectorMediaImage
                           src={sector.imageUrl}
@@ -619,24 +619,24 @@ export default function App() {
                         <div className="p-2.5 flex-1 flex flex-col justify-between gap-2 w-full">
                           <div className="space-y-1">
                             <div className="flex items-center justify-between gap-1.5">
-                              <span className="font-latin text-[9.5px] font-black text-[#5A189A] dark:text-[#FFE875] leading-tight">
+                              <span className="font-latin text-[9.5px] font-black text-[#FF4D8D] leading-tight">
                                 {sector.codeEn}
                               </span>
                               <SectorIcon
                                 name={sector.iconName}
-                                className="w-4 h-4 text-[#D4AF37] shrink-0"
+                                className="w-4 h-4 text-[#FF4D8D] shrink-0"
                               />
                             </div>
-                            <h3 className="text-xs font-black text-[#240046] dark:text-[#FFFDF7] leading-snug">
+                            <h3 className="text-xs font-black text-[#1F1F24] dark:text-[#F9F9FB] leading-snug">
                               {lang === 'ar' ? sector.titleAr : sector.codeEn}
                             </h3>
-                            <p className="text-[10.5px] text-[#3B123F] dark:text-[#FFFDF7]/80 line-clamp-2 leading-snug">
+                            <p className="text-[10.5px] text-[#6E6E77] dark:text-[#F9F9FB]/80 line-clamp-2 leading-snug">
                               {sector.subtitleAr}
                             </p>
                           </div>
-                          <div className="pt-2 border-t border-[rgba(212,175,55,0.25)] flex items-center justify-between text-[11px] font-black text-[#5A189A] dark:text-[#FFE875]">
+                          <div className="pt-2 border-t border-[#ECECF2] flex items-center justify-between text-[11px] font-black text-[#FF4D8D]">
                             <span>{lang === 'ar' ? 'فتح القطاع' : 'Open'}</span>
-                            <ArrowLeft className="w-3.5 h-3.5 text-[#D4AF37]" />
+                            <ArrowLeft className="w-3.5 h-3.5 text-[#FF4D8D]" />
                           </div>
                         </div>
                       </button>
@@ -668,11 +668,11 @@ export default function App() {
             {/* SECTOR 1: CENTRAL KITCHENS NETWORK */}
             {activeRoute === 'central_kitchens' && (
               <div className="space-y-4 pb-6">
-                <section className="rounded-3xl bg-[linear-gradient(135deg,#240046,#4B148C,#1A052E)] text-white p-4 border border-[rgba(212,175,55,0.45)] shadow-md space-y-3">
+                <section className="rounded-3xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white p-4 border border-[#FF4D8D] shadow-md space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1">
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-black text-[#FFE875]">
-                        <ChefHat className="w-3.5 h-3.5 text-[#D4AF37]" />
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-black text-white/90">
+                        <ChefHat className="w-3.5 h-3.5 text-[#FFB3CE]" />
                         <span>
                           {lang === 'ar'
                             ? 'شبكة المطابخ المركزية على مستوى الجمهورية'
@@ -684,7 +684,7 @@ export default function App() {
                           ? 'استقطاب واعتماد وتشغيل المطابخ المركزية'
                           : 'Central Kitchens Contracting & Supply'}
                       </h2>
-                      <p className="text-xs text-[#FFFDF7]/85 leading-relaxed">
+                      <p className="text-xs text-white/90 leading-relaxed">
                         {lang === 'ar'
                           ? 'مقرات الإنتاج المعتمدة لتنفيذ عقود الإعاشة اليومية للعملاء والمصانع بمعايير HACCP.'
                           : 'Certified production hubs executing daily catering contracts under HACCP compliance.'}
@@ -695,9 +695,9 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setActiveCateringModal('kitchen_partner_apply')}
-                      className="min-h-[44px] px-4 rounded-xl basit-glass-btn-yellow text-xs font-black flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-[44px] px-4 rounded-xl bg-white text-[#E63975] text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-xs"
                     >
-                      <ChefHat className="w-4 h-4 text-[#240046]" />
+                      <ChefHat className="w-4 h-4 text-[#E63975]" />
                       <span>
                         {lang === 'ar' ? 'انضم كمطبخ مركزي معتمد' : 'Apply as Central Kitchen'}
                       </span>
@@ -709,16 +709,16 @@ export default function App() {
                         setBusinessTab('rfq');
                         navigateTo('business');
                       }}
-                      className="min-h-[44px] px-4 rounded-xl bg-white/12 hover:bg-white/20 border border-[rgba(212,175,55,0.4)] text-white text-xs font-black cursor-pointer"
+                      className="min-h-[44px] px-4 rounded-xl bg-white/20 hover:bg-white/30 border border-white/30 text-white text-xs font-black cursor-pointer"
                     >
                       {lang === 'ar' ? 'تعاقد كعميل (توريد وجبات)' : 'Contract Meal Supply'}
                     </button>
                     <button
                       type="button"
                       onClick={() => setActiveCateringModal('emergency_catering')}
-                      className="min-h-[44px] px-4 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] border border-[#FFE875]/60 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
+                      className="min-h-[44px] px-4 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] border border-white/60 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
                     >
-                      <Siren className="w-4 h-4 text-[#FFE875]" />
+                      <Siren className="w-4 h-4 text-white" />
                       <span>
                         {lang === 'ar' ? 'وجبات الطوارئ (تغطية فورية)' : 'Emergency Meals'}
                       </span>
@@ -743,7 +743,7 @@ export default function App() {
             {/* SECTOR 2: BASIT BUSINESS */}
             {activeRoute === 'business' && (
               <div className="space-y-5 pb-6">
-                <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#240046] border border-[rgba(212,175,55,0.4)] shadow-xs">
+                <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] shadow-xs">
                   <button
                     type="button"
                     onClick={() => {
@@ -752,8 +752,8 @@ export default function App() {
                     }}
                     className={`min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] leading-tight text-center font-black transition-colors cursor-pointer flex items-center justify-center ${
                       businessTab === 'kitchens'
-                        ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-white shadow-xs'
-                        : 'text-[#3B123F] dark:text-[#FFFDF7]/85'
+                        ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white shadow-xs'
+                        : 'text-[#6E6E77] dark:text-[#F9F9FB]/85'
                     }`}
                   >
                     {lang === 'ar' ? 'المطابخ المركزية' : 'Central Kitchens'}
@@ -763,8 +763,8 @@ export default function App() {
                     onClick={() => setBusinessTab('rfq')}
                     className={`min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] leading-tight text-center font-black transition-colors cursor-pointer flex items-center justify-center ${
                       businessTab === 'rfq'
-                        ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-white shadow-xs'
-                        : 'text-[#3B123F] dark:text-[#FFFDF7]/85'
+                        ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white shadow-xs'
+                        : 'text-[#6E6E77] dark:text-[#F9F9FB]/85'
                     }`}
                   >
                     {lang === 'ar' ? 'عروض الأسعار' : 'Quotations'}
@@ -774,8 +774,8 @@ export default function App() {
                     onClick={() => setBusinessTab('al_ain')}
                     className={`min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] leading-tight text-center font-black transition-colors cursor-pointer flex items-center justify-center ${
                       businessTab === 'al_ain'
-                        ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] text-white shadow-xs'
-                        : 'text-[#3B123F] dark:text-[#FFFDF7]/85'
+                        ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white shadow-xs'
+                        : 'text-[#6E6E77] dark:text-[#F9F9FB]/85'
                     }`}
                   >
                     {lang === 'ar' ? 'مطاعم العين' : 'Al Ain Dining'}
@@ -1044,7 +1044,7 @@ export default function App() {
             isOwnerAdmin ? (
               <React.Suspense
                 fallback={
-                  <div className="min-h-[40vh] flex items-center justify-center text-sm font-bold text-[#4C1D95] dark:text-[#F5C451]">
+                  <div className="min-h-[40vh] flex items-center justify-center text-sm font-bold text-[#FF4D8D]">
                     جاري تحميل لوحة الإدارة المالية...
                   </div>
                 }
@@ -1121,8 +1121,8 @@ export default function App() {
           {/* Toast Notification (Positioned safely below header inside 430px shell) */}
           {toastMsg && (
             <div className="fixed top-[calc(4rem+env(safe-area-inset-top,0px))] inset-x-0 mx-auto max-w-[406px] px-3 z-50 pointer-events-none">
-              <div className="pointer-events-auto rounded-2xl bg-[linear-gradient(135deg,#240046,#4B148C,#1A052E)] text-white px-4 py-3 shadow-2xl border border-[rgba(212,175,55,0.55)] flex items-center gap-2.5 text-xs font-bold">
-                <CheckCircle2 className="w-4 h-4 text-[#FFE875] shrink-0" />
+              <div className="pointer-events-auto rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white px-4 py-3 shadow-2xl border border-[#FF4D8D] flex items-center gap-2.5 text-xs font-bold">
+                <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
                 <span>{toastMsg}</span>
               </div>
             </div>

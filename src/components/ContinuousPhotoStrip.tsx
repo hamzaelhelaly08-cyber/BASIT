@@ -89,7 +89,7 @@ export const ContinuousPhotoStrip: React.FC<ContinuousPhotoStripProps> = ({
           <button
             type="button"
             onClick={() => scrollByStep('prev')}
-            className="w-9 h-9 rounded-xl bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#62339A]/30 hover:border-[#62339A] text-[#292333] dark:text-white flex items-center justify-center shadow-xs cursor-pointer transition-colors"
+            className="w-9 h-9 rounded-xl bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 hover:border-[#FF4D8D] text-[#1F1F24] dark:text-white flex items-center justify-center shadow-xs cursor-pointer transition-colors"
             aria-label="Scroll Previous"
           >
             {isRtl ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -97,7 +97,7 @@ export const ContinuousPhotoStrip: React.FC<ContinuousPhotoStripProps> = ({
           <button
             type="button"
             onClick={() => scrollByStep('next')}
-            className="w-9 h-9 rounded-xl bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#62339A]/30 hover:border-[#62339A] text-[#292333] dark:text-white flex items-center justify-center shadow-xs cursor-pointer transition-colors"
+            className="w-9 h-9 rounded-xl bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 hover:border-[#FF4D8D] text-[#1F1F24] dark:text-white flex items-center justify-center shadow-xs cursor-pointer transition-colors"
             aria-label="Scroll Next"
           >
             {isRtl ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
@@ -136,7 +136,7 @@ export const ContinuousPhotoStrip: React.FC<ContinuousPhotoStripProps> = ({
               }}
               title={isRtl ? slide.altAr : slide.altEn}
               aria-label={isRtl ? slide.altAr : slide.altEn}
-              className="group relative shrink-0 w-64 sm:w-72 h-36 sm:h-40 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:shadow-[#62339A]/20 focus:outline-none focus:ring-2 focus:ring-[#62339A] cursor-pointer transition-transform duration-200 hover:scale-[1.02] bg-[#F8FAFC] dark:bg-[#1E293B]"
+              className="group relative shrink-0 w-64 sm:w-72 h-36 sm:h-40 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:shadow-[#FF4D8D]/20 focus:outline-none focus:ring-2 focus:ring-[#FF4D8D] cursor-pointer transition-transform duration-200 hover:scale-[1.02] bg-[#F8FAFC] dark:bg-[#1E293B]"
             >
               <img
                 src={slide.imageUrl}

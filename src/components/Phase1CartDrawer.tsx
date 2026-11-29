@@ -80,24 +80,24 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#1A052E]/75 backdrop-blur-xs flex justify-center"
+      className="fixed inset-0 z-50 bg-[#F9F9FB]/75 backdrop-blur-xs flex justify-center"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[430px] bg-[#FFFDF7] dark:bg-[#1A052E] h-full shadow-2xl border-x border-[rgba(212,175,55,0.4)] flex flex-col pt-safe overflow-x-hidden"
+        className="w-full max-w-[430px] bg-[#FFFFFF] dark:bg-[#1F1F24] h-full shadow-2xl border-x border-[#ECECF2] flex flex-col pt-safe overflow-x-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-4 border-b border-[rgba(212,175,55,0.4)] flex items-center justify-between bg-[linear-gradient(135deg,#240046,#4B148C,#1A052E)] text-[#FFFFFF]">
+        <div className="p-4 border-b border-[#ECECF2] flex items-center justify-between bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#FFFFFF]">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-[14px] bg-[linear-gradient(135deg,#FFE875,#D4AF37)] text-[#240046] flex items-center justify-center shadow-sm">
+            <div className="w-11 h-11 rounded-[14px] bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] flex items-center justify-center shadow-sm">
               <ClipboardList className="w-5 h-5" strokeWidth={2} />
             </div>
             <div>
               <h3 className="text-base font-black text-[#FFFFFF]">
                 {t.cartTitle}
               </h3>
-              <p className="text-xs font-bold text-[#FFE875] tabular-nums" dir="ltr">
+              <p className="text-xs font-bold text-[#FF4D8D] tabular-nums" dir="ltr">
                 {items.reduce((sum, i) => sum + i.quantity, 0)}{' '}
                 {isRtl ? 'عنصر محفوظ' : 'saved items'}
               </p>
@@ -107,7 +107,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] min-w-[44px] text-[#FFFFFF] hover:text-[#FFE875] flex items-center justify-center cursor-pointer"
+            className="min-h-[44px] min-w-[44px] text-[#FFFFFF] hover:text-[#FF4D8D] flex items-center justify-center cursor-pointer"
             aria-label={isRtl ? 'إغلاق السلة' : 'Close Cart'}
           >
             <X className="w-5 h-5" />
@@ -118,7 +118,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
         <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#FAF8F5] dark:bg-[#120D1D]">
           {items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center p-8 space-y-3">
-              <div className="w-20 h-20 rounded-[22px] bg-[#F5F3FF] dark:bg-[#1B132B] border border-[#4C1D95]/15 text-[#4C1D95] dark:text-[#F5C451] flex items-center justify-center shadow-sm">
+              <div className="w-20 h-20 rounded-[22px] bg-[#F5F3FF] dark:bg-[#1B132B] border border-[#FF4D8D]/15 text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center justify-center shadow-sm">
                 <ClipboardList className="w-9 h-9" strokeWidth={1.85} />
               </div>
               <p className="text-sm font-black text-[#1E1633] dark:text-white">{t.cartEmpty}</p>
@@ -132,7 +132,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
             items.map((item) => (
               <div
                 key={item.id}
-                className="p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#4C1D95]/12 dark:border-[#C084FC]/20 shadow-xs space-y-2.5"
+                className="p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/12 dark:border-[#C084FC]/20 shadow-xs space-y-2.5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
@@ -140,10 +140,10 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                       <img
                         src={item.imageUrl}
                         alt={isRtl ? item.nameAr : item.nameEn}
-                        className="w-14 h-14 rounded-xl object-cover shrink-0 border border-[#4C1D95]/15 bg-[#F5F3FF]"
+                        className="w-14 h-14 rounded-xl object-cover shrink-0 border border-[#FF4D8D]/15 bg-[#F5F3FF]"
                       />
                     ) : (
-                      <div className="w-14 h-14 rounded-xl bg-[#F5F3FF] dark:bg-[#241B38] border border-[#4C1D95]/15 text-[#4C1D95] dark:text-[#F5C451] flex items-center justify-center shrink-0">
+                      <div className="w-14 h-14 rounded-xl bg-[#F5F3FF] dark:bg-[#241B38] border border-[#FF4D8D]/15 text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center justify-center shrink-0">
                         <UtensilsCrossed className="w-5 h-5" strokeWidth={1.85} />
                       </div>
                     )}
@@ -159,7 +159,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                   <button
                     type="button"
                     onClick={() => onRemoveItem(item.id)}
-                    className="min-w-[40px] min-h-[40px] rounded-xl text-[#581C87] hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                    className="min-w-[40px] min-h-[40px] rounded-xl text-[#6E6E77] hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition-colors cursor-pointer shrink-0"
                     title={t.cartRemove}
                     aria-label={t.cartRemove}
                   >
@@ -167,28 +167,28 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-[#4C1D95]/15">
+                <div className="flex items-center justify-between pt-2 border-t border-[#FF4D8D]/15">
                   <div>
                     {typeof item.approvedPrice === 'number' ? (
                       <span
-                        className="text-xs sm:text-sm font-extrabold text-[#4C1D95] tabular-nums"
+                        className="text-xs sm:text-sm font-extrabold text-[#FF4D8D] tabular-nums"
                         dir="ltr"
                       >
                         {(item.approvedPrice * item.quantity).toLocaleString()} {currencyLabel}
                       </span>
                     ) : (
-                      <span className="text-[11px] font-bold text-[#3B0764] bg-[#FFD54F]/45 px-2.5 py-1 rounded-full border border-[#EAB308]/60">
+                      <span className="text-[11px] font-bold text-[#1F1F24] bg-[#FFB3CE]/45 px-2.5 py-1 rounded-full border border-[#EAB308]/60">
                         {t.awaitingApproval}
                       </span>
                     )}
                   </div>
 
                   {/* Mobile Quantity Steppers ("− 1 +") */}
-                  <div className="flex items-center gap-1 bg-[#F5F3FF] dark:bg-[#241B38] border border-[#4C1D95]/15 p-1 rounded-full">
+                  <div className="flex items-center gap-1 bg-[#F5F3FF] dark:bg-[#241B38] border border-[#FF4D8D]/15 p-1 rounded-full">
                     <button
                       type="button"
                       onClick={() => onUpdateQty(item.id, -1)}
-                      className="w-9 h-9 rounded-full bg-white dark:bg-[#1B132B] text-[#3B0764] dark:text-white hover:bg-[#4C1D95] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-9 h-9 rounded-full bg-white dark:bg-[#1B132B] text-[#1F1F24] dark:text-white hover:bg-[#E63975] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                       aria-label="Decrease quantity"
                     >
                       <Minus className="w-3.5 h-3.5" />
@@ -199,7 +199,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                     <button
                       type="button"
                       onClick={() => onUpdateQty(item.id, 1)}
-                      className="w-9 h-9 rounded-full bg-white dark:bg-[#1B132B] text-[#3B0764] dark:text-white hover:bg-[#4C1D95] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-9 h-9 rounded-full bg-white dark:bg-[#1B132B] text-[#1F1F24] dark:text-white hover:bg-[#E63975] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                       aria-label="Increase quantity"
                     >
                       <Plus className="w-3.5 h-3.5" />
@@ -213,18 +213,18 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
 
         {/* Cart Footer Summary */}
         {items.length > 0 && (
-          <div className="p-4 sm:p-5 pb-[calc(1rem+env(safe-area-inset-bottom))] bg-white dark:bg-[#1B132B] border-t border-[#4C1D95]/12 space-y-3">
+          <div className="p-4 sm:p-5 pb-[calc(1rem+env(safe-area-inset-bottom))] bg-white dark:bg-[#1B132B] border-t border-[#FF4D8D]/12 space-y-3">
             {hasUnapprovedItems && (
-              <div className="p-2.5 rounded-2xl bg-[#FAF8F5] dark:bg-[#241B38] border border-[#4C1D95]/15 flex items-start gap-2 text-[11px] font-bold text-[#3B0764] dark:text-[#EDE9FE]">
-                <AlertCircle className="w-4 h-4 text-[#4C1D95] dark:text-[#F5C451] shrink-0 mt-0.5" />
+              <div className="p-2.5 rounded-2xl bg-[#FAF8F5] dark:bg-[#241B38] border border-[#FF4D8D]/15 flex items-start gap-2 text-[11px] font-bold text-[#1F1F24] dark:text-[#EDE9FE]">
+                <AlertCircle className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0 mt-0.5" />
                 <span>{t.cartUnapprovedNote}</span>
               </div>
             )}
 
             {/* Total Pill */}
-            <div className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-[#F5F3FF] dark:bg-[#241B38] border border-[#4C1D95]/15 text-xs">
+            <div className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-[#F5F3FF] dark:bg-[#241B38] border border-[#FF4D8D]/15 text-xs">
               <span className="font-bold text-[#5E5570] dark:text-[#C4B5FD]">{t.cartSubtotal}</span>
-              <span className="text-base font-black text-[#3B0764] dark:text-[#F5C451] tabular-nums" dir="ltr">
+              <span className="text-base font-black text-[#1F1F24] dark:text-[#FF4D8D] tabular-nums" dir="ltr">
                 {pricedSubtotal.toLocaleString()} {currencyLabel}
               </span>
             </div>
@@ -236,9 +236,9 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                 if (onProceedToB2BContract) onProceedToB2BContract();
                 else if (onCheckoutAndInvoice) onCheckoutAndInvoice();
               }}
-              className="w-full min-h-[48px] py-3 px-4 rounded-2xl bg-[linear-gradient(135deg,#240046,#4B148C,#5A189A)] hover:brightness-105 text-[#FFE875] border border-[rgba(212,175,55,0.5)] font-black text-sm flex items-center justify-center gap-2 shadow-[0_10px_22px_-8px_rgba(36,0,70,0.48)] cursor-pointer transition-transform active:scale-99"
+              className="w-full min-h-[48px] py-3 px-4 rounded-2xl bg-[linear-gradient(135deg,#1F1F24,#E63975,#FF4D8D)] hover:brightness-105 text-[#FF4D8D] border border-[#ECECF2] font-black text-sm flex items-center justify-center gap-2 shadow-[0_10px_22px_-8px_rgba(255,77,141,0.25)] cursor-pointer transition-transform active:scale-99"
             >
-              <Building className="w-4 h-4 text-[#FFE875]" />
+              <Building className="w-4 h-4 text-[#FF4D8D]" />
               <span>{isRtl ? 'متابعة للتعاقد' : 'Proceed to Contract'}</span>
             </button>
 
@@ -248,7 +248,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                 onClick={onCheckoutAndInvoice}
                 className="w-full min-h-[44px] py-2.5 px-4 rounded-2xl basit-glass-btn-yellow font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Lock className="w-4 h-4 text-[#292333]" />
+                <Lock className="w-4 h-4 text-[#1F1F24]" />
                 <span>{isRtl ? 'إتمام الطلب وإصدار فاتورة' : 'Complete Order & Invoice'}</span>
               </button>
             )}
@@ -260,8 +260,8 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                 onClick={() => setCouponOpen((prev) => !prev)}
                 className={`min-h-[44px] py-2 px-3 rounded-2xl border text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                   appliedCoupon
-                    ? 'bg-[#62339A] text-white border-[#62339A]'
-                    : 'bg-[#F7F5FA] dark:bg-[#271E3B] border-[#62339A]/20 text-[#62339A] dark:text-[#F6D95B]'
+                    ? 'bg-[#FF4D8D] text-white border-[#FF4D8D]'
+                    : 'bg-[#F9F9FB] dark:bg-[#271E3B] border-[#FF4D8D]/20 text-[#FF4D8D] dark:text-[#FFB3CE]'
                 }`}
               >
                 <Ticket className="w-4 h-4 shrink-0" />
@@ -273,8 +273,8 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                 onClick={() => setUseWalletCredit((prev) => !prev)}
                 className={`min-h-[44px] py-2 px-3 rounded-2xl border text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                   useWalletCredit
-                    ? 'bg-[#62339A] text-white border-[#62339A]'
-                    : 'bg-[#F7F5FA] dark:bg-[#271E3B] border-[#62339A]/20 text-[#62339A] dark:text-[#F6D95B]'
+                    ? 'bg-[#FF4D8D] text-white border-[#FF4D8D]'
+                    : 'bg-[#F9F9FB] dark:bg-[#271E3B] border-[#FF4D8D]/20 text-[#FF4D8D] dark:text-[#FFB3CE]'
                 }`}
               >
                 <Wallet className="w-4 h-4 shrink-0" />
@@ -283,13 +283,13 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
             </div>
 
             {couponOpen && (
-              <div className="p-2.5 rounded-2xl bg-[#FAF8F5] dark:bg-[#241B38] border border-[#4C1D95]/15 flex items-center gap-2">
+              <div className="p-2.5 rounded-2xl bg-[#FAF8F5] dark:bg-[#241B38] border border-[#FF4D8D]/15 flex items-center gap-2">
                 <input
                   type="text"
                   value={couponCode}
                   onChange={(e) => setCouponCode(e.target.value)}
                   placeholder={isRtl ? 'أدخل كود القسيمة (مثل CE-DEMO-DINE)' : 'Enter voucher code'}
-                  className="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#120D1D] border border-[#4C1D95]/20 text-xs font-bold text-[#1E1633] dark:text-white focus:outline-none"
+                  className="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#120D1D] border border-[#FF4D8D]/20 text-xs font-bold text-[#1E1633] dark:text-white focus:outline-none"
                 />
                 <button
                   type="button"
@@ -298,7 +298,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                       setAppliedCoupon(couponCode.trim().toUpperCase());
                     }
                   }}
-                  className="min-h-[44px] px-4 rounded-xl bg-[linear-gradient(135deg,#5A189A,#4B148C)] text-[#FFFFFF] text-xs font-black cursor-pointer shrink-0"
+                  className="min-h-[44px] px-4 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#FFFFFF] text-xs font-black cursor-pointer shrink-0"
                 >
                   {isRtl ? 'تطبيق' : 'Apply'}
                 </button>
@@ -329,7 +329,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
               }}
               className="w-full min-h-[46px] py-2.5 px-4 rounded-2xl basit-glass-btn-yellow font-black text-xs flex items-center justify-center gap-2 cursor-pointer shadow-md"
             >
-              <CreditCard className="w-4 h-4 text-[#292333]" />
+              <CreditCard className="w-4 h-4 text-[#1F1F24]" />
               <span>{isRtl ? 'الدفع الإلكتروني الفوري وإتمام الطلب' : 'Instant Online Payment & Checkout'}</span>
             </button>
 
@@ -343,7 +343,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                   <button
                     type="button"
                     onClick={() => setConfirmClearOpen(false)}
-                    className="min-h-[40px] px-3 rounded-xl bg-white border border-[#4C1D95]/25 text-[#3B0764] text-xs font-black cursor-pointer"
+                    className="min-h-[40px] px-3 rounded-xl bg-white border border-[#FF4D8D]/25 text-[#1F1F24] text-xs font-black cursor-pointer"
                   >
                     {isRtl ? 'الاحتفاظ بالسلة' : 'Keep Cart'}
                   </button>
@@ -366,7 +366,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                   onClick={onConvertToQuote}
                   className="flex-1 min-h-[44px] py-2.5 px-4 rounded-2xl basit-glass-btn-primary font-extrabold text-xs flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <FileText className="w-4 h-4 text-[#FFC928]" />
+                  <FileText className="w-4 h-4 text-[#FF4D8D]" />
                   <span>{t.cartConvertQuote}</span>
                 </button>
                 <button
@@ -382,7 +382,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
             )}
 
             {/* Interactive Payment Gateway Shortcuts */}
-            <div className="pt-2 border-t border-[#62339A]/10 space-y-1.5">
+            <div className="pt-2 border-t border-[#FF4D8D]/10 space-y-1.5">
               <span className="text-[10px] font-bold text-slate-500 block">
                 {isRtl ? 'اختر وسيلة السداد المفضلة للتحويل الفوري:' : 'Select instant payment method:'}
               </span>
@@ -401,7 +401,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                       setSelectedMethod(m.id);
                       setPaymentModalOpen(true);
                     }}
-                    className="px-2.5 py-1 rounded-xl bg-[#EDE9FE] hover:bg-[#4C1D95] hover:text-[#FFD54F] text-[10px] font-black text-[#3B0764] cursor-pointer transition-colors"
+                    className="px-2.5 py-1 rounded-xl bg-[#EDE9FE] hover:bg-[#E63975] hover:text-[#FF4D8D] text-[10px] font-black text-[#1F1F24] cursor-pointer transition-colors"
                   >
                     {m.label}
                   </button>

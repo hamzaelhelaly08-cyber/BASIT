@@ -423,8 +423,8 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
           onClick={() => setActiveTab('my_workspace')}
           className={`px-4 py-2 rounded-xl text-xs font-black flex items-center gap-2 transition-colors cursor-pointer ${
             activeTab === 'my_workspace'
-              ? 'bg-[#62339A] text-white shadow-xs'
-              : 'bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 text-[#292333] dark:text-[#E2E8F0]'
+              ? 'bg-[#FF4D8D] text-white shadow-xs'
+              : 'bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 text-[#1F1F24] dark:text-[#E2E8F0]'
           }`}
         >
           <Store className="w-4 h-4 text-[#A34FE8]" />
@@ -436,8 +436,8 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
           onClick={() => setActiveTab('storefront_market')}
           className={`px-4 py-2 rounded-xl text-xs font-black flex items-center gap-2 transition-colors cursor-pointer ${
             activeTab === 'storefront_market'
-              ? 'bg-[#62339A] text-white shadow-xs'
-              : 'bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 text-[#292333] dark:text-[#E2E8F0]'
+              ? 'bg-[#FF4D8D] text-white shadow-xs'
+              : 'bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 text-[#1F1F24] dark:text-[#E2E8F0]'
           }`}
         >
           <ShoppingBag className="w-4 h-4 text-[#A34FE8]" />
@@ -453,23 +453,23 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
       {activeTab === 'my_workspace' && (
         <>
           {!user ? (
-            <div className="p-8 rounded-3xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/35 text-center space-y-3">
-              <Lock className="w-8 h-8 text-[#62339A] dark:text-[#A34FE8] mx-auto" />
-              <h3 className="text-base font-black text-[#292333] dark:text-white">
+            <div className="p-8 rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 text-center space-y-3">
+              <Lock className="w-8 h-8 text-[#FF4D8D] dark:text-[#A34FE8] mx-auto" />
+              <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
                 {isRtl ? 'سجّل الدخول للوصول إلى مساحة عمل جهتك المعزولة' : 'Sign in to access your isolated workspace'}
               </h3>
               <button
                 type="button"
                 onClick={onRequireSignIn}
-                className="px-5 py-2.5 rounded-xl bg-[#62339A] text-white text-xs font-black cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-[#FF4D8D] text-white text-xs font-black cursor-pointer"
               >
                 {isRtl ? 'تسجيل الدخول بحساب Google' : 'Sign in with Google'}
               </button>
             </div>
           ) : !myTenant ? (
-            <div className="p-8 rounded-3xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/35 text-center space-y-3">
-              <Store className="w-8 h-8 text-[#62339A] dark:text-[#A34FE8] mx-auto" />
-              <h3 className="text-base font-black text-[#292333] dark:text-white">
+            <div className="p-8 rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 text-center space-y-3">
+              <Store className="w-8 h-8 text-[#FF4D8D] dark:text-[#A34FE8] mx-auto" />
+              <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
                 {isRtl ? 'لا توجد مساحة عمل معزولة مفعّلة لهذا الحساب بعد' : 'No active Tenant Workspace linked yet'}
               </h3>
               <p className="text-xs text-[#64748B] dark:text-[#94A3B8] max-w-md mx-auto">
@@ -480,7 +480,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
               <button
                 type="button"
                 onClick={onGoToOnboarding}
-                className="px-5 py-2.5 rounded-xl bg-[#62339A] text-white text-xs font-black cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-[#FF4D8D] text-white text-xs font-black cursor-pointer"
               >
                 {isRtl ? 'الانتقال إلى اختيار نوع الحساب وبوابة الانضمام' : 'Go to Account & Onboarding'}
               </button>
@@ -488,19 +488,19 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
           ) : (
             <div className="space-y-5">
               {/* Isolated Tenant Identity & Sub-Tabs */}
-              <div className="p-5 rounded-3xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/35 space-y-4">
+              <div className="p-5 rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-3.5">
                     {myTenant.logoUrl && (
                       <img
                         src={myTenant.logoUrl}
                         alt={myTenant.name}
-                        className="w-12 h-12 rounded-2xl object-cover border border-[#E2E8F0] dark:border-[#62339A]/40 bg-[#F8FAFC] shrink-0"
+                        className="w-12 h-12 rounded-2xl object-cover border border-[#E2E8F0] dark:border-[#FF4D8D]/40 bg-[#F8FAFC] shrink-0"
                       />
                     )}
                     <div>
                       <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-                        <span className="px-2.5 py-0.5 rounded-lg bg-[#62339A] text-white inline-flex items-center gap-1">
+                        <span className="px-2.5 py-0.5 rounded-lg bg-[#FF4D8D] text-white inline-flex items-center gap-1">
                           <ShieldCheck className="w-3.5 h-3.5 text-[#A34FE8]" />
                           <span>Isolated Tenant: {myTenant.tenantId}</span>
                         </span>
@@ -516,11 +516,11 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                                 ? isRtl ? 'قطاع لم يطلق بعد' : 'Unlaunched Sector'
                                 : isRtl ? 'جهة متعاقدة' : 'Contracted Entity'}
                         </span>
-                        <span className="px-2.5 py-0.5 rounded-lg bg-[#F8FAFC] dark:bg-[#292333] text-[#292333] dark:text-[#A34FE8]">
+                        <span className="px-2.5 py-0.5 rounded-lg bg-[#F8FAFC] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#A34FE8]">
                           {myTenant.entityType}
                         </span>
                       </div>
-                      <h2 className="text-lg font-black text-[#292333] dark:text-white mt-1.5">
+                      <h2 className="text-lg font-black text-[#1F1F24] dark:text-white mt-1.5">
                         {myTenant.name} — {myTenant.city}
                       </h2>
                       <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
@@ -548,8 +548,8 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                         onClick={() => setWsSubTab(tab)}
                         className={`px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer ${
                           wsSubTab === tab
-                            ? 'bg-[#62339A] text-white shadow-xs'
-                            : 'bg-[#F8FAFC] dark:bg-[#292333] text-[#292333] dark:text-[#E2E8F0]'
+                            ? 'bg-[#FF4D8D] text-white shadow-xs'
+                            : 'bg-[#F8FAFC] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#E2E8F0]'
                         }`}
                       >
                         {label}
@@ -570,7 +570,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                               ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 text-rose-800 dark:text-rose-200 font-black'
                               : exp.isExpiringSoon
                                 ? 'bg-[#0EA5E9]/15 border-[#0EA5E9] text-[#0369A1] dark:text-[#A34FE8] font-black'
-                                : 'bg-[#F7F5FA] dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#62339A]/30 text-[#62339A] dark:text-[#A34FE8] font-bold'
+                                : 'bg-[#F9F9FB] dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#FF4D8D]/30 text-[#FF4D8D] dark:text-[#A34FE8] font-bold'
                           }`}
                         >
                           <div className="flex items-center gap-2">
@@ -598,10 +598,10 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                       )}
 
                       {parsed.cleanSchedule && (
-                        <div className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#62339A]/30 flex items-start gap-2.5 text-xs">
-                          <CalendarClock className="w-4 h-4 text-[#62339A] dark:text-[#A34FE8] shrink-0 mt-0.5" />
+                        <div className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 flex items-start gap-2.5 text-xs">
+                          <CalendarClock className="w-4 h-4 text-[#FF4D8D] dark:text-[#A34FE8] shrink-0 mt-0.5" />
                           <div>
-                            <span className="font-black text-[#292333] dark:text-white">
+                            <span className="font-black text-[#1F1F24] dark:text-white">
                               {isRtl ? 'جدول الإعاشة والورديات المعتمد: ' : 'Approved Catering Schedule: '}
                             </span>
                             <span className="text-[#64748B] dark:text-[#CBD5E1]">
@@ -617,7 +617,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
 
               {/* Sub-Tab 1: Catalog & Stock */}
               {wsSubTab === 'catalog' && (
-                <div className="p-5 rounded-3xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/35 space-y-4">
+                <div className="p-5 rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 space-y-4">
                   <form onSubmit={handleSaveCatalogItem} className="grid grid-cols-1 sm:grid-cols-6 gap-3 text-xs">
                     <input
                       type="text"
@@ -625,14 +625,14 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                       value={itemTitle}
                       onChange={(e) => setItemTitle(e.target.value)}
                       placeholder={isRtl ? 'اسم الصنف / المنتج *' : 'Product / Meal Title *'}
-                      className="sm:col-span-2 px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+                      className="sm:col-span-2 px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
                     />
                     <input
                       type="text"
                       value={itemCategory}
                       onChange={(e) => setItemCategory(e.target.value)}
                       placeholder={isRtl ? 'التصنيف' : 'Category'}
-                      className="px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+                      className="px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
                     />
                     <input
                       type="number"
@@ -640,7 +640,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                       value={itemPrice}
                       onChange={(e) => setItemPrice(e.target.value)}
                       placeholder={isRtl ? 'السعر' : 'Price'}
-                      className="px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+                      className="px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
                     />
                     <input
                       type="number"
@@ -648,13 +648,13 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                       value={itemStock}
                       onChange={(e) => setItemStock(e.target.value)}
                       placeholder={isRtl ? 'المخزون' : 'Stock'}
-                      className="px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+                      className="px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
                     />
                     <div className="flex gap-1.5">
                       <button
                         type="submit"
                         disabled={savingItem}
-                        className="flex-1 px-4 py-2.5 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white font-black flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="flex-1 px-4 py-2.5 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-black flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <Plus className="w-4 h-4 text-[#A34FE8]" />
                         <span>
@@ -679,13 +679,13 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                     {myMerchantCatalog.map((item) => (
                       <div
                         key={item.itemId}
-                        className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 flex items-center justify-between gap-2 text-xs"
+                        className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 flex items-center justify-between gap-2 text-xs"
                       >
                         <div>
-                          <div className="font-black text-[#292333] dark:text-white">{item.title}</div>
+                          <div className="font-black text-[#1F1F24] dark:text-white">{item.title}</div>
                           <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                             {item.category} ·{' '}
-                            <span className="text-[#62339A] dark:text-[#A34FE8] font-bold tabular-nums">
+                            <span className="text-[#FF4D8D] dark:text-[#A34FE8] font-bold tabular-nums">
                               {item.priceEGP} ج.م
                             </span>{' '}
                             · {isRtl ? `المتاح: ${item.stockQty}` : `Stock: ${item.stockQty}`}
@@ -702,7 +702,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                               setItemStock(String(item.stockQty));
                             }}
                             title={isRtl ? 'تعديل' : 'Edit'}
-                            className="p-1.5 rounded-lg bg-white dark:bg-[#292333] text-[#62339A] dark:text-[#A34FE8] cursor-pointer"
+                            className="p-1.5 rounded-lg bg-white dark:bg-[#1F1F24] text-[#FF4D8D] dark:text-[#A34FE8] cursor-pointer"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                           </button>
@@ -735,7 +735,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
 
               {/* Sub-Tab 2: Orders */}
               {wsSubTab === 'orders' && (
-                <div className="p-5 rounded-3xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/35 space-y-3">
+                <div className="p-5 rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 space-y-3">
                   {myMerchantOrders.length === 0 ? (
                     <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                       {isRtl ? 'لا توجد طلبات واردة لمتجرك حتى الآن.' : 'No orders yet.'}
@@ -744,13 +744,13 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                     myMerchantOrders.map((ord) => (
                       <div
                         key={ord.orderId}
-                        className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                        className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
                       >
                         <div className="space-y-1">
                           <div className="font-mono text-[10px] text-[#64748B] dark:text-[#94A3B8]">
                             {ord.orderId} · {ord.status}
                           </div>
-                          <div className="font-black text-[#292333] dark:text-white">{ord.itemsSummary}</div>
+                          <div className="font-black text-[#1F1F24] dark:text-white">{ord.itemsSummary}</div>
                           <div className="text-[#64748B] dark:text-[#94A3B8]">
                             {ord.customerName} — {ord.dropoffAddress}
                           </div>
@@ -766,7 +766,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                             <button
                               type="button"
                               onClick={() => handleOrderProgress(ord, 'accepted_preparing')}
-                              className="px-3 py-1.5 rounded-xl bg-[#62339A] text-white font-bold cursor-pointer"
+                              className="px-3 py-1.5 rounded-xl bg-[#FF4D8D] text-white font-bold cursor-pointer"
                             >
                               {isRtl ? 'قبول وتجهيز' : 'Accept'}
                             </button>
@@ -800,13 +800,13 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
               {/* Sub-Tab 3: Online Payments & Settlements */}
               {wsSubTab === 'payments' && (
                 <div className="space-y-4">
-                  <div className="p-5 rounded-3xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/35 space-y-4 text-xs">
+                  <div className="p-5 rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 space-y-4 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 text-sm font-black text-[#292333] dark:text-white">
-                        <CreditCard className="w-4 h-4 text-[#62339A] dark:text-[#A34FE8]" />
+                      <div className="flex items-center gap-2 text-sm font-black text-[#1F1F24] dark:text-white">
+                        <CreditCard className="w-4 h-4 text-[#FF4D8D] dark:text-[#A34FE8]" />
                         <span>{isRtl ? 'تحصيل وسداد الفواتير عبر بوابات الدفع' : 'Online Invoice & Order Checkout'}</span>
                       </div>
-                      <span className="text-[11px] font-bold text-[#62339A] dark:text-[#A34FE8]">
+                      <span className="text-[11px] font-bold text-[#FF4D8D] dark:text-[#A34FE8]">
                         {activeCountryObj.currencyEn} ·{' '}
                         {activeCountryObj.supportedGateways
                           .map((g) => (isRtl ? PAYMENT_METHOD_LABELS[g].ar : PAYMENT_METHOD_LABELS[g].en))
@@ -820,7 +820,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                         value={checkoutOrderId}
                         onChange={(e) => setCheckoutOrderId(e.target.value)}
                         placeholder={isRtl ? 'رقم الطلب / الفاتورة' : 'Order / Invoice Ref'}
-                        className="px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+                        className="px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
                       />
                       <input
                         type="number"
@@ -829,12 +829,12 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                         value={checkoutAmount}
                         onChange={(e) => setCheckoutAmount(e.target.value)}
                         placeholder={isRtl ? 'المبلغ المطلوب' : 'Amount'}
-                        className="px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+                        className="px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
                       />
                       <select
                         value={selectedGateway}
                         onChange={(e) => setSelectedGateway(e.target.value as PaymentGatewayId)}
-                        className="px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 font-bold"
+                        className="px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 font-bold"
                       >
                         {activeCountryObj.supportedGateways.map((gw) => (
                           <option key={gw} value={gw}>
@@ -845,7 +845,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                       <button
                         type="submit"
                         disabled={checkoutBusy}
-                        className="px-4 py-2.5 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white font-black cursor-pointer"
+                        className="px-4 py-2.5 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-black cursor-pointer"
                       >
                         {checkoutBusy ? (isRtl ? 'جاري التنفيذ...' : 'Processing...') : isRtl ? 'إنشاء طلب دفع' : 'Create Payment'}
                       </button>
@@ -858,7 +858,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                             ? 'رقم محفظة فودافون كاش المعتمد للتحويل:'
                             : 'Official Vodafone Cash Wallet Number:'}
                         </span>
-                        <span dir="ltr" className="px-3 py-1 rounded-lg bg-white dark:bg-[#292333] border border-red-300 dark:border-red-700 font-mono font-black text-red-700 dark:text-[#A34FE8] select-all">
+                        <span dir="ltr" className="px-3 py-1 rounded-lg bg-white dark:bg-[#1F1F24] border border-red-300 dark:border-red-700 font-mono font-black text-red-700 dark:text-[#A34FE8] select-all">
                           {gatewayConfigs.find((g) => g.providerId === 'vodafone_cash')?.merchantPublicId || VODAFONE_CASH_NUMBER}
                         </span>
                       </div>
@@ -871,9 +871,9 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                     )}
 
                     {activeIntent && (
-                      <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#62339A]/40 space-y-3">
+                      <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#FF4D8D]/40 space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="font-black text-[#292333] dark:text-white">
+                          <div className="font-black text-[#1F1F24] dark:text-white">
                             {activeIntent.provider.toUpperCase()} ({activeIntent.mode}) — {activeIntent.gatewayReference}
                           </div>
                           <span className="px-2.5 py-0.5 rounded-md bg-[#0EA5E9] text-white font-black">
@@ -896,7 +896,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                                 type="button"
                                 disabled={checkoutBusy}
                                 onClick={() => handleSandboxOutcome(act)}
-                                className="px-3 py-1.5 rounded-lg bg-[#62339A] text-white font-bold cursor-pointer"
+                                className="px-3 py-1.5 rounded-lg bg-[#FF4D8D] text-white font-bold cursor-pointer"
                               >
                                 {isRtl ? `محاكاة نتيجة: ${act}` : `Simulate ${act}`}
                               </button>
@@ -908,16 +908,16 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
 
                     {myPaymentTransactions.length > 0 && (
                       <div className="space-y-2 pt-2">
-                        <div className="font-black text-[#292333] dark:text-white">
+                        <div className="font-black text-[#1F1F24] dark:text-white">
                           {isRtl ? 'سجل معاملات الدفع الإلكتروني' : 'Payment Transactions Log'}
                         </div>
                         {myPaymentTransactions.map((tx) => (
                           <div
                             key={tx.txId}
-                            className="p-3 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/25 flex flex-wrap items-center justify-between gap-2"
+                            className="p-3 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/25 flex flex-wrap items-center justify-between gap-2"
                           >
                             <div>
-                              <span className="font-mono font-bold text-[#62339A] dark:text-[#A34FE8]">{tx.gatewayReference}</span>
+                              <span className="font-mono font-bold text-[#FF4D8D] dark:text-[#A34FE8]">{tx.gatewayReference}</span>
                               <span className="mx-2 text-[#64748B] dark:text-[#94A3B8]">
                                 ({tx.provider.toUpperCase()} · {tx.mode})
                               </span>
@@ -926,7 +926,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                               <span className="font-black tabular-nums">
                                 {tx.amount} {tx.currency}
                               </span>
-                              <span className="px-2 py-0.5 rounded bg-white dark:bg-[#292333] font-bold">
+                              <span className="px-2 py-0.5 rounded bg-white dark:bg-[#1F1F24] font-bold">
                                 {tx.status}
                               </span>
                             </div>
@@ -937,9 +937,9 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                   </div>
 
                   {/* Ledger Settlements */}
-                  <div className="p-5 rounded-3xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/35 space-y-3">
-                    <div className="flex items-center gap-2 text-sm font-black text-[#292333] dark:text-white">
-                      <Wallet className="w-4 h-4 text-[#62339A] dark:text-[#A34FE8]" />
+                  <div className="p-5 rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 space-y-3">
+                    <div className="flex items-center gap-2 text-sm font-black text-[#1F1F24] dark:text-white">
+                      <Wallet className="w-4 h-4 text-[#FF4D8D] dark:text-[#A34FE8]" />
                       <span>{isRtl ? 'كشف حساب المستحقات والعمولات المعزول' : 'Isolated Settlements Ledger'}</span>
                     </div>
                     {myLedgerEntries.length === 0 ? (
@@ -948,10 +948,10 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                       myLedgerEntries.map((entry) => (
                         <div
                           key={entry.entryId}
-                          className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 flex items-center justify-between text-xs"
+                          className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 flex items-center justify-between text-xs"
                         >
                           <div>
-                            <div className="font-bold text-[#292333] dark:text-white">
+                            <div className="font-bold text-[#1F1F24] dark:text-white">
                               {entry.sourceType} ({entry.referenceId})
                             </div>
                             <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
@@ -973,9 +973,9 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
 
               {/* Sub-Tab 4: Team Members & RBAC */}
               {wsSubTab === 'team' && (
-                <div className="p-5 rounded-3xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/35 space-y-4 text-xs">
-                  <div className="flex items-center gap-2 text-sm font-black text-[#292333] dark:text-white">
-                    <Users className="w-4 h-4 text-[#62339A] dark:text-[#A34FE8]" />
+                <div className="p-5 rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 space-y-4 text-xs">
+                  <div className="flex items-center gap-2 text-sm font-black text-[#1F1F24] dark:text-white">
+                    <Users className="w-4 h-4 text-[#FF4D8D] dark:text-[#A34FE8]" />
                     <span>{isRtl ? 'فريق عمل المساحة المعزولة والصلاحيات' : 'Isolated Workspace Team Members'}</span>
                   </div>
 
@@ -1000,7 +1000,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                       value={staffName}
                       onChange={(e) => setStaffName(e.target.value)}
                       placeholder={isRtl ? 'اسم الموظف / المدير *' : 'Staff Name *'}
-                      className="px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+                      className="px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
                     />
                     <input
                       type="text"
@@ -1008,19 +1008,19 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                       value={staffUid}
                       onChange={(e) => setStaffUid(e.target.value)}
                       placeholder={isRtl ? 'معرف الحساب UID *' : 'Member UID *'}
-                      className="px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+                      className="px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
                     />
                     <select
                       value={staffRole}
                       onChange={(e) => setStaffRole(e.target.value as 'manager' | 'staff')}
-                      className="px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 font-bold"
+                      className="px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 font-bold"
                     >
                       <option value="manager">{isRtl ? 'مدير مساحة (Manager)' : 'Manager'}</option>
                       <option value="staff">{isRtl ? 'موظف تشغيل (Staff)' : 'Staff'}</option>
                     </select>
                     <button
                       type="submit"
-                      className="px-4 py-2 rounded-xl bg-[#62339A] text-white font-black cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-[#FF4D8D] text-white font-black cursor-pointer"
                     >
                       {isRtl ? 'إضافة عضو للفريق' : 'Add Member'}
                     </button>
@@ -1030,10 +1030,10 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                     {myTenantMembers.map((m) => (
                       <div
                         key={m.uid}
-                        className="p-3 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 flex items-center justify-between"
+                        className="p-3 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 flex items-center justify-between"
                       >
                         <div>
-                          <div className="font-black text-[#292333] dark:text-white">{m.staffName}</div>
+                          <div className="font-black text-[#1F1F24] dark:text-white">{m.staffName}</div>
                           <div className="text-[11px] font-mono text-[#64748B] dark:text-[#94A3B8]">
                             {m.uid} · {m.memberRole}
                           </div>
@@ -1055,9 +1055,9 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
 
               {/* Sub-Tab 5: Entity Catering & Partner Feedback */}
               {wsSubTab === 'feedback' && (
-                <div className="p-5 rounded-3xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/35 space-y-4 text-xs">
-                  <div className="flex items-center gap-2 text-sm font-black text-[#292333] dark:text-white">
-                    <MessageSquare className="w-4 h-4 text-[#62339A] dark:text-[#A34FE8]" />
+                <div className="p-5 rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 space-y-4 text-xs">
+                  <div className="flex items-center gap-2 text-sm font-black text-[#1F1F24] dark:text-white">
+                    <MessageSquare className="w-4 h-4 text-[#FF4D8D] dark:text-[#A34FE8]" />
                     <span>
                       {isRtl
                         ? 'ملاحظات وبلاغات جودة الإعاشة وشركاء المزايا (معزولة لهذه الجهة)'
@@ -1104,7 +1104,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                             e.target.value as 'catering_quality' | 'benefit_partner' | 'general_complaint'
                           )
                         }
-                        className="px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 font-bold"
+                        className="px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 font-bold"
                       >
                         <option value="catering_quality">
                           {isRtl ? 'ملاحظة على جودة الإعاشة والوجبات' : 'Catering Quality Feedback'}
@@ -1122,7 +1122,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                         value={fbSubject}
                         onChange={(e) => setFbSubject(e.target.value)}
                         placeholder={isRtl ? 'موضوع الملاحظة / البلاغ *' : 'Subject *'}
-                        className="px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+                        className="px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
                       />
                     </div>
                     <textarea
@@ -1131,12 +1131,12 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                       value={fbDetails}
                       onChange={(e) => setFbDetails(e.target.value)}
                       placeholder={isRtl ? 'التفاصيل المطلوب معالجتها من الإدارة المركزية...' : 'Details...'}
-                      className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+                      className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
                     />
                     <button
                       type="submit"
                       disabled={sendingFb}
-                      className="px-5 py-2.5 rounded-xl bg-[#62339A] text-white font-black cursor-pointer disabled:opacity-60"
+                      className="px-5 py-2.5 rounded-xl bg-[#FF4D8D] text-white font-black cursor-pointer disabled:opacity-60"
                     >
                       {sendingFb
                         ? isRtl ? 'جاري الإرسال...' : 'Sending...'
@@ -1145,15 +1145,15 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                   </form>
 
                   {myCateringFeedback.length > 0 && (
-                    <div className="space-y-2 pt-2 border-t border-[#E2E8F0] dark:border-[#62339A]/25">
+                    <div className="space-y-2 pt-2 border-t border-[#E2E8F0] dark:border-[#FF4D8D]/25">
                       {myCateringFeedback.map((fb) => (
                         <div
                           key={fb.feedbackId}
-                          className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 space-y-1"
+                          className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 space-y-1"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-black text-[#292333] dark:text-white">{fb.subject}</span>
-                            <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-[#292333] font-black text-[#62339A] dark:text-[#A34FE8]">
+                            <span className="font-black text-[#1F1F24] dark:text-white">{fb.subject}</span>
+                            <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-[#1F1F24] font-black text-[#FF4D8D] dark:text-[#A34FE8]">
                               {fb.status}
                             </span>
                           </div>
@@ -1200,10 +1200,10 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                       );
                     }
                   }}
-                  className="p-5 rounded-3xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/35 space-y-4 text-xs"
+                  className="p-5 rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 space-y-4 text-xs"
                 >
-                  <div className="flex items-center gap-2 text-sm font-black text-[#292333] dark:text-white">
-                    <Settings className="w-4 h-4 text-[#62339A] dark:text-[#A34FE8]" />
+                  <div className="flex items-center gap-2 text-sm font-black text-[#1F1F24] dark:text-white">
+                    <Settings className="w-4 h-4 text-[#FF4D8D] dark:text-[#A34FE8]" />
                     <span>{isRtl ? 'بيانات النشاط وإعدادات المساحة المستقلة' : 'Tenant Workspace Settings'}</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1213,7 +1213,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                         type="text"
                         value={wsName || myTenant.name}
                         onChange={(e) => setWsName(e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+                        className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
                       />
                     </div>
                     <div>
@@ -1222,7 +1222,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                         type="text"
                         value={wsCity || myTenant.city}
                         onChange={(e) => setWsCity(e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+                        className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
                       />
                     </div>
                     <div>
@@ -1233,7 +1233,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                         value={wsLogoUrl}
                         onChange={(e) => setWsLogoUrl(e.target.value)}
                         placeholder="https://..."
-                        className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+                        className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
                       />
                     </div>
                     <div>
@@ -1243,7 +1243,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                         value={wsCateringSchedule}
                         onChange={(e) => setWsCateringSchedule(e.target.value)}
                         placeholder={isRtl ? 'مثال: 3 ورديات يومياً — تسليم 7ص / 2م / 10م' : 'e.g. 3 daily shifts'}
-                        className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+                        className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
                       />
                     </div>
                   </div>
@@ -1257,7 +1257,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                   </label>
                   <button
                     type="submit"
-                    className="px-5 py-2.5 rounded-xl bg-[#62339A] text-white font-black cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-[#FF4D8D] text-white font-black cursor-pointer"
                   >
                     {isRtl ? 'حفظ التغييرات' : 'Save Workspace Settings'}
                   </button>
@@ -1271,10 +1271,10 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
       {/* TAB 2: PUBLIC MARKETPLACE & CUSTOMER ORDERS + DIRECT PAYMENT */}
       {activeTab === 'storefront_market' && (
         <div className="space-y-5">
-          <div className="p-5 rounded-3xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/35 space-y-4">
+          <div className="p-5 rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="text-base font-black text-[#292333] dark:text-white">
+                <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
                   {isRtl ? 'الجهات والمصانع والمتاجر المعتمدة في BASIT | باسط' : 'Approved Partner Storefronts'}
                 </h3>
                 <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
@@ -1284,7 +1284,7 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
               <select
                 value={selectedStoreId}
                 onChange={(e) => setSelectedStoreId(e.target.value)}
-                className="px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 text-xs font-bold"
+                className="px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 text-xs font-bold"
               >
                 <option value="all">{isRtl ? 'كل المتاجر والمصانع' : 'All Storefronts'}</option>
                 {publicStorefronts.map((s) => (
@@ -1295,15 +1295,15 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
               </select>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-[#F8FAFC] dark:bg-[#292333] p-3.5 rounded-2xl">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-[#F8FAFC] dark:bg-[#1F1F24] p-3.5 rounded-2xl">
               <input
                 type="text"
                 value={dropoffAddress}
                 onChange={(e) => setDropoffAddress(e.target.value)}
                 placeholder={isRtl ? 'عنوان التوصيل المطلوب للطلب...' : 'Delivery dropoff address...'}
-                className="px-3 py-2 rounded-xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+                className="px-3 py-2 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
               />
-              <label className="flex items-center gap-2 font-bold text-[#292333] dark:text-slate-200 cursor-pointer">
+              <label className="flex items-center gap-2 font-bold text-[#1F1F24] dark:text-slate-200 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={needsDelivery}
@@ -1328,21 +1328,21 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
                 {filteredPublicCatalog.map((item) => (
                   <div
                     key={item.itemId}
-                    className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 flex flex-col justify-between gap-3 text-xs"
+                    className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 flex flex-col justify-between gap-3 text-xs"
                   >
                     <div>
-                      <span className="text-[10px] font-bold text-[#62339A] dark:text-[#A34FE8]">{item.storeName}</span>
-                      <div className="text-sm font-black text-[#292333] dark:text-white mt-0.5">{item.title}</div>
+                      <span className="text-[10px] font-bold text-[#FF4D8D] dark:text-[#A34FE8]">{item.storeName}</span>
+                      <div className="text-sm font-black text-[#1F1F24] dark:text-white mt-0.5">{item.title}</div>
                       <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">{item.category}</div>
                     </div>
-                    <div className="flex items-center justify-between pt-2 border-t border-[#E2E8F0] dark:border-[#62339A]/25">
-                      <span className="text-sm font-black text-[#292333] dark:text-white tabular-nums">
+                    <div className="flex items-center justify-between pt-2 border-t border-[#E2E8F0] dark:border-[#FF4D8D]/25">
+                      <span className="text-sm font-black text-[#1F1F24] dark:text-white tabular-nums">
                         {item.priceEGP} {isRtl ? 'ج.م' : 'EGP'}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleCustomerOrder(item)}
-                        className="px-3.5 py-1.5 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white font-black cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-black cursor-pointer"
                       >
                         {isRtl ? 'اطلب الآن' : 'Order'}
                       </button>
@@ -1354,22 +1354,22 @@ export const MerchantWorkspaceView: React.FC<MerchantWorkspaceViewProps> = ({
           </div>
 
           {user && myCustomerOrders.length > 0 && (
-            <div className="p-5 rounded-3xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/35 space-y-3">
-              <h3 className="text-sm font-black text-[#292333] dark:text-white flex items-center gap-2">
-                <Package className="w-4 h-4 text-[#62339A] dark:text-[#A34FE8]" />
+            <div className="p-5 rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 space-y-3">
+              <h3 className="text-sm font-black text-[#1F1F24] dark:text-white flex items-center gap-2">
+                <Package className="w-4 h-4 text-[#FF4D8D] dark:text-[#A34FE8]" />
                 <span>{isRtl ? 'طلباتي التجارية' : 'My Commercial Orders'}</span>
               </h3>
               <div className="space-y-2">
                 {myCustomerOrders.map((ord) => (
                   <div
                     key={ord.orderId}
-                    className="p-3 rounded-2xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 flex flex-wrap items-center justify-between gap-2 text-xs"
+                    className="p-3 rounded-2xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 flex flex-wrap items-center justify-between gap-2 text-xs"
                   >
                     <div>
-                      <div className="font-bold text-[#292333] dark:text-white">{ord.itemsSummary}</div>
+                      <div className="font-bold text-[#1F1F24] dark:text-white">{ord.itemsSummary}</div>
                       <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">{ord.orderId} · {ord.dropoffAddress}</div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-[#62339A]/15 text-[#62339A] dark:text-[#A34FE8] font-bold flex items-center gap-1">
+                    <span className="px-2.5 py-1 rounded-full bg-[#FF4D8D]/15 text-[#FF4D8D] dark:text-[#A34FE8] font-bold flex items-center gap-1">
                       <CheckCircle2 className="w-3 h-3" />
                       {ord.status}
                     </span>

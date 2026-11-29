@@ -40,14 +40,14 @@ export const InteractivePaymentModal: React.FC<InteractivePaymentModalProps> = (
   return (
     <div className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-md animate-fade-in">
       <div
-        className="w-full max-w-3xl bg-white dark:bg-[#181126] rounded-t-[32px] sm:rounded-[32px] shadow-2xl border border-[#62339A]/30 overflow-hidden flex flex-col max-h-[94vh] sm:max-h-[90vh]"
+        className="w-full max-w-3xl bg-white dark:bg-[#181126] rounded-t-[32px] sm:rounded-[32px] shadow-2xl border border-[#FF4D8D]/30 overflow-hidden flex flex-col max-h-[94vh] sm:max-h-[90vh]"
         dir={isRtl ? 'rtl' : 'ltr'}
       >
         {/* Modal Top Bar Close Handle */}
         <div className="px-5 py-3 bg-[#201735] text-white flex items-center justify-between border-b border-white/10 shrink-0">
           <div className="flex items-center gap-2">
             <span className="w-8 h-1.5 rounded-full bg-white/30 mx-auto sm:hidden" />
-            <span className="text-xs font-black text-[#FFC928]">
+            <span className="text-xs font-black text-[#FF4D8D]">
               {isRtl ? 'بوابة الدفع الإلكتروني المباشر' : 'Direct Payment Gateway'}
             </span>
           </div>

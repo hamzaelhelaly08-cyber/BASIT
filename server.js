@@ -7205,7 +7205,8 @@ ${JSON.stringify(sampleEntries)}`
     const rawCountry = body.country;
     const country = rawCountry === "QA" || rawCountry === "OM" || rawCountry === "GB" ? rawCountry : "EG";
     const providedId = String(body.id || "").trim().toUpperCase();
-    const safeId = /^(QT|TST|KTC)-2026-[A-Z0-9]{4,8}$/.test(providedId) && !securityState.clientRequests.some((r) => r.id === providedId) ? providedId : `${reqType === "join_kitchen" ? "KTC" : "QT"}-2026-${crypto.randomInt(1e3, 9999)}`;
+    const isEmergencyReq = providedId.startsWith("EMG-") || String(body.serviceCategory || "").includes("\u0637\u0648\u0627\u0631\u0626") || String(body.notes || "").includes("\u0637\u0648\u0627\u0631\u0626");
+    const safeId = /^(QT|TST|KTC|EMG)-2026-[A-Z0-9]{4,8}$/.test(providedId) && !securityState.clientRequests.some((r) => r.id === providedId) ? providedId : `${reqType === "join_kitchen" ? "KTC" : isEmergencyReq ? "EMG" : "QT"}-2026-${crypto.randomInt(1e3, 9999)}`;
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     const record = {
       id: safeId,
@@ -7221,7 +7222,7 @@ ${JSON.stringify(sampleEntries)}`
       estimatedMealsPerDay: String(body.estimatedMealsPerDay || "").trim().slice(0, 60),
       notes: String(body.notes || "").trim().slice(0, 600),
       status: "\u062C\u062F\u064A\u062F",
-      reviewNote: "\u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 \u0627\u0644\u0637\u0644\u0628 \u0628\u0646\u062C\u0627\u062D \u0648\u062C\u0627\u0631\u064D \u0627\u0644\u062C\u062F\u0648\u0644\u0629 \u0644\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629.",
+      reviewNote: isEmergencyReq ? "\u0628\u0644\u0627\u063A \u0637\u0648\u0627\u0631\u0626 \u0625\u0639\u0627\u0634\u0629 \u0645\u0633\u062A\u0639\u062C\u0644 \u2014 \u062C\u0627\u0631\u064D \u0627\u0644\u062A\u0648\u062C\u064A\u0647 \u0627\u0644\u0641\u0648\u0631\u064A \u0644\u0623\u0642\u0631\u0628 \u0645\u0637\u0628\u062E \u0645\u0631\u0643\u0632\u064A \u0645\u0639\u062A\u0645\u062F \u0628\u0627\u0644\u062C\u0645\u0647\u0648\u0631\u064A\u0629." : "\u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 \u0627\u0644\u0637\u0644\u0628 \u0628\u0646\u062C\u0627\u062D \u0648\u062C\u0627\u0631\u064D \u0627\u0644\u062C\u062F\u0648\u0644\u0629 \u0644\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629.",
       tenantId: activeSession?.tenantId || void 0,
       submittedByUid: activeSession?.uid || void 0,
       submittedByEmail: activeSession?.email?.toLowerCase() || void 0,
@@ -7234,16 +7235,16 @@ ${JSON.stringify(sampleEntries)}`
       actorUid: activeSession?.uid || "public_applicant",
       actorEmail: activeSession?.email || record.email || record.phone,
       actorRole: activeSession?.canonicalRole || "customer",
-      action: reqType === "join_kitchen" ? "\u0637\u0644\u0628 \u0627\u0646\u0636\u0645\u0627\u0645 \u0645\u0637\u0628\u062E/\u0645\u0648\u0631\u062F \u062C\u062F\u064A\u062F" : "\u0637\u0644\u0628 \u0627\u0646\u0636\u0645\u0627\u0645 \u0639\u0645\u064A\u0644 / \u0639\u0631\u0636 \u0633\u0639\u0631 \u062C\u062F\u064A\u062F",
+      action: reqType === "join_kitchen" ? "\u0637\u0644\u0628 \u0627\u0646\u0636\u0645\u0627\u0645 \u0645\u0637\u0628\u062E/\u0645\u0648\u0631\u062F \u062C\u062F\u064A\u062F" : isEmergencyReq ? "\u0637\u0644\u0628 \u0648\u062C\u0628\u0627\u062A \u0637\u0648\u0627\u0631\u0626 \u0645\u0633\u062A\u0639\u062C\u0644 \u0644\u0644\u0634\u0631\u0643\u0627\u062A (\u062C\u0645\u064A\u0639 \u0627\u0644\u0645\u062D\u0627\u0641\u0638\u0627\u062A)" : "\u0637\u0644\u0628 \u0627\u0646\u0636\u0645\u0627\u0645 \u0639\u0645\u064A\u0644 / \u0639\u0631\u0636 \u0633\u0639\u0631 \u062C\u062F\u064A\u062F",
       targetType: "client_request",
       targetId: record.id,
-      severity: "info",
+      severity: isEmergencyReq ? "warning" : "info",
       details: `${record.organizationOrKitchenName} (${record.contactName})`
     });
     res.status(201).json({
       ok: true,
       request: record,
-      messageAr: `\u062A\u0645 \u062D\u0641\u0638 \u0637\u0644\u0628\u0643 \u0628\u0646\u062C\u0627\u062D \u0628\u0631\u0642\u0645 \u0645\u062A\u0627\u0628\u0639\u0629 ${record.id}.`
+      messageAr: isEmergencyReq ? `\u062A\u0645 \u062A\u0633\u062C\u064A\u0644 \u0637\u0644\u0628 \u0627\u0644\u0637\u0648\u0627\u0631\u0626 \u0628\u0631\u0642\u0645 ${record.id} \u0648\u062A\u0648\u062C\u064A\u0647\u0647 \u0644\u0644\u062A\u0646\u0641\u064A\u0630 \u0627\u0644\u0641\u0648\u0631\u064A.` : `\u062A\u0645 \u062D\u0641\u0638 \u0637\u0644\u0628\u0643 \u0628\u0646\u062C\u0627\u062D \u0628\u0631\u0642\u0645 \u0645\u062A\u0627\u0628\u0639\u0629 ${record.id}.`
     });
   });
   app.get("/api/client-requests", async (req, res) => {

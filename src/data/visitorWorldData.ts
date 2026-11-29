@@ -752,7 +752,7 @@ export const WATANIYA_COUPONS: CouponTemplate[] = [
     termsAr: 'قسيمة استرشادية للعاملين والمتعاقدين مع الشركة الوطنية اللوجستية عند اعتماد الشراكة مع مول العين.',
     termsEn: 'Sample voucher for National Logistics employees & contractors upon formal partnership activation.',
     iconKey: 'utensils',
-    accentGradient: 'from-[#5B18B0] via-[#852BEB] to-[#A855F7]',
+    accentGradient: 'from-[#5B18B0] via-[#FF4D8D] to-[#A855F7]',
   },
   {
     id: 'cpn_mandi_grills',
@@ -766,7 +766,7 @@ export const WATANIYA_COUPONS: CouponTemplate[] = [
     termsAr: 'يُطبق على طلبات الصالات أو التوصيل وفق اللائحة المعتمدة لاحقاً.',
     termsEn: 'Applicable on dine-in & takeaway orders once commercial terms are finalized.',
     iconKey: 'grills',
-    accentGradient: 'from-[#4C1D95] via-[#7C3AED] to-[#852BEB]',
+    accentGradient: 'from-[#FF4D8D] via-[#FF9E7D] to-[#E63975]',
   },
   {
     id: 'cpn_majlis',
@@ -780,7 +780,7 @@ export const WATANIYA_COUPONS: CouponTemplate[] = [
     termsAr: 'تشمل تجربة الكبدة الجمالي وباقات الضيافة الجماعية فور اعتماد الإدارة.',
     termsEn: 'Covers live Camel Liver experience & Majlis group packages upon approval.',
     iconKey: 'sparkles',
-    accentGradient: 'from-[#3B0764] via-[#6B21A8] to-[#852BEB]',
+    accentGradient: 'from-[#FF4D8D] via-[#FF9E7D] to-[#E63975]',
   },
   {
     id: 'cpn_barber',
@@ -794,7 +794,7 @@ export const WATANIYA_COUPONS: CouponTemplate[] = [
     termsAr: 'قسيمة مزايا للعاملين المتعاقدين وحاملي بطاقة باسط المفعّلة.',
     termsEn: 'Contractor benefit for verified BASIT Card holders.',
     iconKey: 'barber',
-    accentGradient: 'from-[#5B18B0] via-[#7E22CE] to-[#9333EA]',
+    accentGradient: 'from-[#5B18B0] via-[#7E22CE] to-[#FF4D8D]',
   },
   {
     id: 'cpn_spa_hammam',
@@ -808,7 +808,7 @@ export const WATANIYA_COUPONS: CouponTemplate[] = [
     termsAr: 'متاحة للباقات المعتمدة للعاملين وأسرهم وفق اتفاق الشراكة.',
     termsEn: 'Valid for approved employee & family wellness sessions per partnership terms.',
     iconKey: 'spa',
-    accentGradient: 'from-[#4338CA] via-[#6D28D9] to-[#852BEB]',
+    accentGradient: 'from-[#4338CA] via-[#6D28D9] to-[#FF4D8D]',
   },
   {
     id: 'cpn_salt_house',
@@ -822,7 +822,7 @@ export const WATANIYA_COUPONS: CouponTemplate[] = [
     termsAr: 'قسيمة تجربة استرخاء داخل غرفة الملح الهادئة — بدون أي التزام مالي قبل الاعتماد.',
     termsEn: 'Sample voucher for serene Salt House sessions prior to pricing approval.',
     iconKey: 'salt',
-    accentGradient: 'from-[#2A1459] via-[#5B18B0] to-[#852BEB]',
+    accentGradient: 'from-[#2A1459] via-[#5B18B0] to-[#FF4D8D]',
   },
   {
     id: 'cpn_kids_area',
@@ -836,7 +836,7 @@ export const WATANIYA_COUPONS: CouponTemplate[] = [
     termsAr: 'مخصصة لعائلات العاملين والشركات المتعاقدة مع الوطنية اللوجستية.',
     termsEn: 'Designed for families of National Logistics staff & client partners.',
     iconKey: 'kids',
-    accentGradient: 'from-[#6D28D9] via-[#852BEB] to-[#A855F7]',
+    accentGradient: 'from-[#6D28D9] via-[#FF4D8D] to-[#A855F7]',
   },
   {
     id: 'cpn_circus',
@@ -850,7 +850,7 @@ export const WATANIYA_COUPONS: CouponTemplate[] = [
     termsAr: 'قسيمة مخفضة تجريبية لعروض السيرك والألعاب بمول العين.',
     termsEn: 'Sample discount voucher for Al Ain circus pavilion shows.',
     iconKey: 'circus',
-    accentGradient: 'from-[#4C1D95] via-[#852BEB] to-[#9333EA]',
+    accentGradient: 'from-[#FF4D8D] via-[#FF9E7D] to-[#E63975]',
   },
   {
     id: 'cpn_oriental_nights',
@@ -864,7 +864,7 @@ export const WATANIYA_COUPONS: CouponTemplate[] = [
     termsAr: 'يشمل حجز طاولات أمسيات العود والضيافة الشرقية عند تفعيل التعاقد.',
     termsEn: 'Applies to Oud & Oriental evening table reservations upon contract activation.',
     iconKey: 'oud',
-    accentGradient: 'from-[#292333] via-[#4A2378] to-[#62339A]',
+    accentGradient: 'from-[#1F1F24] via-[#E63975] to-[#FF4D8D]',
   },
 ];
 

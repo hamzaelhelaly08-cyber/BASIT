@@ -172,8 +172,8 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
     const packCost = currentMonthForecast.packagingThousands * 1000 * UNIT_COSTS_EGP.packagingUnits;
 
     return [
-      { name: isRtl ? 'لحوم بلدية ومجمدة' : 'Beef & Meats', value: Math.round(meatCost), color: '#62339A' },
-      { name: isRtl ? 'دواجن ومصنعات طازجة' : 'Poultry', value: Math.round(poultryCost), color: '#FFC928' },
+      { name: isRtl ? 'لحوم بلدية ومجمدة' : 'Beef & Meats', value: Math.round(meatCost), color: '#FF4D8D' },
+      { name: isRtl ? 'دواجن ومصنعات طازجة' : 'Poultry', value: Math.round(poultryCost), color: '#FF4D8D' },
       { name: isRtl ? 'أرز ونشويات وحبوب' : 'Rice & Grains', value: Math.round(riceCost), color: '#10b981' },
       { name: isRtl ? 'خضروات ومحاصيل طازجة' : 'Fresh Produce', value: Math.round(vegCost), color: '#06b6d4' },
       { name: isRtl ? 'زيوت وسمن بلدي' : 'Oils & Fats', value: Math.round(oilsCost), color: '#8b5cf6' },
@@ -186,7 +186,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
     return tenants
       .filter(t => t.contractStatus === 'active')
       .map((t, idx) => {
-        const colors = ['#62339A', '#3b82f6', '#10b981', '#FFC928', '#8b5cf6'];
+        const colors = ['#FF4D8D', '#3b82f6', '#10b981', '#FF4D8D', '#8b5cf6'];
         const share = Math.round(((t.dailyMeals || 0) / (totalBaseDailyMeals || 1)) * 100);
         return {
           name: isRtl ? t.nameAr : t.nameEn,
@@ -223,19 +223,19 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
   };
 
   return (
-    <div className="space-y-6 bg-[#020617] text-white rounded-3xl p-4 sm:p-6 lg:p-8 border-2 border-[#62339A]/35 shadow-2xl overflow-hidden">
+    <div className="space-y-6 bg-[#020617] text-white rounded-3xl p-4 sm:p-6 lg:p-8 border-2 border-[#FF4D8D]/35 shadow-2xl overflow-hidden">
       
       {/* Top Header Banner */}
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
         <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#62339A] to-[#4A2378] p-0.5 shadow-lg shadow-[#62339A]/25 flex items-center justify-center shrink-0">
-            <div className="w-full h-full bg-[#020617] rounded-[14px] flex items-center justify-center text-[#FFC928]">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#FF4D8D] to-[#E63975] p-0.5 shadow-lg shadow-[#FF4D8D]/25 flex items-center justify-center shrink-0">
+            <div className="w-full h-full bg-[#020617] rounded-[14px] flex items-center justify-center text-[#FF4D8D]">
               <TrendingUp className="w-6 h-6 sm:w-7 sm:h-7" />
             </div>
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs uppercase tracking-widest font-black px-2.5 py-0.5 rounded-full bg-[#62339A]/20 text-[#FFC928] border border-[#62339A]/35">
+              <span className="text-xs uppercase tracking-widest font-black px-2.5 py-0.5 rounded-full bg-[#FF4D8D]/20 text-[#FF4D8D] border border-[#FF4D8D]/35">
                 محرك التنبؤ الذكي واحتياجات التوريد
               </span>
               <span className="text-xs text-slate-400 font-bold hidden sm:inline">
@@ -254,7 +254,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
         <div className="flex flex-wrap items-center gap-2.5 self-stretch sm:self-end md:self-auto">
           <button
             onClick={handleGeneratePurchaseOrder}
-            className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#62339A] to-[#4A2378] hover:from-[#4A2378] hover:to-[#62339A] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#62339A]/25 cursor-pointer"
+            className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#E63975] hover:from-[#E63975] hover:to-[#FF4D8D] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#FF4D8D]/25 cursor-pointer"
           >
             <ShoppingCart className="w-4 h-4 shrink-0" />
             <span>إصدار أمر الشراء المقترح</span>
@@ -262,7 +262,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
           {onClose && (
             <button
               onClick={onClose}
-              className="p-2.5 rounded-xl bg-[#292333] hover:bg-slate-800 border border-slate-700 text-slate-400 hover:text-white transition-all cursor-pointer shrink-0"
+              className="p-2.5 rounded-xl bg-[#1F1F24] hover:bg-slate-800 border border-slate-700 text-slate-400 hover:text-white transition-all cursor-pointer shrink-0"
               title="إغلاق"
             >
               <X className="w-5 h-5" />
@@ -272,18 +272,18 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
       </div>
 
       {/* Control Strip & What-if Scenario Modifiers */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 p-4 rounded-2xl bg-[#292333]/95 border border-slate-800">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 p-4 rounded-2xl bg-[#1F1F24]/95 border border-slate-800">
         
         {/* Tenant Filter (4 cols) */}
         <div className="md:col-span-4 space-y-1.5 min-w-0">
           <label className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
-            <Building2 className="w-3.5 h-3.5 text-[#FFC928] shrink-0" />
+            <Building2 className="w-3.5 h-3.5 text-[#FF4D8D] shrink-0" />
             <span>نطاق العميل / التعاقد:</span>
           </label>
           <select
             value={selectedTenantId}
             onChange={(e) => setSelectedTenantId(e.target.value)}
-            className="w-full max-w-full bg-[#020617] border border-slate-700 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-[#62339A] cursor-pointer truncate"
+            className="w-full max-w-full bg-[#020617] border border-slate-700 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-[#FF4D8D] cursor-pointer truncate"
           >
             <option value="all">كافة التعاقدات النشطة ({tenants.filter(t => t.contractStatus === 'active').length} منشآت متعاقدة)</option>
             {tenants.map(t => (
@@ -298,10 +298,10 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
         <div className="md:col-span-5 space-y-1.5 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
             <label className="font-bold text-slate-300 flex items-center gap-1.5">
-              <Cpu className="w-3.5 h-3.5 text-amber-400" />
+              <Cpu className="w-3.5 h-3.5 text-[#FF4D8D]" />
               <span>محاكي سيناريوهات التوسع (What-If Simulation):</span>
             </label>
-            <span className="font-mono font-bold text-[#FFC928] bg-[#62339A]/10 px-2 py-0.5 rounded border border-[#62339A]/35">
+            <span className="font-mono font-bold text-[#FF4D8D] bg-[#FF4D8D]/10 px-2 py-0.5 rounded border border-[#FF4D8D]/35">
               {volumeMultiplier === 1.0 ? 'حجم التعاقد الحالي (100%)' : `${Math.round(volumeMultiplier * 100)}% (${volumeMultiplier > 1 ? '+' : ''}${Math.round((volumeMultiplier - 1) * 100)}%)`}
             </span>
           </div>
@@ -314,7 +314,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
               step="0.05"
               value={volumeMultiplier}
               onChange={(e) => setVolumeMultiplier(parseFloat(e.target.value))}
-              className="flex-1 accent-[#62339A] cursor-pointer"
+              className="flex-1 accent-[#FF4D8D] cursor-pointer"
             />
             <span className="text-[10px] text-slate-500 font-mono">+50%</span>
             <button
@@ -358,23 +358,23 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
           <div className="text-[11px] text-slate-400 font-bold flex items-center justify-between">
             <span>إجمالي الوجبات الشهرية</span>
-            <Calendar className="w-3.5 h-3.5 text-[#FFC928]" />
+            <Calendar className="w-3.5 h-3.5 text-[#FF4D8D]" />
           </div>
           <div className="text-xl sm:text-2xl font-black text-white font-mono">
             {monthlyTotalMeals.toLocaleString()}
           </div>
-          <div className="text-[10px] text-[#FFC928]">
+          <div className="text-[10px] text-[#FF4D8D]">
             {effectiveDailyMeals.toLocaleString()} وجبة / يوم
           </div>
         </div>
 
         {/* KPI 2: Meat & Beef */}
-        <div className="p-4 rounded-2xl bg-slate-900 border border-[#62339A]/35 space-y-1">
+        <div className="p-4 rounded-2xl bg-slate-900 border border-[#FF4D8D]/35 space-y-1">
           <div className="text-[11px] text-slate-400 font-bold flex items-center justify-between">
             <span>لحوم بلدية ومفروم</span>
-            <Scale className="w-3.5 h-3.5 text-[#FFC928]" />
+            <Scale className="w-3.5 h-3.5 text-[#FF4D8D]" />
           </div>
-          <div className="text-xl sm:text-2xl font-black text-[#FFC928] font-mono">
+          <div className="text-xl sm:text-2xl font-black text-[#FF4D8D] font-mono">
             {currentMonthForecast.meatTons} <span className="text-xs font-normal">طن</span>
           </div>
           <div className="text-[10px] text-slate-400">
@@ -386,9 +386,9 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
         <div className="p-4 rounded-2xl bg-slate-900 border border-amber-500/30 space-y-1">
           <div className="text-[11px] text-slate-400 font-bold flex items-center justify-between">
             <span>دواجن وفيليه طازج</span>
-            <Boxes className="w-3.5 h-3.5 text-amber-400" />
+            <Boxes className="w-3.5 h-3.5 text-[#FF4D8D]" />
           </div>
-          <div className="text-xl sm:text-2xl font-black text-amber-400 font-mono">
+          <div className="text-xl sm:text-2xl font-black text-[#FF4D8D] font-mono">
             {currentMonthForecast.poultryTons} <span className="text-xs font-normal">طن</span>
           </div>
           <div className="text-[10px] text-slate-400">
@@ -425,12 +425,12 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
         </div>
 
         {/* KPI 6: Total Estimated Procurement Budget */}
-        <div className="p-4 rounded-2xl bg-slate-900 border border-purple-500/30 space-y-1">
+        <div className="p-4 rounded-2xl bg-slate-900 border border-[#FF4D8D]/30 space-y-1">
           <div className="text-[11px] text-slate-400 font-bold flex items-center justify-between">
             <span>موازنة الشراء التقديرية</span>
-            <DollarSign className="w-3.5 h-3.5 text-purple-400" />
+            <DollarSign className="w-3.5 h-3.5 text-[#FF4D8D]" />
           </div>
-          <div className="text-xl sm:text-2xl font-black text-purple-400 font-mono">
+          <div className="text-xl sm:text-2xl font-black text-[#FF4D8D] font-mono">
             {currentMonthForecast.costTotalMillions} <span className="text-xs font-normal">م.ج</span>
           </div>
           <div className="text-[10px] text-emerald-400 flex items-center gap-1 font-bold">
@@ -450,7 +450,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
             <div>
               <div className="flex items-center gap-2">
-                <BarChart3 className="w-4 h-4 text-[#FFC928]" />
+                <BarChart3 className="w-4 h-4 text-[#FF4D8D]" />
                 <h3 className="text-sm font-black text-white">
                   منحنى استهلاك الخامات للأشهر الستة القادمة (نوفمبر 2026 — أبريل 2027)
                 </h3>
@@ -465,7 +465,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
               <button
                 onClick={() => setChartType('bar')}
                 className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                  chartType === 'bar' ? 'bg-[#62339A] text-white' : 'text-slate-400 hover:text-white'
+                  chartType === 'bar' ? 'bg-[#FF4D8D] text-white' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 أعمدة
@@ -473,7 +473,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
               <button
                 onClick={() => setChartType('area')}
                 className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                  chartType === 'area' ? 'bg-[#62339A] text-white' : 'text-slate-400 hover:text-white'
+                  chartType === 'area' ? 'bg-[#FF4D8D] text-white' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 مساحي
@@ -481,7 +481,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
               <button
                 onClick={() => setChartType('line')}
                 className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                  chartType === 'line' ? 'bg-[#62339A] text-white' : 'text-slate-400 hover:text-white'
+                  chartType === 'line' ? 'bg-[#FF4D8D] text-white' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 خطي
@@ -498,12 +498,12 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
                   <XAxis dataKey="shortMonth" stroke="#94a3b8" tick={{ fontSize: 11 }} />
                   <YAxis stroke="#94a3b8" tick={{ fontSize: 11 }} unit=" طن" />
                   <Tooltip 
-                    contentStyle={{ backgroundColor: '#292333', borderColor: '#62339A', borderRadius: '12px', fontSize: '12px' }}
+                    contentStyle={{ backgroundColor: '#1F1F24', borderColor: '#FF4D8D', borderRadius: '12px', fontSize: '12px' }}
                     itemStyle={{ color: '#ffffff' }}
                   />
                   <Legend wrapperStyle={{ paddingTop: '10px', fontSize: '11px' }} />
-                  <Bar dataKey="meatTons" name={isRtl ? 'لحوم بلدية (طن)' : 'Beef (Tons)'} fill="#62339A" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="poultryTons" name={isRtl ? 'دواجن طازجة (طن)' : 'Poultry (Tons)'} fill="#FFC928" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="meatTons" name={isRtl ? 'لحوم بلدية (طن)' : 'Beef (Tons)'} fill="#FF4D8D" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="poultryTons" name={isRtl ? 'دواجن طازجة (طن)' : 'Poultry (Tons)'} fill="#FF4D8D" radius={[6, 6, 0, 0]} />
                   <Bar dataKey="riceTons" name={isRtl ? 'أرز وحبوب (طن)' : 'Rice (Tons)'} fill="#10b981" radius={[6, 6, 0, 0]} />
                   <Bar dataKey="vegetablesTons" name={isRtl ? 'خضروات طازجة (طن)' : 'Vegetables (Tons)'} fill="#06b6d4" radius={[6, 6, 0, 0]} />
                 </BarChart>
@@ -513,11 +513,11 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
                   <XAxis dataKey="shortMonth" stroke="#94a3b8" tick={{ fontSize: 11 }} />
                   <YAxis stroke="#94a3b8" tick={{ fontSize: 11 }} unit=" طن" />
                   <Tooltip 
-                    contentStyle={{ backgroundColor: '#292333', borderColor: '#62339A', borderRadius: '12px', fontSize: '12px' }}
+                    contentStyle={{ backgroundColor: '#1F1F24', borderColor: '#FF4D8D', borderRadius: '12px', fontSize: '12px' }}
                   />
                   <Legend wrapperStyle={{ paddingTop: '10px', fontSize: '11px' }} />
-                  <Area type="monotone" dataKey="meatTons" name={isRtl ? 'لحوم (طن)' : 'Beef'} stroke="#62339A" fill="#62339A" fillOpacity={0.3} />
-                  <Area type="monotone" dataKey="poultryTons" name={isRtl ? 'دواجن (طن)' : 'Poultry'} stroke="#FFC928" fill="#FFC928" fillOpacity={0.3} />
+                  <Area type="monotone" dataKey="meatTons" name={isRtl ? 'لحوم (طن)' : 'Beef'} stroke="#FF4D8D" fill="#FF4D8D" fillOpacity={0.3} />
+                  <Area type="monotone" dataKey="poultryTons" name={isRtl ? 'دواجن (طن)' : 'Poultry'} stroke="#FF4D8D" fill="#FF4D8D" fillOpacity={0.3} />
                   <Area type="monotone" dataKey="riceTons" name={isRtl ? 'أرز (طن)' : 'Rice'} stroke="#10b981" fill="#10b981" fillOpacity={0.3} />
                   <Area type="monotone" dataKey="vegetablesTons" name={isRtl ? 'خضروات (طن)' : 'Veg'} stroke="#06b6d4" fill="#06b6d4" fillOpacity={0.3} />
                 </AreaChart>
@@ -527,11 +527,11 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
                   <XAxis dataKey="shortMonth" stroke="#94a3b8" tick={{ fontSize: 11 }} />
                   <YAxis stroke="#94a3b8" tick={{ fontSize: 11 }} unit=" طن" />
                   <Tooltip 
-                    contentStyle={{ backgroundColor: '#292333', borderColor: '#62339A', borderRadius: '12px', fontSize: '12px' }}
+                    contentStyle={{ backgroundColor: '#1F1F24', borderColor: '#FF4D8D', borderRadius: '12px', fontSize: '12px' }}
                   />
                   <Legend wrapperStyle={{ paddingTop: '10px', fontSize: '11px' }} />
-                  <Line type="monotone" dataKey="meatTons" name={isRtl ? 'لحوم (طن)' : 'Beef'} stroke="#62339A" strokeWidth={3} dot={{ r: 5 }} />
-                  <Line type="monotone" dataKey="poultryTons" name={isRtl ? 'دواجن (طن)' : 'Poultry'} stroke="#FFC928" strokeWidth={3} dot={{ r: 5 }} />
+                  <Line type="monotone" dataKey="meatTons" name={isRtl ? 'لحوم (طن)' : 'Beef'} stroke="#FF4D8D" strokeWidth={3} dot={{ r: 5 }} />
+                  <Line type="monotone" dataKey="poultryTons" name={isRtl ? 'دواجن (طن)' : 'Poultry'} stroke="#FF4D8D" strokeWidth={3} dot={{ r: 5 }} />
                   <Line type="monotone" dataKey="riceTons" name={isRtl ? 'أرز (طن)' : 'Rice'} stroke="#10b981" strokeWidth={2} dot={{ r: 4 }} />
                   <Line type="monotone" dataKey="vegetablesTons" name={isRtl ? 'خضروات (طن)' : 'Veg'} stroke="#06b6d4" strokeWidth={2} dot={{ r: 4 }} />
                 </LineChart>
@@ -540,14 +540,14 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
           </div>
 
           {/* Ramadan Alert Banner */}
-          <div className="p-3.5 rounded-2xl bg-[#1E1410] bg-gradient-to-r from-amber-950/60 via-slate-900 to-[#4A2378]/70 border border-amber-500/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="p-3.5 rounded-2xl bg-[#1E1410] bg-gradient-to-r from-amber-950/60 via-slate-900 to-[#E63975]/70 border border-amber-500/40 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
-              <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+              <Sparkles className="w-4 h-4 text-[#FF4D8D] shrink-0" />
               <p className="text-slate-200 leading-relaxed">
-                <strong className="text-amber-400">ذروة شهر رمضان المبارك 2027 (مارس):</strong> يقفز استهلاك اللحوم بنسبة <strong>+40%</strong> والتمور وكراتين الإغاثة بنسبة <strong>+180%</strong>. يوصى ببدء عقود التوريد الآجلة قبل 60 يوماً.
+                <strong className="text-[#FF4D8D]">ذروة شهر رمضان المبارك 2027 (مارس):</strong> يقفز استهلاك اللحوم بنسبة <strong>+40%</strong> والتمور وكراتين الإغاثة بنسبة <strong>+180%</strong>. يوصى ببدء عقود التوريد الآجلة قبل 60 يوماً.
               </p>
             </div>
-            <span className="font-mono font-bold text-amber-400 text-xs px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30 whitespace-nowrap">
+            <span className="font-mono font-bold text-[#FF4D8D] text-xs px-2.5 py-1 rounded bg-[#F9F9FB]0/10 border border-amber-500/30 whitespace-nowrap">
               +55% إجمالي
             </span>
           </div>
@@ -585,7 +585,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
                   </Pie>
                   <Tooltip 
                     formatter={(val) => [`${Number(val ?? 0).toLocaleString()} ج.م`, 'القيمة']}
-                    contentStyle={{ backgroundColor: '#292333', borderColor: '#334155', borderRadius: '10px', fontSize: '11px' }}
+                    contentStyle={{ backgroundColor: '#1F1F24', borderColor: '#334155', borderRadius: '10px', fontSize: '11px' }}
                   />
                 </PieChart>
               </ResponsiveContainer>
@@ -634,7 +634,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
       </div>
 
       {/* Procurement Action Center & Strategic Decision Support */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-[#292333] bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950/40 border border-emerald-500/30 space-y-4">
+      <div className="p-5 sm:p-6 rounded-3xl bg-[#1F1F24] bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950/40 border border-emerald-500/30 space-y-4">
         
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -661,7 +661,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
           {/* Action 1: Bulk Meat Contract */}
           <div className="p-4 rounded-2xl bg-[#020617] border border-slate-800 space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-bold text-[#FFC928]">تعاقد اللحوم الربع سنوي</span>
+              <span className="font-bold text-[#FF4D8D]">تعاقد اللحوم الربع سنوي</span>
               <span className="text-[10px] text-emerald-400 font-mono font-bold whitespace-nowrap">وفر متوقع 85,000 ج.م</span>
             </div>
             <p className="text-[11px] text-slate-300 leading-relaxed">
@@ -669,7 +669,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
             </p>
             <button
               onClick={handleGeneratePurchaseOrder}
-              className="w-full py-2 px-3 bg-[#62339A]/15 hover:bg-[#4A2378]/25 text-[#FFC928] font-bold rounded-lg border border-[#62339A]/35 flex items-center justify-center gap-1 cursor-pointer transition-all"
+              className="w-full py-2 px-3 bg-[#FF4D8D]/15 hover:bg-[#E63975]/25 text-[#FF4D8D] font-bold rounded-lg border border-[#FF4D8D]/35 flex items-center justify-center gap-1 cursor-pointer transition-all"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>إعداد مسودة التعاقد المسبق</span>
@@ -697,8 +697,8 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
           {/* Action 3: Packaging & Stock Buffer */}
           <div className="p-4 rounded-2xl bg-[#020617] border border-slate-800 space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-bold text-purple-400">طلبية التعبئة الحرارية</span>
-              <span className="text-[10px] text-purple-300 font-mono font-bold whitespace-nowrap">
+              <span className="font-bold text-[#FF4D8D]">طلبية التعبئة الحرارية</span>
+              <span className="text-[10px] text-[#FFB3CE] font-mono font-bold whitespace-nowrap">
                 {currentMonthForecast.packagingThousands} ألف طبق
               </span>
             </div>
@@ -707,7 +707,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
             </p>
             <button
               onClick={() => onShowToast('تم جدولة تسليم العبوات الحرارية للمطابخ المركزية الثلاثة')}
-              className="w-full py-2 px-3 bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 font-bold rounded-lg border border-purple-500/30 flex items-center justify-center gap-1 cursor-pointer transition-all"
+              className="w-full py-2 px-3 bg-[#F9F9FB]0/15 hover:bg-[#F9F9FB]0/25 text-[#FFB3CE] font-bold rounded-lg border border-[#FF4D8D]/30 flex items-center justify-center gap-1 cursor-pointer transition-all"
             >
               <Boxes className="w-3.5 h-3.5" />
               <span>تأكيد طلب التعبئة والتغليف</span>

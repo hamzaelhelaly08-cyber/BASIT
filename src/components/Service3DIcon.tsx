@@ -125,7 +125,7 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string; strokeW
  * Unified BASIT | باسط Icon System (Instruction Set #3):
  * - Consistent Lucide Icons (uniform strokeWidth 1.85, zero emojis, zero random colors).
  * - Mobile-first clear 30–40px sizing (md = w-8 h-8 / 32px, lg = w-10 h-10 / 40px, sm = w-7 h-7 / 28px).
- * - Royal Purple (#62339A) primary geometry with clean Signature Yellow (#FFC928) accent detail.
+ * - Royal Purple (#FF4D8D) primary geometry with clean Signature Yellow (#FF4D8D) accent detail.
  * - Clean open spacing without redundant double square frames.
  */
 export const Service3DIcon: React.FC<Service3DIconProps> = ({
@@ -155,17 +155,17 @@ export const Service3DIcon: React.FC<Service3DIconProps> = ({
     <div
       className={`relative ${containerSizeClass} rounded-2xl flex items-center justify-center shrink-0 select-none ${
         highlighted
-          ? 'bg-[#F6D95B]/35 dark:bg-[#FFC928]/15'
+          ? 'bg-[#FFB3CE]/35 dark:bg-[#FF4D8D]/15'
           : 'bg-[#F2ECF9] dark:bg-[#2A1E40]'
       } transition-transform duration-200 group-hover:scale-105`}
     >
       <IconComponent
-        className={`${iconSizeClass} text-[#62339A] dark:text-[#A34FE8]`}
+        className={`${iconSizeClass} text-[#FF4D8D] dark:text-[#A34FE8]`}
         strokeWidth={1.85}
       />
       <span
         aria-hidden="true"
-        className="absolute -top-0.5 -end-0.5 w-2.5 h-2.5 rounded-full bg-[#FFC928] ring-2 ring-white dark:ring-[#1F172F]"
+        className="absolute -top-0.5 -end-0.5 w-2.5 h-2.5 rounded-full bg-[#FF4D8D] ring-2 ring-white dark:ring-[#1F172F]"
       />
     </div>
   );

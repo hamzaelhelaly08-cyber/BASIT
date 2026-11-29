@@ -80,7 +80,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
   return (
     <nav
       aria-label={isRtl ? 'شريط التنقل السفلي' : 'Bottom Tab Bar'}
-      className="fixed bottom-0 inset-x-0 mx-auto max-w-[430px] z-40 bg-[rgba(255,255,255,0.96)] dark:bg-[rgba(26,5,46,0.96)] backdrop-blur-md border-t border-[rgba(212,175,55,0.45)] pb-safe shadow-[0_-8px_24px_-8px_rgba(36,0,70,0.16)]"
+      className="fixed bottom-0 inset-x-0 mx-auto max-w-[430px] z-40 bg-[rgba(255,255,255,0.98)] dark:bg-[rgba(31,31,36,0.98)] backdrop-blur-md border-t border-[#ECECF2] pb-safe shadow-[0_-8px_24px_-8px_rgba(255,77,141,0.12)]"
     >
       <div className="grid grid-cols-5 h-16 w-full">
         {NAV_TABS.map((tab) => {
@@ -95,28 +95,28 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               aria-current={isActive ? 'page' : undefined}
               className={`relative min-h-[44px] min-w-[44px] flex flex-col items-center justify-center gap-1 px-1 transition-all cursor-pointer ${
                 isActive
-                  ? 'text-[#5A189A] dark:text-[#FFE875]'
-                  : 'text-[#3B123F] dark:text-[#FFFDF7]/75 hover:text-[#5A189A] dark:hover:text-[#FFE875]'
+                  ? 'text-[#FF4D8D]'
+                  : 'text-[#6E6E77] hover:text-[#FF4D8D]'
               }`}
             >
               {isActive && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 inset-x-3 h-[3px] rounded-b-full bg-[linear-gradient(90deg,#A855F7,#D4AF37,#FFE875)] shadow-[0_2px_10px_rgba(168,85,247,0.65)]"
+                  className="absolute top-0 inset-x-3 h-[3px] rounded-b-full bg-[linear-gradient(90deg,#FF4D8D,#FF9E7D)] shadow-[0_2px_10px_rgba(255,77,141,0.6)]"
                 />
               )}
               <span
                 className={`w-9 h-7 rounded-xl flex items-center justify-center transition-all ${
                   isActive
-                    ? 'bg-[linear-gradient(135deg,#5A189A,#4B148C,#240046)] shadow-[0_4px_12px_-3px_rgba(168,85,247,0.55)] border border-[rgba(212,175,55,0.45)]'
+                    ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] shadow-[0_4px_12px_-3px_rgba(255,77,141,0.45)] border border-[#FFB3CE]'
                     : ''
                 }`}
               >
                 <IconComponent
                   className={`w-[19px] h-[19px] shrink-0 ${
                     isActive
-                      ? 'text-[#FFE875]'
-                      : 'text-[#5A189A] dark:text-[#D4AF37]'
+                      ? 'text-[#FFFFFF]'
+                      : 'text-[#6E6E77]'
                   }`}
                   strokeWidth={isActive ? 2.3 : 1.9}
                 />

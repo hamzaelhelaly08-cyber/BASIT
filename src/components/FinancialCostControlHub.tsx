@@ -358,12 +358,12 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
   // ==================== OWNER PIN LOCK GATE SCREEN ====================
   if (!isUnlocked) {
     return (
-      <div className="max-w-md mx-auto my-12 p-8 rounded-[32px] bg-white dark:bg-[#292333] border-2 border-[#62339A]/40 shadow-[0_20px_50px_rgba(98,51,154,0.25)] space-y-6 text-center">
-        <div className="w-16 h-16 rounded-2xl bg-[#62339A] text-[#FFC928] mx-auto flex items-center justify-center shadow-lg">
+      <div className="max-w-md mx-auto my-12 p-8 rounded-[32px] bg-white dark:bg-[#1F1F24] border-2 border-[#FF4D8D]/40 shadow-[0_20px_50px_rgba(98,51,154,0.25)] space-y-6 text-center">
+        <div className="w-16 h-16 rounded-2xl bg-[#FF4D8D] text-[#FF4D8D] mx-auto flex items-center justify-center shadow-lg">
           <Lock className="w-8 h-8" />
         </div>
         <div className="space-y-2">
-          <h2 className="text-xl sm:text-2xl font-black text-[#292333] dark:text-white">
+          <h2 className="text-xl sm:text-2xl font-black text-[#1F1F24] dark:text-white">
             {isRtl ? 'بوابة الخصوصية والأمان — المالك فقط' : 'Owner-Only Financial Security Gate'}
           </h2>
           <p className="text-xs font-bold text-slate-500 dark:text-slate-400">
@@ -383,12 +383,12 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
               value={enteredPin}
               onChange={(e) => setEnteredPin(e.target.value)}
               placeholder={isRtl ? 'أدخل الرقم السري (الافتراضي: 1234)' : 'Enter PIN (Default: 1234)'}
-              className="min-h-[48px] w-full ps-11 pe-4 rounded-2xl bg-slate-100 dark:bg-[#1E162F] border border-slate-300 dark:border-[#62339A]/40 text-sm font-black tracking-widest text-center"
+              className="min-h-[48px] w-full ps-11 pe-4 rounded-2xl bg-slate-100 dark:bg-[#1E162F] border border-slate-300 dark:border-[#FF4D8D]/40 text-sm font-black tracking-widest text-center"
             />
           </div>
           <button
             type="submit"
-            className="min-h-[48px] w-full rounded-2xl bg-[#62339A] hover:bg-[#4A2378] text-white text-xs font-black cursor-pointer shadow-md active:scale-95 transition-transform"
+            className="min-h-[48px] w-full rounded-2xl bg-[#FF4D8D] hover:bg-[#E63975] text-white text-xs font-black cursor-pointer shadow-md active:scale-95 transition-transform"
           >
             {isRtl ? 'فتح القفل المحاسبي' : 'Unlock Financial System'}
           </button>
@@ -404,9 +404,9 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
   return (
     <div className="space-y-6 pb-16">
       {/* 1. Header with Privacy Eye Toggle & Clean Start Options */}
-      <div className="p-5 sm:p-6 rounded-[28px] bg-gradient-to-br from-[#1E162F] via-[#292333] to-[#120B1F] text-white border border-[#FFC928]/30 shadow-[0_15px_40px_rgba(98,51,154,0.3)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 rounded-[28px] bg-gradient-to-br from-[#1E162F] via-[#1F1F24] to-[#120B1F] text-white border border-[#FF4D8D]/30 shadow-[0_15px_40px_rgba(98,51,154,0.3)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#FFC928] via-[#F59E0B] to-[#D97706] flex items-center justify-center text-[#292333] shadow-lg shrink-0">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#FF4D8D] via-[#F59E0B] to-[#D97706] flex items-center justify-center text-[#1F1F24] shadow-lg shrink-0">
             <ShieldCheck className="w-7 h-7" />
           </div>
           <div className="space-y-1">
@@ -434,7 +434,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
             className="min-h-[44px] px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-black text-white flex items-center gap-2 cursor-pointer transition-colors shadow-xs"
             title={isMasked ? 'إظهار الأرصدة' : 'إخفاء الأرصدة (خصوصية)'}
           >
-            {isMasked ? <EyeOff className="w-4 h-4 text-[#FFC928]" /> : <Eye className="w-4 h-4 text-emerald-400" />}
+            {isMasked ? <EyeOff className="w-4 h-4 text-[#FF4D8D]" /> : <Eye className="w-4 h-4 text-emerald-400" />}
             <span>{isMasked ? (isRtl ? 'إظهار الأرقام' : 'Reveal') : isRtl ? 'وضع الخصوصية (إخفاء)' : 'Mask Privacy'}</span>
           </button>
 
@@ -443,7 +443,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
             onClick={() => setShowChangePin(!showChangePin)}
             className="min-h-[44px] px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/20 text-xs font-black text-white flex items-center gap-1.5 cursor-pointer"
           >
-            <KeyRound className="w-3.5 h-3.5 text-[#FFC928]" />
+            <KeyRound className="w-3.5 h-3.5 text-[#FF4D8D]" />
             <span>{isRtl ? 'تغيير الرقم السري' : 'Change PIN'}</span>
           </button>
 
@@ -460,8 +460,8 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
 
       {/* Change PIN Modal / Form */}
       {showChangePin && (
-        <form onSubmit={handleChangePin} className="p-5 rounded-3xl bg-white dark:bg-[#292333] border border-[#62339A]/30 space-y-3 max-w-sm">
-          <div className="text-xs font-black text-[#292333] dark:text-white">
+        <form onSubmit={handleChangePin} className="p-5 rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#FF4D8D]/30 space-y-3 max-w-sm">
+          <div className="text-xs font-black text-[#1F1F24] dark:text-white">
             {isRtl ? 'تعيين رقم سري جديد للمالك:' : 'Set New Owner PIN:'}
           </div>
           <input
@@ -476,7 +476,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
           <div className="flex gap-2">
             <button
               type="submit"
-              className="px-4 py-2 rounded-xl bg-[#62339A] text-white text-xs font-black cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#FF4D8D] text-white text-xs font-black cursor-pointer"
             >
               {isRtl ? 'حفظ الرقم السري' : 'Save PIN'}
             </button>
@@ -493,42 +493,42 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
 
       {/* 2. Real-Time Accounts & Wallets Balance Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#292333] border border-rose-500/30 space-y-1 shadow-xs">
+        <div className="p-4 rounded-2xl bg-white dark:bg-[#1F1F24] border border-rose-500/30 space-y-1 shadow-xs">
           <div className="flex items-center justify-between text-xs font-bold text-rose-600">
             <span>{isRtl ? 'فودافون كاش' : 'Vodafone Cash'}</span>
             <Smartphone className="w-4 h-4" />
           </div>
-          <div className="text-lg sm:text-xl font-black text-[#292333] dark:text-white tabular-nums" dir="ltr">
+          <div className="text-lg sm:text-xl font-black text-[#1F1F24] dark:text-white tabular-nums" dir="ltr">
             {fmt(summary.vodafoneCashBalance)} <span className="text-xs font-bold">EGP</span>
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#292333] border border-blue-500/30 space-y-1 shadow-xs">
+        <div className="p-4 rounded-2xl bg-white dark:bg-[#1F1F24] border border-blue-500/30 space-y-1 shadow-xs">
           <div className="flex items-center justify-between text-xs font-bold text-blue-600">
             <span>{isRtl ? 'الحساب البنكي' : 'Bank Account'}</span>
             <CreditCard className="w-4 h-4" />
           </div>
-          <div className="text-lg sm:text-xl font-black text-[#292333] dark:text-white tabular-nums" dir="ltr">
+          <div className="text-lg sm:text-xl font-black text-[#1F1F24] dark:text-white tabular-nums" dir="ltr">
             {fmt(summary.bankBalance)} <span className="text-xs font-bold">EGP</span>
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#292333] border border-amber-500/30 space-y-1 shadow-xs">
+        <div className="p-4 rounded-2xl bg-white dark:bg-[#1F1F24] border border-amber-500/30 space-y-1 shadow-xs">
           <div className="flex items-center justify-between text-xs font-bold text-amber-600">
             <span>{isRtl ? 'النقدية (الخزنة)' : 'Cash in Hand'}</span>
             <Banknote className="w-4 h-4" />
           </div>
-          <div className="text-lg sm:text-xl font-black text-[#292333] dark:text-white tabular-nums" dir="ltr">
+          <div className="text-lg sm:text-xl font-black text-[#1F1F24] dark:text-white tabular-nums" dir="ltr">
             {fmt(summary.cashBalance)} <span className="text-xs font-bold">EGP</span>
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#292333] border border-[#62339A]/30 space-y-1 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-bold text-[#62339A] dark:text-[#FFC928]">
+        <div className="p-4 rounded-2xl bg-white dark:bg-[#1F1F24] border border-[#FF4D8D]/30 space-y-1 shadow-xs">
+          <div className="flex items-center justify-between text-xs font-bold text-[#FF4D8D] dark:text-[#FF4D8D]">
             <span>{isRtl ? 'مدفوعات تطبيق هابي' : 'In-App HABE Payments'}</span>
             <Coins className="w-4 h-4" />
           </div>
-          <div className="text-lg sm:text-xl font-black text-[#292333] dark:text-white tabular-nums" dir="ltr">
+          <div className="text-lg sm:text-xl font-black text-[#1F1F24] dark:text-white tabular-nums" dir="ltr">
             {fmt(summary.inAppHabeBalance)} <span className="text-xs font-bold">EGP</span>
           </div>
         </div>
@@ -537,7 +537,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
       {/* 3. "How Much Did I Earn?" Net Profit & Receivables vs Payables Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* Net Profit Card ("أنت كسبان كام") */}
-        <div className="p-5 rounded-[24px] bg-gradient-to-br from-[#FFC928] via-[#F59E0B] to-[#D97706] text-[#292333] shadow-lg space-y-2 relative overflow-hidden">
+        <div className="p-5 rounded-[24px] bg-gradient-to-br from-[#FF4D8D] via-[#F59E0B] to-[#D97706] text-[#1F1F24] shadow-lg space-y-2 relative overflow-hidden">
           <div className="absolute -top-6 -end-6 w-24 h-24 rounded-full bg-white/20 blur-xl pointer-events-none" />
           <div className="flex items-center justify-between text-xs font-black">
             <span>{isRtl ? 'صافي الربح الفعلي (أنت كسبان كام؟)' : 'Exact Net Profit (Earned)'}</span>
@@ -552,7 +552,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
         </div>
 
         {/* Receivables ("اللي ليا / عند الغير") */}
-        <div className="p-5 rounded-[24px] bg-white dark:bg-[#292333] border border-emerald-500/30 shadow-sm space-y-2">
+        <div className="p-5 rounded-[24px] bg-white dark:bg-[#1F1F24] border border-emerald-500/30 shadow-sm space-y-2">
           <div className="flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400">
             <span>{isRtl ? 'مستحقات لنا (ليا عند الغير)' : 'Receivables (Owed to Me)'}</span>
             <Building2 className="w-5 h-5" />
@@ -566,7 +566,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
         </div>
 
         {/* Payables & Debts ("اللي عليا / مديون به") */}
-        <div className="p-5 rounded-[24px] bg-white dark:bg-[#292333] border border-rose-500/30 shadow-sm space-y-2">
+        <div className="p-5 rounded-[24px] bg-white dark:bg-[#1F1F24] border border-rose-500/30 shadow-sm space-y-2">
           <div className="flex items-center justify-between text-xs font-bold text-rose-600 dark:text-rose-400">
             <span>{isRtl ? 'التزامات وديون (اللي عليا)' : 'Payables & Debts (Owed by Me)'}</span>
             <Receipt className="w-5 h-5" />
@@ -581,14 +581,14 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
       </div>
 
       {/* 4. Navigation Tabs */}
-      <div className="flex items-center gap-2 border-b border-[#62339A]/20 pb-2">
+      <div className="flex items-center gap-2 border-b border-[#FF4D8D]/20 pb-2">
         <button
           type="button"
           onClick={() => setActiveTab('transactions')}
           className={`px-5 py-2.5 rounded-2xl text-xs font-black cursor-pointer transition-all ${
             activeTab === 'transactions'
-              ? 'bg-[#62339A] text-white shadow-md'
-              : 'bg-white dark:bg-[#292333] text-slate-700 dark:text-slate-300 hover:bg-slate-100'
+              ? 'bg-[#FF4D8D] text-white shadow-md'
+              : 'bg-white dark:bg-[#1F1F24] text-slate-700 dark:text-slate-300 hover:bg-slate-100'
           }`}
         >
           {isRtl ? 'سجل العمليات اليومية والإدخال السريع' : 'Daily Transactions & Entry'}
@@ -598,8 +598,8 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
           onClick={() => setActiveTab('stores_sync')}
           className={`px-5 py-2.5 rounded-2xl text-xs font-black cursor-pointer transition-all ${
             activeTab === 'stores_sync'
-              ? 'bg-[#62339A] text-white shadow-md'
-              : 'bg-white dark:bg-[#292333] text-slate-700 dark:text-slate-300 hover:bg-slate-100'
+              ? 'bg-[#FF4D8D] text-white shadow-md'
+              : 'bg-white dark:bg-[#1F1F24] text-slate-700 dark:text-slate-300 hover:bg-slate-100'
           }`}
         >
           {isRtl ? 'روابط متاجر التطبيق وتطبيق هابي (Webhook Sync)' : 'App Webhooks & HABE Sync'}
@@ -612,9 +612,9 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
           {/* Quick Entry Form */}
           <form
             onSubmit={handleAddTransaction}
-            className="p-5 sm:p-6 rounded-[28px] bg-white dark:bg-[#292333] border border-[#62339A]/20 space-y-4 shadow-sm"
+            className="p-5 sm:p-6 rounded-[28px] bg-white dark:bg-[#1F1F24] border border-[#FF4D8D]/20 space-y-4 shadow-sm"
           >
-            <h3 className="text-sm font-black text-[#62339A] dark:text-[#FFC928] flex items-center gap-2">
+            <h3 className="text-sm font-black text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center gap-2">
               <Plus className="w-4 h-4" />
               <span>{isRtl ? 'إدخال بسيط وسريع لحركة مالية جديدة (فودافون كاش، بنك، نقدي، هابي)' : 'Quick Entry (Vodafone Cash, Bank, Cash, HABE)'}</span>
             </h3>
@@ -627,7 +627,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
                 <select
                   value={direction}
                   onChange={(e) => setDirection(e.target.value as TransactionDirection)}
-                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#62339A]/30 font-bold"
+                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#FF4D8D]/30 font-bold"
                 >
                   <option value="inflow">{isRtl ? 'داخل / اللي بيخش (Inflow / Income)' : 'Inflow'}</option>
                   <option value="outflow">{isRtl ? 'طالع / مصروف (Outflow / Expense)' : 'Outflow'}</option>
@@ -649,7 +649,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   placeholder="0.00"
-                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#62339A]/30 font-mono font-bold"
+                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#FF4D8D]/30 font-mono font-bold"
                 />
               </div>
 
@@ -660,7 +660,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
                 <select
                   value={channel}
                   onChange={(e) => setChannel(e.target.value as AccountChannel)}
-                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#62339A]/30 font-bold"
+                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#FF4D8D]/30 font-bold"
                 >
                   <option value="vodafone_cash">{isRtl ? 'فودافون كاش (Vodafone Cash)' : 'Vodafone Cash'}</option>
                   <option value="bank">{isRtl ? 'الحساب البنكي (Bank Account)' : 'Bank Account'}</option>
@@ -679,7 +679,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
                   value={partyName}
                   onChange={(e) => setPartyName(e.target.value)}
                   placeholder={isRtl ? 'مثال: موظف مصنع، مورد لحوم...' : 'Party Name'}
-                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#62339A]/30 font-bold"
+                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#FF4D8D]/30 font-bold"
                 />
               </div>
 
@@ -692,7 +692,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   placeholder={isRtl ? 'تصنيف العملية...' : 'Category'}
-                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#62339A]/30 font-bold"
+                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#FF4D8D]/30 font-bold"
                 />
               </div>
 
@@ -707,7 +707,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
                   value={baseCost}
                   onChange={(e) => setBaseCost(e.target.value)}
                   placeholder="0.00"
-                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#62339A]/30 font-mono font-bold"
+                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#FF4D8D]/30 font-mono font-bold"
                 />
               </div>
 
@@ -722,7 +722,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
                   step="0.1"
                   value={commissionPct}
                   onChange={(e) => setCommissionPct(e.target.value)}
-                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#62339A]/30 font-mono font-bold"
+                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#FF4D8D]/30 font-mono font-bold"
                 />
               </div>
 
@@ -734,7 +734,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
                   type="date"
                   value={trxDate}
                   onChange={(e) => setTrxDate(e.target.value)}
-                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#62339A]/30 font-mono text-xs"
+                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#FF4D8D]/30 font-mono text-xs"
                 />
               </div>
             </div>
@@ -746,7 +746,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
                   type="checkbox"
                   checked={isOwedToMe}
                   onChange={(e) => setIsOwedToMe(e.target.checked)}
-                  className="w-4 h-4 rounded text-[#62339A]"
+                  className="w-4 h-4 rounded text-[#FF4D8D]"
                 />
                 <span>{isRtl ? 'إضافة إلى رصيد (ليا عند الغير / ذمم مدينة)' : 'Mark as Owed to Me (Receivable)'}</span>
               </label>
@@ -772,12 +772,12 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
                   value={trxNotes}
                   onChange={(e) => setTrxNotes(e.target.value)}
                   placeholder={isRtl ? 'تفاصيل الحركة...' : 'Transaction notes...'}
-                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#62339A]/30 text-xs"
+                  className="min-h-[44px] w-full px-3 rounded-xl bg-slate-50 dark:bg-[#1E162F] border border-slate-300 dark:border-[#FF4D8D]/30 text-xs"
                 />
               </div>
               <button
                 type="submit"
-                className="min-h-[44px] px-6 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white text-xs font-black cursor-pointer shrink-0 shadow-md"
+                className="min-h-[44px] px-6 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white text-xs font-black cursor-pointer shrink-0 shadow-md"
               >
                 {isRtl ? 'حفظ الحركة وتحديث الأرصدة' : 'Save & Update Balances'}
               </button>
@@ -785,14 +785,14 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
           </form>
 
           {/* Transactions Table with Filters */}
-          <div className="p-5 sm:p-6 rounded-[28px] bg-white dark:bg-[#292333] border border-[#62339A]/20 space-y-4 shadow-sm">
+          <div className="p-5 sm:p-6 rounded-[28px] bg-white dark:bg-[#1F1F24] border border-[#FF4D8D]/20 space-y-4 shadow-sm">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <Database className="w-5 h-5 text-[#62339A]" />
-                <h3 className="text-sm sm:text-base font-black text-[#292333] dark:text-white">
+                <Database className="w-5 h-5 text-[#FF4D8D]" />
+                <h3 className="text-sm sm:text-base font-black text-[#1F1F24] dark:text-white">
                   {isRtl ? 'سجل العمليات والحركات اللحظية' : 'Real-Time Transactions Ledger'}
                 </h3>
-                <span className="px-2 py-0.5 rounded-full bg-[#62339A]/10 text-[#62339A] dark:text-[#FFC928] text-xs font-black">
+                <span className="px-2 py-0.5 rounded-full bg-[#FF4D8D]/10 text-[#FF4D8D] dark:text-[#FF4D8D] text-xs font-black">
                   {filteredTransactions.length}
                 </span>
               </div>
@@ -805,14 +805,14 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={isRtl ? 'بحث في السجل...' : 'Search records...'}
-                    className="min-h-[38px] w-full sm:w-48 ps-9 pe-3 rounded-xl bg-slate-100 dark:bg-[#1E162F] border border-slate-300 dark:border-[#62339A]/30 text-xs font-bold"
+                    className="min-h-[38px] w-full sm:w-48 ps-9 pe-3 rounded-xl bg-slate-100 dark:bg-[#1E162F] border border-slate-300 dark:border-[#FF4D8D]/30 text-xs font-bold"
                   />
                 </div>
 
                 <select
                   value={filterDirection}
                   onChange={(e) => setFilterDirection(e.target.value)}
-                  className="min-h-[38px] px-3 rounded-xl bg-slate-100 dark:bg-[#1E162F] border border-slate-300 dark:border-[#62339A]/30 text-xs font-bold"
+                  className="min-h-[38px] px-3 rounded-xl bg-slate-100 dark:bg-[#1E162F] border border-slate-300 dark:border-[#FF4D8D]/30 text-xs font-bold"
                 >
                   <option value="all">{isRtl ? 'كل الاتجاهات' : 'All Directions'}</option>
                   <option value="inflow">{isRtl ? 'داخل' : 'Inflow'}</option>
@@ -825,7 +825,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
                 <select
                   value={filterChannel}
                   onChange={(e) => setFilterChannel(e.target.value)}
-                  className="min-h-[38px] px-3 rounded-xl bg-slate-100 dark:bg-[#1E162F] border border-slate-300 dark:border-[#62339A]/30 text-xs font-bold"
+                  className="min-h-[38px] px-3 rounded-xl bg-slate-100 dark:bg-[#1E162F] border border-slate-300 dark:border-[#FF4D8D]/30 text-xs font-bold"
                 >
                   <option value="all">{isRtl ? 'كل الحسابات' : 'All Channels'}</option>
                   <option value="vodafone_cash">{isRtl ? 'فودافون كاش' : 'Vodafone Cash'}</option>
@@ -855,7 +855,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
                       <th className="py-3 px-3 text-center">{isRtl ? 'حذف' : 'Action'}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-200 dark:divide-[#62339A]/20">
+                  <tbody className="divide-y divide-slate-200 dark:divide-[#FF4D8D]/20">
                     {filteredTransactions.map((t) => (
                       <tr key={t.id} className="hover:bg-slate-50/80 dark:hover:bg-[#1E162F]/50 transition-colors">
                         <td className="py-3 px-3 font-mono text-slate-600 dark:text-slate-300">{t.date}</td>
@@ -870,7 +870,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
                             {t.direction === 'inflow' ? (isRtl ? 'داخل' : 'Inflow') : (isRtl ? 'طالع' : 'Outflow')}
                           </span>
                         </td>
-                        <td className="py-3 px-3 font-bold text-[#62339A] dark:text-[#FFC928]">
+                        <td className="py-3 px-3 font-bold text-[#FF4D8D] dark:text-[#FF4D8D]">
                           {t.channel === 'vodafone_cash'
                             ? 'فودافون كاش'
                             : t.channel === 'bank'
@@ -879,7 +879,7 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
                                 ? 'نقدي خزنة'
                                 : 'تطبيق هابي'}
                         </td>
-                        <td className="py-3 px-3 font-black text-[#292333] dark:text-white">{t.partyName}</td>
+                        <td className="py-3 px-3 font-black text-[#1F1F24] dark:text-white">{t.partyName}</td>
                         <td className="py-3 px-3 font-mono font-black" dir="ltr">
                           {fmt(t.amount)} EGP
                         </td>
@@ -918,13 +918,13 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
       {/* ==================== TAB 2: STORE WEBHOOK & APP SYNC ==================== */}
       {activeTab === 'stores_sync' && (
         <div className="space-y-6">
-          <div className="p-5 sm:p-6 rounded-[28px] bg-white dark:bg-[#292333] border border-[#62339A]/20 space-y-4 shadow-sm">
+          <div className="p-5 sm:p-6 rounded-[28px] bg-white dark:bg-[#1F1F24] border border-[#FF4D8D]/20 space-y-4 shadow-sm">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-[#62339A] dark:text-[#FFC928] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-pink-50 dark:bg-[#1F1F24]/60 text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center justify-center">
                 <Link2 className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm sm:text-base font-black text-[#292333] dark:text-white">
+                <h3 className="text-sm sm:text-base font-black text-[#1F1F24] dark:text-white">
                   {isRtl ? 'روابط متاجر التطبيق وتطبيق هابي (Webhook & API Ingestion)' : 'App Webhooks & HABE API Ingestion'}
                 </h3>
                 <p className="text-xs font-medium text-slate-500">
@@ -939,28 +939,28 @@ export const FinancialCostControlHub: React.FC<FinancialCostControlHubProps> = (
               {stores.map((st) => (
                 <div
                   key={st.id}
-                  className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1E162F] border border-slate-200 dark:border-[#62339A]/30 space-y-3"
+                  className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1E162F] border border-slate-200 dark:border-[#FF4D8D]/30 space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="font-black text-sm text-[#292333] dark:text-white">{st.storeName}</div>
+                    <div className="font-black text-sm text-[#1F1F24] dark:text-white">{st.storeName}</div>
                     <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black">
                       {isRtl ? 'مفعل' : 'Active'}
                     </span>
                   </div>
                   <div className="space-y-1 text-xs">
                     <div className="text-slate-500 font-bold">{isRtl ? 'رابط الـ Webhook:' : 'Webhook URL:'}</div>
-                    <div className="p-2 rounded-lg bg-white dark:bg-[#292333] font-mono text-[10px] text-slate-700 dark:text-slate-300 break-all">
+                    <div className="p-2 rounded-lg bg-white dark:bg-[#1F1F24] font-mono text-[10px] text-slate-700 dark:text-slate-300 break-all">
                       {st.webhookUrl}
                     </div>
                   </div>
                   <div className="flex items-center justify-between pt-2">
                     <span className="text-[11px] font-bold text-slate-500">
-                      API Key: <code className="font-mono font-black text-[#62339A]">{st.apiKey}</code>
+                      API Key: <code className="font-mono font-black text-[#FF4D8D]">{st.apiKey}</code>
                     </span>
                     <button
                       type="button"
                       onClick={() => handleSimulateWebhook(st.storeName)}
-                      className="min-h-[38px] px-4 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white text-xs font-black cursor-pointer shadow-xs flex items-center gap-1.5"
+                      className="min-h-[38px] px-4 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white text-xs font-black cursor-pointer shadow-xs flex items-center gap-1.5"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>{isRtl ? 'محاكاة استقبال دفعة هابي (Test Sync)' : 'Test Webhook'}</span>

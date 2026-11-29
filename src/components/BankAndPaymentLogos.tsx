@@ -39,8 +39,8 @@ export const NbkBankLogo: React.FC<LogoItemProps> = ({ className = 'w-full h-ful
 export const BanqueMisrLogo: React.FC<LogoItemProps> = ({ className = 'w-full h-full' }) => (
   <svg viewBox="0 0 120 80" className={className} role="img" aria-label="بنك مصر Banque Misr">
     <rect x="2" y="2" width="116" height="76" rx="12" fill="#7C1129" />
-    <circle cx="30" cy="40" r="14" fill="#B91C1C" stroke="#FCD34D" strokeWidth="2.5" />
-    <path d="M23 44l7-14 7 14h-14z" fill="#FCD34D" />
+    <circle cx="30" cy="40" r="14" fill="#B91C1C" stroke="#FF9E7D" strokeWidth="2.5" />
+    <path d="M23 44l7-14 7 14h-14z" fill="#FF9E7D" />
     <text x="52" y="37" fill="#FFFFFF" fontSize="11.5" fontWeight="900" fontFamily="system-ui, sans-serif">
       BANQUE
     </text>
@@ -148,7 +148,7 @@ export const InstaPayLogo: React.FC<LogoItemProps> = ({ className = 'w-full h-fu
     <defs>
       <linearGradient id="instaPayCardGrad" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stopColor="#5B21B6" />
-        <stop offset="60%" stopColor="#9333EA" />
+        <stop offset="60%" stopColor="#FF4D8D" />
         <stop offset="100%" stopColor="#F97316" />
       </linearGradient>
     </defs>
@@ -214,7 +214,7 @@ export const BankLogosStrip: React.FC<{ isRtl?: boolean; compact?: boolean }> = 
           <div
             key={id}
             title={label}
-            className="p-1.5 rounded-xl bg-white dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#62339A]/35 shadow-2xs flex flex-col items-center justify-center"
+            className="p-1.5 rounded-xl bg-white dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 shadow-2xs flex flex-col items-center justify-center"
           >
             <div className="w-full max-w-[96px] aspect-[3/2] flex items-center justify-center overflow-hidden">
               <Logo className="w-full h-full object-contain" />
@@ -251,7 +251,7 @@ export const PaymentLogosStrip: React.FC<{ isRtl?: boolean; compact?: boolean }>
           <div
             key={id}
             title={label}
-            className="p-1 rounded-xl bg-white dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#62339A]/35 shadow-2xs flex items-center justify-center"
+            className="p-1 rounded-xl bg-white dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 shadow-2xs flex items-center justify-center"
           >
             <div className="w-full max-w-[78px] aspect-[3/2] flex items-center justify-center overflow-hidden">
               <Logo className="w-full h-full object-contain" />

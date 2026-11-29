@@ -373,14 +373,14 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header Card */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/35 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div className="flex items-start sm:items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-[#62339A] flex items-center justify-center text-white shadow-md shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-[#FF4D8D] flex items-center justify-center text-white shadow-md shrink-0">
             <FileSpreadsheet className="w-6 h-6" />
           </div>
           <div className="space-y-0.5">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg sm:text-xl font-black text-[#292333] dark:text-white">
+              <h2 className="text-lg sm:text-xl font-black text-[#1F1F24] dark:text-white">
                 {isRtl
                   ? 'النظام المحاسبي والإدارة المالية لإعاشة الشركات والتوريدات'
                   : 'B2B Catering & Supply Financial Accounting'}
@@ -410,7 +410,7 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
           <button
             type="button"
             onClick={() => void fetchLedger()}
-            className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#62339A]/35 text-xs font-extrabold text-[#292333] dark:text-white flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 text-xs font-extrabold text-[#1F1F24] dark:text-white flex items-center gap-1.5 cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>{isRtl ? 'تحديث الأرقام' : 'Refresh'}</span>
@@ -420,7 +420,7 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
             <button
               type="button"
               onClick={() => setShowVoucherForm((prev) => !prev)}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
             >
               <Plus className="w-4 h-4" />
               <span>{isRtl ? 'تسجيل قيد / مصروف / تحصيل' : 'Record Ledger Entry'}</span>
@@ -430,9 +430,9 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
           <button
             type="button"
             onClick={handleExportCsv}
-            className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#62339A]/35 text-xs font-extrabold text-[#292333] dark:text-white flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 text-xs font-extrabold text-[#1F1F24] dark:text-white flex items-center gap-1.5 cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-[#62339A]" />
+            <Download className="w-3.5 h-3.5 text-[#FF4D8D]" />
             <span>CSV</span>
           </button>
 
@@ -445,7 +445,7 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
                   : 'Official B2B Catering Financial Report'
               )
             }
-            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#FFC928] hover:bg-[#eab518] text-[#292333] text-xs font-black flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#FF4D8D] hover:bg-[#eab518] text-[#1F1F24] text-xs font-black flex items-center gap-1.5 cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>{isRtl ? 'طباعة PDF' : 'Print PDF'}</span>
@@ -455,13 +455,13 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
 
       {/* RBAC Auth Required / Error Notice */}
       {authErrorMsg && (
-        <div className="p-6 rounded-3xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-700/60 flex items-start gap-3">
+        <div className="p-6 rounded-3xl bg-[#F9F9FB] dark:bg-amber-950/30 border border-[#ECECF2] dark:border-amber-700/60 flex items-start gap-3">
           <Lock className="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <h3 className="text-sm font-black text-amber-950 dark:text-amber-200">
+            <h3 className="text-sm font-black text-amber-950 dark:text-[#FFB3CE]">
               {isRtl ? 'تحقق من صلاحية الحساب المالي' : 'Financial Ledger Access Check'}
             </h3>
-            <p className="text-xs font-semibold text-amber-900 dark:text-amber-300 leading-relaxed">
+            <p className="text-xs font-semibold text-amber-900 dark:text-[#FF4D8D] leading-relaxed">
               {authErrorMsg}
             </p>
           </div>
@@ -472,10 +472,10 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
       {showVoucherForm && allowWrite && (
         <form
           onSubmit={(e) => void handleSubmitVoucher(e)}
-          className="p-5 sm:p-6 rounded-3xl bg-[#F7F5FA] dark:bg-[#1E293B] border-2 border-[#62339A]/40 space-y-4 shadow-md"
+          className="p-5 sm:p-6 rounded-3xl bg-[#F9F9FB] dark:bg-[#1E293B] border-2 border-[#FF4D8D]/40 space-y-4 shadow-md"
         >
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-black text-[#62339A] dark:text-[#FFC928] flex items-center gap-2">
+            <h3 className="text-sm font-black text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center gap-2">
               <FileCheck2 className="w-4 h-4" />
               <span>
                 {isRtl
@@ -486,7 +486,7 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
             <button
               type="button"
               onClick={() => setShowVoucherForm(false)}
-              className="w-9 h-9 rounded-full bg-white dark:bg-[#292333] flex items-center justify-center text-slate-600 cursor-pointer"
+              className="w-9 h-9 rounded-full bg-white dark:bg-[#1F1F24] flex items-center justify-center text-slate-600 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -494,13 +494,13 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
             <div className="space-y-1">
-              <label className="font-black text-[#292333] dark:text-slate-200 block">
+              <label className="font-black text-[#1F1F24] dark:text-slate-200 block">
                 {isRtl ? 'نوع القيد المالي' : 'Entry Type'}
               </label>
               <select
                 value={vType}
                 onChange={(e) => setVType(e.target.value as LedgerEntryRow['entryType'])}
-                className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/40 font-bold text-[#292333] dark:text-white"
+                className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/40 font-bold text-[#1F1F24] dark:text-white"
               >
                 <option value="supply_revenue">{isRtl ? 'توريد وجبات وإيراد تعاقدي' : 'Meal Supply & Revenue'}</option>
                 <option value="recorded_expense">{isRtl ? 'مصروف وتكلفة تشغيلية فعلية' : 'Recorded Operating Expense'}</option>
@@ -510,13 +510,13 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
             </div>
 
             <div className="space-y-1">
-              <label className="font-black text-[#292333] dark:text-slate-200 block">
+              <label className="font-black text-[#1F1F24] dark:text-slate-200 block">
                 {isRtl ? 'العميل / الجهة المتعاقدة' : 'Client / Entity'}
               </label>
               <select
                 value={vClientId}
                 onChange={(e) => setVClientId(e.target.value)}
-                className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/40 font-bold text-[#292333] dark:text-white"
+                className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/40 font-bold text-[#1F1F24] dark:text-white"
               >
                 {(ledgerData?.availableClients || []).map((c) => (
                   <option key={c.tenantId} value={c.tenantId}>
@@ -529,7 +529,7 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
 
             {vClientId === 'custom' && (
               <div className="space-y-1">
-                <label className="font-black text-[#292333] dark:text-slate-200 block">
+                <label className="font-black text-[#1F1F24] dark:text-slate-200 block">
                   {isRtl ? 'اسم الجهة يدوياً' : 'Custom Client Name'}
                 </label>
                 <input
@@ -538,19 +538,19 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
                   value={vClientCustom}
                   onChange={(e) => setVClientCustom(e.target.value)}
                   placeholder={isRtl ? 'مثال: مستشفى رويال أو مصنع الأسمنت' : 'Client name'}
-                  className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/40 font-bold text-[#292333] dark:text-white"
+                  className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/40 font-bold text-[#1F1F24] dark:text-white"
                 />
               </div>
             )}
 
             <div className="space-y-1">
-              <label className="font-black text-[#292333] dark:text-slate-200 block">
+              <label className="font-black text-[#1F1F24] dark:text-slate-200 block">
                 {isRtl ? 'المطبخ المركزي المنفذ' : 'Central Kitchen'}
               </label>
               <select
                 value={vKitchenId}
                 onChange={(e) => setVKitchenId(e.target.value)}
-                className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/40 font-bold text-[#292333] dark:text-white"
+                className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/40 font-bold text-[#1F1F24] dark:text-white"
               >
                 {(ledgerData?.availableKitchens || []).map((k) => (
                   <option key={k.tenantId} value={k.tenantId}>
@@ -561,20 +561,20 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
             </div>
 
             <div className="space-y-1">
-              <label className="font-black text-[#292333] dark:text-slate-200 block">
+              <label className="font-black text-[#1F1F24] dark:text-slate-200 block">
                 {isRtl ? 'مرجع العقد / أمر التوريد' : 'Contract Ref'}
               </label>
               <input
                 type="text"
                 value={vContractRef}
                 onChange={(e) => setVContractRef(e.target.value)}
-                className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/40 font-mono text-xs text-[#292333] dark:text-white"
+                className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/40 font-mono text-xs text-[#1F1F24] dark:text-white"
               />
             </div>
 
             {vType === 'supply_revenue' && (
               <div className="space-y-1">
-                <label className="font-black text-[#292333] dark:text-slate-200 block">
+                <label className="font-black text-[#1F1F24] dark:text-slate-200 block">
                   {isRtl ? 'عدد الوجبات الموردة' : 'Meals Supplied'}
                 </label>
                 <input
@@ -583,13 +583,13 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
                   required
                   value={vMealsCount}
                   onChange={(e) => setVMealsCount(e.target.value)}
-                  className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/40 font-mono font-bold text-[#292333] dark:text-white"
+                  className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/40 font-mono font-bold text-[#1F1F24] dark:text-white"
                 />
               </div>
             )}
 
             <div className="space-y-1">
-              <label className="font-black text-[#292333] dark:text-slate-200 block">
+              <label className="font-black text-[#1F1F24] dark:text-slate-200 block">
                 {isRtl ? 'إجمالي المبلغ (ج.م)' : 'Total Amount (EGP)'}
               </label>
               <input
@@ -600,12 +600,12 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
                 value={vAmountEGP}
                 onChange={(e) => setVAmountEGP(e.target.value)}
                 placeholder="0.00"
-                className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/40 font-mono font-bold text-[#292333] dark:text-white"
+                className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/40 font-mono font-bold text-[#1F1F24] dark:text-white"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="font-black text-[#292333] dark:text-slate-200 block">
+              <label className="font-black text-[#1F1F24] dark:text-slate-200 block">
                 {isRtl ? 'المبلغ المحصل / المسدد فعلياً (ج.م)' : 'Paid / Collected EGP'}
               </label>
               <input
@@ -615,26 +615,26 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
                 value={vPaidAmountEGP}
                 onChange={(e) => setVPaidAmountEGP(e.target.value)}
                 placeholder={vType === 'supply_revenue' ? '0 = آجل' : vAmountEGP || '0.00'}
-                className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/40 font-mono font-bold text-[#292333] dark:text-white"
+                className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/40 font-mono font-bold text-[#1F1F24] dark:text-white"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="font-black text-[#292333] dark:text-slate-200 block">
+              <label className="font-black text-[#1F1F24] dark:text-slate-200 block">
                 {isRtl ? 'تاريخ القيد' : 'Entry Date'}
               </label>
               <input
                 type="date"
                 value={vEntryDate}
                 onChange={(e) => setVEntryDate(e.target.value)}
-                className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/40 font-mono text-xs text-[#292333] dark:text-white"
+                className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/40 font-mono text-xs text-[#1F1F24] dark:text-white"
               />
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
             <div className="flex-1 space-y-1">
-              <label className="text-xs font-black text-[#292333] dark:text-slate-200 block">
+              <label className="text-xs font-black text-[#1F1F24] dark:text-slate-200 block">
                 {isRtl ? 'بيان وملاحظات القيد' : 'Voucher Notes'}
               </label>
               <input
@@ -642,13 +642,13 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
                 value={vNotes}
                 onChange={(e) => setVNotes(e.target.value)}
                 placeholder={isRtl ? 'تفاصيل التوريد أو بند المصروف الفعلي...' : 'Supply or expense details...'}
-                className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/40 text-xs text-[#292333] dark:text-white"
+                className="min-h-[44px] w-full px-3 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/40 text-xs text-[#1F1F24] dark:text-white"
               />
             </div>
             <button
               type="submit"
               disabled={submittingVoucher}
-              className="min-h-[44px] px-6 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white text-xs font-black cursor-pointer shrink-0 disabled:opacity-60"
+              className="min-h-[44px] px-6 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white text-xs font-black cursor-pointer shrink-0 disabled:opacity-60"
             >
               {submittingVoucher
                 ? isRtl
@@ -664,8 +664,8 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
 
       {/* Multi-Dimensional Accounting Filters */}
       {ledgerData && (
-        <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/35 shadow-sm space-y-3">
-          <div className="flex items-center gap-2 text-xs font-black text-[#62339A] dark:text-[#FFC928]">
+        <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 shadow-sm space-y-3">
+          <div className="flex items-center gap-2 text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
             <Filter className="w-4 h-4" />
             <span>
               {isRtl ? 'فلاتر التحليل المحاسبي (حسب العميل، المطبخ المركزي، الفترة، والعقد):' : 'Accounting Filters:'}
@@ -676,7 +676,7 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
               value={clientId}
               onChange={(e) => setClientId(e.target.value)}
               aria-label={isRtl ? 'تصفية حسب العميل' : 'Filter by Client'}
-              className="min-h-[44px] px-3 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#62339A]/35 font-bold text-[#292333] dark:text-white"
+              className="min-h-[44px] px-3 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 font-bold text-[#1F1F24] dark:text-white"
             >
               <option value="all">{isRtl ? 'جميع العملاء والجهات' : 'All Clients'}</option>
               {ledgerData.availableClients.map((c) => (
@@ -690,7 +690,7 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
               value={kitchenId}
               onChange={(e) => setKitchenId(e.target.value)}
               aria-label={isRtl ? 'تصفية حسب المطبخ المركزي' : 'Filter by Kitchen'}
-              className="min-h-[44px] px-3 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#62339A]/35 font-bold text-[#292333] dark:text-white"
+              className="min-h-[44px] px-3 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 font-bold text-[#1F1F24] dark:text-white"
             >
               <option value="all">{isRtl ? 'المطابخ المركزية الثلاثة' : 'All 3 Central Kitchens'}</option>
               {ledgerData.availableKitchens.map((k) => (
@@ -707,7 +707,7 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
                 value={fromDate}
                 onChange={(e) => setFromDate(e.target.value)}
                 aria-label={isRtl ? 'من تاريخ' : 'From Date'}
-                className="min-h-[44px] w-full ps-9 pe-2 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#62339A]/35 font-mono text-xs text-[#292333] dark:text-white"
+                className="min-h-[44px] w-full ps-9 pe-2 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 font-mono text-xs text-[#1F1F24] dark:text-white"
               />
             </div>
 
@@ -718,7 +718,7 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
                 value={toDate}
                 onChange={(e) => setToDate(e.target.value)}
                 aria-label={isRtl ? 'إلى تاريخ' : 'To Date'}
-                className="min-h-[44px] w-full ps-9 pe-2 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#62339A]/35 font-mono text-xs text-[#292333] dark:text-white"
+                className="min-h-[44px] w-full ps-9 pe-2 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 font-mono text-xs text-[#1F1F24] dark:text-white"
               />
             </div>
 
@@ -727,7 +727,7 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
               value={contractRef}
               onChange={(e) => setContractRef(e.target.value)}
               placeholder={isRtl ? 'تصفية برقم العقد...' : 'Contract ref filter...'}
-              className="min-h-[44px] px-3 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#62339A]/35 text-xs font-bold text-[#292333] dark:text-white"
+              className="min-h-[44px] px-3 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 text-xs font-bold text-[#1F1F24] dark:text-white"
             />
           </div>
         </div>
@@ -735,10 +735,10 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
 
       {/* Honest Accounting Notices when Expenses / Payables are Unrecorded */}
       {ledgerData && ledgerData.incompleteNotices.length > 0 && (
-        <div className="p-4 rounded-2xl bg-purple-50 dark:bg-[#241B35] border border-[#62339A]/35 space-y-1.5 text-xs">
+        <div className="p-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#241B35] border border-[#FF4D8D]/35 space-y-1.5 text-xs">
           {ledgerData.incompleteNotices.map((notice, idx) => (
-            <div key={idx} className="flex items-start gap-2 font-bold text-[#4A2378] dark:text-[#E9D5FF]">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#62339A] dark:text-[#FFC928]" />
+            <div key={idx} className="flex items-start gap-2 font-bold text-[#E63975] dark:text-[#E9D5FF]">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#FF4D8D] dark:text-[#FF4D8D]" />
               <span>{notice}</span>
             </div>
           ))}
@@ -749,24 +749,24 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
       {q && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {/* Q1: كم وجبة تم توريدها؟ */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 space-y-1">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 space-y-1">
             <div className="flex items-center justify-between text-[11px] font-bold text-[#64748B] dark:text-slate-300">
               <span>1. {isRtl ? 'كم وجبة تم توريدها؟' : 'Meals Supplied'}</span>
-              <Utensils className="w-4 h-4 text-[#62339A]" />
+              <Utensils className="w-4 h-4 text-[#FF4D8D]" />
             </div>
-            <div className="text-xl font-black text-[#292333] dark:text-white tabular-nums">
+            <div className="text-xl font-black text-[#1F1F24] dark:text-white tabular-nums">
               {q.totalMealsSupplied.toLocaleString('en-US')}{' '}
               <span className="text-xs font-bold text-[#64748B]">{isRtl ? 'وجبة' : 'meals'}</span>
             </div>
           </div>
 
           {/* Q2: ما سعر الوجبة؟ */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 space-y-1">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 space-y-1">
             <div className="flex items-center justify-between text-[11px] font-bold text-[#64748B] dark:text-slate-300">
               <span>2. {isRtl ? 'ما متوسط سعر الوجبة؟' : 'Avg Meal Price'}</span>
-              <Banknote className="w-4 h-4 text-[#62339A]" />
+              <Banknote className="w-4 h-4 text-[#FF4D8D]" />
             </div>
-            <div className="text-xl font-black text-[#292333] dark:text-white tabular-nums">
+            <div className="text-xl font-black text-[#1F1F24] dark:text-white tabular-nums">
               {q.avgMealUnitPriceEGP !== null ? (
                 <>
                   {fmtMoney(q.avgMealUnitPriceEGP)}{' '}
@@ -779,19 +779,19 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
           </div>
 
           {/* Q3: ما إجمالي قيمة التوريد؟ */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 space-y-1">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 space-y-1">
             <div className="flex items-center justify-between text-[11px] font-bold text-[#64748B] dark:text-slate-300">
               <span>3. {isRtl ? 'ما إجمالي قيمة التوريد؟' : 'Total Supply Value'}</span>
-              <CreditCard className="w-4 h-4 text-[#62339A]" />
+              <CreditCard className="w-4 h-4 text-[#FF4D8D]" />
             </div>
-            <div className="text-xl font-black text-[#62339A] dark:text-[#FFC928] tabular-nums">
+            <div className="text-xl font-black text-[#FF4D8D] dark:text-[#FF4D8D] tabular-nums">
               {fmtMoney(q.totalSupplyValueEGP)}{' '}
               <span className="text-xs font-bold">{isRtl ? 'ج.م' : 'EGP'}</span>
             </div>
           </div>
 
           {/* Q6: ما الإيرادات الفعلية؟ */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 space-y-1">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 space-y-1">
             <div className="flex items-center justify-between text-[11px] font-bold text-[#64748B] dark:text-slate-300">
               <span>6. {isRtl ? 'ما الإيرادات المحصلة فعلياً؟' : 'Actual Revenue'}</span>
               <Wallet className="w-4 h-4 text-emerald-600" />
@@ -803,12 +803,12 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
           </div>
 
           {/* Q7: ما المصروفات والتكاليف المسجلة؟ */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 space-y-1">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 space-y-1">
             <div className="flex items-center justify-between text-[11px] font-bold text-[#64748B] dark:text-slate-300">
               <span>7. {isRtl ? 'ما المصروفات والتكاليف المسجلة؟' : 'Recorded Expenses'}</span>
               <TrendingUp className="w-4 h-4 text-rose-500" />
             </div>
-            <div className="text-xl font-black text-[#292333] dark:text-white tabular-nums">
+            <div className="text-xl font-black text-[#1F1F24] dark:text-white tabular-nums">
               {q.hasRecordedExpenses ? (
                 <>
                   {fmtMoney(q.recordedExpensesEGP)}{' '}
@@ -821,12 +821,12 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
           </div>
 
           {/* Q8: ما هامش الربح وصافي الربح؟ */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 space-y-1">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 space-y-1">
             <div className="flex items-center justify-between text-[11px] font-bold text-[#64748B] dark:text-slate-300">
               <span>8. {isRtl ? 'ما هامش الربح وصافي الربح؟' : 'Net Profit & Margin'}</span>
-              <CheckCircle2 className="w-4 h-4 text-[#62339A]" />
+              <CheckCircle2 className="w-4 h-4 text-[#FF4D8D]" />
             </div>
-            <div className="text-lg font-black text-[#292333] dark:text-white tabular-nums">
+            <div className="text-lg font-black text-[#1F1F24] dark:text-white tabular-nums">
               {q.netProfitEGP !== null ? (
                 <>
                   {fmtMoney(q.netProfitEGP)} <span className="text-xs">{isRtl ? 'ج.م' : 'EGP'}</span>
@@ -843,24 +843,24 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
           </div>
 
           {/* Q9: ما المبالغ المستحقة لنا؟ */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 space-y-1">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 space-y-1">
             <div className="flex items-center justify-between text-[11px] font-bold text-[#64748B] dark:text-slate-300">
               <span>9. {isRtl ? 'ما المبالغ المستحقة لنا؟' : 'Receivables (Owed to Us)'}</span>
               <Building2 className="w-4 h-4 text-amber-600" />
             </div>
-            <div className="text-xl font-black text-amber-600 dark:text-amber-400 tabular-nums">
+            <div className="text-xl font-black text-amber-600 dark:text-[#FF4D8D] tabular-nums">
               {fmtMoney(q.receivablesEGP)}{' '}
               <span className="text-xs font-bold">{isRtl ? 'ج.م' : 'EGP'}</span>
             </div>
           </div>
 
           {/* Q10: ما الالتزامات والمبالغ المستحقة علينا؟ */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 space-y-1">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 space-y-1">
             <div className="flex items-center justify-between text-[11px] font-bold text-[#64748B] dark:text-slate-300">
               <span>10. {isRtl ? 'ما الالتزامات المستحقة علينا؟' : 'Payables (Owed by Us)'}</span>
               <ShieldCheck className="w-4 h-4 text-rose-600" />
             </div>
-            <div className="text-xl font-black text-[#292333] dark:text-white tabular-nums">
+            <div className="text-xl font-black text-[#1F1F24] dark:text-white tabular-nums">
               {q.hasRecordedPayables ? (
                 <>
                   {fmtMoney(q.payablesEGP)}{' '}
@@ -878,10 +878,10 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
       {q && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* Q4: ما عدد الوجبات لكل عميل أو جهة؟ */}
-          <div className="p-5 rounded-3xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/35 space-y-3">
+          <div className="p-5 rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-black text-[#292333] dark:text-white flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-[#62339A]" />
+              <h3 className="text-sm font-black text-[#1F1F24] dark:text-white flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-[#FF4D8D]" />
                 <span>4. {isRtl ? 'عدد الوجبات والتوريد لكل عميل أو جهة' : 'Meals & Supply per Client'}</span>
               </h3>
               <span className="text-[11px] font-bold text-[#64748B]">
@@ -896,7 +896,7 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-start">
-                  <thead className="text-[11px] font-black text-[#64748B] border-b border-[#E2E8F0] dark:border-[#62339A]/25">
+                  <thead className="text-[11px] font-black text-[#64748B] border-b border-[#E2E8F0] dark:border-[#FF4D8D]/25">
                     <tr>
                       <th className="py-2 text-start">{isRtl ? 'العميل / الجهة' : 'Client'}</th>
                       <th className="py-2 text-start">{isRtl ? 'الوجبات' : 'Meals'}</th>
@@ -904,12 +904,12 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
                       <th className="py-2 text-start">{isRtl ? 'مستحق لنا' : 'Due'}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E8F0]/60 dark:divide-[#62339A]/20">
+                  <tbody className="divide-y divide-[#E2E8F0]/60 dark:divide-[#FF4D8D]/20">
                     {q.byClient.map((row) => (
                       <tr key={row.clientTenantId}>
-                        <td className="py-2.5 font-black text-[#292333] dark:text-white">{row.clientName}</td>
+                        <td className="py-2.5 font-black text-[#1F1F24] dark:text-white">{row.clientName}</td>
                         <td className="py-2.5 font-bold tabular-nums">{row.mealsCount.toLocaleString('en-US')}</td>
-                        <td className="py-2.5 font-black text-[#62339A] dark:text-[#FFC928] tabular-nums">
+                        <td className="py-2.5 font-black text-[#FF4D8D] dark:text-[#FF4D8D] tabular-nums">
                           {fmtMoney(row.supplyValueEGP)} ج.م
                         </td>
                         <td className="py-2.5 font-bold text-amber-600 tabular-nums">
@@ -924,10 +924,10 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
           </div>
 
           {/* Q5: ما حجم تعاملات كل مطبخ مركزي؟ */}
-          <div className="p-5 rounded-3xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/35 space-y-3">
+          <div className="p-5 rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-black text-[#292333] dark:text-white flex items-center gap-2">
-                <ChefHat className="w-4 h-4 text-[#62339A]" />
+              <h3 className="text-sm font-black text-[#1F1F24] dark:text-white flex items-center gap-2">
+                <ChefHat className="w-4 h-4 text-[#FF4D8D]" />
                 <span>5. {isRtl ? 'حجم تعاملات كل مطبخ مركزي' : 'Volume per Central Kitchen'}</span>
               </h3>
               <span className="text-[11px] font-bold text-[#64748B]">
@@ -942,7 +942,7 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-start">
-                  <thead className="text-[11px] font-black text-[#64748B] border-b border-[#E2E8F0] dark:border-[#62339A]/25">
+                  <thead className="text-[11px] font-black text-[#64748B] border-b border-[#E2E8F0] dark:border-[#FF4D8D]/25">
                     <tr>
                       <th className="py-2 text-start">{isRtl ? 'المطبخ المركزي' : 'Kitchen'}</th>
                       <th className="py-2 text-start">{isRtl ? 'الوجبات' : 'Meals'}</th>
@@ -950,12 +950,12 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
                       <th className="py-2 text-start">{isRtl ? 'المصروفات' : 'Expenses'}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E8F0]/60 dark:divide-[#62339A]/20">
+                  <tbody className="divide-y divide-[#E2E8F0]/60 dark:divide-[#FF4D8D]/20">
                     {q.byKitchen.map((row) => (
                       <tr key={row.kitchenTenantId}>
-                        <td className="py-2.5 font-black text-[#292333] dark:text-white">{row.kitchenName}</td>
+                        <td className="py-2.5 font-black text-[#1F1F24] dark:text-white">{row.kitchenName}</td>
                         <td className="py-2.5 font-bold tabular-nums">{row.mealsCount.toLocaleString('en-US')}</td>
-                        <td className="py-2.5 font-black text-[#62339A] dark:text-[#FFC928] tabular-nums">
+                        <td className="py-2.5 font-black text-[#FF4D8D] dark:text-[#FF4D8D] tabular-nums">
                           {fmtMoney(row.supplyValueEGP)} ج.م
                         </td>
                         <td className="py-2.5 font-bold text-rose-600 tabular-nums">
@@ -973,14 +973,14 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
 
       {/* Authorized H.A.B.E Financial Linkage Panel (Visible ONLY for Governance or H.A.B.E Tenant) */}
       {ledgerData?.habeSummary !== null && ledgerData?.habeSummary !== undefined && (
-        <div className="p-5 rounded-3xl bg-[#F7F5FA] dark:bg-[#241B35] border border-[#62339A]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="p-5 rounded-3xl bg-[#F9F9FB] dark:bg-[#241B35] border border-[#FF4D8D]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="text-xs font-black text-[#62339A] dark:text-[#FFC928]">
+            <div className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
               {isRtl
                 ? 'الربط المحاسبي المعتمد مع بوابة H.A.B.E (معزول وفق الصلاحية)'
                 : 'Authorized H.A.B.E Financial Bridge'}
             </div>
-            <p className="text-xs font-bold text-[#292333] dark:text-slate-200 tabular-nums">
+            <p className="text-xs font-bold text-[#1F1F24] dark:text-slate-200 tabular-nums">
               {isRtl
                 ? `المعاملات المربوطة: ${ledgerData.habeSummary.recordsCount} · إجمالي القيمة: ${fmtMoney(ledgerData.habeSummary.totalValueEGP)} ج.م · المحصل الفعلي: ${fmtMoney(ledgerData.habeSummary.collectedEGP)} ج.م`
                 : `Synced Orders: ${ledgerData.habeSummary.recordsCount} · Value: ${fmtMoney(ledgerData.habeSummary.totalValueEGP)} EGP · Collected: ${fmtMoney(ledgerData.habeSummary.collectedEGP)} EGP`}
@@ -990,7 +990,7 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
             type="button"
             disabled={syncingHabe}
             onClick={() => void handleSyncHabeOrders()}
-            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#62339A] hover:bg-[#4A2378] text-white text-xs font-black flex items-center gap-2 cursor-pointer shrink-0 disabled:opacity-60"
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white text-xs font-black flex items-center gap-2 cursor-pointer shrink-0 disabled:opacity-60"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${syncingHabe ? 'animate-spin' : ''}`} />
             <span>
@@ -1008,9 +1008,9 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
 
       {/* Traceable Ledger Records Table */}
       {ledgerData && (
-        <div className="rounded-3xl bg-white dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/35 shadow-sm overflow-hidden">
-          <div className="p-4 sm:p-5 border-b border-[#E2E8F0] dark:border-[#62339A]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h3 className="text-sm font-black text-[#292333] dark:text-white">
+        <div className="rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 shadow-sm overflow-hidden">
+          <div className="p-4 sm:p-5 border-b border-[#E2E8F0] dark:border-[#FF4D8D]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
               {isRtl
                 ? `سجل القيود والحركات الفعلية (${filteredRows.length})`
                 : `Verified Accounting Entries (${filteredRows.length})`}
@@ -1022,7 +1022,7 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={isRtl ? 'بحث في القيود والعملاء...' : 'Search ledger...'}
-                className="min-h-[44px] w-full ps-9 pe-3 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#62339A]/35 text-xs font-bold text-[#292333] dark:text-white"
+                className="min-h-[44px] w-full ps-9 pe-3 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#FF4D8D]/35 text-xs font-bold text-[#1F1F24] dark:text-white"
               />
             </div>
           </div>
@@ -1046,11 +1046,11 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
                     <th className="p-3.5 text-start">{isRtl ? 'القيمة والمحصل' : 'Amount / Paid'}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2E8F0]/60 dark:divide-[#62339A]/20">
+                <tbody className="divide-y divide-[#E2E8F0]/60 dark:divide-[#FF4D8D]/20">
                   {filteredRows.map((row) => (
-                    <tr key={row.entryId} className="hover:bg-[#F7F5FA]/50 dark:hover:bg-white/5">
+                    <tr key={row.entryId} className="hover:bg-[#F9F9FB]/50 dark:hover:bg-white/5">
                       <td className="p-3.5">
-                        <div className="font-mono font-bold text-[#62339A] dark:text-[#FFC928]">{row.entryId}</div>
+                        <div className="font-mono font-bold text-[#FF4D8D] dark:text-[#FF4D8D]">{row.entryId}</div>
                         <div className="text-[11px] text-[#64748B] tabular-nums">{row.entryDate}</div>
                       </td>
                       <td className="p-3.5">
@@ -1084,15 +1084,15 @@ export const FinancialPortalView: React.FC<FinancialPortalViewProps> = ({
                         </div>
                       </td>
                       <td className="p-3.5">
-                        <div className="font-black text-[#292333] dark:text-white">{row.clientName}</div>
+                        <div className="font-black text-[#1F1F24] dark:text-white">{row.clientName}</div>
                         <div className="text-[11px] font-mono text-[#64748B]">{row.contractRef}</div>
                       </td>
-                      <td className="p-3.5 font-bold text-[#292333] dark:text-slate-200">{row.kitchenName}</td>
+                      <td className="p-3.5 font-bold text-[#1F1F24] dark:text-slate-200">{row.kitchenName}</td>
                       <td className="p-3.5 font-bold tabular-nums">
                         {row.mealsCount > 0 ? `${row.mealsCount.toLocaleString('en-US')}` : '—'}
                       </td>
                       <td className="p-3.5 tabular-nums">
-                        <div className="font-black text-[#292333] dark:text-white">{fmtMoney(row.amountEGP)} ج.م</div>
+                        <div className="font-black text-[#1F1F24] dark:text-white">{fmtMoney(row.amountEGP)} ج.م</div>
                         <div className="text-[11px] font-bold text-emerald-600">
                           {isRtl ? 'مسدد/محصل:' : 'Paid:'} {fmtMoney(row.paidAmountEGP)} ج.م
                         </div>

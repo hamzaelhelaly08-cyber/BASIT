@@ -71,7 +71,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
     <div className="space-y-6">
       
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-[#292333] via-[#4A2378] to-[#292333] text-white rounded-3xl p-6 border border-[#62339A]/40 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-[#1F1F24] via-[#E63975] to-[#1F1F24] text-white rounded-3xl p-6 border border-[#FF4D8D]/40 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#A34FE8]" />
@@ -116,13 +116,13 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
               onClick={() => setActiveDeptId(dept.id)}
               className={`p-3 rounded-2xl border text-right transition-all cursor-pointer flex flex-col justify-between ${
                 isSelected
-                  ? 'bg-[#62339A] text-white border-[#62339A] shadow-lg shadow-[#62339A]/25 ring-2 ring-[#62339A]/30'
+                  ? 'bg-[#FF4D8D] text-white border-[#FF4D8D] shadow-lg shadow-[#FF4D8D]/25 ring-2 ring-[#FF4D8D]/30'
                   : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
               }`}
             >
               <div className="flex items-center justify-between">
                 <span className={`font-mono font-black text-xs px-2 py-0.5 rounded-md ${
-                  isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-[#62339A]'
+                  isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-[#FF4D8D]'
                 }`}>
                   {dept.number}
                 </span>
@@ -145,7 +145,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
         {/* Dept Header & Lead Officer Strip */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-[#F7F5FA] dark:bg-[#2A2040] text-[#62339A] flex items-center justify-center font-black text-xl border border-[#62339A]/20 dark:border-[#A34FE8]/30 shrink-0">
+            <div className="w-14 h-14 rounded-2xl bg-[#F9F9FB] dark:bg-[#2A2040] text-[#FF4D8D] flex items-center justify-center font-black text-xl border border-[#FF4D8D]/20 dark:border-[#A34FE8]/30 shrink-0">
               {activeDept.number}
             </div>
             <div>
@@ -169,7 +169,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {activeDept.metrics.map((m, idx) => (
             <div key={idx} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 text-center">
-              <span className="text-2xl font-black text-[#62339A] block">{m.value}</span>
+              <span className="text-2xl font-black text-[#FF4D8D] block">{m.value}</span>
               <span className="text-xs font-bold text-slate-700 dark:text-slate-300 mt-1 block">{m.labelAr}</span>
             </div>
           ))}
@@ -194,7 +194,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
         {activeDept.id === 'dept_01' && (
           <div className="p-5 rounded-3xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-4">
             <h4 className="font-black text-sm text-slate-900 dark:text-white flex items-center gap-2">
-              <UtensilsCrossed className="w-4 h-4 text-[#62339A]" />
+              <UtensilsCrossed className="w-4 h-4 text-[#FF4D8D]" />
               <span>المطابخ المركزية الثلاثة المستقلة:</span>
             </h4>
 
@@ -208,23 +208,23 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
                 <p className="text-[11px] text-slate-500">
                   الموقع: أرض المعارض بمدينة نصر · تجهيز وجبات الشركات والمؤتمرات والفعاليات وفق HACCP
                 </p>
-                <div className="text-[10px] text-amber-700 dark:text-amber-300 border-t pt-2">
+                <div className="text-[10px] text-amber-700 dark:text-[#FF4D8D] border-t pt-2">
                   حالة الشعار الرسمي: بانتظار رفع الشعار الرسمي للمطبخ
                 </div>
               </div>
 
               {/* 2. مطبخ ومركز العين - مدينة بدر */}
-              <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#62339A]/35 shadow-sm space-y-2 relative overflow-hidden">
+              <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#FF4D8D]/35 shadow-sm space-y-2 relative overflow-hidden">
                 <div className="flex items-center justify-between">
                   <h5 className="font-black text-slate-900 dark:text-white">2. مطبخ ومركز العين (مدينة بدر)</h5>
-                  <span className="text-[10px] text-[#62339A] font-bold bg-[#F7F5FA] dark:bg-[#2A2040] px-2 py-0.5 rounded">المقر الرئيسي</span>
+                  <span className="text-[10px] text-[#FF4D8D] font-bold bg-[#F9F9FB] dark:bg-[#2A2040] px-2 py-0.5 rounded">المقر الرئيسي</span>
                 </div>
                 <p className="text-[11px] text-slate-500">
                   الموقع: مدينة بدر — المقر الرئيسي للتشغيل · تغذية المصانع وركن الكبدة الجملي VIP
                 </p>
                 <button
                   onClick={onOpenCamelLiverModal}
-                  className="w-full mt-2 py-1.5 rounded-xl bg-[#62339A] text-white font-bold text-[11px] hover:bg-[#4A2378] cursor-pointer"
+                  className="w-full mt-2 py-1.5 rounded-xl bg-[#FF4D8D] text-white font-bold text-[11px] hover:bg-[#E63975] cursor-pointer"
                 >
                   استعراض صينية الكبدة الجملي والقعدات VIP ←
                 </button>
@@ -246,7 +246,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
                 <p className="text-[11px] text-slate-500">
                   توريد الوجبات البيتية والمناسبات، المحاشي، المشويات، والطواجن بالأسعار المعتمدة داخل باسط.
                 </p>
-                <div className="text-[10px] text-[#62339A] dark:text-[#FFC928] font-bold border-t pt-2">
+                <div className="text-[10px] text-[#FF4D8D] dark:text-[#FF4D8D] font-bold border-t pt-2">
                   الشعار الرسمي والقائمة المحدثة مفعّلان في تبويب المطابخ
                 </div>
               </div>
@@ -277,7 +277,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
               <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                 <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-500/50 shadow-sm">
                   <span className="font-bold text-slate-900 dark:text-white block">تمر المجدول الملكي</span>
-                  <span className="text-[#62339A] font-black text-sm block my-1">195 ج.م / كجم</span>
+                  <span className="text-[#FF4D8D] font-black text-sm block my-1">195 ج.م / كجم</span>
                   <p className="text-[10px] text-slate-500 leading-tight">
                     سوبر جامبو وجامبو من مزارع الوادي والفرافرة وسيوة وفق مواصفات التصدير والتغليف الفاخر.
                   </p>
@@ -285,7 +285,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
 
                 <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-500/40">
                   <span className="font-bold text-slate-900 dark:text-white block">تمر البرحي الذهبي الطازج</span>
-                  <span className="text-[#62339A] font-black text-sm block my-1">110 ج.م / كجم</span>
+                  <span className="text-[#FF4D8D] font-black text-sm block my-1">110 ج.م / كجم</span>
                   <p className="text-[10px] text-slate-500 leading-tight">
                     قطف طازج مباشر من النخلة إلى أقفاص وعبوات الفرز والتغليف المبردة.
                   </p>
@@ -293,7 +293,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
 
                 <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                   <span className="font-bold text-slate-900 dark:text-white block">تمور الوادي الجديد وسيوة</span>
-                  <span className="text-[#62339A] font-black text-sm block my-1">85 ج.م / كجم</span>
+                  <span className="text-[#FF4D8D] font-black text-sm block my-1">85 ج.م / كجم</span>
                   <p className="text-[10px] text-slate-500 leading-tight">
                     صعيدي ونصف جاف نقي 100% بكراتين Golden Harvest للتوريد والتصدير.
                   </p>
@@ -301,7 +301,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
 
                 <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                   <span className="font-bold text-slate-900 dark:text-white block">تمور واحة الفرافرة الفاخرة</span>
-                  <span className="text-[#62339A] font-black text-sm block my-1">95 ج.م / كجم</span>
+                  <span className="text-[#FF4D8D] font-black text-sm block my-1">95 ج.م / كجم</span>
                   <p className="text-[10px] text-slate-500 leading-tight">
                     إنتاج وتدريج وتعبئة وتغليف كامل من مزارع المياه الجوفية بالفرافرة.
                   </p>
@@ -313,17 +313,17 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
 
         {/* SPECIAL SUB-PANEL FOR DEPARTMENT 06: AI DEMAND FORECASTING & SEASONAL CONSUMPTION */}
         {activeDept.id === 'dept_06' && (
-          <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white border border-[#62339A]/35 space-y-4 shadow-xl">
+          <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white border border-[#FF4D8D]/35 space-y-4 shadow-xl">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#62339A] flex items-center justify-center text-white">
+                <div className="w-10 h-10 rounded-2xl bg-[#FF4D8D] flex items-center justify-center text-white">
                   <Cpu className="w-5 h-5" />
                 </div>
                 <div>
                   <h4 className="font-black text-base text-white">
                     نظام الذكاء الاصطناعي للتنبؤ بالطلب والأنماط الموسمية (AI Demand Forecasting)
                   </h4>
-                  <p className="text-xs text-[#F6D95B]">
+                  <p className="text-xs text-[#FFB3CE]">
                     تحليل أنماط الاستهلاك التاريخية، سجلات التدقيق، وسلوك الوجبات عبر الفصول
                   </p>
                 </div>
@@ -332,7 +332,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
               <button
                 onClick={handleGenerateAiForecast}
                 disabled={isGeneratingAiInsights}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#FFC928] to-[#F6D95B] hover:from-[#F6D95B] hover:to-[#FFC928] text-slate-950 font-black text-xs transition-all flex items-center gap-2 cursor-pointer shadow-md self-start sm:self-auto"
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#FFB3CE] hover:from-[#FFB3CE] hover:to-[#FF4D8D] text-slate-950 font-black text-xs transition-all flex items-center gap-2 cursor-pointer shadow-md self-start sm:self-auto"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isGeneratingAiInsights ? 'animate-spin' : ''}`} />
                 <span>{isGeneratingAiInsights ? 'جاري التحليل والمعالجة...' : 'تحديث التحليل الذكي الآن'}</span>
@@ -349,7 +349,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
             {/* Real Catering Operations & Accounting Alignment */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-2">
               <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
-                <span className="font-bold text-[#FFC928] block">مؤشر الوجبات والورديات</span>
+                <span className="font-bold text-[#FF4D8D] block">مؤشر الوجبات والورديات</span>
                 <h5 className="font-black text-white text-xs">ربط أعداد الوجبات بتوريدات العقود الفعلية</h5>
                 <p className="text-[11px] text-slate-300 leading-relaxed">
                   كل وجبة تُسجّل بسعر التعاقد ومطبخ الإنتاج المرتبط بها لضمان تطابق الفواتير الشهرية.
@@ -357,7 +357,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
               </div>
 
               <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
-                <span className="font-bold text-amber-400 block">فصل حسابات العملاء</span>
+                <span className="font-bold text-[#FF4D8D] block">فصل حسابات العملاء</span>
                 <h5 className="font-black text-white text-xs">متابعة مستقلة لشركة H.A.B.E والمواقع الصناعية</h5>
                 <p className="text-[11px] text-slate-300 leading-relaxed">
                   يتم عزل طلبات ومبالغ كل عميل (شاملاً Ha-Be) في دفتر مستقل دون تداخل بيانات.
@@ -378,7 +378,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
         {/* Bottom Actions */}
         <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-slate-500">
-            <Building2 className="w-4 h-4 text-[#62339A]" />
+            <Building2 className="w-4 h-4 text-[#FF4D8D]" />
             <span>إحدى منظومات الشركة الوطنية اللوجستية لتوريدات المواد الغذائية — سجل 19132</span>
           </div>
 
@@ -386,7 +386,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
             onClick={() => {
               if (onOpenDocBuilder) onOpenDocBuilder('quotation', activeDept.titleAr);
             }}
-            className="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-slate-800 hover:bg-[#62339A] text-xs font-bold transition-all flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-slate-800 hover:bg-[#FF4D8D] text-xs font-bold transition-all flex items-center gap-2 cursor-pointer"
           >
             <FileText className="w-3.5 h-3.5" />
             <span>إصدار تقرير رسمي أو بيان توريد لهذه الإدارة</span>

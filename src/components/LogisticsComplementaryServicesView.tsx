@@ -148,18 +148,18 @@ export const LogisticsComplementaryServicesView: React.FC<
         <button
           type="button"
           onClick={onBackHome}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full basit-glass-pill text-xs font-extrabold text-[#292333] dark:text-white cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full basit-glass-pill text-xs font-extrabold text-[#1F1F24] dark:text-white cursor-pointer"
         >
-          <BackIcon className="w-4 h-4 text-[#62339A] dark:text-[#A34FE8]" />
+          <BackIcon className="w-4 h-4 text-[#FF4D8D] dark:text-[#A34FE8]" />
           <span>{isRtl ? 'العودة للرئيسية' : 'Back Home'}</span>
         </button>
-        <span className="px-4 py-2 rounded-full basit-glass-pill text-xs font-black text-[#62339A] dark:text-[#A34FE8]">
+        <span className="px-4 py-2 rounded-full basit-glass-pill text-xs font-black text-[#FF4D8D] dark:text-[#A34FE8]">
           {isRtl ? 'الشركة الوطنية اللوجستية — 7 خدمات متكاملة' : 'Elwataniya Logistics — 7 Services'}
         </span>
       </div>
 
       {/* Hero Section */}
-      <section className="rounded-[28px] overflow-hidden bg-gradient-to-br from-[#292333]/95 via-[#1E293B]/95 to-[#62339A]/95 backdrop-blur-xl text-white border border-white/25 shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+      <section className="rounded-[28px] overflow-hidden bg-gradient-to-br from-[#1F1F24]/95 via-[#1E293B]/95 to-[#FF4D8D]/95 backdrop-blur-xl text-white border border-white/25 shadow-2xl grid grid-cols-1 lg:grid-cols-12">
         <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-4">
           <div className="text-xs font-black text-[#A34FE8]">
             {isRtl
@@ -183,7 +183,7 @@ export const LogisticsComplementaryServicesView: React.FC<
             alt={isRtl ? 'خدمات الضيافة والبوفيه المفتوح والمؤتمرات والوطنية اللوجستية' : 'Luxury Open Buffet, Hospitality and Logistics'}
             className="w-full h-full object-cover"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#292333]/75 via-transparent to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1F1F24]/75 via-transparent to-transparent" />
         </div>
       </section>
 
@@ -199,7 +199,7 @@ export const LogisticsComplementaryServicesView: React.FC<
               className={`text-start p-5 rounded-[28px] transition-all cursor-pointer flex flex-col justify-between gap-3 ${
                 selected
                   ? 'basit-glass-btn-primary text-white ring-2 ring-[#A34FE8]/80'
-                  : 'basit-glass-tile text-[#292333] dark:text-white'
+                  : 'basit-glass-tile text-[#1F1F24] dark:text-white'
               }`}
             >
               <div className="space-y-3">
@@ -211,7 +211,7 @@ export const LogisticsComplementaryServicesView: React.FC<
                   {isRtl ? srv.descAr : srv.descEn}
                 </p>
               </div>
-              <span className={`text-[11px] font-black flex items-center gap-1 ${selected ? 'text-[#A34FE8]' : 'text-[#62339A] dark:text-[#A34FE8]'}`}>
+              <span className={`text-[11px] font-black flex items-center gap-1 ${selected ? 'text-[#A34FE8]' : 'text-[#FF4D8D] dark:text-[#A34FE8]'}`}>
                 {selected ? (
                   <>
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -233,7 +233,7 @@ export const LogisticsComplementaryServicesView: React.FC<
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-black text-[#292333] dark:text-white">
+            <h2 className="text-base font-black text-[#1F1F24] dark:text-white">
               {isRtl ? 'نموذج طلب تسعير وتعاقد خدمة مكملة (RFQ)' : 'Request Complementary Service Proposal'}
             </h2>
             <p className="text-[#64748B] dark:text-[#94A3B8] mt-0.5">
@@ -260,7 +260,7 @@ export const LogisticsComplementaryServicesView: React.FC<
             <select
               value={serviceKey}
               onChange={(e) => setServiceKey(e.target.value as LogisticsServiceKey)}
-              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30 font-bold"
+              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 font-bold"
             >
               {LOGISTICS_SERVICES.map((srv) => (
                 <option key={srv.key} value={srv.key}>
@@ -279,7 +279,7 @@ export const LogisticsComplementaryServicesView: React.FC<
               value={organizationName}
               onChange={(e) => setOrganizationName(e.target.value)}
               placeholder={isRtl ? 'مثال: مصنع أو شركة أو عائلة...' : 'Entity or client name'}
-              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
             />
           </div>
           <div>
@@ -289,7 +289,7 @@ export const LogisticsComplementaryServicesView: React.FC<
               required
               value={contactName}
               onChange={(e) => setContactName(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
             />
           </div>
           <div>
@@ -299,7 +299,7 @@ export const LogisticsComplementaryServicesView: React.FC<
               required
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
             />
           </div>
           <div>
@@ -309,7 +309,7 @@ export const LogisticsComplementaryServicesView: React.FC<
               required
               value={eventDate}
               onChange={(e) => setEventDate(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
             />
           </div>
           <div className="grid grid-cols-2 gap-2">
@@ -321,7 +321,7 @@ export const LogisticsComplementaryServicesView: React.FC<
                 required
                 value={guestCount}
                 onChange={(e) => setGuestCount(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
               />
             </div>
             <div>
@@ -331,7 +331,7 @@ export const LogisticsComplementaryServicesView: React.FC<
                 required
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
               />
             </div>
           </div>
@@ -344,7 +344,7 @@ export const LogisticsComplementaryServicesView: React.FC<
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder={isRtl ? 'أوضح تفاصيل الوجبات، التجهيزات، الموقع، أو نظام التشغيل المطلوب...' : 'Specify menus, kitchen specs, location, or schedule...'}
-            className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#292333] border border-[#E2E8F0] dark:border-[#62339A]/30"
+            className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
           />
         </div>
 
@@ -365,7 +365,7 @@ export const LogisticsComplementaryServicesView: React.FC<
       {/* Inquiry Tracking */}
       {user && myInquiries.length > 0 && (
         <section className="p-5 rounded-[28px] basit-liquid-glass space-y-3 text-xs">
-          <h3 className="text-sm font-black text-[#292333] dark:text-white">
+          <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
             {isRtl ? `طلباتي للخدمات المكملة (${myInquiries.length})` : `My Service Inquiries (${myInquiries.length})`}
           </h3>
           <div className="space-y-2">
@@ -375,14 +375,14 @@ export const LogisticsComplementaryServicesView: React.FC<
                 className="p-3.5 rounded-2xl basit-glass-tile flex flex-wrap items-center justify-between gap-2"
               >
                 <div>
-                  <div className="font-black text-[#292333] dark:text-white">
+                  <div className="font-black text-[#1F1F24] dark:text-white">
                     {inq.organizationName} ({inq.city}) — {inq.guestCount} {isRtl ? 'فرد' : 'guests'}
                   </div>
                   <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                     {inq.inquiryId} · {inq.serviceKey} · {inq.eventDate}
                   </div>
                 </div>
-                <span className="px-3 py-1 rounded-full basit-glass-pill text-[#62339A] dark:text-[#A34FE8] font-black flex items-center gap-1">
+                <span className="px-3 py-1 rounded-full basit-glass-pill text-[#FF4D8D] dark:text-[#A34FE8] font-black flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>{inq.status}</span>
                 </span>
@@ -393,7 +393,7 @@ export const LogisticsComplementaryServicesView: React.FC<
       )}
       {/* Proven Corporate Track Record & Long-Standing Partners */}
       <section className="rounded-[28px] basit-liquid-glass overflow-hidden">
-        <div className="p-5 sm:p-6 bg-gradient-to-l from-[#292333]/95 via-[#1E293B]/95 to-[#62339A]/95 text-white flex items-center gap-4">
+        <div className="p-5 sm:p-6 bg-gradient-to-l from-[#1F1F24]/95 via-[#1E293B]/95 to-[#FF4D8D]/95 text-white flex items-center gap-4">
           <Service3DIcon iconKey="portfolio" size="md" />
           <div>
             <span className="inline-block px-3 py-0.5 rounded-full basit-glass-btn-yellow text-[10px] font-black mb-1">
@@ -405,7 +405,7 @@ export const LogisticsComplementaryServicesView: React.FC<
           </div>
         </div>
         <div className="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-white/40 dark:border-[#62339A]/35 bg-[#292333]">
+          <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-white/40 dark:border-[#FF4D8D]/35 bg-[#1F1F24]">
             <img
               src={PARTNERS_PORTFOLIO_BOARD_IMG}
               alt={isRtl ? 'شعارات الشركات والمؤسسات الشريكة — سابقة الأعمال' : 'Partner Corporate Logos Board'}
@@ -420,13 +420,13 @@ export const LogisticsComplementaryServicesView: React.FC<
               >
                 <div className="flex items-center gap-3">
                   <Service3DIcon iconKey={sec.iconKey} size="md" />
-                  <h4 className="text-xs font-black text-[#62339A] dark:text-[#A34FE8]">
+                  <h4 className="text-xs font-black text-[#FF4D8D] dark:text-[#A34FE8]">
                     {isRtl ? sec.sectorTitleAr : sec.sectorTitleEn}
                   </h4>
                 </div>
                 <ul className="space-y-1">
                   {sec.partners.map((p) => (
-                    <li key={p.nameEn} className="text-[11px] font-bold text-[#292333] dark:text-white">
+                    <li key={p.nameEn} className="text-[11px] font-bold text-[#1F1F24] dark:text-white">
                       • {isRtl ? p.nameAr : p.nameEn}
                     </li>
                   ))}

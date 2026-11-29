@@ -81,7 +81,7 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
       case 'success':
         return 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60';
       case 'warning':
-        return 'text-amber-700 bg-amber-50 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800/60';
+        return 'text-amber-700 bg-[#F9F9FB] dark:bg-amber-950/60 dark:text-[#FF4D8D] border-[#ECECF2] dark:border-amber-800/60';
       case 'info':
         return 'text-blue-700 bg-blue-50 dark:bg-blue-950/60 dark:text-blue-300 border-blue-200 dark:border-blue-800/60';
       case 'neutral':
@@ -102,7 +102,7 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
       }}
       className={`group relative flex flex-col justify-between rounded-2xl p-5 transition-all duration-200 text-start cursor-pointer border select-none ${
         isAuthorized
-          ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-[#62339A]/35 hover:shadow-xl hover:shadow-[#62339A]/25 hover:-translate-y-1'
+          ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-[#FF4D8D]/35 hover:shadow-xl hover:shadow-[#FF4D8D]/25 hover:-translate-y-1'
           : 'bg-slate-50/70 dark:bg-slate-900/40 border-slate-200/80 dark:border-slate-800/60 opacity-80 hover:opacity-100 hover:border-slate-400 dark:hover:border-slate-700'
       }`}
     >
@@ -115,7 +115,7 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
             <div
               className={`w-13 h-13 rounded-xl flex items-center justify-center transition-all duration-200 ${
                 isAuthorized
-                  ? 'bg-gradient-to-br from-[#62339A] to-[#4A2378] text-white shadow-md shadow-[#62339A]/25 group-hover:scale-105 group-hover:shadow-[#62339A]/25'
+                  ? 'bg-gradient-to-br from-[#FF4D8D] to-[#E63975] text-white shadow-md shadow-[#FF4D8D]/25 group-hover:scale-105 group-hover:shadow-[#FF4D8D]/25'
                   : 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
               }`}
             >
@@ -123,7 +123,7 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
             </div>
             {!isAuthorized && (
               <div 
-                className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-slate-900 text-amber-400 border border-slate-700 flex items-center justify-center shadow-xs"
+                className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-slate-900 text-[#FF4D8D] border border-slate-700 flex items-center justify-center shadow-xs"
                 title={isRtl ? 'محمي بصلاحيات الوصول' : 'Access Restricted'}
               >
                 <Lock className="w-2.5 h-2.5" />
@@ -148,10 +148,10 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
 
         {/* Card Titles and Categorization */}
         <div className="space-y-1 mb-3">
-          <div className="text-[11px] font-semibold text-[#62339A] dark:text-[#FFC928] uppercase tracking-wide">
+          <div className="text-[11px] font-semibold text-[#FF4D8D] dark:text-[#FF4D8D] uppercase tracking-wide">
             {isRtl ? module.categoryNameAr : module.categoryNameEn}
           </div>
-          <h2 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-[#62339A] transition-colors line-clamp-1">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-[#FF4D8D] transition-colors line-clamp-1">
             {isRtl ? module.titleAr : module.titleEn}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
@@ -189,7 +189,7 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
         {/* Action Button Strip */}
         <div className="flex items-center justify-between text-xs font-semibold">
           {isAuthorized ? (
-            <span className="text-[#62339A] dark:text-[#FFC928] group-hover:text-[#62339A] flex items-center gap-1 transition-colors">
+            <span className="text-[#FF4D8D] dark:text-[#FF4D8D] group-hover:text-[#FF4D8D] flex items-center gap-1 transition-colors">
               <span>{isRtl ? module.quickActionAr : module.quickActionEn}</span>
               <ArrowUpRight className={`w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${isRtl ? 'rotate-[-90deg]' : ''}`} />
             </span>

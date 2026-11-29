@@ -137,10 +137,10 @@ export const HaccpInspectionHub: React.FC<HaccpInspectionHubProps> = ({
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
           <div>
             <span className="text-xs text-slate-500 font-bold">حرارة الطهي الداخلي (Core Probe)</span>
-            <div className="text-2xl font-black text-[#62339A] tabular-nums mt-0.5">+78.5° م</div>
+            <div className="text-2xl font-black text-[#FF4D8D] tabular-nums mt-0.5">+78.5° م</div>
             <span className="text-[11px] text-emerald-600 font-semibold">أعلى من الحد الأدنى (+74° م)</span>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-[#62339A]/10 text-[#62339A] flex items-center justify-center font-bold">
+          <div className="w-12 h-12 rounded-xl bg-[#FF4D8D]/10 text-[#FF4D8D] flex items-center justify-center font-bold">
             <ShieldCheck className="w-6 h-6" />
           </div>
         </div>
@@ -195,7 +195,7 @@ export const HaccpInspectionHub: React.FC<HaccpInspectionHubProps> = ({
               <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${
                 item.status === 'passed' 
                   ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300' 
-                  : 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'
+                  : 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-[#FF4D8D]'
               }`}>
                 {item.status === 'passed' ? 'معتمد ومطابق' : 'يحتاج إعادة ضبط'}
               </span>

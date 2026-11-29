@@ -1,6 +1,6 @@
 import centralKitchensImg from '../assets/images/kitchen_eg_mall_al_ain_1794519255070.jpg';
 import businessImg from '../assets/images/sector_basit_business_1795835809972.jpg';
-const cardImg = '/assets/aistudio/image_31437b35.png';
+const cardImg = '/assets/aistudio/image_370f15e8.png';
 import healthyImg from '../assets/images/sector_basit_healthy_1795835812014.jpg';
 import factoryImg from '../assets/images/sector_factory_system_1795835811281.jpg';
 import ownerFinanceImg from '../assets/images/sector_owner_finance_1795835811089.jpg';
