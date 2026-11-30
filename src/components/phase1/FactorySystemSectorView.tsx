@@ -130,8 +130,8 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
           className="absolute inset-0 bg-[linear-gradient(to_top,rgba(26,5,46,0.96),rgba(255,77,141,0.25),rgba(26,5,46,0.45))]"
         />
         <div className="relative z-10 p-4 text-[#FFFFFF] space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-extrabold text-[#FF4D8D]">
-            <Factory className="w-4 h-4 text-[#FF4D8D] shrink-0" />
+          <div className="flex items-center gap-2 text-xs font-extrabold text-[#FFB3CE]">
+            <Factory className="w-4 h-4 text-[#FFB3CE] shrink-0" />
             <span className="font-latin tracking-wide">FACTORY SYSTEM</span>
             <span aria-hidden="true">·</span>
             <span>{isRtl ? 'تغذية خطوط الإنتاج' : 'Industrial Catering'}</span>
@@ -141,16 +141,16 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
           </h2>
           <p className="text-xs text-[#F9F9FB]/90 leading-relaxed">
             {isRtl
-              ? 'تشغيل خطوط إعاشة المصانع في مدينة بدر والعاصمة الإدارية والشروق عبر 3 مطابخ مركزية معتمدة.'
-              : 'End-to-end industrial meal production across Badr City, New Capital, and El Shorouk via 3 certified central kitchens.'}
+              ? 'تشغيل خطوط إعاشة المصانع في العاشر من رمضان وبدر والشيخ زايد والعاصمة الإدارية عبر 5 مطابخ مركزية معتمدة.'
+              : 'End-to-end industrial meal production across 10th of Ramadan, Badr, Sheikh Zayed & New Capital via 5 certified central kitchens.'}
           </p>
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <button
               type="button"
               onClick={onRequestFactoryQuote}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
             >
-              <FileText className="w-4 h-4 text-[#1F1F24]" />
+              <FileText className="w-4 h-4 text-white" />
               <span>{isRtl ? 'طلب تعاقد مصنع / شركة' : 'Request Factory Contract'}</span>
             </button>
             <button

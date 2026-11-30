@@ -48,8 +48,8 @@ export const StatsBanner: React.FC<StatsBannerProps> = ({
             </h1>
             <p className="text-xs sm:text-sm text-white max-w-2xl font-medium">
               {isRtl 
-                ? 'إدارة متكاملة لـ 3 مطابخ مركزية، 3 مواقع استراتيجية، و5 فرص تعاقد تحت الانتظار مع خصومات تصل إلى 10% لعملائنا التابعين للشركة وفقاً للاعتماد الإداري.' 
-                : 'Centralized command for 3 central kitchens, 3 active contracted facilities, 5 pending bids, and up to 10% partner discounts.'}
+                ? 'إدارة متكاملة لـ 5 مطابخ مركزية معتمدة، مواقع استراتيجية، وفرص تعاقد مع خصومات تصل إلى 10% لعملائنا التابعين للشركة وفقاً للاعتماد الإداري.' 
+                : 'Centralized command for 5 central kitchens, strategic facilities, and up to 10% partner discounts.'}
             </p>
           </div>
 

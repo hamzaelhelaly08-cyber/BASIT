@@ -180,7 +180,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
   };
 
   return (
-    <div className="space-y-4 pb-10">
+    <div className="space-y-4 pb-3">
       <BasetBenefitsHeaderNav
         lang={lang}
         activeTab="baset_card"
@@ -239,25 +239,21 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
             />
           </div>
 
-          <div className="w-full grid grid-cols-1 gap-2 text-[11px]">
+          <div className="w-full grid grid-cols-2 gap-2 text-[11px]">
             <div className="rounded-xl bg-white/15 border border-white/20 px-3 py-2">
               <div className="font-black text-white">
-                {isRtl ? 'الوجه الأمامي (Front)' : 'Card Front'}
+                {isRtl ? 'الوجه الأمامي' : 'Front'}
               </div>
-              <div className="text-white/90">
-                {isRtl
-                  ? 'BASIT باسط · كارت تفعيل | هدايا ومفاجآت · نقاط ومكافآت · خصم 10% · مصايف ورحلات'
-                  : 'BASIT Activation Card · Gifts, Points, 10% Discount & Travel Benefits'}
+              <div className="text-white/90 text-[10.5px]">
+                {isRtl ? 'خصم 10% · نقاط · مصايف ورحلات' : '10% Off · Points · Travel'}
               </div>
             </div>
             <div className="rounded-xl bg-white/15 border border-white/20 px-3 py-2">
               <div className="font-black text-white">
-                {isRtl ? 'الوجه الخلفي (Back)' : 'Card Back'}
+                {isRtl ? 'الوجه الخلفي' : 'Back'}
               </div>
-              <div className="text-white/90">
-                {isRtl
-                  ? 'طريقة التفعيل: امسح رمز QR أو ادخل على تطبيق باسط واستمتع بمزاياك الحصرية'
-                  : 'How to Activate: Scan QR Code or Open BASIT App and unlock your exclusive perks'}
+              <div className="text-white/90 text-[10.5px]">
+                {isRtl ? 'امسح QR لتفعيل مزاياك' : 'Scan QR to activate perks'}
               </div>
             </div>
           </div>

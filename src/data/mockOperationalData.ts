@@ -10,9 +10,10 @@ import {
   SupportTicket,
   PrintableDocData
 } from '../types/dashboard';
+import basitOfficialBLogoImg from '../assets/basit-official-b-logo.png';
 
-// Official High-Resolution Catering Egypt Pyramidal Emblem
-export const CATERING_EGYPT_LOGO = '/basit-official-logo.png';
+// Official High-Resolution BASIT | باسط Brand Mark
+export const CATERING_EGYPT_LOGO = basitOfficialBLogoImg;
 
 // RBAC Role Profiles - Section 5 Compliance
 export const USER_ROLES: RoleProfile[] = [
@@ -322,7 +323,7 @@ export const INITIAL_VAULT_DOCUMENTS = [
     fileSize: '2.1 MB',
     fileType: 'pdf' as const,
     reviewStatus: 'بانتظار الفحص والمراجعة' as const,
-    auditNotes: 'تراخيص تشغيل المطابخ المركزية (مطبخ ومركز العين ببدر، هنجر ستيشن بأرض المعارض بمدينة نصر، ومطبخ بيت العيلة).',
+    auditNotes: 'تراخيص تشغيل المطابخ المركزية الـ 5 (مطبخ ومركز العين ببدر، هنجر ستيشن بأرض المعارض بمدينة نصر، مطبخ بيت العيلة، مطبخ زادي بالشيخ زايد، ومطبخ كيترينج مصر بالعاشر من رمضان).',
     ocrExtractedText: 'الهيئة القومية لسلامة الغذاء — ترخيص تشغيل مطبخ مركزي لإعداد وتجهيز الوجبات الغذائية...',
     ocrConfidence: 97,
     ocrNeedsReview: true,
@@ -638,11 +639,11 @@ export const ADMIN_MODULES: AdminModule[] = [
     category: 'kitchens_ops',
     categoryNameAr: 'العمليات والإنتاج',
     categoryNameEn: 'Operations & Production',
-    descriptionAr: 'متابعة تشغيل الـ 3 مطابخ: مطبخ ومركز العين ببدر، هنجر ستيشن بأرض المعارض بمدينة نصر، ومطبخ بيت العيلة.',
-    descriptionEn: 'Live operational control of Mall Al Ain Badr, Hanger Station Nasr City, and Bait Al-Eila kitchens.',
+    descriptionAr: 'متابعة تشغيل الـ 5 مطابخ: مطبخ العين ببدر، هنجر ستيشن بمدينة نصر، بيت العيلة، زادي بالشيخ زايد، وكيترينج مصر بالعاشر من رمضان.',
+    descriptionEn: 'Live operational control of Al Ain Badr, Hanger Station Nasr City, Bait Al-Eila, Zadi Sheikh Zayed & Catering Egypt 10th of Ramadan.',
     iconName: 'ChefHat',
     kpiPrimary: {
-      value: '3 مطابخ',
+      value: '5 مطابخ',
       labelAr: 'نشطة بطاقة 18,500 وجبة',
       labelEn: 'Active (18,500 meals/day cap)'
     },

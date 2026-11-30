@@ -168,7 +168,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
               onClick={() => setSubTab(t.id)}
               className={`min-h-[42px] px-2.5 py-2 rounded-xl text-[11px] font-black flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                 active
-                  ? 'bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-[#FF4D8D] shadow-sm border border-[#FFB3CE]'
+                  ? 'bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-white shadow-sm border border-[#FFB3CE]'
                   : 'bg-[#F9F9FB] text-[#1F1F24] border border-[#FF4D8D]/30'
               }`}
             >
@@ -310,7 +310,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
             <button
               type="submit"
               disabled={busy}
-              className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-[#FF4D8D] text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
             >
               {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
               <span>اعتماد فاتورة المشتريات وتحديث المخزون</span>
@@ -430,7 +430,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
             <button
               type="submit"
               disabled={busy}
-              className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-[#FF4D8D] text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
             >
               {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
               <span>تأكيد مرتجع المشتريات</span>
@@ -546,7 +546,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
             <button
               type="submit"
               disabled={busy}
-              className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-[#FF4D8D] text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
             >
               {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
               <span>ترحيل الحركة لدفتر الأستاذ</span>

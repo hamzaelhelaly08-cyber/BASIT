@@ -194,37 +194,34 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
         {activeDept.id === 'dept_01' && (
           <div className="p-5 rounded-3xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-4">
             <h4 className="font-black text-sm text-slate-900 dark:text-white flex items-center gap-2">
-              <UtensilsCrossed className="w-4 h-4 text-[#FF4D8D]" />
-              <span>المطابخ المركزية الثلاثة المستقلة:</span>
+              <UtensilsCrossed className="w-4 h-4 text-[#E91E79]" />
+              <span>المطابخ المركزية الخمسة المعتمدة:</span>
             </h4>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
               {/* 1. مطبخ هنجر ستيشن - أرض المعارض بمدينة نصر */}
               <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <h5 className="font-black text-slate-900 dark:text-white">1. مطبخ هنجر ستيشن المركزي</h5>
-                  <span className="text-[10px] text-emerald-600 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded">أرض المعارض بمدينة نصر</span>
+                  <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded">أرض المعارض بمدينة نصر</span>
                 </div>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300">
                   الموقع: أرض المعارض بمدينة نصر · تجهيز وجبات الشركات والمؤتمرات والفعاليات وفق HACCP
                 </p>
-                <div className="text-[10px] text-amber-700 dark:text-[#FF4D8D] border-t pt-2">
-                  حالة الشعار الرسمي: بانتظار رفع الشعار الرسمي للمطبخ
-                </div>
               </div>
 
               {/* 2. مطبخ ومركز العين - مدينة بدر */}
               <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#FF4D8D]/35 shadow-sm space-y-2 relative overflow-hidden">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <h5 className="font-black text-slate-900 dark:text-white">2. مطبخ ومركز العين (مدينة بدر)</h5>
-                  <span className="text-[10px] text-[#FF4D8D] font-bold bg-[#F9F9FB] dark:bg-[#2A2040] px-2 py-0.5 rounded">المقر الرئيسي</span>
+                  <span className="text-[10px] text-[#E91E79] font-bold bg-[#F9F9FB] dark:bg-[#2A2040] px-2 py-0.5 rounded">المقر الرئيسي</span>
                 </div>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300">
                   الموقع: مدينة بدر — المقر الرئيسي للتشغيل · تغذية المصانع وركن الكبدة الجملي VIP
                 </p>
                 <button
                   onClick={onOpenCamelLiverModal}
-                  className="w-full mt-2 py-1.5 rounded-xl bg-[#FF4D8D] text-white font-bold text-[11px] hover:bg-[#E63975] cursor-pointer"
+                  className="w-full mt-2 py-1.5 rounded-xl bg-[#E91E79] text-white font-bold text-[11px] hover:bg-[#C81766] cursor-pointer"
                 >
                   استعراض صينية الكبدة الجملي والقعدات VIP ←
                 </button>
@@ -232,23 +229,42 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
 
               {/* 3. مطبخ بيت العيلة */}
               <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <img
                       src="/assets/aistudio/image_4d372dad.png"
                       alt="شعار مطبخ بيت العيلة"
                       className="w-8 h-8 rounded-lg object-contain bg-white border border-slate-200 shrink-0"
                     />
-                    <h5 className="font-black text-slate-900 dark:text-white truncate">3. مطبخ بيت العيلة</h5>
+                    <h5 className="font-black text-slate-900 dark:text-white">3. مطبخ بيت العيلة</h5>
                   </div>
-                  <span className="text-[10px] text-emerald-600 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded shrink-0">15 صنف مسعّر</span>
+                  <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded shrink-0">15 صنف مسعّر</span>
                 </div>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300">
                   توريد الوجبات البيتية والمناسبات، المحاشي، المشويات، والطواجن بالأسعار المعتمدة داخل باسط.
                 </p>
-                <div className="text-[10px] text-[#FF4D8D] dark:text-[#FF4D8D] font-bold border-t pt-2">
-                  الشعار الرسمي والقائمة المحدثة مفعّلان في تبويب المطابخ
+              </div>
+
+              {/* 4. مطبخ زادي - الشيخ زايد */}
+              <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <h5 className="font-black text-slate-900 dark:text-white">4. مطبخ زادي</h5>
+                  <span className="text-[10px] text-[#E91E79] font-bold bg-[#FFF0F6] dark:bg-[#2A2040] px-2 py-0.5 rounded">الشيخ زايد</span>
                 </div>
+                <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                  الموقع: الشيخ زايد — غرب القاهرة · وجبات الشركات والمجمعات الإدارية والضيافة الفاخرة وفق معايير HACCP.
+                </p>
+              </div>
+
+              {/* 5. مطبخ كيترينج مصر - العاشر من رمضان */}
+              <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <h5 className="font-black text-slate-900 dark:text-white">5. مطبخ كيترينج مصر</h5>
+                  <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded">العاشر من رمضان</span>
+                </div>
+                <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                  الموقع: العاشر من رمضان · خطوط تغذية المصانع الكبرى، المناطق الصناعية، والمواقع البترولية على مدار الورديات.
+                </p>
               </div>
             </div>
           </div>

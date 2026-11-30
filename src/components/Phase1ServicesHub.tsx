@@ -406,7 +406,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
     };
 
     return (
-      <div className="max-w-3xl mx-auto space-y-4 pb-10">
+      <div className="max-w-3xl mx-auto space-y-4 pb-3">
         {/* Top Interactive 3-Button Action Bar */}
         <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] shadow-xs">
           <button
@@ -424,7 +424,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
           >
             <UserPlus
               className={`w-4 h-4 shrink-0 ${
-                clientFlowTab === 'join_client' ? 'text-[#FF4D8D]' : 'text-[#FF4D8D] dark:text-[#FF4D8D]'
+                clientFlowTab === 'join_client' ? 'text-white' : 'text-[#FF4D8D]'
               }`}
             />
             <span>{isRtl ? 'انضم كعميل' : 'Join as Client'}</span>
@@ -442,7 +442,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
           >
             <ClipboardCheck
               className={`w-4 h-4 shrink-0 ${
-                clientFlowTab === 'pending_review' ? 'text-[#FF4D8D]' : 'text-[#FF4D8D] dark:text-[#FF4D8D]'
+                clientFlowTab === 'pending_review' ? 'text-white' : 'text-[#FF4D8D]'
               }`}
             />
             <span>{isRtl ? 'تعاقد قيد المراجعة' : 'Pending Review'}</span>
@@ -460,7 +460,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
           >
             <Building2
               className={`w-4 h-4 shrink-0 ${
-                clientFlowTab === 'active_portal' ? 'text-[#1F1F24]' : 'text-[#FF4D8D]'
+                clientFlowTab === 'active_portal' ? 'text-white' : 'text-[#FF4D8D]'
               }`}
             />
             <span>{isRtl ? 'عميل متعاقد نشط' : 'Active Client'}</span>

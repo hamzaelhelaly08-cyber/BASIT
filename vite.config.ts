@@ -81,11 +81,11 @@ export default defineConfig(() => {
           id: '/',
           name: 'BASIT | باسط — منظومة الإعاشة والمزايا للشركة الوطنية اللوجستية',
           short_name: 'BASIT | باسط',
-          description: 'الذراع الرقمي للشركة الوطنية اللوجستية لإدارة الإعاشة والتغذية للمصانع والشركات والترفيه والمزايا والخدمات المجتمعية',
+          description: 'الذراع الرقمي للشركة الوطنية اللوجستية لإدارة الإعاشة والتغذية للمصانع والشركات والمطابخ المركزية وكارت باسط.',
           lang: 'ar',
           dir: 'rtl',
-          theme_color: '#240046',
-          background_color: '#FFFDF7',
+          theme_color: '#E91E79',
+          background_color: '#FFFFFF',
           display: 'standalone',
           display_override: ['standalone', 'minimal-ui'],
           prefer_related_applications: false,
@@ -183,11 +183,11 @@ export default defineConfig(() => {
             },
             {
               urlPattern: /\.(?:png|jpg|jpeg|webp|svg|ico)$/i,
-              handler: 'CacheFirst',
+              handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: 'catering-images-cache',
+                cacheName: 'catering-images-cache-v3',
                 expiration: {
-                  maxEntries: 50,
+                  maxEntries: 60,
                   maxAgeSeconds: 60 * 60 * 24 * 30,
                 },
                 cacheableResponse: {

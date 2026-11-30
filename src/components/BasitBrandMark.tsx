@@ -1,6 +1,7 @@
 import React from 'react';
+import basitOfficialBLogoImg from '../assets/basit-official-b-logo.png';
 
-export const BASIT_OFFICIAL_LOGO_PNG = '/basit-official-logo.png';
+export const BASIT_OFFICIAL_LOGO_PNG = basitOfficialBLogoImg;
 export const BASIT_IDENTITY_BOARD_IMG = BASIT_OFFICIAL_LOGO_PNG;
 
 interface BasitBrandMarkProps {
@@ -26,25 +27,25 @@ export const BasitBrandMark: React.FC<BasitBrandMarkProps> = ({
 }) => {
   const sizeClass =
     size === 'xs'
-      ? 'w-8 h-8 sm:w-9 sm:h-9 rounded-[10px] p-0.5'
+      ? 'w-8 h-8 sm:w-9 sm:h-9 rounded-[10px]'
       : size === 'sm'
-        ? 'w-11 h-11 sm:w-12 sm:h-12 rounded-[14px] p-1'
+        ? 'w-11 h-11 sm:w-12 sm:h-12 rounded-[14px]'
         : size === 'md'
-          ? 'w-14 h-14 sm:w-16 sm:h-16 rounded-[18px] p-1'
+          ? 'w-14 h-14 sm:w-16 sm:h-16 rounded-[18px]'
           : size === 'lg'
-            ? 'w-20 h-20 sm:w-24 sm:h-24 rounded-[22px] p-1.5'
-            : 'w-28 h-28 sm:w-32 sm:h-32 rounded-[26px] p-1.5';
+            ? 'w-20 h-20 sm:w-24 sm:h-24 rounded-[22px]'
+            : 'w-28 h-28 sm:w-32 sm:h-32 rounded-[26px]';
 
   return (
     <div className="inline-flex items-center gap-3 shrink-0">
       <div
-        className={`relative shrink-0 ${sizeClass} bg-white border border-[#FF4D8D]/15 shadow-sm flex items-center justify-center overflow-hidden ${className}`}
+        className={`relative shrink-0 ${sizeClass} bg-white border border-white/80 shadow-sm flex items-center justify-center overflow-hidden ${className}`}
       >
         <img
           src={customLogoDataUrl || BASIT_OFFICIAL_LOGO_PNG}
           alt="BASIT | باسط — الشعار الرسمي"
           referrerPolicy="no-referrer"
-          className="relative z-0 w-full h-full object-contain rounded-[inherit] bg-white"
+          className="relative z-0 w-full h-full object-cover rounded-[inherit]"
         />
       </div>
       {showBadgeWordmark && (

@@ -190,7 +190,7 @@ export const SmartVoiceMicButton: React.FC<SmartVoiceMicButtonProps> = ({
         className={`min-h-[40px] px-3 py-2 rounded-xl font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition-all shadow-xs ${
           recording
             ? 'bg-rose-600 text-white animate-pulse border-2 border-[#FFB3CE]'
-            : 'bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-[#FF4D8D] border border-[#FFB3CE]/70 hover:brightness-110'
+            : 'bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-white border border-[#FFB3CE]/70 hover:brightness-110'
         } ${compact ? 'w-auto' : 'w-full'} disabled:opacity-60`}
       >
         {processing ? (

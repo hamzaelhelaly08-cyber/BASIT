@@ -17,6 +17,7 @@ import boardroomMeetingsImg from '../assets/images/basit_boardroom_meetings_menu
 import charityMealsCleanImg from '../assets/images/basit_charity_meals_1795841339828.jpg';
 import hospitalClinicalMealImg from '../assets/images/basit_hospital_clinical_meal_1795841340700.jpg';
 import healthyBowlCleanImg from '../assets/images/sector_basit_healthy_1795835812014.jpg';
+import basitOfficialBLogoImg from '../assets/basit-official-b-logo.png';
 
 export const BASIT_COUPONS_ARTWORK = basitCouponsImg;
 export const BASIT_MICROWAVE_ARTWORK = microwaveMealBoxesImg;
@@ -333,7 +334,9 @@ export const TWELVE_SERVICES: ServiceItem12[] = PLATFORM_FUNCTIONS;
 export type CentralKitchenId =
   | 'hanger_station'
   | 'mall_al_ain'
-  | 'bait_al_eila';
+  | 'bait_al_eila'
+  | 'zadi_sheikh_zayed'
+  | 'catering_egypt_10th_ramadan';
 
 export interface CentralKitchenProfile {
   id: CentralKitchenId;
@@ -598,6 +601,100 @@ export const THREE_CENTRAL_KITCHENS: CentralKitchenProfile[] = [
         approvedPrice: 240,
         rating: 4.8,
         dishImageUrl: pizzaMixImg,
+      },
+    ],
+  },
+  {
+    id: 'zadi_sheikh_zayed',
+    codeNameEn: 'ZADI CENTRAL KITCHEN — SHEIKH ZAYED',
+    nameAr: 'مطبخ زادي المركزي',
+    nameEn: 'Zadi Central Kitchen',
+    imageUrl: cateringVipSpreadImg,
+    officialLogoUrl: '/assets/branding/zadi_dates_official_logo.png',
+    hasOfficialLogo: false,
+    locationAr: 'الشيخ زايد — محور 26 يوليو وغرب القاهرة',
+    locationEn: 'Sheikh Zayed — West Cairo Hub',
+    coverageAr: 'الشيخ زايد، السادس من أكتوبر، القرية الذكية، المنطقة الصناعية بأكتوبر',
+    coverageEn: 'Sheikh Zayed, 6th of October, Smart Village, October Industrial Zone',
+    coverageAreasAr: ['الشيخ زايد', '6 أكتوبر', 'القرية الذكية', 'المنطقة الصناعية بأكتوبر'],
+    coverageAreasEn: ['Sheikh Zayed', '6th of October', 'Smart Village', 'October Industrial Zone'],
+    servicesAr: [
+      'إعاشة الشركات والمقرات الإدارية بالقرية الذكية والشيخ زايد',
+      'توريد وجبات المدارس والجامعات والمستشفيات بغرب القاهرة',
+      'تجهيز بوفيهات المؤتمرات والفعاليات والحفلات المعتمدة HACCP',
+    ],
+    servicesEn: [
+      'Corporate & headquarters daily meals across Smart Village & Sheikh Zayed',
+      'Schools, universities & clinical hospital catering across West Cairo',
+      'HACCP-certified conference buffets, corporate events & VIP banquets',
+    ],
+    menuCategoriesAr: ['وجبات الشركات والقرية الذكية', 'إعاشة المدارس والمستشفيات', 'البوفيهات والمؤتمرات'],
+    menuCategoriesEn: ['Corporate & Smart Village', 'Schools & Hospitals', 'Buffets & Conferences'],
+    sampleMenuItems: [
+      {
+        id: 'zd_meal_1',
+        nameAr: 'بوكس غداء إداري متوازن (غرب القاهرة)',
+        nameEn: 'West Cairo Executive Lunch Box',
+        descAr: 'بروتين مشوي + أرز بسمتي + خضار سوتيه وسلطة طازجة بتغليف حراري محكم',
+        descEn: 'Grilled protein with basmati rice, sautéed veggies & fresh salad',
+        approvedPrice: null,
+        rating: 4.9,
+      },
+      {
+        id: 'zd_meal_2',
+        nameAr: 'بوفيه اجتماعات وضيافة كبار الشخصيات',
+        nameEn: 'Executive Meeting Hospitality Spread',
+        descAr: 'تشكيلة مقبلات ساخنة ومخبوزات طازجة ومشروبات للاجتماعات والمؤتمرات',
+        descEn: 'Assorted hot appetizers, fresh bakery & beverages for meetings',
+        approvedPrice: null,
+        rating: 4.9,
+      },
+    ],
+  },
+  {
+    id: 'catering_egypt_10th_ramadan',
+    codeNameEn: 'CATERING EGYPT — 10TH OF RAMADAN',
+    nameAr: 'مطبخ كيترينج مصر المركزي',
+    nameEn: 'Catering Egypt Central Kitchen',
+    imageUrl: factoryStripImg,
+    officialLogoUrl: basitOfficialBLogoImg,
+    hasOfficialLogo: true,
+    locationAr: 'العاشر من رمضان — المنطقة الصناعية الكبرى',
+    locationEn: '10th of Ramadan City — Major Industrial Zone',
+    coverageAr: 'العاشر من رمضان، العبور، بلبيس، بدر، الروبيكي، ومواقع البترول الشرقية',
+    coverageEn: '10th of Ramadan, El Obour, Belbeis, Badr, El Robeiky & Eastern Sites',
+    coverageAreasAr: ['العاشر من رمضان', 'العبور', 'بلبيس', 'الروبيكي', 'بدر'],
+    coverageAreasEn: ['10th of Ramadan', 'El Obour', 'Belbeis', 'El Robeiky', 'Badr'],
+    servicesAr: [
+      'خطوط إنتاج عالية السعة لإعاشة المصانع الكبرى والورديات الثلاث',
+      'تغليف حراري في علب ميكرويف محكمة الغلق لخطوط الإنتاج والعمالة',
+      'طاقة طوارئ وتوريد بديل فوري للمصانع والشركات بشرق الدلتا والقاهرة',
+    ],
+    servicesEn: [
+      'High-capacity industrial kitchen serving all 3 factory shifts',
+      'Microwave-safe thermal meal boxes for heavy manufacturing lines',
+      'Rapid emergency backup catering across East Delta & 10th of Ramadan',
+    ],
+    menuCategoriesAr: ['إعاشة المصانع والورديات', 'الوجبات الحرارية للميكرويف', 'تموين الطوارئ للشركات'],
+    menuCategoriesEn: ['Factory Shifts', 'Thermal Microwave Boxes', 'Emergency Supply'],
+    sampleMenuItems: [
+      {
+        id: 'ce_meal_1',
+        nameAr: 'وجبة وردية العاشر من رمضان عالية الطاقة',
+        nameEn: '10th of Ramadan High-Energy Shift Meal',
+        descAr: 'ربع دجاج أو قطعة لحم مشوي + أرز + خضار + خبز + فاكهة في عبوة حرارية',
+        descEn: 'Chicken or beef protein + rice + cooked veggies + bread + fruit',
+        approvedPrice: null,
+        rating: 4.9,
+      },
+      {
+        id: 'ce_meal_2',
+        nameAr: 'باقة تغذية المواقع البترولية والعمالة النائية',
+        nameEn: 'Remote Rig & Field Operations Meal Pack',
+        descAr: '3 وجبات يومية متكاملة (إفطار + غداء ساخن + عشاء) لمواقع البريمة والأطراف',
+        descEn: 'Full 3-meal daily subsistence pack for petroleum rigs & remote sites',
+        approvedPrice: null,
+        rating: 4.9,
       },
     ],
   },
@@ -1036,7 +1133,7 @@ export const PHASE1_I18N = {
     galleryHeading: 'جولة سريعة في المرافق والمطابخ المركزية',
     galleryHint: 'اسحب البطاقات أو اضغط لفتح ملف المطبخ مباشرة',
     kitchensHeading: 'المطابخ المركزية المعتمدة',
-    kitchensSubheading: 'ثلاثة مطابخ مركزية متكاملة بتغطية جغرافية منظمة',
+    kitchensSubheading: '5 مطابخ مركزية متكاملة بتغطية شاملة على مستوى الجمهورية',
     awaitingApproval: 'بانتظار اعتماد السعر',
     hqLabel: 'المقر الرئيسي للتشغيل',
     locationLabel: 'الموقع',
@@ -1103,7 +1200,7 @@ export const PHASE1_I18N = {
     galleryHeading: 'Central Kitchens & Facilities Showcase',
     galleryHint: 'Swipe or tap any facility card to open its workspace',
     kitchensHeading: 'Approved Central Kitchens',
-    kitchensSubheading: 'Three dedicated regional central kitchens with defined coverage',
+    kitchensSubheading: '5 certified regional central kitchens covering Greater Cairo & industrial hubs',
     awaitingApproval: 'Awaiting Price Approval',
     hqLabel: 'Operations Headquarters',
     locationLabel: 'Location',

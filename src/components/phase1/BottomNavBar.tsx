@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   Home,
-  ChefHat,
+  Factory,
   Handshake,
   CreditCard,
   LayoutGrid,
@@ -32,11 +32,11 @@ const NAV_TABS: NavTabItem[] = [
     matchRoutes: ['home'],
   },
   {
-    id: 'central_kitchens',
-    labelAr: 'المطابخ',
-    labelEn: 'Kitchens',
-    icon: ChefHat,
-    matchRoutes: ['central_kitchens'],
+    id: 'factory',
+    labelAr: 'المصانع',
+    labelEn: 'Factories',
+    icon: Factory,
+    matchRoutes: ['factory'],
   },
   {
     id: 'business',
@@ -54,17 +54,18 @@ const NAV_TABS: NavTabItem[] = [
   },
   {
     id: 'sectors',
-    labelAr: 'القطاعات',
+    labelAr: 'تصفح القطاعات',
     labelEn: 'Sectors',
     icon: LayoutGrid,
     matchRoutes: [
       'sectors',
+      'central_kitchens',
+      'menus',
+      'baset_meals',
       'healthy',
-      'factory',
       'owner_finance',
       'al_ain',
       'auth_gate',
-      'owner_dashboard',
       'gnh_export',
     ],
   },
@@ -80,9 +81,9 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
   return (
     <nav
       aria-label={isRtl ? 'شريط التنقل السفلي' : 'Bottom Tab Bar'}
-      className="fixed bottom-0 inset-x-0 mx-auto max-w-[430px] z-40 bg-[rgba(255,255,255,0.98)] dark:bg-[rgba(31,31,36,0.98)] backdrop-blur-md border-t border-[#ECECF2] pb-safe shadow-[0_-8px_24px_-8px_rgba(255,77,141,0.12)]"
+      className="fixed bottom-0 inset-x-0 mx-auto max-w-[430px] z-40 bg-[rgba(255,255,255,0.98)] dark:bg-[rgba(31,31,36,0.98)] backdrop-blur-md border-t border-[#ECECF2] dark:border-[#3B243A] pb-safe shadow-[0_-10px_28px_-8px_rgba(233,30,121,0.2)]"
     >
-      <div className="grid grid-cols-5 h-16 w-full">
+      <div className="grid grid-cols-5 h-[62px] w-full px-1">
         {NAV_TABS.map((tab) => {
           const IconComponent = tab.icon;
           const isActive = tab.matchRoutes.includes(activeRoute);
@@ -93,41 +94,30 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               type="button"
               onClick={() => onNavigate(tab.id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`relative min-h-[44px] min-w-[44px] flex flex-col items-center justify-center gap-1 px-1 transition-all cursor-pointer ${
+              className={`relative min-h-[44px] min-w-[44px] flex flex-col items-center justify-center gap-0.5 px-0.5 transition-all cursor-pointer ${
                 isActive
-                  ? 'text-[#FF4D8D]'
-                  : 'text-[#6E6E77] hover:text-[#FF4D8D]'
+                  ? 'text-[#E91E79]'
+                  : 'text-[#4B4B54] dark:text-[#E2D9F3] hover:text-[#E91E79]'
               }`}
             >
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-0 inset-x-3 h-[3px] rounded-b-full bg-[linear-gradient(90deg,#FF4D8D,#FF9E7D)] shadow-[0_2px_10px_rgba(255,77,141,0.6)]"
-                />
+              {isActive ? (
+                <div className="-mt-1.5 px-2.5 py-1.5 rounded-2xl bg-[linear-gradient(180deg,#FF4D8D_0%,#E91E79_100%)] text-white shadow-[0_6px_14px_-4px_rgba(233,30,121,0.5)] border border-[#FFB3CE] flex flex-col items-center justify-center gap-0.5 min-w-[56px]">
+                  <IconComponent className="w-[18px] h-[18px] text-white shrink-0" strokeWidth={2.3} />
+                  <span className="text-[9.5px] font-black leading-tight text-white text-center">
+                    {isRtl ? tab.labelAr : tab.labelEn}
+                  </span>
+                </div>
+              ) : (
+                <>
+                  <IconComponent
+                    className="w-[19px] h-[19px] shrink-0 text-[#4B4B54] dark:text-[#E2D9F3]"
+                    strokeWidth={1.9}
+                  />
+                  <span className="text-[9.5px] font-bold leading-tight text-center">
+                    {isRtl ? tab.labelAr : tab.labelEn}
+                  </span>
+                </>
               )}
-              <span
-                className={`w-9 h-7 rounded-xl flex items-center justify-center transition-all ${
-                  isActive
-                    ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] shadow-[0_4px_12px_-3px_rgba(255,77,141,0.45)] border border-[#FFB3CE]'
-                    : ''
-                }`}
-              >
-                <IconComponent
-                  className={`w-[19px] h-[19px] shrink-0 ${
-                    isActive
-                      ? 'text-[#FFFFFF]'
-                      : 'text-[#6E6E77]'
-                  }`}
-                  strokeWidth={isActive ? 2.3 : 1.9}
-                />
-              </span>
-              <span
-                className={`text-[10.5px] leading-none ${
-                  isActive ? 'font-black' : 'font-bold'
-                }`}
-              >
-                {isRtl ? tab.labelAr : tab.labelEn}
-              </span>
             </button>
           );
         })}

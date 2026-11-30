@@ -13,7 +13,7 @@ import {
   Lock,
   ScanLine,
 } from 'lucide-react';
-import { CouponTemplate, EXPERIMENTAL_TAG_AR, EXPERIMENTAL_TAG_EN } from '../data/visitorWorldData';
+import { CouponTemplate } from '../data/visitorWorldData';
 import { LanguageCode } from '../data/phase1Data';
 import { Service3DIcon } from './Service3DIcon';
 import { BasitBrandMark } from './BasitBrandMark';
@@ -270,7 +270,7 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
                 type="text"
                 value={customDiscountInput}
                 onChange={(e) => setCustomDiscountInput(e.target.value)}
-                placeholder={isRtl ? 'مثال: عرض تجريبي' : 'e.g. Demo Offer'}
+                placeholder={isRtl ? 'مثال: خصم 10%' : 'e.g. 10% Off'}
                 className="mt-1 px-3 py-2 min-h-[44px] rounded-xl bg-white text-[#1F1F24] text-xs font-black w-48 focus:outline-none"
               />
             ) : (
@@ -295,8 +295,8 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
                   ? 'حفظ الخانة'
                   : 'Done'
                 : isRtl
-                  ? 'تعديل تجريبي'
-                  : 'Edit Slot'}
+                  ? 'تخصيص القيمة'
+                  : 'Customize'}
             </span>
           </button>
         </div>
@@ -486,8 +486,8 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
         {/* Audit Trail Toggle */}
         <div className="pt-2 border-t border-[#E2E8F0] dark:border-[#FF4D8D]/25 space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[10px] font-extrabold text-[#FF4D8D] dark:text-[#A34FE8]">
-              {isRtl ? EXPERIMENTAL_TAG_AR : EXPERIMENTAL_TAG_EN}
+            <span className="text-[10px] font-bold text-[#E91E79] dark:text-[#FF4D8D]">
+              {isRtl ? 'قسائم الشراء والكاش باك' : 'Shopping & Cashback'}
             </span>
             <button
               type="button"

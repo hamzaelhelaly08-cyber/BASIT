@@ -95,7 +95,6 @@ interface Phase1LoginViewProps {
   onSignOutGoogle: () => void;
   onBackHome: () => void;
   onContinueAsGuest?: () => void;
-  onOpenFinanceManagerPortal?: () => void;
   onOpenAdminHub: () => void;
   onOpenTenantWorkspace?: () => void;
   onShowToast: (msg: string) => void;
@@ -158,7 +157,6 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
   onSignOutGoogle,
   onBackHome,
   onContinueAsGuest,
-  onOpenFinanceManagerPortal: _onOpenFinanceManagerPortal,
   onOpenAdminHub,
   onOpenTenantWorkspace,
   onShowToast,

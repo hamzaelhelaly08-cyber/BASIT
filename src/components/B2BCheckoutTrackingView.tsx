@@ -561,8 +561,8 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                           <div
                             className={`w-9 h-9 rounded-xl flex items-center justify-center ${
                               completed
-                                ? 'bg-[#E63975] text-[#FF4D8D]'
-                                : 'bg-white dark:bg-[#1B132B] text-[#FF4D8D] dark:text-[#C4B5FD]'
+                                ? 'bg-[#E63975] text-white shadow-xs'
+                                : 'bg-white dark:bg-[#1B132B] text-[#E91E79] dark:text-[#C4B5FD]'
                             }`}
                           >
                             <StageIcon className="w-4 h-4" />

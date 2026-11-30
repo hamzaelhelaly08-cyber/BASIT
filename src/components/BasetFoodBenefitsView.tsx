@@ -114,7 +114,7 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
   };
 
   return (
-    <div className="space-y-4 pb-10">
+    <div className="space-y-3 pb-3">
       <BasetBenefitsHeaderNav
         lang={lang}
         activeTab="baset_food_benefits"
@@ -125,37 +125,37 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
         onBackHome={onBackHome}
       />
 
-      {/* Destination 1 Royal Purple Hero */}
-      <section className="relative overflow-hidden rounded-[24px] bg-[linear-gradient(135deg,#FF4D8D,#E63975)] border border-[#ECECF2] text-[#FFFFFF] p-4 shadow-md space-y-3.5">
+      {/* Compact Food Benefits Hero */}
+      <section className="relative overflow-hidden rounded-[20px] bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] border border-[#ECECF2] text-[#FFFFFF] p-3.5 shadow-sm space-y-2.5">
         <div className="relative z-10 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-[#ECECF2] text-[#FF4D8D] text-[10px] font-black">
-            <UtensilsCrossed className="w-3.5 h-3.5 text-[#FF4D8D]" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#E91E79] text-[10px] font-bold shadow-xs">
+            <UtensilsCrossed className="w-3.5 h-3.5 text-[#E91E79]" />
             <span>{isRtl ? 'عروض الطعام والسلع' : 'Food & Pantry Offers'}</span>
           </span>
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-[10px] font-black shadow-xs">
-            <Percent className="w-3 h-3" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1F1F24] text-white text-[10px] font-bold shadow-xs">
+            <Percent className="w-3 h-3 text-white" />
             <span>10% OFF</span>
           </span>
         </div>
 
-        <div className="relative z-10 space-y-1.5">
-          <h1 className="text-xl font-black leading-tight text-[#FFFFFF]">
-            {isRtl ? 'وجباتك واحتياجاتك أحلى مع باسط' : 'Your Meals & Pantry Are Better with BASET'}
+        <div className="relative z-10 space-y-0.5">
+          <h1 className="text-lg font-bold leading-tight text-[#FFFFFF]">
+            {isRtl ? 'عروض الطعام والهدايا بخصم 10%' : 'Food & Gift Offers — 10% Off'}
           </h1>
-          <p className="text-xs font-medium text-[#F9F9FB]/90 leading-relaxed">
+          <p className="text-[11px] text-white/90 leading-snug">
             {isRtl
-              ? 'عروض طعام حصرية وخصم 10% عند تفعيل كارت باسط العائلي بالتعاون مع CATERING MISR وعلامة ZADI لتمور الوادي والفرافرة.'
-              : 'Exclusive family food packages with verified 10% BASET Family Card discount from CATERING MISR & ZADI oasis dates.'}
+              ? 'مزايا حاملي كارت باسط بالتعاون مع CATERING MISR و ZADI.'
+              : 'Exclusive 10% savings with CATERING MISR & ZADI.'}
           </p>
         </div>
 
         {/* Live Card Eligibility Strip */}
-        <div className="relative z-10 rounded-2xl bg-white/12 border border-[#ECECF2] p-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="relative z-10 rounded-2xl bg-black/20 border border-white/25 p-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0 flex-1">
             {cardActivated ? (
-              <ShieldCheck className="w-4 h-4 text-[#FF4D8D] shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#65C41C] shrink-0" />
             ) : (
-              <Lock className="w-4 h-4 text-[#FF4D8D] shrink-0" />
+              <Lock className="w-4 h-4 text-white shrink-0" />
             )}
             <span className="text-[11px] font-extrabold text-[#FFFFFF] leading-snug">
               {cardActivated
@@ -268,9 +268,9 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setSelectedOffer(offer)}
-                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#FFFFFF] text-xs font-black flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95 transition-all border border-[#ECECF2]"
+                    className="min-h-[42px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#FFFFFF] text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95 transition-all"
                   >
-                    <Eye className="w-4 h-4 text-[#FF4D8D]" />
+                    <Eye className="w-4 h-4 text-white" />
                     <span>{isRtl ? 'مشاهدة العرض' : 'View Offer'}</span>
                   </button>
                 </div>

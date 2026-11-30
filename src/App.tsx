@@ -1,16 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { onAuthStateChanged } from 'firebase/auth';
-import { ArrowLeft, ArrowRight, CheckCircle2, ChefHat, KeyRound, ShieldCheck, Siren, Ticket } from 'lucide-react';
+import { CheckCircle2, ChefHat, Siren } from 'lucide-react';
 import { auth, ecosystemGoogleSignIn, logout } from './lib/firebase';
 import { OwnerCmsProvider } from './context/OwnerCmsContext';
 import { OfflineIndicator } from './components/OfflineIndicator';
-import { PWAInstallButton } from './components/PWAInstallButton';
-import {
-  PHASE1_SECTORS,
-  getSectorById,
-  type SectorId,
-} from './data/phase1Sectors';
 import {
   type CentralKitchenId,
   type CountryCode,
@@ -31,8 +25,6 @@ import {
 } from './components/phase1/MobileHeader';
 import { BottomNavBar } from './components/phase1/BottomNavBar';
 import { SectorsHubView } from './components/phase1/SectorsHubView';
-import { SectorIcon } from './components/phase1/SectorIcon';
-import { SectorMediaImage } from './components/phase1/SectorMediaImage';
 import { BasitHealthySectorView } from './components/phase1/BasitHealthySectorView';
 import {
   FactorySystemSectorView,
@@ -45,6 +37,8 @@ import {
   Phase1ServicesHub,
   type Phase1RfqSubmission,
 } from './components/Phase1ServicesHub';
+import { MenusHubView } from './components/MenusHubView';
+import { BasetMealsView } from './components/BasetMealsView';
 import { BasetCardShowcaseView } from './components/BasetCardShowcaseView';
 import { BasetFoodBenefitsView } from './components/BasetFoodBenefitsView';
 import { BasetFamilyEntertainmentView } from './components/BasetFamilyEntertainmentView';
@@ -58,16 +52,12 @@ import {
   AndroidCateringModals,
   type AndroidModalType,
 } from './components/AndroidCateringModals';
+import { InteractivePaymentModal } from './components/InteractivePaymentModal';
 import {
   Phase1LoginView,
   type OtpCustomerSession,
 } from './components/Phase1LoginView';
 import { GreenNileHarvestExportView } from './components/GreenNileHarvestExportView';
-const OwnerFinancialDashboard = React.lazy(() =>
-  import('./components/OwnerFinancialDashboard').then((m) => ({
-    default: m.OwnerFinancialDashboard,
-  }))
-);
 const PrintableReportModal = React.lazy(() =>
   import('./components/PrintableReportModal').then((m) => ({
     default: m.PrintableReportModal,
@@ -78,31 +68,33 @@ const STRICT_OWNER_EMAIL = 'hamzaelhelaly08@gmail.com';
 
 const ROUTE_TITLES_AR: Record<ExtendedAppRoute, string> = {
   home: 'BASIT | باسط',
-  sectors: 'القطاعات الستة',
+  sectors: 'تصفح القطاعات',
   central_kitchens: 'المطابخ المركزية',
-  business: 'تعاقدات العملاء',
-  card: 'بطاقة باسط',
+  menus: 'المنيوهات',
+  baset_meals: 'وجبات باسط',
+  business: 'تعاقد العملاء',
+  card: 'كارت باسط',
   healthy: 'باسط هيلثي',
   factory: 'نظام المصانع',
   owner_finance: 'إدارة المالك',
   al_ain: 'عالم الزوار',
   auth_gate: 'بوابة الدخول',
-  owner_dashboard: 'مالية المالك',
   gnh_export: 'حصاد النيل الأخضر',
 };
 
 const ROUTE_TITLES_EN: Record<ExtendedAppRoute, string> = {
   home: 'BASIT | باسط',
-  sectors: 'All 6 Sectors',
+  sectors: 'Browse Sectors',
   central_kitchens: 'Central Kitchens',
+  menus: 'Catering Menus',
+  baset_meals: 'BASIT Meals',
   business: 'Client Contracting',
   card: 'BASIT Card',
   healthy: 'BASIT Healthy',
   factory: 'Factory System',
-  owner_finance: 'Owner Finance',
+  owner_finance: 'Owner Control',
   al_ain: 'Al Ain World',
   auth_gate: 'Access Gate',
-  owner_dashboard: 'Owner Treasury',
   gnh_export: 'Green Nile Harvest',
 };
 
@@ -146,6 +138,7 @@ export default function App() {
   const [preselectedKitchenName, setPreselectedKitchenName] = useState<string | undefined>(undefined);
   const [rfqSubmissions, setRfqSubmissions] = useState<Phase1RfqSubmission[]>([]);
   const [operationsOrderModalOpen, setOperationsOrderModalOpen] = useState(false);
+  const [paymentHubModalOpen, setPaymentHubModalOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   // Baset Card non-transactional preview status
@@ -339,6 +332,12 @@ export default function App() {
       if (section === 'central_kitchens' || section === 'kitchens' || section === 'kitchen_detail') {
         setSelectedKitchenId(kitchenId || null);
         navigateTo('central_kitchens');
+      } else if (section === 'menus') {
+        navigateTo('menus');
+      } else if (section === 'baset_meals') {
+        navigateTo('baset_meals');
+      } else if (section === 'gnh_export') {
+        navigateTo('gnh_export');
       } else if (section === 'join_kitchen') {
         setRfqInitialSection('join_kitchen');
         setBusinessTab('rfq');
@@ -443,207 +442,52 @@ export default function App() {
             onNavigate={navigateTo}
           />
 
-          <main className="flex-1 w-full px-3.5 pt-4 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))]">
-            {/* HOME SCREEN: Quick Login/Activation/Install Strip + Real Phase1HomeView + All 6 Sectors Launcher */}
+          <main
+            className={`flex-1 w-full pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] ${
+              activeRoute === 'home' ? 'px-0 pt-0' : 'px-3.5 pt-3'
+            }`}
+          >
+            {/* HOME SCREEN: Clean Reference Mockup Layout */}
             {activeRoute === 'home' && (
-              <div className="space-y-5">
-                {/* Quick Access Strip: Account / Owner / Activation Code + Standalone App Install */}
-                <section className="rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] p-3 shadow-xs space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      id="basit-home-auth-btn"
-                      onClick={() => navigateTo(isOwnerAdmin ? 'owner_finance' : 'auth_gate')}
-                      className="min-h-[44px] flex-1 px-3 py-2 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] border border-[#E63975] text-white text-xs font-black flex items-center justify-between gap-2 cursor-pointer shadow-xs"
-                    >
-                      <span className="flex items-center gap-2 min-w-0">
-                        {isOwnerAdmin ? (
-                          <ShieldCheck className="w-4 h-4 text-white shrink-0" />
-                        ) : otpSession || firebaseUser ? (
-                          <KeyRound className="w-4 h-4 text-white shrink-0" />
-                        ) : (
-                          <Ticket className="w-4 h-4 text-white shrink-0" />
-                        )}
-                        <span className="truncate">
-                          {isOwnerAdmin
-                            ? lang === 'ar'
-                              ? 'لوحة المالك ورموز التفعيل'
-                              : 'Owner & Activation Codes'
-                            : otpSession || firebaseUser
-                              ? `${otpSession?.fullName || firebaseUser?.displayName || 'حسابي'}`
-                              : lang === 'ar'
-                                ? 'تسجيل الدخول / رمز التفعيل'
-                                : 'Sign In / Activation Code'}
-                        </span>
-                      </span>
-                      <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-white text-[#E63975] shrink-0">
-                        {isOwnerAdmin
-                          ? lang === 'ar'
-                            ? 'المالك'
-                            : 'Owner'
-                          : otpSession || firebaseUser
-                            ? lang === 'ar'
-                              ? 'مفعّل'
-                              : 'Active'
-                            : lang === 'ar'
-                              ? 'دخول'
-                              : 'Open'}
-                      </span>
-                    </button>
+              <Phase1HomeView
+                lang={lang}
+                isOwnerAdmin={isOwnerAdmin}
+                isAuthenticated={Boolean(firebaseUser || otpSession)}
+                userDisplayName={otpSession?.fullName || firebaseUser?.displayName || undefined}
+                onNavigateSection={handleLegacySectionNavigate}
+                onOpenAuthGate={() => navigateTo('auth_gate')}
+                onOpenOwnerPortal={() => navigateTo('owner_finance')}
+                onOpenCateringModal={(modal, kitchenName) => {
+                  setPreselectedKitchenName(kitchenName);
+                  setActiveCateringModal(modal);
+                }}
+              />
+            )}
 
-                    {!isOwnerAdmin && (otpSession || firebaseUser) && (
-                      <button
-                        type="button"
-                        onClick={() => navigateTo('auth_gate')}
-                        className="min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] text-xs font-black text-[#FF4D8D] dark:text-[#FFB3CE] shrink-0 cursor-pointer"
-                      >
-                        {lang === 'ar' ? 'الحساب' : 'Account'}
-                      </button>
-                    )}
-                  </div>
+            {/* MENUS HUB */}
+            {activeRoute === 'menus' && (
+              <MenusHubView
+                lang={lang}
+                onSelectMenu={(menu) => setSelectedMenu(menu)}
+                onRequestQuote={(menuTitle) => {
+                  setPreselectedKitchenName(menuTitle);
+                  setActiveCateringModal('quote_tasting');
+                }}
+                onBackHome={() => navigateTo('home')}
+              />
+            )}
 
-                  <PWAInstallButton isRtl={lang === 'ar'} className="w-full" />
-                </section>
-
-                <Phase1HomeView
-                  lang={lang}
-                  country={country}
-                  customLogoDataUrl={null}
-                  onUploadLogo={() => {}}
-                  isOwnerAdmin={isOwnerAdmin}
-                  isGuestMode={!firebaseUser && !otpSession}
-                  onNavigateSection={handleLegacySectionNavigate}
-                  onOpenCateringModal={(modal, kitchenName) => {
-                    setPreselectedKitchenName(kitchenName);
-                    setActiveCateringModal(modal);
-                  }}
-                  onSelectMenu={(menu) => setSelectedMenu(menu)}
-                />
-
-                {/* Direct Ha-Be Germany Factory Portal & Standalone App Launcher */}
-                <section className="rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white p-3.5 border border-[#FF4D8D] shadow-md flex items-center justify-between gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setFactoryTab('habe_portal');
-                      navigateTo('factory');
-                    }}
-                    className="flex-1 min-h-[44px] text-start flex items-center gap-2.5 cursor-pointer min-w-0"
-                  >
-                    <img
-                      src="/habe-icon-192.png"
-                      alt="Ha-Be Germany"
-                      className="w-11 h-11 rounded-xl bg-white p-1 border border-white/60 object-contain shrink-0"
-                    />
-                    <div className="min-w-0">
-                      <div className="text-xs font-black text-white truncate">
-                        {lang === 'ar' ? 'بوابة مصنع Ha-Be الألمانية' : 'Ha-Be Germany Portal'}
-                      </div>
-                      <div className="text-[11px] text-white/90 truncate">
-                        {lang === 'ar' ? 'الوجبات والماركت واعتماد الموظفين' : 'Staff meals, market & payroll'}
-                      </div>
-                    </div>
-                  </button>
-                  <a
-                    href="/habe"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[40px] px-3 rounded-xl bg-white text-[#E63975] text-[11px] font-black flex items-center justify-center shrink-0 shadow-xs"
-                  >
-                    {lang === 'ar' ? 'فتح مستقل' : 'Standalone'}
-                  </a>
-                </section>
-
-                {/* GNH Logo-Only Export Icon Entry with Red "قريباً" Ribbon (Zero Text on Home) */}
-                <section className="flex justify-center">
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('gnh_export')}
-                    aria-label={lang === 'ar' ? 'الوطنية اللوجيستية لتصدير الحاصلات الزراعية المصرية — قريباً' : 'Green Nile Harvest Export — Coming Soon'}
-                    className="relative w-28 h-28 rounded-3xl bg-white p-2.5 shadow-xl border-2 border-[#FFB3CE] overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform flex items-center justify-center"
-                  >
-                    <img
-                      src="/assets/aistudio/Gemini_Generated_Image_ef6bz4ef6bz4ef6b_bd9c7b43.png"
-                      alt="Green Nile Harvest"
-                      className="w-full h-full object-contain"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute top-2.5 ${
-                        lang === 'ar' ? '-left-8 -rotate-45' : '-right-8 rotate-45'
-                      } w-28 py-0.5 bg-[#DC2626] text-white text-[10px] font-black text-center shadow-md border-y border-white/40`}
-                    >
-                      {lang === 'ar' ? 'قريباً' : 'SOON'}
-                    </span>
-                  </button>
-                </section>
-
-                {/* Direct Visual Launcher to All 6 Independent Sectors */}
-                <section aria-labelledby="six-sectors-grid" className="space-y-3 pb-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <h2
-                        id="six-sectors-grid"
-                        className="text-sm font-black text-[#1F1F24] dark:text-[#F9F9FB]"
-                      >
-                        {lang === 'ar' ? 'قطاعات منصة BASIT | باسط الستة' : 'BASIT 6 Independent Sectors'}
-                      </h2>
-                      <p className="text-[11px] font-medium text-[#6E6E77] dark:text-[#F9F9FB]/75">
-                        {lang === 'ar' ? 'انتقال مباشر إلى الصفحة المستقلة لكل قطاع' : 'Direct access to each standalone sector'}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => navigateTo('sectors')}
-                      className="min-h-[44px] px-3 text-xs font-black text-[#FF4D8D] hover:underline cursor-pointer shrink-0 flex items-center"
-                    >
-                      {lang === 'ar' ? 'عرض الدليل' : 'Directory'}
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    {PHASE1_SECTORS.map((sector) => (
-                      <button
-                        key={sector.id}
-                        type="button"
-                        onClick={() => navigateTo(sector.id as SectorId)}
-                        className="group text-start rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] shadow-xs hover:shadow-md overflow-hidden flex flex-col cursor-pointer transition-all active:scale-[0.98]"
-                      >
-                        <SectorMediaImage
-                          src={sector.imageUrl}
-                          alt={sector.imageAltAr}
-                          fallbackTitle={sector.titleAr}
-                          iconName={sector.iconName}
-                          aspectClass="aspect-[4/3]"
-                        />
-                        <div className="p-2.5 flex-1 flex flex-col justify-between gap-2 w-full">
-                          <div className="space-y-1">
-                            <div className="flex items-center justify-between gap-1.5">
-                              <span className="font-latin text-[9.5px] font-black text-[#FF4D8D] leading-tight">
-                                {sector.codeEn}
-                              </span>
-                              <SectorIcon
-                                name={sector.iconName}
-                                className="w-4 h-4 text-[#FF4D8D] shrink-0"
-                              />
-                            </div>
-                            <h3 className="text-xs font-black text-[#1F1F24] dark:text-[#F9F9FB] leading-snug">
-                              {lang === 'ar' ? sector.titleAr : sector.codeEn}
-                            </h3>
-                            <p className="text-[10.5px] text-[#6E6E77] dark:text-[#F9F9FB]/80 line-clamp-2 leading-snug">
-                              {sector.subtitleAr}
-                            </p>
-                          </div>
-                          <div className="pt-2 border-t border-[#ECECF2] flex items-center justify-between text-[11px] font-black text-[#FF4D8D]">
-                            <span>{lang === 'ar' ? 'فتح القطاع' : 'Open'}</span>
-                            <ArrowLeft className="w-3.5 h-3.5 text-[#FF4D8D]" />
-                          </div>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </section>
-              </div>
+            {/* BASET MEALS (Charity, Relief & Disasters, Emergency) */}
+            {activeRoute === 'baset_meals' && (
+              <BasetMealsView
+                lang={lang}
+                user={firebaseUser}
+                onRequireSignIn={() => navigateTo('auth_gate')}
+                onOpenEmergencyModal={() => setActiveCateringModal('emergency_catering')}
+                onOpenReliefQuoteModal={() => setActiveCateringModal('quote_tasting')}
+                onBackHome={() => navigateTo('home')}
+                onToast={showToast}
+              />
             )}
 
             {/* GREEN NILE HARVEST EXPORT SECTION */}
@@ -658,9 +502,12 @@ export default function App() {
             {/* SECTORS HUB */}
             {activeRoute === 'sectors' && (
               <SectorsHubView
+                lang={lang}
                 onNavigate={navigateTo}
                 onOpenAlAinWorld={() => navigateTo('al_ain')}
                 onOpenAuthGate={() => navigateTo('auth_gate')}
+                onOpenPaymentMethods={() => setPaymentHubModalOpen(true)}
+                onOpenCateringModal={(modal) => setActiveCateringModal(modal)}
                 onOpenAbout={() => setAboutModalOpen(true)}
               />
             )}
@@ -742,26 +589,12 @@ export default function App() {
 
             {/* SECTOR 2: BASIT BUSINESS */}
             {activeRoute === 'business' && (
-              <div className="space-y-5 pb-6">
+              <div className="space-y-4 pb-4">
                 <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] shadow-xs">
                   <button
                     type="button"
-                    onClick={() => {
-                      setBusinessTab('kitchens');
-                      setSelectedKitchenId(null);
-                    }}
-                    className={`min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] leading-tight text-center font-black transition-colors cursor-pointer flex items-center justify-center ${
-                      businessTab === 'kitchens'
-                        ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white shadow-xs'
-                        : 'text-[#6E6E77] dark:text-[#F9F9FB]/85'
-                    }`}
-                  >
-                    {lang === 'ar' ? 'المطابخ المركزية' : 'Central Kitchens'}
-                  </button>
-                  <button
-                    type="button"
                     onClick={() => setBusinessTab('rfq')}
-                    className={`min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] leading-tight text-center font-black transition-colors cursor-pointer flex items-center justify-center ${
+                    className={`min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] leading-tight text-center font-bold transition-colors cursor-pointer flex items-center justify-center ${
                       businessTab === 'rfq'
                         ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white shadow-xs'
                         : 'text-[#6E6E77] dark:text-[#F9F9FB]/85'
@@ -771,14 +604,27 @@ export default function App() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setBusinessTab('al_ain')}
-                    className={`min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] leading-tight text-center font-black transition-colors cursor-pointer flex items-center justify-center ${
-                      businessTab === 'al_ain'
+                    onClick={() => {
+                      setBusinessTab('kitchens');
+                      setSelectedKitchenId(null);
+                    }}
+                    className={`min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] leading-tight text-center font-bold transition-colors cursor-pointer flex items-center justify-center ${
+                      businessTab === 'kitchens'
                         ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white shadow-xs'
                         : 'text-[#6E6E77] dark:text-[#F9F9FB]/85'
                     }`}
                   >
-                    {lang === 'ar' ? 'مطاعم العين' : 'Al Ain Dining'}
+                    {lang === 'ar' ? 'المطابخ المركزية' : 'Central Kitchens'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFactoryTab('habe_portal');
+                      navigateTo('factory');
+                    }}
+                    className="min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] leading-tight text-center font-bold transition-colors cursor-pointer flex items-center justify-center text-[#E91E79] hover:bg-[#FFF3F8] dark:text-[#FF4D8D]"
+                  >
+                    {lang === 'ar' ? 'بوابة Ha-Be' : 'Ha-Be Portal'}
                   </button>
                 </div>
 
@@ -883,7 +729,6 @@ export default function App() {
                   card={cardRecord}
                   onNavigateTab={setBasetTab}
                   onBackHome={() => navigateTo('home')}
-                  onOpenLegacyEntertainmentPortal={() => navigateTo('al_ain')}
                   onRefreshCardStatus={refreshBasetCard}
                   onToast={showToast}
                 />
@@ -958,14 +803,13 @@ export default function App() {
             />
           )}
 
-          {/* SECTOR 6: OWNER FINANCIAL MANAGEMENT (STRICT RBAC) */}
+          {/* SECTOR 6: OWNER CONTROL PORTAL (STRICT RBAC) */}
           {activeRoute === 'owner_finance' && (
             <OwnerFinanceSectorGateView
               lang={lang}
               isOwnerAdmin={isOwnerAdmin}
               ownerEmail={firebaseUser?.email || otpSession?.email}
               onOpenAuthGate={() => navigateTo('auth_gate')}
-              onOpenOwnerDashboard={() => navigateTo('owner_dashboard')}
               onBackHome={() => navigateTo('home')}
               onShowToast={showToast}
             />
@@ -1038,36 +882,6 @@ export default function App() {
               onShowToast={showToast}
             />
           )}
-
-          {/* OWNER FINANCIAL DASHBOARD (Strictly locked behind verified isOwnerAdmin) */}
-          {activeRoute === 'owner_dashboard' && (
-            isOwnerAdmin ? (
-              <React.Suspense
-                fallback={
-                  <div className="min-h-[40vh] flex items-center justify-center text-sm font-bold text-[#FF4D8D]">
-                    جاري تحميل لوحة الإدارة المالية...
-                  </div>
-                }
-              >
-                <OwnerFinancialDashboard
-                  isRtl
-                  isStrictAppOwner={isOwnerAdmin}
-                  ownerEmail={firebaseUser?.email || otpSession?.email || STRICT_OWNER_EMAIL}
-                  rfqSubmissions={rfqSubmissions}
-                  onBackHome={() => navigateTo('owner_finance')}
-                  onShowToast={showToast}
-                />
-              </React.Suspense>
-            ) : (
-              <OwnerFinanceSectorGateView
-                lang={lang}
-                isOwnerAdmin={false}
-                onOpenAuthGate={() => navigateTo('auth_gate')}
-                onOpenOwnerDashboard={() => navigateTo('owner_dashboard')}
-                onBackHome={() => navigateTo('home')}
-              />
-            )
-          )}
         </main>
 
         {/* Phase 1 Non-Transactional Cart Preview Drawer */}
@@ -1135,6 +949,14 @@ export default function App() {
             isOpen={aboutModalOpen}
             onClose={() => setAboutModalOpen(false)}
             onReplayWelcomeVideo={() => setReplayingWelcome(true)}
+          />
+
+          <InteractivePaymentModal
+            isOpen={paymentHubModalOpen}
+            onClose={() => setPaymentHubModalOpen(false)}
+            isRtl={lang === 'ar'}
+            totalAmount={0}
+            currencyLabel={currencyLabel}
           />
 
           {operationsOrderModalOpen && (

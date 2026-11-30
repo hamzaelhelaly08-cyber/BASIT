@@ -307,18 +307,18 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
   return (
     <section className="rounded-3xl bg-white dark:bg-[#1F172F] border-2 border-[#FF4D8D]/25 shadow-sm overflow-hidden">
       {/* Header */}
-      <div className="p-5 sm:p-6 bg-[#FF4D8D] text-[#1F1F24] flex flex-wrap items-center justify-between gap-3">
+      <div className="p-5 sm:p-6 bg-gradient-to-r from-[#E91E79] to-[#FF4D8D] text-white flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#FF4D8D] text-[#FF4D8D] flex items-center justify-center shadow-sm shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-white/20 text-white flex items-center justify-center shadow-sm shrink-0 border border-white/30">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-[11px] font-black text-[#E63975] block">
+            <span className="text-[11px] font-black text-white/90 block">
               {isRtl
                 ? 'نظام الصلاحيات المعتمد (10 أدوار) واعتماد الجهات وسجل التدقيق'
                 : '10-Role Configurable RBAC, Entity Approvals & Immutable Audit'}
             </span>
-            <h3 className="text-base sm:text-lg font-black text-[#1F1F24]">
+            <h3 className="text-base sm:text-lg font-black text-white">
               {isRtl ? 'حوكمة المنصة والعزل الإداري الكامل' : 'Master Governance & Tenant Isolation'}
             </h3>
           </div>
@@ -327,7 +327,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
         <button
           type="button"
           onClick={() => void loadAllGovernance()}
-          className="px-4 py-2 rounded-full bg-white text-[#FF4D8D] text-xs font-black flex items-center gap-1.5 shadow-xs cursor-pointer"
+          className="px-4 py-2 rounded-full bg-white text-[#E91E79] text-xs font-black flex items-center gap-1.5 shadow-xs cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           <span>{isRtl ? 'تحديث البيانات' : 'Refresh'}</span>

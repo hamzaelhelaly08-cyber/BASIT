@@ -661,6 +661,34 @@ function createInitialSecurityState(): PersistedSecurityState {
         createdAt: '2026-01-15T08:00:00.000Z',
         updatedAt: '2026-01-15T08:00:00.000Z',
       },
+      tenant_kitchen_zadi: {
+        tenantId: 'tenant_kitchen_zadi',
+        name: 'مطبخ زادي المركزي — الشيخ زايد',
+        kind: 'central_kitchen',
+        ownerUid: 'seed_kitchen_zadi',
+        ownerEmail: 'kitchen.zadi@basit-platform.local',
+        commercialRegRef: 'HACCP-EG-4108',
+        city: 'الشيخ زايد',
+        countryCode: 'EG',
+        contractedKitchenIds: [],
+        status: 'active',
+        createdAt: '2026-01-16T08:00:00.000Z',
+        updatedAt: '2026-01-16T08:00:00.000Z',
+      },
+      tenant_kitchen_catering_egypt: {
+        tenantId: 'tenant_kitchen_catering_egypt',
+        name: 'مطبخ كيترينج مصر المركزي — العاشر من رمضان',
+        kind: 'central_kitchen',
+        ownerUid: 'seed_kitchen_catering_egypt',
+        ownerEmail: 'kitchen.cateringegypt@basit-platform.local',
+        commercialRegRef: 'HACCP-EG-5120',
+        city: 'العاشر من رمضان',
+        countryCode: 'EG',
+        contractedKitchenIds: [],
+        status: 'active',
+        createdAt: '2026-01-17T08:00:00.000Z',
+        updatedAt: '2026-01-17T08:00:00.000Z',
+      },
       tenant_client_habe: {
         tenantId: 'tenant_client_habe',
         name: 'شركة ها-بي المصرية (H.A.B.E)',
@@ -793,7 +821,7 @@ function createInitialSecurityState(): PersistedSecurityState {
       },
       {
         announcementId: 'ANN-BASIT-KITCHENS-2026',
-        titleAr: 'ربط مباشر مع المطابخ المركزية الثلاثة وإدارة قوائم الموظفين',
+        titleAr: 'ربط مباشر مع المطابخ المركزية المعتمدة وإدارة قوائم الموظفين',
         titleEn: 'Direct Central Kitchens Ordering & Staff Activation Tracking Live',
         bodyAr:
           'يمكن لمسؤولي الشركات المتعاقدة إرسال طلبات الإعاشة اليومية إلى المطابخ المعتمدة ومتابعة حالة تفعيل كارت باسط لكل موظف بالاسم والرقم التسلسلي.',
@@ -835,6 +863,12 @@ function loadSecurityState(): PersistedSecurityState {
       }
       if (!mergedTenants.tenant_kitchen_bait_al_eila) {
         mergedTenants.tenant_kitchen_bait_al_eila = base.tenantsById.tenant_kitchen_bait_al_eila;
+      }
+      if (!mergedTenants.tenant_kitchen_zadi) {
+        mergedTenants.tenant_kitchen_zadi = base.tenantsById.tenant_kitchen_zadi;
+      }
+      if (!mergedTenants.tenant_kitchen_catering_egypt) {
+        mergedTenants.tenant_kitchen_catering_egypt = base.tenantsById.tenant_kitchen_catering_egypt;
       }
       if (!mergedTenants.tenant_client_habe) {
         mergedTenants.tenant_client_habe = base.tenantsById.tenant_client_habe;
@@ -7934,128 +7968,6 @@ export async function createConfiguredApp() {
       details: `Exported executive statement for period=${period}`,
     });
     res.json({ ok: true });
-  });
-
-  app.post('/api/owner-finance/ai-investor', requireVerifiedOwner2FA, async (req: AuthenticatedRequest, res: Response) => {
-    const sess = req.authSession!;
-    const apiKey = process.env.GEMINI_API_KEY?.trim();
-    if (!apiKey) {
-      res.status(503).json({
-        ok: false,
-        code: 'GEMINI_KEY_MISSING',
-        messageAr: 'خدمة المستثمر الذكي غير متاحة لأن مفتاح GEMINI_API_KEY غير مضبوط على الخادم.',
-        messageEn: 'GEMINI_API_KEY is not configured on the server.',
-      });
-      return;
-    }
-
-    const summary = buildOwnerFinanceSummaryPayload(sess);
-    const safeReserveEGP = round2(Math.max(summary.totals.totalPayablesOpen * 1.15, 0));
-    const investableSurplusEGP = round2(Math.max(0, summary.accounts.totalNetBalance - safeReserveEGP));
-    const lockedTreasuryBalanceEGP = round2(securityState.ownerFinance.lockedTreasury.balanceEGP || 0);
-
-    try {
-      const genaiPkg = ['@google', 'genai'].join('/');
-      const { GoogleGenAI } = (await import(genaiPkg)) as typeof import('@google/genai');
-      const ai = new GoogleGenAI({
-        apiKey,
-        httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
-      });
-
-      const prompt = [
-        'أنت المستثمر الذكي الاستراتيجي والمستشار المالي الحصري لمالك منصة "باسط | BASIT" للتموين والخدمات اللوجستية في مصر.',
-        'قم بتحليل التدفقات النقدية التالية بدقة واقترح فرص استثمارية داخلية (داخل مطابخ وتوسعات باسط) وخارجية (أذون خزانة، صناديق نقدية، إلخ) تناسب الفائض المتاح، مع الالتزام بإرجاع JSON فقط بهذا الهيكل الدقيق:',
-        '{',
-        '  "summaryAr": "ملخص تنفيذي واضح للوضع النقدي الحالي والسيولة الحرة",',
-        '  "riskPostureAr": "منخفض المخاطر / متوازن / تحوطي",',
-        '  "investableSurplusEGP": number,',
-        '  "lockedTreasuryAdviceAr": "توصية حول توظيف رصيد الخزينة المقفولة (10%)",',
-        '  "internalOpportunities": [',
-        '    { "titleAr": "فرصة داخلية", "allocationEGP": number, "expectedYieldAr": "العائد المتوقع", "horizonAr": "المدة", "safetyLevelAr": "الأمان", "rationaleAr": "السبب" }',
-        '  ],',
-        '  "externalOpportunities": [',
-        '    { "titleAr": "فرصة خارجية", "allocationEGP": number, "expectedYieldAr": "العائد المتوقع", "horizonAr": "المدة", "safetyLevelAr": "الأمان", "rationaleAr": "السبب" }',
-        '  ],',
-        '  "opportunities": [',
-        '    {',
-        '      "titleAr": "اسم الفرصة الاستثمارية",',
-        '      "allocationEGP": number,',
-        '      "expectedYieldAr": "العائد المتوقع",',
-        '      "horizonAr": "المدة الزمنية",',
-        '      "safetyLevelAr": "درجة الأمان",',
-        '      "rationaleAr": "لماذا تناسب وضع التدفق النقدي الحالي لشركة باسط"',
-        '    }',
-        '  ],',
-        '  "cashflowWarnings": ["تنبيه 1 أو خطوة تحسين التدفق النقدي"]',
-        '}',
-        '',
-        'البيانات المالية الحية الحالية (EGP):',
-        JSON.stringify({
-          accounts: summary.accounts,
-          totals: summary.totals,
-          lockedTreasuryBalanceEGP,
-          estimatedSafeReserveEGP: safeReserveEGP,
-          estimatedInvestableSurplusEGP: investableSurplusEGP,
-          expenseAnalytics: summary.expenseAnalytics,
-          inventoryItemsCount: summary.inventoryItems.length,
-        }),
-      ].join('\n');
-
-      const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
-        contents: prompt,
-        config: {
-          responseMimeType: 'application/json',
-        },
-      });
-
-      const rawText = (response.text || '').trim();
-      if (!rawText) {
-        res.status(502).json({
-          ok: false,
-          messageAr: 'لم يرجع نموذج الذكاء الاصطناعي تحليلاً نصياً. حاول مرة أخرى.',
-        });
-        return;
-      }
-
-      let parsed: Record<string, unknown>;
-      try {
-        parsed = JSON.parse(rawText) as Record<string, unknown>;
-      } catch {
-        res.status(502).json({
-          ok: false,
-          messageAr: 'تعذر قراءة صيغة التحليل العائدة من المستثمر الذكي.',
-        });
-        return;
-      }
-
-      appendOwnerFinanceAudit({
-        actorEmail: sess.email,
-        actionAr: 'تشغيل تحليل المستثمر الذكي AI للتدفق النقدي وفرص الاستثمار الداخلية والخارجية',
-        category: 'ai_investor',
-        amountEGP: investableSurplusEGP,
-        details: `Net Balance: ${summary.accounts.totalNetBalance} EGP · Surplus: ${investableSurplusEGP} EGP`,
-      });
-
-      res.json({
-        ok: true,
-        analysis: parsed,
-        snapshotTotals: summary.totals,
-        generatedAt: new Date().toISOString(),
-      });
-    } catch (err: unknown) {
-      const status =
-        typeof err === 'object' && err !== null && 'status' in err && typeof (err as { status?: unknown }).status === 'number'
-          ? (err as { status: number }).status
-          : 500;
-      const errMsg = err instanceof Error ? err.message : 'Smart Investor Gemini call failed';
-      console.error('[api/owner-finance/ai-investor] error:', status, errMsg);
-      res.status(status >= 400 && status < 600 ? status : 500).json({
-        ok: false,
-        error: errMsg,
-        messageAr: `تعذر إتمام تحليل المستثمر الذكي: ${errMsg}`,
-      });
-    }
   });
 
   // =========================================================================

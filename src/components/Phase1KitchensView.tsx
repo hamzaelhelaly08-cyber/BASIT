@@ -57,7 +57,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
     const hasPricedMenu = activeKitchen.sampleMenuItems.some((i) => i.approvedPrice !== null);
 
     return (
-      <div className="space-y-6 pb-8">
+      <div className="space-y-5 pb-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
@@ -70,7 +70,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
 
           {activeKitchen.isHeadquarters && (
             <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full basit-glass-btn-primary text-xs font-extrabold">
-              <Building2 className="w-4 h-4 text-[#FF4D8D]" strokeWidth={1.85} />
+              <Building2 className="w-4 h-4 text-white" strokeWidth={1.85} />
               <span>{t.hqLabel}</span>
             </span>
           )}
@@ -262,7 +262,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                     }
                     className="min-h-[44px] px-6 py-2.5 rounded-full basit-glass-btn-primary text-xs font-extrabold flex items-center gap-2 transition-all cursor-pointer"
                   >
-                    <FileText className="w-4 h-4 text-[#FF4D8D]" strokeWidth={1.85} />
+                    <FileText className="w-4 h-4 text-white" strokeWidth={1.85} />
                     <span>{t.requestKitchenQuote}</span>
                   </button>
                 </div>
@@ -361,7 +361,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                     }
                     className="min-h-[44px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] border border-[#ECECF2] text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-colors"
                   >
-                    <ShoppingCart className="w-3.5 h-3.5 text-[#FF4D8D]" strokeWidth={1.85} />
+                    <ShoppingCart className="w-3.5 h-3.5 text-white" strokeWidth={1.85} />
                     <span>{item.approvedPrice !== null ? (isRtl ? 'أضف للسلة' : 'Add to Cart') : t.addToCartTest}</span>
                   </button>
                 </div>
@@ -373,9 +373,9 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
     );
   }
 
-  // Overview of the 3 Central Kitchens
+  // Overview of the 5 Central Kitchens
   return (
-    <div className="space-y-6 pb-8">
+    <div className="space-y-5 pb-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
@@ -391,7 +391,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
           onClick={() => onRequestQuoteForKitchen('')}
           className="min-h-[44px] px-5 py-2 rounded-full basit-glass-btn-primary text-xs font-extrabold flex items-center gap-2 cursor-pointer"
         >
-          <FileText className="w-4 h-4 text-[#FF4D8D]" strokeWidth={1.85} />
+          <FileText className="w-4 h-4 text-white" strokeWidth={1.85} />
           <span>{t.heroPrimaryCta}</span>
         </button>
       </div>
@@ -404,11 +404,11 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
           {t.kitchensSubheading} · {t.illustrativePhotoNote}
         </p>
         <div className="p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/15 dark:border-[#C084FC]/20 text-[11px] font-bold text-[#1E1633] dark:text-[#EDE9FE] flex items-center gap-2 shadow-xs">
-          <ShieldCheck className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0" strokeWidth={1.85} />
+          <ShieldCheck className="w-4 h-4 text-[#E91E79] dark:text-[#FF4D8D] shrink-0" strokeWidth={1.85} />
           <span>
             {isRtl
-              ? 'تشمل المطابخ المركزية والجهات المعتمدة: مطبخ العين المركزي، مطبخ بيت العيلة المركزي، ومطبخ أنجر ستيشن المركزي.'
-              : 'Approved central kitchens: Al Ain, Bait Al-Eila, and HungerStation.'}
+              ? 'تشمل المطابخ المركزية الخمسة المعتمدة: مطبخ العين (بدر)، أنجر ستيشن (مدينة نصر)، بيت العيلة، مطبخ زادي (الشيخ زايد)، ومطبخ كيترينج مصر (العاشر من رمضان).'
+              : 'Approved 5 central kitchens: Al Ain (Badr), Hanger Station (Nasr City), Bait Al-Eila, Zadi (Sheikh Zayed), and Catering Egypt (10th of Ramadan).'}
           </span>
         </div>
       </div>

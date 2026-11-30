@@ -885,20 +885,6 @@ export async function payOwnerPayable(
   return parseJsonOrThrow<OwnerFinanceDashboardPayload>(res);
 }
 
-export async function runOwnerAiSmartInvestor(): Promise<{
-  analysis: OwnerAiInvestorAnalysis;
-  generatedAt: string;
-}> {
-  const res = await ownerFetch('/api/owner-finance/ai-investor', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-  });
-  return parseJsonOrThrow<{
-    analysis: OwnerAiInvestorAnalysis;
-    generatedAt: string;
-  }>(res);
-}
-
 export async function transcribeFinanceVoice(payload: {
   audioBase64?: string;
   mimeType?: string;

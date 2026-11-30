@@ -1,13 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-  Landmark,
   ShieldAlert,
   Lock,
   KeyRound,
   ShieldCheck,
-  FileText,
-  Vault,
-  Users,
   Ticket,
   Plus,
   Copy,
@@ -44,37 +40,9 @@ interface OwnerFinanceSectorGateViewProps {
   isOwnerAdmin: boolean;
   ownerEmail?: string;
   onOpenAuthGate: () => void;
-  onOpenOwnerDashboard: () => void;
   onBackHome: () => void;
   onShowToast?: (msg: string) => void;
 }
-
-const PROTECTED_MODULES_SUMMARY = [
-  {
-    id: 'mod_ledger',
-    titleAr: 'المركز المالي للمؤسسة',
-    descAr: 'متابعة السيولة والتسويات المعتمدة (محجوب حتى التحقق)',
-    icon: Landmark,
-  },
-  {
-    id: 'mod_vault',
-    titleAr: 'الخزينة المغلقة ونسبة 10%',
-    descAr: 'حوكمة المخصصات والاحتياطيات (مقفلة بالصلاحيات)',
-    icon: Vault,
-  },
-  {
-    id: 'mod_managers',
-    titleAr: 'اعتمادات المدير المالي',
-    descAr: 'سجل مراجعة الصلاحيات والقيود غير القابلة للتعديل',
-    icon: Users,
-  },
-  {
-    id: 'mod_bol',
-    titleAr: 'كشوف الإيرادات والمصروفات',
-    descAr: 'البيانات المالية الفعلية محجوبة تماماً عن الزوار وتُعرض للمالك فقط',
-    icon: FileText,
-  },
-];
 
 export const OwnerFinanceSectorGateView: React.FC<
   OwnerFinanceSectorGateViewProps
@@ -83,7 +51,6 @@ export const OwnerFinanceSectorGateView: React.FC<
   isOwnerAdmin,
   ownerEmail,
   onOpenAuthGate,
-  onOpenOwnerDashboard,
   onBackHome,
   onShowToast,
 }) => {
@@ -425,34 +392,34 @@ export const OwnerFinanceSectorGateView: React.FC<
   return (
     <div className="space-y-5 pb-8">
       {/* Executive Security Header */}
-      <section className="relative rounded-[24px] overflow-hidden bg-[#1F1F24] border border-[#ECECF2] shadow-md min-h-[228px] flex flex-col justify-end">
+      <section className="relative rounded-[24px] overflow-hidden bg-[#1F1F24] border border-[#ECECF2] shadow-md min-h-[210px] flex flex-col justify-end">
         <img
           src={ownerFinanceHeroImg}
-          alt={isRtl ? 'الإدارة المالية للمالك' : 'Owner Financial Management'}
+          alt={isRtl ? 'إدارة المالك والتحكم' : 'Owner Control Portal'}
           loading="eager"
           referrerPolicy="no-referrer"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_top,rgba(26,5,46,0.96),rgba(255,77,141,0.25),rgba(26,5,46,0.45))]"
+          className="absolute inset-0 bg-[linear-gradient(to_top,rgba(26,5,46,0.96),rgba(233,30,121,0.28),rgba(26,5,46,0.45))]"
         />
         <div className="relative z-10 p-4 text-[#FFFFFF] space-y-2">
-          <div className="flex items-center gap-2 text-xs font-extrabold text-[#FF4D8D]">
-            <Lock className="w-4 h-4 text-[#FF4D8D] shrink-0" />
+          <div className="flex items-center gap-2 text-xs font-extrabold text-[#FFB3CE]">
+            <Lock className="w-4 h-4 text-[#FFB3CE] shrink-0" />
             <span className="font-latin tracking-wide">
               OWNER PORTAL & ACCESS CONTROL
             </span>
           </div>
           <h2 className="text-xl font-black leading-tight text-[#FFFFFF]">
             {isRtl
-              ? 'الإدارة والتحكم للمالك — وصول مقيد بالصلاحيات'
-              : 'Owner Portal & Finance — Restricted Access'}
+              ? 'إدارة المالك والتحكم — وصول مقيد بالصلاحيات'
+              : 'Owner Control Portal — Restricted Access'}
           </h2>
           <p className="text-xs text-[#F9F9FB]/90 leading-relaxed">
             {isRtl
-              ? 'مساحة حصرية لحساب المالك حمزة لإصدار رموز التفعيل للمستخدمين وإدارة الدخول المباشر، مع حماية الخزينة المالية بالتحقق الثنائي.'
-              : 'Exclusive Owner RBAC control center for issuing activation codes, managing direct login credentials, and 2FA-protected finance.'}
+              ? 'مساحة حصرية لحساب المالك حمزة لإصدار رموز التفعيل للمستخدمين ومراجعة طلبات التعاقد وإدارة الدخول المباشر.'
+              : 'Exclusive Owner RBAC control center for issuing activation codes, approving client contracts, and managing access.'}
           </p>
         </div>
       </section>
@@ -469,9 +436,9 @@ export const OwnerFinanceSectorGateView: React.FC<
                 <h3 className="text-base font-black text-[#1F1F24] dark:text-[#FFFFFF]">
                   {isRtl ? 'تم التحقق من صلاحية المالك (حمزة)' : 'Owner Authorization Verified'}
                 </h3>
-                <p className="text-xs text-[#6E6E77] dark:text-[#F9F9FB]/85 leading-relaxed break-all">
+                <p className="text-xs text-[#5C5C66] dark:text-[#F9F9FB]/85 leading-relaxed break-all">
                   {isRtl
-                    ? `الحساب المعتمد: ${ownerEmail || 'hamzaelhelaly08@gmail.com'}. يمكنك الآن إصدار رموز التفعيل للناس أو فتح الخزينة المالية.`
+                    ? `الحساب المعتمد: ${ownerEmail || 'hamzaelhelaly08@gmail.com'}. يمكنك الآن إصدار رموز التفعيل واعتماد طلبات التعاقد.`
                     : `Verified account: ${ownerEmail || 'hamzaelhelaly08@gmail.com'}.`}
                 </p>
               </div>
@@ -479,15 +446,8 @@ export const OwnerFinanceSectorGateView: React.FC<
             <div className="flex flex-wrap gap-2.5">
               <button
                 type="button"
-                onClick={onOpenOwnerDashboard}
-                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] border border-[#ECECF2] text-[#FFFFFF] text-xs font-black cursor-pointer"
-              >
-                {isRtl ? 'فتح بوابة الإدارة المالية للمالك' : 'Open Owner Dashboard'}
-              </button>
-              <button
-                type="button"
                 onClick={onBackHome}
-                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-[#F9F9FB] cursor-pointer"
+                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white text-xs font-black cursor-pointer"
               >
                 {isRtl ? 'العودة للرئيسية' : 'Back Home'}
               </button>
@@ -512,7 +472,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                   </p>
                 </div>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-[#FF4D8D] text-[#FF4D8D] text-[10px] font-black shrink-0 tabular-nums">
+              <span className="px-2.5 py-1 rounded-full bg-[#E91E79]/15 text-[#E91E79] dark:text-[#FFB3CE] text-[10px] font-black shrink-0 tabular-nums">
                 {codes.length}
               </span>
             </div>
@@ -657,7 +617,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                         onClick={() => void handleCopyCode(item, false)}
                         className="min-h-[44px] px-3 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-[11px] font-black flex items-center gap-1.5 cursor-pointer"
                       >
-                        <Copy className="w-3.5 h-3.5 text-[#FF4D8D]" />
+                        <Copy className="w-3.5 h-3.5 text-white" />
                         <span>{isRtl ? 'نسخ الرمز' : 'Copy Code'}</span>
                       </button>
 
@@ -774,7 +734,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                     : 'Incoming Client Requests & Contracting Queue'}
                 </h3>
               </div>
-              <span className="px-2 py-0.5 rounded-full bg-[#FF4D8D] text-[#FF4D8D] text-[10px] font-black tabular-nums">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#E91E79]/15 text-[#E91E79] dark:text-[#FFB3CE] text-[10px] font-black tabular-nums">
                 {clientRequests.length}
               </span>
             </div>
@@ -950,10 +910,10 @@ export const OwnerFinanceSectorGateView: React.FC<
                   ? 'بوابة محمية — يتطلب الدخول بصلاحية المالك'
                   : 'Protected Portal — Owner Sign-In Required'}
               </h3>
-              <p className="text-xs text-[#6E6E77] dark:text-[#F9F9FB]/85 leading-relaxed">
+              <p className="text-xs text-[#5C5C66] dark:text-[#F9F9FB]/85 leading-relaxed">
                 {isRtl
-                  ? 'حفاظاً على السرية المالية وأمان النظام، يتم الدخول بحساب المالك المعتمد (hamzaelhelaly08@gmail.com) عبر كلمة المرور أو Google.'
-                  : 'All financial figures and activation controls require verified Owner authentication.'}
+                  ? 'لأمان النظام وإصدار رموز التفعيل واعتماد العقود، يرجى الدخول بحساب المالك المعتمد (hamzaelhelaly08@gmail.com) عبر كلمة المرور أو Google.'
+                  : 'Issuing activation codes and approving contracts require verified Owner authentication.'}
               </p>
             </div>
           </div>
@@ -962,9 +922,9 @@ export const OwnerFinanceSectorGateView: React.FC<
             <button
               type="button"
               onClick={onOpenAuthGate}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] border border-[#ECECF2] text-[#FFFFFF] text-xs font-black inline-flex items-center gap-2 cursor-pointer"
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] border border-[#E91E79] text-[#FFFFFF] text-xs font-black inline-flex items-center gap-2 cursor-pointer"
             >
-              <KeyRound className="w-4 h-4 text-[#FF4D8D]" />
+              <KeyRound className="w-4 h-4 text-white" />
               <span>{isRtl ? 'التحقق الأمني وتسجيل دخول المالك' : 'Owner Sign-In Gate'}</span>
             </button>
             <button
@@ -977,36 +937,6 @@ export const OwnerFinanceSectorGateView: React.FC<
           </div>
         </section>
       )}
-
-      {/* Structural Capability Cards (Zero Real Figures Exposed) */}
-      <section className="space-y-3">
-        <h3 className="text-sm font-black text-[#1F1F24] dark:text-[#FFFFFF]">
-          {isRtl ? 'وحدات القطاع المحمية بصلاحيات المالك' : 'Protected Sector Modules'}
-        </h3>
-        <div className="grid grid-cols-1 gap-3">
-          {PROTECTED_MODULES_SUMMARY.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.id}
-                className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] p-4 flex items-start gap-3"
-              >
-                <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center justify-center shrink-0">
-                  <Icon className="w-5 h-5 text-[#FF4D8D]" strokeWidth={1.85} />
-                </div>
-                <div className="space-y-1">
-                  <h4 className="text-xs font-black text-[#1F1F24] dark:text-[#FFFFFF]">
-                    {item.titleAr}
-                  </h4>
-                  <p className="text-[11px] text-[#6E6E77] dark:text-[#F9F9FB]/85 leading-relaxed">
-                    {item.descAr}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
     </div>
   );
 };

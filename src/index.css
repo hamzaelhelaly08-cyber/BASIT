@@ -2,49 +2,54 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --font-arabic: 'Cairo', system-ui, sans-serif;
+  --font-arabic: 'Tajawal', system-ui, sans-serif;
   --font-latin: 'Plus Jakarta Sans', system-ui, sans-serif;
 
-  /* Central Design Tokens - High Contrast Brand Identity */
-  --color-primary: #FF4D8D;
-  --color-primary-dark: #E63975;
+  /* Central Design Tokens - High Contrast BASIT Brand Identity */
+  --color-primary: #E91E79;
+  --color-primary-bright: #FF4D8D;
+  --color-primary-dark: #C81363;
   --color-soft-pink: #FFB3CE;
+  --color-cta-green: #52B714;
+  --color-cta-green-light: #65C41C;
   --color-peach: #FF9E7D;
   --color-mint: #A8E6CF;
-  --color-success: #2ECC71;
+  --color-success: #52B714;
   --color-background: #FFFFFF;
-  --color-surface: #F9F9FB;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F9F9FB;
   --color-text-primary: #1F1F24;
-  --color-text-secondary: #6E6E77;
+  --color-text-secondary: #5C5C66;
   --color-border: #ECECF2;
 
   /* Backward Compatibility Aliases */
   --basit-purple-neon: #FF4D8D;
-  --basit-purple-vivid: #E63975;
-  --basit-purple: #FF4D8D;
-  --basit-purple-dark: #E63975;
+  --basit-purple-vivid: #E91E79;
+  --basit-purple: #E91E79;
+  --basit-purple-dark: #C81363;
   --basit-purple-deep: #1F1F24;
   --basit-purple-edge: #1F1F24;
-  --basit-purple-icon: #6E6E77;
+  --basit-purple-icon: #5C5C66;
 
-  --basit-gold-bright: #FFB3CE;
-  --basit-gold-yellow: #FF9E7D;
-  --basit-gold: #FF4D8D;
-  --basit-gold-classic: #E63975;
+  --basit-gold-bright: #65C41C;
+  --basit-gold-yellow: #52B714;
+  --basit-gold: #E91E79;
+  --basit-gold-classic: #C81363;
 
   --basit-white: #FFFFFF;
   --basit-ivory: #F9F9FB;
   --basit-ink: #1F1F24;
-  --basit-muted: #6E6E77;
+  --basit-muted: #5C5C66;
   --basit-border: #ECECF2;
 }
 
 .dark {
-  --color-background: #120D1D;
+  --color-background: #140E1C;
   --color-surface: #1F1F24;
+  --color-surface-subtle: #2A1B28;
   --color-text-primary: #F9F9FB;
-  --color-text-secondary: #C4B5FD;
-  --color-border: #2A1B28;
+  --color-text-secondary: #E2D9F3;
+  --color-border: #3B243A;
 }
 
 html {
@@ -59,6 +64,15 @@ body {
   color: var(--color-text-primary);
   overflow-x: clip;
   min-height: 100dvh;
+  letter-spacing: 0;
+}
+
+/* Classic refined Arabic typography — prevent heavy ink/dot crowding */
+[dir="rtl"] .font-black {
+  font-weight: 700 !important;
+}
+[dir="rtl"] .font-extrabold {
+  font-weight: 600 !important;
 }
 
 .font-latin,
@@ -83,26 +97,59 @@ a,
 }
 
 /* =========================================================
-   BASIT | باسط — UNIFIED DESIGN TOKENS & SURFACES
+   BASIT | باسط — UNIFIED 3D PEARL SURFACES & HIGH CONTRAST
    ========================================================= */
 .basit-liquid-glass,
 .basit-glass-card,
 .basit-porcelain-card {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  box-shadow: 0 10px 26px -12px rgba(255, 77, 141, 0.12);
+  box-shadow: 0 10px 26px -12px rgba(233, 30, 121, 0.14);
 }
 
 .dark .basit-liquid-glass,
 .dark .basit-glass-card,
 .dark .basit-porcelain-card {
   background-color: #1F1F24;
-  border: 1px solid rgba(255, 77, 141, 0.3);
-  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 77, 141, 0.32);
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.65);
+}
+
+.basit-pearl-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9F9FB 100%);
+  border: 1.5px solid #ECECF2;
+  box-shadow:
+    0 10px 22px -12px rgba(233, 30, 121, 0.28),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.dark .basit-pearl-card {
+  background: linear-gradient(180deg, #251F2B 0%, #1B1721 100%);
+  border: 1.5px solid rgba(255, 77, 141, 0.35);
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.6);
+}
+
+.basit-pearl-card:hover {
+  border-color: #FF4D8D;
+  box-shadow: 0 12px 26px -10px rgba(233, 30, 121, 0.35);
+}
+
+.basit-green-pill {
+  background: linear-gradient(180deg, #74D824 0%, #52B714 100%);
+  border: 1px solid #459D0E;
+  color: #FFFFFF;
+  box-shadow:
+    0 8px 18px -6px rgba(82, 183, 20, 0.48),
+    inset 0 1px 2px rgba(255, 255, 255, 0.45);
+}
+
+.basit-pink-wave {
+  background: linear-gradient(135deg, #FF2A85 0%, #E91E79 52%, #FF589B 100%);
 }
 
 .basit-glass-tile {
-  background-color: var(--color-surface);
+  background-color: var(--color-surface-subtle);
   border: 1px solid var(--color-border);
   box-shadow: 0 4px 16px -8px rgba(31, 31, 36, 0.08);
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
@@ -110,38 +157,38 @@ a,
 
 .basit-glass-tile:hover {
   transform: translateY(-1px);
-  border-color: var(--color-primary);
-  box-shadow: 0 10px 24px -10px rgba(255, 77, 141, 0.2);
+  border-color: var(--color-primary-bright);
+  box-shadow: 0 10px 24px -10px rgba(233, 30, 121, 0.22);
 }
 
 .basit-glass-pill {
-  background-color: var(--color-background);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   box-shadow: 0 2px 8px -4px rgba(31, 31, 36, 0.08);
 }
 
 .basit-glass-search {
-  background-color: var(--color-background);
+  background-color: var(--color-surface);
   border: 1.5px solid var(--color-border);
   box-shadow: 0 4px 14px -6px rgba(31, 31, 36, 0.08);
 }
 
 .basit-glass-btn-primary {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  background: linear-gradient(135deg, var(--color-primary-bright) 0%, var(--color-primary) 100%);
   border: 1px solid var(--color-primary-dark);
-  box-shadow: 0 8px 18px -6px rgba(255, 77, 141, 0.4);
+  box-shadow: 0 8px 18px -6px rgba(233, 30, 121, 0.42);
   color: #FFFFFF;
   transition: filter 0.18s ease, transform 0.18s ease;
 }
 
 .basit-glass-btn-primary:hover {
-  filter: brightness(1.05);
+  filter: brightness(1.04);
 }
 
 .basit-glass-btn-yellow {
-  background: linear-gradient(135deg, var(--color-peach) 0%, var(--color-primary) 100%);
-  border: 1px solid var(--color-primary);
-  box-shadow: 0 8px 20px -8px rgba(255, 158, 125, 0.4);
+  background: linear-gradient(135deg, #74D824 0%, #52B714 100%);
+  border: 1px solid #459D0E;
+  box-shadow: 0 8px 20px -8px rgba(82, 183, 20, 0.42);
   color: #FFFFFF;
   transition: filter 0.18s ease, transform 0.18s ease;
 }
@@ -151,7 +198,7 @@ a,
 }
 
 .basit-glass-icon-halo {
-  background-color: var(--color-surface);
+  background-color: var(--color-surface-subtle);
   border: 1px solid var(--color-border);
   box-shadow: 0 4px 12px -4px rgba(31, 31, 36, 0.08);
 }

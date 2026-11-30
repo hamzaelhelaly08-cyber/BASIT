@@ -97,7 +97,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
               <h3 className="text-base font-black text-[#FFFFFF]">
                 {t.cartTitle}
               </h3>
-              <p className="text-xs font-bold text-[#FF4D8D] tabular-nums" dir="ltr">
+              <p className="text-xs font-bold text-white/90 tabular-nums" dir="ltr">
                 {items.reduce((sum, i) => sum + i.quantity, 0)}{' '}
                 {isRtl ? 'عنصر محفوظ' : 'saved items'}
               </p>
@@ -236,9 +236,9 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                 if (onProceedToB2BContract) onProceedToB2BContract();
                 else if (onCheckoutAndInvoice) onCheckoutAndInvoice();
               }}
-              className="w-full min-h-[48px] py-3 px-4 rounded-2xl bg-[linear-gradient(135deg,#1F1F24,#E63975,#FF4D8D)] hover:brightness-105 text-[#FF4D8D] border border-[#ECECF2] font-black text-sm flex items-center justify-center gap-2 shadow-[0_10px_22px_-8px_rgba(255,77,141,0.25)] cursor-pointer transition-transform active:scale-99"
+              className="w-full min-h-[48px] py-3 px-4 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] hover:brightness-105 text-white border border-white/30 font-black text-sm flex items-center justify-center gap-2 shadow-[0_10px_22px_-8px_rgba(233,30,121,0.35)] cursor-pointer transition-transform active:scale-99"
             >
-              <Building className="w-4 h-4 text-[#FF4D8D]" />
+              <Building className="w-4 h-4 text-white" />
               <span>{isRtl ? 'متابعة للتعاقد' : 'Proceed to Contract'}</span>
             </button>
 
@@ -366,7 +366,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                   onClick={onConvertToQuote}
                   className="flex-1 min-h-[44px] py-2.5 px-4 rounded-2xl basit-glass-btn-primary font-extrabold text-xs flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <FileText className="w-4 h-4 text-[#FF4D8D]" />
+                  <FileText className="w-4 h-4 text-white" />
                   <span>{t.cartConvertQuote}</span>
                 </button>
                 <button
@@ -401,7 +401,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                       setSelectedMethod(m.id);
                       setPaymentModalOpen(true);
                     }}
-                    className="px-2.5 py-1 rounded-xl bg-[#EDE9FE] hover:bg-[#E63975] hover:text-[#FF4D8D] text-[10px] font-black text-[#1F1F24] cursor-pointer transition-colors"
+                    className="px-2.5 py-1 rounded-xl bg-[#EDE9FE] hover:bg-[#E91E79] hover:text-white text-[10px] font-black text-[#1F1F24] cursor-pointer transition-colors"
                   >
                     {m.label}
                   </button>

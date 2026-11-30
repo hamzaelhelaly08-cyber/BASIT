@@ -92,39 +92,39 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
   };
 
   return (
-    <div className="space-y-6 pb-12">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-4 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
           onClick={onBackHome}
           className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full basit-glass-pill text-xs font-extrabold text-[#1F1F24] dark:text-white cursor-pointer"
         >
-          <BackIcon className="w-4 h-4 text-[#FF4D8D] dark:text-[#A34FE8]" />
+          <BackIcon className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D]" />
           <span>{isRtl ? 'العودة للرئيسية' : 'Back Home'}</span>
         </button>
 
-        <span className="px-4 py-2 rounded-full basit-glass-pill text-xs font-black text-[#FF4D8D] dark:text-[#A34FE8]">
-          {isRtl ? 'قسم مستقل تماماً — اعمل الخير' : 'Standalone Division — Do Good'}
+        <span className="px-4 py-2 rounded-full basit-glass-pill text-xs font-black text-[#FF4D8D]">
+          {isRtl ? 'اعمل الخير — BASIT' : 'Do Good — BASIT'}
         </span>
       </div>
 
       {/* Hero Banner */}
-      <section className="rounded-[28px] bg-gradient-to-br from-[#1F1F24]/95 via-[#1E293B]/95 to-[#FF4D8D]/95 backdrop-blur-xl text-white border border-white/25 p-6 sm:p-8 shadow-2xl flex flex-col sm:flex-row sm:items-center gap-5">
+      <section className="rounded-[24px] bg-gradient-to-br from-[#1F1F24] via-[#2B152A] to-[#E63975] text-white border border-white/20 p-5 shadow-lg flex items-center gap-4">
         <Service3DIcon iconKey="charity" size="lg" />
-        <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-black text-[#A34FE8]">
-            <HeartHandshake className="w-4 h-4" />
-            <span>{isRtl ? 'بوابة اعمل الخير — BASIT | باسط' : 'BASIT Good Deeds & Charity Portal'}</span>
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-1.5 text-xs font-black text-[#FFB3CE]">
+            <HeartHandshake className="w-4 h-4 text-white" />
+            <span>{isRtl ? 'بوابة اعمل الخير' : 'BASIT Good Deeds'}</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black">
+          <h1 className="text-lg sm:text-xl font-black text-white">
             {isRtl
-              ? 'المبادرات الخيرية والاستغاثة العاجلة — نكمل المشوار معاً'
-              : 'Verified Good Deeds & Humanitarian Relief — Continuing Our Mission'}
+              ? 'المبادرات الخيرية والاستغاثة العاجلة'
+              : 'Verified Good Deeds & Humanitarian Relief'}
           </h1>
-          <p className="text-xs sm:text-sm text-[#E2E8F0] max-w-3xl leading-relaxed">
+          <p className="text-xs text-white/90 max-w-2xl leading-relaxed">
             {isRtl
-              ? 'أعمال الخير والإغاثة في أصعب الظروف بالتعاون مع الهلال الأحمر المصري، مع توثيق فعلي لقوافل الخير والكراتين وتوزيعات المواسم. كافة الأعداد المعلنة تُستمد حصرياً من السجل الموثق في قاعدة البيانات.'
-              : 'Humanitarian relief campaigns in partnership with the Egyptian Red Crescent, field caravans, and verified database records.'}
+              ? 'قوافل الإغاثة بالتعاون مع الهلال الأحمر المصري والتوزيعات الموسمية الموثقة.'
+              : 'Humanitarian relief campaigns with the Egyptian Red Crescent and verified distributions.'}
           </p>
         </div>
       </section>
@@ -172,27 +172,27 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
             </h2>
             <p className="text-xs text-[#64748B] dark:text-[#CBD5E1] leading-relaxed">
               {isRtl
-                ? 'مشاركة ميدانية متواصلة لتعبئة كراتين الإغاثة والمستلزمات الغذائية لإخواننا في غزة بالتعاون المباشر مع جمعية الهلال الأحمر المصري — القاهرة الكبرى، مصر الجديدة، العاشر من رمضان، العبور والتجمع.'
-                : 'Ongoing relief packing with the Egyptian Red Crescent across Greater Cairo, Heliopolis, 10th of Ramadan, Obour & New Cairo.'}
+                ? 'مشاركة ميدانية متواصلة لتجهيز الإمدادات الغذائية لإخواننا في غزة بالتعاون مع جمعية الهلال الأحمر المصري.'
+                : 'Ongoing relief packing with the Egyptian Red Crescent across Greater Cairo & 10th of Ramadan.'}
             </p>
           </div>
 
           <div className="space-y-2.5 p-4 rounded-2xl basit-glass-tile text-xs">
-            <div className="font-black text-[#FF4D8D] dark:text-[#A34FE8]">
-              {isRtl ? 'قنوات المساهمة الرسمية المعلنة بالحملة:' : 'Official Campaign Channels:'}
+            <div className="font-black text-[#FF4D8D]">
+              {isRtl ? 'قنوات المساهمة الرسمية بالحملة:' : 'Official Campaign Channels:'}
             </div>
             <div className="flex items-center gap-2 font-bold text-[#1F1F24] dark:text-white">
-              <Phone className="w-3.5 h-3.5 text-[#FF4D8D] dark:text-[#A34FE8] shrink-0" />
+              <Phone className="w-3.5 h-3.5 text-[#FF4D8D] shrink-0" />
               <span>{isRtl ? 'فودافون كاش المعتمد:' : 'Vodafone Cash:'}</span>
               <span className="font-mono font-black" dir="ltr">{VODAFONE_CASH_NUMBER}</span>
             </div>
             <div className="flex items-start gap-2 font-bold text-[#1F1F24] dark:text-white">
-              <Building2 className="w-3.5 h-3.5 text-[#FF4D8D] dark:text-[#A34FE8] shrink-0 mt-0.5" />
+              <Building2 className="w-3.5 h-3.5 text-[#FF4D8D] shrink-0 mt-0.5" />
               <span>
                 {isRtl
-                  ? 'مصرف أبوظبي الإسلامي (جميع فروع الجمهورية) — جمعية الهلال الأحمر المصري · حساب رقم: '
+                  ? 'مصرف أبوظبي الإسلامي — جمعية الهلال الأحمر المصري · حساب: '
                   : 'ADIB Egypt — Egyptian Red Crescent Account: '}
-                <span className="font-mono font-black text-[#FF4D8D] dark:text-[#A34FE8]" dir="ltr">
+                <span className="font-mono font-black text-[#FF4D8D]" dir="ltr">
                   200000584581
                 </span>
               </span>
@@ -201,13 +201,13 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
         </div>
       </section>
 
-      {/* Real Field Distribution Visuals (Replacing Empty Cartons) */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div className="rounded-[28px] overflow-hidden basit-glass-tile flex flex-col">
+      {/* Real Field Distribution Visuals */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="rounded-[24px] overflow-hidden basit-glass-tile flex flex-col">
           <div className="aspect-[16/10] overflow-hidden bg-[#1F1F24]">
             <img
               src={CHARITY_CARAVAN_CARTONS_IMG}
-              alt={isRtl ? 'قافلة الخير وتوزيع كراتين وشنط رمضان' : 'Charity Caravan & Relief Cartons'}
+              alt={isRtl ? 'قافلة الخير وتوزيع إمدادات وشنط رمضان' : 'Charity Caravan & Relief Packs'}
               className="w-full h-full object-cover"
             />
           </div>
@@ -216,12 +216,12 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
               {isRtl ? 'قوافل الخير الميدانية' : 'Field Charity Caravans'}
             </span>
             <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
-              {isRtl ? 'تعبئة وتوزيع كراتين الخير وشنط رمضان للمستحقين' : 'Packing & Distributing Full Relief & Ramadan Cartons'}
+              {isRtl ? 'تجهيز وتوزيع قوافل الخير وشنط رمضان' : 'Packing & Distributing Field Relief Packs'}
             </h3>
             <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
               {isRtl
-                ? 'كراتين ممتلئة بالمواد الغذائية الأساسية وتوزيع مباشر للأسر والأحياء الأكثر احتياجاً.'
-                : 'Fully packed essential food cartons delivered directly to families in need.'}
+                ? 'إمدادات غذائية متكاملة وتوزيع مباشر للأسر الأكثر احتياجاً.'
+                : 'Essential food packs delivered directly to families in need.'}
             </p>
           </div>
         </div>

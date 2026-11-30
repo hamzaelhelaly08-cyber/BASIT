@@ -34,8 +34,6 @@ import {
   AlAinRestaurantItem,
   EMPLOYEE_10_PCT_DISCLOSURE_AR,
   EMPLOYEE_10_PCT_DISCLOSURE_EN,
-  EXPERIMENTAL_TAG_AR,
-  EXPERIMENTAL_TAG_EN,
   MAJLIS_EXPERIENCES,
   OCCASIONS_CAMPAIGNS,
   PARTNER_ENTERTAINMENT_VENUES,
@@ -300,8 +298,8 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
     },
     {
       id: 'seasonal_provisions',
-      ar: 'إمدادات الخير والكراتين الموسمية 🎀',
-      en: 'Seasonal Provisions & Charity 🎀',
+      ar: 'إمدادات الخير الموسمية',
+      en: 'Seasonal Provisions',
     },
     { id: 'al_ain_entertainment_venues', ar: 'الترفيه والملاهي والسينمات', en: 'Parks & Cinemas' },
     { id: 'al_ain_majlis', ar: 'مجلس ضيافة العين', en: 'Hospitality Majlis' },
@@ -309,7 +307,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
     { id: 'al_ain_kids', ar: 'Kids Area الأطفال', en: 'Kids Area' },
     { id: 'al_ain_circus', ar: 'سيرك العين أمام مول العين', en: 'Al Ain Circus' },
     { id: 'al_ain_oriental_nights', ar: 'ليالي الطرب الشرقي', en: 'Oriental Nights' },
-    { id: 'al_ain_coupons', ar: 'قسائم الخصومات (9)', en: 'Coupons (9)' },
+    { id: 'al_ain_coupons', ar: 'قسائم الشراء والكاش باك', en: 'Shopping & Cashback Vouchers' },
     { id: 'al_ain_occasions', ar: 'المناسبات والاحتفالات', en: 'Occasions' },
     { id: 'al_ain_habe', ar: 'منصة Ha-Be المباشرة', en: 'Ha-Be Point' },
   ].filter((tab) =>
@@ -340,10 +338,6 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
               : t.nav.home}
           </span>
         </button>
-
-        <div className="min-h-[44px] inline-flex items-center text-xs font-bold text-[#1F1F24] dark:text-[#FF4D8D] bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] px-3.5 py-2 rounded-full">
-          {isRtl ? EXPERIMENTAL_TAG_AR : EXPERIMENTAL_TAG_EN}
-        </div>
       </div>
 
       {/* Wrapped Sub-Navigation (Zero Off-Screen Clipping inside 430px Shell) */}
@@ -1373,7 +1367,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
               onClick={() => onNavigateSection('al_ain_coupons')}
               className="px-6 py-3 rounded-full basit-glass-btn-primary text-xs sm:text-sm font-black cursor-pointer whitespace-nowrap"
             >
-              {isRtl ? 'تصفح قسائم Kids Area التجريبية' : 'Explore Kids Vouchers'}
+              {isRtl ? 'قسائم الشراء والكاش باك' : 'Shopping & Cashback Vouchers'}
             </button>
           </div>
         </div>

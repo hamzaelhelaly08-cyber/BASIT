@@ -6,26 +6,48 @@
     <title>BASIT | باسط — الشركة الوطنية اللوجستية</title>
     <meta
       name="description"
-      content="منصة BASIT | باسط التابعة للشركة الوطنية اللوجستية — تجربة موبايل متكاملة للتجارة والأعمال والبطاقة والوجبات الصحية وأنظمة المصانع والإدارة المالية."
+      content="منصة BASIT | باسط التابعة للشركة الوطنية اللوجستية — منظومة الإعاشة المركزية، تعاقدات المصانع والشركات، المطابخ المركزية، المنيوهات، وكارت باسط للمزايا."
     />
     <meta property="og:title" content="BASIT | باسط — الشركة الوطنية اللوجستية" />
     <meta
       property="og:description"
-      content="منصة BASIT | باسط التابعة للشركة الوطنية اللوجستية — منظومة الأعمال والوجبات وبطاقة باسط وبوابة Ha-Be الألمانية."
+      content="منصة BASIT | باسط — تعاقدات الإعاشة، المطابخ المركزية، وجبات المصانع، كارت باسط 10%، وبوابة Ha-Be الألمانية."
     />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" id="app-theme-color" content="#FF4D8D" />
+    <meta name="theme-color" id="app-theme-color" content="#E91E79" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="BASIT | باسط" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" href="/pwa-192x192.png" />
-    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="manifest" href="/manifest.webmanifest?v=3" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+    <link rel="icon" type="image/png" href="/pwa-192x192.png?v=3" />
+    <link rel="shortcut icon" href="/favicon.ico?v=3" />
   </head>
-  <body class="bg-[#FFFFFF] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] antialiased selection:bg-[#FF4D8D] selection:text-white">
-    <div id="root"></div>
+  <body class="bg-[#FFFFFF] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] antialiased selection:bg-[#E91E79] selection:text-white">
+    <div id="root">
+      <div style="min-height:100dvh;width:100%;display:flex;justify-content:center;background:#E91E79;">
+        <div style="width:100%;max-width:430px;min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#E91E79 0%,#FF2A85 58%,#C81363 100%);color:#FFFFFF;overflow:hidden;">
+          <div style="position:relative;background:#FFFFFF;min-height:28dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px 36px;">
+            <img src="/basit-official-logo.png?v=3" alt="BASIT" style="width:104px;height:104px;border-radius:26px;object-fit:cover;box-shadow:0 16px 34px -8px rgba(233,30,121,0.35);border:2px solid #FFB3CE;" />
+            <svg viewBox="0 0 430 40" preserveAspectRatio="none" style="position:absolute;bottom:-1px;left:0;width:100%;height:34px;display:block;">
+              <path d="M0,4 Q215,40 430,4 L430,40 L0,40 Z" fill="#65C41C" />
+              <path d="M0,12 Q215,44 430,12 L430,40 L0,40 Z" fill="#E91E79" />
+            </svg>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;">
+            <div style="font-size:24px;font-weight:900;letter-spacing:-0.02em;">BASIT | باسط</div>
+            <div style="font-size:13px;font-weight:700;opacity:0.92;">الشركة الوطنية اللوجستية للإعاشة والتموين</div>
+          </div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

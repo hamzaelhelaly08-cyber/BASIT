@@ -45,22 +45,22 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
     icon: React.ComponentType<{ className?: string }>;
   }[] = [
     {
+      id: 'baset_card',
+      labelAr: 'كارت باسط',
+      labelEn: 'BASIT Card',
+      icon: CreditCard,
+    },
+    {
       id: 'baset_food_benefits',
-      labelAr: 'وجبات باسط',
-      labelEn: 'Food Offers',
+      labelAr: 'العروض والهدايا 10%',
+      labelEn: 'Offers & Gifts 10%',
       icon: UtensilsCrossed,
     },
     {
       id: 'baset_family_entertainment',
-      labelAr: 'ترفيه العائلة',
-      labelEn: 'Family Fun',
+      labelAr: 'الحفلات والرحلات',
+      labelEn: 'Parties & Trips',
       icon: Sparkles,
-    },
-    {
-      id: 'baset_card',
-      labelAr: 'كارت باسط',
-      labelEn: 'BASET Card',
-      icon: CreditCard,
     },
   ];
 

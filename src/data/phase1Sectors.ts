@@ -13,7 +13,12 @@ export type SectorId =
   | 'factory'
   | 'owner_finance';
 
-export type AppRoute = 'home' | 'sectors' | SectorId;
+export type AppRoute =
+  | 'home'
+  | 'sectors'
+  | 'menus'
+  | 'baset_meals'
+  | SectorId;
 
 export type SectorCategoryGroup = 'consumer' | 'operations';
 
@@ -47,12 +52,112 @@ export interface BasitSectorDefinition {
   nextPhaseNotes: string[];
 }
 
+export interface EgyptCateringSectorItem {
+  id:
+    | 'parties_events'
+    | 'schools'
+    | 'companies'
+    | 'factories'
+    | 'oil_rigs_remote'
+    | 'conferences_buffets'
+    | 'hospitals';
+  titleAr: string;
+  titleEn: string;
+  subtitleAr: string;
+  subtitleEn: string;
+  badgeAr: string;
+  badgeEn: string;
+  accentBg: string;
+  targetRoute?: AppRoute;
+  targetModal?: 'quote_tasting' | 'events_conference_quote' | 'emergency_catering';
+}
+
+export const EGYPT_CATERING_SECTORS: EgyptCateringSectorItem[] = [
+  {
+    id: 'parties_events',
+    titleAr: 'الحفلات والمناسبات',
+    titleEn: 'Parties & Events',
+    subtitleAr: 'الأفراح، أعياد الميلاد، والولائم الخاصة بتجهيز كامل',
+    subtitleEn: 'Weddings, birthdays & private celebrations with full catering',
+    badgeAr: 'حفلات وأفراح',
+    badgeEn: 'Events',
+    accentBg: 'from-[#FF4D8D] to-[#E91E79]',
+    targetModal: 'events_conference_quote',
+  },
+  {
+    id: 'schools',
+    titleAr: 'المدارس والجامعات',
+    titleEn: 'Schools & Campuses',
+    subtitleAr: 'تغذية طلابية آمنة ومراقبة غذائياً (HACCP) طوال العام الدراسي',
+    subtitleEn: 'Safe, HACCP-certified student meal programs',
+    badgeAr: 'إعاشة المدارس',
+    badgeEn: 'Schools',
+    accentBg: 'from-[#65C41C] to-[#52B714]',
+    targetRoute: 'menus',
+  },
+  {
+    id: 'companies',
+    titleAr: 'الشركات والمقرات',
+    titleEn: 'Corporate Offices',
+    subtitleAr: 'وجبات الموظفين اليومية وبوكسات الاجتماعات التنفيذية',
+    subtitleEn: 'Daily staff meals & executive boardroom boxes',
+    badgeAr: 'تعاقد الشركات',
+    badgeEn: 'Corporate',
+    accentBg: 'from-[#EC4899] to-[#BE185D]',
+    targetRoute: 'business',
+  },
+  {
+    id: 'factories',
+    titleAr: 'المصانع وخطوط الإنتاج',
+    titleEn: 'Factories & Shifts',
+    subtitleAr: 'إعاشة الورديات الثلاث، التغليف الحراري، وبوابة Ha-Be الألمانية',
+    subtitleEn: '3-shift industrial catering, thermal boxes & Ha-Be portal',
+    badgeAr: 'المصانع',
+    badgeEn: 'Factories',
+    accentBg: 'from-[#F97316] to-[#EA580C]',
+    targetRoute: 'factory',
+  },
+  {
+    id: 'oil_rigs_remote',
+    titleAr: 'البريمة وشركات البترول والأطراف',
+    titleEn: 'Oil Rigs & Remote Perimeter Sites',
+    subtitleAr: 'تغذية حقول البترول والبريمة والمواقع النائية على أطراف مصر',
+    subtitleEn: 'Full camp catering for oil rigs, petroleum & remote border sites',
+    badgeAr: 'البريمة والأطراف',
+    badgeEn: 'Rigs & Remote',
+    accentBg: 'from-[#0EA5E9] to-[#0284C7]',
+    targetModal: 'quote_tasting',
+  },
+  {
+    id: 'conferences_buffets',
+    titleAr: 'المؤتمرات والبوفيهات',
+    titleEn: 'Conferences & Open Buffets',
+    subtitleAr: 'أوبن بوفيه مفتوح، كوفي بريك، ومحطات طهي حية للوفود',
+    subtitleEn: 'Open buffets, coffee breaks & live cooking stations',
+    badgeAr: 'المؤتمرات',
+    badgeEn: 'Buffets',
+    accentBg: 'from-[#8B5CF6] to-[#6D28D9]',
+    targetModal: 'events_conference_quote',
+  },
+  {
+    id: 'hospitals',
+    titleAr: 'المستشفيات والمراكز الطبية',
+    titleEn: 'Hospitals & Healthcare',
+    subtitleAr: 'وجبات علاجية محسوبة السعرات للمرضى ومناوبات الأطقم الطبية',
+    subtitleEn: 'Clinical patient nutrition & medical staff shift meals',
+    badgeAr: 'المستشفيات',
+    badgeEn: 'Hospitals',
+    accentBg: 'from-[#10B981] to-[#059669]',
+    targetRoute: 'healthy',
+  },
+];
+
 export const PHASE1_SECTORS: BasitSectorDefinition[] = [
   {
     id: 'central_kitchens',
     codeEn: 'CENTRAL KITCHENS NETWORK',
     titleAr: 'شبكة المطابخ المركزية',
-    subtitleAr: 'استقطاب واعتماد وتشغيل المطابخ المركزية على مستوى الجمهورية',
+    subtitleAr: 'استقطاب واعتماد وتشغيل 5 مطابخ مركزية على مستوى الجمهورية',
     summaryAr:
       'منظومة ربط وتشغيل المطابخ المركزية المعتمدة (HACCP) لتجهيز وتوريد وجبات الإعاشة للعملاء والمصانع.',
     categoryGroup: 'operations',
@@ -63,8 +168,8 @@ export const PHASE1_SECTORS: BasitSectorDefinition[] = [
     featuredGoldAccent: true,
     overviewPoints: [
       {
-        titleAr: 'انتشار المطابخ المركزية بالمحافظات',
-        descAr: 'شبكة مطابخ مركزية تغطي المناطق الصناعية والتجمعات العمرانية لتقليل زمن التوريد.',
+        titleAr: 'انتشار 5 مطابخ مركزية بالمحافظات',
+        descAr: 'العين ببدر، أنجر ستيشن بمدينة نصر، بيت العيلة، زادي بالشيخ زايد، وكيترينج مصر بالعاشر من رمضان.',
       },
       {
         titleAr: 'اعتماد الجودة والسلامة الغذائية HACCP',
@@ -78,7 +183,7 @@ export const PHASE1_SECTORS: BasitSectorDefinition[] = [
     operationalScope: [
       {
         titleAr: 'المطابخ المركزية النشطة حالياً',
-        descAr: 'مطبخ العين المركزي (بدر)، مطبخ أنجر ستيشن (مدينة نصر)، ومطبخ بيت العيلة المركزي.',
+        descAr: 'مطبخ العين (بدر)، أنجر ستيشن (مدينة نصر)، بيت العيلة، زادي (الشيخ زايد)، وكيترينج مصر (العاشر من رمضان).',
       },
       {
         titleAr: 'خطوط التعبئة الحرارية والتوريد',
@@ -94,7 +199,7 @@ export const PHASE1_SECTORS: BasitSectorDefinition[] = [
     id: 'business',
     codeEn: 'CLIENT CONTRACTING',
     titleAr: 'تعاقدات العملاء والشركات',
-    subtitleAr: 'استقطاب العملاء، متابعة العقود، والضيافة المؤسسية',
+    subtitleAr: 'انضم كعميل، متابعة العقود، والضيافة المؤسسية',
     summaryAr:
       'بوابة متكاملة لاستقطاب العملاء الجدد، مراجعة طلبات التعاقد، وتشغيل بوابة العميل المتعاقد النشط.',
     categoryGroup: 'operations',
@@ -109,7 +214,7 @@ export const PHASE1_SECTORS: BasitSectorDefinition[] = [
       },
       {
         titleAr: 'متابعة التعاقد قيد المراجعة',
-        descAr: 'استعلام فوري برقم الطلب أو البريد لمعرفة مرحلة الاعتماد المالي والتشغيلي.',
+        descAr: 'استعلام فوري برقم الطلب أو البريد لمعرفة مرحلة الاعتماد التشغيلي.',
       },
       {
         titleAr: 'بوابة العميل المتعاقد النشط',
@@ -160,7 +265,7 @@ export const PHASE1_SECTORS: BasitSectorDefinition[] = [
     operationalScope: [
       {
         titleAr: 'المناطق الصناعية المستهدفة',
-        descAr: 'مدينة بدر، العاشر من رمضان، العاصمة الإدارية، والقاهرة الجديدة.',
+        descAr: 'العاشر من رمضان، مدينة بدر، السادس من أكتوبر، الشيخ زايد، والعاصمة الإدارية.',
       },
       {
         titleAr: 'أسطول التوزيع اللوجستي',
@@ -175,7 +280,7 @@ export const PHASE1_SECTORS: BasitSectorDefinition[] = [
   {
     id: 'healthy',
     codeEn: 'CLINICAL & HEALTHY CATERING',
-    titleAr: 'التغذية الصحية والعلاجية',
+    titleAr: 'التغذية الصحية والمستشفيات',
     subtitleAr: 'إعاشة المستشفيات، المراكز الطبية، والوجبات المحسوبة',
     summaryAr:
       'برامج تغذية مؤسسية وطبية محسوبة القيم الغذائية للمستشفيات، الشركات، والمراكز الرياضية.',
@@ -216,10 +321,10 @@ export const PHASE1_SECTORS: BasitSectorDefinition[] = [
   {
     id: 'card',
     codeEn: 'BASIT BENEFITS CARD',
-    titleAr: 'بطاقة باسط للمزايا',
-    subtitleAr: 'بطاقة العاملين في الجهات المتعاقدة وخصومات الـ 10%',
+    titleAr: 'كارت باسط للمزايا',
+    subtitleAr: 'خصم 10%، الحفلات، الرحلات، الهدايا، والترفيه العائلي',
     summaryAr:
-      'بطاقة ولاء ومزايا رقمية تمنح العاملين بالكيانات المتعاقدة مع باسط خصومات معتمدة في الطعام والخدمات.',
+      'بطاقة ولاء ومزايا رقمية تمنح العاملين بالكيانات المتعاقدة خصومات 10% على الطعام، الرحلات، الحفلات، والترفيه العائلي.',
     categoryGroup: 'consumer',
     categoryLabelAr: 'البرامج والمزايا',
     iconName: 'credit-card',
@@ -228,26 +333,26 @@ export const PHASE1_SECTORS: BasitSectorDefinition[] = [
     featuredGoldAccent: true,
     overviewPoints: [
       {
-        titleAr: 'مزايا مخصصة للعاملين المتعاقدين',
+        titleAr: 'مزايا مخصصة للعاملين والعائلات',
         descAr: 'تُصدر للعاملين في المصانع والشركات المتعاقدة مع منظومة باسط للإعاشة.',
       },
       {
         titleAr: 'اعتماد وتفعيل مركزي من المالك',
-        descAr: 'لا تُفعّل أي بطاقة إلا برمز تفعيل رسمي صادر ومراقب من الإدارة العليا.',
+        descAr: 'لا تُفعّل أي بطاقة إلا برمز تفعيل رسمي صادر ومراقب من الإدارة.',
       },
       {
-        titleAr: 'تغطية المطاعم والترفيه العائلي',
-        descAr: 'خصم 10% لدى شبكة المطاعم والوجهات الترفيهية والسياحية المعتمدة.',
+        titleAr: 'تغطية الحفلات والرحلات والترفيه',
+        descAr: 'خصم 10% لدى شبكة المطاعم، السيرك، السينما، القرى السياحية، الرحلات، والشاليهات.',
       },
     ],
     operationalScope: [
       {
-        titleAr: 'شبكة المطاعم والشركاء',
-        descAr: 'مزايا تعاقدية واضحة لحاملي بطاقة باسط في المطاعم ومول العين.',
+        titleAr: 'شبكة المطاعم والهدايا الموسمية',
+        descAr: 'مزايا تعاقدية واضحة لحاملي بطاقة باسط في اللحوم، الكراتين، والتمور.',
       },
       {
-        titleAr: 'برامج العائلة والمواسم',
-        descAr: 'عروض موسمية وعائلية مصممة للعاملين بالكيانات المتعاقدة.',
+        titleAr: 'برامج العائلة والمواسم والرحلات',
+        descAr: 'عروض موسمية وعائلية وحفلات مصممة للعاملين بالكيانات المتعاقدة.',
       },
     ],
     nextPhaseNotes: [
@@ -257,16 +362,16 @@ export const PHASE1_SECTORS: BasitSectorDefinition[] = [
   },
   {
     id: 'owner_finance',
-    codeEn: 'OWNER FINANCIAL MANAGEMENT',
-    titleAr: 'الإدارة المالية للمالك',
-    subtitleAr: 'الحوكمة العليا واعتماد العقود والمطابخ المركزية',
+    codeEn: 'OWNER CONTROL PORTAL',
+    titleAr: 'إدارة المالك والتحكم',
+    subtitleAr: 'اعتماد العقود، المطابخ المركزية، وإصدار رموز التفعيل',
     summaryAr:
-      'واجهة تنفيذية حصرية للمالك لإدارة التسويات المالية، اعتماد العقود، ومراقبة أداء المطابخ المركزية.',
+      'واجهة تنفيذية حصرية للمالك لإدارة رموز التفعيل، اعتماد تعاقدات العملاء، ومراقبة المطابخ المركزية.',
     categoryGroup: 'operations',
-    categoryLabelAr: 'الحوكمة والمالية',
+    categoryLabelAr: 'الإدارة والتحكم',
     iconName: 'landmark',
     imageUrl: ownerFinanceImg,
-    imageAltAr: 'مكتب تنفيذي للإدارة المالية العليا والحوكمة بمنظومة باسط',
+    imageAltAr: 'بوابة إدارة المالك والتحكم بمنظومة باسط',
     featuredGoldAccent: true,
     overviewPoints: [
       {
@@ -278,23 +383,23 @@ export const PHASE1_SECTORS: BasitSectorDefinition[] = [
         descAr: 'مراجعة طلبات انضمام العملاء والمطابخ المركزية وإصدار رموز التفعيل الرسمية.',
       },
       {
-        titleAr: 'رقابة التسويات والتدفقات المالية',
-        descAr: 'متابعة مستحقات التوريد والعقود المؤسسية بدقة عالية.',
+        titleAr: 'نشر التحديثات للعملاء النشطين',
+        descAr: 'إدارة إشعارات وعروض الكيانات المتعاقدة من مكان واحد.',
       },
     ],
     operationalScope: [
       {
-        titleAr: 'نطاق الحوكمة والرقابة',
-        descAr: 'بوابة تنفيذية لإصدار رموز التفعيل ومراجعة الاعتمادات والتسويات المالية.',
+        titleAr: 'نطاق التحكم والاعتماد',
+        descAr: 'بوابة تنفيذية لإصدار رموز التفعيل ومراجعة الاعتمادات وطلبات التعاقد.',
       },
       {
         titleAr: 'فصل كامل عن مسار الزوار',
-        descAr: 'عزل كامل لصلاحيات المالك والتحقق الأمني قبل عرض أي بيانات مالية.',
+        descAr: 'عزل كامل لصلاحيات المالك والتحقق الأمني قبل عرض أي بيانات إدارية.',
       },
     ],
     nextPhaseNotes: [
       'تفعيل البطاقات والعضويات يتم حصراً عبر رموز التفعيل الصادرة من المالك.',
-      'حماية كاملة للمصادقة وسجلات القيود والإدارة المالية العليا.',
+      'حماية كاملة للمصادقة وسجلات الاعتماد الإداري.',
     ],
   },
 ];

@@ -41,7 +41,7 @@ export const SEASONAL_CHARITY_GOODS: SeasonalGoodItem[] = [
     id: 'season_ramadan_box',
     nameAr: 'كرتونة إمدادات رمضان للمصانع والشركات',
     nameEn: 'Corporate Ramadan Supply Carton Box',
-    categoryAr: 'كراتين إمداد غذائي',
+    categoryAr: 'إمدادات الخير الموسمية',
     categoryEn: 'Food Supply Cartons',
     descAr: 'كرتونة متكاملة من السلع التموينية الأساسية المعتمدة، معبأة لتوزيعات المصانع والشركات ومبادرات الإطعام المؤسسية.',
     descEn: 'Fully packed Ramadan supply box with premium pantry staples for factory employees and community initiatives.',
@@ -222,29 +222,29 @@ export const SeasonalCharityGoodsSection: React.FC<SeasonalCharityGoodsProps> = 
       <div className="rounded-[28px] overflow-hidden p-5 sm:p-7 bg-gradient-to-br from-[#851C2C] via-[#FF4D8D] to-[#1F1F24] text-white shadow-xl relative border border-[#FFB3CE]/30">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF4D8D] text-[#1F1F24] text-xs font-black shadow-sm">
-              <Gift className="w-4 h-4 text-[#851C2C]" />
-              <span>{isRtl ? 'المواسم وشنط الخير ومنتجات المزارع التعاقدية' : 'Seasonal Provisions & Farm Harvest'}</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#E91E79] text-xs font-bold shadow-sm">
+              <Gift className="w-4 h-4 text-[#E91E79]" />
+              <span>{isRtl ? 'إمدادات الخير الموسمية ومنتجات المزارع' : 'Seasonal Provisions & Farm Harvest'}</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-white">
+            <h2 className="text-lg sm:text-xl font-bold text-white">
               {isRtl
-                ? 'خدمة دعم أقوى منتجات مصر من مزارع الوادي والفرافرة ومزارع دينا ومزارع الوطنية'
-                : 'Egypt’s Finest Agricultural & Pantry Harvest from National Farms'}
+                ? 'منتجات مزارع الوادي والفرافرة ومزارع الوطنية'
+                : 'Egypt’s Finest Agricultural & Pantry Harvest'}
             </h2>
-            <p className="text-xs sm:text-sm text-[#F9F9FB]/90 leading-relaxed font-medium">
+            <p className="text-xs text-[#F9F9FB]/90 leading-relaxed">
               {isRtl
-                ? 'مخصصة للعاملين في كارفور، الشركات والمصانع المتعاقدة، ومستخدمي تطبيق باسط — تشمل كراتين رمضان، شنط الخير، لحوم الأضاحي، كحك العيد، حلاوة المولد، وتمور المزارع مع كوبون خصم 10% فوري.'
-                : 'Dedicated to Carrefour staff, corporate contract partners & BASIT users: Ramadan cartons, charity bags, Eid meats, festive cookies & dates with a 10% exclusive discount.'}
+                ? 'شنط الخير الموسمية، لحوم الأضاحي، كحك العيد، حلاوة المولد، وتمور المزارع بخصم 10%.'
+                : 'Seasonal charity packs, Eid meats, festive cookies & dates with a 10% discount.'}
             </p>
           </div>
 
           {/* Interactive Coupon Box */}
-          <div className="p-4 rounded-2xl bg-white/15 backdrop-blur-md border border-[#FF4D8D]/40 flex flex-col items-center gap-2.5 text-center shrink-0">
-            <div className="flex items-center gap-1.5 text-xs font-black text-[#FF4D8D]">
+          <div className="p-4 rounded-2xl bg-white/15 backdrop-blur-md border border-white/30 flex flex-col items-center gap-2 text-center shrink-0">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-white">
               <Tag className="w-4 h-4" />
-              <span>{isRtl ? 'كود الخصم الحصري للعاملين' : 'Employee Coupon Code'}</span>
+              <span>{isRtl ? 'كود الخصم الحصري' : 'Employee Coupon Code'}</span>
             </div>
-            <div className="px-4 py-2 rounded-xl bg-[#FF4D8D] text-[#1F1F24] font-mono font-black text-lg tracking-wider border-2 border-dashed border-[#851C2C] flex items-center gap-3 shadow-inner">
+            <div className="px-4 py-2 rounded-xl bg-white text-[#E91E79] font-mono font-bold text-lg tracking-wider border-2 border-dashed border-[#FFB3CE] flex items-center gap-3 shadow-inner">
               <span>BAST10</span>
               <button
                 type="button"
