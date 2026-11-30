@@ -90,7 +90,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
         {/* Header */}
         <div className="p-4 border-b border-[#ECECF2] flex items-center justify-between bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#FFFFFF]">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-[14px] bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] flex items-center justify-center shadow-sm">
+            <div className="w-11 h-11 rounded-[14px] bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white flex items-center justify-center shadow-sm">
               <ClipboardList className="w-5 h-5" strokeWidth={2} />
             </div>
             <div>

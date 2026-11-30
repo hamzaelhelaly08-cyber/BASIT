@@ -113,7 +113,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
             <button
               type="button"
               onClick={() => onSelectMenu(healthyMenu)}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
             >
               <Dumbbell className="w-4 h-4 text-[#1F1F24]" />
               <span>{isRtl ? 'عرض منيو الهيلثي والجيم' : 'Open Healthy Menu'}</span>
@@ -295,7 +295,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
                         aria-label={isRtl ? `إضافة ${product.nameAr}` : `Add ${product.nameEn}`}
                         className={`min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center transition-colors cursor-pointer ${
                           qty > 0
-                            ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] font-black px-2 gap-1 text-[11px]'
+                            ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white font-black px-2 gap-1 text-[11px]'
                             : 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#FFFFFF] border border-[#ECECF2]'
                         }`}
                       >

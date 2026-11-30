@@ -5,7 +5,7 @@
   --font-arabic: 'Cairo', system-ui, sans-serif;
   --font-latin: 'Plus Jakarta Sans', system-ui, sans-serif;
 
-  /* Requested Central Design Tokens */
+  /* Central Design Tokens - High Contrast Brand Identity */
   --color-primary: #FF4D8D;
   --color-primary-dark: #E63975;
   --color-soft-pink: #FFB3CE;
@@ -39,6 +39,14 @@
   --basit-border: #ECECF2;
 }
 
+.dark {
+  --color-background: #120D1D;
+  --color-surface: #1F1F24;
+  --color-text-primary: #F9F9FB;
+  --color-text-secondary: #C4B5FD;
+  --color-border: #2A1B28;
+}
+
 html {
   overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
@@ -51,11 +59,6 @@ body {
   color: var(--color-text-primary);
   overflow-x: clip;
   min-height: 100dvh;
-}
-
-.dark body {
-  background-color: #120D1D;
-  color: #F9F9FB;
 }
 
 .font-latin,
@@ -85,7 +88,7 @@ a,
 .basit-liquid-glass,
 .basit-glass-card,
 .basit-porcelain-card {
-  background: var(--color-surface);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   box-shadow: 0 10px 26px -12px rgba(255, 77, 141, 0.12);
 }
@@ -93,13 +96,13 @@ a,
 .dark .basit-liquid-glass,
 .dark .basit-glass-card,
 .dark .basit-porcelain-card {
-  background: rgba(31, 25, 48, 0.95);
-  border: 1px solid rgba(255, 77, 141, 0.25);
+  background-color: #1F1F24;
+  border: 1px solid rgba(255, 77, 141, 0.3);
   box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.6);
 }
 
 .basit-glass-tile {
-  background: var(--color-surface);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   box-shadow: 0 4px 16px -8px rgba(31, 31, 36, 0.08);
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
@@ -111,31 +114,16 @@ a,
   box-shadow: 0 10px 24px -10px rgba(255, 77, 141, 0.2);
 }
 
-.dark .basit-glass-tile {
-  background: rgba(31, 25, 48, 0.9);
-  border: 1px solid rgba(255, 77, 141, 0.25);
-}
-
 .basit-glass-pill {
-  background: var(--color-background);
+  background-color: var(--color-background);
   border: 1px solid var(--color-border);
   box-shadow: 0 2px 8px -4px rgba(31, 31, 36, 0.08);
 }
 
-.dark .basit-glass-pill {
-  background: #1F1930;
-  border: 1px solid rgba(255, 77, 141, 0.25);
-}
-
 .basit-glass-search {
-  background: var(--color-background);
+  background-color: var(--color-background);
   border: 1.5px solid var(--color-border);
   box-shadow: 0 4px 14px -6px rgba(31, 31, 36, 0.08);
-}
-
-.dark .basit-glass-search {
-  background: #1F1930;
-  border: 1.5px solid rgba(255, 77, 141, 0.3);
 }
 
 .basit-glass-btn-primary {
@@ -163,14 +151,9 @@ a,
 }
 
 .basit-glass-icon-halo {
-  background: var(--color-surface);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   box-shadow: 0 4px 12px -4px rgba(31, 31, 36, 0.08);
-}
-
-.dark .basit-glass-icon-halo {
-  background: #1F1930;
-  border: 1px solid rgba(255, 77, 141, 0.25);
 }
 
 .pt-safe {
@@ -187,32 +170,6 @@ a,
 }
 .scrollbar-none::-webkit-scrollbar {
   display: none;
-}
-
-.ce-coupon-notch {
-  position: relative;
-}
-.ce-coupon-notch::before,
-.ce-coupon-notch::after {
-  content: '';
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
-  background-color: var(--color-background);
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 10;
-}
-.dark .ce-coupon-notch::before,
-.dark .ce-coupon-notch::after {
-  background-color: #120D1D;
-}
-.ce-coupon-notch::before {
-  inset-inline-start: -10px;
-}
-.ce-coupon-notch::after {
-  inset-inline-end: -10px;
 }
 
 @media (prefers-reduced-motion: reduce) {

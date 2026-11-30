@@ -498,7 +498,7 @@ export const OwnerFinanceSectorGateView: React.FC<
           <section className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24]/90 border border-[#ECECF2] p-4 space-y-4 shadow-md">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] flex items-center justify-center shrink-0 shadow-xs">
+                <div className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white flex items-center justify-center shrink-0 shadow-xs">
                   <Ticket className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -556,7 +556,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                   aria-label={isRtl ? 'مدة الصلاحية' : 'Validity'}
                   className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white focus:outline-none"
                 >
-                  <option value={0}>{isRtl ? 'صلاحية مفتوحة' : 'No expiry'}</option>
+                  <option value={0}>{isRtl ? 'صلاحية دائمة' : 'Permanent'}</option>
                   <option value={7}>{isRtl ? 'صالح 7 أيام' : '7 days'}</option>
                   <option value={30}>{isRtl ? 'صالح 30 يوماً' : '30 days'}</option>
                 </select>
@@ -577,7 +577,7 @@ export const OwnerFinanceSectorGateView: React.FC<
               <button
                 type="submit"
                 disabled={creatingCode}
-                className="w-full min-h-[46px] px-4 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-xs font-black flex items-center justify-center gap-2 shadow-sm cursor-pointer disabled:opacity-60"
+                className="w-full min-h-[46px] px-4 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black flex items-center justify-center gap-2 shadow-sm cursor-pointer disabled:opacity-60"
               >
                 <Plus className="w-4 h-4 shrink-0" />
                 <span>
@@ -931,7 +931,7 @@ export const OwnerFinanceSectorGateView: React.FC<
               <button
                 type="submit"
                 disabled={publishingAnn}
-                className="w-full min-h-[42px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-xs font-black cursor-pointer disabled:opacity-60"
+                className="w-full min-h-[42px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black cursor-pointer disabled:opacity-60"
               >
                 {publishingAnn ? 'جاري النشر...' : 'نشر التحديث للعملاء النشطين'}
               </button>

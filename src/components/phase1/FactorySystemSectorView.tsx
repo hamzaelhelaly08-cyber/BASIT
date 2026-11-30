@@ -148,7 +148,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
             <button
               type="button"
               onClick={onRequestFactoryQuote}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
             >
               <FileText className="w-4 h-4 text-[#1F1F24]" />
               <span>{isRtl ? 'طلب تعاقد مصنع / شركة' : 'Request Factory Contract'}</span>
@@ -396,7 +396,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
               href="/habe"
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[40px] px-3.5 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-[11px] font-black inline-flex items-center gap-1.5 shadow-sm shrink-0"
+              className="min-h-[40px] px-3.5 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-[11px] font-black inline-flex items-center gap-1.5 shadow-sm shrink-0"
             >
               <ExternalLink className="w-3.5 h-3.5 shrink-0" />
               <span>{isRtl ? 'فتح / تثبيت Ha-Be المستقل' : 'Open Standalone Ha-Be'}</span>

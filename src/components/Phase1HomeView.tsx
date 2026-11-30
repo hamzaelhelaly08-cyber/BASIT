@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React from 'react';
 import {
   Factory,
   ChefHat,
@@ -9,289 +9,128 @@ import {
   ChevronLeft,
   ChevronRight,
   Siren,
-  Zap,
 } from 'lucide-react';
-import {
-  CountryCode,
-  LanguageCode,
-  EIGHT_CATERING_MENUS,
-  CentralKitchenId,
-  OrganizedCateringMenu,
-} from '../data/phase1Data';
+import type { LanguageCode, CentralKitchenId, OrganizedCateringMenu } from '../data/phase1Data';
+import { EIGHT_CATERING_MENUS } from '../data/phase1Data';
 import { BASIT_OFFICIAL_CARD_ASSET } from '../data/basetBenefitsData';
-import { B2B_HERO_CAROUSEL_SLIDES, B2BHeroSlide } from '../data/freshWorldData';
-import type { OfferAdDoc, TenantWorkspaceDoc } from '../types/faydEcosystem';
-import type { FavoriteEntry } from './FavoritesDrawer';
 import type { AndroidModalType } from './AndroidCateringModals';
 
 interface Phase1HomeViewProps {
   lang: LanguageCode;
-  country: CountryCode;
-  customLogoDataUrl: string | null;
-  onUploadLogo: (dataUrl: string) => void;
-  approvedOffersAds?: OfferAdDoc[];
-  myTenant?: TenantWorkspaceDoc | null;
+  country?: string;
+  customLogoDataUrl?: string | null;
+  onUploadLogo?: (dataUrl: string) => void;
   isOwnerAdmin?: boolean;
-  isStrictAppOwner?: boolean;
   isGuestMode?: boolean;
-  favoriteIds?: string[];
-  onToggleFavorite?: (entry: FavoriteEntry) => void;
-  onOpenIconsGuide?: () => void;
-  onOpenOwnerStudio?: () => void;
-  onOpenOwnerExecutiveFinance?: () => void;
-  onOpenCamelLiverModal?: () => void;
   onNavigateSection: (section: string, kitchenId?: CentralKitchenId) => void;
-  onOpenReportPdf?: () => void;
-  onOpenQuotePdf?: () => void;
   onOpenCateringModal?: (modal: AndroidModalType, preselectedKitchenName?: string) => void;
   onSelectMenu?: (menu: OrganizedCateringMenu) => void;
-  onOpenControlDashboard?: () => void;
 }
 
 export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
   lang,
-  isGuestMode = false,
   onNavigateSection,
   onOpenCateringModal,
   onSelectMenu,
 }) => {
   const isRtl = lang === 'ar';
-  const [showAllMenus, setShowAllMenus] = useState(false);
+  const Arrow = isRtl ? ChevronLeft : ChevronRight;
 
-  const [slideIdx, setSlideIdx] = useState(0);
-  const [carouselPaused, setCarouselPaused] = useState(false);
-  const touchStartX = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (carouselPaused) return;
-    const timer = window.setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % B2B_HERO_CAROUSEL_SLIDES.length);
-    }, 5200);
-    return () => window.clearInterval(timer);
-  }, [carouselPaused]);
-
-  const handleCarouselPrev = () => {
-    setSlideIdx(
-      (prev) => (prev - 1 + B2B_HERO_CAROUSEL_SLIDES.length) % B2B_HERO_CAROUSEL_SLIDES.length
-    );
-  };
-
-  const handleCarouselNext = () => {
-    setSlideIdx((prev) => (prev + 1) % B2B_HERO_CAROUSEL_SLIDES.length);
-  };
-
-  const handleSlideAction = (slide: B2BHeroSlide) => {
-    if (slide.actionType === 'client_contract') {
-      onNavigateSection('quotation');
-    } else if (slide.actionType === 'central_kitchens') {
-      onNavigateSection('central_kitchens');
-    } else if (slide.actionType === 'factory_quote') {
-      onOpenCateringModal?.('quote_tasting');
-    } else if (slide.actionType === 'events_quote') {
-      onOpenCateringModal?.('events_conference_quote');
-    } else if (slide.actionType === 'basit_card') {
-      onNavigateSection('baset_card');
-    }
-  };
-
-  const activeSlide = B2B_HERO_CAROUSEL_SLIDES[slideIdx] || B2B_HERO_CAROUSEL_SLIDES[0];
-  const ForwardArrow = isRtl ? ChevronLeft : ChevronRight;
-
-  const quickServices = [
+  const coreDestinations = [
     {
-      id: 'srv_client_contracting',
-      labelAr: 'استقطاب وتعاقد العملاء',
-      labelEn: 'Client Contracting',
-      subAr: 'انضم كعميل وتابع حالة التعاقد',
-      subEn: 'Join as client & track contract',
+      id: 'quotation',
+      titleAr: 'تعاقد العملاء',
+      titleEn: 'Client Contracts',
       icon: Handshake,
-      featured: true,
       action: () => onNavigateSection('quotation'),
     },
     {
-      id: 'srv_central_kitchens',
-      labelAr: 'المطابخ المركزية بالجمهورية',
-      labelEn: 'Central Kitchens',
-      subAr: isGuestMode ? 'شبكة المطابخ المعتمدة والتوريد' : 'اعتماد وتشغيل المطابخ المركزية',
-      subEn: isGuestMode ? 'Nationwide kitchen network' : 'Certified kitchens & onboarding',
+      id: 'central_kitchens',
+      titleAr: 'المطابخ المركزية',
+      titleEn: 'Central Kitchens',
       icon: ChefHat,
       action: () => onNavigateSection('central_kitchens'),
     },
     {
-      id: 'srv_factories',
-      labelAr: 'إعاشة المصانع والورديات',
-      labelEn: 'Factory Catering',
-      subAr: 'توريد وجبات حرارية يومية HACCP',
-      subEn: 'Daily thermal shift meals',
+      id: 'factory',
+      titleAr: 'إعاشة المصانع',
+      titleEn: 'Factory Catering',
       icon: Factory,
-      action: () => onOpenCateringModal?.('quote_tasting'),
+      action: () => onNavigateSection('factory'),
     },
     {
-      id: 'srv_events_catering',
-      labelAr: 'كاترينج المؤتمرات والضيافة',
-      labelEn: 'Events & Hospitality',
-      subAr: 'بوفيهات مفتوحة وضيافة مؤسسية',
-      subEn: 'Corporate buffets & events',
+      id: 'baset_card',
+      titleAr: 'كارت باسط 10%',
+      titleEn: 'BASIT Card 10%',
+      icon: CreditCard,
+      action: () => onNavigateSection('baset_card'),
+    },
+    {
+      id: 'baset_food_benefits',
+      titleAr: 'وجبات باسط',
+      titleEn: 'Food Offers',
       icon: UtensilsCrossed,
-      action: () => onOpenCateringModal?.('events_conference_quote'),
+      action: () => onNavigateSection('baset_food_benefits'),
+    },
+    {
+      id: 'baset_family_entertainment',
+      titleAr: 'ترفيه العائلة',
+      titleEn: 'Family Fun',
+      icon: Sparkles,
+      action: () => onNavigateSection('baset_family_entertainment'),
     },
   ];
 
-  const visibleMenus = showAllMenus ? EIGHT_CATERING_MENUS : EIGHT_CATERING_MENUS.slice(0, 4);
-
   return (
-    <div className="space-y-5 pb-2">
-      {/* 1. Featured Editorial Showcase (16:9 Photo + sRGB Card & Single Clear CTA) */}
-      <section
-        aria-label={isRtl ? 'العروض المميزة' : 'Featured Showcase'}
-        onMouseEnter={() => setCarouselPaused(true)}
-        onMouseLeave={() => setCarouselPaused(false)}
-        onTouchStart={(e) => {
-          touchStartX.current = e.touches[0]?.clientX ?? null;
-          setCarouselPaused(true);
-        }}
-        onTouchEnd={(e) => {
-          const endX = e.changedTouches[0]?.clientX ?? null;
-          if (touchStartX.current !== null && endX !== null) {
-            const diff = touchStartX.current - endX;
-            if (Math.abs(diff) > 40) {
-              if (diff > 0) handleCarouselNext();
-              else handleCarouselPrev();
-            }
-          }
-          touchStartX.current = null;
-          setCarouselPaused(false);
-        }}
-        className="rounded-3xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] overflow-hidden shadow-xs"
-      >
-        <div
-          className={`relative aspect-[16/9] w-full overflow-hidden ${
-            activeSlide.isBasitCardSlide ? 'bg-[#FFFFFF]' : 'bg-[#F9F9FB]'
-          }`}
-        >
-          <img
-            src={activeSlide.imageUrl}
-            alt={isRtl ? activeSlide.titleAr : activeSlide.titleEn}
-            className={`w-full h-full transition-opacity duration-300 ${
-              activeSlide.isBasitCardSlide ? 'object-contain' : 'object-cover'
-            }`}
-          />
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(31,31,36,0.05)_0%,rgba(31,31,36,0.72)_100%)]" />
-          <span className="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-full bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white border border-[#FFB3CE] text-[10px] font-black shadow-xs">
-            {isRtl ? activeSlide.tagAr : activeSlide.tagEn}
+    <div className="space-y-4 pb-6">
+      {/* 1. Ultra-Clean Hero Banner */}
+      <section className="rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] p-4 text-white shadow-sm flex items-center justify-between gap-3">
+        <div className="space-y-1 min-w-0">
+          <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-white/20 text-white">
+            {isRtl ? 'الشركة الوطنية اللوجستية' : 'National Logistics'}
           </span>
+          <h1 className="text-base sm:text-lg font-black text-white truncate">
+            {isRtl ? 'منصة باسط للإعاشة' : 'BASIT Catering ERP'}
+          </h1>
+          <p className="text-xs text-white/90 truncate">
+            {isRtl ? 'توريد وجبات مركزية للجمهورية' : 'Nationwide Central Catering'}
+          </p>
         </div>
-
-        <div className="p-3.5 space-y-3">
-          <div className="space-y-1">
-            <h1 className="text-sm sm:text-base font-black text-[#1F1F24] dark:text-[#F9F9FB] leading-snug line-clamp-2">
-              {isRtl ? activeSlide.titleAr : activeSlide.titleEn}
-            </h1>
-            <p className="text-xs font-medium text-[#6E6E77] dark:text-[#ECECF2] line-clamp-2 leading-relaxed">
-              {isRtl ? activeSlide.subtitleAr : activeSlide.subtitleEn}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <button
-              type="button"
-              onClick={() => handleSlideAction(activeSlide)}
-              className="min-h-[44px] px-4 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform basit-glass-btn-primary"
-            >
-              <span>{isRtl ? activeSlide.ctaAr : activeSlide.ctaEn}</span>
-              <ForwardArrow className="w-4 h-4 shrink-0" />
-            </button>
-
-            <div className="flex items-center gap-1">
-              {B2B_HERO_CAROUSEL_SLIDES.map((slide, idx) => (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => setSlideIdx(idx)}
-                  aria-label={`Slide ${idx + 1}`}
-                  className="min-h-[44px] min-w-[24px] px-1 flex items-center justify-center cursor-pointer"
-                >
-                  <span
-                    className={`h-2 rounded-full transition-all ${
-                      idx === slideIdx
-                        ? 'w-5 bg-[#FF4D8D]'
-                        : 'w-2 bg-[#FF4D8D]/30 dark:bg-white/30'
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Quick Destinations (Emergency Meals Banner + 2x2 Airy Milky Cards) */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between px-0.5">
-          <h2 className="text-sm font-black text-[#1F1F24] dark:text-[#F9F9FB]">
-            {isRtl ? 'استكشف خدمات باسط' : 'Explore BASIT'}
-          </h2>
-        </div>
-
-        {/* Dedicated Nationwide Emergency Meals & Urgent Corporate Rescue Card */}
         <button
           type="button"
           onClick={() => onOpenCateringModal?.('emergency_catering')}
-          className="w-full p-3.5 rounded-2xl bg-[linear-gradient(135deg,#E63975,#FF4D8D)] border border-[#FFB3CE] text-white text-start shadow-[0_12px_26px_-10px_rgba(230,57,117,0.45)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer flex items-center justify-between gap-3"
+          className="min-h-[44px] px-3.5 rounded-xl bg-[#DC2626] text-white text-xs font-black flex items-center gap-1.5 shrink-0 shadow-sm cursor-pointer hover:bg-rose-700"
         >
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-12 h-12 rounded-2xl bg-white text-[#E63975] border border-[#FFB3CE] flex items-center justify-center shrink-0 shadow-md">
-              <Siren className="w-6 h-6" strokeWidth={2.2} />
-            </div>
-            <div className="space-y-0.5 min-w-0">
-              <div className="inline-flex items-center gap-1 text-[10px] font-black text-white/90">
-                <Zap className="w-3 h-3 shrink-0 text-[#FF9E7D]" />
-                <span>
-                  {isRtl
-                    ? 'طوارئ 24/7 — تغطية جميع أنحاء الجمهورية'
-                    : '24/7 Emergency — Nationwide Egypt Coverage'}
-                </span>
-              </div>
-              <div className="text-xs sm:text-sm font-black text-white leading-snug">
-                {isRtl
-                  ? 'وجبات الطوارئ والحالة الطارئة للشركات'
-                  : 'Emergency Meals for Companies & Factories'}
-              </div>
-              <div className="text-[10.5px] font-medium text-white/90 leading-snug line-clamp-2">
-                {isRtl
-                  ? 'تغطية فورية عند عطل المطبخ المركزي أو اعتذار المورد أو الورديات المستعجلة'
-                  : 'Instant backup supply for kitchen outages, supplier no-shows & urgent shifts'}
-              </div>
-            </div>
-          </div>
-          <ForwardArrow className="w-5 h-5 text-white shrink-0" />
+          <Siren className="w-4 h-4" />
+          <span>{isRtl ? 'طوارئ 24/7' : 'Emergency'}</span>
         </button>
+      </section>
 
-        <div className="grid grid-cols-2 gap-3">
-          {quickServices.map((srv) => {
-            const Icon = srv.icon;
+      {/* 2. Compact 6-Grid Core Destinations (Zero Clutter, Minimal Text) */}
+      <section className="space-y-2.5">
+        <h2 className="text-xs font-black text-[#6E6E77] uppercase tracking-wider px-0.5">
+          {isRtl ? 'أقسام المنصة الأساسية' : 'Core Destinations'}
+        </h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          {coreDestinations.map((dest) => {
+            const Icon = dest.icon;
             return (
               <button
-                key={srv.id}
+                key={dest.id}
                 type="button"
-                onClick={srv.action}
-                className="group min-h-[112px] p-3 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] hover:border-[#FF4D8D] text-start flex flex-col justify-between gap-2 shadow-xs transition-all active:scale-[0.98] cursor-pointer"
+                onClick={dest.action}
+                className="group min-h-[72px] p-3 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] hover:border-[#FF4D8D] text-start flex items-center gap-3 shadow-xs transition-all active:scale-[0.98] cursor-pointer"
               >
-                <div
-                  className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors shrink-0 ${
-                    srv.featured
-                      ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white border border-[#FFB3CE]'
-                      : 'bg-[#F9F9FB] dark:bg-[#261F2E] text-[#FF4D8D] border border-[#ECECF2]'
-                  }`}
-                >
-                  <Icon className="w-5 h-5" strokeWidth={2} />
+                <div className="text-[#FF4D8D] flex items-center justify-center shrink-0 p-2 rounded-xl bg-pink-50 dark:bg-pink-950/30 border border-[#FF4D8D]/30 shadow-xs">
+                  <Icon className="w-6 h-6" strokeWidth={2.5} />
                 </div>
-                <div className="space-y-0.5 min-w-0">
+                <div className="min-w-0 flex-1">
                   <div className="text-xs font-black text-[#1F1F24] dark:text-[#F9F9FB] leading-snug line-clamp-2">
-                    {isRtl ? srv.labelAr : srv.labelEn}
+                    {isRtl ? dest.titleAr : dest.titleEn}
                   </div>
-                  <div className="text-[10.5px] font-medium text-[#6E6E77] dark:text-[#ECECF2] leading-snug line-clamp-2">
-                    {isRtl ? srv.subAr : srv.subEn}
+                  <div className="text-[10px] text-[#6E6E77] flex items-center gap-1 mt-0.5">
+                    <span>{isRtl ? 'فتح القسم' : 'Open'}</span>
+                    <Arrow className="w-3 h-3" />
                   </div>
                 </div>
               </button>
@@ -300,98 +139,68 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 3. Signature VIP Offer: BASET Family Benefits */}
-      <section className="rounded-3xl bg-[linear-gradient(135deg,#FF4D8D,#E63975,#FF9E7D)] p-4 text-white border border-[#FFB3CE] shadow-md space-y-3.5">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <img
-              src={BASIT_OFFICIAL_CARD_ASSET}
-              alt="كارت باسط"
-              className="w-16 h-11 rounded-lg object-contain shadow-md shrink-0 bg-white/20 p-0.5 border border-white/30"
-            />
-            <div className="min-w-0 space-y-0.5">
-              <div className="inline-flex items-center gap-1 text-[10px] font-black text-white/95">
-                <CreditCard className="w-3.5 h-3.5 text-white" />
-                <span>{isRtl ? 'كارت باسط' : 'BASIT Card'}</span>
-              </div>
-              <h2 className="text-sm font-black text-white leading-snug">
-                {isRtl ? 'خصم 10% في الطعام والترفيه العائلي' : '10% Off Meals & Family Leisure'}
-              </h2>
-            </div>
+      {/* 3. Official Card Quick Bar */}
+      <section className="rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] p-3 shadow-xs flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <img
+            src={BASIT_OFFICIAL_CARD_ASSET}
+            alt="كارت باسط"
+            className="w-14 h-10 rounded-lg object-contain shrink-0 bg-[#F9F9FB] p-0.5 border border-[#ECECF2]"
+          />
+          <div className="min-w-0">
+            <h2 className="text-xs font-black text-[#1F1F24] dark:text-[#F9F9FB] truncate">
+              {isRtl ? 'كارت باسط العائلي (خصم 10%)' : 'BASIT Family Card (10% Off)'}
+            </h2>
+            <p className="text-[10.5px] text-[#6E6E77] truncate">
+              {isRtl ? 'الطعام، الترفيه، والمصايف والرحلات' : 'Food, Fun & Travel Perks'}
+            </p>
           </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => onNavigateSection('baset_card')}
+          className="min-h-[40px] px-3 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black shrink-0 cursor-pointer shadow-xs"
+        >
+          {isRtl ? 'تفعيل' : 'Activate'}
+        </button>
+      </section>
+
+      {/* 4. Mini Menus Grid (Compact 4:3 cards) */}
+      <section className="space-y-2.5">
+        <div className="flex items-center justify-between px-0.5">
+          <h2 className="text-xs font-black text-[#6E6E77] uppercase tracking-wider">
+            {isRtl ? 'أبرز المنيوهات المعتمدة' : 'Featured Catering Menus'}
+          </h2>
           <button
             type="button"
-            onClick={() => onNavigateSection('baset_card')}
-            className="min-h-[44px] px-3.5 rounded-xl bg-white text-[#E63975] hover:bg-white/90 text-xs font-black shrink-0 cursor-pointer shadow-xs"
+            onClick={() => onNavigateSection('central_kitchens')}
+            className="min-h-[40px] px-2 text-xs font-black text-[#FF4D8D] cursor-pointer hover:underline"
           >
-            {isRtl ? 'تفعيل الكارت' : 'Activate'}
+            {isRtl ? 'عرض الكل' : 'View All'}
           </button>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
-          <button
-            type="button"
-            onClick={() => onNavigateSection('baset_food_benefits')}
-            className="min-h-[54px] p-3 rounded-2xl bg-white/15 hover:bg-white/20 border border-white/25 text-start flex items-center gap-2 cursor-pointer transition-colors"
-          >
-            <UtensilsCrossed className="w-4 h-4 text-white shrink-0" strokeWidth={2} />
-            <span className="text-xs font-bold text-white leading-tight line-clamp-2">
-              {isRtl ? 'وجبات باسط' : 'Food Offers'}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onNavigateSection('baset_family_entertainment')}
-            className="min-h-[54px] p-3 rounded-2xl bg-white/15 hover:bg-white/20 border border-white/25 text-start flex items-center gap-2 cursor-pointer transition-colors"
-          >
-            <Sparkles className="w-4 h-4 text-white shrink-0" strokeWidth={2} />
-            <span className="text-xs font-bold text-white leading-tight line-clamp-2">
-              {isRtl ? 'بسطناها على عيلتك' : 'Family Fun'}
-            </span>
-          </button>
-        </div>
-      </section>
-
-      {/* 4. Catering Menus Grid (Crisp 4:3 Meal Photography Cards) */}
-      <section className="space-y-2.5">
-        <div className="flex items-center justify-between px-0.5">
-          <h2 className="text-sm font-black text-[#1F1F24] dark:text-[#F9F9FB]">
-            {isRtl ? 'قوائم المنيوهات المعتمدة' : 'Catering Menus'}
-          </h2>
-          <button
-            type="button"
-            onClick={() => setShowAllMenus((p) => !p)}
-            className="min-h-[44px] px-2.5 text-xs font-black text-[#FF4D8D] cursor-pointer hover:underline flex items-center"
-          >
-            {showAllMenus
-              ? isRtl ? 'عرض أقل' : 'Show Less'
-              : isRtl ? 'عرض كل الـ 8' : 'See All 8'}
-          </button>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          {visibleMenus.map((menu) => (
+          {EIGHT_CATERING_MENUS.slice(0, 4).map((menu) => (
             <button
               key={menu.id}
               type="button"
               onClick={() => onSelectMenu?.(menu)}
-              className="group rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] overflow-hidden text-start shadow-xs hover:border-[#FF4D8D] transition-all active:scale-[0.98] cursor-pointer flex flex-col"
+              className="group rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] overflow-hidden text-start shadow-xs hover:border-[#FF4D8D] transition-all cursor-pointer flex flex-col"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F9F9FB]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F9F9FB]">
                 <img
                   src={menu.imageUrl}
                   alt={isRtl ? menu.titleAr : menu.titleEn}
                   loading="lazy"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                 />
               </div>
-              <div className="p-2.5 flex-1 flex flex-col justify-between gap-1">
-                <div className="text-xs font-black text-[#1F1F24] dark:text-[#F9F9FB] leading-snug line-clamp-2">
+              <div className="p-2">
+                <div className="text-xs font-black text-[#1F1F24] dark:text-[#F9F9FB] truncate">
                   {isRtl ? menu.titleAr : menu.titleEn}
                 </div>
-                <div className="text-[10px] font-medium text-[#6E6E77] dark:text-[#ECECF2] line-clamp-1">
+                <div className="text-[10px] text-[#6E6E77] truncate mt-0.5">
                   {isRtl ? menu.clientTierNoteAr : menu.clientTierNoteEn}
                 </div>
               </div>

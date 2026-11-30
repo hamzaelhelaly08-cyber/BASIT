@@ -476,7 +476,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
             <button
               type="button"
               onClick={onOpenPendingReview}
-              className="min-h-[46px] px-4 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
+              className="min-h-[46px] px-4 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
             >
               <ClipboardCheck className="w-4 h-4" />
               <span>{isRtl ? 'متابعة تعاقد قيد المراجعة' : 'Track Pending Contract'}</span>
@@ -509,7 +509,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
       <section className="rounded-3xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white p-4 border border-[#ECECF2] shadow-lg space-y-3">
         <div className="flex items-start justify-between gap-2.5">
           <div className="flex items-start gap-2.5 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-11 h-11 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white flex items-center justify-center shrink-0 shadow-sm">
               <Building2 className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -735,7 +735,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                                   'food_offer'
                                 )
                               }
-                              className="flex-1 min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-xs font-black cursor-pointer disabled:opacity-60"
+                              className="flex-1 min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black cursor-pointer disabled:opacity-60"
                             >
                               {submittingOffer ? 'جاري الإرسال...' : 'تأكيد طلب العرض'}
                             </button>
@@ -960,7 +960,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                 <button
                   type="submit"
                   disabled={submittingOrder}
-                  className="w-full min-h-[46px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-xs font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                  className="w-full min-h-[46px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
                   <Send className="w-4 h-4" />
                   <span>
@@ -1224,7 +1224,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
               <button
                 type="button"
                 onClick={onOpenOwnerFinance}
-                className="min-h-[40px] px-3 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-[11px] font-black cursor-pointer"
+                className="min-h-[40px] px-3 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-[11px] font-black cursor-pointer"
               >
                 {isRtl ? 'إصدار رمز تفعيل' : 'Issue Code'}
               </button>

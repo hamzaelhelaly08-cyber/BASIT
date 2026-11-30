@@ -267,7 +267,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                   className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                     activeModal === 'emergency_catering'
                       ? 'bg-[#FF4D8D] text-[#991B1B] shadow-md'
-                      : 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24]'
+                      : 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white'
                   }`}
                 >
                   {activeModal === 'emergency_catering' ? (
@@ -732,7 +732,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                     className={`min-h-[48px] w-full rounded-2xl text-sm font-black shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] ${
                       activeModal === 'emergency_catering'
                         ? 'bg-[linear-gradient(135deg,#DC2626,#991B1B)] text-white border border-[#FFB3CE]/60'
-                        : 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24]'
+                        : 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white'
                     }`}
                   >
                     {activeModal === 'emergency_catering' ? (
@@ -779,7 +779,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                 <X className="w-4 h-4" />
               </button>
               <div className="absolute bottom-3 inset-x-4 text-[#FFFFFF]">
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-[10px] font-black mb-1">
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-[10px] font-black mb-1">
                   #{selectedMenu.order} · {isRtl ? selectedMenu.clientTierNoteAr : selectedMenu.clientTierNoteEn}
                 </span>
                 <h3 className="text-base font-black text-[#FFFFFF]">
@@ -854,7 +854,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                         : `Selected "${selectedMenu.titleEn}" for quotation.`
                     );
                   }}
-                  className="min-h-[46px] px-3 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="min-h-[46px] px-3 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <FileText className="w-4 h-4 shrink-0" />
                   <span>{isRtl ? 'طلب عرض سعر' : 'Select for Quote'}</span>

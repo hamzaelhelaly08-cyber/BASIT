@@ -988,7 +988,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
           }}
           className={`min-h-[46px] px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
             authTab === 'activation_code'
-              ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] shadow-sm border border-[#FFB3CE]'
+              ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white shadow-sm border border-[#FFB3CE]'
               : 'text-[#6E6E77] dark:text-[#F9F9FB]/85 hover:text-[#FF4D8D]'
           }`}
         >
@@ -1072,7 +1072,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
             <button
               type="button"
               onClick={() => setIdentifier(STRICT_OWNER_EMAIL)}
-              className="min-h-[44px] px-3 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#FF4D8D] text-[11px] font-black shrink-0 cursor-pointer"
+              className="min-h-[44px] px-3 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-[11px] font-black shrink-0 cursor-pointer"
             >
               {isRtl ? 'تعبئة البريد' : 'Fill Email'}
             </button>
@@ -1250,7 +1250,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
       {authTab === 'activation_code' && (
         <form onSubmit={handleActivateCodeSubmit} className="space-y-3.5">
           <div className="p-3.5 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white border border-[#ECECF2] flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white flex items-center justify-center shrink-0 shadow-sm">
               <Ticket className="w-5 h-5" />
             </div>
             <div className="space-y-0.5">
@@ -1828,7 +1828,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
             <button
               type="button"
               onClick={() => openGateModal('activation_code')}
-              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-sm font-black shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95 transition-all"
+              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-sm font-black shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95 transition-all"
             >
               <Ticket className="w-4 h-4 shrink-0" />
               <span>
@@ -2057,7 +2057,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
               isRtl={isRtl}
               className="ring-2 ring-[#FFB3CE]/75 shadow-lg"
             />
-            <h1 className="text-lg font-black text-[#FF4D8D]">
+            <h1 className="text-lg font-black text-white drop-shadow-sm">
               {isRtl
                 ? 'تسجيل الدخول ورموز التفعيل — BASIT | باسط'
                 : 'Sign In & Activation Codes — BASIT'}
@@ -2070,7 +2070,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
             <div className="p-3.5 rounded-2xl bg-[#F5F0FF] dark:bg-[#1F172F] border border-[#FF4D8D]/35 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-9 h-9 rounded-xl bg-[#FF4D8D] text-white flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-4 h-4 text-[#FF4D8D]" />
+                  <ShieldCheck className="w-4 h-4 text-white" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -2335,7 +2335,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
               <button
                 type="submit"
                 disabled={ownerDirectPwBusy}
-                className="w-full min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-xs font-black cursor-pointer disabled:opacity-60"
+                className="w-full min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black cursor-pointer disabled:opacity-60"
               >
                 {ownerDirectPwBusy
                   ? isRtl

@@ -132,7 +132,7 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
             <UtensilsCrossed className="w-3.5 h-3.5 text-[#FF4D8D]" />
             <span>{isRtl ? 'عروض الطعام والسلع' : 'Food & Pantry Offers'}</span>
           </span>
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-[10px] font-black shadow-xs">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-[10px] font-black shadow-xs">
             <Percent className="w-3 h-3" />
             <span>10% OFF</span>
           </span>
@@ -171,7 +171,7 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigateTab('baset_card')}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-[11px] font-black cursor-pointer shrink-0 shadow-xs"
+              className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-[11px] font-black cursor-pointer shrink-0 shadow-xs"
             >
               {isRtl ? 'تفعيل الكارت' : 'Activate Card'}
             </button>
@@ -203,7 +203,7 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
                   <span
                     className={`shrink-0 px-2.5 py-1 rounded-full text-[10px] font-black ${
                       cardActivated
-                        ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24]'
+                        ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white'
                         : 'bg-[#FFFFFF] dark:bg-[#1F1F24] text-[#FF4D8D] dark:text-[#FF4D8D] border border-[#ECECF2]'
                     }`}
                   >
@@ -373,7 +373,7 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
                   type="button"
                   disabled={submittingId === selectedOffer.id}
                   onClick={() => void handleClaimFoodOffer(selectedOffer)}
-                  className="min-h-[48px] w-full rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-60"
+                  className="min-h-[48px] w-full rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-60"
                 >
                   <ShoppingCart className="w-4 h-4" />
                   <span>
@@ -389,7 +389,7 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
                     setSelectedOffer(null);
                     onNavigateTab('baset_card');
                   }}
-                  className="min-h-[48px] w-full rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                  className="min-h-[48px] w-full rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
                 >
                   <Lock className="w-4 h-4" />
                   <span>

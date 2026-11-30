@@ -152,7 +152,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
 
         <div className="p-4 flex items-center justify-between gap-3">
           <div className="space-y-1.5 min-w-0 flex-1">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-[10px] font-black">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-[10px] font-black">
               <Sparkles className="w-3.5 h-3.5" />
               <span>{isRtl ? 'الترفيه والحياة العائلية' : 'Family Lifestyle & Leisure'}</span>
             </div>
@@ -352,7 +352,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
                 type="button"
                 disabled={submitting}
                 onClick={() => void handleReserveCategory(selectedCategory)}
-                className="min-h-[48px] w-full rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-60"
+                className="min-h-[48px] w-full rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-60"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>
@@ -368,7 +368,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
                   setSelectedCategory(null);
                   onNavigateTab('baset_card');
                 }}
-                className="min-h-[48px] w-full rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                className="min-h-[48px] w-full rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
               >
                 <Lock className="w-4 h-4" />
                 <span>

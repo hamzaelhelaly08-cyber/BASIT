@@ -61,7 +61,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
       <button
         type="button"
         onClick={() => setShowInstallGuide(true)}
-        className={`flex items-center justify-center gap-2 min-h-[44px] rounded-xl border border-[#ECECF2] bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] hover:brightness-105 px-3.5 py-2 text-xs font-black shadow-sm transition-all cursor-pointer whitespace-nowrap ${className}`}
+        className={`flex items-center justify-center gap-2 min-h-[44px] rounded-xl border border-[#ECECF2] bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white hover:brightness-105 px-3.5 py-2 text-xs font-black shadow-sm transition-all cursor-pointer whitespace-nowrap ${className}`}
         title={isRtl ? 'تثبيت تطبيق BASIT | باسط كتطبيق مستقل' : 'Install BASIT Standalone App'}
       >
         {isIOS ? <Apple className="w-4 h-4 shrink-0" /> : <Download className="w-4 h-4 shrink-0" />}
@@ -133,7 +133,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                   href={standaloneUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full min-h-[44px] px-4 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-xs font-black flex items-center justify-center gap-2 shadow-sm"
+                  className="w-full min-h-[44px] px-4 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black flex items-center justify-center gap-2 shadow-sm"
                 >
                   <ExternalLink className="w-4 h-4 shrink-0" />
                   <span>

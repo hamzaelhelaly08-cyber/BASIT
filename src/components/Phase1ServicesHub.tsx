@@ -454,7 +454,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
             onClick={() => setClientFlowTab('active_portal')}
             className={`min-h-[48px] px-2 py-2 rounded-xl text-[11px] font-black leading-tight text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
               clientFlowTab === 'active_portal'
-                ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] shadow-sm border border-[#ECECF2]'
+                ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white shadow-sm border border-[#ECECF2]'
                 : 'text-[#1F1F24] dark:text-[#F9F9FB]/85 hover:bg-[#FF4D8D]/10'
             }`}
           >
@@ -539,7 +539,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                 <button
                   type="submit"
                   disabled={trackLoading}
-                  className="min-h-[44px] px-4 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#1F1F24] text-xs font-black shrink-0 cursor-pointer disabled:opacity-60"
+                  className="min-h-[44px] px-4 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black shrink-0 cursor-pointer disabled:opacity-60"
                 >
                   {isRtl ? 'فحص الحالة' : 'Check'}
                 </button>
