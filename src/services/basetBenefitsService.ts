@@ -1,4 +1,5 @@
 import { auth } from '../lib/firebase';
+import { safeFetchJson } from '../lib/safeFetch';
 
 export interface BasetCardRecord {
   cardId: string;
@@ -82,24 +83,13 @@ async function buildAuthHeaders(): Promise<Record<string, string>> {
 }
 
 export async function fetchBasetCardStatus(): Promise<BasetCardStatusResponse> {
-  try {
-    const headers = await buildAuthHeaders();
-    const res = await fetch('/api/baset-card/status', {
-      method: 'GET',
-      headers,
-      credentials: 'include',
-    });
-    if (!res.ok) {
-      return {
-        ok: false,
-        activated: false,
-        status: 'inactive',
-        card: null,
-        redemptions: [],
-      };
-    }
-    return (await res.json()) as BasetCardStatusResponse;
-  } catch {
+  const headers = await buildAuthHeaders();
+  const res = await safeFetchJson<BasetCardStatusResponse>('/api/baset-card/status', {
+    method: 'GET',
+    headers,
+    credentials: 'include',
+  });
+  if (!res.ok || !res.data) {
     return {
       ok: false,
       activated: false,
@@ -108,6 +98,7 @@ export async function fetchBasetCardStatus(): Promise<BasetCardStatusResponse> {
       redemptions: [],
     };
   }
+  return res.data;
 }
 
 export async function activateBasetCard(payload: {
@@ -118,20 +109,22 @@ export async function activateBasetCard(payload: {
   acceptedTerms: boolean;
 }): Promise<BasetCardStatusResponse> {
   const headers = await buildAuthHeaders();
-  const res = await fetch('/api/baset-card/activate', {
-    method: 'POST',
-    headers,
-    credentials: 'include',
-    body: JSON.stringify(payload),
-  });
-  const data = (await res.json()) as BasetCardStatusResponse & { cardToken?: string | null };
-  if (data.cardToken) {
-    saveStoredCardToken(data.cardToken);
+  const res = await safeFetchJson<BasetCardStatusResponse & { cardToken?: string | null }>(
+    '/api/baset-card/activate',
+    {
+      method: 'POST',
+      headers,
+      credentials: 'include',
+      body: JSON.stringify(payload),
+    }
+  );
+  if (res.data?.cardToken) {
+    saveStoredCardToken(res.data.cardToken);
   }
-  if (!res.ok) {
-    throw new Error(data.messageAr || 'تعذر تفعيل كارت باسط.');
+  if (!res.ok || !res.data) {
+    throw new Error(res.data?.messageAr || 'تعذر تفعيل كارت باسط حالياً.');
   }
-  return data;
+  return res.data;
 }
 
 export async function redeemBasetOffer(payload: {
@@ -148,28 +141,38 @@ export async function redeemBasetOffer(payload: {
   messageAr?: string;
 }> {
   const headers = await buildAuthHeaders();
-  const res = await fetch('/api/baset-card/redeem-offer', {
-    method: 'POST',
-    headers,
-    credentials: 'include',
-    body: JSON.stringify(payload),
-  });
-  const data = (await res.json()) as {
+  const res = await safeFetchJson<{
     ok: boolean;
     requiresActivation?: boolean;
     discountAppliedPct?: number;
     redemption?: BasetRedemptionRecord;
     messageAr?: string;
-  };
-  return data;
+  }>('/api/baset-card/redeem-offer', {
+    method: 'POST',
+    headers,
+    credentials: 'include',
+    body: JSON.stringify(payload),
+  });
+  if (!res.data) {
+    return { ok: false, messageAr: 'تعذر تسجيل الاستفادة حالياً.' };
+  }
+  return res.data;
 }
 
 export async function deactivateBasetCard(): Promise<BasetCardStatusResponse> {
   const headers = await buildAuthHeaders();
-  const res = await fetch('/api/baset-card/deactivate', {
+  const res = await safeFetchJson<BasetCardStatusResponse>('/api/baset-card/deactivate', {
     method: 'POST',
     headers,
     credentials: 'include',
   });
-  return (await res.json()) as BasetCardStatusResponse;
+  return (
+    res.data || {
+      ok: false,
+      activated: false,
+      status: 'inactive',
+      card: null,
+      redemptions: [],
+    }
+  );
 }

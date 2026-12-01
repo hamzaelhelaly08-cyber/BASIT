@@ -9515,7 +9515,7 @@ async function startServer() {
     res.json({
       id: '/',
       name: 'BASIT | باسط — منظومة الإعاشة والمزايا للشركة الوطنية اللوجستية',
-      short_name: 'BASIT | باسط',
+      short_name: 'BASIT باسط',
       description:
         'الذراع الرقمي للشركة الوطنية اللوجستية لإدارة الإعاشة والتغذية للمصانع والشركات والترفيه والمزايا والخدمات المجتمعية',
       lang: 'ar',
@@ -9526,8 +9526,8 @@ async function startServer() {
       display_override: ['standalone', 'minimal-ui'],
       orientation: 'portrait',
       prefer_related_applications: false,
-      theme_color: '#240046',
-      background_color: '#FFFDF7',
+      theme_color: '#E91E79',
+      background_color: '#FFFFFF',
       icons: [
         {
           src: '/pwa-192x192.png',

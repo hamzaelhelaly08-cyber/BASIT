@@ -2,13 +2,20 @@ import { initializeApp, getApps } from 'firebase/app';
 import {
   getAuth,
   GoogleAuthProvider,
+  FacebookAuthProvider,
+  OAuthProvider,
   signInWithPopup,
   signInWithRedirect,
   getRedirectResult,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
+  updateProfile,
   browserPopupRedirectResolver,
   User,
   onAuthStateChanged,
   signOut,
+  type AuthProvider,
 } from 'firebase/auth';
 import {
   getFirestore,
@@ -61,6 +68,14 @@ export const ecosystemGoogleProvider = new GoogleAuthProvider();
 ecosystemGoogleProvider.addScope('email');
 ecosystemGoogleProvider.addScope('profile');
 ecosystemGoogleProvider.setCustomParameters({ prompt: 'select_account' });
+
+export const ecosystemFacebookProvider = new FacebookAuthProvider();
+ecosystemFacebookProvider.addScope('email');
+ecosystemFacebookProvider.addScope('public_profile');
+
+export const ecosystemAppleProvider = new OAuthProvider('apple.com');
+ecosystemAppleProvider.addScope('email');
+ecosystemAppleProvider.addScope('name');
 
 export enum OperationType {
   CREATE = 'create',
@@ -208,47 +223,94 @@ export const initAuth = (
   });
 };
 
-let lastGoogleAuthError: string | null = null;
+let lastSocialAuthError: string | null = null;
+let lastSocialProviderLabel = 'Google';
 
-export function getLastGoogleAuthErrorMessage(lang: 'ar' | 'en' = 'ar'): string | null {
-  if (!lastGoogleAuthError) return null;
-  const code = lastGoogleAuthError;
+export function formatFirebaseAuthError(error: unknown, lang: 'ar' | 'en' = 'ar', providerName = 'BASIT'): string {
+  const code =
+    typeof error === 'object' && error !== null && 'code' in error
+      ? String((error as { code?: unknown }).code || '')
+      : typeof error === 'string'
+        ? error
+        : '';
+
   if (code === 'POPUP_BLOCKED_IFRAME' || code === 'auth/popup-blocked') {
     return lang === 'ar'
-      ? 'تم حظر نافذة تسجيل دخول Google. يرجى السماح بالنوافذ المنبثقة أو فتح التطبيق في نافذة مستقلة.'
-      : 'Google sign-in popup was blocked. Please allow popups or open the app in a new tab.';
+      ? `تم حظر نافذة تسجيل الدخول عبر ${providerName}. يرجى السماح بالنوافذ المنبثقة أو فتح التطبيق في متصفح مباشر.`
+      : `${providerName} sign-in popup was blocked. Please allow popups or open in a full tab.`;
   }
   if (code === 'auth/unauthorized-domain') {
     const host = typeof window !== 'undefined' ? window.location.hostname : '';
     return lang === 'ar'
-      ? `النطاق الحالي (${host}) غير مضاف ضمن النطاقات المصرح بها في Firebase Auth.`
-      : `Domain (${host}) is not authorized in Firebase Authentication settings.`;
+      ? `النطاق (${host}) غير مضاف في Authorized domains داخل إعدادات Firebase Authentication.`
+      : `Domain (${host}) is not listed under Authorized domains in Firebase Authentication.`;
   }
   if (code === 'auth/operation-not-allowed') {
     return lang === 'ar'
-      ? 'مزود تسجيل الدخول عبر Google غير مفعّل في إعدادات Firebase Authentication.'
-      : 'Google Sign-In provider is disabled in Firebase Authentication settings.';
+      ? `طريقة الدخول عبر ${providerName} غير مفعّلة بعد في لوحة تحكم Firebase Authentication.`
+      : `${providerName} sign-in is not enabled yet in Firebase Authentication console.`;
+  }
+  if (code === 'auth/account-exists-with-different-credential') {
+    return lang === 'ar'
+      ? 'هذا البريد مسجل بالفعل بطريقة دخول أخرى (مثل Google أو كلمة مرور). سجّل الدخول بالطريقة الأصلية.'
+      : 'An account already exists with this email using another sign-in method.';
+  }
+  if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+    return lang === 'ar'
+      ? 'البريد الإلكتروني أو كلمة المرور غير صحيحة.'
+      : 'Invalid email or password.';
+  }
+  if (code === 'auth/invalid-email') {
+    return lang === 'ar'
+      ? 'صيغة البريد الإلكتروني غير صحيحة.'
+      : 'Please enter a valid email address.';
+  }
+  if (code === 'auth/email-already-in-use') {
+    return lang === 'ar'
+      ? 'هذا البريد الإلكتروني مسجل بالفعل. يمكنك تسجيل الدخول أو استعادة كلمة المرور.'
+      : 'This email is already registered. Please sign in or reset your password.';
+  }
+  if (code === 'auth/weak-password') {
+    return lang === 'ar'
+      ? 'كلمة المرور ضعيفة — يرجى استخدام 6 أحرف أو أرقام على الأقل.'
+      : 'Password should be at least 6 characters.';
+  }
+  if (code === 'auth/too-many-requests') {
+    return lang === 'ar'
+      ? 'تم تنفيذ محاولات كثيرة مؤخراً. يرجى الانتظار دقيقة ثم إعادة المحاولة.'
+      : 'Too many attempts. Please wait a moment and try again.';
   }
   if (code === 'auth/network-request-failed') {
     return lang === 'ar'
-      ? 'تعذر الاتصال بخوادم Google للمصادقة. تحقق من الاتصال بالإنترنت وأعد المحاولة.'
-      : 'Network error reaching Google Authentication. Check your connection and retry.';
+      ? 'تعذر الاتصال بخوادم المصادقة. تحقق من اتصال الإنترنت وأعد المحاولة.'
+      : 'Network error reaching Authentication servers. Check your connection and retry.';
   }
+  const rawMessage = error instanceof Error ? error.message : String(error || '');
   return lang === 'ar'
-    ? `تعذر إتمام تسجيل الدخول عبر Google (${code}).`
-    : `Google sign-in could not complete (${code}).`;
+    ? `تعذر إتمام تسجيل الدخول${code ? ` (${code})` : rawMessage ? `: ${rawMessage}` : ''}.`
+    : `Authentication failed${code ? ` (${code})` : rawMessage ? `: ${rawMessage}` : ''}.`;
 }
 
-export const ecosystemGoogleSignIn = async (): Promise<User | null> => {
+export function getLastGoogleAuthErrorMessage(lang: 'ar' | 'en' = 'ar'): string | null {
+  if (!lastSocialAuthError) return null;
+  return formatFirebaseAuthError(lastSocialAuthError, lang, lastSocialProviderLabel);
+}
+
+export function getLastSocialAuthErrorMessage(lang: 'ar' | 'en' = 'ar'): string | null {
+  return getLastGoogleAuthErrorMessage(lang);
+}
+
+async function signInWithOAuthProvider(provider: AuthProvider, providerLabel: string): Promise<User | null> {
   if (activeEcosystemSignInPromise) {
     return activeEcosystemSignInPromise;
   }
 
   activeEcosystemSignInPromise = (async () => {
-    lastGoogleAuthError = null;
+    lastSocialAuthError = null;
+    lastSocialProviderLabel = providerLabel;
     try {
       isSigningIn = true;
-      const result = await signInWithPopup(auth, ecosystemGoogleProvider, browserPopupRedirectResolver);
+      const result = await signInWithPopup(auth, provider, browserPopupRedirectResolver);
       cachedAccessToken = await result.user.getIdToken();
       return result.user;
     } catch (error) {
@@ -265,17 +327,17 @@ export const ecosystemGoogleSignIn = async (): Promise<User | null> => {
 
       if (code === 'auth/popup-blocked' && !isInIframe) {
         try {
-          await signInWithRedirect(auth, ecosystemGoogleProvider, browserPopupRedirectResolver);
+          await signInWithRedirect(auth, provider, browserPopupRedirectResolver);
           return null;
         } catch {
-          lastGoogleAuthError = 'auth/popup-blocked';
+          lastSocialAuthError = 'auth/popup-blocked';
           return null;
         }
       }
 
       if (msg.includes('Pending promise') || code === 'auth/network-request-failed') {
         try {
-          const retryResult = await signInWithPopup(auth, ecosystemGoogleProvider);
+          const retryResult = await signInWithPopup(auth, provider);
           cachedAccessToken = await retryResult.user.getIdToken();
           return retryResult.user;
         } catch (retryErr) {
@@ -283,14 +345,14 @@ export const ecosystemGoogleSignIn = async (): Promise<User | null> => {
             typeof retryErr === 'object' && retryErr !== null && 'code' in retryErr
               ? String((retryErr as { code?: unknown }).code || '')
               : '';
-          lastGoogleAuthError = retryCode || code || 'auth/network-request-failed';
+          lastSocialAuthError = retryCode || code || 'auth/network-request-failed';
         }
       } else {
-        lastGoogleAuthError =
-          code || (isInIframe ? 'POPUP_BLOCKED_IFRAME' : msg || 'google_signin_failed');
+        lastSocialAuthError =
+          code || (isInIframe ? 'POPUP_BLOCKED_IFRAME' : msg || `${providerLabel.toLowerCase()}_signin_failed`);
       }
 
-      console.warn('BASIT Google Sign-in handled gracefully:', error);
+      console.warn(`BASIT ${providerLabel} Sign-in handled gracefully:`, error);
       if (auth.currentUser) return auth.currentUser;
       return null;
     } finally {
@@ -300,7 +362,49 @@ export const ecosystemGoogleSignIn = async (): Promise<User | null> => {
   })();
 
   return activeEcosystemSignInPromise;
-};
+}
+
+export const ecosystemGoogleSignIn = async (): Promise<User | null> =>
+  signInWithOAuthProvider(ecosystemGoogleProvider, 'Google');
+
+export const ecosystemFacebookSignIn = async (): Promise<User | null> =>
+  signInWithOAuthProvider(ecosystemFacebookProvider, 'Facebook');
+
+export const ecosystemAppleSignIn = async (): Promise<User | null> =>
+  signInWithOAuthProvider(ecosystemAppleProvider, 'Apple');
+
+export async function firebaseEmailSignIn(email: string, password: string): Promise<User> {
+  isSigningIn = true;
+  try {
+    const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+    cachedAccessToken = await cred.user.getIdToken();
+    return cred.user;
+  } finally {
+    isSigningIn = false;
+  }
+}
+
+export async function firebaseEmailSignUp(
+  email: string,
+  password: string,
+  fullName?: string
+): Promise<User> {
+  isSigningIn = true;
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
+    if (fullName?.trim()) {
+      await updateProfile(cred.user, { displayName: fullName.trim() }).catch(() => {});
+    }
+    cachedAccessToken = await cred.user.getIdToken();
+    return cred.user;
+  } finally {
+    isSigningIn = false;
+  }
+}
+
+export async function firebaseSendPasswordReset(email: string): Promise<void> {
+  await sendPasswordResetEmail(auth, email.trim());
+}
 
 export const getAccessToken = async (): Promise<string | null> => {
   if (cachedAccessToken) return cachedAccessToken;

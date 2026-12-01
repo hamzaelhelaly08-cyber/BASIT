@@ -1,39 +1,17 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useState } from 'react';
+import type { User } from 'firebase/auth';
+import { Eye, EyeOff, KeyRound, LogOut, ShieldCheck, Ticket } from 'lucide-react';
+import type { LanguageCode } from '../data/phase1Data';
+import type { CanonicalRole } from '../types/rbac';
+import { BASIT_OFFICIAL_LOGO_PNG } from './BasitBrandMark';
 import {
-  ArrowLeft,
-  ArrowRight,
-  Building2,
-  CheckCircle2,
-  ChefHat,
-  Crown,
-  Eye,
-  EyeOff,
-  FileText,
-  KeyRound,
-  Languages,
-  Lock,
-  LogIn,
-  LogOut,
-  Mail,
-  Phone,
-  ShieldAlert,
-  ShieldCheck,
-  Ticket,
-  User as UserIcon,
-  UserPlus,
-  X,
-} from 'lucide-react';
-import { LanguageCode } from '../data/phase1Data';
-import { CANONICAL_ROLE_META, type CanonicalRole } from '../types/rbac';
-import { BasitBrandMark, BASIT_OFFICIAL_LOGO_PNG } from './BasitBrandMark';
-import {
-  MobileCoverWaves,
-  BottomRoyalWaveFooter,
-} from './MobileCoverFrame';
-import { getAccessToken } from '../lib/firebase';
+  firebaseEmailSignIn,
+  firebaseEmailSignUp,
+  firebaseSendPasswordReset,
+  formatFirebaseAuthError,
+} from '../lib/firebase';
+import { safeFetchJson } from '../lib/safeFetch';
 import type { BasetCardRecord } from '../services/basetBenefitsService';
-
-const STRICT_OWNER_EMAIL = 'hamzaelhelaly08@gmail.com';
 
 export interface OtpCustomerSession {
   email: string;
@@ -55,28 +33,6 @@ export interface OtpCustomerSession {
   ownerPinVerified?: boolean;
 }
 
-interface MailStatusResponse {
-  ok?: boolean;
-  brandAr?: string;
-  configured?: boolean;
-  hasGmailSmtp?: boolean;
-  resendOptional?: boolean;
-  activeDriver?: string;
-  messageAr?: string;
-  messageEn?: string;
-}
-
-interface OwnerSetupStatusResponse {
-  ok?: boolean;
-  configured?: boolean;
-  configuredAt?: string | null;
-  ownerEmailHint?: string;
-  requiresBootstrapSecret?: boolean;
-  sessionIsOwner?: boolean;
-  ownerPinVerified?: boolean;
-  code?: string;
-}
-
 interface Phase1LoginViewProps {
   lang: LanguageCode;
   onToggleLang?: () => void;
@@ -89,9 +45,12 @@ interface Phase1LoginViewProps {
   otpSession: OtpCustomerSession | null;
   isAuthGateMode?: boolean;
   onOtpVerified: (session: OtpCustomerSession) => void;
+  onFirebaseAuthSuccess?: (user: User) => void;
   onActivationCodeRedeemed?: (card: BasetCardRecord | null) => void;
   onClearOtpSession: () => void;
-  onGoogleSignIn: () => void;
+  onGoogleSignIn: () => Promise<void> | void;
+  onFacebookSignIn?: () => Promise<void> | void;
+  onAppleSignIn?: () => Promise<void> | void;
   onSignOutGoogle: () => void;
   onBackHome: () => void;
   onContinueAsGuest?: () => void;
@@ -100,12 +59,7 @@ interface Phase1LoginViewProps {
   onShowToast: (msg: string) => void;
 }
 
-type AuthTabMode =
-  | 'password_login'
-  | 'activation_code'
-  | 'otp_login'
-  | 'register'
-  | 'forgot_password';
+type AuthScreenMode = 'signin' | 'signup' | 'forgot' | 'code';
 
 function buildSessionFromServerUser(
   user: Record<string, unknown>,
@@ -119,8 +73,7 @@ function buildSessionFromServerUser(
     canApproveHabe: Boolean(user.canApproveHabe),
     fullName: String(user.fullName || 'عضو باسط'),
     verifiedAt: String(
-      user.verifiedAt ||
-        new Date().toLocaleTimeString(isRtl ? 'ar-EG' : 'en-US')
+      user.verifiedAt || new Date().toLocaleTimeString(isRtl ? 'ar-EG' : 'en-US')
     ),
     role: user.role as OtpCustomerSession['role'],
     canonicalRole: user.canonicalRole as CanonicalRole | undefined,
@@ -139,2359 +92,723 @@ function buildSessionFromServerUser(
   };
 }
 
+const GoogleIcon = () => (
+  <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      fill="#4285F4"
+      d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+    />
+    <path
+      fill="#34A853"
+      d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+    />
+    <path
+      fill="#FBBC05"
+      d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+    />
+    <path
+      fill="#EA4335"
+      d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+    />
+  </svg>
+);
+
+const FacebookIcon = () => (
+  <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="12" fill="#1877F2" />
+    <path
+      fill="#FFFFFF"
+      d="M15.36 15.32l.53-3.44h-3.3V9.65c0-.94.46-1.86 1.94-1.86h1.5V4.86s-1.36-.23-2.66-.23c-2.72 0-4.49 1.65-4.49 4.63v2.62H5.87v3.44h3.01v8.32a12.1 12.1 0 0 0 3.71 0v-8.32h2.77Z"
+    />
+  </svg>
+);
+
+const AppleIcon = () => (
+  <svg className="w-5 h-5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z" />
+  </svg>
+);
+
 export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
   lang,
-  onToggleLang,
   isGoogleAuthenticated,
   googleDisplayName,
   googleEmail,
   isOwnerAdmin = false,
-  canManageBasitOps = false,
-  canApproveHabePurchases = false,
   otpSession,
-  isAuthGateMode = false,
   onOtpVerified,
+  onFirebaseAuthSuccess,
   onActivationCodeRedeemed,
   onClearOtpSession,
   onGoogleSignIn,
+  onFacebookSignIn,
+  onAppleSignIn,
   onSignOutGoogle,
   onBackHome,
   onContinueAsGuest,
   onOpenAdminHub,
-  onOpenTenantWorkspace,
   onShowToast,
 }) => {
   const isRtl = lang === 'ar';
-  const BackIcon = isRtl ? ArrowRight : ArrowLeft;
+  const [mode, setMode] = useState<AuthScreenMode>('signin');
 
-  const [authTab, setAuthTab] = useState<AuthTabMode>('password_login');
-  const [gateModalOpen, setGateModalOpen] = useState<boolean>(false);
-
-  // Password Login State (Username, Email, or Phone + Password)
-  const [identifier, setIdentifier] = useState('');
-  const [password, setPassword] = useState('');
+  // Sign In form state (zero pre-filled owner emails or leaked hints)
+  const [emailInput, setEmailInput] = useState('');
+  const [passwordInput, setPasswordInput] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
-  // Activation Code Redemption State
+  // Sign Up form state
+  const [regName, setRegName] = useState('');
+  const [regEmail, setRegEmail] = useState('');
+  const [regPassword, setRegPassword] = useState('');
+  const [showRegPassword, setShowRegPassword] = useState(false);
+
+  // Forgot Password form state
+  const [resetEmail, setResetEmail] = useState('');
+
+  // Activation Code form state
   const [activationCode, setActivationCode] = useState('');
-  const [activationFullName, setActivationFullName] = useState('');
+  const [activationName, setActivationName] = useState('');
   const [activationPhone, setActivationPhone] = useState('');
 
-  // First-Run Executive Claim Flow
-  const [claimPanelOpen, setClaimPanelOpen] = useState(false);
-  const [claimIdentifier, setClaimIdentifier] = useState('');
-  const [claimFullNameHint, setClaimFullNameHint] = useState('');
-  const [claimPassword, setClaimPassword] = useState('');
-  const [claimConfirmPassword, setClaimConfirmPassword] = useState('');
-
-  // Authenticated Self-Service Change Password State
-  const [showChangePassword, setShowChangePassword] = useState(false);
-  const [currentPasswordInput, setCurrentPasswordInput] = useState('');
-  const [newPasswordInput, setNewPasswordInput] = useState('');
-  const [confirmNewPasswordInput, setConfirmNewPasswordInput] = useState('');
-  const [changePwBusy, setChangePwBusy] = useState(false);
-  const [changePwFeedback, setChangePwFeedback] = useState<{
-    kind: 'ok' | 'err';
-    text: string;
-  } | null>(null);
-
-  // Direct Owner Password Quick Setup (only visible when signed in as Owner)
-  const [ownerDirectPw, setOwnerDirectPw] = useState('');
-  const [ownerDirectPwConfirm, setOwnerDirectPwConfirm] = useState('');
-  const [ownerDirectPwBusy, setOwnerDirectPwBusy] = useState(false);
-  const [ownerDirectPwFeedback, setOwnerDirectPwFeedback] = useState<{
-    kind: 'ok' | 'err';
-    text: string;
-  } | null>(null);
-
-  // Registration State
-  const [regAccountKind, setRegAccountKind] = useState<
-    'customer' | 'client_company' | 'central_kitchen'
-  >('client_company');
-  const [regFullName, setRegFullName] = useState('');
-  const [regUsername, setRegUsername] = useState('');
-  const [regEmail, setRegEmail] = useState('');
-  const [regPhone, setRegPhone] = useState('');
-  const [regPassword, setRegPassword] = useState('');
-  const [regBusinessName, setRegBusinessName] = useState('');
-  const [regCommercialRef, setRegCommercialRef] = useState('');
-  const [regCity, setRegCity] = useState('');
-  const [regInviteToken, setRegInviteToken] = useState('');
-  const [showInviteInput, setShowInviteInput] = useState(false);
-
-  // Email OTP State
-  const [otpFullName, setOtpFullName] = useState(otpSession?.fullName || '');
-  const [otpEmail, setOtpEmail] = useState(otpSession?.email || '');
-  const [otpCode, setOtpCode] = useState('');
-  const [otpStep, setOtpStep] = useState<'request' | 'verify'>('request');
-
-  // Forgot Password Recovery State
-  const [resetEmail, setResetEmail] = useState('');
-  const [resetCode, setResetCode] = useState('');
-  const [resetNewPassword, setResetNewPassword] = useState('');
-  const [resetStep, setResetStep] = useState<'request' | 'confirm'>('request');
-
   const [busy, setBusy] = useState(false);
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [socialBusy, setSocialBusy] = useState<'google' | 'facebook' | 'apple' | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-  const [mailStatus, setMailStatus] = useState<MailStatusResponse | null>(null);
-  const [ownerStatus, setOwnerStatus] = useState<OwnerSetupStatusResponse | null>(null);
-  const [ownerPin, setOwnerPin] = useState('');
-  const [ownerCurrentPin, setOwnerCurrentPin] = useState('');
-  const [ownerBootstrapSecret, setOwnerBootstrapSecret] = useState('');
-  const [ownerBusy, setOwnerBusy] = useState(false);
-  const [ownerFeedback, setOwnerFeedback] = useState<{
-    kind: 'ok' | 'err';
-    text: string;
-  } | null>(null);
+  const isAuthenticated = Boolean(isGoogleAuthenticated || otpSession);
+  const activeDisplayName =
+    otpSession?.fullName || googleDisplayName || (isRtl ? 'عضو باسط' : 'BASIT Member');
+  const activeEmail = otpSession?.email || googleEmail || '';
 
-  const resetMessages = () => {
+  const switchMode = (nextMode: AuthScreenMode) => {
     setErrorMessage(null);
-    setStatusMessage(null);
+    setSuccessMessage(null);
+    setMode(nextMode);
   };
 
-  const refreshStatuses = useCallback(async () => {
-    try {
-      const [mailRes, ownerRes] = await Promise.all([
-        fetch('/api/auth/mail-status', { credentials: 'include' }),
-        fetch('/api/owner/setup-status', { credentials: 'include' }),
-      ]);
-      if (mailRes.ok) {
-        setMailStatus((await mailRes.json()) as MailStatusResponse);
-      }
-      if (ownerRes.ok || ownerRes.status === 403) {
-        setOwnerStatus((await ownerRes.json()) as OwnerSetupStatusResponse);
-      }
-    } catch {
-      // ignore transient status probe errors
-    }
-  }, []);
-
-  useEffect(() => {
-    void refreshStatuses();
-  }, [refreshStatuses, otpSession, isGoogleAuthenticated]);
-
-  const openGateModal = (tab: AuthTabMode) => {
-    resetMessages();
-    setAuthTab(tab);
-    if (tab === 'register') {
-      setRegAccountKind('client_company');
-    }
-    setGateModalOpen(true);
-  };
-
-  const handlePasswordLogin = async (e: React.FormEvent) => {
+  const handleSignInSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    resetMessages();
+    setErrorMessage(null);
+    setSuccessMessage(null);
+
+    const identifier = emailInput.trim();
+    if (!identifier || !passwordInput) {
+      setErrorMessage(
+        isRtl
+          ? 'يرجى إدخال البريد الإلكتروني وكلمة المرور.'
+          : 'Please enter your email and password.'
+      );
+      return;
+    }
+
     setBusy(true);
     try {
-      const res = await fetch('/api/auth/login-password', {
+      // 1) Standard email login via Firebase Auth directly (works on both Vercel & Express)
+      if (identifier.includes('@')) {
+        try {
+          const user = await firebaseEmailSignIn(identifier, passwordInput);
+          setPasswordInput('');
+          onFirebaseAuthSuccess?.(user);
+          return;
+        } catch (firebaseErr) {
+          // Optional server fallback only if Node API exists and returns JSON (e.g., server-only accounts)
+          const serverRes = await safeFetchJson<{
+            ok?: boolean;
+            user?: Record<string, unknown>;
+            messageAr?: string;
+          }>('/api/auth/login-password', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ identifier, password: passwordInput }),
+          });
+          if (serverRes.ok && serverRes.data?.ok && serverRes.data.user) {
+            setPasswordInput('');
+            onOtpVerified(buildSessionFromServerUser(serverRes.data.user, isRtl));
+            return;
+          }
+          if (serverRes.isJson && serverRes.data?.messageAr) {
+            setErrorMessage(serverRes.data.messageAr);
+          } else {
+            setErrorMessage(formatFirebaseAuthError(firebaseErr, lang));
+          }
+          return;
+        }
+      }
+
+      // 2) Username/phone fallback if running with Express backend
+      const res = await safeFetchJson<{
+        ok?: boolean;
+        user?: Record<string, unknown>;
+        messageAr?: string;
+      }>('/api/auth/login-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
-        body: JSON.stringify({
-          identifier: identifier.trim(),
-          password,
-        }),
+        body: JSON.stringify({ identifier, password: passwordInput }),
       });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        code?: string;
-        canClaimPassword?: boolean;
-        identifierHint?: string;
-        fullName?: string;
-        user?: Record<string, unknown>;
-        messageAr?: string;
-        messageEn?: string;
-      };
 
-      if (!res.ok || !data.ok || !data.user) {
-        if (data.code === 'PASSWORD_SETUP_REQUIRED' && data.canClaimPassword) {
-          setClaimPanelOpen(true);
-          setClaimIdentifier(data.identifierHint || identifier.trim());
-          setClaimFullNameHint(data.fullName || '');
-        }
-        setErrorMessage(
-          (isRtl ? data.messageAr : data.messageEn) ||
-            (isRtl
-              ? 'بيانات الدخول غير صحيحة. تأكد من البريد أو اسم المستخدم وكلمة المرور.'
-              : 'Invalid credentials.')
-        );
+      if (res.ok && res.data?.ok && res.data.user) {
+        setPasswordInput('');
+        onOtpVerified(buildSessionFromServerUser(res.data.user, isRtl));
         return;
       }
 
-      const sessionObj = buildSessionFromServerUser(data.user, isRtl);
-      const isOwner =
-        sessionObj.role === 'owner' ||
-        sessionObj.canonicalRole === 'super_admin' ||
-        sessionObj.email.toLowerCase() === STRICT_OWNER_EMAIL;
-
-      setGateModalOpen(false);
-      setPassword('');
-      onOtpVerified(sessionObj);
-      window.dispatchEvent(new CustomEvent('basit:session-updated'));
-      onShowToast(
-        (isRtl ? data.messageAr : data.messageEn) ||
-          (isRtl
-            ? 'تم تسجيل الدخول بنجاح وتفعيل صلاحيات حسابك.'
-            : 'Signed in securely — permissions activated.')
-      );
-      if (isOwner) {
-        onOpenAdminHub();
+      if (res.isJson && res.data?.messageAr) {
+        setErrorMessage(res.data.messageAr);
       } else {
-        onBackHome();
+        setErrorMessage(
+          isRtl
+            ? 'يرجى إدخال البريد الإلكتروني الصحيح للدخول.'
+            : 'Please enter a valid email address to sign in.'
+        );
       }
-    } catch (err) {
-      setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : isRtl
-            ? 'تعذر الاتصال بالخادم.'
-            : 'Network error during login.'
-      );
     } finally {
       setBusy(false);
     }
   };
 
-  const handleActivateCodeSubmit = async (e: React.FormEvent) => {
+  const handleSignUpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    resetMessages();
-    const cleanCode = activationCode.trim().toUpperCase();
-    if (cleanCode.length < 4) {
+    setErrorMessage(null);
+    setSuccessMessage(null);
+
+    if (!regName.trim() || !regEmail.trim().includes('@') || regPassword.length < 6) {
       setErrorMessage(
-        isRtl ? 'يرجى إدخال رمز التفعيل الصحيح.' : 'Please enter a valid activation code.'
+        isRtl
+          ? 'يرجى إدخال الاسم، بريد إلكتروني صحيح، وكلمة مرور من 6 أحرف على الأقل.'
+          : 'Please enter your name, a valid email, and a password of at least 6 characters.'
       );
       return;
     }
+
     setBusy(true);
     try {
-      const res = await fetch('/api/auth/activate-code', {
+      const user = await firebaseEmailSignUp(regEmail.trim(), regPassword, regName.trim());
+
+      // Silent optional sync with Express backend when running in full-stack mode
+      void safeFetchJson('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify({
-          code: cleanCode,
-          fullName: activationFullName.trim(),
-          phone: activationPhone.trim(),
+          fullName: regName.trim(),
+          email: regEmail.trim(),
+          password: regPassword,
+          accountKind: 'customer',
         }),
       });
-      const data = (await res.json()) as {
+
+      setRegPassword('');
+      onFirebaseAuthSuccess?.(user);
+    } catch (err) {
+      setErrorMessage(formatFirebaseAuthError(err, lang));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleForgotSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage(null);
+    setSuccessMessage(null);
+
+    if (!resetEmail.trim().includes('@')) {
+      setErrorMessage(
+        isRtl ? 'يرجى إدخال البريد الإلكتروني المسجل.' : 'Please enter your registered email.'
+      );
+      return;
+    }
+
+    setBusy(true);
+    try {
+      await firebaseSendPasswordReset(resetEmail.trim());
+      setSuccessMessage(
+        isRtl
+          ? 'تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني بنجاح.'
+          : 'Password reset link sent to your email.'
+      );
+    } catch (err) {
+      setErrorMessage(formatFirebaseAuthError(err, lang));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleActivationCodeSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage(null);
+    setSuccessMessage(null);
+
+    if (!activationCode.trim()) {
+      setErrorMessage(isRtl ? 'يرجى إدخال رمز التفعيل.' : 'Please enter your activation code.');
+      return;
+    }
+
+    setBusy(true);
+    try {
+      const res = await safeFetchJson<{
         ok?: boolean;
         user?: Record<string, unknown>;
         card?: BasetCardRecord | null;
         messageAr?: string;
-        messageEn?: string;
-      };
+      }>('/api/auth/activate-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          code: activationCode.trim().toUpperCase(),
+          fullName: activationName.trim(),
+          phone: activationPhone.trim(),
+        }),
+      });
 
-      if (!res.ok || !data.ok || !data.user) {
-        setErrorMessage(
-          (isRtl ? data.messageAr : data.messageEn) ||
-            (isRtl ? 'رمز التفعيل غير صالح.' : 'Invalid activation code.')
-        );
+      if (res.ok && res.data?.ok && res.data.user) {
+        onActivationCodeRedeemed?.(res.data.card || null);
+        onOtpVerified(buildSessionFromServerUser(res.data.user, isRtl));
         return;
       }
 
-      const sessionObj = buildSessionFromServerUser(data.user, isRtl);
-      setGateModalOpen(false);
-      setActivationCode('');
-      onOtpVerified(sessionObj);
-      onActivationCodeRedeemed?.(data.card || null);
-      window.dispatchEvent(new CustomEvent('basit:session-updated'));
-      onShowToast(
-        (isRtl ? data.messageAr : data.messageEn) ||
-          (isRtl
-            ? 'تم تفعيل حسابك وكارت باسط بنجاح!'
-            : 'Account & BASIT Card activated!')
-      );
-      onBackHome();
-    } catch (err) {
       setErrorMessage(
-        err instanceof Error
-          ? err.message
+        res.isJson && res.data?.messageAr
+          ? res.data.messageAr
           : isRtl
-            ? 'تعذر تفعيل الرمز الآن.'
-            : 'Failed to activate code.'
+            ? 'تعذر التحقق من رمز التفعيل حالياً. يمكنك الدخول عبر Google أو البريد الإلكتروني.'
+            : 'Activation code validation requires live server connectivity. You can sign in with Google or Email.'
       );
     } finally {
       setBusy(false);
     }
   };
 
-  const handleClaimExecutivePassword = async (e: React.FormEvent) => {
-    e.preventDefault();
-    resetMessages();
-    if (claimPassword !== claimConfirmPassword) {
-      setErrorMessage(
-        isRtl
-          ? 'كلمة المرور وتأكيدها غير متطابقين.'
-          : 'Password confirmation does not match.'
-      );
-      return;
-    }
-    setBusy(true);
+  const handleSocialClick = async (provider: 'google' | 'facebook' | 'apple') => {
+    setErrorMessage(null);
+    setSuccessMessage(null);
+    setSocialBusy(provider);
     try {
-      const res = await fetch('/api/auth/claim-executive-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({
-          identifier: claimIdentifier.trim(),
-          newPassword: claimPassword,
-        }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        user?: Record<string, unknown>;
-        messageAr?: string;
-        messageEn?: string;
-      };
-      if (!res.ok || !data.ok || !data.user) {
-        setErrorMessage(
-          (isRtl ? data.messageAr : data.messageEn) ||
-            (isRtl ? 'تعذر تعيين كلمة المرور.' : 'Activation failed.')
-        );
-        return;
+      if (provider === 'google') {
+        await onGoogleSignIn();
+      } else if (provider === 'facebook') {
+        await onFacebookSignIn?.();
+      } else if (provider === 'apple') {
+        await onAppleSignIn?.();
       }
-
-      const sessionObj = buildSessionFromServerUser(data.user, isRtl);
-      setClaimPassword('');
-      setClaimConfirmPassword('');
-      setClaimPanelOpen(false);
-      setGateModalOpen(false);
-      onOtpVerified(sessionObj);
-      window.dispatchEvent(new CustomEvent('basit:session-updated'));
-      onShowToast(
-        (isRtl ? data.messageAr : data.messageEn) ||
-          (isRtl ? 'تم تفعيل حسابك وتسجيل الدخول بنجاح.' : 'Account activated.')
-      );
-      if (
-        sessionObj.role === 'owner' ||
-        sessionObj.canonicalRole === 'super_admin' ||
-        sessionObj.email.toLowerCase() === STRICT_OWNER_EMAIL
-      ) {
-        onOpenAdminHub();
-      } else {
-        onBackHome();
-      }
-    } catch (err) {
-      setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : isRtl
-            ? 'تعذر تفعيل كلمة المرور.'
-            : 'Activation failed.'
-      );
     } finally {
-      setBusy(false);
+      setSocialBusy(null);
     }
   };
 
-  const handleOwnerSetDirectPassword = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setOwnerDirectPwFeedback(null);
-    if (ownerDirectPw !== ownerDirectPwConfirm) {
-      setOwnerDirectPwFeedback({
-        kind: 'err',
-        text: isRtl
-          ? 'كلمة المرور وتأكيدها غير متطابقين.'
-          : 'Passwords do not match.',
-      });
-      return;
-    }
-    setOwnerDirectPwBusy(true);
-    try {
-      const idToken = await getAccessToken().catch(() => null);
-      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-      if (idToken) headers.Authorization = `Bearer ${idToken}`;
-      const res = await fetch('/api/auth/owner-set-direct-password', {
-        method: 'POST',
-        headers,
-        credentials: 'include',
-        body: JSON.stringify({ newPassword: ownerDirectPw }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        messageAr?: string;
-        messageEn?: string;
-      };
-      if (!res.ok || !data.ok) {
-        setOwnerDirectPwFeedback({
-          kind: 'err',
-          text:
-            (isRtl ? data.messageAr : data.messageEn) ||
-            (isRtl ? 'تعذر حفظ كلمة المرور.' : 'Failed to save password.'),
-        });
-        return;
-      }
-      setOwnerDirectPw('');
-      setOwnerDirectPwConfirm('');
-      setOwnerDirectPwFeedback({
-        kind: 'ok',
-        text:
-          (isRtl ? data.messageAr : data.messageEn) ||
-          (isRtl
-            ? 'تم حفظ كلمة مرور الدخول المباشر للمالك بنجاح.'
-            : 'Owner direct password saved.'),
-      });
-      onShowToast(
-        isRtl
-          ? 'تم ضبط كلمة مرور الدخول المباشر للمالك.'
-          : 'Owner direct password updated.'
-      );
-    } catch {
-      setOwnerDirectPwFeedback({
-        kind: 'err',
-        text: isRtl ? 'تعذر الاتصال بالخادم.' : 'Network error.',
-      });
-    } finally {
-      setOwnerDirectPwBusy(false);
-    }
-  };
-
-  const handleSelfChangePassword = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setChangePwFeedback(null);
-    if (newPasswordInput !== confirmNewPasswordInput) {
-      setChangePwFeedback({
-        kind: 'err',
-        text: isRtl
-          ? 'كلمة المرور الجديدة وتأكيدها غير متطابقين.'
-          : 'New passwords do not match.',
-      });
-      return;
-    }
-    setChangePwBusy(true);
-    try {
-      const res = await fetch('/api/auth/change-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({
-          currentPassword: currentPasswordInput,
-          newPassword: newPasswordInput,
-        }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        messageAr?: string;
-        messageEn?: string;
-      };
-      if (!res.ok || !data.ok) {
-        setChangePwFeedback({
-          kind: 'err',
-          text:
-            (isRtl ? data.messageAr : data.messageEn) ||
-            (isRtl ? 'تعذر تحديث كلمة المرور.' : 'Failed to update password.'),
-        });
-        return;
-      }
-      setCurrentPasswordInput('');
-      setNewPasswordInput('');
-      setConfirmNewPasswordInput('');
-      setChangePwFeedback({
-        kind: 'ok',
-        text:
-          (isRtl ? data.messageAr : data.messageEn) ||
-          (isRtl ? 'تم تغيير كلمة المرور بنجاح.' : 'Password updated.'),
-      });
-    } catch {
-      setChangePwFeedback({
-        kind: 'err',
-        text: isRtl ? 'تعذر الاتصال بالخادم.' : 'Network error.',
-      });
-    } finally {
-      setChangePwBusy(false);
-    }
-  };
-
-  const handleRegisterAccount = async (e: React.FormEvent) => {
-    e.preventDefault();
-    resetMessages();
-    setBusy(true);
-    try {
-      const res = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({
-          fullName: regFullName.trim(),
-          username: regUsername.trim(),
-          email: regEmail.trim().toLowerCase(),
-          phone: regPhone.trim(),
-          password: regPassword,
-          accountKind: regAccountKind,
-          businessName: regBusinessName.trim(),
-          commercialRegRef: regCommercialRef.trim(),
-          city: regCity.trim() || 'Cairo',
-          inviteToken: showInviteInput ? regInviteToken.trim() : '',
-        }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        pendingApproval?: boolean;
-        user?: Record<string, unknown>;
-        messageAr?: string;
-        messageEn?: string;
-      };
-      if (!res.ok || !data.ok) {
-        setErrorMessage(
-          (isRtl ? data.messageAr : data.messageEn) ||
-            (isRtl ? 'تعذر إتمام التسجيل.' : 'Registration failed.')
-        );
-        return;
-      }
-
-      if (data.pendingApproval || !data.user) {
-        setStatusMessage(
-          (isRtl ? data.messageAr : data.messageEn) ||
-            (isRtl
-              ? 'تم إرسال طلب تسجيل الكيان وهو قيد المراجعة الإدارية.'
-              : 'Registration submitted for review.')
-        );
-        return;
-      }
-
-      const sessionObj = buildSessionFromServerUser(data.user, isRtl);
-      setGateModalOpen(false);
-      onOtpVerified(sessionObj);
-      window.dispatchEvent(new CustomEvent('basit:session-updated'));
-      onShowToast(
-        (isRtl ? data.messageAr : data.messageEn) ||
-          (isRtl ? 'تم إنشاء الحساب وتفعيله بنجاح.' : 'Account created.')
-      );
-      onBackHome();
-    } catch (err) {
-      setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : isRtl
-            ? 'تعذر إنشاء الحساب.'
-            : 'Registration failed.'
-      );
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleRequestOtp = async (e: React.FormEvent) => {
-    e.preventDefault();
-    resetMessages();
-    setBusy(true);
-    try {
-      const res = await fetch('/api/auth/send-otp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({
-          email: otpEmail.trim().toLowerCase(),
-          fullName: otpFullName.trim(),
-        }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        messageAr?: string;
-        messageEn?: string;
-      };
-      if (!res.ok || !data.ok) {
-        setErrorMessage(
-          (isRtl ? data.messageAr : data.messageEn) ||
-            (isRtl ? 'تعذر إرسال رمز التحقق.' : 'Failed to send OTP.')
-        );
-        return;
-      }
-      setOtpStep('verify');
-      setStatusMessage(
-        (isRtl ? data.messageAr : data.messageEn) ||
-          (isRtl ? 'تم إرسال رمز التحقق إلى بريدك.' : 'Verification code sent.')
-      );
-    } catch {
-      setErrorMessage(isRtl ? 'تعذر الاتصال بالخادم.' : 'Network error.');
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleVerifyOtp = async (e: React.FormEvent) => {
-    e.preventDefault();
-    resetMessages();
-    setBusy(true);
-    try {
-      const res = await fetch('/api/auth/verify-otp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({
-          email: otpEmail.trim().toLowerCase(),
-          code: otpCode.trim(),
-        }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        user?: Record<string, unknown>;
-        messageAr?: string;
-        messageEn?: string;
-      };
-      if (!res.ok || !data.ok || !data.user) {
-        setErrorMessage(
-          (isRtl ? data.messageAr : data.messageEn) ||
-            (isRtl ? 'رمز التحقق غير صحيح.' : 'Invalid OTP.')
-        );
-        return;
-      }
-      const sessionObj = buildSessionFromServerUser(data.user, isRtl);
-      setGateModalOpen(false);
-      onOtpVerified(sessionObj);
-      window.dispatchEvent(new CustomEvent('basit:session-updated'));
-      onShowToast(
-        (isRtl ? data.messageAr : data.messageEn) ||
-          (isRtl ? 'تم التحقق والدخول بنجاح.' : 'Verified and signed in.')
-      );
-      if (
-        sessionObj.role === 'owner' ||
-        sessionObj.canonicalRole === 'super_admin' ||
-        sessionObj.email.toLowerCase() === STRICT_OWNER_EMAIL
-      ) {
-        onOpenAdminHub();
-      } else {
-        onBackHome();
-      }
-    } catch {
-      setErrorMessage(isRtl ? 'تعذر التحقق من الرمز.' : 'Verification error.');
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleForgotRequest = async (e: React.FormEvent) => {
-    e.preventDefault();
-    resetMessages();
-    setBusy(true);
-    try {
-      const res = await fetch('/api/auth/forgot-password/request', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ email: resetEmail.trim().toLowerCase() }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        messageAr?: string;
-        messageEn?: string;
-      };
-      if (!res.ok || !data.ok) {
-        setErrorMessage(
-          (isRtl ? data.messageAr : data.messageEn) ||
-            (isRtl ? 'تعذر إرسال رمز الاستعادة.' : 'Failed to request reset.')
-        );
-        return;
-      }
-      setResetStep('confirm');
-      setStatusMessage(
-        (isRtl ? data.messageAr : data.messageEn) ||
-          (isRtl ? 'تم إرسال رمز استعادة كلمة المرور.' : 'Recovery OTP sent.')
-      );
-    } catch {
-      setErrorMessage(isRtl ? 'تعذر الاتصال بالخادم.' : 'Network error.');
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleForgotConfirm = async (e: React.FormEvent) => {
-    e.preventDefault();
-    resetMessages();
-    setBusy(true);
-    try {
-      const res = await fetch('/api/auth/forgot-password/reset', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({
-          email: resetEmail.trim().toLowerCase(),
-          code: resetCode.trim(),
-          newPassword: resetNewPassword,
-        }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        messageAr?: string;
-        messageEn?: string;
-      };
-      if (!res.ok || !data.ok) {
-        setErrorMessage(
-          (isRtl ? data.messageAr : data.messageEn) ||
-            (isRtl ? 'تعذر تحديث كلمة المرور.' : 'Reset failed.')
-        );
-        return;
-      }
-      setResetStep('request');
-      setResetCode('');
-      setResetNewPassword('');
-      setAuthTab('password_login');
-      setStatusMessage(
-        (isRtl ? data.messageAr : data.messageEn) ||
-          (isRtl ? 'تم تحديث كلمة المرور بنجاح.' : 'Password reset complete.')
-      );
-    } catch {
-      setErrorMessage(isRtl ? 'تعذر الاتصال بالخادم.' : 'Network error.');
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleOwnerSetupSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setOwnerFeedback(null);
-    setOwnerBusy(true);
-    try {
-      const idToken = await getAccessToken().catch(() => null);
-      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-      if (idToken) headers.Authorization = `Bearer ${idToken}`;
-      const res = await fetch('/api/owner/setup', {
-        method: 'POST',
-        headers,
-        credentials: 'include',
-        body: JSON.stringify({
-          pin: ownerPin,
-          currentPin: ownerCurrentPin || undefined,
-          bootstrapSecret: ownerBootstrapSecret || undefined,
-        }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        messageAr?: string;
-        messageEn?: string;
-      };
-      if (!res.ok || !data.ok) {
-        setOwnerFeedback({
-          kind: 'err',
-          text:
-            (isRtl ? data.messageAr : data.messageEn) ||
-            (isRtl ? 'تعذر حفظ رمز تأمين المالك.' : 'Failed to configure PIN.'),
-        });
-        return;
-      }
-      setOwnerPin('');
-      setOwnerCurrentPin('');
-      setOwnerBootstrapSecret('');
-      setOwnerFeedback({
-        kind: 'ok',
-        text:
-          (isRtl ? data.messageAr : data.messageEn) ||
-          (isRtl ? 'تم تفعيل رمز تأمين المالك بنجاح.' : 'Owner security updated.'),
-      });
-      await refreshStatuses();
-    } catch {
-      setOwnerFeedback({
-        kind: 'err',
-        text: isRtl ? 'تعذر الاتصال بالخادم.' : 'Network error.',
-      });
-    } finally {
-      setOwnerBusy(false);
-    }
-  };
-
-  const handleOwnerVerifySubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setOwnerFeedback(null);
-    setOwnerBusy(true);
-    try {
-      const idToken = await getAccessToken().catch(() => null);
-      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-      if (idToken) headers.Authorization = `Bearer ${idToken}`;
-      const res = await fetch('/api/owner/verify-pin', {
-        method: 'POST',
-        headers,
-        credentials: 'include',
-        body: JSON.stringify({ pin: ownerPin }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        messageAr?: string;
-        messageEn?: string;
-      };
-      if (!res.ok || !data.ok) {
-        setOwnerFeedback({
-          kind: 'err',
-          text:
-            (isRtl ? data.messageAr : data.messageEn) ||
-            (isRtl ? 'رمز التأمين غير صحيح.' : 'Invalid security passphrase.'),
-        });
-        return;
-      }
-      setOwnerPin('');
-      setOwnerFeedback({
-        kind: 'ok',
-        text:
-          (isRtl ? data.messageAr : data.messageEn) ||
-          (isRtl ? 'تم توثيق جلسة المالك بالرمز المستقل.' : 'Owner session verified.'),
-      });
-      await refreshStatuses();
-    } catch {
-      setOwnerFeedback({
-        kind: 'err',
-        text: isRtl ? 'تعذر الاتصال بالخادم.' : 'Network error.',
-      });
-    } finally {
-      setOwnerBusy(false);
-    }
-  };
-
-  const showOwnerCard =
-    ownerStatus &&
-    ownerStatus.code !== 'FINANCE_ROLE_ISOLATED' &&
-    (isOwnerAdmin || ownerStatus.sessionIsOwner);
-
-  const activeCanonicalRole = otpSession?.canonicalRole;
-  const activeRoleLabel = activeCanonicalRole
-    ? isRtl
-      ? CANONICAL_ROLE_META[activeCanonicalRole].labelAr
-      : CANONICAL_ROLE_META[activeCanonicalRole].labelEn
-    : undefined;
-
-  const renderAuthFormsBody = () => (
-    <div className="space-y-4">
-      {/* Structured 2x2 Mode Grid — includes dedicated Activation Code icon tab */}
-      <div className="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#FF4D8D]/15">
-        <button
-          type="button"
-          id="basit-tab-password-login"
-          onClick={() => {
-            setAuthTab('password_login');
-            resetMessages();
-          }}
-          className={`min-h-[46px] px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-            authTab === 'password_login'
-              ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white shadow-sm'
-              : 'text-[#6E6E77] dark:text-[#F9F9FB]/85 hover:text-[#FF4D8D]'
-          }`}
-        >
-          <Lock
-            className={`w-3.5 h-3.5 shrink-0 ${
-              authTab === 'password_login' ? 'text-[#FF4D8D]' : 'text-[#FF4D8D] dark:text-[#FF4D8D]'
-            }`}
-          />
-          <span>{isRtl ? 'دخول بكلمة المرور' : 'Password'}</span>
-        </button>
-
-        <button
-          type="button"
-          id="basit-tab-activation-code"
-          onClick={() => {
-            setAuthTab('activation_code');
-            resetMessages();
-          }}
-          className={`min-h-[46px] px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-            authTab === 'activation_code'
-              ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white shadow-sm border border-[#FFB3CE]'
-              : 'text-[#6E6E77] dark:text-[#F9F9FB]/85 hover:text-[#FF4D8D]'
-          }`}
-        >
-          <Ticket
-            className={`w-4 h-4 shrink-0 ${
-              authTab === 'activation_code' ? 'text-[#1F1F24]' : 'text-[#FF4D8D]'
-            }`}
-          />
-          <span>{isRtl ? 'رمز التفعيل' : 'Activation Code'}</span>
-        </button>
-
-        <button
-          type="button"
-          id="basit-tab-otp-login"
-          onClick={() => {
-            setAuthTab('otp_login');
-            resetMessages();
-          }}
-          className={`min-h-[46px] px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-            authTab === 'otp_login'
-              ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white shadow-sm'
-              : 'text-[#6E6E77] dark:text-[#F9F9FB]/85 hover:text-[#FF4D8D]'
-          }`}
-        >
-          <Mail
-            className={`w-3.5 h-3.5 shrink-0 ${
-              authTab === 'otp_login' ? 'text-[#FF4D8D]' : 'text-[#FF4D8D] dark:text-[#FF4D8D]'
-            }`}
-          />
-          <span>{isRtl ? 'رمز البريد (OTP)' : 'Email OTP'}</span>
-        </button>
-
-        <button
-          type="button"
-          id="basit-tab-register"
-          onClick={() => {
-            setAuthTab('register');
-            resetMessages();
-          }}
-          className={`min-h-[46px] px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-            authTab === 'register'
-              ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white shadow-sm'
-              : 'text-[#6E6E77] dark:text-[#F9F9FB]/85 hover:text-[#FF4D8D]'
-          }`}
-        >
-          <UserPlus
-            className={`w-3.5 h-3.5 shrink-0 ${
-              authTab === 'register' ? 'text-[#FF4D8D]' : 'text-[#FF4D8D] dark:text-[#FF4D8D]'
-            }`}
-          />
-          <span>{isRtl ? 'تسجيل حساب جديد' : 'Register'}</span>
-        </button>
-      </div>
-
-      {/* Status & Error Feedback Banners */}
-      {statusMessage && (
-        <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700 text-xs font-bold text-emerald-900 dark:text-emerald-200 text-center">
-          {statusMessage}
-        </div>
-      )}
-      {errorMessage && (
-        <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs font-bold text-rose-700 dark:text-rose-200 text-center">
-          {errorMessage}
-        </div>
-      )}
-
-      {/* TAB 1: USERNAME, EMAIL OR PHONE + PASSWORD LOGIN (Including Owner Hamza Direct Login) */}
-      {authTab === 'password_login' && (
-        <div className="space-y-4">
-          {/* Quick identifier fill for Owner Hamza (no hardcoded password) */}
-          <div className="p-3 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] flex items-center justify-between gap-2">
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-xs font-black text-[#1F1F24] dark:text-[#FF4D8D]">
-                <Crown className="w-3.5 h-3.5 text-[#FF4D8D] shrink-0" />
-                <span>{isRtl ? 'دخول المالك المباشر (حمزة)' : 'Direct Owner Sign-In (Hamza)'}</span>
-              </div>
-              <div className="text-[10.5px] font-mono text-[#FF4D8D] dark:text-[#F9F9FB]/75 truncate" dir="ltr">
-                {STRICT_OWNER_EMAIL} / hamza
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => setIdentifier(STRICT_OWNER_EMAIL)}
-              className="min-h-[44px] px-3 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-[11px] font-black shrink-0 cursor-pointer"
-            >
-              {isRtl ? 'تعبئة البريد' : 'Fill Email'}
-            </button>
-          </div>
-
-          <form onSubmit={handlePasswordLogin} className="space-y-3.5">
-            <div className="space-y-1.5">
-              <label className="text-xs font-black text-[#1F1F24] dark:text-white block">
-                {isRtl ? 'البريد الإلكتروني أو اسم المستخدم أو الهاتف' : 'Email, Username, or Phone'}
-              </label>
-              <div className="relative" dir="ltr">
-                <Mail className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D] absolute top-1/2 -translate-y-1/2 left-4 pointer-events-none" />
-                <input
-                  type="text"
-                  required
-                  dir="ltr"
-                  value={identifier}
-                  onChange={(e) => setIdentifier(e.target.value)}
-                  placeholder="hamzaelhelaly08@gmail.com / hamza / +2010..."
-                  className="w-full min-h-[48px] pl-11 pr-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-xs sm:text-sm font-mono font-bold text-[#1F1F24] dark:text-white focus:border-[#FF4D8D] focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <label className="text-xs font-black text-[#1F1F24] dark:text-white">
-                  {isRtl ? 'كلمة المرور' : 'Password'}
-                </label>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAuthTab('forgot_password');
-                    resetMessages();
-                  }}
-                  className="min-h-[44px] px-2 inline-flex items-center text-[11px] font-black text-[#FF4D8D] dark:text-[#FF4D8D] hover:underline cursor-pointer"
-                >
-                  {isRtl ? 'نسيت كلمة المرور؟' : 'Forgot password?'}
-                </button>
-              </div>
-              <div className="relative" dir="ltr">
-                <Lock className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D] absolute top-1/2 -translate-y-1/2 left-4 pointer-events-none" />
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  required
-                  dir="ltr"
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full min-h-[48px] pl-11 pr-12 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-sm font-mono font-bold text-[#1F1F24] dark:text-white focus:border-[#FF4D8D] focus:outline-none"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute top-1/2 -translate-y-1/2 right-1 min-w-[44px] min-h-[44px] flex items-center justify-center text-[#FF4D8D] dark:text-[#FF4D8D] cursor-pointer"
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={busy}
-              className="w-full min-h-[50px] py-3 px-5 rounded-full basit-glass-btn-primary text-sm font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
-            >
-              <LogIn className="w-4 h-4 text-[#FF4D8D]" />
-              <span>
-                {busy
-                  ? isRtl
-                    ? 'جاري التحقق...'
-                    : 'Signing in...'
-                  : isRtl
-                    ? 'تسجيل الدخول المباشر'
-                    : 'Sign In Directly'}
-              </span>
-            </button>
-          </form>
-
-          <div className="text-center">
-            <button
-              type="button"
-              onClick={() => {
-                setClaimPanelOpen((v) => !v);
-                if (identifier.trim() && !claimIdentifier) {
-                  setClaimIdentifier(identifier.trim());
-                }
-              }}
-              className="min-h-[44px] px-3 inline-flex items-center justify-center text-[11px] font-black text-[#FF4D8D] dark:text-[#FF4D8D] hover:underline cursor-pointer"
-            >
-              {claimPanelOpen
-                ? isRtl
-                  ? 'إغلاق نموذج التفعيل الأولي'
-                  : 'Hide first-run setup'
-                : isRtl
-                  ? 'حساب تنفيذي / إداري لأول مرة؟ فعّل كلمة مرورك المستقلة'
-                  : 'First-run executive account? Activate password'}
-            </button>
-          </div>
-
-          {claimPanelOpen && (
-            <form
-              onSubmit={handleClaimExecutivePassword}
-              className="p-4 rounded-2xl bg-[#FAF8F5] dark:bg-[#1F172F] border border-[#FF4D8D]/25 space-y-3"
-            >
-              <div className="space-y-0.5">
-                <div className="text-xs font-black text-[#1F1F24] dark:text-[#FF4D8D] flex items-center gap-1.5">
-                  <KeyRound className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D]" />
-                  <span>
-                    {isRtl
-                      ? `تعيين كلمة المرور الأولية ${claimFullNameHint ? `— ${claimFullNameHint}` : ''}`
-                      : `Claim Initial Executive Password ${claimFullNameHint ? `— ${claimFullNameHint}` : ''}`}
-                  </span>
-                </div>
-                <p className="text-[11px] font-bold text-[#5E5570] dark:text-[#C4B5FD]">
-                  {isRtl
-                    ? 'أنشئ كلمة مرورك المشفرة المستقلة (8+ أحرف).'
-                    : 'Set an independent scrypt-hashed password (8+ chars) on your unclaimed account.'}
-                </p>
-              </div>
-              <input
-                type="text"
-                required
-                dir="ltr"
-                value={claimIdentifier}
-                onChange={(e) => setClaimIdentifier(e.target.value)}
-                placeholder={isRtl ? 'اسم المستخدم أو البريد التنفيذي' : 'Executive username or email'}
-                className="w-full min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#140F1F] border border-[#FF4D8D]/25 font-mono text-xs font-bold"
-              />
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  dir="ltr"
-                  autoComplete="new-password"
-                  value={claimPassword}
-                  onChange={(e) => setClaimPassword(e.target.value)}
-                  placeholder={isRtl ? 'كلمة المرور (8+ أحرف)' : 'Password (8+ chars)'}
-                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#140F1F] border border-[#FF4D8D]/25 font-mono text-xs font-bold"
-                />
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  dir="ltr"
-                  autoComplete="new-password"
-                  value={claimConfirmPassword}
-                  onChange={(e) => setClaimConfirmPassword(e.target.value)}
-                  placeholder={isRtl ? 'تأكيد كلمة المرور' : 'Confirm password'}
-                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#140F1F] border border-[#FF4D8D]/25 font-mono text-xs font-bold"
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={busy}
-                className="w-full min-h-[46px] rounded-full basit-glass-btn-yellow text-xs font-black cursor-pointer disabled:opacity-60"
-              >
-                {busy
-                  ? isRtl
-                    ? 'جاري التفعيل...'
-                    : 'Activating...'
-                  : isRtl
-                    ? 'تفعيل الحساب وتسجيل الدخول'
-                    : 'Activate & Sign In'}
-              </button>
-            </form>
-          )}
-        </div>
-      )}
-
-      {/* TAB 2: ACTIVATION CODE LOGIN (Owner-Issued Codes) */}
-      {authTab === 'activation_code' && (
-        <form onSubmit={handleActivateCodeSubmit} className="space-y-3.5">
-          <div className="p-3.5 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white border border-[#ECECF2] flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white flex items-center justify-center shrink-0 shadow-sm">
-              <Ticket className="w-5 h-5" />
-            </div>
-            <div className="space-y-0.5">
-              <div className="text-xs font-black text-[#FF4D8D]">
-                {isRtl ? 'الدخول والتفعيل برمز التفعيل الرسمي' : 'Sign In with Official Activation Code'}
-              </div>
-              <p className="text-[11px] text-[#F9F9FB]/85 leading-relaxed">
-                {isRtl
-                  ? 'أدخل الرمز الذي أرسله لك مالك منصة BASIT ليتم تفعيل حسابك وكارت باسط فوراً بخصم 10%.'
-                  : 'Enter the code issued by the BASIT Owner to activate your account and BASIT Card immediately.'}
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <label className="text-xs font-black text-[#1F1F24] dark:text-white block">
-              {isRtl ? 'رمز التفعيل (Activation Code)' : 'Activation Code'}
-            </label>
-            <div className="relative" dir="ltr">
-              <Ticket className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D] absolute top-1/2 -translate-y-1/2 left-4 pointer-events-none" />
-              <input
-                type="text"
-                required
-                dir="ltr"
-                value={activationCode}
-                onChange={(e) => setActivationCode(e.target.value.toUpperCase())}
-                placeholder="BST-XXXX-XXXX"
-                className="w-full min-h-[50px] pl-11 pr-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border-2 border-[#FFB3CE]/60 text-center font-mono text-base font-black tracking-widest text-[#1F1F24] dark:text-[#FF4D8D] focus:border-[#FF4D8D] focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div className="relative">
-              <UserIcon className="w-4 h-4 text-[#FF4D8D] absolute top-1/2 -translate-y-1/2 start-4" />
-              <input
-                type="text"
-                value={activationFullName}
-                onChange={(e) => setActivationFullName(e.target.value)}
-                placeholder={isRtl ? 'اسمك الكامل (اختياري)' : 'Full Name (optional)'}
-                className="w-full min-h-[46px] ps-11 pe-3 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white focus:outline-none"
-              />
-            </div>
-            <div className="relative">
-              <Phone className="w-4 h-4 text-[#FF4D8D] absolute top-1/2 -translate-y-1/2 start-4" />
-              <input
-                type="tel"
-                dir="ltr"
-                value={activationPhone}
-                onChange={(e) => setActivationPhone(e.target.value)}
-                placeholder="+2010xxxxxxxx"
-                className="w-full min-h-[46px] ps-11 pe-3 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] font-mono text-xs font-bold text-[#1F1F24] dark:text-white focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            disabled={busy}
-            className="w-full min-h-[50px] py-3 px-5 rounded-full basit-glass-btn-yellow text-sm font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 shadow-md"
-          >
-            <Ticket className="w-4 h-4 text-[#1F1F24]" />
-            <span>
-              {busy
-                ? isRtl
-                  ? 'جاري التحقق والتفعيل...'
-                  : 'Activating...'
-                : isRtl
-                  ? 'تفعيل الرمز والدخول فوراً'
-                  : 'Activate Code & Enter'}
-            </span>
-          </button>
-        </form>
-      )}
-
-      {/* TAB 3: EMAIL OTP LOGIN (GMAIL SMTP) */}
-      {authTab === 'otp_login' && (
-        <div className="space-y-3.5">
-          {mailStatus && !mailStatus.configured && (
-            <div className="p-3 rounded-2xl bg-[#F9F9FB] dark:bg-amber-950/35 border border-[#ECECF2] dark:border-amber-700 flex items-start gap-2 text-xs text-amber-900 dark:text-[#FFB3CE]">
-              <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-              <div className="text-[11px] font-bold leading-relaxed">
-                {isRtl ? mailStatus.messageAr : mailStatus.messageEn}
-              </div>
-            </div>
-          )}
-
-          {otpStep === 'request' ? (
-            <form onSubmit={handleRequestOtp} className="space-y-3">
-              <div className="relative">
-                <UserIcon className="w-4 h-4 text-[#FF4D8D] absolute top-1/2 -translate-y-1/2 start-4" />
-                <input
-                  type="text"
-                  required
-                  minLength={2}
-                  value={otpFullName}
-                  onChange={(e) => setOtpFullName(e.target.value)}
-                  placeholder={isRtl ? 'الاسم الكامل' : 'Full Name'}
-                  className="w-full min-h-[48px] ps-11 pe-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 text-xs sm:text-sm font-bold text-[#1F1F24] dark:text-white focus:border-[#FF4D8D] focus:outline-none"
-                />
-              </div>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-[#FF4D8D] absolute top-1/2 -translate-y-1/2 start-4" />
-                <input
-                  type="email"
-                  required
-                  dir="ltr"
-                  value={otpEmail}
-                  onChange={(e) => setOtpEmail(e.target.value)}
-                  placeholder="example@domain.com"
-                  className="w-full min-h-[48px] ps-11 pe-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 font-mono text-sm font-bold text-[#1F1F24] dark:text-white focus:border-[#FF4D8D] focus:outline-none"
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={busy}
-                className="w-full min-h-[48px] py-3 px-5 rounded-full basit-glass-btn-primary text-sm font-black cursor-pointer disabled:opacity-60"
-              >
-                {busy
-                  ? isRtl
-                    ? 'جاري الإرسال...'
-                    : 'Sending...'
-                  : isRtl
-                    ? 'إرسال رمز التحقق (OTP)'
-                    : 'Send Verification Code'}
-              </button>
-            </form>
-          ) : (
-            <form onSubmit={handleVerifyOtp} className="space-y-3.5">
-              <div className="space-y-1.5">
-                <label className="text-xs font-extrabold text-[#1F1F24] dark:text-white flex items-center justify-center gap-1.5">
-                  <KeyRound className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D]" />
-                  <span>
-                    {isRtl
-                      ? `أدخل الرمز المرسل إلى ${otpEmail}`
-                      : `Enter 6-digit OTP sent to ${otpEmail}`}
-                  </span>
-                </label>
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  pattern="\d{6}"
-                  maxLength={6}
-                  required
-                  dir="ltr"
-                  value={otpCode}
-                  onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                  placeholder="000000"
-                  className="w-full min-h-[52px] px-4 py-3 rounded-2xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#FF4D8D]/40 text-center font-mono text-xl font-black tracking-[0.35em] text-[#FF4D8D] dark:text-[#FF4D8D] focus:outline-none"
-                />
-              </div>
-              <div className="flex gap-2">
-                <button
-                  type="submit"
-                  disabled={busy}
-                  className="flex-1 min-h-[46px] py-2.5 px-5 rounded-full basit-glass-btn-primary text-xs font-black cursor-pointer disabled:opacity-60"
-                >
-                  {busy
-                    ? isRtl
-                      ? 'جاري التحقق...'
-                      : 'Verifying...'
-                    : isRtl
-                      ? 'تأكيد والدخول'
-                      : 'Verify & Enter'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOtpStep('request');
-                    setOtpCode('');
-                  }}
-                  className="min-h-[46px] px-4 py-2.5 rounded-full bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#FF4D8D]/25 text-xs font-bold text-[#64748B] dark:text-[#C4B5FD] cursor-pointer"
-                >
-                  {isRtl ? 'تغيير البريد' : 'Change'}
-                </button>
-              </div>
-            </form>
-          )}
-        </div>
-      )}
-
-      {/* TAB 4: REGISTRATION */}
-      {authTab === 'register' && (
-        <form onSubmit={handleRegisterAccount} className="space-y-3">
-          <div className="grid grid-cols-3 gap-2">
-            {[
-              { id: 'client_company' as const, icon: Building2, ar: 'شركة / مصنع / جهة', en: 'Company / Entity' },
-              { id: 'central_kitchen' as const, icon: ChefHat, ar: 'مطبخ مركزي', en: 'Kitchen' },
-              { id: 'customer' as const, icon: UserIcon, ar: 'حساب فردي', en: 'Individual' },
-            ].map((opt) => {
-              const Icon = opt.icon;
-              const active = regAccountKind === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setRegAccountKind(opt.id)}
-                  className={`min-h-[54px] p-2.5 rounded-2xl border text-center flex flex-col items-center justify-center gap-1 text-[11px] font-black transition-all cursor-pointer ${
-                    active
-                      ? 'bg-[#FF4D8D] text-white border-[#FF4D8D]'
-                      : 'bg-[#F9F9FB] dark:bg-[#1F172F] text-[#1F1F24] dark:text-white border-[#E6E0F5] dark:border-[#FF4D8D]/30'
-                  }`}
-                >
-                  <Icon
-                    className={`w-4 h-4 ${
-                      active ? 'text-[#FF4D8D]' : 'text-[#FF4D8D] dark:text-[#FF4D8D]'
-                    }`}
-                  />
-                  <span className="line-clamp-1">{isRtl ? opt.ar : opt.en}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {regAccountKind !== 'customer' && !showInviteInput && (
-            <div className="p-2.5 rounded-2xl bg-[#FF4D8D]/20 border border-[#FF4D8D] text-[11px] font-bold text-[#1F1F24] dark:text-[#FF4D8D]">
-              {isRtl
-                ? 'تنبيه أمان: حسابات الشركات والجهات والمطابخ تدخل للمراجعة الإدارية قبل تفعيل العقود.'
-                : 'Approval Gate: Company and kitchen registrations require Platform Admin approval before permissions activate.'}
-            </div>
-          )}
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div className="relative">
-              <UserIcon className="w-4 h-4 text-[#FF4D8D] absolute top-1/2 -translate-y-1/2 start-4" />
-              <input
-                type="text"
-                required
-                minLength={2}
-                value={regFullName}
-                onChange={(e) => setRegFullName(e.target.value)}
-                placeholder={isRtl ? 'الاسم الكامل لمقدم الطلب' : 'Full Name'}
-                className="w-full min-h-[46px] ps-11 pe-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 text-xs font-bold text-[#1F1F24] dark:text-white focus:outline-none"
-              />
-            </div>
-            <input
-              type="text"
-              dir="ltr"
-              value={regUsername}
-              onChange={(e) => setRegUsername(e.target.value)}
-              placeholder={isRtl ? 'اسم المستخدم (اختياري)' : 'Username (optional)'}
-              className="w-full min-h-[46px] px-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 font-mono text-xs font-bold text-[#1F1F24] dark:text-white focus:outline-none"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div className="relative">
-              <Mail className="w-4 h-4 text-[#FF4D8D] absolute top-1/2 -translate-y-1/2 start-4" />
-              <input
-                type="email"
-                required
-                dir="ltr"
-                value={regEmail}
-                onChange={(e) => setRegEmail(e.target.value)}
-                placeholder="email@company.com"
-                className="w-full min-h-[46px] ps-11 pe-3 rounded-2xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 font-mono text-xs font-bold text-[#1F1F24] dark:text-white focus:outline-none"
-              />
-            </div>
-            <div className="relative">
-              <Phone className="w-4 h-4 text-[#FF4D8D] absolute top-1/2 -translate-y-1/2 start-4" />
-              <input
-                type="tel"
-                dir="ltr"
-                value={regPhone}
-                onChange={(e) => setRegPhone(e.target.value)}
-                placeholder="+2010xxxxxxxx"
-                className="w-full min-h-[46px] ps-11 pe-3 rounded-2xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 font-mono text-xs font-bold text-[#1F1F24] dark:text-white focus:outline-none"
-              />
-            </div>
-          </div>
-
-          {regAccountKind !== 'customer' && !showInviteInput && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <input
-                type="text"
-                required
-                minLength={2}
-                value={regBusinessName}
-                onChange={(e) => setRegBusinessName(e.target.value)}
-                placeholder={
-                  regAccountKind === 'central_kitchen'
-                    ? isRtl
-                      ? 'اسم المطبخ المركزي'
-                      : 'Central Kitchen Name'
-                    : isRtl
-                      ? 'اسم الشركة أو المصنع أو الجهة'
-                      : 'Company / Factory / Entity Name'
-                }
-                className="w-full min-h-[46px] px-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 text-xs font-bold text-[#1F1F24] dark:text-white focus:outline-none"
-              />
-              <input
-                type="text"
-                required
-                minLength={2}
-                value={regCommercialRef}
-                onChange={(e) => setRegCommercialRef(e.target.value)}
-                placeholder={isRtl ? 'رقم السجل التجاري / الترخيص' : 'Commercial Reg. / License'}
-                className="w-full min-h-[46px] px-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 text-xs font-bold text-[#1F1F24] dark:text-white focus:outline-none"
-              />
-            </div>
-          )}
-
-          {showInviteInput && (
-            <div className="relative">
-              <Ticket className="w-4 h-4 text-[#FF4D8D] absolute top-1/2 -translate-y-1/2 start-4" />
-              <input
-                type="text"
-                dir="ltr"
-                value={regInviteToken}
-                onChange={(e) => setRegInviteToken(e.target.value)}
-                placeholder={
-                  isRtl
-                    ? 'رمز دعوة الموظف الصادر من مدير الكيان'
-                    : 'Tenant employee invite code'
-                }
-                className="w-full min-h-[46px] ps-11 pe-4 rounded-2xl bg-[#F5F0FF] dark:bg-[#1F172F] border border-[#FF4D8D]/45 font-mono text-xs font-bold text-[#1F1F24] dark:text-white focus:outline-none"
-              />
-            </div>
-          )}
-
-          <div className="relative">
-            <Lock className="w-4 h-4 text-[#FF4D8D] absolute top-1/2 -translate-y-1/2 start-4" />
-            <input
-              type="password"
-              required
-              minLength={8}
-              dir="ltr"
-              value={regPassword}
-              onChange={(e) => setRegPassword(e.target.value)}
-              placeholder={
-                isRtl ? 'كلمة مرور قوية (8 أحرف فأكثر)' : 'Strong password (8+ chars)'
-              }
-              className="w-full min-h-[46px] ps-11 pe-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 font-mono text-xs font-bold text-[#1F1F24] dark:text-white focus:outline-none"
-            />
-          </div>
-
-          <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-            <button
-              type="button"
-              onClick={() => setShowInviteInput((v) => !v)}
-              className="min-h-[44px] px-2 text-[#FF4D8D] dark:text-[#FF4D8D] hover:underline cursor-pointer text-start"
-            >
-              {showInviteInput
-                ? isRtl
-                  ? 'إلغاء رمز الدعوة'
-                  : 'Cancel invite code'
-                : isRtl
-                  ? 'لدي رمز دعوة موظف لجهة معتمدة'
-                  : 'Have an employee invitation code?'}
-            </button>
-            <input
-              type="text"
-              value={regCity}
-              onChange={(e) => setRegCity(e.target.value)}
-              placeholder={isRtl ? 'المدينة' : 'City'}
-              className="w-28 min-h-[44px] px-3 py-1 rounded-xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] text-xs font-bold text-center"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={busy}
-            className="w-full min-h-[50px] py-3 px-5 rounded-full basit-glass-btn-yellow text-sm font-black cursor-pointer disabled:opacity-60"
-          >
-            {busy
-              ? isRtl
-                ? 'جاري التسجيل...'
-                : 'Submitting...'
-              : regAccountKind === 'customer' || showInviteInput
-                ? isRtl
-                  ? 'إنشاء الحساب وتفعيله الآن'
-                  : 'Create & Activate Account'
-                : isRtl
-                  ? 'إرسال طلب إنشاء الحساب للشركات والجهات'
-                  : 'Submit Organization Account'}
-          </button>
-        </form>
-      )}
-
-      {/* TAB 5: FORGOT PASSWORD RECOVERY */}
-      {authTab === 'forgot_password' && (
-        <div className="space-y-3.5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-black text-[#1F1F24] dark:text-white">
-              {isRtl
-                ? 'استعادة كلمة المرور عبر البريد المؤمّن'
-                : 'Recover Password via Verified Email'}
-            </h2>
-            <button
-              type="button"
-              onClick={() => {
-                setAuthTab('password_login');
-                resetMessages();
-              }}
-              className="min-h-[44px] px-2 text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D] cursor-pointer"
-            >
-              {isRtl ? 'العودة للدخول' : 'Back to Login'}
-            </button>
-          </div>
-
-          {resetStep === 'request' ? (
-            <form onSubmit={handleForgotRequest} className="space-y-3">
-              <input
-                type="email"
-                required
-                dir="ltr"
-                value={resetEmail}
-                onChange={(e) => setResetEmail(e.target.value)}
-                placeholder="account@company.com"
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] font-mono text-sm font-bold text-[#1F1F24] dark:text-white focus:outline-none"
-              />
-              <button
-                type="submit"
-                disabled={busy}
-                className="w-full min-h-[48px] rounded-full basit-glass-btn-primary text-xs sm:text-sm font-black cursor-pointer"
-              >
-                {busy
-                  ? isRtl
-                    ? 'جاري الإرسال...'
-                    : 'Sending...'
-                  : isRtl
-                    ? 'إرسال رمز استعادة كلمة المرور'
-                    : 'Send Recovery OTP'}
-              </button>
-            </form>
-          ) : (
-            <form onSubmit={handleForgotConfirm} className="space-y-3">
-              <input
-                type="text"
-                inputMode="numeric"
-                maxLength={6}
-                required
-                dir="ltr"
-                value={resetCode}
-                onChange={(e) => setResetCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                placeholder={isRtl ? 'رمز التحقق (6 أرقام)' : '6-digit code'}
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#FF4D8D]/40 text-center font-mono text-lg font-black tracking-widest text-[#FF4D8D] dark:text-[#FF4D8D]"
-              />
-              <input
-                type="password"
-                required
-                minLength={8}
-                dir="ltr"
-                value={resetNewPassword}
-                onChange={(e) => setResetNewPassword(e.target.value)}
-                placeholder={
-                  isRtl ? 'كلمة المرور الجديدة (8+ أحرف)' : 'New password (8+ chars)'
-                }
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] font-mono text-xs font-bold"
-              />
-              <button
-                type="submit"
-                disabled={busy}
-                className="w-full min-h-[48px] rounded-full basit-glass-btn-primary text-xs sm:text-sm font-black cursor-pointer"
-              >
-                {busy
-                  ? isRtl
-                    ? 'جاري الحفظ...'
-                    : 'Updating...'
-                  : isRtl
-                    ? 'تحديث كلمة المرور وتأمين الحساب'
-                    : 'Update Password'}
-              </button>
-            </form>
-          )}
-        </div>
-      )}
-
-      {/* Divider + Google Sign-In */}
-      {!isGoogleAuthenticated && (
-        <>
-          <div className="relative flex items-center py-0.5">
-            <div className="flex-1 border-t border-[#E6E0F5] dark:border-[#FF4D8D]/30" />
-            <span className="px-3 text-xs font-black text-[#64748B] dark:text-[#C4B5FD]">
-              {isRtl ? 'أو' : 'OR'}
-            </span>
-            <div className="flex-1 border-t border-[#E6E0F5] dark:border-[#FF4D8D]/30" />
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              onGoogleSignIn();
-            }}
-            className="w-full min-h-[48px] px-5 rounded-full basit-glass-btn-yellow text-xs sm:text-sm font-black flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <LogIn className="w-4 h-4 text-[#1F1F24]" />
-            <span>
-              {isRtl ? 'تسجيل الدخول السريع عبر Google' : 'Sign In with Google'}
-            </span>
-          </button>
-        </>
-      )}
-    </div>
-  );
-
-  // =========================================================================
-  // PART 2: AUTH GATE / ONBOARDING (Full-Screen Dark Purple + Gold Gate)
-  // =========================================================================
-  if (isAuthGateMode) {
+  // Signed-in status screen (only seen if an authenticated user visits auth_gate manually)
+  if (isAuthenticated) {
     return (
       <div
-        dir={isRtl ? 'rtl' : 'ltr'}
-        className="fixed inset-0 z-[70] max-w-[430px] w-full mx-auto overflow-y-auto overflow-x-hidden bg-[#FFFFFF] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] flex flex-col justify-between"
+        dir="ltr"
+        className="min-h-dvh w-full bg-[#FFFFFF] dark:bg-[#1A1320] flex flex-col justify-center px-6 py-10"
       >
-        {/* Top Royal Purple Cover + Clean Wave */}
-        <header className="relative z-20 shrink-0 bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#FFFFFF] pt-safe">
-          <div
-            dir="ltr"
-            className="flex items-center justify-between gap-2 px-4 pt-3 pb-2 min-w-0"
-          >
-            <div className="inline-flex items-center gap-2 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] p-0.5 shadow-sm border border-[#ECECF2] shrink-0 overflow-hidden">
-                <img
-                  src={BASIT_OFFICIAL_LOGO_PNG}
-                  alt="BASIT | باسط"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-contain bg-white"
-                />
-              </div>
-              <span className="text-xs font-black tracking-wide text-[#FF4D8D] truncate">
-                BASIT | باسط
-              </span>
-            </div>
-
-            {onToggleLang && (
-              <button
-                type="button"
-                onClick={onToggleLang}
-                className="min-h-[44px] min-w-[44px] px-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/15 text-[#FFFFFF] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition-colors"
-              >
-                <Languages className="w-4 h-4 text-[#FF4D8D]" />
-                <span>{isRtl ? 'EN' : 'ع'}</span>
-              </button>
-            )}
-          </div>
-          <MobileCoverWaves />
-        </header>
-
-        {/* Center Onboarding Stack on Calm Ivory White */}
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 py-4 text-center w-full mx-auto space-y-4">
-          <div className="relative flex items-center justify-center my-1">
-            <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-[28px] p-1.5 bg-white shadow-[0_14px_34px_rgba(59,7,100,0.12)] border border-[#FF4D8D]/15">
-              <div className="w-full h-full rounded-[22px] bg-white flex items-center justify-center overflow-hidden">
-                <img
-                  src={BASIT_OFFICIAL_LOGO_PNG}
-                  alt="BASIT | باسط"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-contain bg-white"
-                />
-              </div>
-            </div>
+        <div className="w-full max-w-[360px] mx-auto space-y-6 text-center">
+          <div className="w-16 h-16 mx-auto rounded-2xl overflow-hidden border border-[#F3D1E2] shadow-md bg-white">
+            <img
+              src={BASIT_OFFICIAL_LOGO_PNG}
+              alt="BASIT"
+              className="w-full h-full object-cover"
+            />
           </div>
 
-          <div className="space-y-1.5">
-            <div className="text-base sm:text-lg font-black text-[#FF4D8D] dark:text-[#EDE9FE]">
-              {isRtl ? 'مع باسط.. بسطناها.' : 'With BASIT.. Simplified.'}
-            </div>
-            <div className="inline-flex items-center px-5 py-1 rounded-full bg-[#1F1F24] text-lg sm:text-xl font-black text-[#FF4D8D] shadow-sm">
-              {isRtl ? 'وجباتك.' : 'Your Meals.'}
-            </div>
-            <p className="text-xs font-bold text-[#5E5570] dark:text-[#C4B5FD]">
-              {isRtl ? 'توفير، راحة، استمرارية.' : 'Savings, Comfort, Continuity.'}
+          <div className="space-y-1">
+            <h1 className="text-2xl font-extrabold text-[#1F1F24] dark:text-white tracking-tight">
+              Welcome <span className="text-[#E91E79]">BASIT</span>
+            </h1>
+            <p className="text-xs font-medium text-[#5C5C66] dark:text-[#C5B8D9]">
+              National Logistics for Agricultural Crops Export
             </p>
           </div>
 
-          <h1 className="text-base sm:text-lg font-black text-[#1E1633] dark:text-white leading-snug pt-0.5">
-            {isRtl
-              ? 'أهلاً بك في باسط! اختر طريقة الدخول للبدء.'
-              : 'Welcome to BASIT! Choose how to get started.'}
-          </h1>
-
-          {/* Clean Onboarding Action Stack */}
-          <div className="w-full space-y-2.5 pt-1">
-            <button
-              type="button"
-              onClick={() => openGateModal('activation_code')}
-              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-sm font-black shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95 transition-all"
-            >
-              <Ticket className="w-4 h-4 shrink-0" />
-              <span>
-                {isRtl ? 'الدخول برمز التفعيل (BASIT Code)' : 'Sign In with Activation Code'}
-              </span>
-            </button>
-
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => openGateModal('password_login')}
-                className="min-h-[46px] px-3 py-2.5 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] border border-[#ECECF2] text-[#FFFFFF] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all shadow-sm"
-              >
-                <LogIn className="w-4 h-4 text-[#FF4D8D] shrink-0" />
-                <span>{isRtl ? 'تسجيل الدخول' : 'Sign In'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onGoogleSignIn}
-                className="min-h-[46px] px-3 py-2.5 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] text-[#1F1F24] dark:text-[#FFFFFF] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all shadow-xs"
-              >
-                <LogIn className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0" />
-                <span>{isRtl ? 'حساب Google' : 'Google'}</span>
-              </button>
+          <div className="p-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#261D30] border border-[#ECECF2] dark:border-[#3D2E4F] space-y-1">
+            <div className="text-sm font-bold text-[#1F1F24] dark:text-white truncate">
+              {activeDisplayName}
             </div>
+            {activeEmail && (
+              <div className="text-xs font-medium text-[#5C5C66] dark:text-[#C5B8D9] truncate">
+                {activeEmail}
+              </div>
+            )}
+          </div>
 
+          <div className="space-y-2.5">
             <button
               type="button"
-              onClick={() => openGateModal('register')}
-              className="w-full min-h-[44px] px-4 py-2 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] text-[#1F1F24] dark:text-[#F9F9FB] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all"
+              onClick={onBackHome}
+              className="w-full h-12 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white text-sm font-bold shadow-[0_10px_22px_-8px_rgba(233,30,121,0.5)] cursor-pointer active:scale-[0.99] transition-transform"
             >
-              <UserPlus className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0" />
-              <span>
-                {isRtl
-                  ? 'إنشاء حساب جديد (للشركات والجهات)'
-                  : 'Create New Account (Companies)'}
-              </span>
+              {isRtl ? 'الدخول إلى المنصة' : 'Continue to BASIT'}
             </button>
 
+            {isOwnerAdmin && (
+              <button
+                type="button"
+                onClick={onOpenAdminHub}
+                className="w-full h-12 rounded-xl bg-[#52B714] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer active:scale-[0.99] transition-transform"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                <span>{isRtl ? 'لوحة تحكم المالك' : 'Owner Control Portal'}</span>
+              </button>
+            )}
+
             <button
               type="button"
-              onClick={onContinueAsGuest || onBackHome}
-              className="w-full min-h-[44px] px-4 py-2 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] text-[#FF4D8D] dark:text-[#FF4D8D] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all"
+              onClick={() => {
+                onClearOtpSession();
+                onSignOutGoogle();
+                onShowToast(isRtl ? 'تم تسجيل الخروج بنجاح' : 'Signed out');
+              }}
+              className="w-full h-11 rounded-xl bg-[#F4F4F6] dark:bg-[#261D30] text-[#5C5C66] dark:text-[#E2D9F3] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#ECECF2]"
             >
-              <span>{isRtl ? 'تصفح التطبيق كزائر' : 'Continue as Visitor'}</span>
+              <LogOut className="w-4 h-4" />
+              <span>{isRtl ? 'تسجيل الخروج' : 'Sign Out'}</span>
             </button>
           </div>
         </div>
-
-        {/* Bottom Royal Purple + Gold Wave Footer */}
-        <BottomRoyalWaveFooter>
-          <div className="text-center space-y-2">
-            <div>
-              <button
-                type="button"
-                onClick={() => openGateModal('forgot_password')}
-                className="min-h-[44px] px-3 text-xs font-black text-[#FF4D8D] hover:underline cursor-pointer"
-              >
-                {isRtl ? 'نسيت كلمة المرور؟' : 'Forgot password?'}
-              </button>
-            </div>
-
-            <div className="text-[11px] font-bold text-[#EDE9FE] flex flex-wrap items-center justify-center gap-2">
-              <button
-                type="button"
-                onClick={() => setLegalModal('terms')}
-                className="underline hover:text-[#FF4D8D] cursor-pointer"
-              >
-                {isRtl ? 'الشروط والأحكام' : 'Terms'}
-              </button>
-              <span>·</span>
-              <button
-                type="button"
-                onClick={() => setLegalModal('privacy')}
-                className="underline hover:text-[#FF4D8D] cursor-pointer"
-              >
-                {isRtl ? 'سياسة الخصوصية وعزل البيانات' : 'Privacy Policy'}
-              </button>
-            </div>
-          </div>
-        </BottomRoyalWaveFooter>
-
-        {/* Auth Modal Popup on Onboarding Screen */}
-        {gateModalOpen && (
-          <div
-            className="fixed inset-0 z-[80] bg-[#1F1F24]/65 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4"
-            onClick={() => setGateModalOpen(false)}
-          >
-            <div
-              className="w-full max-w-[430px] max-h-[92dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] bg-[#FAF8F5] dark:bg-[#1B132B] text-[#1E1633] dark:text-white border border-[#FF4D8D]/20 p-5 space-y-4 shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E6E0F5] dark:border-[#FF4D8D]/30">
-                <div className="flex items-center gap-2.5">
-                  <BasitBrandMark size="xs" isRtl={isRtl} />
-                  <div>
-                    <h2 className="text-sm sm:text-base font-black text-[#1F1F24] dark:text-white">
-                      {authTab === 'activation_code'
-                        ? isRtl
-                          ? 'الدخول برمز التفعيل'
-                          : 'Activation Code Sign-In'
-                        : authTab === 'register'
-                          ? isRtl
-                            ? 'إنشاء حساب جديد (للشركات والجهات)'
-                            : 'Register Organization / Account'
-                          : authTab === 'forgot_password'
-                            ? isRtl
-                              ? 'استعادة كلمة المرور'
-                              : 'Reset Password'
-                            : isRtl
-                              ? 'تسجيل الدخول للعملاء والمالك'
-                              : 'Client & Owner Sign In'}
-                    </h2>
-                    <p className="text-[11px] font-bold text-[#FF4D8D] dark:text-[#FF4D8D]">
-                      BASIT | باسط — {isRtl ? 'بوابة موثقة' : 'Verified Portal'}
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setGateModalOpen(false)}
-                  aria-label={isRtl ? 'إغلاق' : 'Close'}
-                  className="min-h-[44px] min-w-[44px] rounded-xl bg-[#F9F9FB] dark:bg-[#1F172F] flex items-center justify-center cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              {renderAuthFormsBody()}
-            </div>
-          </div>
-        )}
-
-        {/* Legal Modal */}
-        {legalModal && (
-          <div className="fixed inset-0 z-[95] bg-[#1F1F24]/75 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="w-full max-w-md rounded-3xl bg-[#FAF8F5] dark:bg-[#1B132B] text-[#1E1633] dark:text-white border border-[#FF4D8D]/20 p-5 sm:p-6 space-y-4 shadow-2xl">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-sm font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
-                  <FileText className="w-4 h-4" />
-                  <span>
-                    {legalModal === 'privacy'
-                      ? isRtl
-                        ? 'سياسة الخصوصية وعزل البيانات'
-                        : 'Privacy & Data Isolation Policy'
-                      : isRtl
-                        ? 'الشروط والأحكام التعاقدية'
-                        : 'Terms & Conditions'}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setLegalModal(null)}
-                  className="min-w-[44px] min-h-[44px] rounded-full bg-[#F9F9FB] dark:bg-[#140F1F] flex items-center justify-center cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-              <div className="text-xs leading-relaxed space-y-2 max-h-60 overflow-y-auto">
-                {legalModal === 'privacy' ? (
-                  <>
-                    <p className="font-bold">
-                      {isRtl
-                        ? '• العزل الصارم: بيانات كل شركة أو مصنع أو مطبخ مركزي معزولة تماماً، ولا يُسمح بالوصول لبيانات أي جهة أخرى.'
-                        : '• Strict Isolation: Company, factory, and kitchen workspaces are completely isolated.'}
-                    </p>
-                    <p>
-                      {isRtl
-                        ? '• الجلسات والكلمات السرية مشفرة (scrypt + HttpOnly Cookies).'
-                        : '• Encrypted credentials and HttpOnly cookie sessions.'}
-                    </p>
-                  </>
-                ) : (
-                  <p className="font-bold">
-                    {isRtl
-                      ? '• حسابات الشركات والمطابخ المركزية تخضع للاعتماد المسبق قبل تفعيل التعاقدات والأسعار الخاصة.'
-                      : '• Company and kitchen accounts undergo approval prior to activating contract pricing.'}
-                  </p>
-                )}
-              </div>
-              <button
-                type="button"
-                onClick={() => setLegalModal(null)}
-                className="w-full min-h-[44px] rounded-full basit-glass-btn-primary text-xs font-black cursor-pointer"
-              >
-                {isRtl ? 'فهمت، إغلاق' : 'Close'}
-              </button>
-            </div>
-          </div>
-        )}
       </div>
     );
   }
 
-  // =========================================================================
-  // INTERNAL AUTHENTICATED ACCOUNT & SECURITY VIEW
-  // =========================================================================
   return (
-    <div className="max-w-xl mx-auto space-y-5 pb-20">
-      <div className="flex items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={onBackHome}
-          className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full basit-glass-pill text-xs font-black text-[#1F1F24] dark:text-white cursor-pointer"
-        >
-          <BackIcon className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D]" />
-          <span>{isRtl ? 'الصفحة الرئيسية' : 'Home'}</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={onOpenAdminHub}
-          className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full basit-glass-pill text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D] cursor-pointer"
-        >
-          <ShieldCheck className="w-4 h-4" />
-          <span>{isRtl ? 'الحساب والصلاحيات' : 'Account & RBAC'}</span>
-        </button>
-      </div>
-
-      <section className="relative rounded-[28px] overflow-hidden shadow-md border border-[#ECECF2] bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24]">
-        <div className="relative bg-[linear-gradient(135deg,#FF4D8D,#E63975)] px-6 py-5 text-center text-[#FFFFFF]">
-          <div className="relative z-10 flex flex-col items-center space-y-2">
-            <BasitBrandMark
-              size="md"
-              isRtl={isRtl}
-              className="ring-2 ring-[#FFB3CE]/75 shadow-lg"
+    <div
+      dir="ltr"
+      className="min-h-dvh w-full bg-[#FFFFFF] dark:bg-[#1A1320] flex flex-col justify-center px-6 py-8"
+    >
+      <div className="w-full max-w-[360px] mx-auto space-y-6">
+        {/* Clean Brand Logo + Welcome BASIT Header */}
+        <div className="text-center space-y-3">
+          <div className="w-16 h-16 mx-auto rounded-2xl overflow-hidden border border-[#F3D1E2] shadow-[0_10px_24px_-8px_rgba(233,30,121,0.35)] bg-white">
+            <img
+              src={BASIT_OFFICIAL_LOGO_PNG}
+              alt="BASIT"
+              className="w-full h-full object-cover"
             />
-            <h1 className="text-lg font-black text-white drop-shadow-sm">
-              {isRtl
-                ? 'تسجيل الدخول ورموز التفعيل — BASIT | باسط'
-                : 'Sign In & Activation Codes — BASIT'}
+          </div>
+
+          <div className="space-y-1">
+            <h1 className="text-[26px] leading-tight font-extrabold text-[#1F1F24] dark:text-white tracking-tight">
+              {mode === 'signup' ? (
+                <>
+                  Join <span className="text-[#E91E79]">BASIT</span>
+                </>
+              ) : mode === 'forgot' ? (
+                <>
+                  Reset <span className="text-[#E91E79]">Password</span>
+                </>
+              ) : (
+                <>
+                  Welcome <span className="text-[#E91E79]">BASIT</span>
+                </>
+              )}
             </h1>
+            <p className="text-[12.5px] font-medium text-[#5C5C66] dark:text-[#C5B8D9]">
+              National Logistics for Agricultural Crops Export
+            </p>
           </div>
         </div>
 
-        <div className="p-4 sm:p-6 space-y-5">
-          {isGoogleAuthenticated && (
-            <div className="p-3.5 rounded-2xl bg-[#F5F0FF] dark:bg-[#1F172F] border border-[#FF4D8D]/35 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-[#FF4D8D] text-white flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-4 h-4 text-white" />
-                </div>
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-xs font-black text-[#1F1F24] dark:text-white truncate">
-                      {googleDisplayName ||
-                        (isRtl ? 'حساب Google موثق' : 'Verified Google User')}
-                    </span>
-                    {isOwnerAdmin && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#FF4D8D] text-[#1F1F24] text-[10px] font-black">
-                        {isRtl ? 'Super Admin / المالك' : 'Super Admin'}
-                      </span>
-                    )}
-                    {!isOwnerAdmin && canManageBasitOps && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#FF4D8D] text-white text-[10px] font-black">
-                        Platform Admin
-                      </span>
-                    )}
-                    {!isOwnerAdmin && canApproveHabePurchases && (
-                      <span className="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-black">
-                        Ha-Be
-                      </span>
-                    )}
-                  </div>
-                  <div
-                    className="text-[11px] font-mono text-[#64748B] dark:text-[#C4B5FD] truncate"
-                    dir="ltr"
-                  >
-                    {googleEmail}
-                  </div>
-                </div>
+        {/* Inline Error / Success Feedback */}
+        {errorMessage && (
+          <div
+            dir={isRtl ? 'rtl' : 'ltr'}
+            className="px-3.5 py-2.5 rounded-xl bg-[#FFF1F5] border border-[#FECDD3] text-[#BE123C] text-xs font-semibold text-center leading-relaxed"
+          >
+            {errorMessage}
+          </div>
+        )}
+
+        {successMessage && (
+          <div
+            dir={isRtl ? 'rtl' : 'ltr'}
+            className="px-3.5 py-2.5 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] text-xs font-semibold text-center leading-relaxed"
+          >
+            {successMessage}
+          </div>
+        )}
+
+        {/* MODE 1: SIGN IN (Matches clean Layout B reference) */}
+        {mode === 'signin' && (
+          <div className="space-y-4">
+            <form onSubmit={handleSignInSubmit} className="space-y-3">
+              <div>
+                <input
+                  type="text"
+                  autoComplete="email"
+                  value={emailInput}
+                  onChange={(e) => setEmailInput(e.target.value)}
+                  placeholder="Email"
+                  aria-label="Email"
+                  className="w-full h-12 px-4 rounded-xl bg-[#F4F4F6] dark:bg-[#261D30] border border-transparent focus:border-[#E91E79] focus:bg-white dark:focus:bg-[#1F1F24] text-sm font-medium text-[#1F1F24] dark:text-white placeholder:text-[#8E8E98] focus:outline-none transition-colors"
+                />
               </div>
+
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  value={passwordInput}
+                  onChange={(e) => setPasswordInput(e.target.value)}
+                  placeholder="Password"
+                  aria-label="Password"
+                  className="w-full h-12 pl-4 pr-11 rounded-xl bg-[#F4F4F6] dark:bg-[#261D30] border border-transparent focus:border-[#E91E79] focus:bg-white dark:focus:bg-[#1F1F24] text-sm font-medium text-[#1F1F24] dark:text-white placeholder:text-[#8E8E98] focus:outline-none transition-colors"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg flex items-center justify-center text-[#8E8E98] hover:text-[#1F1F24] dark:hover:text-white cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => switchMode('forgot')}
+                  className="text-xs font-semibold text-[#5C5C66] dark:text-[#C5B8D9] hover:text-[#E91E79] cursor-pointer"
+                >
+                  Forgot Your Password?
+                </button>
+              </div>
+
+              <button
+                type="submit"
+                disabled={busy}
+                className="w-full h-12 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] hover:brightness-105 text-white text-sm font-bold shadow-[0_10px_22px_-8px_rgba(233,30,121,0.5)] cursor-pointer active:scale-[0.99] transition-all disabled:opacity-60"
+              >
+                {busy ? 'Signing in...' : 'Sign In'}
+              </button>
+            </form>
+
+            {/* Divider */}
+            <div className="relative flex items-center justify-center py-1">
+              <div className="h-px w-full bg-[#ECECF2] dark:bg-[#342845]" />
+              <span className="px-3 bg-[#FFFFFF] dark:bg-[#1A1320] text-xs font-medium text-[#6E6E77] dark:text-[#A89BBF] whitespace-nowrap">
+                Or login with
+              </span>
+              <div className="h-px w-full bg-[#ECECF2] dark:bg-[#342845]" />
+            </div>
+
+            {/* Stacked Social Login Buttons matching Reference B */}
+            <div className="space-y-2.5">
               <button
                 type="button"
-                onClick={onSignOutGoogle}
-                className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#FFFFFF] dark:bg-[#1F1F24] border border-rose-300 text-rose-600 text-xs font-black flex items-center gap-1.5 cursor-pointer"
+                disabled={socialBusy !== null}
+                onClick={() => void handleSocialClick('google')}
+                className="w-full h-12 px-4 rounded-xl bg-[#F4F4F6] dark:bg-[#261D30] hover:bg-[#ECECF2] dark:hover:bg-[#31253E] text-[#1F1F24] dark:text-white text-sm font-semibold flex items-center justify-center gap-3 cursor-pointer active:scale-[0.99] transition-all disabled:opacity-60"
               >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>{isRtl ? 'خروج' : 'Sign Out'}</span>
+                <GoogleIcon />
+                <span>{socialBusy === 'google' ? 'Connecting...' : 'Google'}</span>
               </button>
-            </div>
-          )}
 
-          {otpSession && (
-            <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-300 dark:border-emerald-700 space-y-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-xs font-black text-emerald-950 dark:text-emerald-200 truncate">
-                        {otpSession.fullName}
-                      </span>
-                      {activeRoleLabel && (
-                        <span className="px-2 py-0.5 rounded-full bg-[#FF4D8D] text-white text-[10px] font-black">
-                          {activeRoleLabel}
-                        </span>
-                      )}
-                    </div>
-                    <div
-                      className="text-[11px] font-mono text-emerald-800 dark:text-emerald-300 truncate"
-                      dir="ltr"
-                    >
-                      {otpSession.email}
-                      {otpSession.tenantName ? ` · ${otpSession.tenantName}` : ''}
-                    </div>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={onClearOtpSession}
-                  className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#FFFFFF] dark:bg-[#1F1F24] border border-emerald-300 text-emerald-800 dark:text-emerald-200 text-[11px] font-black cursor-pointer"
-                >
-                  {isRtl ? 'تسجيل الخروج' : 'Sign Out'}
-                </button>
-              </div>
-
-              {(otpSession.tenantId ||
-                isOwnerAdmin ||
-                activeCanonicalRole === 'super_admin' ||
-                activeCanonicalRole === 'platform_admin') && (
-                <div className="flex flex-wrap gap-2">
-                  {(isOwnerAdmin ||
-                    activeCanonicalRole === 'super_admin' ||
-                    activeCanonicalRole === 'platform_admin') && (
-                    <button
-                      type="button"
-                      onClick={onOpenAdminHub}
-                      className="min-h-[44px] px-4 py-2 rounded-full bg-[#FF4D8D] text-white text-xs font-black cursor-pointer"
-                    >
-                      {isRtl
-                        ? 'بوابة المالك وإنشاء رموز التفعيل'
-                        : 'Owner Portal & Activation Codes'}
-                    </button>
-                  )}
-                  {otpSession.tenantId && onOpenTenantWorkspace && (
-                    <button
-                      type="button"
-                      onClick={onOpenTenantWorkspace}
-                      className="min-h-[44px] px-4 py-2 rounded-full bg-[#FF4D8D] text-[#1F1F24] text-xs font-black cursor-pointer"
-                    >
-                      {isRtl
-                        ? 'مساحة عمل الجهة / المطبخ المعزولة'
-                        : 'Open Isolated Tenant Workspace'}
-                    </button>
-                  )}
-                </div>
-              )}
-
-              <div className="pt-2 border-t border-emerald-200 dark:border-emerald-800 space-y-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowChangePassword((v) => !v);
-                    setChangePwFeedback(null);
-                  }}
-                  className="min-h-[44px] px-3.5 py-1.5 rounded-full bg-white dark:bg-[#140F1F] border border-emerald-300 text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center gap-1.5 cursor-pointer"
-                >
-                  <KeyRound className="w-3.5 h-3.5" />
-                  <span>
-                    {isRtl ? 'تغيير كلمة المرور الشخصية' : 'Change Personal Password'}
-                  </span>
-                </button>
-
-                {showChangePassword && (
-                  <form
-                    onSubmit={handleSelfChangePassword}
-                    className="p-3.5 rounded-2xl bg-white dark:bg-[#140F1F] border border-[#FF4D8D]/25 space-y-2.5"
-                  >
-                    <input
-                      type="password"
-                      dir="ltr"
-                      autoComplete="current-password"
-                      value={currentPasswordInput}
-                      onChange={(e) => setCurrentPasswordInput(e.target.value)}
-                      placeholder={
-                        isRtl
-                          ? 'كلمة المرور الحالية (إن وجدت)'
-                          : 'Current password (if set)'
-                      }
-                      className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] font-mono text-xs font-bold"
-                    />
-                    <input
-                      type="password"
-                      required
-                      minLength={8}
-                      dir="ltr"
-                      autoComplete="new-password"
-                      value={newPasswordInput}
-                      onChange={(e) => setNewPasswordInput(e.target.value)}
-                      placeholder={
-                        isRtl
-                          ? 'كلمة المرور الجديدة (8 أحرف فأكثر)'
-                          : 'New strong password (8+ chars)'
-                      }
-                      className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] font-mono text-xs font-bold"
-                    />
-                    <input
-                      type="password"
-                      required
-                      minLength={8}
-                      dir="ltr"
-                      autoComplete="new-password"
-                      value={confirmNewPasswordInput}
-                      onChange={(e) => setConfirmNewPasswordInput(e.target.value)}
-                      placeholder={
-                        isRtl
-                          ? 'تأكيد كلمة المرور الجديدة'
-                          : 'Confirm new password'
-                      }
-                      className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#E6E0F5] font-mono text-xs font-bold"
-                    />
-                    {changePwFeedback && (
-                      <div
-                        className={`p-2.5 rounded-xl text-[11px] font-bold ${
-                          changePwFeedback.kind === 'ok'
-                            ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                            : 'bg-rose-50 text-rose-700 border border-rose-200'
-                        }`}
-                      >
-                        {changePwFeedback.text}
-                      </div>
-                    )}
-                    <button
-                      type="submit"
-                      disabled={changePwBusy}
-                      className="w-full min-h-[44px] rounded-full basit-glass-btn-primary text-xs font-black cursor-pointer disabled:opacity-60"
-                    >
-                      {changePwBusy
-                        ? isRtl
-                          ? 'جاري التحديث...'
-                          : 'Updating...'
-                        : isRtl
-                          ? 'حفظ كلمة المرور الجديدة'
-                          : 'Save New Password'}
-                    </button>
-                  </form>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* Direct Owner Password Setup Card when signed in as Hamza */}
-          {isOwnerAdmin && (
-            <form
-              onSubmit={handleOwnerSetDirectPassword}
-              className="p-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] space-y-3"
-            >
-              <div className="flex items-start gap-2.5">
-                <Crown className="w-5 h-5 text-[#FF4D8D] shrink-0 mt-0.5" />
-                <div className="space-y-0.5">
-                  <h2 className="text-xs sm:text-sm font-black text-[#1F1F24] dark:text-[#FF4D8D]">
-                    {isRtl
-                      ? 'ضبط كلمة مرور الدخول المباشر للمالك (حمزة)'
-                      : 'Set Direct Owner Login Password (Hamza)'}
-                  </h2>
-                  <p className="text-[11px] text-[#6E6E77] dark:text-[#F9F9FB]/80 leading-relaxed">
-                    {isRtl
-                      ? `عيّن كلمة مرور جديدة لتدخل بها مباشرة مستقبلاً بالبريد (${STRICT_OWNER_EMAIL}) أو اسم المستخدم hamza دون أي تعقيد.`
-                      : `Set a direct password for ${STRICT_OWNER_EMAIL} / hamza anytime.`}
-                  </p>
-                </div>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  dir="ltr"
-                  autoComplete="new-password"
-                  value={ownerDirectPw}
-                  onChange={(e) => setOwnerDirectPw(e.target.value)}
-                  placeholder={
-                    isRtl ? 'كلمة مرور المالك (8+ أحرف)' : 'Owner password (8+ chars)'
-                  }
-                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] font-mono text-xs font-bold"
-                />
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  dir="ltr"
-                  autoComplete="new-password"
-                  value={ownerDirectPwConfirm}
-                  onChange={(e) => setOwnerDirectPwConfirm(e.target.value)}
-                  placeholder={isRtl ? 'تأكيد كلمة المرور' : 'Confirm password'}
-                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] font-mono text-xs font-bold"
-                />
-              </div>
-              {ownerDirectPwFeedback && (
-                <div
-                  className={`p-2.5 rounded-xl text-[11px] font-bold border ${
-                    ownerDirectPwFeedback.kind === 'ok'
-                      ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                      : 'bg-rose-50 text-rose-700 border-rose-200'
-                  }`}
-                >
-                  {ownerDirectPwFeedback.text}
-                </div>
-              )}
               <button
-                type="submit"
-                disabled={ownerDirectPwBusy}
-                className="w-full min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black cursor-pointer disabled:opacity-60"
+                type="button"
+                disabled={socialBusy !== null}
+                onClick={() => void handleSocialClick('facebook')}
+                className="w-full h-12 px-4 rounded-xl bg-[#F4F4F6] dark:bg-[#261D30] hover:bg-[#ECECF2] dark:hover:bg-[#31253E] text-[#1F1F24] dark:text-white text-sm font-semibold flex items-center justify-center gap-3 cursor-pointer active:scale-[0.99] transition-all disabled:opacity-60"
               >
-                {ownerDirectPwBusy
-                  ? isRtl
-                    ? 'جاري الحفظ...'
-                    : 'Saving...'
-                  : isRtl
-                    ? 'حفظ كلمة مرور الدخول المباشر للمالك'
-                    : 'Save Owner Direct Password'}
+                <FacebookIcon />
+                <span>{socialBusy === 'facebook' ? 'Connecting...' : 'Facebook'}</span>
               </button>
-            </form>
-          )}
 
-          {renderAuthFormsBody()}
-        </div>
-      </section>
-
-      {showOwnerCard && ownerStatus && (
-        <section className="rounded-3xl basit-liquid-glass p-5 sm:p-6 border border-[#FF4D8D]/25 space-y-4">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#F5F0FF] dark:bg-[#1F172F] text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center justify-center shrink-0">
-                <KeyRound className="w-4 h-4" />
-              </div>
-              <div>
-                <h2 className="text-sm sm:text-base font-black text-[#1F1F24] dark:text-white">
-                  {isRtl
-                    ? 'الوطنية اللوجستية المالية — تأمين خزينة المالك (PIN / 2FA)'
-                    : 'Wataniya Financial Logistics — Owner Vault 2FA'}
-                </h2>
-                <p className="text-[11px] font-bold text-[#64748B] dark:text-[#C4B5FD]">
-                  {ownerStatus.configured
-                    ? isRtl
-                      ? 'رمز تأمين الخزينة مهيّأ ومشفر (scrypt) على الخادم.'
-                      : 'Owner security passphrase is configured and scrypt-hashed.'
-                    : isRtl
-                      ? 'خطوة مستقلة لإنشاء وتأمين رمز الخزينة (8 أحرف/أرقام على الأقل).'
-                      : 'Independent step to configure Owner vault passphrase (8+ chars).'}
-                </p>
-              </div>
+              <button
+                type="button"
+                disabled={socialBusy !== null}
+                onClick={() => void handleSocialClick('apple')}
+                className="w-full h-12 px-4 rounded-xl bg-[#F4F4F6] dark:bg-[#261D30] hover:bg-[#ECECF2] dark:hover:bg-[#31253E] text-[#1F1F24] dark:text-white text-sm font-semibold flex items-center justify-center gap-3 cursor-pointer active:scale-[0.99] transition-all disabled:opacity-60"
+              >
+                <AppleIcon />
+                <span>{socialBusy === 'apple' ? 'Connecting...' : 'Apple'}</span>
+              </button>
             </div>
 
-            {ownerStatus.ownerPinVerified && (
-              <span className="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[10px] font-black shrink-0">
-                {isRtl ? 'موثق بالخادم' : 'Verified'}
-              </span>
-            )}
+            {/* Bottom Sign Up Prompt */}
+            <div className="pt-2 text-center text-xs font-medium text-[#5C5C66] dark:text-[#C5B8D9]">
+              Don&apos;t have an account?{' '}
+              <button
+                type="button"
+                onClick={() => switchMode('signup')}
+                className="font-bold text-[#E91E79] hover:underline cursor-pointer"
+              >
+                Sign Up
+              </button>
+            </div>
+
+            {/* Quiet unobtrusive utility text links */}
+            <div className="flex items-center justify-center gap-3 pt-1 text-[11px] font-medium text-[#8E8E98]">
+              <button
+                type="button"
+                onClick={() => switchMode('code')}
+                className="inline-flex items-center gap-1 hover:text-[#52B714] cursor-pointer"
+              >
+                <KeyRound className="w-3 h-3" />
+                <span>{isRtl ? 'رمز التفعيل' : 'Activation Code'}</span>
+              </button>
+              <span aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={onContinueAsGuest || onBackHome}
+                className="hover:text-[#1F1F24] dark:hover:text-white cursor-pointer"
+              >
+                {isRtl ? 'تصفح كزائر' : 'Continue as Guest'}
+              </button>
+            </div>
           </div>
+        )}
 
-          {ownerStatus.configured &&
-          ownerStatus.sessionIsOwner &&
-          !ownerStatus.ownerPinVerified ? (
-            <form onSubmit={handleOwnerVerifySubmit} className="space-y-3">
+        {/* MODE 2: SIGN UP */}
+        {mode === 'signup' && (
+          <div className="space-y-4">
+            <form onSubmit={handleSignUpSubmit} className="space-y-3">
               <input
-                type="password"
-                required
-                minLength={8}
-                autoComplete="current-password"
-                value={ownerPin}
-                onChange={(e) => setOwnerPin(e.target.value)}
-                placeholder={
-                  isRtl ? 'أدخل رمز تأمين المالك المستقل' : 'Enter Owner security passphrase'
-                }
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#FF4D8D]/30 text-xs font-mono text-[#1F1F24] dark:text-white focus:border-[#FF4D8D] focus:outline-none"
+                type="text"
+                autoComplete="name"
+                value={regName}
+                onChange={(e) => setRegName(e.target.value)}
+                placeholder="Full Name"
+                aria-label="Full Name"
+                className="w-full h-12 px-4 rounded-xl bg-[#F4F4F6] dark:bg-[#261D30] border border-transparent focus:border-[#E91E79] focus:bg-white dark:focus:bg-[#1F1F24] text-sm font-medium text-[#1F1F24] dark:text-white placeholder:text-[#8E8E98] focus:outline-none"
               />
+              <input
+                type="email"
+                autoComplete="email"
+                value={regEmail}
+                onChange={(e) => setRegEmail(e.target.value)}
+                placeholder="Email"
+                aria-label="Email"
+                className="w-full h-12 px-4 rounded-xl bg-[#F4F4F6] dark:bg-[#261D30] border border-transparent focus:border-[#E91E79] focus:bg-white dark:focus:bg-[#1F1F24] text-sm font-medium text-[#1F1F24] dark:text-white placeholder:text-[#8E8E98] focus:outline-none"
+              />
+              <div className="relative">
+                <input
+                  type={showRegPassword ? 'text' : 'password'}
+                  autoComplete="new-password"
+                  value={regPassword}
+                  onChange={(e) => setRegPassword(e.target.value)}
+                  placeholder="Password (6+ characters)"
+                  aria-label="Password"
+                  className="w-full h-12 pl-4 pr-11 rounded-xl bg-[#F4F4F6] dark:bg-[#261D30] border border-transparent focus:border-[#E91E79] focus:bg-white dark:focus:bg-[#1F1F24] text-sm font-medium text-[#1F1F24] dark:text-white placeholder:text-[#8E8E98] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowRegPassword((prev) => !prev)}
+                  aria-label={showRegPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg flex items-center justify-center text-[#8E8E98] hover:text-[#1F1F24] cursor-pointer"
+                >
+                  {showRegPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+
               <button
                 type="submit"
-                disabled={ownerBusy}
-                className="min-h-[44px] px-5 py-2 rounded-full basit-glass-btn-primary text-xs font-black cursor-pointer disabled:opacity-60"
+                disabled={busy}
+                className="w-full h-12 rounded-xl bg-[linear-gradient(135deg,#65C41C,#52B714)] hover:brightness-105 text-white text-sm font-bold shadow-[0_10px_22px_-8px_rgba(82,183,20,0.45)] cursor-pointer active:scale-[0.99] transition-all disabled:opacity-60"
               >
-                {ownerBusy
-                  ? isRtl
-                    ? 'جاري التحقق...'
-                    : 'Verifying...'
-                  : isRtl
-                    ? 'توثيق جلسة المالك بالرمز المستقل'
-                    : 'Verify Owner Session'}
+                {busy ? 'Creating Account...' : 'Sign Up'}
               </button>
             </form>
-          ) : (
-            <form onSubmit={handleOwnerSetupSubmit} className="space-y-3">
-              {ownerStatus.configured && (
-                <input
-                  type="password"
-                  required
-                  autoComplete="current-password"
-                  value={ownerCurrentPin}
-                  onChange={(e) => setOwnerCurrentPin(e.target.value)}
-                  placeholder={
-                    isRtl ? 'رمز التأمين الحالي للمالك' : 'Current Owner passphrase'
-                  }
-                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#FF4D8D]/30 text-xs font-mono text-[#1F1F24] dark:text-white focus:border-[#FF4D8D] focus:outline-none"
-                />
-              )}
-              {ownerStatus.requiresBootstrapSecret && !ownerStatus.configured && (
-                <input
-                  type="password"
-                  required
-                  value={ownerBootstrapSecret}
-                  onChange={(e) => setOwnerBootstrapSecret(e.target.value)}
-                  placeholder={
-                    isRtl
-                      ? 'مفتاح التهيئة الأولي (OWNER_SETUP_SECRET)'
-                      : 'OWNER_SETUP_SECRET'
-                  }
-                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#FF4D8D]/30 text-xs font-mono text-[#1F1F24] dark:text-white focus:border-[#FF4D8D] focus:outline-none"
-                />
-              )}
-              <input
-                type="password"
-                required
-                minLength={8}
-                autoComplete="new-password"
-                value={ownerPin}
-                onChange={(e) => setOwnerPin(e.target.value)}
-                placeholder={
-                  ownerStatus.configured
-                    ? isRtl
-                      ? 'رمز التأمين الجديد للمالك (8+ أحرف)'
-                      : 'New Owner passphrase (8+ chars)'
-                    : isRtl
-                      ? 'أنشئ رمز تأمين المالك المستقل (8+ أحرف/أرقام)'
-                      : 'Create independent Owner passphrase (8+ chars)'
-                }
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#1F172F] border border-[#FF4D8D]/30 text-xs font-mono text-[#1F1F24] dark:text-white focus:border-[#FF4D8D] focus:outline-none"
-              />
-              <button
-                type="submit"
-                disabled={ownerBusy}
-                className="min-h-[44px] px-5 py-2 rounded-full basit-glass-btn-primary text-xs font-black cursor-pointer disabled:opacity-60"
-              >
-                {ownerBusy
-                  ? isRtl
-                    ? 'جاري الحفظ...'
-                    : 'Saving...'
-                  : ownerStatus.configured
-                    ? isRtl
-                      ? 'تحديث رمز تأمين المالك'
-                      : 'Rotate Owner Passphrase'
-                    : isRtl
-                      ? 'حفظ وتفعيل رمز المالك المستقل'
-                      : 'Initialize Independent Owner Security'}
-              </button>
-            </form>
-          )}
 
-          {ownerFeedback && (
-            <div
-              className={`p-3 rounded-xl text-xs font-bold border ${
-                ownerFeedback.kind === 'ok'
-                  ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200'
-                  : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200'
-              }`}
-            >
-              {ownerFeedback.text}
+            <div className="text-center text-xs font-medium text-[#5C5C66] dark:text-[#C5B8D9]">
+              Already have an account?{' '}
+              <button
+                type="button"
+                onClick={() => switchMode('signin')}
+                className="font-bold text-[#E91E79] hover:underline cursor-pointer"
+              >
+                Sign In
+              </button>
             </div>
-          )}
-        </section>
-      )}
+          </div>
+        )}
+
+        {/* MODE 3: FORGOT PASSWORD */}
+        {mode === 'forgot' && (
+          <div className="space-y-4">
+            <form onSubmit={handleForgotSubmit} className="space-y-3">
+              <input
+                type="email"
+                autoComplete="email"
+                value={resetEmail}
+                onChange={(e) => setResetEmail(e.target.value)}
+                placeholder="Registered Email"
+                aria-label="Registered Email"
+                className="w-full h-12 px-4 rounded-xl bg-[#F4F4F6] dark:bg-[#261D30] border border-transparent focus:border-[#E91E79] focus:bg-white dark:focus:bg-[#1F1F24] text-sm font-medium text-[#1F1F24] dark:text-white placeholder:text-[#8E8E98] focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={busy}
+                className="w-full h-12 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white text-sm font-bold shadow-md cursor-pointer disabled:opacity-60"
+              >
+                {busy ? 'Sending...' : 'Send Reset Link'}
+              </button>
+            </form>
+
+            <div className="text-center">
+              <button
+                type="button"
+                onClick={() => switchMode('signin')}
+                className="text-xs font-bold text-[#E91E79] hover:underline cursor-pointer"
+              >
+                Back to Sign In
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* MODE 4: ACTIVATION CODE */}
+        {mode === 'code' && (
+          <div className="space-y-4">
+            <form onSubmit={handleActivationCodeSubmit} className="space-y-3">
+              <div className="relative">
+                <Ticket className="w-4 h-4 text-[#8E8E98] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={activationCode}
+                  onChange={(e) => setActivationCode(e.target.value.toUpperCase())}
+                  placeholder="Activation Code"
+                  aria-label="Activation Code"
+                  className="w-full h-12 pl-10 pr-4 rounded-xl bg-[#F4F4F6] dark:bg-[#261D30] border border-transparent focus:border-[#E91E79] focus:bg-white text-sm font-mono font-bold tracking-wider text-[#1F1F24] dark:text-white placeholder:font-sans placeholder:tracking-normal placeholder:font-medium placeholder:text-[#8E8E98] focus:outline-none"
+                />
+              </div>
+              <input
+                type="text"
+                value={activationName}
+                onChange={(e) => setActivationName(e.target.value)}
+                placeholder="Full Name (optional)"
+                className="w-full h-12 px-4 rounded-xl bg-[#F4F4F6] dark:bg-[#261D30] border border-transparent focus:border-[#E91E79] focus:bg-white text-sm font-medium text-[#1F1F24] dark:text-white placeholder:text-[#8E8E98] focus:outline-none"
+              />
+              <input
+                type="tel"
+                value={activationPhone}
+                onChange={(e) => setActivationPhone(e.target.value)}
+                placeholder="Phone Number (optional)"
+                className="w-full h-12 px-4 rounded-xl bg-[#F4F4F6] dark:bg-[#261D30] border border-transparent focus:border-[#E91E79] focus:bg-white text-sm font-medium text-[#1F1F24] dark:text-white placeholder:text-[#8E8E98] focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={busy}
+                className="w-full h-12 rounded-xl bg-[linear-gradient(135deg,#65C41C,#52B714)] text-white text-sm font-bold shadow-md cursor-pointer disabled:opacity-60"
+              >
+                {busy ? 'Activating...' : 'Activate Code'}
+              </button>
+            </form>
+
+            <div className="text-center">
+              <button
+                type="button"
+                onClick={() => switchMode('signin')}
+                className="text-xs font-bold text-[#E91E79] hover:underline cursor-pointer"
+              >
+                Back to Sign In
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 };

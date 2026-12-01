@@ -438,8 +438,8 @@ export const OwnerFinanceSectorGateView: React.FC<
                 </h3>
                 <p className="text-xs text-[#5C5C66] dark:text-[#F9F9FB]/85 leading-relaxed break-all">
                   {isRtl
-                    ? `الحساب المعتمد: ${ownerEmail || 'hamzaelhelaly08@gmail.com'}. يمكنك الآن إصدار رموز التفعيل واعتماد طلبات التعاقد.`
-                    : `Verified account: ${ownerEmail || 'hamzaelhelaly08@gmail.com'}.`}
+                    ? `الحساب المعتمد: ${ownerEmail || 'حساب المالك المعتمد'}. يمكنك الآن إصدار رموز التفعيل واعتماد طلبات التعاقد.`
+                    : `Verified account: ${ownerEmail || 'Owner Account'}.`}
                 </p>
               </div>
             </div>
@@ -666,7 +666,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                     : 'Owner Direct Login Password'}
                 </h3>
                 <p className="text-[11px] font-medium text-[#6E6E77] dark:text-[#F9F9FB]/75" dir="ltr">
-                  hamzaelhelaly08@gmail.com / hamza
+                  {ownerEmail || 'Owner Account'}
                 </p>
               </div>
             </div>
@@ -912,7 +912,7 @@ export const OwnerFinanceSectorGateView: React.FC<
               </h3>
               <p className="text-xs text-[#5C5C66] dark:text-[#F9F9FB]/85 leading-relaxed">
                 {isRtl
-                  ? 'لأمان النظام وإصدار رموز التفعيل واعتماد العقود، يرجى الدخول بحساب المالك المعتمد (hamzaelhelaly08@gmail.com) عبر كلمة المرور أو Google.'
+                  ? 'لأمان النظام وإصدار رموز التفعيل واعتماد العقود، يرجى الدخول بحساب المالك المعتمد عبر بوابة الدخول.'
                   : 'Issuing activation codes and approving contracts require verified Owner authentication.'}
               </p>
             </div>

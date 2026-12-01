@@ -283,7 +283,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
             isRtl={isRtl}
             variant="green_pill"
             compact
-            labelOverride={isRtl ? 'تحميل' : 'Install'}
+            labelOverride={isRtl ? 'تثبيت التطبيق' : 'Install App'}
             className="shrink-0"
           />
         </section>

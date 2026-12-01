@@ -80,7 +80,7 @@ export default defineConfig(() => {
         manifest: {
           id: '/',
           name: 'BASIT | باسط — منظومة الإعاشة والمزايا للشركة الوطنية اللوجستية',
-          short_name: 'BASIT | باسط',
+          short_name: 'BASIT باسط',
           description: 'الذراع الرقمي للشركة الوطنية اللوجستية لإدارة الإعاشة والتغذية للمصانع والشركات والمطابخ المركزية وكارت باسط.',
           lang: 'ar',
           dir: 'rtl',
@@ -151,7 +151,7 @@ export default defineConfig(() => {
             '**/vendor-firebase*',
             '**/vendor-qr*',
           ],
-          navigateFallbackDenylist: [/^\/habe/],
+          navigateFallbackDenylist: [/^\/habe/, /^\/api\//],
           runtimeCaching: [
             {
               urlPattern: /\/assets\/.*\.js$/i,

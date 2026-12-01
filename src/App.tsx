@@ -2,7 +2,16 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { onAuthStateChanged } from 'firebase/auth';
 import { CheckCircle2, ChefHat, Siren } from 'lucide-react';
-import { auth, ecosystemGoogleSignIn, logout } from './lib/firebase';
+import {
+  auth,
+  ecosystemGoogleSignIn,
+  ecosystemFacebookSignIn,
+  ecosystemAppleSignIn,
+  redirectAuthResultPromise,
+  getLastSocialAuthErrorMessage,
+  logout,
+} from './lib/firebase';
+import { safeFetchJson } from './lib/safeFetch';
 import { OwnerCmsProvider } from './context/OwnerCmsContext';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import {
@@ -181,36 +190,37 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
-    void fetch('/api/auth/session', { credentials: 'include' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { ok?: boolean; authenticated?: boolean; user?: Record<string, unknown> } | null) => {
-        if (!active || !data?.ok || !data.authenticated || !data.user) return;
-        const u = data.user;
-        setOtpSession({
-          email: String(u.email || ''),
-          uid: u.uid ? String(u.uid) : undefined,
-          username: u.username ? String(u.username) : undefined,
-          employeeCode: u.employeeCode ? String(u.employeeCode) : undefined,
-          canApproveHabe: Boolean(u.canApproveHabe),
-          fullName: String(u.fullName || ''),
-          verifiedAt: new Date().toLocaleTimeString('ar-EG'),
-          role: u.role as OtpCustomerSession['role'],
-          canonicalRole: u.canonicalRole as OtpCustomerSession['canonicalRole'],
-          tenantId: u.tenantId ? String(u.tenantId) : undefined,
-          tenantName: u.tenantName ? String(u.tenantName) : undefined,
-          tenantKind: u.tenantKind as OtpCustomerSession['tenantKind'],
-          contractedKitchenIds: Array.isArray(u.contractedKitchenIds)
-            ? (u.contractedKitchenIds as string[])
-            : undefined,
-          permissions: Array.isArray(u.permissions)
-            ? (u.permissions as string[])
-            : undefined,
-          approvalStatus: u.approvalStatus as OtpCustomerSession['approvalStatus'],
-          authKind: u.authKind as OtpCustomerSession['authKind'],
-          ownerPinVerified: Boolean(u.ownerPinVerified),
-        });
-      })
-      .catch(() => {});
+    void safeFetchJson<{ ok?: boolean; authenticated?: boolean; user?: Record<string, unknown> }>(
+      '/api/auth/session',
+      { credentials: 'include' }
+    ).then((res) => {
+      const data = res.data;
+      if (!active || !res.ok || !data?.ok || !data.authenticated || !data.user) return;
+      const u = data.user;
+      setOtpSession({
+        email: String(u.email || ''),
+        uid: u.uid ? String(u.uid) : undefined,
+        username: u.username ? String(u.username) : undefined,
+        employeeCode: u.employeeCode ? String(u.employeeCode) : undefined,
+        canApproveHabe: Boolean(u.canApproveHabe),
+        fullName: String(u.fullName || ''),
+        verifiedAt: new Date().toLocaleTimeString('ar-EG'),
+        role: u.role as OtpCustomerSession['role'],
+        canonicalRole: u.canonicalRole as OtpCustomerSession['canonicalRole'],
+        tenantId: u.tenantId ? String(u.tenantId) : undefined,
+        tenantName: u.tenantName ? String(u.tenantName) : undefined,
+        tenantKind: u.tenantKind as OtpCustomerSession['tenantKind'],
+        contractedKitchenIds: Array.isArray(u.contractedKitchenIds)
+          ? (u.contractedKitchenIds as string[])
+          : undefined,
+        permissions: Array.isArray(u.permissions)
+          ? (u.permissions as string[])
+          : undefined,
+        approvalStatus: u.approvalStatus as OtpCustomerSession['approvalStatus'],
+        authKind: u.authKind as OtpCustomerSession['authKind'],
+        ownerPinVerified: Boolean(u.ownerPinVerified),
+      });
+    });
 
     const unsub = onAuthStateChanged(auth, (user) => {
       setFirebaseUser(user);
@@ -218,16 +228,19 @@ export default function App() {
         void user
           .getIdToken()
           .then((idToken) =>
-            fetch('/api/auth/oauth-session', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              credentials: 'include',
-              body: JSON.stringify({ idToken }),
-            })
+            safeFetchJson<{ ok?: boolean; user?: Record<string, unknown> }>(
+              '/api/auth/oauth-session',
+              {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ idToken }),
+              }
+            )
           )
-          .then((res) => (res.ok ? res.json() : null))
-          .then((data: { ok?: boolean; user?: Record<string, unknown> } | null) => {
-            if (!active || !data?.ok || !data.user) return;
+          .then((res) => {
+            const data = res.data;
+            if (!active || !res.ok || !data?.ok || !data.user) return;
             const u = data.user;
             setOtpSession((prev) => ({
               email: String(u.email || prev?.email || ''),
@@ -246,8 +259,7 @@ export default function App() {
               authKind: 'google_firebase',
               ownerPinVerified: Boolean(u.ownerPinVerified),
             }));
-          })
-          .catch(() => {});
+          });
       }
     });
     return () => {
@@ -280,13 +292,14 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
-    void fetch('/api/client-requests', { credentials: 'include' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { ok?: boolean; requests?: Phase1RfqSubmission[] } | null) => {
-        if (!active || !data?.ok || !Array.isArray(data.requests)) return;
-        setRfqSubmissions(data.requests);
-      })
-      .catch(() => {});
+    void safeFetchJson<{ ok?: boolean; requests?: Phase1RfqSubmission[] }>(
+      '/api/client-requests',
+      { credentials: 'include' }
+    ).then((res) => {
+      const data = res.data;
+      if (!active || !res.ok || !data?.ok || !Array.isArray(data.requests)) return;
+      setRfqSubmissions(data.requests);
+    });
     return () => {
       active = false;
     };
@@ -314,6 +327,29 @@ export default function App() {
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  const completeFirebaseSignIn = useCallback(
+    (user: User) => {
+      setFirebaseUser(user);
+      const emailLower = (user.email || '').toLowerCase();
+      const isVerifiedOwner = Boolean(user.emailVerified) && emailLower === STRICT_OWNER_EMAIL;
+      const displayLabel = user.displayName || user.email || (lang === 'ar' ? 'عضو باسط' : 'BASIT Member');
+      showToast(lang === 'ar' ? `مرحباً ${displayLabel}` : `Welcome ${displayLabel}`);
+      navigateTo(isVerifiedOwner ? 'owner_finance' : 'home');
+    },
+    [lang, navigateTo, showToast]
+  );
+
+  useEffect(() => {
+    let active = true;
+    void redirectAuthResultPromise.then((redirectedUser) => {
+      if (!active || !redirectedUser) return;
+      completeFirebaseSignIn(redirectedUser);
+    });
+    return () => {
+      active = false;
+    };
+  }, [completeFirebaseSignIn]);
 
   const navigateBack = useCallback(() => {
     if (activeRoute === 'business' && selectedKitchenId) {
@@ -427,24 +463,30 @@ export default function App() {
         className="min-h-dvh w-full bg-[#FFFFFF] dark:bg-[#120D1D] flex justify-center"
       >
         <div className="relative w-full max-w-[430px] mx-auto min-h-dvh bg-[#FFFFFF] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] flex flex-col shadow-2xl sm:border-x sm:border-[#ECECF2] overflow-x-clip">
-          <MobileHeader
-            activeRoute={activeRoute}
-            titleAr={ROUTE_TITLES_AR[activeRoute]}
-            titleEn={ROUTE_TITLES_EN[activeRoute]}
-            lang={lang}
-            cartCount={totalCartCount}
-            darkMode={darkMode}
-            onToggleLanguage={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
-            onToggleDarkMode={() => setDarkMode((prev) => !prev)}
-            onOpenCart={() => setCartOpen(true)}
-            onOpenAbout={() => setAboutModalOpen(true)}
-            onBack={activeRoute !== 'home' ? navigateBack : undefined}
-            onNavigate={navigateTo}
-          />
+          {activeRoute !== 'auth_gate' && (
+            <MobileHeader
+              activeRoute={activeRoute}
+              titleAr={ROUTE_TITLES_AR[activeRoute]}
+              titleEn={ROUTE_TITLES_EN[activeRoute]}
+              lang={lang}
+              cartCount={totalCartCount}
+              darkMode={darkMode}
+              onToggleLanguage={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
+              onToggleDarkMode={() => setDarkMode((prev) => !prev)}
+              onOpenCart={() => setCartOpen(true)}
+              onOpenAbout={() => setAboutModalOpen(true)}
+              onBack={activeRoute !== 'home' ? navigateBack : undefined}
+              onNavigate={navigateTo}
+            />
+          )}
 
           <main
-            className={`flex-1 w-full pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] ${
-              activeRoute === 'home' ? 'px-0 pt-0' : 'px-3.5 pt-3'
+            className={`flex-1 w-full ${
+              activeRoute === 'auth_gate'
+                ? 'px-0 pt-0 pb-0'
+                : activeRoute === 'home'
+                  ? 'px-0 pt-0 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]'
+                  : 'px-3.5 pt-3 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]'
             }`}
           >
             {/* HOME SCREEN: Clean Reference Mockup Layout */}
@@ -832,10 +874,11 @@ export default function App() {
             />
           )}
 
-          {/* PRESERVED AUTH / RBAC LOGIN PORTAL */}
+          {/* CLEAN STANDALONE AUTH GATE */}
           {activeRoute === 'auth_gate' && (
             <Phase1LoginView
               lang={lang}
+              isAuthGateMode
               isGoogleAuthenticated={Boolean(firebaseUser)}
               googleDisplayName={firebaseUser?.displayName || undefined}
               googleEmail={firebaseUser?.email || undefined}
@@ -850,8 +893,11 @@ export default function App() {
                   session.email.toLowerCase() === STRICT_OWNER_EMAIL
                 ) {
                   navigateTo('owner_finance');
+                } else {
+                  navigateTo('home');
                 }
               }}
+              onFirebaseAuthSuccess={completeFirebaseSignIn}
               onActivationCodeRedeemed={(card) => {
                 if (card) {
                   setCardActivated(true);
@@ -865,12 +911,32 @@ export default function App() {
                 setCardActivated(false);
                 setCardRecord(null);
               }}
-              onGoogleSignIn={() => {
-                void ecosystemGoogleSignIn().catch((err) => {
-                  showToast(
-                    err instanceof Error ? err.message : 'تعذر تسجيل الدخول بجوجل'
-                  );
-                });
+              onGoogleSignIn={async () => {
+                const user = await ecosystemGoogleSignIn();
+                if (user) {
+                  completeFirebaseSignIn(user);
+                } else {
+                  const errMsg = getLastSocialAuthErrorMessage(lang);
+                  if (errMsg) showToast(errMsg);
+                }
+              }}
+              onFacebookSignIn={async () => {
+                const user = await ecosystemFacebookSignIn();
+                if (user) {
+                  completeFirebaseSignIn(user);
+                } else {
+                  const errMsg = getLastSocialAuthErrorMessage(lang);
+                  if (errMsg) showToast(errMsg);
+                }
+              }}
+              onAppleSignIn={async () => {
+                const user = await ecosystemAppleSignIn();
+                if (user) {
+                  completeFirebaseSignIn(user);
+                } else {
+                  const errMsg = getLastSocialAuthErrorMessage(lang);
+                  if (errMsg) showToast(errMsg);
+                }
               }}
               onSignOutGoogle={() => {
                 void fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
@@ -878,6 +944,7 @@ export default function App() {
                 setOtpSession(null);
               }}
               onBackHome={() => navigateTo('home')}
+              onContinueAsGuest={() => navigateTo('home')}
               onOpenAdminHub={() => navigateTo('owner_finance')}
               onShowToast={showToast}
             />
@@ -943,7 +1010,9 @@ export default function App() {
           )}
 
           <OfflineIndicator isRtl={lang === 'ar'} />
-          <BottomNavBar activeRoute={activeRoute} lang={lang} onNavigate={navigateTo} />
+          {activeRoute !== 'auth_gate' && (
+            <BottomNavBar activeRoute={activeRoute} lang={lang} onNavigate={navigateTo} />
+          )}
 
           <AboutBasitModal
             isOpen={aboutModalOpen}

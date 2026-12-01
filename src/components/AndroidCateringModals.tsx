@@ -207,7 +207,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
         : '',
       activeModal === 'courier_apply' ? `${isRtl ? 'المركبة' : 'Vehicle'}: ${courierVehicle}` : '',
       activeModal === 'kitchen_partner_apply'
-        ? `الطاقة: ${partnerCapacity} | HACCP: ${hasHaccpCert ? 'معتمد' : 'قيد الاستخراج'} | توجيه الإدارة: hamzaelhelaly08@gmail.com`
+        ? `الطاقة: ${partnerCapacity} | HACCP: ${hasHaccpCert ? 'معتمد' : 'قيد الاستخراج'} | توجيه الإدارة العليا`
         : '',
       notes.trim(),
     ].filter(Boolean);
@@ -221,10 +221,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
       country,
       dialCode: countryObj.dialCode,
       phone: phone.trim(),
-      email:
-        activeModal === 'kitchen_partner_apply'
-          ? email.trim() || 'hamzaelhelaly08@gmail.com'
-          : email.trim(),
+      email: email.trim(),
       serviceCategory:
         activeModal === 'emergency_catering'
           ? `وجبات طوارئ (${emergencyReason})`
@@ -295,8 +292,8 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                         : '24/7 Emergency Catering Desk — Nationwide Coverage'
                       : activeModal === 'kitchen_partner_apply'
                         ? isRtl
-                          ? 'مراجعة واعتماد الإدارة العليا: hamzaelhelaly08@gmail.com'
-                          : 'Executive Review: hamzaelhelaly08@gmail.com'
+                          ? 'مراجعة واعتماد الإدارة العليا — BASIT'
+                          : 'Executive Review — BASIT'
                         : isRtl
                           ? 'استجابة سريعة من تشغيل باسط | BASIT'
                           : 'Fast BASIT Operations Desk'}
@@ -331,8 +328,8 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                       <Mail className="w-4 h-4 shrink-0" />
                       <span>
                         {isRtl
-                          ? 'موجّه لإدارة الشراكات: hamzaelhelaly08@gmail.com'
-                          : 'Routed to Executive Partner Desk: hamzaelhelaly08@gmail.com'}
+                          ? 'موجّه لإدارة الشراكات المركزية — BASIT'
+                          : 'Routed to Executive Partner Desk — BASIT'}
                       </span>
                     </div>
                   )}
@@ -351,12 +348,12 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                   {activeModal === 'kitchen_partner_apply' && (
                     <div className="p-3 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] border border-[#ECECF2] text-[#FFFFFF] flex items-center justify-between gap-2">
                       <div className="space-y-0.5">
-                        <div className="text-[11px] font-black text-[#FF4D8D] flex items-center gap-1.5">
-                          <ShieldCheck className="w-4 h-4 text-[#FF4D8D]" />
+                        <div className="text-[11px] font-black text-white flex items-center gap-1.5">
+                          <ShieldCheck className="w-4 h-4 text-white" />
                           <span>{isRtl ? 'قناة اعتماد المطابخ المركزية' : 'Central Kitchen Approval Channel'}</span>
                         </div>
-                        <p className="text-[10px] font-bold text-[#F9F9FB]/90" dir="ltr">
-                          hamzaelhelaly08@gmail.com
+                        <p className="text-[10px] font-bold text-white/90">
+                          {isRtl ? 'مراجعة مباشرة من إدارة الجودة والتشغيل' : 'Direct Operations & Quality Desk Review'}
                         </p>
                       </div>
                     </div>
