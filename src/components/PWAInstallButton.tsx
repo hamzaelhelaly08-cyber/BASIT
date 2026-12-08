@@ -242,6 +242,18 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                       : 'Select "Install App" (WebAPK) rather than "Create Shortcut" for a standalone app icon.'}
                   </p>
                 </div>
+                <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300/70 text-[11px] leading-relaxed text-amber-950 dark:text-amber-200 space-y-1">
+                  <div className="font-black">
+                    {isRtl
+                      ? 'لماذا قد تظهر علامة المتصفح (الويب) على الأيقونة؟'
+                      : 'Why might a browser badge appear on the icon?'}
+                  </div>
+                  <p>
+                    {isRtl
+                      ? 'إذا تم التثبيت من رابط معاينة محمي بتسجيل دخول (مثل ais-dev أو معاينة Vercel محمية)، أو باختيار «إنشاء اختصار» بدلاً من «تثبيت التطبيق»، يضيف الهاتف اختصار متصفح. افتح الرابط العام المباشر في Chrome واحذف الأيقونة القديمة ثم اختر «تثبيت التطبيق».'
+                      : 'Installing from an auth-gated preview URL (e.g. ais-dev or protected Vercel preview) or choosing "Create Shortcut" creates a browser shortcut. Open the public production URL directly in Chrome, remove any old shortcut, and choose "Install App".'}
+                  </p>
+                </div>
                 <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300/60 flex items-center gap-2 text-[11px] font-bold text-emerald-900 dark:text-emerald-200">
                   <ShieldCheck className="w-4 h-4 shrink-0 text-[#52B714]" />
                   <span>

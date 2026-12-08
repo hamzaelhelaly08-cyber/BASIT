@@ -9521,6 +9521,7 @@ async function startServer() {
   // Always serve a complete standalone Web App Manifest in both Dev and Prod
   app.get('/manifest.webmanifest', (_req: Request, res: Response) => {
     res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+    res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Cache-Control', 'no-cache');
     res.json({
       id: '/',
