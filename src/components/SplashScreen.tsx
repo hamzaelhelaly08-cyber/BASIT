@@ -1,10 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CreditCard, ShieldCheck, Sparkles } from 'lucide-react';
 import { LanguageCode } from '../data/phase1Data';
-import {
-  BASIT_CARD_FRONT_ASSET,
-  BASIT_CARD_BACK_ASSET,
-} from '../data/basetBenefitsData';
+import { BASIT_OFFICIAL_CARD_ASSET } from '../data/basetBenefitsData';
 import {
   MobileCoverWaves,
   BottomRoyalWaveFooter,
@@ -89,16 +86,11 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
           />
 
           {/* Frosted Glassmorphism Card Showcase Pedestal */}
-          <div className="relative w-full rounded-[28px] p-2.5 bg-[#16082E] border border-[#FFB3CE]/60 shadow-[0_24px_60px_rgba(0,0,0,0.5),0_0_32px_rgba(255,213,79,0.28)] overflow-hidden space-y-2">
+          <div className="relative w-full rounded-[28px] p-2.5 bg-[#16082E] border border-[#FFB3CE]/60 shadow-[0_24px_60px_rgba(0,0,0,0.5),0_0_32px_rgba(255,213,79,0.28)] overflow-hidden">
             <img
-              src={BASIT_CARD_FRONT_ASSET}
-              alt="كارت باسط الرسمي — الوجه الأمامي"
-              className="relative z-10 w-full h-auto max-h-[165px] object-contain mx-auto rounded-xl"
-            />
-            <img
-              src={BASIT_CARD_BACK_ASSET}
-              alt="كارت باسط الرسمي — الوجه الخلفي"
-              className="relative z-10 w-full h-auto max-h-[165px] object-contain mx-auto rounded-xl"
+              src={BASIT_OFFICIAL_CARD_ASSET}
+              alt="كارت باسط الرسمي المعتمد — الوجه الأمامي والخلفي"
+              className="relative z-10 w-full h-auto max-h-[220px] object-contain mx-auto rounded-xl"
             />
           </div>
         </div>

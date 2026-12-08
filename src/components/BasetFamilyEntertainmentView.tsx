@@ -16,8 +16,7 @@ import {
 } from 'lucide-react';
 import type { LanguageCode } from '../data/phase1Data';
 import {
-  BASIT_CARD_FRONT_ASSET,
-  BASIT_CARD_BACK_ASSET,
+  BASIT_OFFICIAL_CARD_ASSET,
   BASET_ENTERTAINMENT_HERO_ASSET,
   FAMILY_ENTERTAINMENT_CATEGORIES,
   type EntertainmentIconKind,
@@ -160,21 +159,12 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
             </p>
           </div>
 
-          <div className="flex items-center gap-1 shrink-0">
-            <div className="w-12 rounded-md overflow-hidden border border-white/70 bg-white shadow-sm">
-              <img
-                src={BASIT_CARD_FRONT_ASSET}
-                alt="كارت باسط — الوجه الأمامي"
-                className="w-full h-auto object-contain"
-              />
-            </div>
-            <div className="w-12 rounded-md overflow-hidden border border-white/70 bg-white shadow-sm">
-              <img
-                src={BASIT_CARD_BACK_ASSET}
-                alt="كارت باسط — الوجه الخلفي"
-                className="w-full h-auto object-contain"
-              />
-            </div>
+          <div className="w-16 shrink-0 rounded-lg overflow-hidden border border-white/70 bg-white shadow-sm">
+            <img
+              src={BASIT_OFFICIAL_CARD_ASSET}
+              alt="كارت باسط الرسمي — الوجه الأمامي والخلفي"
+              className="w-full h-auto object-contain"
+            />
           </div>
         </div>
       </section>

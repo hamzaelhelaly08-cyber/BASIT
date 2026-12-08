@@ -60,10 +60,7 @@ import { PWAInstallButton } from './PWAInstallButton';
 import { AL_AIN_RESTAURANTS, PARTNER_ENTERTAINMENT_VENUES } from '../data/visitorWorldData';
 import { BasitBrandMark } from './BasitBrandMark';
 import { MobileCoverWaves } from './MobileCoverFrame';
-import {
-  BASIT_CARD_FRONT_ASSET,
-  BASIT_CARD_BACK_ASSET,
-} from '../data/basetBenefitsData';
+import { BASIT_OFFICIAL_CARD_ASSET } from '../data/basetBenefitsData';
 
 export interface NotificationItem {
   id: string;
@@ -982,18 +979,11 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-x-8 bottom-1 h-8 rounded-full bg-[#FFB3CE]/30 blur-xl"
                     />
-                    <div className="relative z-10 grid grid-cols-2 gap-1.5 w-full">
-                      <img
-                        src={BASIT_CARD_FRONT_ASSET}
-                        alt={isRtl ? 'بطاقة باسط الرسمية — الوجه الأمامي' : 'Official BASIT Card Front'}
-                        className="w-full h-auto rounded-lg object-contain group-hover:scale-[1.02] transition-transform"
-                      />
-                      <img
-                        src={BASIT_CARD_BACK_ASSET}
-                        alt={isRtl ? 'بطاقة باسط الرسمية — الوجه الخلفي' : 'Official BASIT Card Back'}
-                        className="w-full h-auto rounded-lg object-contain group-hover:scale-[1.02] transition-transform"
-                      />
-                    </div>
+                    <img
+                      src={BASIT_OFFICIAL_CARD_ASSET}
+                      alt={isRtl ? 'بطاقة باسط الرسمية المعتمدة — الوجه الأمامي والخلفي' : 'Official BASIT Card Front & Back'}
+                      className="relative z-10 w-full max-h-[185px] object-contain rounded-xl group-hover:scale-[1.02] transition-transform"
+                    />
                   </button>
 
                   <div className="grid grid-cols-1 gap-2">
