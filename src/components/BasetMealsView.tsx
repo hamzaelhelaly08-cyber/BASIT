@@ -3,11 +3,8 @@ import {
   HeartHandshake,
   ShieldAlert,
   Siren,
-  ArrowRight,
-  ArrowLeft,
   Phone,
   Building2,
-  CheckCircle2,
   Truck,
   PackageCheck,
 } from 'lucide-react';
@@ -38,7 +35,6 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
   onToast,
 }) => {
   const isRtl = lang === 'ar';
-  const BackIcon = isRtl ? ArrowRight : ArrowLeft;
   const [activeCategory, setActiveCategory] = useState<BasetMealCategory>('charity');
 
   const categories: {
@@ -69,22 +65,6 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
 
   return (
     <div className="space-y-4 pb-3">
-      {/* Top Bar */}
-      <div className="flex items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={onBackHome}
-          className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-black text-[#1F1F24] dark:text-white cursor-pointer shadow-xs"
-        >
-          <BackIcon className="w-4 h-4 text-[#E91E79]" />
-          <span>{isRtl ? 'الرئيسية' : 'Home'}</span>
-        </button>
-
-        <span className="text-xs font-black text-[#E91E79] dark:text-[#FF4D8D]">
-          {isRtl ? 'وجبات باسط — 3 مسارات إنسانية وعاجلة' : 'BASIT Meals — 3 Core Tracks'}
-        </span>
-      </div>
-
       {/* Strictly 3 Categories Switcher */}
       <div
         role="tablist"
@@ -133,141 +113,74 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
         />
       )}
 
-      {/* Category 2: وجبات الإغاثة والكوارث */}
+      {/* Category 2: وجبات الإغاثة والكوارث (Visual Card + Concise Icon Specs Only) */}
       {activeCategory === 'relief' && (
-        <div className="space-y-4">
-          <section className="rounded-3xl bg-[linear-gradient(135deg,#1F1F24,#331630,#E91E79)] text-white p-5 space-y-3 shadow-lg">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-[10px] font-black">
-              <ShieldAlert className="w-3.5 h-3.5 text-white" />
-              <span>{isRtl ? 'المسار الثاني — وجبات الإغاثة والكوارث' : 'Humanitarian & Disaster Relief'}</span>
+        <div className="rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] overflow-hidden shadow-xs">
+          <div className="aspect-[16/9] w-full bg-[#1F1F24] overflow-hidden">
+            <img
+              src={CHARITY_CARAVAN_CARTONS_IMG}
+              alt={isRtl ? 'قافلة الإغاثة والكوارث' : 'Disaster Relief Convoy'}
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="p-3.5 space-y-3">
+            <div className="grid grid-cols-2 gap-2 text-[11px] font-black">
+              <div className="p-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] flex items-center gap-2">
+                <PackageCheck className="w-4 h-4 text-[#52B714] shrink-0" />
+                <span>{isRtl ? 'عبوات إغاثة معقمة' : 'Sealed Packs'}</span>
+              </div>
+              <div className="p-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] flex items-center gap-2">
+                <Truck className="w-4 h-4 text-[#E91E79] shrink-0" />
+                <span>{isRtl ? '5 مطابخ مركزية' : '5 Kitchens'}</span>
+              </div>
+              <div className="p-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-[#E91E79] shrink-0" />
+                <span className="truncate tabular-nums">ADIB: 200000584581</span>
+              </div>
+              <div className="p-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] flex items-center gap-2">
+                <Phone className="w-4 h-4 text-[#E91E79] shrink-0" />
+                <span dir="ltr" className="font-mono">{VODAFONE_CASH_NUMBER}</span>
+              </div>
             </div>
-            <h1 className="text-xl font-black text-white leading-snug">
-              {isRtl ? 'قوافل الإغاثة والكوارث والتعبئة الميدانية' : 'Disaster Relief & Rapid Food Convoys'}
-            </h1>
-            <p className="text-xs text-white/90 leading-relaxed">
-              {isRtl
-                ? 'تجهيز وتعبئة إمدادات الإغاثة الجافة والوجبات المعقمة لحالات الكوارث والأزمات بالتنسيق مع الهلال الأحمر المصري.'
-                : 'Rapid deployment of dry food supplies and sealed emergency rations with the Egyptian Red Crescent.'}
-            </p>
-          </section>
 
-          <div className="rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] overflow-hidden shadow-xs">
-            <div className="aspect-[16/9] w-full bg-[#1F1F24] overflow-hidden">
-              <img
-                src={CHARITY_CARAVAN_CARTONS_IMG}
-                alt={isRtl ? 'قافلة الإغاثة والكوارث' : 'Disaster Relief Convoy'}
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="p-4 space-y-3">
-              <h2 className="text-sm font-black text-[#1F1F24] dark:text-white">
-                {isRtl ? 'مواصفات قوافل الإغاثة المعتمدة' : 'Relief Convoy Specifications'}
-              </h2>
-              <ul className="space-y-2 text-xs font-semibold text-[#1F1F24] dark:text-[#F9F9FB]">
-                <li className="flex items-start gap-2">
-                  <PackageCheck className="w-4 h-4 text-[#52B714] shrink-0 mt-0.5" />
-                  <span>
-                    {isRtl
-                      ? 'عبوات إغاثة مغلفة ومقاومة للرطوبة جاهزة للشحن البري الفوري.'
-                      : 'Moisture-resistant sealed food packs ready for immediate dispatch.'}
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Truck className="w-4 h-4 text-[#E91E79] shrink-0 mt-0.5" />
-                  <span>
-                    {isRtl
-                      ? 'سلاسل توريد من المطابخ المركزية في بدر والعاشر من رمضان ومدينة نصر والشيخ زايد.'
-                      : 'Supplied across our 5 certified central kitchens.'}
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Building2 className="w-4 h-4 text-[#E91E79] shrink-0 mt-0.5" />
-                  <span>
-                    {isRtl
-                      ? 'حساب جمعية الهلال الأحمر المصري (مصرف أبوظبي الإسلامي): 200000584581'
-                      : 'Egyptian Red Crescent ADIB Account: 200000584581'}
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Phone className="w-4 h-4 text-[#E91E79] shrink-0 mt-0.5" />
-                  <span>
-                    {isRtl ? 'فودافون كاش للتنسيق السريع: ' : 'Vodafone Cash: '}
-                    <span dir="ltr" className="font-mono font-black">{VODAFONE_CASH_NUMBER}</span>
-                  </span>
-                </li>
-              </ul>
-
-              <button
-                type="button"
-                onClick={onOpenReliefQuoteModal}
-                className="w-full min-h-[46px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
-              >
-                <ShieldAlert className="w-4 h-4 text-white" />
-                <span>{isRtl ? 'تنسيق قافلة إغاثة للجمعيات والشركات' : 'Coordinate Relief Convoy'}</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={onOpenReliefQuoteModal}
+              className="w-full min-h-[46px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+            >
+              <ShieldAlert className="w-4 h-4 text-white" />
+              <span>{isRtl ? 'تنسيق قافلة إغاثة' : 'Coordinate Relief Convoy'}</span>
+            </button>
           </div>
         </div>
       )}
 
-      {/* Category 3: الوجبات الطارئة */}
+      {/* Category 3: الوجبات الطارئة (Icon-Driven Concise Specs + Direct CTA) */}
       {activeCategory === 'emergency' && (
-        <div className="space-y-4">
-          <section className="rounded-3xl bg-[linear-gradient(135deg,#DC2626,#991B1B)] text-white p-5 space-y-3 shadow-lg">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-[10px] font-black">
-              <Siren className="w-3.5 h-3.5 text-white" />
-              <span>{isRtl ? 'المسار الثالث — استجابة طوارئ 24/7' : 'Emergency Catering 24/7'}</span>
+        <div className="rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] p-4 space-y-3.5 shadow-xs">
+          <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-black">
+            <div className="p-2.5 rounded-2xl bg-red-50 dark:bg-red-950/30 flex flex-col items-center gap-1.5">
+              <Siren className="w-5 h-5 text-[#DC2626]" />
+              <span>{isRtl ? 'استجابة 24/7' : '24/7 Dispatch'}</span>
             </div>
-            <h1 className="text-xl font-black text-white leading-snug">
-              {isRtl ? 'الوجبات الطارئة والتغطية الفورية لجميع المحافظات' : '24/7 Emergency Meal Dispatch Nationwide'}
-            </h1>
-            <p className="text-xs text-white/90 leading-relaxed">
-              {isRtl
-                ? 'خدمة إنقاذ فورية للمصانع والشركات والمستشفيات والمواقع البترولية عند تعثر المورد الحالي أو في حالات الطوارئ التشغيلية.'
-                : 'Rapid replacement meal dispatch for factories, corporate sites, hospitals & oil rigs during supply disruptions.'}
-            </p>
-          </section>
-
-          <div className="rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] p-4 space-y-3.5 shadow-xs">
-            <h2 className="text-sm font-black text-[#1F1F24] dark:text-white">
-              {isRtl ? 'ماذا تشمل تغطية الطوارئ؟' : 'What Emergency Coverage Includes'}
-            </h2>
-            <ul className="space-y-2 text-xs font-semibold text-[#1F1F24] dark:text-[#F9F9FB]">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#52B714] shrink-0 mt-0.5" />
-                <span>
-                  {isRtl
-                    ? 'تحرك لوجستي خلال ساعات من أقرب مطبخ مركزي معتمد (5 مطابخ تغطي الجمهورية).'
-                    : 'Dispatch within hours from the nearest certified central kitchen.'}
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#52B714] shrink-0 mt-0.5" />
-                <span>
-                  {isRtl
-                    ? 'وجبات ساخنة في عبوات حرارية جاهزة للورديات من 50 إلى 5,000+ وجبة.'
-                    : 'Hot thermal-sealed meals from 50 to 5,000+ portions.'}
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#52B714] shrink-0 mt-0.5" />
-                <span>
-                  {isRtl
-                    ? 'تغطية شاملة لمواقع البريمة والبترول والأطراف دون توقف.'
-                    : 'Full coverage for petroleum rigs & remote border sites.'}
-                </span>
-              </li>
-            </ul>
-
-            <button
-              type="button"
-              onClick={onOpenEmergencyModal}
-              className="w-full min-h-[48px] rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-black flex items-center justify-center gap-2 cursor-pointer shadow-md"
-            >
-              <Siren className="w-4 h-4 text-white" />
-              <span>{isRtl ? 'تسجيل طلب وجبات طارئة فوري الآن' : 'Dispatch Emergency Meals Now'}</span>
-            </button>
+            <div className="p-2.5 rounded-2xl bg-[#F9F9FB] dark:bg-[#2A1B28] flex flex-col items-center gap-1.5">
+              <PackageCheck className="w-5 h-5 text-[#52B714]" />
+              <span>{isRtl ? '50–5,000+ وجبة' : '50–5,000+ Meals'}</span>
+            </div>
+            <div className="p-2.5 rounded-2xl bg-[#F9F9FB] dark:bg-[#2A1B28] flex flex-col items-center gap-1.5">
+              <Truck className="w-5 h-5 text-[#E91E79]" />
+              <span>{isRtl ? 'كافة المحافظات' : 'Nationwide'}</span>
+            </div>
           </div>
+
+          <button
+            type="button"
+            onClick={onOpenEmergencyModal}
+            className="w-full min-h-[48px] rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-black flex items-center justify-center gap-2 cursor-pointer shadow-md"
+          >
+            <Siren className="w-4 h-4 text-white" />
+            <span>{isRtl ? 'طلب وجبات طوارئ فوري' : 'Dispatch Emergency Meals'}</span>
+          </button>
         </div>
       )}
     </div>

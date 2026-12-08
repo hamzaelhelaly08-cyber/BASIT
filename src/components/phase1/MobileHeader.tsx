@@ -8,7 +8,8 @@ export type ExtendedAppRoute =
   | AppRoute
   | 'al_ain'
   | 'auth_gate'
-  | 'gnh_export';
+  | 'gnh_export'
+  | 'basit_zero';
 
 interface MobileHeaderProps {
   activeRoute: ExtendedAppRoute;

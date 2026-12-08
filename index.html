@@ -29,6 +29,15 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="/pwa-192x192.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
+    <script>
+      window.__basitDeferredInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__basitDeferredInstallPrompt = e;
+        window.__basitPromptBootPath = window.location.search;
+        window.dispatchEvent(new CustomEvent('basit:install-ready'));
+      });
+    </script>
   </head>
   <body class="bg-[#FFFFFF] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] antialiased selection:bg-[#E91E79] selection:text-white">
     <div id="root">

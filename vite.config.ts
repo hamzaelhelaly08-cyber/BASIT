@@ -120,10 +120,7 @@ export default defineConfig(() => {
           globPatterns: [
             'index.html',
             'habe.html',
-            'manifest*.webmanifest',
-            'favicon.ico',
-            'pwa-*.png',
-            'apple-touch-icon.png',
+            'manifest-habe.webmanifest',
             'assets/main-*.js',
             'assets/habe-*.js',
             'assets/vendor-react-*.js',

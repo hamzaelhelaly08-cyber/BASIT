@@ -1,11 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import {
-  UtensilsCrossed,
   FileText,
   Eye,
   CheckCircle2,
-  ArrowRight,
-  ArrowLeft,
 } from 'lucide-react';
 import {
   EIGHT_CATERING_MENUS,
@@ -37,10 +34,8 @@ export const MenusHubView: React.FC<MenusHubViewProps> = ({
   lang,
   onSelectMenu,
   onRequestQuote,
-  onBackHome,
 }) => {
   const isRtl = lang === 'ar';
-  const BackIcon = isRtl ? ArrowRight : ArrowLeft;
   const [filter, setFilter] = useState<MenuFilter>('all');
 
   const filteredMenus = useMemo(() => {
@@ -57,43 +52,16 @@ export const MenusHubView: React.FC<MenusHubViewProps> = ({
   ];
 
   return (
-    <div className="space-y-4 pb-3">
-      {/* Top Action Strip */}
-      <div className="flex items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={onBackHome}
-          className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-black text-[#1F1F24] dark:text-white cursor-pointer shadow-xs"
-        >
-          <BackIcon className="w-4 h-4 text-[#E91E79]" />
-          <span>{isRtl ? 'الرئيسية' : 'Home'}</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onRequestQuote()}
-          className="min-h-[44px] px-4 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
-        >
-          <FileText className="w-4 h-4 text-white" />
-          <span>{isRtl ? 'اطلب تسعير منيو' : 'Request Menu Quote'}</span>
-        </button>
-      </div>
-
-      {/* Hero Header */}
-      <section className="rounded-3xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white p-4 shadow-md space-y-2">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/20 text-white text-[10px] font-black">
-          <UtensilsCrossed className="w-3.5 h-3.5 text-white" />
-          <span>{isRtl ? 'دليل المنيوهات المعتمد' : 'Certified Catering Menus'}</span>
-        </div>
-        <h1 className="text-lg font-black text-white leading-snug">
-          {isRtl ? 'قوائم الطعام والمنيوهات المرتبة (8 منيوهات)' : '8 Organized Catering Menus'}
-        </h1>
-        <p className="text-xs text-white/90 leading-relaxed">
-          {isRtl
-            ? 'اختر القائمة المناسبة لطبيعة التعاقد لاستعراض الأطباق وطلب عرض السعر المخصص.'
-            : 'Explore curated menus for factories, conferences, hospitals, fitness, and charity.'}
-        </p>
-      </section>
+    <div className="space-y-3.5 pb-3">
+      {/* Compact Primary Action */}
+      <button
+        type="button"
+        onClick={() => onRequestQuote()}
+        className="w-full min-h-[46px] px-4 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+      >
+        <FileText className="w-4 h-4 text-white" />
+        <span>{isRtl ? 'اطلب تسعير منيو' : 'Request Menu Quote'}</span>
+      </button>
 
       {/* Filter Segmented Control */}
       <div

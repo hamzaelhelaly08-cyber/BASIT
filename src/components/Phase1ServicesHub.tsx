@@ -491,13 +491,8 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                   </div>
                   <div>
                     <h2 className="text-sm font-black text-[#1F1F24] dark:text-white">
-                      {isRtl ? 'متابعة حالة التعاقد قيد المراجعة' : 'Track Contract Application Status'}
+                      {isRtl ? 'حالة طلب التعاقد' : 'Contract Request Status'}
                     </h2>
-                    <p className="text-[11px] font-medium text-[#6E6E77] dark:text-[#F9F9FB]/75">
-                      {isRtl
-                        ? 'اعرف المرحلة الحالية لطلبك برقم المتابعة أو رقم الهاتف أو البريد'
-                        : 'Check your live approval stage using tracking code, phone, or email'}
-                    </p>
                   </div>
                 </div>
                 <button
@@ -700,42 +695,9 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
           </div>
         )}
 
-        {/* ACTION VIEW 1: JOIN AS CLIENT / QUOTATION / JOIN KITCHEN */}
+        {/* ACTION VIEW 1: JOIN AS CLIENT / QUOTATION */}
         {clientFlowTab === 'join_client' && (
           <>
-            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] shadow-xs">
-              <button
-                type="button"
-                onClick={() => {
-                  setFormType('quotation');
-                  setIsReviewingBeforeSend(false);
-                  setLastSubmitted(null);
-                }}
-                className={`min-h-[44px] px-2 py-2 rounded-xl text-[11px] leading-tight text-center font-black transition-colors cursor-pointer flex items-center justify-center ${
-                  formType === 'quotation'
-                    ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white shadow-xs'
-                    : 'text-[#6E6E77] dark:text-[#F9F9FB]/85'
-                }`}
-              >
-                {isRtl ? 'انضمام شركة / طلب عرض سعر' : t.quoteModalTitle}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setFormType('join_kitchen');
-                  setIsTestSampleMode(false);
-                  setIsReviewingBeforeSend(false);
-                  setLastSubmitted(null);
-                }}
-                className={`min-h-[44px] px-2 py-2 rounded-xl text-[11px] leading-tight text-center font-black transition-colors cursor-pointer flex items-center justify-center ${
-                  formType === 'join_kitchen'
-                    ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white shadow-xs'
-                    : 'text-[#6E6E77] dark:text-[#F9F9FB]/85'
-                }`}
-              >
-                {t.joinKitchenTitle}
-              </button>
-            </div>
 
         {/* Confirmed Order Receipt */}
         {lastSubmitted && (
@@ -870,11 +832,6 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                   <h2 className="text-lg font-black text-[#1F1F24] dark:text-white">
                     {formType === 'join_kitchen' ? t.joinKitchenTitle : t.quoteModalTitle}
                   </h2>
-                  <p className="text-xs font-medium text-[#64748B] dark:text-slate-300 mt-0.5">
-                    {isRtl
-                      ? 'أدخل بياناتك، راجعها أو عدّلها في الخطوة التالية، ثم أرسل واحصل على رقم متابعة فريد.'
-                      : 'Fill in your details, review or edit before sending, and receive a unique tracking code.'}
-                  </p>
                 </div>
               </div>
 

@@ -102,13 +102,8 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
             <span>{isRtl ? 'محسوب السعرات والبروتين' : 'Macro & Calorie Tracked'}</span>
           </div>
           <h2 className="text-xl font-black leading-tight text-[#FFFFFF]">
-            {isRtl ? 'باسط هيلثي — التغذية الصحية المتوازنة' : 'BASIT HEALTHY — Balanced Nutrition'}
+            {isRtl ? 'باسط هيلثي' : 'BASIT HEALTHY'}
           </h2>
-          <p className="text-xs text-[#F9F9FB]/90 leading-relaxed">
-            {isRtl
-              ? 'وجبات صحية طازجة، باقات متوازنة السعرات، ومنيو الهيلثي والجيم المعتمد.'
-              : 'Fresh wholesome bowls, calorie-balanced plans, and our approved Healthy & Gym menu.'}
-          </p>
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <button
               type="button"

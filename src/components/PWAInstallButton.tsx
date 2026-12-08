@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Download,
   Smartphone,
@@ -9,6 +9,7 @@ import {
   MoreVertical,
   ExternalLink,
   ShieldCheck,
+  CheckCircle2,
 } from 'lucide-react';
 import { usePWAInstall } from '../lib/usePWAInstall';
 import { BASIT_OFFICIAL_LOGO_PNG } from './BasitBrandMark';
@@ -30,11 +31,26 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 }) => {
   const { isInstallable, isInstalled, isIOS, isInIframe, install } = usePWAInstall();
   const [showInstallGuide, setShowInstallGuide] = useState(false);
+  const [installing, setInstalling] = useState(false);
 
   const isGreen = variant === 'green_pill';
 
-  if (isInstalled && !isGreen) {
-    return null;
+  useEffect(() => {
+    if (isInstallable && showInstallGuide) {
+      // Keep guide available or let user click 1-tap button directly inside modal
+    }
+  }, [isInstallable, showInstallGuide]);
+
+  if (isInstalled) {
+    if (!isGreen) return null;
+    return (
+      <span
+        className={`inline-flex items-center justify-center gap-1.5 min-h-[42px] rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-2 text-[11px] font-black text-emerald-700 whitespace-nowrap ${className}`}
+      >
+        <CheckCircle2 className="w-4 h-4 shrink-0 text-[#52B714]" />
+        <span>{isRtl ? 'التطبيق مثبّت' : 'Installed'}</span>
+      </span>
+    );
   }
 
   const standaloneUrl =
@@ -48,31 +64,34 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
     ? labelOverride
     : compact
       ? isRtl
-        ? 'تحميل'
-        : 'Install'
+        ? 'تثبيت التطبيق'
+        : 'Install App'
       : isRtl
         ? 'تثبيت التطبيق على الهاتف'
         : 'Install Mobile App';
 
-  if (isInstallable) {
-    return (
-      <button
-        type="button"
-        onClick={() => void install()}
-        className={buttonClasses}
-        title={isRtl ? 'تثبيت تطبيق BASIT | باسط كتطبيق مستقل' : 'Install BASIT Standalone App'}
-      >
-        <Download className="w-4 h-4 shrink-0 text-white" />
-        <span>{defaultLabel}</span>
-      </button>
-    );
-  }
+  const handlePrimaryClick = async () => {
+    if (isInstallable) {
+      setInstalling(true);
+      try {
+        const accepted = await install();
+        if (accepted) {
+          setShowInstallGuide(false);
+        }
+      } finally {
+        setInstalling(false);
+      }
+      return;
+    }
+    setShowInstallGuide(true);
+  };
 
   return (
     <>
       <button
         type="button"
-        onClick={() => setShowInstallGuide(true)}
+        disabled={installing}
+        onClick={() => void handlePrimaryClick()}
         className={buttonClasses}
         title={isRtl ? 'تثبيت تطبيق BASIT | باسط كتطبيق مستقل' : 'Install BASIT Standalone App'}
       >
@@ -81,7 +100,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         ) : (
           <Download className="w-4 h-4 shrink-0 text-white" />
         )}
-        <span>{defaultLabel}</span>
+        <span>{installing ? (isRtl ? 'جاري التثبيت...' : 'Installing...') : defaultLabel}</span>
       </button>
 
       {showInstallGuide && (
@@ -108,7 +127,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                     {isRtl ? 'تثبيت BASIT كتطبيق مستقل' : 'Install BASIT Standalone App'}
                   </h3>
                   <p className="text-[11px] font-bold text-[#E91E79]">
-                    {isRtl ? 'أيقونة باسط الرسمية بدون شعار المتصفح' : 'Official App Icon (No Browser Badge)'}
+                    {isRtl ? 'أيقونة باسط الرسمية بدون علامة المتصفح' : 'Official App Icon (No Browser Badge)'}
                   </p>
                 </div>
               </div>
@@ -121,6 +140,19 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 <X className="w-4 h-4" />
               </button>
             </div>
+
+            {isInstallable && (
+              <button
+                type="button"
+                onClick={() => void handlePrimaryClick()}
+                className="w-full min-h-[48px] px-4 rounded-2xl bg-[linear-gradient(135deg,#65C41C,#52B714)] text-white text-xs font-black flex items-center justify-center gap-2 shadow-md cursor-pointer"
+              >
+                <Download className="w-4 h-4 shrink-0 text-white" />
+                <span>
+                  {isRtl ? 'تثبيت التطبيق الآن (ضغطة واحدة)' : 'Install App Now (1-Tap)'}
+                </span>
+              </button>
+            )}
 
             {isInIframe && (
               <div className="p-3.5 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white border border-[#ECECF2] space-y-2.5">

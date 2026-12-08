@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
 import {
-  HeartHandshake,
   ShieldCheck,
   CheckCircle2,
   ExternalLink,
   Clock,
   Lock,
-  ArrowRight,
-  ArrowLeft,
   Video,
   Phone,
   Building2,
+  HeartHandshake,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import { VODAFONE_CASH_NUMBER, type LanguageCode } from '../data/phase1Data';
@@ -24,7 +22,6 @@ import type {
   CharityInitiativeDoc,
 } from '../types/faydEcosystem';
 import { submitCharityContribution } from '../services/faydFirestoreService';
-import { Service3DIcon } from './Service3DIcon';
 
 interface CharityGoodDeedsViewProps {
   lang: LanguageCode;
@@ -42,11 +39,9 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
   initiatives,
   myContributions,
   onRequireSignIn,
-  onBackHome,
   onToast,
 }) => {
   const isRtl = lang === 'ar';
-  const BackIcon = isRtl ? ArrowRight : ArrowLeft;
 
   const [selectedInitiative, setSelectedInitiative] = useState<CharityInitiativeDoc | null>(null);
   const [contributorName, setContributorName] = useState('');
@@ -93,41 +88,6 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
 
   return (
     <div className="space-y-4 pb-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={onBackHome}
-          className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full basit-glass-pill text-xs font-extrabold text-[#1F1F24] dark:text-white cursor-pointer"
-        >
-          <BackIcon className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D]" />
-          <span>{isRtl ? 'العودة للرئيسية' : 'Back Home'}</span>
-        </button>
-
-        <span className="px-4 py-2 rounded-full basit-glass-pill text-xs font-black text-[#FF4D8D]">
-          {isRtl ? 'اعمل الخير — BASIT' : 'Do Good — BASIT'}
-        </span>
-      </div>
-
-      {/* Hero Banner */}
-      <section className="rounded-[24px] bg-gradient-to-br from-[#1F1F24] via-[#2B152A] to-[#E63975] text-white border border-white/20 p-5 shadow-lg flex items-center gap-4">
-        <Service3DIcon iconKey="charity" size="lg" />
-        <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 text-xs font-black text-[#FFB3CE]">
-            <HeartHandshake className="w-4 h-4 text-white" />
-            <span>{isRtl ? 'بوابة اعمل الخير' : 'BASIT Good Deeds'}</span>
-          </div>
-          <h1 className="text-lg sm:text-xl font-black text-white">
-            {isRtl
-              ? 'المبادرات الخيرية والاستغاثة العاجلة'
-              : 'Verified Good Deeds & Humanitarian Relief'}
-          </h1>
-          <p className="text-xs text-white/90 max-w-2xl leading-relaxed">
-            {isRtl
-              ? 'قوافل الإغاثة بالتعاون مع الهلال الأحمر المصري والتوزيعات الموسمية الموثقة.'
-              : 'Humanitarian relief campaigns with the Egyptian Red Crescent and verified distributions.'}
-          </p>
-        </div>
-      </section>
 
       {/* Urgent Humanitarian Relief Video & Official Red Crescent Channels */}
       <section className="rounded-[28px] basit-liquid-glass overflow-hidden grid grid-cols-1 lg:grid-cols-12">

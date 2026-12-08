@@ -1,12 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import {
   Factory,
-  ChefHat,
   Clock,
   ShieldCheck,
-  MapPin,
   PackageCheck,
-  ArrowLeft,
   CalendarClock,
   FileText,
   ShoppingCart,
@@ -15,7 +12,6 @@ import {
 } from 'lucide-react';
 import {
   EIGHT_CATERING_MENUS,
-  THREE_CENTRAL_KITCHENS,
   type CentralKitchenId,
   type LanguageCode,
   type OrganizedCateringMenu,
@@ -25,7 +21,7 @@ import factoryHeroImg from '../../assets/images/sector_factory_system_1795835811
 import type { Phase1CartItem } from '../Phase1CartDrawer';
 import { HabeGermanMarketPortal } from '../HabeGermanMarketPortal';
 
-export type FactoryTab = 'lines' | 'kitchens' | 'shifts' | 'habe_portal';
+export type FactoryTab = 'lines' | 'shifts' | 'habe_portal';
 
 interface FactorySystemSectorViewProps {
   lang: LanguageCode;
@@ -137,13 +133,8 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
             <span>{isRtl ? 'تغذية خطوط الإنتاج' : 'Industrial Catering'}</span>
           </div>
           <h2 className="text-xl font-black leading-tight text-[#FFFFFF]">
-            {isRtl ? 'نظام المصانع والورديات المركزية' : 'Factory Catering & Shifts System'}
+            {isRtl ? 'نظام المصانع والورديات' : 'Factory Shifts System'}
           </h2>
-          <p className="text-xs text-[#F9F9FB]/90 leading-relaxed">
-            {isRtl
-              ? 'تشغيل خطوط إعاشة المصانع في العاشر من رمضان وبدر والشيخ زايد والعاصمة الإدارية عبر 5 مطابخ مركزية معتمدة.'
-              : 'End-to-end industrial meal production across 10th of Ramadan, Badr, Sheikh Zayed & New Capital via 5 certified central kitchens.'}
-          </p>
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <button
               type="button"
@@ -194,14 +185,13 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
         </div>
       </section>
 
-      {/* Sub-navigation Tabs */}
-      <div className="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] shadow-2xs">
+      {/* Sub-navigation Tabs (Zero Duplicate Kitchens Tab) */}
+      <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] shadow-2xs">
         {(
           [
-            { id: 'lines', label: isRtl ? 'الوجبات والخطوط' : 'Meal Packs' },
-            { id: 'kitchens', label: isRtl ? 'المطابخ الـ 3' : '3 Kitchens' },
-            { id: 'shifts', label: isRtl ? 'جداول الورديات' : 'Shift Grid' },
-            { id: 'habe_portal', label: isRtl ? 'بوابة Ha-Be الألمانية' : 'Ha-Be Germany' },
+            { id: 'lines', label: isRtl ? 'الوجبات' : 'Meal Packs' },
+            { id: 'shifts', label: isRtl ? 'الورديات' : 'Shift Grid' },
+            { id: 'habe_portal', label: isRtl ? 'بوابة Ha-Be' : 'Ha-Be' },
           ] as { id: FactoryTab; label: string }[]
         ).map((tab) => (
           <button
@@ -299,50 +289,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
         </div>
       )}
 
-      {/* Tab 2: 3 Approved Central Kitchens */}
-      {activeTab === 'kitchens' && (
-        <div className="grid grid-cols-1 gap-3">
-          {THREE_CENTRAL_KITCHENS.map((kitchen) => (
-            <button
-              key={kitchen.id}
-              type="button"
-              onClick={() => onSelectKitchen(kitchen.id)}
-              className="group text-start rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] overflow-hidden shadow-2xs hover:border-[#FF4D8D] flex flex-col cursor-pointer"
-            >
-              <div className="aspect-[16/9] bg-[#FFFFFF] dark:bg-[#1F1F24] overflow-hidden">
-                <img
-                  src={kitchen.imageUrl}
-                  alt={isRtl ? kitchen.nameAr : kitchen.nameEn}
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-              <div className="p-4 flex-1 flex flex-col justify-between gap-2.5 w-full">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#FF4D8D] dark:text-[#FF4D8D]">
-                    <ChefHat className="w-3.5 h-3.5 text-[#FF4D8D] shrink-0" />
-                    <span className="leading-snug">{isRtl ? kitchen.locationAr : kitchen.locationEn}</span>
-                  </div>
-                  <h3 className="text-sm font-black text-[#1F1F24] dark:text-[#FFFFFF]">
-                    {isRtl ? kitchen.nameAr : kitchen.nameEn}
-                  </h3>
-                  <p className="text-xs text-[#6E6E77] dark:text-[#F9F9FB]/85 flex items-start gap-1">
-                    <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#FF4D8D]" />
-                    <span className="line-clamp-2">{isRtl ? kitchen.coverageAr : kitchen.coverageEn}</span>
-                  </p>
-                </div>
-                <div className="pt-2 border-t border-[#ECECF2] flex items-center justify-between text-xs font-extrabold text-[#FF4D8D] dark:text-[#FF4D8D]">
-                  <span>{isRtl ? 'فتح ملف المطبخ' : 'Open Kitchen Profile'}</span>
-                  <ArrowLeft className="w-4 h-4" />
-                </div>
-              </div>
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* Tab 3: Factory Shift Schedule */}
+      {/* Tab 2: Factory Shift Schedule */}
       {activeTab === 'shifts' && (
         <div className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">

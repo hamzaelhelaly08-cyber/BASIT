@@ -67,6 +67,7 @@ const NAV_TABS: NavTabItem[] = [
       'al_ain',
       'auth_gate',
       'gnh_export',
+      'basit_zero',
     ],
   },
 ];

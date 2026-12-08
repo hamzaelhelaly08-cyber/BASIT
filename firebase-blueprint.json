@@ -725,6 +725,279 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["logId", "actorEmail", "actionAr", "category", "amountEGP", "details", "createdAt"]
+    },
+    "BzRestaurant": {
+      "title": "BzRestaurant",
+      "description": "BASIT ZERO registered restaurant profile with strictly 0% core commission.",
+      "type": "object",
+      "properties": {
+        "restaurantId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameAr": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "cuisineCategory": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "addressAr": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "hoursText": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "licenseRef": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "verificationStatus": { "type": "string", "enum": ["pending_review", "in_review", "needs_info", "approved", "rejected", "suspended"] },
+        "reviewNote": { "type": "string", "maxLength": 400 },
+        "isAcceptingOrders": { "type": "boolean" },
+        "deliveryEnabled": { "type": "boolean" },
+        "commissionRatePct": { "type": "number" },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["restaurantId", "nameAr", "ownerUid", "ownerName", "cuisineCategory", "city", "addressAr", "hoursText", "licenseRef", "verificationStatus", "isAcceptingOrders", "deliveryEnabled", "commissionRatePct", "createdAt", "updatedAt"]
+    },
+    "BzBranch": {
+      "title": "BzBranch",
+      "description": "BASIT ZERO restaurant branch isolated strictly to its restaurant.",
+      "type": "object",
+      "properties": {
+        "branchId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameAr": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "addressAr": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "hoursText": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "isOpen": { "type": "boolean" },
+        "deliveryFeeEGP": { "type": "number" },
+        "minOrderEGP": { "type": "number" },
+        "etaMinutes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["branchId", "restaurantId", "ownerUid", "nameAr", "city", "addressAr", "hoursText", "isOpen", "deliveryFeeEGP", "minOrderEGP", "etaMinutes", "createdAt", "updatedAt"]
+    },
+    "BzRestaurantStaff": {
+      "title": "BzRestaurantStaff",
+      "description": "Role-based restaurant staff member scoped to a single restaurantId.",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["restaurant_owner", "branch_manager", "staff", "viewer"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberId", "restaurantId", "uid", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "BzDeliveryZone": {
+      "title": "BzDeliveryZone",
+      "description": "Delivery coverage zone and fee defined by the restaurant.",
+      "type": "object",
+      "properties": {
+        "zoneId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "zoneNameAr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "feeEGP": { "type": "number" },
+        "minOrderEGP": { "type": "number" },
+        "etaMinutes": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["zoneId", "restaurantId", "branchId", "ownerUid", "zoneNameAr", "feeEGP", "minOrderEGP", "etaMinutes", "isActive", "updatedAt"]
+    },
+    "BzMenuProduct": {
+      "title": "BzMenuProduct",
+      "description": "BASIT ZERO restaurant menu item.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryNameAr": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "nameAr": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "descriptionAr": { "type": "string", "maxLength": 400 },
+        "priceEGP": { "type": "number" },
+        "stockQty": { "type": "number" },
+        "isAvailable": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "restaurantId", "branchId", "ownerUid", "categoryNameAr", "nameAr", "priceEGP", "stockQty", "isAvailable", "createdAt", "updatedAt"]
+    },
+    "BzOrder": {
+      "title": "BzOrder",
+      "description": "Zero-commission direct restaurant order (commissionEGP == 0 strictly).",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "idempotencyKey": { "type": "string", "minLength": 6, "maxLength": 128 },
+        "restaurantId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "deliveryZone": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "deliveryAddress": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "itemsSummary": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "subtotalEGP": { "type": "number" },
+        "deliveryFeeEGP": { "type": "number" },
+        "totalEGP": { "type": "number" },
+        "basetCommissionPct": { "type": "number" },
+        "basetCommissionEGP": { "type": "number" },
+        "restaurantNetEGP": { "type": "number" },
+        "status": { "type": "string", "enum": ["new", "accepted", "preparing", "out_for_delivery", "delivered", "cancelled_by_customer", "cancelled_by_restaurant", "rejected", "disputed"] },
+        "collectionStatus": { "type": "string", "enum": ["unrecorded", "pending_verification", "collected_cash", "collected_electronic", "disputed"] },
+        "recordedPaymentMethod": { "type": "string", "enum": ["none", "cash", "electronic"] },
+        "proofVerifiedStatus": { "type": "string", "enum": ["none", "restaurant_declared", "external_verified"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "idempotencyKey", "restaurantId", "branchId", "restaurantOwnerUid", "customerUid", "customerName", "deliveryZone", "deliveryAddress", "itemsSummary", "subtotalEGP", "deliveryFeeEGP", "totalEGP", "basetCommissionPct", "basetCommissionEGP", "restaurantNetEGP", "status", "collectionStatus", "recordedPaymentMethod", "proofVerifiedStatus", "createdAt", "updatedAt"]
+    },
+    "BzDailyReport": {
+      "title": "BzDailyReport",
+      "description": "Daily sales and reconciliation summary per restaurant & branch.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportDate": { "type": "string", "minLength": 8, "maxLength": 32 },
+        "deliveredSalesEGP": { "type": "number" },
+        "cashRecordedEGP": { "type": "number" },
+        "electronicRecordedEGP": { "type": "number" },
+        "reconciliationStatus": { "type": "string", "enum": ["open_for_review", "reconciled_confirmed", "disputed", "under_review", "resolved"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reportId", "restaurantId", "ownerUid", "reportDate", "deliveredSalesEGP", "cashRecordedEGP", "electronicRecordedEGP", "reconciliationStatus", "updatedAt"]
+    },
+    "BzDispute": {
+      "title": "BzDispute",
+      "description": "Order or collection dispute with evidence reference and audit trail.",
+      "type": "object",
+      "properties": {
+        "disputeId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "openedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "details": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "evidenceRef": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["open", "under_review", "resolved_restaurant", "resolved_customer", "closed"] },
+        "resolutionNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["disputeId", "orderId", "restaurantId", "openedByUid", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "BzGrowCampaign": {
+      "title": "BzGrowCampaign",
+      "description": "BASIT GROW paid visibility/advertising campaign with explicit consent and invoice.",
+      "type": "object",
+      "properties": {
+        "campaignId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serviceType": { "type": "string", "enum": ["discovery", "spotlight", "boost", "campaigns"] },
+        "titleAr": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "durationDays": { "type": "number" },
+        "budgetEGP": { "type": "number" },
+        "consentAccepted": { "type": "boolean" },
+        "invoiceNumber": { "type": "string", "minLength": 4, "maxLength": 80 },
+        "approvalStatus": { "type": "string", "enum": ["pending_review", "active", "paused", "completed", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["campaignId", "restaurantId", "ownerUid", "serviceType", "titleAr", "durationDays", "budgetEGP", "consentAccepted", "invoiceNumber", "approvalStatus", "createdAt", "updatedAt"]
+    },
+    "BzGrowServiceOrder": {
+      "title": "BzGrowServiceOrder",
+      "description": "BASIT MEDIA / INSIGHTS / LOYALTY / PRO service order requiring explicit consent.",
+      "type": "object",
+      "properties": {
+        "serviceOrderId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["media", "insights", "loyalty", "pro", "subscription"] },
+        "packageNameAr": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "priceEGP": { "type": "number" },
+        "consentAccepted": { "type": "boolean" },
+        "invoiceNumber": { "type": "string", "minLength": 4, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["active", "pending_review", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serviceOrderId", "restaurantId", "ownerUid", "category", "packageNameAr", "priceEGP", "consentAccepted", "invoiceNumber", "status", "createdAt", "updatedAt"]
+    },
+    "BzBusinessContract": {
+      "title": "BzBusinessContract",
+      "description": "BASIT BUSINESS institutional B2B meal-supply contract isolated from restaurant direct orders.",
+      "type": "object",
+      "properties": {
+        "contractId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entityClientName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "contractValueEGP": { "type": "number" },
+        "contractStatus": { "type": "string", "enum": ["under_review", "active", "completed"] },
+        "linkedToBasitB2B": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contractId", "restaurantId", "ownerUid", "entityClientName", "contractValueEGP", "contractStatus", "linkedToBasitB2B", "createdAt", "updatedAt"]
+    },
+    "BzPlatformRevenueEntry": {
+      "title": "BzPlatformRevenueEntry",
+      "description": "BASIT ZERO non-commission platform revenues (ads/media/pro/business) strictly separated from order totals.",
+      "type": "object",
+      "properties": {
+        "entryId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sourceType": { "type": "string", "enum": ["ads", "media", "pro_service", "subscription", "business_service", "campaign"] },
+        "referenceId": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "restaurantId": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "amountEGP": { "type": "number" },
+        "direction": { "type": "string", "enum": ["revenue", "expense"] },
+        "ledgerScope": { "type": "string", "enum": ["basit_zero_services_only"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["entryId", "sourceType", "referenceId", "restaurantId", "amountEGP", "direction", "ledgerScope", "createdAt"]
+    },
+    "BzReview": {
+      "title": "BzReview",
+      "description": "Verified customer rating and complaint entry tied to a BASIT ZERO order.",
+      "type": "object",
+      "properties": {
+        "reviewId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 400 },
+        "isComplaint": { "type": "boolean" },
+        "complaintStatus": { "type": "string", "enum": ["none", "open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reviewId", "orderId", "restaurantId", "customerUid", "rating", "isComplaint", "complaintStatus", "createdAt"]
+    },
+    "BzAuditLog": {
+      "title": "BzAuditLog",
+      "description": "Immutable audit log for BASIT ZERO actions.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "domain": { "type": "string", "enum": ["restaurant", "order", "report", "dispute", "grow", "governance"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorRole": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "actionAr": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["logId", "domain", "targetId", "actorUid", "actorRole", "actionAr", "details", "createdAt"]
     }
   },
   "firestore": {
@@ -871,6 +1144,62 @@
     "/owner_financial_audit_logs/{logId}": {
       "schema": { "$ref": "#/entities/OwnerFinancialAuditLog" },
       "description": "Strict App-Owner-Only immutable financial audit trail."
+    },
+    "/bz_restaurants/{restaurantId}": {
+      "schema": { "$ref": "#/entities/BzRestaurant" },
+      "description": "BASIT ZERO restaurants directory and operational status (0% commission)."
+    },
+    "/bz_branches/{branchId}": {
+      "schema": { "$ref": "#/entities/BzBranch" },
+      "description": "BASIT ZERO restaurant branches scoped per restaurant."
+    },
+    "/bz_restaurant_users/{memberId}": {
+      "schema": { "$ref": "#/entities/BzRestaurantStaff" },
+      "description": "BASIT ZERO restaurant role-based staff memberships."
+    },
+    "/bz_delivery_zones/{zoneId}": {
+      "schema": { "$ref": "#/entities/BzDeliveryZone" },
+      "description": "BASIT ZERO restaurant-defined delivery zones and fees."
+    },
+    "/bz_menu_products/{productId}": {
+      "schema": { "$ref": "#/entities/BzMenuProduct" },
+      "description": "BASIT ZERO menu items and customization options."
+    },
+    "/bz_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/BzOrder" },
+      "description": "BASIT ZERO direct zero-commission orders isolated to customer, restaurant, and admin."
+    },
+    "/bz_daily_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/BzDailyReport" },
+      "description": "BASIT ZERO daily sales and collection reconciliation reports."
+    },
+    "/bz_disputes/{disputeId}": {
+      "schema": { "$ref": "#/entities/BzDispute" },
+      "description": "BASIT ZERO order/collection disputes with evidence and resolution history."
+    },
+    "/bz_campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/BzGrowCampaign" },
+      "description": "BASIT GROW paid visibility campaigns with explicit restaurant consent."
+    },
+    "/bz_service_orders/{serviceOrderId}": {
+      "schema": { "$ref": "#/entities/BzGrowServiceOrder" },
+      "description": "BASIT GROW media, insights, loyalty, pro, and subscription orders."
+    },
+    "/bz_business_contracts/{contractId}": {
+      "schema": { "$ref": "#/entities/BzBusinessContract" },
+      "description": "BASIT BUSINESS institutional B2B meal-supply contracts."
+    },
+    "/bz_revenue_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/BzPlatformRevenueEntry" },
+      "description": "BASIT ZERO platform service revenues & expenses (never order commissions)."
+    },
+    "/bz_reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/BzReview" },
+      "description": "BASIT ZERO verified order reviews and complaints."
+    },
+    "/bz_audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/BzAuditLog" },
+      "description": "BASIT ZERO immutable governance & operational audit trail."
     }
   }
 }

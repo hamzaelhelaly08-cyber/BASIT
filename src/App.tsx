@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { onAuthStateChanged } from 'firebase/auth';
-import { CheckCircle2, ChefHat, Siren } from 'lucide-react';
+import { CheckCircle2, ChefHat, UtensilsCrossed } from 'lucide-react';
 import {
   auth,
   ecosystemGoogleSignIn,
@@ -67,6 +67,8 @@ import {
   type OtpCustomerSession,
 } from './components/Phase1LoginView';
 import { GreenNileHarvestExportView } from './components/GreenNileHarvestExportView';
+import { BasitZeroHub } from './components/basitZero/BasitZeroHub';
+import type { BzCartItem } from './components/basitZero/BasitZeroCustomerView';
 const PrintableReportModal = React.lazy(() =>
   import('./components/PrintableReportModal').then((m) => ({
     default: m.PrintableReportModal,
@@ -89,6 +91,7 @@ const ROUTE_TITLES_AR: Record<ExtendedAppRoute, string> = {
   al_ain: 'عالم الزوار',
   auth_gate: 'بوابة الدخول',
   gnh_export: 'حصاد النيل الأخضر',
+  basit_zero: 'BASIT ZERO',
 };
 
 const ROUTE_TITLES_EN: Record<ExtendedAppRoute, string> = {
@@ -105,6 +108,7 @@ const ROUTE_TITLES_EN: Record<ExtendedAppRoute, string> = {
   al_ain: 'Al Ain World',
   auth_gate: 'Access Gate',
   gnh_export: 'Green Nile Harvest',
+  basit_zero: 'BASIT ZERO',
 };
 
 const WELCOME_VIDEO_SEEN_KEY = 'basit_welcome_video_seen_v1';
@@ -129,7 +133,6 @@ export default function App() {
   const activeRoute = routeHistory[routeHistory.length - 1] || 'home';
 
   // Preserved sub-navigation states inside sectors
-  const [businessTab, setBusinessTab] = useState<'kitchens' | 'rfq' | 'al_ain'>('rfq');
   const [rfqInitialSection, setRfqInitialSection] = useState<'quotation' | 'join_kitchen'>('quotation');
   const [factoryTab, setFactoryTab] = useState<FactoryTab>('lines');
   const [selectedKitchenId, setSelectedKitchenId] = useState<CentralKitchenId | null>(null);
@@ -141,6 +144,23 @@ export default function App() {
 
   // Cart, Modals & RFQ state (Preview-only in Phase 1 — no real payments executed)
   const [cartItems, setCartItems] = useState<Phase1CartItem[]>([]);
+  const [bzCart, setBzCart] = useState<{
+    restaurantId: string | null;
+    branchId: string | null;
+    items: BzCartItem[];
+  }>(() => {
+    try {
+      const raw = window.sessionStorage.getItem('basit_zero_cart_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.items)) return parsed;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return { restaurantId: null, branchId: null, items: [] };
+  });
+  const [bzLaunchTrigger, setBzLaunchTrigger] = useState(0);
   const [cartOpen, setCartOpen] = useState(false);
   const [activeCateringModal, setActiveCateringModal] = useState<AndroidModalType>(null);
   const [selectedMenu, setSelectedMenu] = useState<OrganizedCateringMenu | null>(null);
@@ -179,6 +199,14 @@ export default function App() {
       setToastMsg((prev) => (prev === msg ? null : prev));
     }, 3200);
   }, []);
+
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem('basit_zero_cart_v1', JSON.stringify(bzCart));
+    } catch {
+      // ignore storage errors
+    }
+  }, [bzCart]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -319,6 +347,9 @@ export default function App() {
   }, []);
 
   const navigateTo = useCallback((nextRoute: ExtendedAppRoute) => {
+    if (nextRoute === 'basit_zero') {
+      setBzLaunchTrigger((prev) => prev + 1);
+    }
     setRouteHistory((prev) => {
       const current = prev[prev.length - 1];
       if (current === nextRoute) return prev;
@@ -374,10 +405,11 @@ export default function App() {
         navigateTo('baset_meals');
       } else if (section === 'gnh_export') {
         navigateTo('gnh_export');
+      } else if (section === 'basit_zero') {
+        navigateTo('basit_zero');
       } else if (section === 'join_kitchen') {
-        setRfqInitialSection('join_kitchen');
-        setBusinessTab('rfq');
-        navigateTo('business');
+        navigateTo('central_kitchens');
+        setActiveCateringModal('kitchen_partner_apply');
       } else if (section === 'baset_card') {
         setBasetTab('baset_card');
         navigateTo('card');
@@ -389,7 +421,6 @@ export default function App() {
         navigateTo('card');
       } else if (section === 'quotation') {
         setRfqInitialSection('quotation');
-        setBusinessTab('rfq');
         navigateTo('business');
       } else if (section === 'b2b_tracking') {
         navigateTo('factory');
@@ -541,6 +572,23 @@ export default function App() {
               />
             )}
 
+            {/* BASIT ZERO: RESTAURANTS & GROWTH (0% COMMISSION) */}
+            {activeRoute === 'basit_zero' && (
+              <BasitZeroHub
+                isAuthenticated={Boolean(firebaseUser || otpSession)}
+                isOwnerAdmin={isOwnerAdmin}
+                userDisplayName={otpSession?.fullName || firebaseUser?.displayName || ''}
+                userEmail={otpSession?.email || firebaseUser?.email || ''}
+                launchTrigger={bzLaunchTrigger}
+                cart={bzCart}
+                onChangeCart={setBzCart}
+                onRequireAuth={() => navigateTo('auth_gate')}
+                onOpenOwnerFinance={() => navigateTo('owner_finance')}
+                onBackHome={() => navigateTo('home')}
+                onToast={showToast}
+              />
+            )}
+
             {/* SECTORS HUB */}
             {activeRoute === 'sectors' && (
               <SectorsHubView
@@ -556,63 +604,36 @@ export default function App() {
 
             {/* SECTOR 1: CENTRAL KITCHENS NETWORK */}
             {activeRoute === 'central_kitchens' && (
-              <div className="space-y-4 pb-6">
-                <section className="rounded-3xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white p-4 border border-[#FF4D8D] shadow-md space-y-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="space-y-1">
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-black text-white/90">
-                        <ChefHat className="w-3.5 h-3.5 text-[#FFB3CE]" />
-                        <span>
-                          {lang === 'ar'
-                            ? 'شبكة المطابخ المركزية على مستوى الجمهورية'
-                            : 'Nationwide Certified Central Kitchens'}
-                        </span>
-                      </span>
-                      <h2 className="text-base font-black text-white">
-                        {lang === 'ar'
-                          ? 'استقطاب واعتماد وتشغيل المطابخ المركزية'
-                          : 'Central Kitchens Contracting & Supply'}
-                      </h2>
-                      <p className="text-xs text-white/90 leading-relaxed">
-                        {lang === 'ar'
-                          ? 'مقرات الإنتاج المعتمدة لتنفيذ عقود الإعاشة اليومية للعملاء والمصانع بمعايير HACCP.'
-                          : 'Certified production hubs executing daily catering contracts under HACCP compliance.'}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setActiveCateringModal('kitchen_partner_apply')}
-                      className="min-h-[44px] px-4 rounded-xl bg-white text-[#E63975] text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-xs"
-                    >
-                      <ChefHat className="w-4 h-4 text-[#E63975]" />
-                      <span>
-                        {lang === 'ar' ? 'انضم كمطبخ مركزي معتمد' : 'Apply as Central Kitchen'}
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setRfqInitialSection('quotation');
-                        setBusinessTab('rfq');
-                        navigateTo('business');
-                      }}
-                      className="min-h-[44px] px-4 rounded-xl bg-white/20 hover:bg-white/30 border border-white/30 text-white text-xs font-black cursor-pointer"
-                    >
-                      {lang === 'ar' ? 'تعاقد كعميل (توريد وجبات)' : 'Contract Meal Supply'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setActiveCateringModal('emergency_catering')}
-                      className="min-h-[44px] px-4 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] border border-white/60 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
-                    >
-                      <Siren className="w-4 h-4 text-white" />
-                      <span>
-                        {lang === 'ar' ? 'وجبات الطوارئ (تغطية فورية)' : 'Emergency Meals'}
-                      </span>
-                    </button>
-                  </div>
+              <div className="space-y-3.5 pb-6">
+                <section className="grid grid-cols-2 gap-2.5 items-stretch">
+                  <button
+                    type="button"
+                    onClick={() => setActiveCateringModal('kitchen_partner_apply')}
+                    className="min-h-[64px] p-3 rounded-2xl bg-white dark:bg-[#1F1F24] border border-[#FF4D8D]/25 hover:border-[#E91E79] text-[#1F1F24] dark:text-white flex items-center justify-center gap-2.5 cursor-pointer shadow-xs active:scale-[0.98] transition-all"
+                  >
+                    <span className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white flex items-center justify-center shrink-0 shadow-xs">
+                      <ChefHat className="w-5 h-5 text-white" />
+                    </span>
+                    <span className="text-xs font-black leading-tight text-start">
+                      {lang === 'ar' ? 'انضم كمطبخ مركزي' : 'Join Kitchen'}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPreselectedKitchenName(undefined);
+                      setActiveCateringModal('quote_tasting');
+                    }}
+                    className="min-h-[64px] p-3 rounded-2xl bg-white dark:bg-[#1F1F24] border border-[#52B714]/30 hover:border-[#52B714] text-[#1F1F24] dark:text-white flex items-center justify-center gap-2.5 cursor-pointer shadow-xs active:scale-[0.98] transition-all"
+                  >
+                    <span className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#65C41C,#52B714)] text-white flex items-center justify-center shrink-0 shadow-xs">
+                      <UtensilsCrossed className="w-5 h-5 text-white" />
+                    </span>
+                    <span className="text-xs font-black leading-tight text-start">
+                      {lang === 'ar' ? 'طلب تسعير مطبخ' : 'Kitchen Quote'}
+                    </span>
+                  </button>
                 </section>
 
                 <Phase1KitchensView
@@ -629,62 +650,9 @@ export default function App() {
               </div>
             )}
 
-            {/* SECTOR 2: BASIT BUSINESS */}
+            {/* SECTOR 2: BASIT BUSINESS (Client Contracting Only — Zero Duplicate Tabs) */}
             {activeRoute === 'business' && (
               <div className="space-y-4 pb-4">
-                <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] shadow-xs">
-                  <button
-                    type="button"
-                    onClick={() => setBusinessTab('rfq')}
-                    className={`min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] leading-tight text-center font-bold transition-colors cursor-pointer flex items-center justify-center ${
-                      businessTab === 'rfq'
-                        ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white shadow-xs'
-                        : 'text-[#6E6E77] dark:text-[#F9F9FB]/85'
-                    }`}
-                  >
-                    {lang === 'ar' ? 'عروض الأسعار' : 'Quotations'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setBusinessTab('kitchens');
-                      setSelectedKitchenId(null);
-                    }}
-                    className={`min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] leading-tight text-center font-bold transition-colors cursor-pointer flex items-center justify-center ${
-                      businessTab === 'kitchens'
-                        ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white shadow-xs'
-                        : 'text-[#6E6E77] dark:text-[#F9F9FB]/85'
-                    }`}
-                  >
-                    {lang === 'ar' ? 'المطابخ المركزية' : 'Central Kitchens'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setFactoryTab('habe_portal');
-                      navigateTo('factory');
-                    }}
-                    className="min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] leading-tight text-center font-bold transition-colors cursor-pointer flex items-center justify-center text-[#E91E79] hover:bg-[#FFF3F8] dark:text-[#FF4D8D]"
-                  >
-                    {lang === 'ar' ? 'بوابة Ha-Be' : 'Ha-Be Portal'}
-                  </button>
-                </div>
-
-              {businessTab === 'kitchens' && (
-                <Phase1KitchensView
-                  lang={lang}
-                  selectedKitchenId={selectedKitchenId}
-                  onSelectKitchen={(id) => setSelectedKitchenId(id)}
-                  onBackHome={() => navigateTo('home')}
-                  onRequestQuoteForKitchen={(kName) => {
-                    setPreselectedKitchenName(kName);
-                    setActiveCateringModal('quote_tasting');
-                  }}
-                  onAddToCart={handleAddToCart}
-                />
-              )}
-
-              {businessTab === 'rfq' && (
                 <Phase1ServicesHub
                   lang={lang}
                   country={country}
@@ -704,25 +672,8 @@ export default function App() {
                   onOpenOwnerFinance={() => navigateTo('owner_finance')}
                   onShowToast={showToast}
                 />
-              )}
-
-              {businessTab === 'al_ain' && (
-                <AlAinVisitorWorldView
-                  lang={lang}
-                  activeSection="al_ain_restaurants"
-                  customLogoDataUrl={null}
-                  onUploadLogo={() => {}}
-                  onNavigateSection={handleLegacySectionNavigate}
-                  firebaseUser={firebaseUser}
-                  onRequireSignIn={() => navigateTo('auth_gate')}
-                  onShowToast={showToast}
-                  isOwnerAdmin={isOwnerAdmin}
-                  isGuestMode={!firebaseUser && !otpSession}
-                  onAddToCart={handleAddToCart}
-                />
-              )}
-            </div>
-          )}
+              </div>
+            )}
 
           {/* SECTOR 3: BASIT CARD */}
           {activeRoute === 'card' && (
@@ -965,7 +916,6 @@ export default function App() {
           onClearCart={() => setCartItems([])}
           onConvertToQuote={() => {
             setCartOpen(false);
-            setBusinessTab('rfq');
             navigateTo('business');
             showToast('تم تحويل الأصناف لطلب عرض السعر الرسمي.');
           }}

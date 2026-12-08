@@ -726,6 +726,240 @@ service cloud.firestore {
     }
 
     // =========================================================================
+    // BASIT ZERO VALIDATION BLUEPRINTS
+    // =========================================================================
+    function isValidBzRestaurant(data) {
+      return data.keys().hasAll(['restaurantId', 'nameAr', 'ownerUid', 'ownerName', 'cuisineCategory', 'city', 'addressAr', 'hoursText', 'licenseRef', 'verificationStatus', 'isAcceptingOrders', 'deliveryEnabled', 'commissionRatePct', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['restaurantId', 'nameAr', 'ownerUid', 'ownerName', 'cuisineCategory', 'city', 'addressAr', 'hoursText', 'licenseRef', 'verificationStatus', 'reviewNote', 'isAcceptingOrders', 'deliveryEnabled', 'commissionRatePct', 'ratingAvg', 'ratingCount', 'createdAt', 'updatedAt'])
+        && isValidId(data.restaurantId)
+        && isValidString(data.nameAr, 2, 140)
+        && isValidId(data.ownerUid)
+        && isValidString(data.ownerName, 2, 120)
+        && isValidString(data.cuisineCategory, 2, 80)
+        && isValidString(data.city, 2, 80)
+        && isValidString(data.addressAr, 3, 240)
+        && isValidString(data.hoursText, 2, 120)
+        && isValidString(data.licenseRef, 2, 120)
+        && data.verificationStatus in ['pending_review', 'in_review', 'needs_info', 'approved', 'rejected', 'suspended']
+        && (!('reviewNote' in data) || isValidString(data.reviewNote, 0, 400))
+        && data.isAcceptingOrders is bool
+        && data.deliveryEnabled is bool
+        && data.commissionRatePct is number && data.commissionRatePct == 0
+        && (!('ratingAvg' in data) || (data.ratingAvg is number && data.ratingAvg >= 0 && data.ratingAvg <= 5))
+        && (!('ratingCount' in data) || (data.ratingCount is number && data.ratingCount >= 0 && data.ratingCount <= 10000000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBzBranch(data) {
+      return data.keys().hasAll(['branchId', 'restaurantId', 'ownerUid', 'nameAr', 'city', 'addressAr', 'hoursText', 'isOpen', 'deliveryFeeEGP', 'minOrderEGP', 'etaMinutes', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['branchId', 'restaurantId', 'ownerUid', 'nameAr', 'city', 'addressAr', 'hoursText', 'isOpen', 'deliveryFeeEGP', 'minOrderEGP', 'etaMinutes', 'createdAt', 'updatedAt'])
+        && isValidId(data.branchId)
+        && isValidId(data.restaurantId)
+        && isValidId(data.ownerUid)
+        && isValidString(data.nameAr, 2, 140)
+        && isValidString(data.city, 2, 80)
+        && isValidString(data.addressAr, 3, 240)
+        && isValidString(data.hoursText, 2, 120)
+        && data.isOpen is bool
+        && data.deliveryFeeEGP is number && data.deliveryFeeEGP >= 0 && data.deliveryFeeEGP <= 10000
+        && data.minOrderEGP is number && data.minOrderEGP >= 0 && data.minOrderEGP <= 100000
+        && data.etaMinutes is number && data.etaMinutes >= 5 && data.etaMinutes <= 300
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBzRestaurantStaff(data) {
+      return data.keys().hasAll(['memberId', 'restaurantId', 'uid', 'displayName', 'role', 'active', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['memberId', 'restaurantId', 'uid', 'branchId', 'displayName', 'role', 'active', 'createdAt', 'updatedAt'])
+        && isValidId(data.memberId)
+        && isValidId(data.restaurantId)
+        && isValidId(data.uid)
+        && (!('branchId' in data) || isValidString(data.branchId, 0, 128))
+        && isValidString(data.displayName, 2, 120)
+        && data.role in ['restaurant_owner', 'branch_manager', 'staff', 'viewer']
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBzDeliveryZone(data) {
+      return data.keys().hasAll(['zoneId', 'restaurantId', 'branchId', 'ownerUid', 'zoneNameAr', 'feeEGP', 'minOrderEGP', 'etaMinutes', 'isActive', 'updatedAt'])
+        && data.keys().hasOnly(['zoneId', 'restaurantId', 'branchId', 'ownerUid', 'zoneNameAr', 'feeEGP', 'minOrderEGP', 'etaMinutes', 'isActive', 'updatedAt'])
+        && isValidId(data.zoneId)
+        && isValidId(data.restaurantId)
+        && isValidId(data.branchId)
+        && isValidId(data.ownerUid)
+        && isValidString(data.zoneNameAr, 2, 120)
+        && data.feeEGP is number && data.feeEGP >= 0 && data.feeEGP <= 10000
+        && data.minOrderEGP is number && data.minOrderEGP >= 0 && data.minOrderEGP <= 100000
+        && data.etaMinutes is number && data.etaMinutes >= 5 && data.etaMinutes <= 300
+        && data.isActive is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBzMenuProduct(data) {
+      return data.keys().hasAll(['productId', 'restaurantId', 'branchId', 'ownerUid', 'categoryNameAr', 'nameAr', 'priceEGP', 'stockQty', 'isAvailable', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['productId', 'restaurantId', 'branchId', 'ownerUid', 'categoryNameAr', 'nameAr', 'descriptionAr', 'priceEGP', 'stockQty', 'isAvailable', 'createdAt', 'updatedAt'])
+        && isValidId(data.productId)
+        && isValidId(data.restaurantId)
+        && isValidString(data.branchId, 2, 128)
+        && isValidId(data.ownerUid)
+        && isValidString(data.categoryNameAr, 2, 80)
+        && isValidString(data.nameAr, 2, 140)
+        && (!('descriptionAr' in data) || isValidString(data.descriptionAr, 0, 400))
+        && data.priceEGP is number && data.priceEGP >= 1 && data.priceEGP <= 1000000
+        && data.stockQty is number && data.stockQty >= 0 && data.stockQty <= 1000000
+        && data.isAvailable is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBzOrder(data) {
+      return data.keys().hasAll(['orderId', 'idempotencyKey', 'restaurantId', 'branchId', 'restaurantOwnerUid', 'customerUid', 'customerName', 'deliveryZone', 'deliveryAddress', 'itemsSummary', 'subtotalEGP', 'deliveryFeeEGP', 'totalEGP', 'basetCommissionPct', 'basetCommissionEGP', 'restaurantNetEGP', 'status', 'collectionStatus', 'recordedPaymentMethod', 'proofVerifiedStatus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['orderId', 'idempotencyKey', 'restaurantId', 'branchId', 'restaurantOwnerUid', 'customerUid', 'customerName', 'deliveryZone', 'deliveryAddress', 'itemsSummary', 'subtotalEGP', 'deliveryFeeEGP', 'totalEGP', 'basetCommissionPct', 'basetCommissionEGP', 'restaurantNetEGP', 'status', 'collectionStatus', 'recordedPaymentMethod', 'proofVerifiedStatus', 'createdAt', 'updatedAt'])
+        && isValidId(data.orderId)
+        && isValidString(data.idempotencyKey, 6, 128)
+        && isValidId(data.restaurantId)
+        && isValidId(data.branchId)
+        && isValidId(data.restaurantOwnerUid)
+        && isValidId(data.customerUid)
+        && isValidString(data.customerName, 2, 120)
+        && isValidString(data.deliveryZone, 2, 120)
+        && isValidString(data.deliveryAddress, 3, 240)
+        && isValidString(data.itemsSummary, 2, 600)
+        && data.subtotalEGP is number && data.subtotalEGP >= 0 && data.subtotalEGP <= 10000000
+        && data.deliveryFeeEGP is number && data.deliveryFeeEGP >= 0 && data.deliveryFeeEGP <= 10000
+        && data.totalEGP is number && data.totalEGP >= 0 && data.totalEGP <= 10000000
+        && data.basetCommissionPct is number && data.basetCommissionPct == 0
+        && data.basetCommissionEGP is number && data.basetCommissionEGP == 0
+        && data.restaurantNetEGP is number && data.restaurantNetEGP == data.totalEGP
+        && data.status in ['new', 'accepted', 'preparing', 'out_for_delivery', 'delivered', 'cancelled_by_customer', 'cancelled_by_restaurant', 'rejected', 'disputed']
+        && data.collectionStatus in ['unrecorded', 'pending_verification', 'collected_cash', 'collected_electronic', 'disputed']
+        && data.recordedPaymentMethod in ['none', 'cash', 'electronic']
+        && data.proofVerifiedStatus in ['none', 'restaurant_declared', 'external_verified']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBzDailyReport(data) {
+      return data.keys().hasAll(['reportId', 'restaurantId', 'ownerUid', 'reportDate', 'deliveredSalesEGP', 'cashRecordedEGP', 'electronicRecordedEGP', 'reconciliationStatus', 'updatedAt'])
+        && data.keys().hasOnly(['reportId', 'restaurantId', 'ownerUid', 'reportDate', 'deliveredSalesEGP', 'cashRecordedEGP', 'electronicRecordedEGP', 'reconciliationStatus', 'updatedAt'])
+        && isValidId(data.reportId)
+        && isValidId(data.restaurantId)
+        && isValidId(data.ownerUid)
+        && isValidString(data.reportDate, 8, 32)
+        && data.deliveredSalesEGP is number && data.deliveredSalesEGP >= 0 && data.deliveredSalesEGP <= 1000000000
+        && data.cashRecordedEGP is number && data.cashRecordedEGP >= 0 && data.cashRecordedEGP <= 1000000000
+        && data.electronicRecordedEGP is number && data.electronicRecordedEGP >= 0 && data.electronicRecordedEGP <= 1000000000
+        && data.reconciliationStatus in ['open_for_review', 'reconciled_confirmed', 'disputed', 'under_review', 'resolved']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBzDispute(data) {
+      return data.keys().hasAll(['disputeId', 'orderId', 'restaurantId', 'openedByUid', 'reason', 'details', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['disputeId', 'orderId', 'restaurantId', 'openedByUid', 'reason', 'details', 'evidenceRef', 'status', 'resolutionNote', 'createdAt', 'updatedAt'])
+        && isValidId(data.disputeId)
+        && isValidId(data.orderId)
+        && isValidId(data.restaurantId)
+        && isValidId(data.openedByUid)
+        && isValidString(data.reason, 3, 200)
+        && isValidString(data.details, 5, 800)
+        && (!('evidenceRef' in data) || isValidString(data.evidenceRef, 0, 400))
+        && data.status in ['open', 'under_review', 'resolved_restaurant', 'resolved_customer', 'closed']
+        && (!('resolutionNote' in data) || isValidString(data.resolutionNote, 0, 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBzGrowCampaign(data) {
+      return data.keys().hasAll(['campaignId', 'restaurantId', 'ownerUid', 'serviceType', 'titleAr', 'durationDays', 'budgetEGP', 'consentAccepted', 'invoiceNumber', 'approvalStatus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['campaignId', 'restaurantId', 'ownerUid', 'serviceType', 'titleAr', 'durationDays', 'budgetEGP', 'consentAccepted', 'invoiceNumber', 'approvalStatus', 'createdAt', 'updatedAt'])
+        && isValidId(data.campaignId)
+        && isValidId(data.restaurantId)
+        && isValidId(data.ownerUid)
+        && data.serviceType in ['discovery', 'spotlight', 'boost', 'campaigns']
+        && isValidString(data.titleAr, 2, 160)
+        && data.durationDays is number && data.durationDays >= 1 && data.durationDays <= 365
+        && data.budgetEGP is number && data.budgetEGP >= 0 && data.budgetEGP <= 10000000
+        && data.consentAccepted is bool && data.consentAccepted == true
+        && isValidString(data.invoiceNumber, 4, 80)
+        && data.approvalStatus in ['pending_review', 'active', 'paused', 'completed', 'rejected']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBzGrowServiceOrder(data) {
+      return data.keys().hasAll(['serviceOrderId', 'restaurantId', 'ownerUid', 'category', 'packageNameAr', 'priceEGP', 'consentAccepted', 'invoiceNumber', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['serviceOrderId', 'restaurantId', 'ownerUid', 'category', 'packageNameAr', 'priceEGP', 'consentAccepted', 'invoiceNumber', 'status', 'createdAt', 'updatedAt'])
+        && isValidId(data.serviceOrderId)
+        && isValidId(data.restaurantId)
+        && isValidId(data.ownerUid)
+        && data.category in ['media', 'insights', 'loyalty', 'pro', 'subscription']
+        && isValidString(data.packageNameAr, 2, 160)
+        && data.priceEGP is number && data.priceEGP >= 0 && data.priceEGP <= 10000000
+        && data.consentAccepted is bool && data.consentAccepted == true
+        && isValidString(data.invoiceNumber, 4, 80)
+        && data.status in ['active', 'pending_review', 'completed', 'cancelled']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBzBusinessContract(data) {
+      return data.keys().hasAll(['contractId', 'restaurantId', 'ownerUid', 'entityClientName', 'contractValueEGP', 'contractStatus', 'linkedToBasitB2B', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['contractId', 'restaurantId', 'ownerUid', 'entityClientName', 'contractValueEGP', 'contractStatus', 'linkedToBasitB2B', 'createdAt', 'updatedAt'])
+        && isValidId(data.contractId)
+        && isValidId(data.restaurantId)
+        && isValidId(data.ownerUid)
+        && isValidString(data.entityClientName, 2, 160)
+        && data.contractValueEGP is number && data.contractValueEGP >= 0 && data.contractValueEGP <= 100000000
+        && data.contractStatus in ['under_review', 'active', 'completed']
+        && data.linkedToBasitB2B is bool && data.linkedToBasitB2B == true
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBzPlatformRevenueEntry(data) {
+      return data.keys().hasAll(['entryId', 'sourceType', 'referenceId', 'restaurantId', 'amountEGP', 'direction', 'ledgerScope', 'createdAt'])
+        && data.keys().hasOnly(['entryId', 'sourceType', 'referenceId', 'restaurantId', 'amountEGP', 'direction', 'ledgerScope', 'createdAt'])
+        && isValidId(data.entryId)
+        && data.sourceType in ['ads', 'media', 'pro_service', 'subscription', 'business_service', 'campaign']
+        && isValidId(data.referenceId)
+        && isValidId(data.restaurantId)
+        && data.amountEGP is number && data.amountEGP >= 0 && data.amountEGP <= 100000000
+        && data.direction in ['revenue', 'expense']
+        && data.ledgerScope == 'basit_zero_services_only'
+        && data.createdAt is timestamp;
+    }
+
+    function isValidBzReview(data) {
+      return data.keys().hasAll(['reviewId', 'orderId', 'restaurantId', 'customerUid', 'rating', 'isComplaint', 'complaintStatus', 'createdAt'])
+        && data.keys().hasOnly(['reviewId', 'orderId', 'restaurantId', 'customerUid', 'rating', 'comment', 'isComplaint', 'complaintStatus', 'createdAt'])
+        && isValidId(data.reviewId)
+        && isValidId(data.orderId)
+        && isValidId(data.restaurantId)
+        && isValidId(data.customerUid)
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && (!('comment' in data) || isValidString(data.comment, 0, 400))
+        && data.isComplaint is bool
+        && data.complaintStatus in ['none', 'open', 'resolved']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidBzAuditLog(data) {
+      return data.keys().hasAll(['logId', 'domain', 'targetId', 'actorUid', 'actorRole', 'actionAr', 'details', 'createdAt'])
+        && data.keys().hasOnly(['logId', 'domain', 'targetId', 'actorUid', 'actorRole', 'actionAr', 'details', 'createdAt'])
+        && isValidId(data.logId)
+        && data.domain in ['restaurant', 'order', 'report', 'dispute', 'grow', 'governance']
+        && isValidString(data.targetId, 1, 128)
+        && isValidString(data.actorUid, 1, 128)
+        && isValidString(data.actorRole, 2, 64)
+        && isValidString(data.actionAr, 2, 240)
+        && isValidString(data.details, 0, 500)
+        && data.createdAt is timestamp;
+    }
+
+    // =========================================================================
     // COLLECTION MATCH BLOCKS (100% Coverage of blueprint paths)
     // =========================================================================
 
@@ -1659,6 +1893,388 @@ service cloud.firestore {
         && isBootstrappedAdmin()
         && isValidOwnerFinancialAuditLog(incoming())
         && incoming().logId == logId
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // =========================================================================
+    // BASIT ZERO COLLECTIONS (Isolated, Zero-Commission, Tenant-Scoped)
+    // =========================================================================
+    match /bz_restaurants/{restaurantId} {
+      allow get: if isValidId(restaurantId) && (
+        existing().verificationStatus == 'approved' ||
+        (isSignedIn() && existing().ownerUid == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if existing().verificationStatus == 'approved'
+        || (isSignedIn() && existing().ownerUid == request.auth.uid)
+        || isBootstrappedAdmin();
+      allow create: if isValidId(restaurantId)
+        && isSignedIn()
+        && isValidBzRestaurant(incoming())
+        && incoming().restaurantId == restaurantId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().verificationStatus == 'pending_review'
+        && incoming().commissionRatePct == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(restaurantId)
+        && isSignedIn()
+        && isValidBzRestaurant(incoming())
+        && incoming().restaurantId == existing().restaurantId
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().commissionRatePct == 0
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            existing().ownerUid == request.auth.uid
+            && incoming().verificationStatus == existing().verificationStatus
+            && incoming().diff(existing()).affectedKeys().hasOnly(['nameAr', 'hoursText', 'isAcceptingOrders', 'deliveryEnabled', 'addressAr', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(restaurantId) && isAdmin();
+    }
+
+    match /bz_branches/{branchId} {
+      allow get: if isValidId(branchId) && (
+        existing().isOpen == true ||
+        (isSignedIn() && existing().ownerUid == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if existing().isOpen == true
+        || (isSignedIn() && existing().ownerUid == request.auth.uid)
+        || isBootstrappedAdmin();
+      allow create: if isValidId(branchId)
+        && isSignedIn()
+        && isValidBzBranch(incoming())
+        && incoming().branchId == branchId
+        && incoming().ownerUid == request.auth.uid
+        && exists(/databases/$(database)/documents/bz_restaurants/$(incoming().restaurantId))
+        && get(/databases/$(database)/documents/bz_restaurants/$(incoming().restaurantId)).data.ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(branchId)
+        && isSignedIn()
+        && isValidBzBranch(incoming())
+        && incoming().branchId == existing().branchId
+        && incoming().restaurantId == existing().restaurantId
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            existing().ownerUid == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['nameAr', 'addressAr', 'hoursText', 'isOpen', 'deliveryFeeEGP', 'minOrderEGP', 'etaMinutes', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(branchId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+
+    match /bz_restaurant_users/{memberId} {
+      allow get: if isValidId(memberId) && isSignedIn() && (
+        existing().uid == request.auth.uid ||
+        get(/databases/$(database)/documents/bz_restaurants/$(existing().restaurantId)).data.ownerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isBootstrappedAdmin() || (isSignedIn() && existing().uid == request.auth.uid);
+      allow create, update: if isValidId(memberId)
+        && isSignedIn()
+        && isValidBzRestaurantStaff(incoming())
+        && incoming().memberId == memberId
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            exists(/databases/$(database)/documents/bz_restaurants/$(incoming().restaurantId)) &&
+            get(/databases/$(database)/documents/bz_restaurants/$(incoming().restaurantId)).data.ownerUid == request.auth.uid
+          )
+        );
+      allow delete: if isValidId(memberId) && isAdmin();
+    }
+
+    match /bz_delivery_zones/{zoneId} {
+      allow get: if isValidId(zoneId) && (
+        existing().isActive == true ||
+        (isSignedIn() && existing().ownerUid == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if existing().isActive == true
+        || (isSignedIn() && existing().ownerUid == request.auth.uid)
+        || isBootstrappedAdmin();
+      allow create: if isValidId(zoneId)
+        && isSignedIn()
+        && isValidBzDeliveryZone(incoming())
+        && incoming().zoneId == zoneId
+        && incoming().ownerUid == request.auth.uid
+        && exists(/databases/$(database)/documents/bz_restaurants/$(incoming().restaurantId))
+        && get(/databases/$(database)/documents/bz_restaurants/$(incoming().restaurantId)).data.ownerUid == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(zoneId)
+        && isSignedIn()
+        && isValidBzDeliveryZone(incoming())
+        && incoming().zoneId == existing().zoneId
+        && incoming().restaurantId == existing().restaurantId
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().updatedAt == request.time
+        && (isAdmin() || existing().ownerUid == request.auth.uid);
+      allow delete: if isValidId(zoneId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+
+    match /bz_menu_products/{productId} {
+      allow get: if isValidId(productId) && (
+        existing().isAvailable == true ||
+        (isSignedIn() && existing().ownerUid == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if existing().isAvailable == true
+        || (isSignedIn() && existing().ownerUid == request.auth.uid)
+        || isBootstrappedAdmin();
+      allow create: if isValidId(productId)
+        && isSignedIn()
+        && isValidBzMenuProduct(incoming())
+        && incoming().productId == productId
+        && incoming().ownerUid == request.auth.uid
+        && exists(/databases/$(database)/documents/bz_restaurants/$(incoming().restaurantId))
+        && get(/databases/$(database)/documents/bz_restaurants/$(incoming().restaurantId)).data.ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(productId)
+        && isSignedIn()
+        && isValidBzMenuProduct(incoming())
+        && incoming().productId == existing().productId
+        && incoming().restaurantId == existing().restaurantId
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            existing().ownerUid == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['categoryNameAr', 'nameAr', 'descriptionAr', 'priceEGP', 'stockQty', 'isAvailable', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(productId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+
+    match /bz_orders/{orderId} {
+      allow get: if isValidId(orderId) && isSignedIn() && (
+        existing().customerUid == request.auth.uid ||
+        existing().restaurantOwnerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isBootstrappedAdmin() || (
+        isSignedIn() && (
+          existing().customerUid == request.auth.uid ||
+          existing().restaurantOwnerUid == request.auth.uid
+        )
+      );
+      allow create: if isValidId(orderId)
+        && isSignedIn()
+        && isValidBzOrder(incoming())
+        && incoming().orderId == orderId
+        && incoming().customerUid == request.auth.uid
+        && incoming().status == 'new'
+        && incoming().basetCommissionPct == 0
+        && incoming().basetCommissionEGP == 0
+        && exists(/databases/$(database)/documents/bz_restaurants/$(incoming().restaurantId))
+        && get(/databases/$(database)/documents/bz_restaurants/$(incoming().restaurantId)).data.verificationStatus == 'approved'
+        && incoming().restaurantOwnerUid == get(/databases/$(database)/documents/bz_restaurants/$(incoming().restaurantId)).data.ownerUid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(orderId)
+        && isSignedIn()
+        && isValidBzOrder(incoming())
+        && incoming().orderId == existing().orderId
+        && incoming().restaurantId == existing().restaurantId
+        && incoming().restaurantOwnerUid == existing().restaurantOwnerUid
+        && incoming().customerUid == existing().customerUid
+        && incoming().basetCommissionPct == 0
+        && incoming().basetCommissionEGP == 0
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            existing().restaurantOwnerUid == request.auth.uid
+            && !(existing().status in ['cancelled_by_customer', 'cancelled_by_restaurant', 'rejected'])
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'collectionStatus', 'recordedPaymentMethod', 'proofVerifiedStatus', 'updatedAt'])
+          ) || (
+            existing().customerUid == request.auth.uid
+            && existing().status == 'new'
+            && incoming().status == 'cancelled_by_customer'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if false;
+    }
+
+    match /bz_daily_reports/{reportId} {
+      allow get: if isValidId(reportId) && isSignedIn() && (
+        existing().ownerUid == request.auth.uid || isAdmin()
+      );
+      allow list: if isBootstrappedAdmin() || (isSignedIn() && existing().ownerUid == request.auth.uid);
+      allow create, update: if isValidId(reportId)
+        && isSignedIn()
+        && isValidBzDailyReport(incoming())
+        && incoming().reportId == reportId
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            incoming().ownerUid == request.auth.uid &&
+            exists(/databases/$(database)/documents/bz_restaurants/$(incoming().restaurantId)) &&
+            get(/databases/$(database)/documents/bz_restaurants/$(incoming().restaurantId)).data.ownerUid == request.auth.uid
+          )
+        );
+      allow delete: if false;
+    }
+
+    match /bz_disputes/{disputeId} {
+      allow get: if isValidId(disputeId) && isSignedIn() && (
+        existing().openedByUid == request.auth.uid ||
+        get(/databases/$(database)/documents/bz_restaurants/$(existing().restaurantId)).data.ownerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isBootstrappedAdmin() || (isSignedIn() && existing().openedByUid == request.auth.uid);
+      allow create: if isValidId(disputeId)
+        && isSignedIn()
+        && isValidBzDispute(incoming())
+        && incoming().disputeId == disputeId
+        && incoming().openedByUid == request.auth.uid
+        && incoming().status == 'open'
+        && exists(/databases/$(database)/documents/bz_orders/$(incoming().orderId))
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(disputeId)
+        && isAdmin()
+        && isValidBzDispute(incoming())
+        && incoming().disputeId == existing().disputeId
+        && incoming().orderId == existing().orderId
+        && incoming().openedByUid == existing().openedByUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /bz_campaigns/{campaignId} {
+      allow get: if isValidId(campaignId) && isSignedIn() && (
+        existing().ownerUid == request.auth.uid || isAdmin()
+      );
+      allow list: if isBootstrappedAdmin() || (isSignedIn() && existing().ownerUid == request.auth.uid);
+      allow create: if isValidId(campaignId)
+        && isSignedIn()
+        && isValidBzGrowCampaign(incoming())
+        && incoming().campaignId == campaignId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().consentAccepted == true
+        && incoming().approvalStatus == 'pending_review'
+        && exists(/databases/$(database)/documents/bz_restaurants/$(incoming().restaurantId))
+        && get(/databases/$(database)/documents/bz_restaurants/$(incoming().restaurantId)).data.ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(campaignId)
+        && isAdmin()
+        && isValidBzGrowCampaign(incoming())
+        && incoming().campaignId == existing().campaignId
+        && incoming().restaurantId == existing().restaurantId
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /bz_service_orders/{serviceOrderId} {
+      allow get: if isValidId(serviceOrderId) && isSignedIn() && (
+        existing().ownerUid == request.auth.uid || isAdmin()
+      );
+      allow list: if isBootstrappedAdmin() || (isSignedIn() && existing().ownerUid == request.auth.uid);
+      allow create: if isValidId(serviceOrderId)
+        && isSignedIn()
+        && isValidBzGrowServiceOrder(incoming())
+        && incoming().serviceOrderId == serviceOrderId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().consentAccepted == true
+        && exists(/databases/$(database)/documents/bz_restaurants/$(incoming().restaurantId))
+        && get(/databases/$(database)/documents/bz_restaurants/$(incoming().restaurantId)).data.ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(serviceOrderId)
+        && isAdmin()
+        && isValidBzGrowServiceOrder(incoming())
+        && incoming().serviceOrderId == existing().serviceOrderId
+        && incoming().restaurantId == existing().restaurantId
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /bz_business_contracts/{contractId} {
+      allow get: if isValidId(contractId) && isSignedIn() && (
+        existing().ownerUid == request.auth.uid || isAdmin()
+      );
+      allow list: if isBootstrappedAdmin() || (isSignedIn() && existing().ownerUid == request.auth.uid);
+      allow create: if isValidId(contractId)
+        && isSignedIn()
+        && isValidBzBusinessContract(incoming())
+        && incoming().contractId == contractId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().contractStatus == 'under_review'
+        && incoming().linkedToBasitB2B == true
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(contractId)
+        && isAdmin()
+        && isValidBzBusinessContract(incoming())
+        && incoming().contractId == existing().contractId
+        && incoming().restaurantId == existing().restaurantId
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /bz_revenue_entries/{entryId} {
+      allow get, list: if isBootstrappedAdmin() || isFinanceAdmin();
+      allow create: if isValidId(entryId)
+        && isAdmin()
+        && isValidBzPlatformRevenueEntry(incoming())
+        && incoming().entryId == entryId
+        && incoming().ledgerScope == 'basit_zero_services_only'
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /bz_reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (
+        existing().isComplaint == false ||
+        (isSignedIn() && existing().customerUid == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if existing().isComplaint == false
+        || (isSignedIn() && existing().customerUid == request.auth.uid)
+        || isBootstrappedAdmin();
+      allow create: if isValidId(reviewId)
+        && isSignedIn()
+        && isValidBzReview(incoming())
+        && incoming().reviewId == reviewId
+        && incoming().customerUid == request.auth.uid
+        && exists(/databases/$(database)/documents/bz_orders/$(incoming().orderId))
+        && get(/databases/$(database)/documents/bz_orders/$(incoming().orderId)).data.customerUid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(reviewId)
+        && isAdmin()
+        && isValidBzReview(incoming())
+        && incoming().reviewId == existing().reviewId
+        && incoming().orderId == existing().orderId
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if false;
+    }
+
+    match /bz_audit_logs/{logId} {
+      allow get, list: if isBootstrappedAdmin();
+      allow create: if isValidId(logId)
+        && isSignedIn()
+        && isValidBzAuditLog(incoming())
+        && incoming().logId == logId
+        && incoming().actorUid == request.auth.uid
         && incoming().createdAt == request.time;
       allow update, delete: if false;
     }

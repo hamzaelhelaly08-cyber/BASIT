@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 
 interface GreenNileHarvestExportViewProps {
   isRtl: boolean;
@@ -90,16 +89,6 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
         </div>
 
         <div className="space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={onBackHome}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl bg-white/12 hover:bg-white/20 text-white text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer"
-            >
-              <ArrowRight className={`w-4 h-4 ${isRtl ? '' : 'rotate-180'}`} />
-              <span>{isRtl ? 'العودة' : 'Back'}</span>
-            </button>
-          </div>
 
           <div className="flex items-center gap-3.5">
             <div className="w-20 h-20 rounded-2xl bg-white p-1.5 shadow-lg shrink-0 flex items-center justify-center border-2 border-amber-400 overflow-hidden">

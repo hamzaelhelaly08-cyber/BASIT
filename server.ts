@@ -22,6 +22,7 @@ import {
   CORPORATE_HABE_EMPLOYEES,
   findHabeCatalogItem,
 } from './src/data/habeDirectoryCore';
+import { mountBasitZeroRoutes } from './server/basitZeroStore';
 
 export interface ServerHabeEmployeeRecord {
   id: string;
@@ -9487,6 +9488,15 @@ export async function createConfiguredApp() {
       claim,
       messageAr: `تم تسجيل طلب العرض (${claim.offerTitle}) بنجاح للمراجعة والتفعيل.`,
     });
+  });
+
+  // ============================================================================
+  // BASIT ZERO | خدمات المطاعم والنمو (0% Commission Integrated Module)
+  // ============================================================================
+  mountBasitZeroRoutes(app, {
+    baseDir: __dirname,
+    resolveSessionOrFirebaseBearer,
+    resolveEffectiveCallerAccount,
   });
 
   return app;

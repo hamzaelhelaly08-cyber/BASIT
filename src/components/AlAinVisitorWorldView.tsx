@@ -318,27 +318,21 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
 
   return (
     <div className="space-y-6 pb-12">
-      {/* Top Back & Section Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={() =>
-            activeRestaurant
-              ? onNavigateSection('al_ain_restaurants')
-              : onNavigateSection('home')
-          }
-          className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] hover:border-[#FFB3CE] text-xs font-extrabold text-[#1F1F24] dark:text-[#F9F9FB] cursor-pointer whitespace-nowrap"
-        >
-          <BackIcon className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D]" />
-          <span>
-            {activeRestaurant
-              ? isRtl
-                ? 'العودة إلى مطاعم العين'
-                : 'Back to Al Ain Restaurants'
-              : t.nav.home}
-          </span>
-        </button>
-      </div>
+      {/* Contextual Back Button only for single restaurant detail */}
+      {activeRestaurant && (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => onNavigateSection('al_ain_restaurants')}
+            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] hover:border-[#FFB3CE] text-xs font-extrabold text-[#1F1F24] dark:text-[#F9F9FB] cursor-pointer whitespace-nowrap"
+          >
+            <BackIcon className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D]" />
+            <span>
+              {isRtl ? 'العودة إلى مطاعم العين' : 'Back to Al Ain Restaurants'}
+            </span>
+          </button>
+        </div>
+      )}
 
       {/* Wrapped Sub-Navigation (Zero Off-Screen Clipping inside 430px Shell) */}
       <div className="flex flex-wrap items-center gap-1.5 pb-1">

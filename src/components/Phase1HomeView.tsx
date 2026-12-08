@@ -10,6 +10,8 @@ import {
   ShieldCheck,
   LayoutGrid,
   Sparkles,
+  ArrowLeft,
+  ArrowRight,
 } from 'lucide-react';
 import type { LanguageCode, CentralKitchenId } from '../data/phase1Data';
 import { BASIT_OFFICIAL_CARD_ASSET } from '../data/basetBenefitsData';
@@ -253,28 +255,59 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
               );
             })}
           </div>
+
+          {/* BASIT ZERO Integrated Section Entry Tile — 3D Pearl Glossy Icon */}
+          <button
+            type="button"
+            id="basit-home-basit-zero-tile"
+            onClick={() => onNavigateSection('basit_zero')}
+            className="w-full basit-pearl-card rounded-[20px] px-3 py-2.5 flex items-center justify-between gap-2.5 text-start cursor-pointer active:scale-[0.985] border border-[#FFB3CE]/70 shadow-[0_10px_24px_-12px_rgba(233,30,121,0.35)]"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-14 h-14 rounded-2xl overflow-hidden bg-white border-2 border-white shadow-[0_6px_16px_-4px_rgba(233,30,121,0.4)] shrink-0">
+                <img
+                  src="/assets/aistudio/image_04f37501.png"
+                  alt="BASIT ZERO — سجّل مطعمك الآن"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="min-w-0 space-y-0.5">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="font-latin text-xs font-black text-[#E91E79] dark:text-[#FF4D8D]">
+                    BASIT ZERO
+                  </span>
+                  <span className="text-[10px] font-black text-[#52B714]">
+                    · {isRtl ? 'عمولة 0%' : '0% Fee'}
+                  </span>
+                </div>
+                <div className="text-xs font-black text-[#1F1F24] dark:text-[#F9F9FB] leading-tight truncate">
+                  {isRtl ? 'سجّل مطعمك الآن' : 'Register Your Restaurant Now'}
+                </div>
+              </div>
+            </div>
+            <span className="min-h-[34px] px-3 py-1 rounded-full bg-[linear-gradient(135deg,#65C41C,#52B714)] text-white text-[10.5px] font-black flex items-center gap-1 shadow-xs shrink-0">
+              <span>{isRtl ? 'ابدأ' : 'Start'}</span>
+              {isRtl ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
+            </span>
+          </button>
         </section>
 
-        {/* 4. Bottom Pearl Pill Card Banner + Green "تحميل" PWA Install CTA (100% Unclipped!) */}
+        {/* 4. Bottom Family Entertainment Benefits (-10%) + Green PWA Install CTA */}
         <section className="basit-pearl-card rounded-[18px] px-2.5 py-1.5 flex items-center justify-between gap-2">
           <button
             type="button"
-            onClick={() => onNavigateSection('baset_card')}
+            onClick={() => onNavigateSection('baset_family_entertainment')}
             className="flex-1 min-w-0 flex items-center gap-2 text-start cursor-pointer"
           >
             <img
               src={BASIT_OFFICIAL_CARD_ASSET}
-              alt={isRtl ? 'كارت باسط العائلي' : 'BASIT Family Card'}
-              className="w-11 h-8 rounded-lg object-contain bg-[#F9F9FB] border border-[#ECECF2] p-0.5 shrink-0 shadow-xs"
+              alt={isRtl ? 'بسطناها على عيلتك' : 'Family Benefits'}
+              className="w-12 h-9 rounded-lg object-contain bg-white border border-[#ECECF2] p-0.5 shrink-0 shadow-xs"
             />
             <div className="min-w-0 flex-1">
               <div className="text-[11px] font-bold text-[#1F1F24] dark:text-white leading-tight line-clamp-1">
-                {isRtl ? 'كارت باسط العائلي بخصم 10%' : 'BASIT Family Card — 10% Off'}
-              </div>
-              <div className="text-[9.5px] font-medium text-[#5C5C66] dark:text-[#E2D9F3] leading-tight line-clamp-1">
-                {isRtl
-                  ? 'المزايا والعروض والترفيه والرحلات'
-                  : 'Food, parties, trips & family fun'}
+                {isRtl ? 'بسطناها على عيلتك (-10%)' : 'Family Fun — 10% Off'}
               </div>
             </div>
           </button>

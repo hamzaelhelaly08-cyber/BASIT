@@ -1,5 +1,5 @@
 import factoryMicrowavableMealImg from '../assets/images/b2b_factory_microwavable_meal_1795563667819.jpg';
-const basitLoyaltyCardHeroImg = '/assets/aistudio/image_370f15e8.png';
+const basitLoyaltyCardHeroImg = '/assets/aistudio/___________________________________0dcab66a.png';
 import basitCateringHeroImg from '../assets/images/basit_catering_buffet_1795841338773.jpg';
 import centralKitchenMallAlAinImg from '../assets/images/kitchen_eg_mall_al_ain_1794519255070.jpg';
 import centralKitchenHangerImg from '../assets/images/kitchen_eg_hanger_station_1794519256392.jpg';

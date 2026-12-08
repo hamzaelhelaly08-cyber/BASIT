@@ -1,0 +1,1031 @@
+import React, { useMemo, useState } from 'react';
+import {
+  Search,
+  MapPin,
+  Clock,
+  Star,
+  ShoppingBag,
+  Plus,
+  Minus,
+  Trash2,
+  Phone,
+  CheckCircle2,
+  XCircle,
+  AlertTriangle,
+  RotateCcw,
+  ShieldCheck,
+  Sparkles,
+  Store,
+} from 'lucide-react';
+import type {
+  BzBranch,
+  BzDeliveryZone,
+  BzGrowCampaign,
+  BzMenuProduct,
+  BzOrder,
+  BzOrderStatus,
+  BzPaymentMethodExpected,
+  BzRestaurant,
+  BzReview,
+} from '../../types/basitZero';
+import { calculateZeroCommissionOrderTotals } from '../../types/basitZero';
+import {
+  openBzDispute,
+  placeBzOrder,
+  submitBzOrderReview,
+  updateBzOrderStatus,
+} from '../../services/basitZeroService';
+
+export interface BzCartItem {
+  product: BzMenuProduct;
+  quantity: number;
+  selectedOptions: string[];
+}
+
+interface BasitZeroCustomerViewProps {
+  restaurants: BzRestaurant[];
+  branches: BzBranch[];
+  zones: BzDeliveryZone[];
+  products: BzMenuProduct[];
+  reviews: BzReview[];
+  activeCampaigns: BzGrowCampaign[];
+  myOrders: BzOrder[];
+  isAuthenticated: boolean;
+  defaultCustomerName: string;
+  cart: { restaurantId: string | null; branchId: string | null; items: BzCartItem[] };
+  onChangeCart: (next: { restaurantId: string | null; branchId: string | null; items: BzCartItem[] }) => void;
+  onRequireAuth: () => void;
+  onGoRegister: () => void;
+  onReload: () => Promise<void>;
+  onToast: (msg: string) => void;
+}
+
+const ORDER_STATUS_AR: Record<BzOrderStatus, { label: string; tone: string }> = {
+  new: { label: 'جديد — بانتظار المطعم', tone: 'bg-sky-100 text-sky-900' },
+  accepted: { label: 'مقبول من المطعم', tone: 'bg-indigo-100 text-indigo-900' },
+  preparing: { label: 'قيد التحضير', tone: 'bg-amber-100 text-amber-900' },
+  out_for_delivery: { label: 'خرج للتوصيل (مندوب المطعم)', tone: 'bg-purple-100 text-purple-900' },
+  delivered: { label: 'تم التسليم', tone: 'bg-emerald-100 text-emerald-900' },
+  cancelled_by_customer: { label: 'ملغي من العميل', tone: 'bg-slate-200 text-slate-800' },
+  cancelled_by_restaurant: { label: 'ملغي من المطعم', tone: 'bg-rose-100 text-rose-900' },
+  rejected: { label: 'مرفوض من المطعم', tone: 'bg-rose-100 text-rose-900' },
+  disputed: { label: 'تحت المراجعة / نزاع', tone: 'bg-orange-100 text-orange-900' },
+};
+
+export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
+  restaurants,
+  branches,
+  zones,
+  products,
+  activeCampaigns,
+  myOrders,
+  isAuthenticated,
+  defaultCustomerName,
+  cart,
+  onChangeCart,
+  onRequireAuth,
+  onGoRegister,
+  onReload,
+  onToast,
+}) => {
+  const [subTab, setSubTab] = useState<'discover' | 'orders'>('discover');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('الكل');
+  const [selectedRestId, setSelectedRestId] = useState<string | null>(null);
+  const [selectedBranchId, setSelectedBranchId] = useState<string | null>(null);
+
+  // Checkout state
+  const [deliveryZone, setDeliveryZone] = useState('');
+  const [deliveryAddress, setDeliveryAddress] = useState('');
+  const [customerName, setCustomerName] = useState(defaultCustomerName);
+  const [customerPhone, setCustomerPhone] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState<BzPaymentMethodExpected>('cash');
+  const [placingOrder, setPlacingOrder] = useState(false);
+  const [checkoutKey, setCheckoutKey] = useState(() => `bzchk_${Date.now().toString(36)}`);
+
+  // Review & Dispute mini-modals
+  const [ratingOrderId, setRatingOrderId] = useState<string | null>(null);
+  const [ratingScore, setRatingScore] = useState(5);
+  const [ratingComment, setRatingComment] = useState('');
+  const [disputeOrderId, setDisputeOrderId] = useState<string | null>(null);
+  const [disputeReason, setDisputeReason] = useState('');
+  const [disputeDetails, setDisputeDetails] = useState('');
+
+  const categories = useMemo(() => {
+    const set = new Set<string>(['الكل']);
+    restaurants.forEach((r) => {
+      if (r.cuisineCategory) set.add(r.cuisineCategory);
+    });
+    return Array.from(set);
+  }, [restaurants]);
+
+  const promotedRestMap = useMemo(() => {
+    const map = new Map<string, string>();
+    activeCampaigns.forEach((c) => {
+      if (c.serviceType === 'spotlight') map.set(c.restaurantId, 'SPOTLIGHT');
+      else if (!map.has(c.restaurantId)) map.set(c.restaurantId, 'BOOST');
+    });
+    return map;
+  }, [activeCampaigns]);
+
+  const filteredRestaurants = useMemo(() => {
+    const q = searchTerm.trim().toLowerCase();
+    return restaurants.filter((r) => {
+      const matchCat = selectedCategory === 'الكل' || r.cuisineCategory === selectedCategory;
+      const matchSearch =
+        !q ||
+        r.nameAr.toLowerCase().includes(q) ||
+        r.city.toLowerCase().includes(q) ||
+        r.cuisineCategory.toLowerCase().includes(q);
+      return matchCat && matchSearch;
+    });
+  }, [restaurants, selectedCategory, searchTerm]);
+
+  const activeRestaurant = useMemo(
+    () => restaurants.find((r) => r.restaurantId === selectedRestId) || null,
+    [restaurants, selectedRestId]
+  );
+
+  const restaurantBranches = useMemo(
+    () => branches.filter((b) => b.restaurantId === selectedRestId),
+    [branches, selectedRestId]
+  );
+
+  const activeBranch = useMemo(
+    () =>
+      restaurantBranches.find((b) => b.branchId === selectedBranchId) ||
+      restaurantBranches[0] ||
+      null,
+    [restaurantBranches, selectedBranchId]
+  );
+
+  const branchZones = useMemo(() => {
+    if (!activeBranch) return [];
+    const exact = zones.filter((z) => z.branchId === activeBranch.branchId && z.isActive);
+    if (exact.length > 0) return exact;
+    return activeBranch.zones.map((zName, idx) => ({
+      zoneId: `fallback_${activeBranch.branchId}_${idx}`,
+      restaurantId: activeBranch.restaurantId,
+      branchId: activeBranch.branchId,
+      ownerUid: activeBranch.ownerUid,
+      zoneNameAr: zName,
+      feeEGP: activeBranch.deliveryFeeEGP,
+      minOrderEGP: activeBranch.minOrderEGP,
+      etaMinutes: activeBranch.etaMinutes,
+      isActive: true,
+      updatedAt: activeBranch.updatedAt,
+    }));
+  }, [activeBranch, zones]);
+
+  const restaurantProducts = useMemo(
+    () =>
+      products.filter(
+        (p) =>
+          p.restaurantId === selectedRestId &&
+          (p.branchId === 'all' || !activeBranch || p.branchId === activeBranch.branchId)
+      ),
+    [products, selectedRestId, activeBranch]
+  );
+
+  const matchedZoneObj = useMemo(
+    () => branchZones.find((z) => z.zoneNameAr === deliveryZone) || null,
+    [branchZones, deliveryZone]
+  );
+
+  const activeDeliveryFee = matchedZoneObj
+    ? matchedZoneObj.feeEGP
+    : activeBranch?.deliveryFeeEGP || 0;
+
+  const cartTotals = useMemo(
+    () =>
+      calculateZeroCommissionOrderTotals(
+        cart.items.map((it) => ({
+          productId: it.product.productId,
+          nameAr: it.product.nameAr,
+          unitPriceEGP: it.product.priceEGP,
+          quantity: it.quantity,
+          lineTotalEGP: it.product.priceEGP * it.quantity,
+        })),
+        cart.items.length > 0 ? activeDeliveryFee : 0
+      ),
+    [cart.items, activeDeliveryFee]
+  );
+
+  const addItemToCart = (product: BzMenuProduct) => {
+    if (!activeRestaurant || !activeBranch) return;
+    if (!activeRestaurant.isAcceptingOrders || !activeBranch.isOpen) {
+      onToast('هذا المطعم أو الفرع مغلق حالياً ولا يقبل طلبات جديدة.');
+      return;
+    }
+    if (!product.isAvailable) {
+      onToast('هذا الصنف غير متاح حالياً.');
+      return;
+    }
+
+    const switchingRest = cart.restaurantId && cart.restaurantId !== activeRestaurant.restaurantId;
+    const baseItems = switchingRest ? [] : cart.items;
+    const existingIdx = baseItems.findIndex((x) => x.product.productId === product.productId);
+    const updatedItems = [...baseItems];
+    if (existingIdx >= 0) {
+      updatedItems[existingIdx] = {
+        ...updatedItems[existingIdx],
+        quantity: updatedItems[existingIdx].quantity + 1,
+      };
+    } else {
+      updatedItems.push({ product, quantity: 1, selectedOptions: [] });
+    }
+
+    onChangeCart({
+      restaurantId: activeRestaurant.restaurantId,
+      branchId: activeBranch.branchId,
+      items: updatedItems,
+    });
+    if (!deliveryZone && branchZones[0]) {
+      setDeliveryZone(branchZones[0].zoneNameAr);
+    }
+    onToast(`تمت إضافة "${product.nameAr}" إلى سلة BASIT ZERO`);
+  };
+
+  const updateCartQty = (productId: string, delta: number) => {
+    const nextItems = cart.items
+      .map((it) =>
+        it.product.productId === productId ? { ...it, quantity: it.quantity + delta } : it
+      )
+      .filter((it) => it.quantity > 0);
+    onChangeCart({
+      restaurantId: nextItems.length > 0 ? cart.restaurantId : null,
+      branchId: nextItems.length > 0 ? cart.branchId : null,
+      items: nextItems,
+    });
+  };
+
+  const handlePlaceOrder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!isAuthenticated) {
+      onRequireAuth();
+      return;
+    }
+    if (!activeRestaurant || !activeBranch || cart.items.length === 0) return;
+    if (!deliveryZone.trim()) {
+      onToast('يرجى اختيار منطقة التوصيل داخل نطاق تغطية الفرع.');
+      return;
+    }
+
+    setPlacingOrder(true);
+    try {
+      const res = await placeBzOrder({
+        idempotencyKey: checkoutKey,
+        restaurantId: activeRestaurant.restaurantId,
+        branchId: activeBranch.branchId,
+        deliveryZone: deliveryZone.trim(),
+        deliveryAddress: deliveryAddress.trim(),
+        customerName: customerName.trim(),
+        customerPhone: customerPhone.trim(),
+        paymentMethodExpected: paymentMethod,
+        items: cart.items.map((it) => ({
+          productId: it.product.productId,
+          quantity: it.quantity,
+          selectedOptions: it.selectedOptions,
+        })),
+      });
+      onChangeCart({ restaurantId: null, branchId: null, items: [] });
+      setCheckoutKey(`bzchk_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`);
+      await onReload();
+      setSubTab('orders');
+      setSelectedRestId(null);
+      onToast(res.messageAr || 'تم إرسال طلبك مباشرة إلى المطعم بعمولة 0%!');
+    } catch (err) {
+      onToast(err instanceof Error ? err.message : 'تعذر إرسال الطلب.');
+    } finally {
+      setPlacingOrder(false);
+    }
+  };
+
+  const handleReorder = (order: BzOrder) => {
+    const rest = restaurants.find((r) => r.restaurantId === order.restaurantId);
+    if (!rest) {
+      onToast('المطعم غير متاح حالياً لإعادة الطلب.');
+      return;
+    }
+    const itemsToRestore: BzCartItem[] = [];
+    for (const line of order.items) {
+      const prod = products.find((p) => p.productId === line.productId && p.isAvailable);
+      if (prod) {
+        itemsToRestore.push({
+          product: prod,
+          quantity: line.quantity,
+          selectedOptions: line.selectedOptions || [],
+        });
+      }
+    }
+    if (itemsToRestore.length === 0) {
+      onToast('الأصناف غير متوفرة حالياً في منيو المطعم.');
+      return;
+    }
+    onChangeCart({
+      restaurantId: order.restaurantId,
+      branchId: order.branchId,
+      items: itemsToRestore,
+    });
+    setSelectedRestId(order.restaurantId);
+    setSelectedBranchId(order.branchId);
+    setDeliveryZone(order.deliveryZone);
+    setDeliveryAddress(order.deliveryAddress);
+    setCustomerName(order.customerName);
+    setCustomerPhone(order.customerPhone);
+    setSubTab('discover');
+    onToast('تمت استعادة أصناف طلبك السابق إلى السلة.');
+  };
+
+  return (
+    <div className="space-y-3.5">
+      {/* Sub-navigation between Discovery and My Orders */}
+      <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] dark:border-[#3B243A]">
+        <button
+          type="button"
+          onClick={() => setSubTab('discover')}
+          className={`min-h-[44px] rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+            subTab === 'discover'
+              ? 'bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white shadow-xs'
+              : 'text-[#5C5C66] dark:text-[#E2D9F3]'
+          }`}
+        >
+          <Store className="w-4 h-4" />
+          <span>تصفح المطاعم ({restaurants.length})</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setSubTab('orders')}
+          className={`min-h-[44px] rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+            subTab === 'orders'
+              ? 'bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white shadow-xs'
+              : 'text-[#5C5C66] dark:text-[#E2D9F3]'
+          }`}
+        >
+          <ShoppingBag className="w-4 h-4" />
+          <span>طلباتي المباشرة ({myOrders.length})</span>
+        </button>
+      </div>
+
+      {subTab === 'discover' && !activeRestaurant && (
+        <div className="space-y-3">
+          {/* Search & Categories */}
+          <div className="basit-glass-search rounded-2xl px-3 py-2 flex items-center gap-2">
+            <Search className="w-4 h-4 text-[#E91E79] shrink-0" />
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="ابحث باسم المطعم، المدينة، أو نوع الطعام..."
+              className="w-full bg-transparent text-xs font-bold text-[#1F1F24] dark:text-white focus:outline-none min-h-[34px]"
+            />
+          </div>
+
+          {categories.length > 1 && (
+            <div className="flex gap-1.5 overflow-x-auto scrollbar-none pb-1">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`min-h-[36px] px-3 rounded-full text-[11px] font-bold whitespace-nowrap cursor-pointer border ${
+                    selectedCategory === cat
+                      ? 'bg-[#E91E79] text-white border-[#E91E79]'
+                      : 'bg-white dark:bg-[#1F1F24] text-[#5C5C66] dark:text-[#E2D9F3] border-[#ECECF2] dark:border-[#3B243A]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Restaurant Grid or Clean Empty State */}
+          {filteredRestaurants.length === 0 ? (
+            <div className="basit-pearl-card rounded-3xl p-5 text-center space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-[#FFF3F8] dark:bg-[#2A1B28] text-[#E91E79] mx-auto flex items-center justify-center">
+                <Store className="w-6 h-6" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
+                  لا توجد مطاعم منشورة مطابقة حالياً
+                </h3>
+                <p className="text-xs text-[#5C5C66] dark:text-[#E2D9F3] leading-relaxed">
+                  يظهر هنا فقط المطاعم المعتمدة رسمياً من إدارة باسط بعمولة 0% على الطلبات. يمكنك تسجيل مطعم جديد الآن ليظهر هنا بعد المراجعة والاعتماد.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onGoRegister}
+                className="min-h-[44px] px-5 rounded-xl basit-glass-btn-primary text-xs font-black cursor-pointer inline-flex items-center gap-2"
+              >
+                <Plus className="w-4 h-4" />
+                <span>سجّل مطعمك مجاناً — 0% عمولة</span>
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-3">
+              {filteredRestaurants.map((rest) => {
+                const restBranches = branches.filter((b) => b.restaurantId === rest.restaurantId);
+                const firstBranch = restBranches[0];
+                const isOpenNow = rest.isAcceptingOrders && Boolean(firstBranch?.isOpen ?? true);
+                const promoBadge = promotedRestMap.get(rest.restaurantId);
+
+                return (
+                  <button
+                    key={rest.restaurantId}
+                    type="button"
+                    onClick={() => {
+                      setSelectedRestId(rest.restaurantId);
+                      setSelectedBranchId(firstBranch?.branchId || null);
+                      const zList = zones.filter((z) => z.branchId === firstBranch?.branchId && z.isActive);
+                      setDeliveryZone(zList[0]?.zoneNameAr || firstBranch?.zones[0] || '');
+                    }}
+                    className="basit-pearl-card rounded-2xl p-3.5 text-start space-y-2.5 cursor-pointer"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0 space-y-0.5">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
+                            {rest.nameAr}
+                          </h3>
+                          {promoBadge === 'SPOTLIGHT' && (
+                            <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[9.5px] font-black inline-flex items-center gap-1">
+                              <Sparkles className="w-3 h-3" />
+                              <span>SPOTLIGHT</span>
+                            </span>
+                          )}
+                          {promoBadge === 'BOOST' && (
+                            <span className="px-2 py-0.5 rounded-full bg-[#FFF3F8] text-[#E91E79] border border-[#FFB3CE] text-[9.5px] font-black">
+                              مُروّج
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-[11px] font-bold text-[#E91E79]">
+                          {rest.cuisineCategory} · {rest.city}
+                        </div>
+                      </div>
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-black shrink-0 ${
+                          isOpenNow ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                        }`}
+                      >
+                        {isOpenNow ? 'مفتوح الآن' : 'مغلق حالياً'}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#5C5C66] dark:text-[#E2D9F3]">
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-[#E91E79]" />
+                        {rest.hoursText}
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5 text-[#52B714]" />
+                        توصيل من {firstBranch?.deliveryFeeEGP ?? 0} ج.م
+                      </span>
+                      {rest.ratingCount > 0 && (
+                        <span className="inline-flex items-center gap-1 font-bold text-amber-600">
+                          <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
+                          {rest.ratingAvg} ({rest.ratingCount})
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="pt-2 border-t border-[#ECECF2] dark:border-[#3B243A] flex items-center justify-between text-[10.5px] font-bold">
+                      <span className="text-[#52B714]">عمولة باسط: 0% · الطلب مباشر للمطعم</span>
+                      <span className="text-[#E91E79]">عرض المنيو والطلب ←</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Active Restaurant Page + Menu + Direct Cart Checkout */}
+      {subTab === 'discover' && activeRestaurant && (
+        <div className="space-y-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedRestId(null)}
+              className="min-h-[40px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] text-xs font-black text-[#E91E79] cursor-pointer"
+            >
+              → الرجوع لقائمة المطاعم
+            </button>
+            <a
+              href={`tel:${activeRestaurant.contactPhone}`}
+              className="min-h-[40px] px-3 rounded-xl bg-[#52B714] text-white text-xs font-black inline-flex items-center gap-1.5"
+            >
+              <Phone className="w-3.5 h-3.5" />
+              <span>تواصل مباشر</span>
+            </a>
+          </div>
+
+          {/* Transparent Legal & Commercial Disclosure Banner */}
+          <div className="rounded-2xl bg-[#FFF3F8] dark:bg-[#2A1B28] border border-[#FFB3CE] p-3.5 space-y-2">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
+                  {activeRestaurant.nameAr}
+                </h3>
+                <p className="text-[11px] font-bold text-[#5C5C66] dark:text-[#E2D9F3]">
+                  {activeRestaurant.addressAr} · {activeRestaurant.hoursText}
+                </p>
+              </div>
+              <span className="px-2 py-0.5 rounded-full bg-[#52B714] text-white text-[10px] font-black shrink-0">
+                عمولة باسط 0%
+              </span>
+            </div>
+            <div className="text-[11px] font-bold text-[#C81363] dark:text-[#FFB3CE] flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 shrink-0" />
+              <span>
+                البائع والمسؤول عن التجهيز والتوصيل والتحصيل: {activeRestaurant.nameAr} (الدفع مباشرة للمطعم)
+              </span>
+            </div>
+
+            {restaurantBranches.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {restaurantBranches.map((br) => (
+                  <button
+                    key={br.branchId}
+                    type="button"
+                    onClick={() => {
+                      setSelectedBranchId(br.branchId);
+                      const zList = zones.filter((z) => z.branchId === br.branchId && z.isActive);
+                      setDeliveryZone(zList[0]?.zoneNameAr || br.zones[0] || '');
+                    }}
+                    className={`min-h-[36px] px-3 rounded-xl text-[11px] font-black border cursor-pointer ${
+                      activeBranch?.branchId === br.branchId
+                        ? 'bg-[#E91E79] text-white border-[#E91E79]'
+                        : 'bg-white dark:bg-[#1F1F24] text-[#1F1F24] dark:text-white border-[#ECECF2]'
+                    }`}
+                  >
+                    {br.nameAr} ({br.isOpen ? 'مفتوح' : 'مغلق'})
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Menu Items */}
+          <div className="space-y-2">
+            <h4 className="text-xs font-black text-[#1F1F24] dark:text-white">
+              قائمة الأصناف ({restaurantProducts.length})
+            </h4>
+            {restaurantProducts.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-[#ECECF2] p-4 text-center text-xs text-[#5C5C66]">
+                لم يضف المطعم أصنافاً للمنيو بعد.
+              </div>
+            ) : (
+              restaurantProducts.map((prod) => (
+                <div
+                  key={prod.productId}
+                  className="basit-pearl-card rounded-2xl p-3 flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[10px] font-bold text-[#E91E79]">
+                        {prod.categoryNameAr}
+                      </span>
+                      {!prod.isAvailable && (
+                        <span className="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[9px] font-black">
+                          غير متاح
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-xs font-black text-[#1F1F24] dark:text-white">
+                      {prod.nameAr}
+                    </div>
+                    {prod.descriptionAr && (
+                      <div className="text-[11px] text-[#5C5C66] dark:text-[#E2D9F3] line-clamp-2">
+                        {prod.descriptionAr}
+                      </div>
+                    )}
+                    <div className="text-xs font-black text-[#52B714] tabular-nums">
+                      {prod.priceEGP} ج.م
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={!prod.isAvailable || !activeBranch?.isOpen || !activeRestaurant.isAcceptingOrders}
+                    onClick={() => addItemToCart(prod)}
+                    className="min-h-[44px] min-w-[44px] px-3 rounded-xl basit-glass-btn-primary text-xs font-black flex items-center gap-1 cursor-pointer disabled:opacity-45 shrink-0"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>إضافة</span>
+                  </button>
+                </div>
+              ))
+            )}
+          </div>
+
+          {/* Cart & Direct Order Checkout Form */}
+          {cart.restaurantId === activeRestaurant.restaurantId && cart.items.length > 0 && (
+            <form
+              onSubmit={handlePlaceOrder}
+              className="rounded-3xl bg-white dark:bg-[#1F1F24] border-2 border-[#E91E79] p-4 space-y-3 shadow-md"
+            >
+              <div className="flex items-center justify-between">
+                <h4 className="text-sm font-black text-[#E91E79]">
+                  سلة طلبك المباشر ({cart.items.length})
+                </h4>
+                <button
+                  type="button"
+                  onClick={() => onChangeCart({ restaurantId: null, branchId: null, items: [] })}
+                  className="text-[11px] font-bold text-rose-600 inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>إفراغ</span>
+                </button>
+              </div>
+
+              <div className="space-y-2">
+                {cart.items.map((it) => (
+                  <div
+                    key={it.product.productId}
+                    className="flex items-center justify-between gap-2 text-xs bg-[#F9F9FB] dark:bg-[#2A1B28] p-2.5 rounded-xl"
+                  >
+                    <div className="min-w-0">
+                      <div className="font-black text-[#1F1F24] dark:text-white truncate">
+                        {it.product.nameAr}
+                      </div>
+                      <div className="text-[11px] text-[#5C5C66] tabular-nums">
+                        {it.product.priceEGP} × {it.quantity} = {it.product.priceEGP * it.quantity} ج.م
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => updateCartQty(it.product.productId, -1)}
+                        className="w-8 h-8 rounded-lg bg-white border border-[#ECECF2] flex items-center justify-center cursor-pointer"
+                      >
+                        <Minus className="w-3.5 h-3.5" />
+                      </button>
+                      <span className="w-5 text-center font-black tabular-nums">{it.quantity}</span>
+                      <button
+                        type="button"
+                        onClick={() => updateCartQty(it.product.productId, 1)}
+                        className="w-8 h-8 rounded-lg bg-[#E91E79] text-white flex items-center justify-center cursor-pointer"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Zone, Customer Info, Expected Direct Payment */}
+              <div className="space-y-2 pt-1">
+                <label className="block text-[11px] font-black text-[#1F1F24] dark:text-white">
+                  نطاق التوصيل (توصيل المطعم)
+                </label>
+                <select
+                  value={deliveryZone}
+                  onChange={(e) => setDeliveryZone(e.target.value)}
+                  required
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] text-xs font-bold"
+                >
+                  <option value="">اختر منطقة التوصيل المغطاة</option>
+                  {branchZones.map((z) => (
+                    <option key={z.zoneId} value={z.zoneNameAr}>
+                      {z.zoneNameAr} — رسوم التوصيل {z.feeEGP} ج.م (حد أدنى {z.minOrderEGP} ج.م)
+                    </option>
+                  ))}
+                </select>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    required
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    placeholder="الاسم الكامل"
+                    className="w-full min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] text-xs font-bold"
+                  />
+                  <input
+                    type="tel"
+                    required
+                    dir="ltr"
+                    value={customerPhone}
+                    onChange={(e) => setCustomerPhone(e.target.value)}
+                    placeholder="01XXXXXXXXX"
+                    className="w-full min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] text-xs font-bold"
+                  />
+                </div>
+
+                <input
+                  type="text"
+                  required
+                  value={deliveryAddress}
+                  onChange={(e) => setDeliveryAddress(e.target.value)}
+                  placeholder="العنوان بالتفصيل (الشارع، العمارة، الدور، الشقة)"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] text-xs font-bold"
+                />
+
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod('cash')}
+                    className={`min-h-[44px] px-2 rounded-xl border text-xs font-black cursor-pointer ${
+                      paymentMethod === 'cash'
+                        ? 'bg-[#E91E79]/10 border-[#E91E79] text-[#E91E79]'
+                        : 'border-[#ECECF2] text-[#5C5C66]'
+                    }`}
+                  >
+                    كاش مباشر للمطعم
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod('electronic')}
+                    className={`min-h-[44px] px-2 rounded-xl border text-xs font-black cursor-pointer ${
+                      paymentMethod === 'electronic'
+                        ? 'bg-[#E91E79]/10 border-[#E91E79] text-[#E91E79]'
+                        : 'border-[#ECECF2] text-[#5C5C66]'
+                    }`}
+                  >
+                    إلكتروني لقناة المطعم
+                  </button>
+                </div>
+              </div>
+
+              {/* Financial Breakdown (Strictly Zero Commission) */}
+              <div className="rounded-2xl bg-[#F9F9FB] dark:bg-[#2A1B28] p-3 space-y-1 text-xs">
+                <div className="flex justify-between">
+                  <span className="text-[#5C5C66]">قيمة الأصناف</span>
+                  <span className="font-bold tabular-nums">{cartTotals.subtotalEGP} ج.م</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#5C5C66]">رسوم توصيل المطعم</span>
+                  <span className="font-bold tabular-nums">{cartTotals.deliveryFeeEGP} ج.م</span>
+                </div>
+                <div className="flex justify-between text-[#52B714]">
+                  <span className="font-bold">عمولة باسط</span>
+                  <span className="font-black tabular-nums">0 ج.م (0%)</span>
+                </div>
+                <div className="flex justify-between pt-1.5 border-t border-[#ECECF2] text-sm font-black">
+                  <span>الإجمالي المستحق للمطعم مباشرة</span>
+                  <span className="text-[#E91E79] tabular-nums">{cartTotals.totalEGP} ج.م</span>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={placingOrder}
+                className="w-full min-h-[48px] rounded-xl basit-glass-btn-yellow text-xs font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                <span>
+                  {placingOrder
+                    ? 'جاري إرسال الطلب...'
+                    : isAuthenticated
+                      ? 'تأكيد وإرسال الطلب مباشرة للمطعم'
+                      : 'سجّل الدخول أولاً لإرسال الطلب'}
+                </span>
+              </button>
+            </form>
+          )}
+        </div>
+      )}
+
+      {/* Customer Orders Tracking, Reorder, Rating & Disputes */}
+      {subTab === 'orders' && (
+        <div className="space-y-3">
+          {!isAuthenticated ? (
+            <div className="basit-pearl-card rounded-3xl p-5 text-center space-y-3">
+              <p className="text-xs font-bold text-[#5C5C66]">
+                سجّل الدخول بحساب باسط لمتابعة طلباتك المباشرة، التقييم، وإعادة الطلب.
+              </p>
+              <button
+                type="button"
+                onClick={onRequireAuth}
+                className="min-h-[44px] px-5 rounded-xl basit-glass-btn-primary text-xs font-black cursor-pointer"
+              >
+                تسجيل الدخول
+              </button>
+            </div>
+          ) : myOrders.length === 0 ? (
+            <div className="basit-pearl-card rounded-3xl p-5 text-center space-y-2">
+              <p className="text-xs font-bold text-[#5C5C66]">
+                لا توجد طلبات مسجلة باسمك في BASIT ZERO حتى الآن.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSubTab('discover')}
+                className="min-h-[40px] px-4 rounded-xl basit-glass-btn-primary text-xs font-black cursor-pointer"
+              >
+                تصفح المطاعم الآن
+              </button>
+            </div>
+          ) : (
+            myOrders.map((ord) => {
+              const st = ORDER_STATUS_AR[ord.status];
+              return (
+                <div key={ord.orderId} className="basit-pearl-card rounded-2xl p-3.5 space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="font-mono text-[10.5px] font-black text-[#E91E79]" dir="ltr">
+                        {ord.orderId}
+                      </div>
+                      <div className="text-sm font-black text-[#1F1F24] dark:text-white">
+                        {ord.restaurantNameAr}
+                      </div>
+                      <div className="text-[11px] text-[#5C5C66]">
+                        {ord.branchNameAr} · {ord.deliveryZone}
+                      </div>
+                    </div>
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${st.tone}`}>
+                      {st.label}
+                    </span>
+                  </div>
+
+                  <div className="text-xs text-[#1F1F24] dark:text-[#F9F9FB] bg-[#F9F9FB] dark:bg-[#2A1B28] p-2.5 rounded-xl">
+                    {ord.itemsSummary}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                    <span className="tabular-nums text-[#E91E79]">
+                      الإجمالي: {ord.totalEGP} ج.م (عمولة باسط 0 ج.م)
+                    </span>
+                    <span className="text-[10.5px] text-[#5C5C66]">
+                      الدفع: {ord.paymentMethodExpected === 'cash' ? 'كاش مباشر' : 'إلكتروني للمطعم'}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {ord.status === 'new' && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            await updateBzOrderStatus(ord.orderId, {
+                              status: 'cancelled_by_customer',
+                              reason: 'إلغاء من العميل قبل قبول المطعم',
+                            });
+                            await onReload();
+                            onToast('تم إلغاء الطلب.');
+                          } catch (err) {
+                            onToast(err instanceof Error ? err.message : 'تعذر الإلغاء.');
+                          }
+                        }}
+                        className="min-h-[38px] px-3 rounded-xl bg-rose-100 text-rose-800 text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <XCircle className="w-3.5 h-3.5" />
+                        <span>إلغاء الطلب</span>
+                      </button>
+                    )}
+
+                    {ord.status === 'delivered' && !ord.ratingScore && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setRatingOrderId(ord.orderId);
+                          setRatingScore(5);
+                          setRatingComment('');
+                        }}
+                        className="min-h-[38px] px-3 rounded-xl bg-amber-100 text-amber-900 text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <Star className="w-3.5 h-3.5" />
+                        <span>تقييم الطلب</span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => handleReorder(ord)}
+                      className="min-h-[38px] px-3 rounded-xl bg-[#FFF3F8] border border-[#FFB3CE] text-[#E91E79] text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>إعادة الطلب</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDisputeOrderId(ord.orderId);
+                        setDisputeReason('');
+                        setDisputeDetails('');
+                      }}
+                      className="min-h-[38px] px-3 rounded-xl bg-slate-100 text-slate-800 text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <AlertTriangle className="w-3.5 h-3.5" />
+                      <span>شكوى / نزاع</span>
+                    </button>
+                  </div>
+
+                  {/* Inline rating drawer */}
+                  {ratingOrderId === ord.orderId && (
+                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+                      <div className="flex items-center gap-1.5">
+                        {[1, 2, 3, 4, 5].map((n) => (
+                          <button
+                            key={n}
+                            type="button"
+                            onClick={() => setRatingScore(n)}
+                            className="p-1 cursor-pointer"
+                          >
+                            <Star
+                              className={`w-5 h-5 ${
+                                n <= ratingScore ? 'fill-amber-400 text-amber-500' : 'text-slate-300'
+                              }`}
+                            />
+                          </button>
+                        ))}
+                      </div>
+                      <input
+                        type="text"
+                        value={ratingComment}
+                        onChange={(e) => setRatingComment(e.target.value)}
+                        placeholder="رأيك في جودة الوجبة وسرعة توصيل المطعم"
+                        className="w-full min-h-[38px] px-2.5 rounded-lg bg-white border border-amber-200 text-xs"
+                      />
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            try {
+                              await submitBzOrderReview(ord.orderId, {
+                                rating: ratingScore,
+                                comment: ratingComment,
+                              });
+                              setRatingOrderId(null);
+                              await onReload();
+                              onToast('شكراً لك — تم حفظ التقييم.');
+                            } catch (err) {
+                              onToast(err instanceof Error ? err.message : 'تعذر حفظ التقييم.');
+                            }
+                          }}
+                          className="min-h-[36px] px-3 rounded-lg bg-amber-600 text-white text-xs font-black cursor-pointer"
+                        >
+                          حفظ التقييم
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setRatingOrderId(null)}
+                          className="min-h-[36px] px-3 rounded-lg bg-white text-xs font-bold cursor-pointer"
+                        >
+                          إلغاء
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Inline dispute drawer */}
+                  {disputeOrderId === ord.orderId && (
+                    <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 space-y-2">
+                      <input
+                        type="text"
+                        value={disputeReason}
+                        onChange={(e) => setDisputeReason(e.target.value)}
+                        placeholder="سبب الشكوى أو النزاع"
+                        className="w-full min-h-[38px] px-2.5 rounded-lg bg-white border border-rose-200 text-xs font-bold"
+                      />
+                      <input
+                        type="text"
+                        value={disputeDetails}
+                        onChange={(e) => setDisputeDetails(e.target.value)}
+                        placeholder="تفاصيل إضافية (نقص صنف، تأخير، فرق مبلغ...)"
+                        className="w-full min-h-[38px] px-2.5 rounded-lg bg-white border border-rose-200 text-xs"
+                      />
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            try {
+                              await openBzDispute({
+                                orderId: ord.orderId,
+                                reason: disputeReason,
+                                details: disputeDetails,
+                              });
+                              setDisputeOrderId(null);
+                              await onReload();
+                              onToast('تم فتح النزاع وتوجيهه للمراجعة.');
+                            } catch (err) {
+                              onToast(err instanceof Error ? err.message : 'تعذر فتح النزاع.');
+                            }
+                          }}
+                          className="min-h-[36px] px-3 rounded-lg bg-rose-600 text-white text-xs font-black cursor-pointer"
+                        >
+                          إرسال النزاع
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDisputeOrderId(null)}
+                          className="min-h-[36px] px-3 rounded-lg bg-white text-xs font-bold cursor-pointer"
+                        >
+                          إغلاق
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })
+          )}
+        </div>
+      )}
+    </div>
+  );
+};

@@ -1,9 +1,9 @@
 // server.ts
 import "dotenv/config";
 import express from "express";
-import crypto from "crypto";
-import fs from "fs";
-import path from "path";
+import crypto2 from "crypto";
+import fs2 from "fs";
+import path2 from "path";
 import { fileURLToPath } from "url";
 import nodemailer from "nodemailer";
 
@@ -475,9 +475,1505 @@ function findHabeCatalogItem(codeOrId) {
   );
 }
 
+// server/basitZeroStore.ts
+import crypto from "crypto";
+import fs from "fs";
+import path from "path";
+
+// src/types/basitZero.ts
+function calculateZeroCommissionOrderTotals(items, deliveryFeeEGP) {
+  const safeSubtotal = items.reduce((sum, item) => sum + Math.max(0, Number(item.unitPriceEGP) * Number(item.quantity)), 0);
+  const safeDelivery = Math.max(0, Number(deliveryFeeEGP || 0));
+  const totalEGP = Math.round((safeSubtotal + safeDelivery) * 100) / 100;
+  return {
+    subtotalEGP: Math.round(safeSubtotal * 100) / 100,
+    deliveryFeeEGP: Math.round(safeDelivery * 100) / 100,
+    totalEGP,
+    basetCommissionPct: 0,
+    basetCommissionEGP: 0,
+    restaurantNetEGP: totalEGP
+  };
+}
+function buildDailyReportSummary(params) {
+  const dayOrders = params.orders.filter((o) => {
+    const matchRest = o.restaurantId === params.restaurantId;
+    const matchBranch = params.branchId === "all" || o.branchId === params.branchId;
+    const orderDay = o.createdAt.slice(0, 10);
+    return matchRest && matchBranch && orderDay === params.reportDate;
+  });
+  let deliveredCount = 0;
+  let cancelledCount = 0;
+  let rejectedCount = 0;
+  let deliveredSalesEGP = 0;
+  let deliveryFeesDeliveredEGP = 0;
+  let cancelledOrIncompleteValueEGP = 0;
+  let cashRecordedEGP = 0;
+  let electronicRecordedEGP = 0;
+  let needsReviewCount = 0;
+  const rows = dayOrders.map((o) => {
+    const isDelivered = o.status === "delivered";
+    const isCancelled = o.status === "cancelled_by_customer" || o.status === "cancelled_by_restaurant";
+    const isRejected = o.status === "rejected";
+    if (isDelivered) {
+      deliveredCount += 1;
+      deliveredSalesEGP += o.totalEGP;
+      deliveryFeesDeliveredEGP += o.deliveryFeeEGP;
+      if (o.collectionStatus === "collected_cash") {
+        cashRecordedEGP += o.totalEGP;
+      } else if (o.collectionStatus === "collected_electronic") {
+        electronicRecordedEGP += o.totalEGP;
+      } else {
+        needsReviewCount += 1;
+      }
+    } else {
+      if (isCancelled) cancelledCount += 1;
+      if (isRejected) rejectedCount += 1;
+      cancelledOrIncompleteValueEGP += o.totalEGP;
+      if (o.status === "disputed" || o.collectionStatus === "disputed") {
+        needsReviewCount += 1;
+      }
+    }
+    return {
+      orderId: o.orderId,
+      time: o.createdAt.slice(11, 16),
+      customerDisplay: o.customerName ? `${o.customerName} (${o.customerUid.slice(0, 8)})` : o.customerUid.slice(0, 10),
+      itemsSummary: o.itemsSummary,
+      subtotalEGP: o.subtotalEGP,
+      deliveryFeeEGP: o.deliveryFeeEGP,
+      totalEGP: o.totalEGP,
+      status: o.status,
+      collectionStatus: o.collectionStatus,
+      recordedPaymentMethod: o.recordedPaymentMethod,
+      proofVerifiedStatus: o.proofVerifiedStatus,
+      restaurantNotes: o.restaurantNotes || ""
+    };
+  });
+  const endOfDayIso = /* @__PURE__ */ new Date(`${params.reportDate}T23:59:59.000Z`);
+  const defaultWindowEnd = new Date(endOfDayIso.getTime() + 12 * 60 * 60 * 1e3).toISOString();
+  return {
+    reportId: `${params.restaurantId}_${params.branchId}_${params.reportDate}`,
+    restaurantId: params.restaurantId,
+    branchId: params.branchId,
+    reportDate: params.reportDate,
+    totalOrdersCount: dayOrders.length,
+    deliveredCount,
+    cancelledCount,
+    rejectedCount,
+    deliveredSalesEGP: Math.round(deliveredSalesEGP * 100) / 100,
+    deliveryFeesDeliveredEGP: Math.round(deliveryFeesDeliveredEGP * 100) / 100,
+    cancelledOrIncompleteValueEGP: Math.round(cancelledOrIncompleteValueEGP * 100) / 100,
+    cashRecordedEGP: Math.round(cashRecordedEGP * 100) / 100,
+    electronicRecordedEGP: Math.round(electronicRecordedEGP * 100) / 100,
+    needsReviewCount,
+    reconciliationStatus: params.existingState?.status || "open_for_review",
+    reviewWindowEndsAt: params.existingState?.reviewWindowEndsAt || defaultWindowEnd,
+    rows,
+    updatedAt: params.existingState?.updatedAt || (/* @__PURE__ */ new Date()).toISOString()
+  };
+}
+
+// server/basitZeroStore.ts
+function createEmptyBzState() {
+  return {
+    restaurants: [],
+    branches: [],
+    staff: [],
+    deliveryZones: [],
+    products: [],
+    orders: [],
+    disputes: [],
+    campaigns: [],
+    serviceOrders: [],
+    businessContracts: [],
+    revenueEntries: [],
+    reportStates: {},
+    reviews: [],
+    notifications: [],
+    auditLogs: []
+  };
+}
+function genBzId(prefix) {
+  return `${prefix}_${Date.now().toString(36)}_${crypto.randomBytes(3).toString("hex")}`;
+}
+var BasitZeroError = class extends Error {
+  constructor(status, code, messageAr) {
+    super(messageAr);
+    this.status = status;
+    this.code = code;
+    this.messageAr = messageAr;
+  }
+};
+var BasitZeroEngine = class {
+  constructor(statePath = null) {
+    this.statePath = statePath;
+    this.state = this.loadState();
+  }
+  loadState() {
+    const empty = createEmptyBzState();
+    if (!this.statePath) return empty;
+    try {
+      if (fs.existsSync(this.statePath)) {
+        const raw = fs.readFileSync(this.statePath, "utf-8");
+        const parsed = JSON.parse(raw);
+        return {
+          restaurants: Array.isArray(parsed.restaurants) ? parsed.restaurants : [],
+          branches: Array.isArray(parsed.branches) ? parsed.branches : [],
+          staff: Array.isArray(parsed.staff) ? parsed.staff : [],
+          deliveryZones: Array.isArray(parsed.deliveryZones) ? parsed.deliveryZones : [],
+          products: Array.isArray(parsed.products) ? parsed.products : [],
+          orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+          disputes: Array.isArray(parsed.disputes) ? parsed.disputes : [],
+          campaigns: Array.isArray(parsed.campaigns) ? parsed.campaigns : [],
+          serviceOrders: Array.isArray(parsed.serviceOrders) ? parsed.serviceOrders : [],
+          businessContracts: Array.isArray(parsed.businessContracts) ? parsed.businessContracts : [],
+          revenueEntries: Array.isArray(parsed.revenueEntries) ? parsed.revenueEntries : [],
+          reportStates: parsed.reportStates && typeof parsed.reportStates === "object" ? parsed.reportStates : {},
+          reviews: Array.isArray(parsed.reviews) ? parsed.reviews : [],
+          notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
+          auditLogs: Array.isArray(parsed.auditLogs) ? parsed.auditLogs : []
+        };
+      }
+    } catch {
+    }
+    return empty;
+  }
+  save() {
+    if (!this.statePath) return;
+    try {
+      fs.writeFileSync(this.statePath, JSON.stringify(this.state, null, 2), { mode: 384 });
+    } catch (err) {
+      console.warn("Could not persist BASIT ZERO state:", err instanceof Error ? err.message : "unknown");
+    }
+  }
+  addAudit(entry) {
+    const record = {
+      logId: genBzId("BZAUD"),
+      ...entry,
+      createdAt: (/* @__PURE__ */ new Date()).toISOString()
+    };
+    this.state.auditLogs.unshift(record);
+    if (this.state.auditLogs.length > 2e3) {
+      this.state.auditLogs = this.state.auditLogs.slice(0, 2e3);
+    }
+    return record;
+  }
+  getRestaurantMembership(restaurantId, actor) {
+    if (actor.isGovernance) return { allowed: true, role: "admin" };
+    const rest = this.state.restaurants.find((r) => r.restaurantId === restaurantId);
+    if (!rest) return { allowed: false, role: null };
+    if (rest.ownerUid === actor.uid || actor.email && rest.email.toLowerCase() === actor.email.toLowerCase()) {
+      return { allowed: true, role: "restaurant_owner" };
+    }
+    const staffRec = this.state.staff.find(
+      (s) => s.restaurantId === restaurantId && s.active && s.email.toLowerCase() === actor.email.toLowerCase()
+    );
+    if (!staffRec) return { allowed: false, role: null };
+    return {
+      allowed: true,
+      role: staffRec.role,
+      branchScopeId: staffRec.branchId || void 0
+    };
+  }
+  assertRestaurantAccess(restaurantId, actor, requireWrite = false) {
+    const rest = this.state.restaurants.find((r) => r.restaurantId === restaurantId);
+    if (!rest) {
+      throw new BasitZeroError(404, "RESTAURANT_NOT_FOUND", "\u0627\u0644\u0645\u0637\u0639\u0645 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F \u0641\u064A BASIT ZERO.");
+    }
+    const member = this.getRestaurantMembership(restaurantId, actor);
+    if (!member.allowed || !member.role) {
+      throw new BasitZeroError(403, "TENANT_ISOLATION_DENIED", "\u063A\u064A\u0631 \u0645\u0635\u0631\u062D \u0644\u0643 \u0628\u0627\u0644\u0648\u0635\u0648\u0644 \u0625\u0644\u0649 \u0628\u064A\u0627\u0646\u0627\u062A \u0647\u0630\u0627 \u0627\u0644\u0645\u0637\u0639\u0645.");
+    }
+    if (requireWrite && member.role === "viewer") {
+      throw new BasitZeroError(403, "READ_ONLY_ROLE", "\u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0644\u0645\u0634\u0627\u0647\u062F\u0629 \u0641\u0642\u0637 \u0644\u0627 \u062A\u0633\u0645\u062D \u0628\u0625\u062C\u0631\u0627\u0621 \u062A\u0639\u062F\u064A\u0644\u0627\u062A.");
+    }
+    return { rest, role: member.role, branchScopeId: member.branchScopeId };
+  }
+  getPublicDiscoverySnapshot(actor) {
+    const approvedRestaurants = this.state.restaurants.filter(
+      (r) => r.verificationStatus === "approved"
+    );
+    const approvedIds = new Set(approvedRestaurants.map((r) => r.restaurantId));
+    const publicBranches = this.state.branches.filter((b) => approvedIds.has(b.restaurantId));
+    const publicZones = this.state.deliveryZones.filter((z) => approvedIds.has(z.restaurantId) && z.isActive);
+    const publicProducts = this.state.products.filter((p) => approvedIds.has(p.restaurantId));
+    const publicReviews = this.state.reviews.filter((rv) => approvedIds.has(rv.restaurantId) && !rv.isComplaint);
+    const activeCampaigns = this.state.campaigns.filter(
+      (c) => approvedIds.has(c.restaurantId) && c.approvalStatus === "active"
+    );
+    const myRestaurants = actor ? actor.isGovernance ? this.state.restaurants : this.state.restaurants.filter((r) => this.getRestaurantMembership(r.restaurantId, actor).allowed) : [];
+    const myCustomerOrders = actor ? this.state.orders.filter((o) => o.customerUid === actor.uid) : [];
+    const myDisputes = actor ? actor.isGovernance ? this.state.disputes : this.state.disputes.filter(
+      (d) => d.openedByUid === actor.uid || this.getRestaurantMembership(d.restaurantId, actor).allowed
+    ) : [];
+    const myNotifications = actor ? this.state.notifications.filter((n) => n.recipientUid === actor.uid) : [];
+    return {
+      approvedRestaurants,
+      branches: publicBranches,
+      deliveryZones: publicZones,
+      products: publicProducts,
+      reviews: publicReviews,
+      activeCampaigns,
+      myRestaurants,
+      myCustomerOrders,
+      myDisputes,
+      myNotifications
+    };
+  }
+  registerRestaurant(actor, input) {
+    const nameAr = String(input.nameAr || "").trim();
+    const ownerName = String(input.ownerName || actor.fullName || "").trim();
+    const contactPhone = String(input.contactPhone || "").trim();
+    const email = String(input.email || actor.email || "").trim().toLowerCase();
+    const city = String(input.city || "\u0627\u0644\u0642\u0627\u0647\u0631\u0629").trim().slice(0, 80);
+    const addressAr = String(input.addressAr || "").trim();
+    const licenseRef = String(input.licenseRef || "").trim();
+    if (nameAr.length < 2 || ownerName.length < 2 || contactPhone.length < 6 || addressAr.length < 3 || licenseRef.length < 2) {
+      throw new BasitZeroError(400, "INVALID_RESTAURANT_INPUT", "\u064A\u0631\u062C\u0649 \u0627\u0633\u062A\u0643\u0645\u0627\u0644 \u062C\u0645\u064A\u0639 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0623\u0633\u0627\u0633\u064A\u0629 \u0644\u0644\u0645\u0637\u0639\u0645 \u0648\u0645\u0631\u062C\u0639 \u0627\u0644\u062A\u0631\u062E\u064A\u0635.");
+    }
+    const normName = nameAr.toLowerCase();
+    const normLicense = licenseRef.toLowerCase();
+    const duplicate = this.state.restaurants.find(
+      (r) => r.verificationStatus !== "rejected" && (r.licenseRef.trim().toLowerCase() === normLicense || r.nameAr.trim().toLowerCase() === normName && (r.ownerUid === actor.uid || r.city.trim().toLowerCase() === city.toLowerCase()))
+    );
+    if (duplicate) {
+      throw new BasitZeroError(
+        409,
+        "DUPLICATE_RESTAURANT",
+        `\u064A\u0648\u062C\u062F \u0645\u0637\u0639\u0645 \u0645\u0633\u062C\u0644 \u0628\u0627\u0644\u0641\u0639\u0644 \u0628\u0646\u0641\u0633 \u0627\u0644\u0627\u0633\u0645 \u0623\u0648 \u0631\u0642\u0645 \u0627\u0644\u062A\u0631\u062E\u064A\u0635 (${duplicate.nameAr}). \u064A\u0645\u0643\u0646\u0643 \u0645\u062A\u0627\u0628\u0639\u0629 \u062D\u0627\u0644\u0629 \u0637\u0644\u0628\u0643 \u0628\u062F\u0644\u0627\u064B \u0645\u0646 \u0625\u0646\u0634\u0627\u0621 \u062D\u0633\u0627\u0628 \u0645\u0643\u0631\u0631.`
+      );
+    }
+    const now = /* @__PURE__ */ new Date();
+    const nowIso = now.toISOString();
+    const trialEndsAt = new Date(now.getTime() + 90 * 24 * 60 * 60 * 1e3).toISOString();
+    const restaurant = {
+      restaurantId: genBzId("BZR"),
+      nameAr: nameAr.slice(0, 140),
+      nameEn: input.nameEn?.trim().slice(0, 140),
+      ownerUid: actor.uid,
+      ownerName: ownerName.slice(0, 120),
+      contactPhone: contactPhone.slice(0, 32),
+      email,
+      cuisineCategory: String(input.cuisineCategory || "\u0645\u0634\u0648\u064A\u0627\u062A \u0648\u0648\u062C\u0628\u0627\u062A \u0645\u0635\u0631\u064A\u0629").trim().slice(0, 80),
+      city: String(input.city || "\u0627\u0644\u0642\u0627\u0647\u0631\u0629").trim().slice(0, 80),
+      addressAr: addressAr.slice(0, 240),
+      hoursText: String(input.hoursText || "10:00 \u0635 - 12:00 \u0635").trim().slice(0, 120),
+      licenseRef: licenseRef.slice(0, 120),
+      coverImageUrl: String(input.coverImageUrl || "").trim().slice(0, 400),
+      verificationStatus: "pending_review",
+      reviewNote: "\u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 \u0637\u0644\u0628 \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0628\u0646\u062C\u0627\u062D \u0648\u0647\u0648 \u0642\u064A\u062F \u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629 \u0642\u0628\u0644 \u0627\u0644\u0646\u0634\u0631 \u0644\u0644\u0639\u0645\u0644\u0627\u0621.",
+      isAcceptingOrders: true,
+      deliveryEnabled: true,
+      commissionRatePct: 0,
+      ratingAvg: 0,
+      ratingCount: 0,
+      trialStartedAt: nowIso,
+      trialEndsAt,
+      autoChargeAfterTrial: false,
+      createdAt: nowIso,
+      updatedAt: nowIso
+    };
+    const firstZones = Array.isArray(input.initialZones) && input.initialZones.length > 0 ? input.initialZones : [{ zoneNameAr: restaurant.city, feeEGP: 25, minOrderEGP: 100, etaMinutes: 35 }];
+    const branch = {
+      branchId: genBzId("BZB"),
+      restaurantId: restaurant.restaurantId,
+      ownerUid: actor.uid,
+      nameAr: String(input.branchNameAr || `\u0627\u0644\u0641\u0631\u0639 \u0627\u0644\u0631\u0626\u064A\u0633\u064A \u2014 ${restaurant.city}`).trim().slice(0, 140),
+      city: String(input.branchCity || restaurant.city).trim().slice(0, 80),
+      addressAr: String(input.branchAddress || restaurant.addressAr).trim().slice(0, 240),
+      phone: String(input.branchPhone || restaurant.contactPhone).trim().slice(0, 32),
+      hoursText: restaurant.hoursText,
+      isOpen: true,
+      deliveryFeeEGP: Math.max(0, Number(firstZones[0]?.feeEGP || 25)),
+      minOrderEGP: Math.max(0, Number(firstZones[0]?.minOrderEGP || 100)),
+      etaMinutes: Math.max(10, Number(firstZones[0]?.etaMinutes || 35)),
+      zones: firstZones.map((z) => String(z.zoneNameAr || "").trim()).filter(Boolean),
+      managerEmails: email ? [email] : [],
+      createdAt: nowIso,
+      updatedAt: nowIso
+    };
+    const ownerStaff = {
+      memberId: genBzId("BZS"),
+      restaurantId: restaurant.restaurantId,
+      branchId: branch.branchId,
+      email,
+      displayName: restaurant.ownerName,
+      role: "restaurant_owner",
+      permissions: ["all"],
+      active: true,
+      createdAt: nowIso,
+      updatedAt: nowIso
+    };
+    const createdZones = firstZones.map((z) => ({
+      zoneId: genBzId("BZZ"),
+      restaurantId: restaurant.restaurantId,
+      branchId: branch.branchId,
+      ownerUid: actor.uid,
+      zoneNameAr: String(z.zoneNameAr || restaurant.city).trim().slice(0, 120),
+      feeEGP: Math.max(0, Number(z.feeEGP || 0)),
+      minOrderEGP: Math.max(0, Number(z.minOrderEGP || 0)),
+      etaMinutes: Math.max(10, Number(z.etaMinutes || 35)),
+      isActive: true,
+      updatedAt: nowIso
+    }));
+    const createdProducts = (Array.isArray(input.initialProducts) ? input.initialProducts : []).filter((p) => String(p.nameAr || "").trim().length >= 2 && Number(p.priceEGP) >= 1).map((p) => ({
+      productId: genBzId("BZP"),
+      restaurantId: restaurant.restaurantId,
+      branchId: branch.branchId,
+      categoryNameAr: String(p.categoryNameAr || "\u0623\u0637\u0628\u0627\u0642 \u0631\u0626\u064A\u0633\u064A\u0629").trim().slice(0, 80),
+      nameAr: String(p.nameAr).trim().slice(0, 140),
+      descriptionAr: String(p.descriptionAr || "").trim().slice(0, 400),
+      imageUrl: String(p.imageUrl || "").trim().slice(0, 400),
+      priceEGP: Math.round(Number(p.priceEGP) * 100) / 100,
+      stockQty: 100,
+      isAvailable: true,
+      options: [],
+      prepMinutes: 25,
+      createdAt: nowIso,
+      updatedAt: nowIso
+    }));
+    this.state.restaurants.unshift(restaurant);
+    this.state.branches.unshift(branch);
+    this.state.staff.unshift(ownerStaff);
+    this.state.deliveryZones.unshift(...createdZones);
+    this.state.products.unshift(...createdProducts);
+    this.state.notifications.unshift({
+      notificationId: genBzId("BZN"),
+      recipientUid: actor.uid,
+      restaurantId: restaurant.restaurantId,
+      titleAr: "\u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 \u0637\u0644\u0628 \u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u0645\u0637\u0639\u0645",
+      messageAr: `\u062A\u0645 \u062A\u0633\u062C\u064A\u0644 \xAB${restaurant.nameAr}\xBB \u0648\u0625\u062D\u0627\u0644\u062A\u0647 \u0644\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629 \u0642\u0628\u0644 \u0627\u0644\u0646\u0634\u0631 \u0641\u064A BASIT ZERO.`,
+      status: "pending_review",
+      isRead: false,
+      createdAt: nowIso
+    });
+    this.addAudit({
+      domain: "restaurant",
+      targetId: restaurant.restaurantId,
+      restaurantId: restaurant.restaurantId,
+      actorUid: actor.uid,
+      actorRole: actor.isGovernance ? "admin" : "restaurant_applicant",
+      actionAr: "\u062A\u0633\u062C\u064A\u0644 \u0645\u0637\u0639\u0645 \u062C\u062F\u064A\u062F \u0641\u064A BASIT ZERO (\u0642\u064A\u062F \u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629)",
+      details: `${restaurant.nameAr} \u2014 ${restaurant.city} \u2014 \u0639\u0645\u0648\u0644\u0629 0%`
+    });
+    this.save();
+    return { restaurant, branch, zones: createdZones, products: createdProducts };
+  }
+  reviewRestaurant(actor, restaurantId, status, reviewNote) {
+    if (!actor.isGovernance) {
+      throw new BasitZeroError(403, "ADMIN_REQUIRED", "\u0627\u0639\u062A\u0645\u0627\u062F \u0623\u0648 \u062A\u0639\u0644\u064A\u0642 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u064A\u062A\u0637\u0644\u0628 \u0635\u0644\u0627\u062D\u064A\u0629 \u0625\u062F\u0627\u0631\u0629 \u0628\u0627\u0633\u0637.");
+    }
+    const idx = this.state.restaurants.findIndex((r) => r.restaurantId === restaurantId);
+    if (idx < 0) {
+      throw new BasitZeroError(404, "RESTAURANT_NOT_FOUND", "\u0627\u0644\u0645\u0637\u0639\u0645 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
+    }
+    const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+    const updated = {
+      ...this.state.restaurants[idx],
+      verificationStatus: status,
+      reviewNote: reviewNote.trim().slice(0, 400) || this.state.restaurants[idx].reviewNote,
+      commissionRatePct: 0,
+      updatedAt: nowIso
+    };
+    this.state.restaurants[idx] = updated;
+    const statusMsgMap = {
+      pending_review: "\u0637\u0644\u0628\u0643 \u0642\u064A\u062F \u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0623\u0648\u0644\u064A\u0629.",
+      in_review: "\u064A\u062C\u0631\u064A \u0627\u0644\u0622\u0646 \u0641\u062D\u0635 \u0628\u064A\u0627\u0646\u0627\u062A \u0645\u0637\u0639\u0645\u0643 \u0645\u0646 \u0625\u062F\u0627\u0631\u0629 \u0628\u0627\u0633\u0637.",
+      needs_info: "\u0645\u0637\u0644\u0648\u0628 \u0627\u0633\u062A\u0643\u0645\u0627\u0644 \u0628\u0639\u0636 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0623\u0648 \u0627\u0644\u0645\u0633\u062A\u0646\u062F\u0627\u062A.",
+      approved: "\u0645\u0628\u0627\u0631\u0643! \u062A\u0645 \u0627\u0639\u062A\u0645\u0627\u062F \u0645\u0637\u0639\u0645\u0643 \u0648\u064A\u0645\u0643\u0646\u0643 \u0627\u0644\u0622\u0646 \u0625\u062F\u0627\u0631\u0629 \u0644\u0648\u062D\u0629 \u0627\u0644\u062A\u062D\u0643\u0645 \u0648\u0627\u0633\u062A\u0642\u0628\u0627\u0644 \u0627\u0644\u0637\u0644\u0628\u0627\u062A \u0628\u0639\u0645\u0648\u0644\u0629 0%.",
+      rejected: "\u0646\u0623\u0633\u0641\u060C \u0644\u0645 \u062A\u062A\u0645 \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0627\u0644\u0637\u0644\u0628 \u0627\u0644\u062D\u0627\u0644\u064A.",
+      suspended: "\u062A\u0645 \u0625\u064A\u0642\u0627\u0641 \u062D\u0633\u0627\u0628 \u0627\u0644\u0645\u0637\u0639\u0645 \u0645\u0624\u0642\u062A\u0627\u064B."
+    };
+    this.state.notifications.unshift({
+      notificationId: genBzId("BZN"),
+      recipientUid: updated.ownerUid,
+      restaurantId: updated.restaurantId,
+      titleAr: `\u062A\u062D\u062F\u064A\u062B \u062D\u0627\u0644\u0629 \u0645\u0637\u0639\u0645 \xAB${updated.nameAr}\xBB`,
+      messageAr: `${statusMsgMap[status]}${updated.reviewNote ? ` (${updated.reviewNote})` : ""}`,
+      status,
+      isRead: false,
+      createdAt: nowIso
+    });
+    this.addAudit({
+      domain: "governance",
+      targetId: restaurantId,
+      restaurantId,
+      actorUid: actor.uid,
+      actorRole: "central_admin",
+      actionAr: `\u062A\u062D\u062F\u064A\u062B \u062D\u0627\u0644\u0629 \u0627\u0639\u062A\u0645\u0627\u062F \u0627\u0644\u0645\u0637\u0639\u0645 \u0625\u0644\u0649 ${status}`,
+      details: `${updated.nameAr} \u2014 ${updated.reviewNote}`
+    });
+    this.save();
+    return updated;
+  }
+  addBranch(actor, restaurantId, input) {
+    const { rest } = this.assertRestaurantAccess(restaurantId, actor, true);
+    const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+    const zonesList = (Array.isArray(input.zones) ? input.zones : [input.city]).map((z) => String(z).trim()).filter(Boolean);
+    const branch = {
+      branchId: genBzId("BZB"),
+      restaurantId,
+      ownerUid: rest.ownerUid,
+      nameAr: String(input.nameAr || "").trim().slice(0, 140),
+      city: String(input.city || rest.city).trim().slice(0, 80),
+      addressAr: String(input.addressAr || "").trim().slice(0, 240),
+      phone: String(input.phone || rest.contactPhone).trim().slice(0, 32),
+      hoursText: String(input.hoursText || rest.hoursText).trim().slice(0, 120),
+      isOpen: true,
+      deliveryFeeEGP: Math.max(0, Number(input.deliveryFeeEGP || 0)),
+      minOrderEGP: Math.max(0, Number(input.minOrderEGP || 0)),
+      etaMinutes: Math.max(10, Number(input.etaMinutes || 35)),
+      zones: zonesList,
+      managerEmails: [],
+      createdAt: nowIso,
+      updatedAt: nowIso
+    };
+    const createdZones = zonesList.map((zName) => ({
+      zoneId: genBzId("BZZ"),
+      restaurantId,
+      branchId: branch.branchId,
+      ownerUid: rest.ownerUid,
+      zoneNameAr: zName.slice(0, 120),
+      feeEGP: branch.deliveryFeeEGP,
+      minOrderEGP: branch.minOrderEGP,
+      etaMinutes: branch.etaMinutes,
+      isActive: true,
+      updatedAt: nowIso
+    }));
+    this.state.branches.unshift(branch);
+    this.state.deliveryZones.unshift(...createdZones);
+    this.addAudit({
+      domain: "restaurant",
+      targetId: branch.branchId,
+      restaurantId,
+      actorUid: actor.uid,
+      actorRole: "restaurant",
+      actionAr: "\u0625\u0636\u0627\u0641\u0629 \u0641\u0631\u0639 \u0648\u0646\u0637\u0627\u0642 \u062A\u0648\u0635\u064A\u0644 \u062C\u062F\u064A\u062F",
+      details: `${branch.nameAr} (${zonesList.join("\u060C ")})`
+    });
+    this.save();
+    return { branch, createdZones };
+  }
+  toggleBranchOpen(actor, branchId, isOpen) {
+    const idx = this.state.branches.findIndex((b) => b.branchId === branchId);
+    if (idx < 0) throw new BasitZeroError(404, "BRANCH_NOT_FOUND", "\u0627\u0644\u0641\u0631\u0639 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
+    this.assertRestaurantAccess(this.state.branches[idx].restaurantId, actor, true);
+    this.state.branches[idx] = {
+      ...this.state.branches[idx],
+      isOpen: Boolean(isOpen),
+      updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+    };
+    this.save();
+    return this.state.branches[idx];
+  }
+  addStaffMember(actor, restaurantId, input) {
+    const { role: callerRole } = this.assertRestaurantAccess(restaurantId, actor, true);
+    if (callerRole !== "restaurant_owner" && callerRole !== "admin") {
+      throw new BasitZeroError(403, "OWNER_ONLY", "\u0625\u062F\u0627\u0631\u0629 \u0635\u0644\u0627\u062D\u064A\u0627\u062A \u0627\u0644\u0645\u0648\u0638\u0641\u064A\u0646 \u0645\u062A\u0627\u062D\u0629 \u0644\u0645\u0627\u0644\u0643 \u0627\u0644\u0645\u0637\u0639\u0645 \u0623\u0648 \u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0641\u0642\u0637.");
+    }
+    const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+    const rec = {
+      memberId: genBzId("BZS"),
+      restaurantId,
+      branchId: String(input.branchId || "").trim(),
+      email: String(input.email || "").trim().toLowerCase(),
+      displayName: String(input.displayName || "").trim().slice(0, 120),
+      role: input.role,
+      permissions: input.role === "restaurant_owner" ? ["all"] : input.role === "branch_manager" ? ["orders", "menu", "reports"] : input.role === "staff" ? ["orders", "menu"] : ["reports_view"],
+      active: true,
+      createdAt: nowIso,
+      updatedAt: nowIso
+    };
+    this.state.staff.unshift(rec);
+    this.save();
+    return rec;
+  }
+  upsertMenuProduct(actor, restaurantId, input) {
+    this.assertRestaurantAccess(restaurantId, actor, true);
+    const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+    if (input.productId) {
+      const idx = this.state.products.findIndex(
+        (p) => p.productId === input.productId && p.restaurantId === restaurantId
+      );
+      if (idx < 0) throw new BasitZeroError(404, "PRODUCT_NOT_FOUND", "\u0627\u0644\u0635\u0646\u0641 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
+      this.state.products[idx] = {
+        ...this.state.products[idx],
+        branchId: input.branchId || this.state.products[idx].branchId,
+        categoryNameAr: String(input.categoryNameAr || this.state.products[idx].categoryNameAr).trim().slice(0, 80),
+        nameAr: String(input.nameAr || this.state.products[idx].nameAr).trim().slice(0, 140),
+        descriptionAr: input.descriptionAr !== void 0 ? String(input.descriptionAr).trim().slice(0, 400) : this.state.products[idx].descriptionAr,
+        imageUrl: input.imageUrl !== void 0 ? String(input.imageUrl).trim().slice(0, 400) : this.state.products[idx].imageUrl,
+        priceEGP: Math.max(1, Number(input.priceEGP || this.state.products[idx].priceEGP)),
+        stockQty: input.stockQty !== void 0 ? Math.max(0, Number(input.stockQty)) : this.state.products[idx].stockQty,
+        isAvailable: input.isAvailable !== void 0 ? Boolean(input.isAvailable) : this.state.products[idx].isAvailable,
+        options: Array.isArray(input.options) ? input.options : this.state.products[idx].options,
+        prepMinutes: input.prepMinutes !== void 0 ? Math.max(5, Number(input.prepMinutes)) : this.state.products[idx].prepMinutes,
+        updatedAt: nowIso
+      };
+      this.save();
+      return this.state.products[idx];
+    }
+    const product = {
+      productId: genBzId("BZP"),
+      restaurantId,
+      branchId: String(input.branchId || "all").trim(),
+      categoryNameAr: String(input.categoryNameAr || "\u0623\u0637\u0628\u0627\u0642 \u0631\u0626\u064A\u0633\u064A\u0629").trim().slice(0, 80),
+      nameAr: String(input.nameAr || "").trim().slice(0, 140),
+      descriptionAr: String(input.descriptionAr || "").trim().slice(0, 400),
+      imageUrl: String(input.imageUrl || "").trim().slice(0, 400),
+      priceEGP: Math.max(1, Number(input.priceEGP || 0)),
+      stockQty: Math.max(0, Number(input.stockQty ?? 100)),
+      isAvailable: input.isAvailable !== false,
+      options: Array.isArray(input.options) ? input.options : [],
+      prepMinutes: Math.max(5, Number(input.prepMinutes ?? 25)),
+      createdAt: nowIso,
+      updatedAt: nowIso
+    };
+    if (product.nameAr.length < 2) {
+      throw new BasitZeroError(400, "INVALID_PRODUCT", "\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u0627\u0633\u0645 \u0627\u0644\u0635\u0646\u0641 \u0648\u0633\u0639\u0631 \u0635\u062D\u064A\u062D.");
+    }
+    this.state.products.unshift(product);
+    this.save();
+    return product;
+  }
+  placeOrder(actor, input) {
+    const idempotencyKey = String(input.idempotencyKey || "").trim();
+    if (idempotencyKey.length < 6) {
+      throw new BasitZeroError(400, "IDEMPOTENCY_KEY_REQUIRED", "\u0645\u0641\u062A\u0627\u062D \u0645\u0646\u0639 \u0627\u0644\u062A\u0643\u0631\u0627\u0631 \u0645\u0637\u0644\u0648\u0628 \u0644\u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0637\u0644\u0628.");
+    }
+    const existingDup = this.state.orders.find(
+      (o) => o.idempotencyKey === idempotencyKey && o.customerUid === actor.uid
+    );
+    if (existingDup) {
+      return { order: existingDup, idempotentReplay: true };
+    }
+    const rest = this.state.restaurants.find((r) => r.restaurantId === input.restaurantId);
+    if (!rest) {
+      throw new BasitZeroError(404, "RESTAURANT_NOT_FOUND", "\u0627\u0644\u0645\u0637\u0639\u0645 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
+    }
+    if (rest.verificationStatus !== "approved") {
+      throw new BasitZeroError(403, "RESTAURANT_NOT_APPROVED", "\u0644\u0627 \u064A\u0645\u0643\u0646 \u0627\u0644\u0637\u0644\u0628 \u0645\u0646 \u0645\u0637\u0639\u0645 \u0642\u0628\u0644 \u0627\u0639\u062A\u0645\u0627\u062F\u0647 \u0631\u0633\u0645\u064A\u0627\u064B.");
+    }
+    if (!rest.isAcceptingOrders) {
+      throw new BasitZeroError(409, "RESTAURANT_PAUSED", "\u0627\u0644\u0645\u0637\u0639\u0645 \u0644\u0627 \u064A\u0633\u062A\u0642\u0628\u0644 \u0637\u0644\u0628\u0627\u062A \u062D\u0627\u0644\u064A\u0627\u064B.");
+    }
+    const branch = this.state.branches.find(
+      (b) => b.branchId === input.branchId && b.restaurantId === rest.restaurantId
+    );
+    if (!branch) {
+      throw new BasitZeroError(404, "BRANCH_NOT_FOUND", "\u0627\u0644\u0641\u0631\u0639 \u0627\u0644\u0645\u062E\u062A\u0627\u0631 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
+    }
+    if (!branch.isOpen) {
+      throw new BasitZeroError(409, "BRANCH_CLOSED", "\u0627\u0644\u0641\u0631\u0639 \u0645\u063A\u0644\u0642 \u062D\u0627\u0644\u064A\u0627\u064B \u0648\u0644\u0627 \u064A\u0642\u0628\u0644 \u0637\u0644\u0628\u0627\u062A \u062C\u062F\u064A\u062F\u0629.");
+    }
+    const requestedZone = String(input.deliveryZone || "").trim();
+    const matchedZone = this.state.deliveryZones.find(
+      (z) => z.restaurantId === rest.restaurantId && z.branchId === branch.branchId && z.isActive && z.zoneNameAr.trim() === requestedZone
+    );
+    const branchCoversZone = branch.zones.some((zn) => zn.trim() === requestedZone);
+    if (!matchedZone && !branchCoversZone) {
+      throw new BasitZeroError(409, "OUT_OF_DELIVERY_ZONE", `\u0646\u0637\u0627\u0642 \u0627\u0644\u062A\u0648\u0635\u064A\u0644 (${requestedZone || "\u063A\u064A\u0631 \u0645\u062D\u062F\u062F"}) \u062E\u0627\u0631\u062C \u062A\u063A\u0637\u064A\u0629 \u0647\u0630\u0627 \u0627\u0644\u0641\u0631\u0639.`);
+    }
+    const deliveryFeeEGP = matchedZone ? matchedZone.feeEGP : branch.deliveryFeeEGP;
+    const minOrderEGP = matchedZone ? matchedZone.minOrderEGP : branch.minOrderEGP;
+    const lineItems = [];
+    for (const reqItem of Array.isArray(input.items) ? input.items : []) {
+      const prod = this.state.products.find(
+        (p) => p.productId === reqItem.productId && p.restaurantId === rest.restaurantId
+      );
+      if (!prod || !prod.isAvailable || prod.stockQty <= 0) {
+        throw new BasitZeroError(409, "PRODUCT_UNAVAILABLE", "\u0623\u062D\u062F \u0627\u0644\u0623\u0635\u0646\u0627\u0641 \u0627\u0644\u0645\u062E\u062A\u0627\u0631\u0629 \u063A\u064A\u0631 \u0645\u062A\u0627\u062D \u062D\u0627\u0644\u064A\u0627\u064B.");
+      }
+      const qty = Math.max(1, Math.min(99, Math.floor(Number(reqItem.quantity || 1))));
+      lineItems.push({
+        productId: prod.productId,
+        nameAr: prod.nameAr,
+        unitPriceEGP: prod.priceEGP,
+        quantity: qty,
+        selectedOptions: Array.isArray(reqItem.selectedOptions) ? reqItem.selectedOptions : [],
+        lineTotalEGP: Math.round(prod.priceEGP * qty * 100) / 100
+      });
+    }
+    if (lineItems.length === 0) {
+      throw new BasitZeroError(400, "EMPTY_CART", "\u0627\u0644\u0633\u0644\u0629 \u0641\u0627\u0631\u063A\u0629 \u2014 \u064A\u0631\u062C\u0649 \u0627\u062E\u062A\u064A\u0627\u0631 \u0635\u0646\u0641 \u0648\u0627\u062D\u062F \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.");
+    }
+    const totals = calculateZeroCommissionOrderTotals(lineItems, deliveryFeeEGP);
+    if (totals.subtotalEGP < minOrderEGP) {
+      throw new BasitZeroError(
+        409,
+        "MIN_ORDER_NOT_MET",
+        `\u0627\u0644\u062D\u062F \u0627\u0644\u0623\u062F\u0646\u0649 \u0644\u0644\u0637\u0644\u0628 \u0641\u064A \u0646\u0637\u0627\u0642 ${requestedZone} \u0647\u0648 ${minOrderEGP} \u062C.\u0645.`
+      );
+    }
+    const customerName = String(input.customerName || actor.fullName || "").trim();
+    const customerPhone = String(input.customerPhone || "").trim();
+    const deliveryAddress = String(input.deliveryAddress || "").trim();
+    if (customerName.length < 2 || customerPhone.length < 6 || deliveryAddress.length < 3) {
+      throw new BasitZeroError(400, "CUSTOMER_INFO_REQUIRED", "\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u0627\u0633\u0645 \u0627\u0644\u0639\u0645\u064A\u0644 \u0648\u0631\u0642\u0645 \u0627\u0644\u0647\u0627\u062A\u0641 \u0648\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u062A\u0648\u0635\u064A\u0644.");
+    }
+    const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+    const order = {
+      orderId: genBzId("BZO"),
+      idempotencyKey,
+      restaurantId: rest.restaurantId,
+      restaurantNameAr: rest.nameAr,
+      branchId: branch.branchId,
+      branchNameAr: branch.nameAr,
+      restaurantOwnerUid: rest.ownerUid,
+      customerUid: actor.uid,
+      customerName: customerName.slice(0, 120),
+      customerPhone: customerPhone.slice(0, 32),
+      deliveryZone: requestedZone,
+      deliveryAddress: deliveryAddress.slice(0, 240),
+      items: lineItems,
+      itemsSummary: lineItems.map((i) => `${i.nameAr} \xD7${i.quantity}`).join("\u060C ").slice(0, 600),
+      ...totals,
+      status: "new",
+      rejectionOrCancelReason: "",
+      prepEtaMinutes: branch.etaMinutes,
+      paymentMethodExpected: input.paymentMethodExpected === "electronic" ? "electronic" : "cash",
+      collectionStatus: "unrecorded",
+      recordedPaymentMethod: "none",
+      proofVerifiedStatus: "none",
+      externalProofRef: "",
+      restaurantNotes: "",
+      statusHistory: [
+        {
+          status: "new",
+          actorUid: actor.uid,
+          actorName: customerName,
+          note: "\u062A\u0645 \u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0637\u0644\u0628 \u0645\u0628\u0627\u0634\u0631\u0629 \u0625\u0644\u0649 \u0627\u0644\u0645\u0637\u0639\u0645 (\u0639\u0645\u0648\u0644\u0629 \u0628\u0627\u0633\u0637 0%)",
+          timestamp: nowIso
+        }
+      ],
+      createdAt: nowIso,
+      updatedAt: nowIso
+    };
+    this.state.orders.unshift(order);
+    this.addAudit({
+      domain: "order",
+      targetId: order.orderId,
+      restaurantId: rest.restaurantId,
+      actorUid: actor.uid,
+      actorRole: "customer",
+      actionAr: "\u0625\u0646\u0634\u0627\u0621 \u0637\u0644\u0628 \u0645\u0637\u0639\u0645 \u0645\u0628\u0627\u0634\u0631 (\u0639\u0645\u0648\u0644\u0629 \u0628\u0627\u0633\u0637 0%)",
+      details: `${rest.nameAr} \u2014 \u0625\u062C\u0645\u0627\u0644\u064A ${order.totalEGP} \u062C.\u0645 \u2014 \u0639\u0645\u0648\u0644\u0629 \u0628\u0627\u0633\u0637: 0 \u062C.\u0645`
+    });
+    this.save();
+    return { order, idempotentReplay: false };
+  }
+  updateOrderStatus(actor, orderId, input) {
+    const idx = this.state.orders.findIndex((o) => o.orderId === orderId);
+    if (idx < 0) throw new BasitZeroError(404, "ORDER_NOT_FOUND", "\u0627\u0644\u0637\u0644\u0628 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
+    const existing = this.state.orders[idx];
+    const isCustomerCancelling = actor.uid === existing.customerUid && input.status === "cancelled_by_customer" && existing.status === "new";
+    if (!isCustomerCancelling) {
+      this.assertRestaurantAccess(existing.restaurantId, actor, true);
+    }
+    if ((existing.status === "cancelled_by_customer" || existing.status === "cancelled_by_restaurant" || existing.status === "rejected") && !actor.isGovernance) {
+      throw new BasitZeroError(409, "TERMINAL_ORDER_STATUS", "\u0644\u0627 \u064A\u0645\u0643\u0646 \u062A\u0639\u062F\u064A\u0644 \u0637\u0644\u0628 \u0645\u0644\u063A\u0649 \u0623\u0648 \u0645\u0631\u0641\u0648\u0636 \u0628\u0639\u062F \u0625\u063A\u0644\u0627\u0642\u0647.");
+    }
+    if ((input.status === "rejected" || input.status === "cancelled_by_restaurant") && !String(input.reason || "").trim()) {
+      throw new BasitZeroError(400, "REASON_REQUIRED", "\u064A\u0631\u062C\u0649 \u062A\u0648\u0636\u064A\u062D \u0633\u0628\u0628 \u0631\u0641\u0636 \u0623\u0648 \u0625\u0644\u063A\u0627\u0621 \u0627\u0644\u0637\u0644\u0628.");
+    }
+    const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+    let nextCollection = input.collectionStatus || existing.collectionStatus;
+    let nextRecordedMethod = input.recordedPaymentMethod || existing.recordedPaymentMethod;
+    let nextProofStatus = existing.proofVerifiedStatus;
+    const extRef = input.externalProofRef !== void 0 ? String(input.externalProofRef).trim().slice(0, 120) : existing.externalProofRef;
+    if (nextRecordedMethod === "cash") {
+      nextCollection = "collected_cash";
+      nextProofStatus = "restaurant_declared";
+    } else if (nextRecordedMethod === "electronic") {
+      nextCollection = "collected_electronic";
+      nextProofStatus = extRef.length >= 4 ? "external_verified" : "restaurant_declared";
+    }
+    const updated = {
+      ...existing,
+      status: input.status,
+      rejectionOrCancelReason: input.reason ? String(input.reason).trim().slice(0, 240) : existing.rejectionOrCancelReason,
+      prepEtaMinutes: input.prepEtaMinutes !== void 0 ? Math.max(5, Number(input.prepEtaMinutes)) : existing.prepEtaMinutes,
+      collectionStatus: nextCollection,
+      recordedPaymentMethod: nextRecordedMethod,
+      externalProofRef: extRef,
+      proofVerifiedStatus: nextProofStatus,
+      restaurantNotes: input.restaurantNotes !== void 0 ? String(input.restaurantNotes).trim().slice(0, 300) : existing.restaurantNotes,
+      basetCommissionPct: 0,
+      basetCommissionEGP: 0,
+      restaurantNetEGP: existing.totalEGP,
+      statusHistory: [
+        ...existing.statusHistory,
+        {
+          status: input.status,
+          actorUid: actor.uid,
+          actorName: actor.fullName || actor.email,
+          note: input.reason || `\u062A\u062D\u062F\u064A\u062B \u062D\u0627\u0644\u0629 \u0627\u0644\u0637\u0644\u0628 \u0625\u0644\u0649 ${input.status}`,
+          timestamp: nowIso
+        }
+      ],
+      updatedAt: nowIso
+    };
+    this.state.orders[idx] = updated;
+    this.addAudit({
+      domain: "order",
+      targetId: orderId,
+      restaurantId: existing.restaurantId,
+      actorUid: actor.uid,
+      actorRole: isCustomerCancelling ? "customer" : actor.isGovernance ? "admin" : "restaurant",
+      actionAr: `\u062A\u062D\u062F\u064A\u062B \u062D\u0627\u0644\u0629 \u0627\u0644\u0637\u0644\u0628 \u0625\u0644\u0649 ${input.status}`,
+      details: `\u0627\u0644\u062A\u062D\u0635\u064A\u0644 \u0627\u0644\u0645\u0633\u062C\u0644: ${updated.collectionStatus} (${updated.proofVerifiedStatus})`
+    });
+    this.save();
+    return updated;
+  }
+  getRestaurantPortalData(actor, restaurantId, reportDate) {
+    const { rest, role, branchScopeId } = this.assertRestaurantAccess(restaurantId, actor, false);
+    const branches = this.state.branches.filter(
+      (b) => b.restaurantId === restaurantId && (!branchScopeId || b.branchId === branchScopeId)
+    );
+    const products = this.state.products.filter((p) => p.restaurantId === restaurantId);
+    const zones = this.state.deliveryZones.filter((z) => z.restaurantId === restaurantId);
+    const staff = this.state.staff.filter((s) => s.restaurantId === restaurantId);
+    const orders = this.state.orders.filter(
+      (o) => o.restaurantId === restaurantId && (!branchScopeId || o.branchId === branchScopeId)
+    );
+    const disputes = this.state.disputes.filter((d) => d.restaurantId === restaurantId);
+    const campaigns = this.state.campaigns.filter((c) => c.restaurantId === restaurantId);
+    const serviceOrders = this.state.serviceOrders.filter((s) => s.restaurantId === restaurantId);
+    const businessContracts = this.state.businessContracts.filter((c) => c.restaurantId === restaurantId);
+    const targetDate = (reportDate || (/* @__PURE__ */ new Date()).toISOString().slice(0, 10)).slice(0, 10);
+    const reportKey = `${restaurantId}_all_${targetDate}`;
+    const dailyReport = buildDailyReportSummary({
+      restaurantId,
+      branchId: "all",
+      reportDate: targetDate,
+      orders,
+      existingState: this.state.reportStates[reportKey]
+    });
+    const weeklyCut = new Date(Date.now() - 7 * 24 * 60 * 60 * 1e3).toISOString();
+    const monthlyCut = new Date(Date.now() - 30 * 24 * 60 * 60 * 1e3).toISOString();
+    const weeklyDelivered = orders.filter((o) => o.status === "delivered" && o.createdAt >= weeklyCut);
+    const monthlyDelivered = orders.filter((o) => o.status === "delivered" && o.createdAt >= monthlyCut);
+    return {
+      restaurant: rest,
+      callerRole: role,
+      branches,
+      products,
+      zones,
+      staff,
+      orders,
+      disputes,
+      campaigns,
+      serviceOrders,
+      businessContracts,
+      dailyReport,
+      aggregations: {
+        weeklyDeliveredCount: weeklyDelivered.length,
+        weeklyDeliveredSalesEGP: Math.round(weeklyDelivered.reduce((s, o) => s + o.totalEGP, 0) * 100) / 100,
+        monthlyDeliveredCount: monthlyDelivered.length,
+        monthlyDeliveredSalesEGP: Math.round(monthlyDelivered.reduce((s, o) => s + o.totalEGP, 0) * 100) / 100
+      }
+    };
+  }
+  updateReportStatus(actor, restaurantId, reportDate, status, branchId = "all") {
+    this.assertRestaurantAccess(restaurantId, actor, true);
+    const key = `${restaurantId}_${branchId}_${reportDate.slice(0, 10)}`;
+    const prev = this.state.reportStates[key];
+    const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+    const endOfDay = /* @__PURE__ */ new Date(`${reportDate.slice(0, 10)}T23:59:59.000Z`);
+    this.state.reportStates[key] = {
+      status,
+      reviewWindowEndsAt: prev?.reviewWindowEndsAt || new Date(endOfDay.getTime() + 12 * 60 * 60 * 1e3).toISOString(),
+      updatedAt: nowIso
+    };
+    this.addAudit({
+      domain: "report",
+      targetId: key,
+      restaurantId,
+      actorUid: actor.uid,
+      actorRole: actor.isGovernance ? "admin" : "restaurant",
+      actionAr: `\u062A\u062D\u062F\u064A\u062B \u062D\u0627\u0644\u0629 \u0645\u0637\u0627\u0628\u0642\u0629 \u0627\u0644\u062A\u0642\u0631\u064A\u0631 \u0627\u0644\u064A\u0648\u0645\u064A \u0625\u0644\u0649 ${status}`,
+      details: `\u0627\u0644\u062A\u0627\u0631\u064A\u062E: ${reportDate.slice(0, 10)}`
+    });
+    this.save();
+    return this.state.reportStates[key];
+  }
+  openDispute(actor, input) {
+    const order = this.state.orders.find((o) => o.orderId === input.orderId);
+    if (!order) throw new BasitZeroError(404, "ORDER_NOT_FOUND", "\u0631\u0642\u0645 \u0627\u0644\u0637\u0644\u0628 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
+    const isCustomer = order.customerUid === actor.uid;
+    const isRestMember = this.getRestaurantMembership(order.restaurantId, actor).allowed;
+    if (!isCustomer && !isRestMember && !actor.isGovernance) {
+      throw new BasitZeroError(403, "DISPUTE_ACCESS_DENIED", "\u063A\u064A\u0631 \u0645\u0635\u0631\u062D \u0644\u0643 \u0628\u0641\u062A\u062D \u0646\u0632\u0627\u0639 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u0637\u0644\u0628.");
+    }
+    const reason = String(input.reason || "").trim();
+    const details = String(input.details || "").trim();
+    if (reason.length < 3 || details.length < 5) {
+      throw new BasitZeroError(400, "INVALID_DISPUTE", "\u064A\u0631\u062C\u0649 \u0643\u062A\u0627\u0628\u0629 \u0633\u0628\u0628 \u0627\u0644\u0646\u0632\u0627\u0639 \u0648\u062A\u0641\u0627\u0635\u064A\u0644 \u0648\u0627\u0636\u062D\u0629.");
+    }
+    const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+    const actorRoleLabel = actor.isGovernance ? "admin" : isRestMember ? "restaurant" : "customer";
+    const dispute = {
+      disputeId: genBzId("BZD"),
+      orderId: order.orderId,
+      restaurantId: order.restaurantId,
+      restaurantNameAr: order.restaurantNameAr,
+      openedByUid: actor.uid,
+      openedByRole: actorRoleLabel,
+      reason: reason.slice(0, 200),
+      details: details.slice(0, 800),
+      evidenceRef: String(input.evidenceRef || "").trim().slice(0, 400),
+      status: "open",
+      resolutionNote: "",
+      history: [
+        {
+          actorUid: actor.uid,
+          actorRole: actorRoleLabel,
+          actionAr: "\u0641\u062A\u062D \u0646\u0632\u0627\u0639 / \u0627\u0639\u062A\u0631\u0627\u0636 \u0631\u0633\u0645\u064A",
+          note: `${reason} \u2014 ${details}`,
+          timestamp: nowIso
+        }
+      ],
+      createdAt: nowIso,
+      updatedAt: nowIso
+    };
+    const orderIdx = this.state.orders.findIndex((o) => o.orderId === order.orderId);
+    if (orderIdx >= 0) {
+      this.state.orders[orderIdx] = {
+        ...this.state.orders[orderIdx],
+        status: "disputed",
+        collectionStatus: "disputed",
+        updatedAt: nowIso
+      };
+    }
+    this.state.disputes.unshift(dispute);
+    this.addAudit({
+      domain: "dispute",
+      targetId: dispute.disputeId,
+      restaurantId: order.restaurantId,
+      actorUid: actor.uid,
+      actorRole: actorRoleLabel,
+      actionAr: "\u0641\u062A\u062D \u0646\u0632\u0627\u0639 \u062C\u062F\u064A\u062F \u0639\u0644\u0649 \u0637\u0644\u0628",
+      details: `\u0637\u0644\u0628 ${order.orderId} \u2014 ${reason}`
+    });
+    this.save();
+    return dispute;
+  }
+  resolveDispute(actor, disputeId, status, resolutionNote) {
+    if (!actor.isGovernance) {
+      throw new BasitZeroError(403, "ADMIN_REQUIRED", "\u0627\u0644\u0641\u0635\u0644 \u0641\u064A \u0627\u0644\u0646\u0632\u0627\u0639\u0627\u062A \u0645\u062A\u0627\u062D \u0644\u0625\u062F\u0627\u0631\u0629 \u0628\u0627\u0633\u0637 \u0641\u0642\u0637.");
+    }
+    const idx = this.state.disputes.findIndex((d) => d.disputeId === disputeId);
+    if (idx < 0) throw new BasitZeroError(404, "DISPUTE_NOT_FOUND", "\u0627\u0644\u0646\u0632\u0627\u0639 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
+    const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+    const prev = this.state.disputes[idx];
+    const updated = {
+      ...prev,
+      status,
+      resolutionNote: resolutionNote.trim().slice(0, 500),
+      history: [
+        ...prev.history,
+        {
+          actorUid: actor.uid,
+          actorRole: "central_admin",
+          actionAr: `\u0642\u0631\u0627\u0631 \u0627\u0644\u0625\u062F\u0627\u0631\u0629: ${status}`,
+          note: resolutionNote.trim(),
+          timestamp: nowIso
+        }
+      ],
+      updatedAt: nowIso
+    };
+    this.state.disputes[idx] = updated;
+    this.addAudit({
+      domain: "dispute",
+      targetId: disputeId,
+      restaurantId: prev.restaurantId,
+      actorUid: actor.uid,
+      actorRole: "central_admin",
+      actionAr: `\u062D\u0633\u0645 \u0627\u0644\u0646\u0632\u0627\u0639 \u0625\u0644\u0649 ${status}`,
+      details: resolutionNote.trim()
+    });
+    this.save();
+    return updated;
+  }
+  submitOrderReview(actor, input) {
+    const orderIdx = this.state.orders.findIndex((o) => o.orderId === input.orderId);
+    if (orderIdx < 0) throw new BasitZeroError(404, "ORDER_NOT_FOUND", "\u0627\u0644\u0637\u0644\u0628 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
+    const order = this.state.orders[orderIdx];
+    if (order.customerUid !== actor.uid) {
+      throw new BasitZeroError(403, "CUSTOMER_ONLY", "\u064A\u064F\u0633\u0645\u062D \u0628\u0627\u0644\u062A\u0642\u064A\u064A\u0645 \u0641\u0642\u0637 \u0644\u0635\u0627\u062D\u0628 \u0627\u0644\u0637\u0644\u0628.");
+    }
+    if (order.status !== "delivered" && !input.isComplaint) {
+      throw new BasitZeroError(409, "NOT_DELIVERED", "\u0627\u0644\u062A\u0642\u064A\u064A\u0645 \u0627\u0644\u0646\u062C\u0645\u064A \u0645\u062A\u0627\u062D \u0628\u0639\u062F \u0627\u0643\u062A\u0645\u0627\u0644 \u062A\u0633\u0644\u064A\u0645 \u0627\u0644\u0637\u0644\u0628.");
+    }
+    const rating = Math.max(1, Math.min(5, Math.round(Number(input.rating || 5))));
+    const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+    const review = {
+      reviewId: genBzId("BZRV"),
+      orderId: order.orderId,
+      restaurantId: order.restaurantId,
+      customerUid: actor.uid,
+      customerName: order.customerName,
+      rating,
+      comment: String(input.comment || "").trim().slice(0, 400),
+      isComplaint: Boolean(input.isComplaint),
+      complaintStatus: input.isComplaint ? "open" : "none",
+      createdAt: nowIso
+    };
+    this.state.reviews.unshift(review);
+    this.state.orders[orderIdx] = {
+      ...order,
+      ratingScore: rating,
+      ratingComment: review.comment,
+      updatedAt: nowIso
+    };
+    const restIdx = this.state.restaurants.findIndex((r) => r.restaurantId === order.restaurantId);
+    if (restIdx >= 0) {
+      const restReviews = this.state.reviews.filter(
+        (rv) => rv.restaurantId === order.restaurantId && !rv.isComplaint
+      );
+      if (restReviews.length > 0) {
+        const avg = restReviews.reduce((s, r) => s + r.rating, 0) / restReviews.length;
+        this.state.restaurants[restIdx] = {
+          ...this.state.restaurants[restIdx],
+          ratingAvg: Math.round(avg * 10) / 10,
+          ratingCount: restReviews.length
+        };
+      }
+    }
+    this.save();
+    return review;
+  }
+  createGrowCampaignOrServiceOrder(actor, input) {
+    const { rest } = this.assertRestaurantAccess(input.restaurantId, actor, true);
+    if (input.consentAccepted !== true) {
+      throw new BasitZeroError(
+        400,
+        "EXPLICIT_CONSENT_REQUIRED",
+        "\u064A\u0644\u0632\u0645 \u062A\u0623\u0643\u064A\u062F \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u0644\u0635\u0631\u064A\u062D\u0629 \u0639\u0644\u0649 \u0627\u0644\u0633\u0639\u0631 \u0648\u0627\u0644\u0646\u0637\u0627\u0642 \u0648\u0627\u0644\u0645\u062F\u0629 \u0642\u0628\u0644 \u062A\u0641\u0639\u064A\u0644 \u0623\u064A \u062E\u062F\u0645\u0629 \u0645\u062F\u0641\u0648\u0639\u0629 \u0641\u064A BASIT GROW."
+      );
+    }
+    const priceEGP = Math.max(0, Number(input.priceEGP || 0));
+    const durationDays = Math.max(1, Math.min(365, Math.floor(Number(input.durationDays || 30))));
+    const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+    const invoiceNumber = `INV-BZG-${Date.now().toString(36).toUpperCase()}`;
+    if (input.kind === "business_contract") {
+      const contract = {
+        contractId: genBzId("BZBC"),
+        restaurantId: rest.restaurantId,
+        restaurantNameAr: rest.nameAr,
+        ownerUid: rest.ownerUid,
+        entityClientName: String(input.entityClientName || "\u0634\u0631\u0643\u0629 \u0645\u062A\u0639\u0627\u0642\u062F\u0629 via BASIT B2B").trim().slice(0, 160),
+        scopeAr: String(input.packageLabel || input.titleAr).trim().slice(0, 240),
+        monthlyMealsTarget: Math.max(50, Number(input.monthlyMealsTarget || 500)),
+        contractValueEGP: priceEGP,
+        contractStatus: "under_review",
+        linkedToBasitB2B: true,
+        consentAccepted: true,
+        consentTimestamp: nowIso,
+        createdAt: nowIso,
+        updatedAt: nowIso
+      };
+      this.state.businessContracts.unshift(contract);
+      if (priceEGP > 0) {
+        this.state.revenueEntries.unshift({
+          entryId: genBzId("BZREV"),
+          sourceType: "business_service",
+          referenceId: contract.contractId,
+          restaurantId: rest.restaurantId,
+          descriptionAr: `\u0631\u0633\u0648\u0645 \u062E\u062F\u0645\u0629 \u0631\u0628\u0637 \u0639\u0642\u0648\u062F \u0627\u0644\u0623\u0639\u0645\u0627\u0644 BASIT BUSINESS \u2014 ${rest.nameAr}`,
+          amountEGP: priceEGP,
+          direction: "revenue",
+          ledgerScope: "basit_zero_services_only",
+          createdAt: nowIso
+        });
+      }
+      this.addAudit({
+        domain: "grow",
+        targetId: contract.contractId,
+        restaurantId: rest.restaurantId,
+        actorUid: actor.uid,
+        actorRole: "restaurant",
+        actionAr: "\u0625\u0646\u0634\u0627\u0621 \u0637\u0644\u0628 \u0631\u0628\u0637 \u0639\u0642\u062F B2B \u0639\u0628\u0631 BASIT BUSINESS",
+        details: `${contract.entityClientName} \u2014 \u0642\u064A\u0645\u0629 \u0627\u0644\u0639\u0642\u062F ${priceEGP} \u062C.\u0645`
+      });
+      this.save();
+      return { kind: "business_contract", record: contract, invoiceNumber };
+    }
+    if (input.kind === "campaign") {
+      const campaign = {
+        campaignId: genBzId("BZCMP"),
+        restaurantId: rest.restaurantId,
+        restaurantNameAr: rest.nameAr,
+        ownerUid: rest.ownerUid,
+        serviceType: input.serviceType || "boost",
+        titleAr: String(input.titleAr || "").trim().slice(0, 160),
+        packageLabel: String(input.packageLabel || "").trim().slice(0, 120),
+        durationDays,
+        budgetEGP: priceEGP,
+        consentAccepted: true,
+        consentTimestamp: nowIso,
+        invoiceNumber,
+        approvalStatus: actor.isGovernance ? "active" : "pending_review",
+        spotlightCriteriaNote: input.serviceType === "spotlight" ? "\u0645\u0639\u0627\u064A\u064A\u0631 \u0627\u0644\u0634\u0641\u0627\u0641\u064A\u0629: \u062C\u0648\u062F\u0629 \u0627\u0644\u0645\u062D\u062A\u0648\u0649 + \u0627\u0644\u0627\u0644\u062A\u0632\u0627\u0645 \u0627\u0644\u062A\u0634\u063A\u064A\u0644\u064A + \u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 \u0627\u0644\u0645\u0648\u062B\u0642\u0629" : "",
+        createdAt: nowIso,
+        updatedAt: nowIso
+      };
+      this.state.campaigns.unshift(campaign);
+      if (priceEGP > 0) {
+        this.state.revenueEntries.unshift({
+          entryId: genBzId("BZREV"),
+          sourceType: campaign.serviceType === "campaigns" ? "campaign" : "ads",
+          referenceId: campaign.campaignId,
+          restaurantId: rest.restaurantId,
+          descriptionAr: `\u062D\u0645\u0644\u0629 \u0638\u0647\u0648\u0631 \u0648\u0625\u0639\u0644\u0627\u0646\u0627\u062A (${campaign.serviceType.toUpperCase()}) \u2014 ${rest.nameAr} (${invoiceNumber})`,
+          amountEGP: priceEGP,
+          direction: "revenue",
+          ledgerScope: "basit_zero_services_only",
+          createdAt: nowIso
+        });
+      }
+      this.addAudit({
+        domain: "grow",
+        targetId: campaign.campaignId,
+        restaurantId: rest.restaurantId,
+        actorUid: actor.uid,
+        actorRole: "restaurant",
+        actionAr: `\u0637\u0644\u0628 \u062E\u062F\u0645\u0629 BASIT GROW (${campaign.serviceType}) \u0628\u0645\u0648\u0627\u0641\u0642\u0629 \u0635\u0631\u064A\u062D\u0629`,
+        details: `\u0627\u0644\u0641\u0627\u062A\u0648\u0631\u0629 ${invoiceNumber} \u2014 ${priceEGP} \u062C.\u0645 \u0644\u0645\u062F\u0629 ${durationDays} \u064A\u0648\u0645`
+      });
+      this.save();
+      return { kind: "campaign", record: campaign, invoiceNumber };
+    }
+    const svcOrder = {
+      serviceOrderId: genBzId("BZSV"),
+      restaurantId: rest.restaurantId,
+      restaurantNameAr: rest.nameAr,
+      ownerUid: rest.ownerUid,
+      category: input.serviceCategory || "media",
+      packageNameAr: String(input.titleAr || "").trim().slice(0, 160),
+      scopeSummary: String(input.packageLabel || "").trim().slice(0, 240),
+      durationDays,
+      priceEGP,
+      isFreeTrial90Days: priceEGP === 0,
+      consentAccepted: true,
+      consentTimestamp: nowIso,
+      invoiceNumber,
+      status: "pending_review",
+      createdAt: nowIso,
+      updatedAt: nowIso
+    };
+    this.state.serviceOrders.unshift(svcOrder);
+    if (priceEGP > 0) {
+      this.state.revenueEntries.unshift({
+        entryId: genBzId("BZREV"),
+        sourceType: svcOrder.category === "media" ? "media" : svcOrder.category === "subscription" ? "subscription" : "pro_service",
+        referenceId: svcOrder.serviceOrderId,
+        restaurantId: rest.restaurantId,
+        descriptionAr: `\u062E\u062F\u0645\u0629 \u0646\u0645\u0648 (${svcOrder.category.toUpperCase()}) \u2014 ${rest.nameAr} (${invoiceNumber})`,
+        amountEGP: priceEGP,
+        direction: "revenue",
+        ledgerScope: "basit_zero_services_only",
+        createdAt: nowIso
+      });
+    }
+    this.addAudit({
+      domain: "grow",
+      targetId: svcOrder.serviceOrderId,
+      restaurantId: rest.restaurantId,
+      actorUid: actor.uid,
+      actorRole: "restaurant",
+      actionAr: `\u0637\u0644\u0628 \u062E\u062F\u0645\u0629 BASIT GROW (${svcOrder.category})`,
+      details: `\u0627\u0644\u0641\u0627\u062A\u0648\u0631\u0629 ${invoiceNumber} \u2014 ${priceEGP} \u062C.\u0645`
+    });
+    this.save();
+    return { kind: "service", record: svcOrder, invoiceNumber };
+  }
+  getAdminOverview(actor) {
+    if (!actor.isGovernance) {
+      throw new BasitZeroError(403, "ADMIN_REQUIRED", "\u0644\u0648\u062D\u0629 \u062D\u0648\u0643\u0645\u0629 BASIT ZERO \u0645\u062A\u0627\u062D\u0629 \u0644\u0625\u062F\u0627\u0631\u0629 \u0628\u0627\u0633\u0637 \u0641\u0642\u0637.");
+    }
+    const deliveredOrders = this.state.orders.filter((o) => o.status === "delivered");
+    const directRestaurantGmvEGP = Math.round(
+      deliveredOrders.reduce((sum, o) => sum + o.totalEGP, 0) * 100
+    ) / 100;
+    const totalOrderCommissionsEGP = Math.round(
+      this.state.orders.reduce((sum, o) => sum + o.basetCommissionEGP, 0) * 100
+    ) / 100;
+    const basitZeroServiceRevenuesEGP = Math.round(
+      this.state.revenueEntries.filter((e) => e.direction === "revenue").reduce((sum, e) => sum + e.amountEGP, 0) * 100
+    ) / 100;
+    const basitZeroExpensesEGP = Math.round(
+      this.state.revenueEntries.filter((e) => e.direction === "expense").reduce((sum, e) => sum + e.amountEGP, 0) * 100
+    ) / 100;
+    return {
+      restaurants: this.state.restaurants,
+      branches: this.state.branches,
+      orders: this.state.orders,
+      disputes: this.state.disputes,
+      campaigns: this.state.campaigns,
+      serviceOrders: this.state.serviceOrders,
+      businessContracts: this.state.businessContracts,
+      revenueEntries: this.state.revenueEntries,
+      reviews: this.state.reviews,
+      auditLogs: this.state.auditLogs,
+      financialSeparation: {
+        directRestaurantGmvEGP,
+        totalOrderCommissionsEGP,
+        // Strictly 0
+        basitZeroServiceRevenuesEGP,
+        basitZeroExpensesEGP,
+        basitZeroNetServicesEGP: Math.round((basitZeroServiceRevenuesEGP - basitZeroExpensesEGP) * 100) / 100
+      }
+    };
+  }
+  decideCampaignOrService(actor, kind, targetId, nextStatus, expensePayload) {
+    if (!actor.isGovernance) {
+      throw new BasitZeroError(403, "ADMIN_REQUIRED", "\u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0645\u0637\u0644\u0648\u0628\u0629.");
+    }
+    const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+    if (kind === "expense" && expensePayload) {
+      const entry = {
+        entryId: genBzId("BZEXP"),
+        sourceType: "pro_service",
+        referenceId: targetId || genBzId("EXP"),
+        restaurantId: expensePayload.restaurantId || "platform_global",
+        descriptionAr: String(expensePayload.descriptionAr || "").trim().slice(0, 200),
+        amountEGP: Math.max(0, Number(expensePayload.amountEGP || 0)),
+        direction: "expense",
+        ledgerScope: "basit_zero_services_only",
+        createdAt: nowIso
+      };
+      this.state.revenueEntries.unshift(entry);
+      this.save();
+      return entry;
+    }
+    if (kind === "campaign") {
+      const idx2 = this.state.campaigns.findIndex((c) => c.campaignId === targetId);
+      if (idx2 < 0) throw new BasitZeroError(404, "NOT_FOUND", "\u0627\u0644\u062D\u0645\u0644\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
+      this.state.campaigns[idx2] = {
+        ...this.state.campaigns[idx2],
+        approvalStatus: nextStatus,
+        updatedAt: nowIso
+      };
+      this.save();
+      return this.state.campaigns[idx2];
+    }
+    if (kind === "service") {
+      const idx2 = this.state.serviceOrders.findIndex((s) => s.serviceOrderId === targetId);
+      if (idx2 < 0) throw new BasitZeroError(404, "NOT_FOUND", "\u0627\u0644\u0637\u0644\u0628 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
+      this.state.serviceOrders[idx2] = {
+        ...this.state.serviceOrders[idx2],
+        status: nextStatus,
+        updatedAt: nowIso
+      };
+      this.save();
+      return this.state.serviceOrders[idx2];
+    }
+    const idx = this.state.businessContracts.findIndex((b) => b.contractId === targetId);
+    if (idx < 0) throw new BasitZeroError(404, "NOT_FOUND", "\u0627\u0644\u0639\u0642\u062F \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
+    this.state.businessContracts[idx] = {
+      ...this.state.businessContracts[idx],
+      contractStatus: nextStatus,
+      updatedAt: nowIso
+    };
+    this.save();
+    return this.state.businessContracts[idx];
+  }
+};
+function mountBasitZeroRoutes(app, deps) {
+  const storeFile = path.resolve(deps.baseDir, ".basit-zero-state.json");
+  const engine = new BasitZeroEngine(storeFile);
+  async function resolveActor(req) {
+    const { session, revoked } = await deps.resolveSessionOrFirebaseBearer(req);
+    if (revoked || !session) return null;
+    const caller = deps.resolveEffectiveCallerAccount(session);
+    return {
+      uid: session.uid,
+      email: (session.email || "").toLowerCase(),
+      fullName: session.fullName || session.email || "\u0639\u0636\u0648 \u0628\u0627\u0633\u0637",
+      isGovernance: Boolean(caller?.isGovernance)
+    };
+  }
+  function handleError(res, err) {
+    if (err instanceof BasitZeroError) {
+      res.status(err.status).json({
+        ok: false,
+        code: err.code,
+        messageAr: err.messageAr
+      });
+      return;
+    }
+    res.status(500).json({
+      ok: false,
+      code: "BASIT_ZERO_INTERNAL_ERROR",
+      messageAr: err instanceof Error ? err.message : "\u062D\u062F\u062B \u062E\u0637\u0623 \u0641\u064A \u062E\u0627\u062F\u0645 BASIT ZERO."
+    });
+  }
+  app.get("/api/basit-zero/discovery", async (req, res) => {
+    try {
+      const actor = await resolveActor(req);
+      const data = engine.getPublicDiscoverySnapshot(actor);
+      res.json({ ok: true, ...data });
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+  app.post("/api/basit-zero/restaurants/register", async (req, res) => {
+    try {
+      const actor = await resolveActor(req);
+      if (!actor) {
+        res.status(401).json({ ok: false, code: "AUTH_REQUIRED", messageAr: "\u064A\u0631\u062C\u0649 \u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0628\u062D\u0633\u0627\u0628 \u0628\u0627\u0633\u0637 \u0623\u0648\u0644\u0627\u064B \u0644\u062A\u0633\u062C\u064A\u0644 \u0645\u0637\u0639\u0645\u0643." });
+        return;
+      }
+      const created = engine.registerRestaurant(actor, req.body || {});
+      res.status(201).json({
+        ok: true,
+        ...created,
+        messageAr: "\u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 \u0637\u0644\u0628 \u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u0645\u0637\u0639\u0645 \u0648\u0625\u0631\u0633\u0627\u0644\u0647 \u0644\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629 (\u0644\u0646 \u064A\u064F\u0646\u0634\u0631 \u0642\u0628\u0644 \u0627\u0644\u0627\u0639\u062A\u0645\u0627\u062F)."
+      });
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+  app.patch("/api/basit-zero/admin/restaurants/:restaurantId/review", async (req, res) => {
+    try {
+      const actor = await resolveActor(req);
+      if (!actor) {
+        res.status(401).json({ ok: false, code: "AUTH_REQUIRED", messageAr: "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0645\u0637\u0644\u0648\u0628." });
+        return;
+      }
+      const body = req.body || {};
+      const restaurant = engine.reviewRestaurant(
+        actor,
+        String(req.params.restaurantId || ""),
+        body.status || "approved",
+        body.reviewNote || ""
+      );
+      res.json({ ok: true, restaurant, messageAr: `\u062A\u0645 \u062A\u062D\u062F\u064A\u062B \u062D\u0627\u0644\u0629 \u0627\u0644\u0645\u0637\u0639\u0645 \u0625\u0644\u0649 ${restaurant.verificationStatus}` });
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+  app.get("/api/basit-zero/portal/:restaurantId", async (req, res) => {
+    try {
+      const actor = await resolveActor(req);
+      if (!actor) {
+        res.status(401).json({ ok: false, code: "AUTH_REQUIRED", messageAr: "\u064A\u0631\u062C\u0649 \u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0644\u0644\u0648\u0635\u0648\u0644 \u0625\u0644\u0649 \u0628\u0648\u0627\u0628\u0629 \u0627\u0644\u0645\u0637\u0639\u0645." });
+        return;
+      }
+      const data = engine.getRestaurantPortalData(
+        actor,
+        String(req.params.restaurantId || ""),
+        typeof req.query.date === "string" ? req.query.date : void 0
+      );
+      res.json({ ok: true, ...data });
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+  app.post("/api/basit-zero/portal/:restaurantId/branches", async (req, res) => {
+    try {
+      const actor = await resolveActor(req);
+      if (!actor) {
+        res.status(401).json({ ok: false, code: "AUTH_REQUIRED", messageAr: "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0645\u0637\u0644\u0648\u0628." });
+        return;
+      }
+      const result = engine.addBranch(actor, String(req.params.restaurantId || ""), req.body || {});
+      res.status(201).json({ ok: true, ...result, messageAr: "\u062A\u0645\u062A \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0641\u0631\u0639 \u0648\u0646\u0637\u0627\u0642\u0627\u062A \u0627\u0644\u062A\u0648\u0635\u064A\u0644 \u0628\u0646\u062C\u0627\u062D." });
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+  app.patch("/api/basit-zero/portal/branches/:branchId/toggle", async (req, res) => {
+    try {
+      const actor = await resolveActor(req);
+      if (!actor) {
+        res.status(401).json({ ok: false, code: "AUTH_REQUIRED", messageAr: "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0645\u0637\u0644\u0648\u0628." });
+        return;
+      }
+      const branch = engine.toggleBranchOpen(actor, String(req.params.branchId || ""), Boolean(req.body?.isOpen));
+      res.json({ ok: true, branch });
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+  app.post("/api/basit-zero/portal/:restaurantId/staff", async (req, res) => {
+    try {
+      const actor = await resolveActor(req);
+      if (!actor) {
+        res.status(401).json({ ok: false, code: "AUTH_REQUIRED", messageAr: "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0645\u0637\u0644\u0648\u0628." });
+        return;
+      }
+      const member = engine.addStaffMember(actor, String(req.params.restaurantId || ""), req.body || {});
+      res.status(201).json({ ok: true, member, messageAr: "\u062A\u0645\u062A \u0625\u0636\u0627\u0641\u0629 \u0639\u0636\u0648 \u0627\u0644\u0641\u0631\u064A\u0642 \u0648\u0635\u0644\u0627\u062D\u064A\u0627\u062A\u0647 \u0628\u0646\u062C\u0627\u062D." });
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+  app.post("/api/basit-zero/portal/:restaurantId/products", async (req, res) => {
+    try {
+      const actor = await resolveActor(req);
+      if (!actor) {
+        res.status(401).json({ ok: false, code: "AUTH_REQUIRED", messageAr: "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0645\u0637\u0644\u0648\u0628." });
+        return;
+      }
+      const product = engine.upsertMenuProduct(actor, String(req.params.restaurantId || ""), req.body || {});
+      res.status(201).json({ ok: true, product, messageAr: "\u062A\u0645 \u062D\u0641\u0638 \u0635\u0646\u0641 \u0627\u0644\u0645\u0646\u064A\u0648 \u0628\u0646\u062C\u0627\u062D." });
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+  app.post("/api/basit-zero/orders", async (req, res) => {
+    try {
+      const actor = await resolveActor(req);
+      if (!actor) {
+        res.status(401).json({ ok: false, code: "AUTH_REQUIRED", messageAr: "\u064A\u0631\u062C\u0649 \u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0644\u0625\u062A\u0645\u0627\u0645 \u0627\u0644\u0637\u0644\u0628." });
+        return;
+      }
+      const result = engine.placeOrder(actor, req.body || {});
+      res.status(result.idempotentReplay ? 200 : 201).json({
+        ok: true,
+        ...result,
+        messageAr: result.idempotentReplay ? "\u062A\u0645 \u0627\u0633\u062A\u0631\u062C\u0627\u0639 \u0627\u0644\u0637\u0644\u0628 \u0627\u0644\u0645\u0633\u062C\u0644 \u0645\u0633\u0628\u0642\u0627\u064B \u0648\u0645\u0646\u0639 \u0627\u0644\u062A\u0643\u0631\u0627\u0631." : "\u062A\u0645 \u0625\u0631\u0633\u0627\u0644 \u0637\u0644\u0628\u0643 \u0645\u0628\u0627\u0634\u0631\u0629 \u0644\u0644\u0645\u0637\u0639\u0645 \u0628\u0639\u0645\u0648\u0644\u0629 0% \u0639\u0644\u0649 \u0628\u0627\u0633\u0637."
+      });
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+  app.patch("/api/basit-zero/orders/:orderId/status", async (req, res) => {
+    try {
+      const actor = await resolveActor(req);
+      if (!actor) {
+        res.status(401).json({ ok: false, code: "AUTH_REQUIRED", messageAr: "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0645\u0637\u0644\u0648\u0628." });
+        return;
+      }
+      const order = engine.updateOrderStatus(actor, String(req.params.orderId || ""), req.body || {});
+      res.json({ ok: true, order, messageAr: "\u062A\u0645 \u062A\u062D\u062F\u064A\u062B \u062D\u0627\u0644\u0629 \u0627\u0644\u0637\u0644\u0628 \u0648\u0627\u0644\u062A\u062D\u0635\u064A\u0644 \u0628\u0646\u062C\u0627\u062D." });
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+  app.post("/api/basit-zero/orders/:orderId/review", async (req, res) => {
+    try {
+      const actor = await resolveActor(req);
+      if (!actor) {
+        res.status(401).json({ ok: false, code: "AUTH_REQUIRED", messageAr: "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0645\u0637\u0644\u0648\u0628." });
+        return;
+      }
+      const review = engine.submitOrderReview(actor, {
+        ...req.body || {},
+        orderId: String(req.params.orderId || "")
+      });
+      res.status(201).json({ ok: true, review, messageAr: "\u0634\u0643\u0631\u0627\u064B \u0644\u062A\u0642\u064A\u064A\u0645\u0643 \u2014 \u062A\u0645 \u062D\u0641\u0638\u0647 \u0628\u0646\u062C\u0627\u062D." });
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+  app.patch("/api/basit-zero/portal/:restaurantId/reports/status", async (req, res) => {
+    try {
+      const actor = await resolveActor(req);
+      if (!actor) {
+        res.status(401).json({ ok: false, code: "AUTH_REQUIRED", messageAr: "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0645\u0637\u0644\u0648\u0628." });
+        return;
+      }
+      const reportState = engine.updateReportStatus(
+        actor,
+        String(req.params.restaurantId || ""),
+        String(req.body?.reportDate || (/* @__PURE__ */ new Date()).toISOString().slice(0, 10)),
+        req.body?.status || "reconciled_confirmed",
+        req.body?.branchId || "all"
+      );
+      res.json({ ok: true, reportState, messageAr: "\u062A\u0645 \u062A\u062D\u062F\u064A\u062B \u062D\u0627\u0644\u0629 \u0645\u0637\u0627\u0628\u0642\u0629 \u0627\u0644\u062A\u0642\u0631\u064A\u0631 \u0627\u0644\u064A\u0648\u0645\u064A." });
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+  app.post("/api/basit-zero/disputes", async (req, res) => {
+    try {
+      const actor = await resolveActor(req);
+      if (!actor) {
+        res.status(401).json({ ok: false, code: "AUTH_REQUIRED", messageAr: "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0645\u0637\u0644\u0648\u0628." });
+        return;
+      }
+      const dispute = engine.openDispute(actor, req.body || {});
+      res.status(201).json({ ok: true, dispute, messageAr: `\u062A\u0645 \u0641\u062A\u062D \u0627\u0644\u0646\u0632\u0627\u0639 \u0628\u0631\u0642\u0645 ${dispute.disputeId}.` });
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+  app.patch("/api/basit-zero/admin/disputes/:disputeId/resolve", async (req, res) => {
+    try {
+      const actor = await resolveActor(req);
+      if (!actor) {
+        res.status(401).json({ ok: false, code: "AUTH_REQUIRED", messageAr: "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0645\u0637\u0644\u0648\u0628." });
+        return;
+      }
+      const dispute = engine.resolveDispute(
+        actor,
+        String(req.params.disputeId || ""),
+        req.body?.status || "closed",
+        String(req.body?.resolutionNote || "")
+      );
+      res.json({ ok: true, dispute, messageAr: "\u062A\u0645 \u062A\u0648\u062B\u064A\u0642 \u0642\u0631\u0627\u0631 \u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0641\u064A \u0633\u062C\u0644 \u0627\u0644\u0646\u0632\u0627\u0639." });
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+  app.post("/api/basit-zero/grow/subscribe", async (req, res) => {
+    try {
+      const actor = await resolveActor(req);
+      if (!actor) {
+        res.status(401).json({ ok: false, code: "AUTH_REQUIRED", messageAr: "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0645\u0637\u0644\u0648\u0628." });
+        return;
+      }
+      const result = engine.createGrowCampaignOrServiceOrder(actor, req.body || {});
+      res.status(201).json({
+        ok: true,
+        ...result,
+        messageAr: `\u062A\u0645 \u062A\u0633\u062C\u064A\u0644 \u0637\u0644\u0628 BASIT GROW \u0648\u0625\u0635\u062F\u0627\u0631 \u0627\u0644\u0641\u0627\u062A\u0648\u0631\u0629 ${result.invoiceNumber} \u0628\u0639\u062F \u0645\u0648\u0627\u0641\u0642\u062A\u0643 \u0627\u0644\u0635\u0631\u064A\u062D\u0629.`
+      });
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+  app.get("/api/basit-zero/admin/overview", async (req, res) => {
+    try {
+      const actor = await resolveActor(req);
+      if (!actor) {
+        res.status(401).json({ ok: false, code: "AUTH_REQUIRED", messageAr: "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0645\u0637\u0644\u0648\u0628." });
+        return;
+      }
+      const overview = engine.getAdminOverview(actor);
+      res.json({ ok: true, ...overview });
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+  app.patch("/api/basit-zero/admin/grow/:kind/:targetId", async (req, res) => {
+    try {
+      const actor = await resolveActor(req);
+      if (!actor) {
+        res.status(401).json({ ok: false, code: "AUTH_REQUIRED", messageAr: "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0645\u0637\u0644\u0648\u0628." });
+        return;
+      }
+      const updated = engine.decideCampaignOrService(
+        actor,
+        req.params.kind,
+        String(req.params.targetId || ""),
+        String(req.body?.status || "active"),
+        req.body?.expensePayload
+      );
+      res.json({ ok: true, updated, messageAr: "\u062A\u0645 \u062A\u062D\u062F\u064A\u062B \u0627\u0644\u0633\u062C\u0644 \u0628\u0646\u062C\u0627\u062D." });
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+  return engine;
+}
+
 // server.ts
 var __filename = fileURLToPath(import.meta.url);
-var __dirname = path.dirname(__filename);
+var __dirname = path2.dirname(__filename);
 var ALLOWED_GATEWAYS = ["fawry", "vodafone_cash", "instapay", "cash_on_delivery"];
 var BOOTSTRAPPED_OWNER_EMAIL = "hamzaelhelaly08@gmail.com";
 var SESSION_COOKIE_NAME = "wataniya_fin_session";
@@ -492,9 +1988,9 @@ var OWNER_PIN_MAX_ATTEMPTS = 5;
 var OWNER_PIN_LOCK_MS = 15 * 60 * 1e3;
 var LOGIN_MAX_ATTEMPTS = 5;
 var LOGIN_LOCK_MS = 15 * 60 * 1e3;
-var SERVER_SECRET = process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 16 ? process.env.SESSION_SECRET : crypto.randomBytes(32).toString("hex");
-var SANDBOX_HMAC_KEY = process.env.SANDBOX_HMAC_SECRET || crypto.createHmac("sha256", SERVER_SECRET).update("sandbox").digest("hex");
-var RUNTIME_STATE_PATH = path.resolve(__dirname, ".runtime-security-state.json");
+var SERVER_SECRET = process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 16 ? process.env.SESSION_SECRET : crypto2.randomBytes(32).toString("hex");
+var SANDBOX_HMAC_KEY = process.env.SANDBOX_HMAC_SECRET || crypto2.createHmac("sha256", SERVER_SECRET).update("sandbox").digest("hex");
+var RUNTIME_STATE_PATH = path2.resolve(__dirname, ".runtime-security-state.json");
 function createInitialSecurityState() {
   return {
     ownerPin: null,
@@ -544,6 +2040,34 @@ function createInitialSecurityState() {
         status: "active",
         createdAt: "2026-01-15T08:00:00.000Z",
         updatedAt: "2026-01-15T08:00:00.000Z"
+      },
+      tenant_kitchen_zadi: {
+        tenantId: "tenant_kitchen_zadi",
+        name: "\u0645\u0637\u0628\u062E \u0632\u0627\u062F\u064A \u0627\u0644\u0645\u0631\u0643\u0632\u064A \u2014 \u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F",
+        kind: "central_kitchen",
+        ownerUid: "seed_kitchen_zadi",
+        ownerEmail: "kitchen.zadi@basit-platform.local",
+        commercialRegRef: "HACCP-EG-4108",
+        city: "\u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F",
+        countryCode: "EG",
+        contractedKitchenIds: [],
+        status: "active",
+        createdAt: "2026-01-16T08:00:00.000Z",
+        updatedAt: "2026-01-16T08:00:00.000Z"
+      },
+      tenant_kitchen_catering_egypt: {
+        tenantId: "tenant_kitchen_catering_egypt",
+        name: "\u0645\u0637\u0628\u062E \u0643\u064A\u062A\u0631\u064A\u0646\u062C \u0645\u0635\u0631 \u0627\u0644\u0645\u0631\u0643\u0632\u064A \u2014 \u0627\u0644\u0639\u0627\u0634\u0631 \u0645\u0646 \u0631\u0645\u0636\u0627\u0646",
+        kind: "central_kitchen",
+        ownerUid: "seed_kitchen_catering_egypt",
+        ownerEmail: "kitchen.cateringegypt@basit-platform.local",
+        commercialRegRef: "HACCP-EG-5120",
+        city: "\u0627\u0644\u0639\u0627\u0634\u0631 \u0645\u0646 \u0631\u0645\u0636\u0627\u0646",
+        countryCode: "EG",
+        contractedKitchenIds: [],
+        status: "active",
+        createdAt: "2026-01-17T08:00:00.000Z",
+        updatedAt: "2026-01-17T08:00:00.000Z"
       },
       tenant_client_habe: {
         tenantId: "tenant_client_habe",
@@ -675,7 +2199,7 @@ function createInitialSecurityState() {
       },
       {
         announcementId: "ANN-BASIT-KITCHENS-2026",
-        titleAr: "\u0631\u0628\u0637 \u0645\u0628\u0627\u0634\u0631 \u0645\u0639 \u0627\u0644\u0645\u0637\u0627\u0628\u062E \u0627\u0644\u0645\u0631\u0643\u0632\u064A\u0629 \u0627\u0644\u062B\u0644\u0627\u062B\u0629 \u0648\u0625\u062F\u0627\u0631\u0629 \u0642\u0648\u0627\u0626\u0645 \u0627\u0644\u0645\u0648\u0638\u0641\u064A\u0646",
+        titleAr: "\u0631\u0628\u0637 \u0645\u0628\u0627\u0634\u0631 \u0645\u0639 \u0627\u0644\u0645\u0637\u0627\u0628\u062E \u0627\u0644\u0645\u0631\u0643\u0632\u064A\u0629 \u0627\u0644\u0645\u0639\u062A\u0645\u062F\u0629 \u0648\u0625\u062F\u0627\u0631\u0629 \u0642\u0648\u0627\u0626\u0645 \u0627\u0644\u0645\u0648\u0638\u0641\u064A\u0646",
         titleEn: "Direct Central Kitchens Ordering & Staff Activation Tracking Live",
         bodyAr: "\u064A\u0645\u0643\u0646 \u0644\u0645\u0633\u0624\u0648\u0644\u064A \u0627\u0644\u0634\u0631\u0643\u0627\u062A \u0627\u0644\u0645\u062A\u0639\u0627\u0642\u062F\u0629 \u0625\u0631\u0633\u0627\u0644 \u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0625\u0639\u0627\u0634\u0629 \u0627\u0644\u064A\u0648\u0645\u064A\u0629 \u0625\u0644\u0649 \u0627\u0644\u0645\u0637\u0627\u0628\u062E \u0627\u0644\u0645\u0639\u062A\u0645\u062F\u0629 \u0648\u0645\u062A\u0627\u0628\u0639\u0629 \u062D\u0627\u0644\u0629 \u062A\u0641\u0639\u064A\u0644 \u0643\u0627\u0631\u062A \u0628\u0627\u0633\u0637 \u0644\u0643\u0644 \u0645\u0648\u0638\u0641 \u0628\u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u062A\u0633\u0644\u0633\u0644\u064A.",
         bodyEn: "Contracted corporate admins can submit daily catering orders to approved kitchens and track employee BASIT Card activation status by name and serial.",
@@ -690,8 +2214,8 @@ function createInitialSecurityState() {
 function loadSecurityState() {
   const base = createInitialSecurityState();
   try {
-    if (fs.existsSync(RUNTIME_STATE_PATH)) {
-      const raw = fs.readFileSync(RUNTIME_STATE_PATH, "utf-8");
+    if (fs2.existsSync(RUNTIME_STATE_PATH)) {
+      const raw = fs2.readFileSync(RUNTIME_STATE_PATH, "utf-8");
       const parsed = JSON.parse(raw);
       const mergedTenants = {
         ...base.tenantsById,
@@ -713,6 +2237,12 @@ function loadSecurityState() {
       }
       if (!mergedTenants.tenant_kitchen_bait_al_eila) {
         mergedTenants.tenant_kitchen_bait_al_eila = base.tenantsById.tenant_kitchen_bait_al_eila;
+      }
+      if (!mergedTenants.tenant_kitchen_zadi) {
+        mergedTenants.tenant_kitchen_zadi = base.tenantsById.tenant_kitchen_zadi;
+      }
+      if (!mergedTenants.tenant_kitchen_catering_egypt) {
+        mergedTenants.tenant_kitchen_catering_egypt = base.tenantsById.tenant_kitchen_catering_egypt;
       }
       if (!mergedTenants.tenant_client_habe) {
         mergedTenants.tenant_client_habe = base.tenantsById.tenant_client_habe;
@@ -774,7 +2304,7 @@ function loadSecurityState() {
 }
 function saveSecurityState(state) {
   try {
-    fs.writeFileSync(RUNTIME_STATE_PATH, JSON.stringify(state, null, 2), { mode: 384 });
+    fs2.writeFileSync(RUNTIME_STATE_PATH, JSON.stringify(state, null, 2), { mode: 384 });
   } catch (err) {
     console.warn("Could not persist runtime security state:", err instanceof Error ? err.message : "unknown");
   }
@@ -791,8 +2321,8 @@ function seedExecutiveGovernanceAccounts(state) {
     if (envPw.length >= 8) {
       const envAlreadyMatches = Boolean(passwordHash && passwordSalt) && timingSafeHexEquals(hashOwnerPin(envPw, passwordSalt), passwordHash);
       if (!envAlreadyMatches) {
-        passwordSalt = crypto.randomBytes(16).toString("hex");
-        passwordHash = crypto.scryptSync(envPw, passwordSalt, 64).toString("hex");
+        passwordSalt = crypto2.randomBytes(16).toString("hex");
+        passwordHash = crypto2.scryptSync(envPw, passwordSalt, 64).toString("hex");
         changed = true;
       }
     }
@@ -840,7 +2370,7 @@ seedExecutiveGovernanceAccounts(securityState);
 function appendAuditEntry(entry) {
   const rec = {
     ...entry,
-    logId: `AUD-${Date.now().toString(36)}-${crypto.randomBytes(3).toString("hex")}`,
+    logId: `AUD-${Date.now().toString(36)}-${crypto2.randomBytes(3).toString("hex")}`,
     timestamp: (/* @__PURE__ */ new Date()).toISOString()
   };
   securityState.auditLogs.unshift(rec);
@@ -863,9 +2393,9 @@ var sandboxIntentStore = /* @__PURE__ */ new Map();
 var idempotencyStore = /* @__PURE__ */ new Map();
 function readFirebaseWebApiKey() {
   try {
-    const cfgPath = path.resolve(__dirname, "firebase-applet-config.json");
-    if (fs.existsSync(cfgPath)) {
-      const cfg = JSON.parse(fs.readFileSync(cfgPath, "utf-8"));
+    const cfgPath = path2.resolve(__dirname, "firebase-applet-config.json");
+    if (fs2.existsSync(cfgPath)) {
+      const cfg = JSON.parse(fs2.readFileSync(cfgPath, "utf-8"));
       return String(cfg.apiKey || "").trim();
     }
   } catch {
@@ -876,17 +2406,17 @@ function escapeHtml(raw) {
   return raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 function hashOtpCode(salt, email, code) {
-  return crypto.createHmac("sha256", SERVER_SECRET).update(`${salt}::${email.toLowerCase()}::${code}`).digest("hex");
+  return crypto2.createHmac("sha256", SERVER_SECRET).update(`${salt}::${email.toLowerCase()}::${code}`).digest("hex");
 }
 function hashOwnerPin(pin, salt) {
-  return crypto.scryptSync(pin, salt, 64).toString("hex");
+  return crypto2.scryptSync(pin, salt, 64).toString("hex");
 }
 function timingSafeHexEquals(aHex, bHex) {
   try {
     const aBuf = Buffer.from(aHex, "hex");
     const bBuf = Buffer.from(bHex, "hex");
     if (aBuf.length === 0 || aBuf.length !== bBuf.length) return false;
-    return crypto.timingSafeEqual(aBuf, bBuf);
+    return crypto2.timingSafeEqual(aBuf, bBuf);
   } catch {
     return false;
   }
@@ -895,10 +2425,10 @@ function timingSafeTextEquals(a, b) {
   const aBuf = Buffer.from(a, "utf8");
   const bBuf = Buffer.from(b, "utf8");
   if (aBuf.length === 0 || aBuf.length !== bBuf.length) return false;
-  return crypto.timingSafeEqual(aBuf, bBuf);
+  return crypto2.timingSafeEqual(aBuf, bBuf);
 }
 function computeSandboxHmac(payload, secret) {
-  return crypto.createHmac("sha256", secret).update(payload).digest("hex");
+  return crypto2.createHmac("sha256", secret).update(payload).digest("hex");
 }
 function parseCookies(req) {
   const header = req.headers.cookie;
@@ -1439,7 +2969,7 @@ async function createConfiguredApp() {
         assignedRole = resolveCanonicalToLegacyServerRole(canonicalRole);
       }
       const tenantRec = existingAccount?.tenantId ? securityState.tenantsById[existingAccount.tenantId] : void 0;
-      const token = crypto.randomBytes(32).toString("base64url");
+      const token = crypto2.randomBytes(32).toString("base64url");
       const nowMs = Date.now();
       const session = {
         sessionId: token,
@@ -1561,8 +3091,8 @@ async function createConfiguredApp() {
         });
         return;
       }
-      const code = String(crypto.randomInt(1e5, 1e6));
-      const salt = crypto.randomBytes(16).toString("hex");
+      const code = String(crypto2.randomInt(1e5, 1e6));
+      const salt = crypto2.randomBytes(16).toString("hex");
       const codeHash = hashOtpCode(salt, rawEmail, code);
       try {
         const dispatch = await sendOtpEmailViaConfiguredTransport(rawEmail, fullName, code);
@@ -1698,12 +3228,12 @@ async function createConfiguredApp() {
       cRole = "finance_manager";
     }
     const tenantRec = existingAcct?.tenantId ? securityState.tenantsById[existingAcct.tenantId] : void 0;
-    const token = crypto.randomBytes(32).toString("base64url");
+    const token = crypto2.randomBytes(32).toString("base64url");
     const nowMs = Date.now();
     const session = {
       sessionId: token,
       email: record.email,
-      uid: existingAcct?.uid || `otp_${crypto.createHash("sha256").update(record.email).digest("hex").slice(0, 24)}`,
+      uid: existingAcct?.uid || `otp_${crypto2.createHash("sha256").update(record.email).digest("hex").slice(0, 24)}`,
       username: existingAcct?.username,
       employeeCode: existingAcct?.employeeCode,
       canApproveHabe: isHabeApproverAccount(record.email, existingAcct),
@@ -1825,7 +3355,7 @@ async function createConfiguredApp() {
     }
     let matchedInvite = null;
     if (inviteToken) {
-      const tokenHash = crypto.createHash("sha256").update(inviteToken).digest("hex");
+      const tokenHash = crypto2.createHash("sha256").update(inviteToken).digest("hex");
       matchedInvite = Object.values(securityState.invitationsById).find(
         (inv) => inv.status === "pending" && inv.inviteTokenHash === tokenHash && inv.invitedEmail === email
       ) || null;
@@ -1839,10 +3369,10 @@ async function createConfiguredApp() {
         return;
       }
     }
-    const salt = crypto.randomBytes(16).toString("hex");
+    const salt = crypto2.randomBytes(16).toString("hex");
     const passwordHash = hashOwnerPin(password, salt);
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
-    const uid = `usr_${crypto.createHash("sha256").update(email).digest("hex").slice(0, 20)}`;
+    const uid = `usr_${crypto2.createHash("sha256").update(email).digest("hex").slice(0, 20)}`;
     const approvalStatus = matchedInvite || accountKind === "customer" ? "approved" : "pending_review";
     const canonicalRole = matchedInvite ? matchedInvite.assignedRole : "customer";
     const derivedUsername = rawUsername || `${email.split("@")[0].replace(/[^a-z0-9._-]/g, "").slice(0, 18) || "user"}_${uid.slice(4, 8)}`;
@@ -1897,7 +3427,7 @@ async function createConfiguredApp() {
       return;
     }
     const tenantRec = account.tenantId ? securityState.tenantsById[account.tenantId] : void 0;
-    const token = crypto.randomBytes(32).toString("base64url");
+    const token = crypto2.randomBytes(32).toString("base64url");
     const nowMs = Date.now();
     const session = {
       sessionId: token,
@@ -1976,14 +3506,14 @@ async function createConfiguredApp() {
       });
       return;
     }
-    const salt = crypto.randomBytes(16).toString("hex");
+    const salt = crypto2.randomBytes(16).toString("hex");
     acct.passwordSalt = salt;
     acct.passwordHash = hashOwnerPin(newPassword, salt);
     acct.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
     securityState.accountsByEmail[acct.email] = acct;
     saveSecurityState(securityState);
     const tenantRec = acct.tenantId ? securityState.tenantsById[acct.tenantId] : void 0;
-    const token = crypto.randomBytes(32).toString("base64url");
+    const token = crypto2.randomBytes(32).toString("base64url");
     const nowMs = Date.now();
     const session = {
       sessionId: token,
@@ -2052,7 +3582,7 @@ async function createConfiguredApp() {
       });
       return;
     }
-    const salt = crypto.randomBytes(16).toString("hex");
+    const salt = crypto2.randomBytes(16).toString("hex");
     acct.passwordSalt = salt;
     acct.passwordHash = hashOwnerPin(newPassword, salt);
     acct.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
@@ -2204,7 +3734,7 @@ async function createConfiguredApp() {
       });
       return;
     }
-    const token = crypto.randomBytes(32).toString("base64url");
+    const token = crypto2.randomBytes(32).toString("base64url");
     const session = {
       sessionId: token,
       email: account.email,
@@ -2283,8 +3813,8 @@ async function createConfiguredApp() {
       });
       return;
     }
-    const code = String(crypto.randomInt(1e5, 1e6));
-    const salt = crypto.randomBytes(16).toString("hex");
+    const code = String(crypto2.randomInt(1e5, 1e6));
+    const salt = crypto2.randomBytes(16).toString("hex");
     const codeHash = hashOtpCode(salt, email, code);
     try {
       const dispatch = await sendOtpEmailViaConfiguredTransport(email, account.fullName, code);
@@ -2348,7 +3878,7 @@ async function createConfiguredApp() {
       return;
     }
     otpChallengeStore.delete(email);
-    const nextSalt = crypto.randomBytes(16).toString("hex");
+    const nextSalt = crypto2.randomBytes(16).toString("hex");
     account.passwordSalt = nextSalt;
     account.passwordHash = hashOwnerPin(newPassword, nextSalt);
     account.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
@@ -2530,7 +4060,7 @@ async function createConfiguredApp() {
         return;
       }
     }
-    const salt = crypto.randomBytes(16).toString("hex");
+    const salt = crypto2.randomBytes(16).toString("hex");
     const hash = hashOwnerPin(pin, salt);
     securityState.ownerPin = {
       salt,
@@ -2928,7 +4458,7 @@ async function createConfiguredApp() {
     const notes = String(body.notes || "").trim().slice(0, 300);
     const unitPrice = mealsCount > 0 ? round2(amountEGP / mealsCount) : 0;
     const entry = {
-      entryId: `FIN-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+      entryId: `FIN-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
       entryType: body.entryType,
       clientTenantId: clientTenantId || "unassigned_client",
       clientName,
@@ -3093,7 +4623,7 @@ async function createConfiguredApp() {
       return;
     }
     const rec = {
-      id: `hb_emp_${crypto.randomBytes(4).toString("hex")}`,
+      id: `hb_emp_${crypto2.randomBytes(4).toString("hex")}`,
       name,
       code,
       department,
@@ -3214,8 +4744,8 @@ async function createConfiguredApp() {
     const employeeCode = targetEmp?.code || sess.employeeCode || "SELF";
     const department = targetEmp?.department || "\u0639\u0645\u064A\u0644 / \u0645\u0633\u062A\u062E\u062F\u0645 \u0645\u0633\u062C\u0644";
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
-    const orderId = `HBE-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`;
-    const trxRef = `TRX-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+    const orderId = `HBE-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`;
+    const trxRef = `TRX-${crypto2.randomBytes(3).toString("hex").toUpperCase()}`;
     const approvalStatus = paymentMethod === "payroll_deduction" ? "pending_approval" : "confirmed_paid";
     const order = {
       orderId,
@@ -3556,7 +5086,7 @@ async function createConfiguredApp() {
       });
       return;
     }
-    const salt = crypto.randomBytes(16).toString("hex");
+    const salt = crypto2.randomBytes(16).toString("hex");
     acct.passwordSalt = salt;
     acct.passwordHash = hashOwnerPin(newPassword, salt);
     acct.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
@@ -3700,7 +5230,7 @@ async function createConfiguredApp() {
     const nextRole = body.assignedRole && ALL_CANONICAL_ROLES.includes(body.assignedRole) && body.assignedRole !== "super_admin" ? body.assignedRole : defaultRoleForKind;
     let tenantId = account.tenantId;
     if ((account.requestedKind === "client_company" || account.requestedKind === "central_kitchen") && !tenantId) {
-      tenantId = `tenant_${crypto.createHash("sha256").update(`${account.uid}:${account.businessName}`).digest("hex").slice(0, 12)}`;
+      tenantId = `tenant_${crypto2.createHash("sha256").update(`${account.uid}:${account.businessName}`).digest("hex").slice(0, 12)}`;
       const kitchenIds = account.requestedKind === "client_company" ? Array.isArray(body.contractedKitchenIds) && body.contractedKitchenIds.length > 0 ? body.contractedKitchenIds : ["tenant_kitchen_hanger"] : [];
       securityState.tenantsById[tenantId] = {
         tenantId,
@@ -3892,9 +5422,9 @@ async function createConfiguredApp() {
     }
     const allowedRolesForKind = tenant.kind === "central_kitchen" ? ["kitchen_manager", "kitchen_staff"] : ["client_manager", "client_employee"];
     const assignedRole = body.assignedRole && allowedRolesForKind.includes(body.assignedRole) ? body.assignedRole : allowedRolesForKind[1];
-    const rawInviteToken = crypto.randomBytes(16).toString("hex");
-    const inviteTokenHash = crypto.createHash("sha256").update(rawInviteToken).digest("hex");
-    const inviteId = `INV-${Date.now().toString(36)}-${crypto.randomBytes(3).toString("hex")}`;
+    const rawInviteToken = crypto2.randomBytes(16).toString("hex");
+    const inviteTokenHash = crypto2.createHash("sha256").update(rawInviteToken).digest("hex");
+    const inviteId = `INV-${Date.now().toString(36)}-${crypto2.randomBytes(3).toString("hex")}`;
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     const record = {
       inviteId,
@@ -4024,7 +5554,7 @@ async function createConfiguredApp() {
       return;
     }
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
-    const orderId = `TORD-${Date.now().toString(36)}-${crypto.randomBytes(2).toString("hex")}`;
+    const orderId = `TORD-${Date.now().toString(36)}-${crypto2.randomBytes(2).toString("hex")}`;
     const order = {
       orderId,
       clientTenantId: tenant.tenantId,
@@ -4139,8 +5669,8 @@ async function createConfiguredApp() {
         });
         return;
       }
-      const txId = `tx_sbx_${Date.now().toString(36)}_${crypto.randomBytes(3).toString("hex")}`;
-      const gatewayReference = `${provider.toUpperCase()}-SBX-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+      const txId = `tx_sbx_${Date.now().toString(36)}_${crypto2.randomBytes(3).toString("hex")}`;
+      const gatewayReference = `${provider.toUpperCase()}-SBX-${crypto2.randomBytes(4).toString("hex").toUpperCase()}`;
       const hmacSignature = computeSandboxHmac(
         `${txId}|${provider}|${orderId}|${amount}|${currency}`,
         SANDBOX_HMAC_KEY
@@ -4372,7 +5902,7 @@ async function createConfiguredApp() {
   function appendOwnerFinanceAudit(entry) {
     const rec = {
       ...entry,
-      logId: `OFA-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+      logId: `OFA-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
       createdAt: (/* @__PURE__ */ new Date()).toISOString()
     };
     securityState.ownerFinance.auditLogs.unshift(rec);
@@ -4385,7 +5915,7 @@ async function createConfiguredApp() {
   function syncBolRowFromMutation(row) {
     const newRow = {
       ...row,
-      rowId: `BOL-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+      rowId: `BOL-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
       updatedAt: (/* @__PURE__ */ new Date()).toISOString()
     };
     securityState.ownerFinance.bolRows.unshift(newRow);
@@ -4410,7 +5940,7 @@ async function createConfiguredApp() {
     const originLabel = String(params.originLabel || params.purpose || "\u0645\u062A\u062D\u0635\u0644\u0627\u062A \u0646\u0634\u0627\u0637 \u0628\u0627\u0633\u0637").trim().slice(0, 180);
     const urgency = params.urgency === "urgent" || params.urgency === "emergency" ? params.urgency : "normal";
     const entry = {
-      entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+      entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
       direction: "inflow",
       sourceOrBeneficiary: String(params.source || "\u0645\u0628\u064A\u0639\u0627\u062A \u0628\u0627\u0633\u0637").trim().slice(0, 160),
       purpose: String(params.purpose || "\u062A\u062D\u0635\u064A\u0644 \u0637\u0644\u0628").trim().slice(0, 280),
@@ -4439,7 +5969,7 @@ async function createConfiguredApp() {
         (securityState.ownerFinance.lockedTreasury.balanceEGP || 0) + lockedSlice
       );
       securityState.ownerFinance.lockedTreasury.transfers.unshift({
-        transferId: `LKT-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+        transferId: `LKT-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
         sourceEntryId: entry.entryId,
         sourceLabel: `${entry.sourceOrBeneficiary} \u2014 ${originLabel}`,
         netProfitBaseEGP: netEGP,
@@ -4641,7 +6171,7 @@ async function createConfiguredApp() {
     }
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     const report = {
-      reportId: `AMA-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+      reportId: `AMA-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
       generatedAt: nowIso,
       cycleDays: 45,
       totalEntriesReviewed: scopeEntries.length,
@@ -4662,7 +6192,7 @@ async function createConfiguredApp() {
       securityState.ownerFinance.aiManagerAuditReports = securityState.ownerFinance.aiManagerAuditReports.slice(0, 50);
     }
     securityState.ownerFinance.ownerAuditAlerts.unshift({
-      alertId: `OAL-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+      alertId: `OAL-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
       titleAr: autoTriggered ? "\u062A\u0642\u0631\u064A\u0631 \u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0630\u0643\u064A\u0629 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A (\u062F\u0648\u0631\u0629 45 \u064A\u0648\u0645\u0627\u064B)" : "\u062A\u0642\u0631\u064A\u0631 \u0641\u062D\u0635 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A \u0644\u062E\u0632\u064A\u0646\u0629 \u0627\u0644\u0645\u062F\u0631\u0627\u0621 \u0627\u0644\u0645\u0627\u0644\u064A\u064A\u0646",
       bodyAr: report.summaryAr,
       severity: flaggedCount > 0 ? "warning" : "info",
@@ -4763,7 +6293,7 @@ async function createConfiguredApp() {
     }
     const email = BOOTSTRAPPED_OWNER_EMAIL;
     const existing = securityState.accountsByEmail[email];
-    const salt = crypto.randomBytes(16).toString("hex");
+    const salt = crypto2.randomBytes(16).toString("hex");
     const passwordHash = hashOwnerPin(newPassword, salt);
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     const updatedAcct = {
@@ -4817,7 +6347,7 @@ async function createConfiguredApp() {
     const pickBlock = (len) => {
       let out = "";
       for (let i = 0; i < len; i += 1) {
-        out += alphabet[crypto.randomInt(0, alphabet.length)];
+        out += alphabet[crypto2.randomInt(0, alphabet.length)];
       }
       return out;
     };
@@ -4866,7 +6396,7 @@ async function createConfiguredApp() {
     const nowIso = new Date(nowMs).toISOString();
     const expiresAt = expiresDays ? new Date(nowMs + expiresDays * 24 * 60 * 60 * 1e3).toISOString() : null;
     const record = {
-      codeId: `AC-${nowMs.toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+      codeId: `AC-${nowMs.toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
       code,
       label,
       assignedRole,
@@ -5050,7 +6580,7 @@ async function createConfiguredApp() {
     }
     const canonicalRole = matched.assignedRole === "basit_admin" ? "platform_admin" : "customer";
     const existingAcct = securityState.accountsByEmail[memberEmail];
-    const uid = existingAcct?.uid || `act_${crypto.createHash("sha256").update(`${matched.codeId}:${useIndex}:${memberEmail}`).digest("hex").slice(0, 20)}`;
+    const uid = existingAcct?.uid || `act_${crypto2.createHash("sha256").update(`${matched.codeId}:${useIndex}:${memberEmail}`).digest("hex").slice(0, 20)}`;
     const memberAcct = {
       uid,
       email: memberEmail,
@@ -5080,7 +6610,7 @@ async function createConfiguredApp() {
     matched.lastRedeemedAt = nowIso;
     matched.updatedAt = nowIso;
     matched.redeemedByLabels = [`${effectiveName}${phoneInput ? ` (${phoneInput})` : ""}`, ...matched.redeemedByLabels].slice(0, 50);
-    const token = crypto.randomBytes(32).toString("base64url");
+    const token = crypto2.randomBytes(32).toString("base64url");
     const session = {
       sessionId: token,
       email: memberAcct.email,
@@ -5107,8 +6637,8 @@ async function createConfiguredApp() {
     if (matched.grantBasitCard) {
       const subjectKey = `auth:${memberAcct.uid.toLowerCase()}`;
       const existingCard = securityState.basetCards[subjectKey];
-      const cardNumber = existingCard?.cardNumber || `BASET-FAM-${crypto.randomInt(1e3, 9999)}-${crypto.randomInt(1e3, 9999)}`;
-      const cardId = existingCard?.cardId || `BC-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+      const cardNumber = existingCard?.cardNumber || `BASET-FAM-${crypto2.randomInt(1e3, 9999)}-${crypto2.randomInt(1e3, 9999)}`;
+      const cardId = existingCard?.cardId || `BC-${crypto2.randomBytes(4).toString("hex").toUpperCase()}`;
       issuedCard = {
         cardId,
         subjectKey,
@@ -5151,7 +6681,7 @@ async function createConfiguredApp() {
   });
   app.post("/api/owner-finance/webauthn/challenge", requireStrictAppOwnerSession, (req, res) => {
     const sess = req.authSession;
-    const challenge = crypto.randomBytes(32).toString("base64url");
+    const challenge = crypto2.randomBytes(32).toString("base64url");
     sess.webauthnChallenge = challenge;
     sessionStore.set(sess.sessionId, sess);
     res.json({
@@ -5452,7 +6982,7 @@ async function createConfiguredApp() {
       const allowedCats = /* @__PURE__ */ new Set(["salaries", "raw_materials", "marketing", "commissions", "logistics", "other"]);
       const expenseCategory = body.expenseCategory && allowedCats.has(body.expenseCategory) ? body.expenseCategory : "other";
       const entry = {
-        entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+        entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
         direction: "outflow",
         sourceOrBeneficiary,
         purpose,
@@ -5618,7 +7148,7 @@ async function createConfiguredApp() {
     }
     const invoiceNumber = `PUR-${Date.now().toString().slice(-6)}`;
     const invoice = {
-      invoiceId: `PINV-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+      invoiceId: `PINV-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
       invoiceNumber,
       supplierName,
       supplierScope,
@@ -5644,7 +7174,7 @@ async function createConfiguredApp() {
     if (paidEGP > 0) {
       securityState.ownerFinance.accounts[channel] = round2((securityState.ownerFinance.accounts[channel] || 0) - paidEGP);
       securityState.ownerFinance.entries.unshift({
-        entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+        entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
         direction: "outflow",
         sourceOrBeneficiary: supplierName,
         purpose: `\u0633\u062F\u0627\u062F \u0641\u0627\u062A\u0648\u0631\u0629 \u0645\u0634\u062A\u0631\u064A\u0627\u062A (${invoiceNumber}) \u2014 ${stockItem.nameAr}`,
@@ -5664,7 +7194,7 @@ async function createConfiguredApp() {
     }
     if (remainingEGP > 0) {
       securityState.ownerFinance.payables.unshift({
-        payableId: `PAY-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+        payableId: `PAY-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
         supplierName,
         purpose: `\u0645\u062A\u0628\u0642\u064A \u0641\u0627\u062A\u0648\u0631\u0629 \u0645\u0634\u062A\u0631\u064A\u0627\u062A ${invoiceNumber} (${stockItem.nameAr})`,
         supplierScope,
@@ -5738,7 +7268,7 @@ async function createConfiguredApp() {
     } else {
       securityState.ownerFinance.accounts[channel] = round2((securityState.ownerFinance.accounts[channel] || 0) + refundAmountEGP);
       securityState.ownerFinance.entries.unshift({
-        entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+        entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
         direction: "inflow",
         sourceOrBeneficiary: invoice.supplierName,
         purpose: `\u0627\u0633\u062A\u0631\u062F\u0627\u062F \u0646\u0642\u062F\u064A \u0644\u0645\u0631\u062A\u062C\u0639 \u0645\u0634\u062A\u0631\u064A\u0627\u062A (${invoice.invoiceNumber})`,
@@ -5757,7 +7287,7 @@ async function createConfiguredApp() {
       });
     }
     const retRecord = {
-      returnId: `PRET-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+      returnId: `PRET-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
       invoiceId: invoice.invoiceId,
       invoiceNumber: invoice.invoiceNumber,
       supplierName: invoice.supplierName,
@@ -5811,7 +7341,7 @@ async function createConfiguredApp() {
     const glAccountCode = partyType === "supplier" ? `2100-AP -> ${channel === "treasury" ? "1010-CASH" : "1020-BANK"}` : `${channel === "treasury" ? "1010-CASH" : "1020-BANK"} -> 1200-AR`;
     const refCode = `PMT-${Date.now().toString().slice(-6)}`;
     const payment = {
-      paymentId: `PAYREC-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+      paymentId: `PAYREC-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
       partyType,
       partyName,
       direction,
@@ -5827,7 +7357,7 @@ async function createConfiguredApp() {
     if (partyType === "supplier") {
       securityState.ownerFinance.accounts[channel] = round2((securityState.ownerFinance.accounts[channel] || 0) - amountEGP);
       securityState.ownerFinance.entries.unshift({
-        entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+        entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
         direction: "outflow",
         sourceOrBeneficiary: partyName,
         purpose: payment.notes || `\u0633\u062F\u0627\u062F \u062F\u0641\u0639\u0629 \u0645\u0648\u0631\u062F (${refCode})`,
@@ -6145,7 +7675,7 @@ async function createConfiguredApp() {
       return;
     }
     const existingSlot = activeManagers.find((m) => m.slotNumber === slotNumber);
-    const salt = crypto.randomBytes(16).toString("hex");
+    const salt = crypto2.randomBytes(16).toString("hex");
     const hash = hashOwnerPin(password, salt);
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     if (existingSlot) {
@@ -6307,7 +7837,7 @@ ${JSON.stringify(sampleEntries)}`
     }
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     const rec = {
-      receivableId: `RCV-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+      receivableId: `RCV-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
       clientName,
       purpose,
       totalAmountEGP,
@@ -6380,7 +7910,7 @@ ${JSON.stringify(sampleEntries)}`
     }
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     const payRec = {
-      payableId: `PAY-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+      payableId: `PAY-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
       supplierName,
       purpose,
       supplierScope: body.supplierScope === "internal_platform" ? "internal_platform" : "external_supplier",
@@ -6424,7 +7954,7 @@ ${JSON.stringify(sampleEntries)}`
     rec.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     securityState.ownerFinance.entries.unshift({
-      entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+      entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
       direction: "outflow",
       sourceOrBeneficiary: rec.supplierName,
       purpose: `\u0633\u062F\u0627\u062F \u062F\u0641\u0639\u0629 \u0645\u0648\u0631\u062F: ${rec.purpose}`,
@@ -6465,116 +7995,6 @@ ${JSON.stringify(sampleEntries)}`
     });
     res.json({ ok: true });
   });
-  app.post("/api/owner-finance/ai-investor", requireVerifiedOwner2FA, async (req, res) => {
-    const sess = req.authSession;
-    const apiKey = process.env.GEMINI_API_KEY?.trim();
-    if (!apiKey) {
-      res.status(503).json({
-        ok: false,
-        code: "GEMINI_KEY_MISSING",
-        messageAr: "\u062E\u062F\u0645\u0629 \u0627\u0644\u0645\u0633\u062A\u062B\u0645\u0631 \u0627\u0644\u0630\u0643\u064A \u063A\u064A\u0631 \u0645\u062A\u0627\u062D\u0629 \u0644\u0623\u0646 \u0645\u0641\u062A\u0627\u062D GEMINI_API_KEY \u063A\u064A\u0631 \u0645\u0636\u0628\u0648\u0637 \u0639\u0644\u0649 \u0627\u0644\u062E\u0627\u062F\u0645.",
-        messageEn: "GEMINI_API_KEY is not configured on the server."
-      });
-      return;
-    }
-    const summary = buildOwnerFinanceSummaryPayload(sess);
-    const safeReserveEGP = round2(Math.max(summary.totals.totalPayablesOpen * 1.15, 0));
-    const investableSurplusEGP = round2(Math.max(0, summary.accounts.totalNetBalance - safeReserveEGP));
-    const lockedTreasuryBalanceEGP = round2(securityState.ownerFinance.lockedTreasury.balanceEGP || 0);
-    try {
-      const genaiPkg = ["@google", "genai"].join("/");
-      const { GoogleGenAI } = await import(genaiPkg);
-      const ai = new GoogleGenAI({
-        apiKey,
-        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
-      });
-      const prompt = [
-        '\u0623\u0646\u062A \u0627\u0644\u0645\u0633\u062A\u062B\u0645\u0631 \u0627\u0644\u0630\u0643\u064A \u0627\u0644\u0627\u0633\u062A\u0631\u0627\u062A\u064A\u062C\u064A \u0648\u0627\u0644\u0645\u0633\u062A\u0634\u0627\u0631 \u0627\u0644\u0645\u0627\u0644\u064A \u0627\u0644\u062D\u0635\u0631\u064A \u0644\u0645\u0627\u0644\u0643 \u0645\u0646\u0635\u0629 "\u0628\u0627\u0633\u0637 | BASIT" \u0644\u0644\u062A\u0645\u0648\u064A\u0646 \u0648\u0627\u0644\u062E\u062F\u0645\u0627\u062A \u0627\u0644\u0644\u0648\u062C\u0633\u062A\u064A\u0629 \u0641\u064A \u0645\u0635\u0631.',
-        "\u0642\u0645 \u0628\u062A\u062D\u0644\u064A\u0644 \u0627\u0644\u062A\u062F\u0641\u0642\u0627\u062A \u0627\u0644\u0646\u0642\u062F\u064A\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629 \u0628\u062F\u0642\u0629 \u0648\u0627\u0642\u062A\u0631\u062D \u0641\u0631\u0635 \u0627\u0633\u062A\u062B\u0645\u0627\u0631\u064A\u0629 \u062F\u0627\u062E\u0644\u064A\u0629 (\u062F\u0627\u062E\u0644 \u0645\u0637\u0627\u0628\u062E \u0648\u062A\u0648\u0633\u0639\u0627\u062A \u0628\u0627\u0633\u0637) \u0648\u062E\u0627\u0631\u062C\u064A\u0629 (\u0623\u0630\u0648\u0646 \u062E\u0632\u0627\u0646\u0629\u060C \u0635\u0646\u0627\u062F\u064A\u0642 \u0646\u0642\u062F\u064A\u0629\u060C \u0625\u0644\u062E) \u062A\u0646\u0627\u0633\u0628 \u0627\u0644\u0641\u0627\u0626\u0636 \u0627\u0644\u0645\u062A\u0627\u062D\u060C \u0645\u0639 \u0627\u0644\u0627\u0644\u062A\u0632\u0627\u0645 \u0628\u0625\u0631\u062C\u0627\u0639 JSON \u0641\u0642\u0637 \u0628\u0647\u0630\u0627 \u0627\u0644\u0647\u064A\u0643\u0644 \u0627\u0644\u062F\u0642\u064A\u0642:",
-        "{",
-        '  "summaryAr": "\u0645\u0644\u062E\u0635 \u062A\u0646\u0641\u064A\u0630\u064A \u0648\u0627\u0636\u062D \u0644\u0644\u0648\u0636\u0639 \u0627\u0644\u0646\u0642\u062F\u064A \u0627\u0644\u062D\u0627\u0644\u064A \u0648\u0627\u0644\u0633\u064A\u0648\u0644\u0629 \u0627\u0644\u062D\u0631\u0629",',
-        '  "riskPostureAr": "\u0645\u0646\u062E\u0641\u0636 \u0627\u0644\u0645\u062E\u0627\u0637\u0631 / \u0645\u062A\u0648\u0627\u0632\u0646 / \u062A\u062D\u0648\u0637\u064A",',
-        '  "investableSurplusEGP": number,',
-        '  "lockedTreasuryAdviceAr": "\u062A\u0648\u0635\u064A\u0629 \u062D\u0648\u0644 \u062A\u0648\u0638\u064A\u0641 \u0631\u0635\u064A\u062F \u0627\u0644\u062E\u0632\u064A\u0646\u0629 \u0627\u0644\u0645\u0642\u0641\u0648\u0644\u0629 (10%)",',
-        '  "internalOpportunities": [',
-        '    { "titleAr": "\u0641\u0631\u0635\u0629 \u062F\u0627\u062E\u0644\u064A\u0629", "allocationEGP": number, "expectedYieldAr": "\u0627\u0644\u0639\u0627\u0626\u062F \u0627\u0644\u0645\u062A\u0648\u0642\u0639", "horizonAr": "\u0627\u0644\u0645\u062F\u0629", "safetyLevelAr": "\u0627\u0644\u0623\u0645\u0627\u0646", "rationaleAr": "\u0627\u0644\u0633\u0628\u0628" }',
-        "  ],",
-        '  "externalOpportunities": [',
-        '    { "titleAr": "\u0641\u0631\u0635\u0629 \u062E\u0627\u0631\u062C\u064A\u0629", "allocationEGP": number, "expectedYieldAr": "\u0627\u0644\u0639\u0627\u0626\u062F \u0627\u0644\u0645\u062A\u0648\u0642\u0639", "horizonAr": "\u0627\u0644\u0645\u062F\u0629", "safetyLevelAr": "\u0627\u0644\u0623\u0645\u0627\u0646", "rationaleAr": "\u0627\u0644\u0633\u0628\u0628" }',
-        "  ],",
-        '  "opportunities": [',
-        "    {",
-        '      "titleAr": "\u0627\u0633\u0645 \u0627\u0644\u0641\u0631\u0635\u0629 \u0627\u0644\u0627\u0633\u062A\u062B\u0645\u0627\u0631\u064A\u0629",',
-        '      "allocationEGP": number,',
-        '      "expectedYieldAr": "\u0627\u0644\u0639\u0627\u0626\u062F \u0627\u0644\u0645\u062A\u0648\u0642\u0639",',
-        '      "horizonAr": "\u0627\u0644\u0645\u062F\u0629 \u0627\u0644\u0632\u0645\u0646\u064A\u0629",',
-        '      "safetyLevelAr": "\u062F\u0631\u062C\u0629 \u0627\u0644\u0623\u0645\u0627\u0646",',
-        '      "rationaleAr": "\u0644\u0645\u0627\u0630\u0627 \u062A\u0646\u0627\u0633\u0628 \u0648\u0636\u0639 \u0627\u0644\u062A\u062F\u0641\u0642 \u0627\u0644\u0646\u0642\u062F\u064A \u0627\u0644\u062D\u0627\u0644\u064A \u0644\u0634\u0631\u0643\u0629 \u0628\u0627\u0633\u0637"',
-        "    }",
-        "  ],",
-        '  "cashflowWarnings": ["\u062A\u0646\u0628\u064A\u0647 1 \u0623\u0648 \u062E\u0637\u0648\u0629 \u062A\u062D\u0633\u064A\u0646 \u0627\u0644\u062A\u062F\u0641\u0642 \u0627\u0644\u0646\u0642\u062F\u064A"]',
-        "}",
-        "",
-        "\u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u0627\u0644\u064A\u0629 \u0627\u0644\u062D\u064A\u0629 \u0627\u0644\u062D\u0627\u0644\u064A\u0629 (EGP):",
-        JSON.stringify({
-          accounts: summary.accounts,
-          totals: summary.totals,
-          lockedTreasuryBalanceEGP,
-          estimatedSafeReserveEGP: safeReserveEGP,
-          estimatedInvestableSurplusEGP: investableSurplusEGP,
-          expenseAnalytics: summary.expenseAnalytics,
-          inventoryItemsCount: summary.inventoryItems.length
-        })
-      ].join("\n");
-      const response = await ai.models.generateContent({
-        model: "gemini-4-hydrogen",
-        contents: prompt,
-        config: {
-          responseMimeType: "application/json"
-        }
-      });
-      const rawText = (response.text || "").trim();
-      if (!rawText) {
-        res.status(502).json({
-          ok: false,
-          messageAr: "\u0644\u0645 \u064A\u0631\u062C\u0639 \u0646\u0645\u0648\u0630\u062C \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A \u062A\u062D\u0644\u064A\u0644\u0627\u064B \u0646\u0635\u064A\u0627\u064B. \u062D\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649."
-        });
-        return;
-      }
-      let parsed;
-      try {
-        parsed = JSON.parse(rawText);
-      } catch {
-        res.status(502).json({
-          ok: false,
-          messageAr: "\u062A\u0639\u0630\u0631 \u0642\u0631\u0627\u0621\u0629 \u0635\u064A\u063A\u0629 \u0627\u0644\u062A\u062D\u0644\u064A\u0644 \u0627\u0644\u0639\u0627\u0626\u062F\u0629 \u0645\u0646 \u0627\u0644\u0645\u0633\u062A\u062B\u0645\u0631 \u0627\u0644\u0630\u0643\u064A."
-        });
-        return;
-      }
-      appendOwnerFinanceAudit({
-        actorEmail: sess.email,
-        actionAr: "\u062A\u0634\u063A\u064A\u0644 \u062A\u062D\u0644\u064A\u0644 \u0627\u0644\u0645\u0633\u062A\u062B\u0645\u0631 \u0627\u0644\u0630\u0643\u064A AI \u0644\u0644\u062A\u062F\u0641\u0642 \u0627\u0644\u0646\u0642\u062F\u064A \u0648\u0641\u0631\u0635 \u0627\u0644\u0627\u0633\u062A\u062B\u0645\u0627\u0631 \u0627\u0644\u062F\u0627\u062E\u0644\u064A\u0629 \u0648\u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629",
-        category: "ai_investor",
-        amountEGP: investableSurplusEGP,
-        details: `Net Balance: ${summary.accounts.totalNetBalance} EGP \xB7 Surplus: ${investableSurplusEGP} EGP`
-      });
-      res.json({
-        ok: true,
-        analysis: parsed,
-        snapshotTotals: summary.totals,
-        generatedAt: (/* @__PURE__ */ new Date()).toISOString()
-      });
-    } catch (err) {
-      const status = typeof err === "object" && err !== null && "status" in err && typeof err.status === "number" ? err.status : 500;
-      const errMsg = err instanceof Error ? err.message : "Smart Investor Gemini call failed";
-      console.error("[api/owner-finance/ai-investor] error:", status, errMsg);
-      res.status(status >= 400 && status < 600 ? status : 500).json({
-        ok: false,
-        error: errMsg,
-        messageAr: `\u062A\u0639\u0630\u0631 \u0625\u062A\u0645\u0627\u0645 \u062A\u062D\u0644\u064A\u0644 \u0627\u0644\u0645\u0633\u062A\u062B\u0645\u0631 \u0627\u0644\u0630\u0643\u064A: ${errMsg}`
-      });
-    }
-  });
   app.post("/api/finance-manager/login", (req, res) => {
     const body = req.body || {};
     const username = String(body.username || "").trim().toLowerCase().replace(/^@/, "");
@@ -6614,7 +8034,7 @@ ${JSON.stringify(sampleEntries)}`
     passwordLoginFailStore.delete(rateKey);
     acct.lastLoginAt = new Date(nowMs).toISOString();
     saveSecurityState(securityState);
-    const token = crypto.randomBytes(32).toString("base64url");
+    const token = crypto2.randomBytes(32).toString("base64url");
     const fmSess = {
       sessionId: token,
       managerId: acct.managerId,
@@ -6670,7 +8090,7 @@ ${JSON.stringify(sampleEntries)}`
       res.status(400).json({ ok: false, messageAr: "\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062C\u062F\u064A\u062F\u0629 \u064A\u062C\u0628 \u0623\u0646 \u062A\u0643\u0648\u0646 8 \u0623\u062D\u0631\u0641/\u0623\u0631\u0642\u0627\u0645 \u0642\u0648\u064A\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644." });
       return;
     }
-    const nextSalt = crypto.randomBytes(16).toString("hex");
+    const nextSalt = crypto2.randomBytes(16).toString("hex");
     acct.passwordSalt = nextSalt;
     acct.passwordHash = hashOwnerPin(newPassword, nextSalt);
     acct.mustChangePassword = false;
@@ -6741,7 +8161,7 @@ ${JSON.stringify(sampleEntries)}`
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     const entryDate = /^\d{4}-\d{2}-\d{2}$/.test(String(body.entryDate || "")) ? String(body.entryDate) : nowIso.slice(0, 10);
     const entry = {
-      entryId: `MSE-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+      entryId: `MSE-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
       managerId: sess.managerId,
       managerUsername: sess.username,
       managerName: sess.fullName,
@@ -6907,7 +8327,7 @@ ${JSON.stringify(sampleEntries)}`
   });
   const BASET_CARD_COOKIE_NAME = "baset_card_token";
   function signBasetCardSid(sid) {
-    const mac = crypto.createHmac("sha256", SERVER_SECRET).update(`baset-card:${sid}`).digest("hex");
+    const mac = crypto2.createHmac("sha256", SERVER_SECRET).update(`baset-card:${sid}`).digest("hex");
     return `${sid}.${mac}`;
   }
   function verifyBasetCardToken(rawToken) {
@@ -6919,7 +8339,7 @@ ${JSON.stringify(sampleEntries)}`
     if (!/^[a-zA-Z0-9_-]{8,64}$/.test(sid) || !/^[a-f0-9]{64}$/.test(sig)) {
       return null;
     }
-    const expected = crypto.createHmac("sha256", SERVER_SECRET).update(`baset-card:${sid}`).digest("hex");
+    const expected = crypto2.createHmac("sha256", SERVER_SECRET).update(`baset-card:${sid}`).digest("hex");
     return timingSafeHexEquals(sig, expected) ? sid : null;
   }
   function setBasetCardCookie(req, res, signedToken) {
@@ -7020,7 +8440,7 @@ ${JSON.stringify(sampleEntries)}`
     let subjectKey = resolved.subjectKey;
     let issuedToken = null;
     if (!subjectKey) {
-      const sid = crypto.randomBytes(16).toString("base64url");
+      const sid = crypto2.randomBytes(16).toString("base64url");
       subjectKey = `member:${sid}`;
       issuedToken = signBasetCardSid(sid);
       setBasetCardCookie(req, res, issuedToken);
@@ -7067,10 +8487,10 @@ ${JSON.stringify(sampleEntries)}`
       }
       matchedActivationCode = found;
     }
-    const cardSerialBlockA = crypto.randomInt(1e3, 9999);
-    const cardSerialBlockB = crypto.randomInt(1e3, 9999);
+    const cardSerialBlockA = crypto2.randomInt(1e3, 9999);
+    const cardSerialBlockB = crypto2.randomInt(1e3, 9999);
     const cardNumber = existing?.cardNumber || `BASET-FAM-${cardSerialBlockA}-${cardSerialBlockB}`;
-    const cardId = existing?.cardId || `BC-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+    const cardId = existing?.cardId || `BC-${crypto2.randomBytes(4).toString("hex").toUpperCase()}`;
     const qrPayload = `BASET:FAM:${cardNumber}:10PCT:VERIFIED`;
     if (matchedActivationCode && submittedCode && matchedActivationCode.code !== (session?.employeeCode || "").toUpperCase()) {
       matchedActivationCode.usedCount += 1;
@@ -7134,7 +8554,7 @@ ${JSON.stringify(sampleEntries)}`
       return;
     }
     const redemption = {
-      redemptionId: `RED-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+      redemptionId: `RED-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
       subjectKey,
       cardNumber: card.cardNumber,
       destination,
@@ -7206,7 +8626,7 @@ ${JSON.stringify(sampleEntries)}`
     const country = rawCountry === "QA" || rawCountry === "OM" || rawCountry === "GB" ? rawCountry : "EG";
     const providedId = String(body.id || "").trim().toUpperCase();
     const isEmergencyReq = providedId.startsWith("EMG-") || String(body.serviceCategory || "").includes("\u0637\u0648\u0627\u0631\u0626") || String(body.notes || "").includes("\u0637\u0648\u0627\u0631\u0626");
-    const safeId = /^(QT|TST|KTC|EMG)-2026-[A-Z0-9]{4,8}$/.test(providedId) && !securityState.clientRequests.some((r) => r.id === providedId) ? providedId : `${reqType === "join_kitchen" ? "KTC" : isEmergencyReq ? "EMG" : "QT"}-2026-${crypto.randomInt(1e3, 9999)}`;
+    const safeId = /^(QT|TST|KTC|EMG)-2026-[A-Z0-9]{4,8}$/.test(providedId) && !securityState.clientRequests.some((r) => r.id === providedId) ? providedId : `${reqType === "join_kitchen" ? "KTC" : isEmergencyReq ? "EMG" : "QT"}-2026-${crypto2.randomInt(1e3, 9999)}`;
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     const record = {
       id: safeId,
@@ -7709,7 +9129,7 @@ ${JSON.stringify(sampleEntries)}`
     }
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     const claim = {
-      claimId: `CLM-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`,
+      claimId: `CLM-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
       tenantId: tenant.tenantId,
       tenantName: tenant.name,
       offerId,
@@ -7743,16 +9163,21 @@ ${JSON.stringify(sampleEntries)}`
       messageAr: `\u062A\u0645 \u062A\u0633\u062C\u064A\u0644 \u0637\u0644\u0628 \u0627\u0644\u0639\u0631\u0636 (${claim.offerTitle}) \u0628\u0646\u062C\u0627\u062D \u0644\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0648\u0627\u0644\u062A\u0641\u0639\u064A\u0644.`
     });
   });
+  mountBasitZeroRoutes(app, {
+    baseDir: __dirname,
+    resolveSessionOrFirebaseBearer,
+    resolveEffectiveCallerAccount
+  });
   return app;
 }
 async function startServer() {
   const app = await createConfiguredApp();
   const port = Number(process.env.PORT || 3e3);
-  const distDir = path.resolve(__dirname, "dist");
-  const distIndexPath = path.join(distDir, "index.html");
+  const distDir = path2.resolve(__dirname, "dist");
+  const distIndexPath = path2.join(distDir, "index.html");
   let mountedViteDev = false;
-  let hasBuiltDist = fs.existsSync(distIndexPath);
-  const isBundledServer = path.basename(__filename) === "server.js";
+  let hasBuiltDist = fs2.existsSync(distIndexPath);
+  const isBundledServer = path2.basename(__filename) === "server.js";
   const isProd = process.env.NODE_ENV === "production" || isBundledServer;
   app.get(["/_ah/health", "/healthz"], (_req, res) => {
     res.status(200).json({ ok: true, status: "healthy", port });
@@ -7763,7 +9188,7 @@ async function startServer() {
     res.json({
       id: "/",
       name: "BASIT | \u0628\u0627\u0633\u0637 \u2014 \u0645\u0646\u0638\u0648\u0645\u0629 \u0627\u0644\u0625\u0639\u0627\u0634\u0629 \u0648\u0627\u0644\u0645\u0632\u0627\u064A\u0627 \u0644\u0644\u0634\u0631\u0643\u0629 \u0627\u0644\u0648\u0637\u0646\u064A\u0629 \u0627\u0644\u0644\u0648\u062C\u0633\u062A\u064A\u0629",
-      short_name: "BASIT | \u0628\u0627\u0633\u0637",
+      short_name: "BASIT \u0628\u0627\u0633\u0637",
       description: "\u0627\u0644\u0630\u0631\u0627\u0639 \u0627\u0644\u0631\u0642\u0645\u064A \u0644\u0644\u0634\u0631\u0643\u0629 \u0627\u0644\u0648\u0637\u0646\u064A\u0629 \u0627\u0644\u0644\u0648\u062C\u0633\u062A\u064A\u0629 \u0644\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0625\u0639\u0627\u0634\u0629 \u0648\u0627\u0644\u062A\u063A\u0630\u064A\u0629 \u0644\u0644\u0645\u0635\u0627\u0646\u0639 \u0648\u0627\u0644\u0634\u0631\u0643\u0627\u062A \u0648\u0627\u0644\u062A\u0631\u0641\u064A\u0647 \u0648\u0627\u0644\u0645\u0632\u0627\u064A\u0627 \u0648\u0627\u0644\u062E\u062F\u0645\u0627\u062A \u0627\u0644\u0645\u062C\u062A\u0645\u0639\u064A\u0629",
       lang: "ar",
       dir: "rtl",
@@ -7773,8 +9198,8 @@ async function startServer() {
       display_override: ["standalone", "minimal-ui"],
       orientation: "portrait",
       prefer_related_applications: false,
-      theme_color: "#240046",
-      background_color: "#FFFDF7",
+      theme_color: "#E91E79",
+      background_color: "#FFFFFF",
       icons: [
         {
           src: "/pwa-192x192.png",
@@ -7891,8 +9316,8 @@ export class ErrorOverlay extends BaseHTMLElement {
       });
       app.get(["/habe", "/habe/*"], async (req, res, next) => {
         try {
-          const htmlPath = path.resolve(__dirname, "habe.html");
-          const rawHtml = await fs.promises.readFile(htmlPath, "utf-8");
+          const htmlPath = path2.resolve(__dirname, "habe.html");
+          const rawHtml = await fs2.promises.readFile(htmlPath, "utf-8");
           const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
           res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(transformed);
         } catch (err) {
@@ -7912,7 +9337,7 @@ export class ErrorOverlay extends BaseHTMLElement {
     try {
       const { build: viteBuild } = await import("vite");
       await viteBuild();
-      hasBuiltDist = fs.existsSync(distIndexPath);
+      hasBuiltDist = fs2.existsSync(distIndexPath);
     } catch (buildErr) {
       console.warn(
         "Auto Vite build failed while dist/ was missing:",
@@ -7924,8 +9349,8 @@ export class ErrorOverlay extends BaseHTMLElement {
     if (hasBuiltDist) {
       app.use(express.static(distDir));
       app.get(["/habe", "/habe/*"], (_req, res) => {
-        const habePath = path.join(distDir, "habe.html");
-        if (fs.existsSync(habePath)) {
+        const habePath = path2.join(distDir, "habe.html");
+        if (fs2.existsSync(habePath)) {
           res.sendFile(habePath);
           return;
         }
@@ -7962,12 +9387,12 @@ export class ErrorOverlay extends BaseHTMLElement {
     process.exit(1);
   });
 }
-var isEntrypoint = path.basename(__filename) === "server.js";
+var isEntrypoint = path2.basename(__filename) === "server.js";
 if (!isEntrypoint && process.argv[1]) {
   try {
-    isEntrypoint = fs.realpathSync(process.argv[1]) === fs.realpathSync(__filename);
+    isEntrypoint = fs2.realpathSync(process.argv[1]) === fs2.realpathSync(__filename);
   } catch {
-    isEntrypoint = path.resolve(process.argv[1]) === path.resolve(__filename);
+    isEntrypoint = path2.resolve(process.argv[1]) === path2.resolve(__filename);
   }
 }
 if (isEntrypoint) {

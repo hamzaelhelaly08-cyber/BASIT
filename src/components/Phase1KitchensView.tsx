@@ -373,52 +373,14 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
     );
   }
 
-  // Overview of the 5 Central Kitchens
+  // Overview of the 5 Central Kitchens (Visual Cards Only — No Text Clutter)
   return (
-    <div className="space-y-5 pb-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={onBackHome}
-          className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full basit-glass-pill hover:border-[#FF4D8D] text-xs font-extrabold text-slate-800 dark:text-white cursor-pointer"
-        >
-          <BackIcon className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D]" strokeWidth={1.85} />
-          <span>{t.nav.home}</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onRequestQuoteForKitchen('')}
-          className="min-h-[44px] px-5 py-2 rounded-full basit-glass-btn-primary text-xs font-extrabold flex items-center gap-2 cursor-pointer"
-        >
-          <FileText className="w-4 h-4 text-white" strokeWidth={1.85} />
-          <span>{t.heroPrimaryCta}</span>
-        </button>
-      </div>
-
-      <div className="space-y-2">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-          {t.kitchensHeading}
-        </h2>
-        <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
-          {t.kitchensSubheading} · {t.illustrativePhotoNote}
-        </p>
-        <div className="p-3.5 rounded-2xl bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/15 dark:border-[#C084FC]/20 text-[11px] font-bold text-[#1E1633] dark:text-[#EDE9FE] flex items-center gap-2 shadow-xs">
-          <ShieldCheck className="w-4 h-4 text-[#E91E79] dark:text-[#FF4D8D] shrink-0" strokeWidth={1.85} />
-          <span>
-            {isRtl
-              ? 'تشمل المطابخ المركزية الخمسة المعتمدة: مطبخ العين (بدر)، أنجر ستيشن (مدينة نصر)، بيت العيلة، مطبخ زادي (الشيخ زايد)، ومطبخ كيترينج مصر (العاشر من رمضان).'
-              : 'Approved 5 central kitchens: Al Ain (Badr), Hanger Station (Nasr City), Bait Al-Eila, Zadi (Sheikh Zayed), and Catering Egypt (10th of Ramadan).'}
-          </span>
-        </div>
-      </div>
-
-      {/* Central Kitchens Cards with Crisp 16:9 Photography */}
-      <div className="grid grid-cols-1 gap-4">
+    <div className="space-y-3.5 pb-3">
+      <div className="grid grid-cols-1 gap-3.5">
         {THREE_CENTRAL_KITCHENS.map((kitchen) => (
           <div
             key={kitchen.id}
-            className="group rounded-[24px] bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/12 dark:border-[#C084FC]/20 shadow-xs overflow-hidden flex flex-col"
+            className="group rounded-[22px] bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/15 dark:border-[#C084FC]/20 shadow-xs overflow-hidden flex flex-col"
           >
             <div className="relative aspect-[16/9] w-full bg-[#F5F3FF] dark:bg-[#241B38] overflow-hidden">
               <img
@@ -426,8 +388,9 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                 alt={isRtl ? kitchen.nameAr : kitchen.nameEn}
                 loading="lazy"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
               {kitchen.id === 'bait_al_eila' ? (
                 <div className="absolute top-3 end-3 rounded-xl bg-white p-1 shadow-md">
                   <BaitAlEilaBrandLogo className="w-10 h-10" />
@@ -442,36 +405,36 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                   />
                 </div>
               ) : null}
-            </div>
 
-            <div className="p-4 space-y-3">
-              <div className="space-y-1">
-                <div className="text-[10px] font-mono text-[#FF4D8D] dark:text-[#FF4D8D] font-extrabold tracking-wider">
-                  {kitchen.codeNameEn}
-                </div>
-                <h3 className="text-base font-black text-[#1E1633] dark:text-white leading-snug">
-                  {isRtl ? kitchen.nameAr : kitchen.nameEn}
-                </h3>
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[#5E5570] dark:text-[#C4B5FD]">
-                  <MapPin className="w-3.5 h-3.5 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0" strokeWidth={1.85} />
-                  <span className="truncate">{isRtl ? kitchen.locationAr : kitchen.locationEn}</span>
+              <div className="absolute bottom-2.5 inset-x-3 flex items-end justify-between gap-2 text-white">
+                <div className="min-w-0">
+                  <h3 className="text-base font-black text-white leading-snug truncate">
+                    {isRtl ? kitchen.nameAr : kitchen.nameEn}
+                  </h3>
+                  <div className="flex items-center gap-1 text-[11px] font-bold text-[#FFB3CE]">
+                    <MapPin className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
+                    <span className="truncate">{isRtl ? kitchen.locationAr : kitchen.locationEn}</span>
+                  </div>
                 </div>
               </div>
+            </div>
 
-              <p className="text-xs font-medium text-[#5E5570] dark:text-[#C4B5FD] leading-relaxed">
-                {isRtl ? kitchen.coverageAr : kitchen.coverageEn}
-              </p>
-
+            <div className="p-3">
               <button
                 type="button"
                 onClick={() => onSelectKitchen(kitchen.id)}
-                className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#E63975] hover:bg-[#1F1F24] text-white text-xs font-black transition-colors cursor-pointer"
+                className="w-full min-h-[44px] py-2 px-4 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black flex items-center justify-center gap-2 transition-opacity hover:opacity-95 cursor-pointer shadow-xs"
               >
-                {kitchen.id === 'bait_al_eila'
-                  ? isRtl
-                    ? 'عرض منيو بيت العيلة (15 صنفاً)'
-                    : 'Open Bait Al-Eila Menu (15)'
-                  : t.openKitchenPage}
+                <ChefHat className="w-4 h-4 text-white shrink-0" />
+                <span>
+                  {kitchen.id === 'bait_al_eila'
+                    ? isRtl
+                      ? 'منيو بيت العيلة (15)'
+                      : 'Bait Al-Eila Menu (15)'
+                    : isRtl
+                      ? 'دخول المطبخ'
+                      : 'Open Kitchen'}
+                </span>
               </button>
             </div>
           </div>

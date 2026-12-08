@@ -245,7 +245,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
                 {isRtl ? 'الوجه الأمامي' : 'Front'}
               </div>
               <div className="text-white/90 text-[10.5px]">
-                {isRtl ? 'خصم 10% · نقاط · مصايف ورحلات' : '10% Off · Points · Travel'}
+                {isRtl ? 'هدايا · كاش باك · QR التفعيل' : 'Gifts · Cashback · Scan QR'}
               </div>
             </div>
             <div className="rounded-xl bg-white/15 border border-white/20 px-3 py-2">
@@ -253,7 +253,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
                 {isRtl ? 'الوجه الخلفي' : 'Back'}
               </div>
               <div className="text-white/90 text-[10.5px]">
-                {isRtl ? 'امسح QR لتفعيل مزاياك' : 'Scan QR to activate perks'}
+                {isRtl ? 'رقم العضوية السري · الشروط والأحكام' : 'Member PIN · Terms & Conditions'}
               </div>
             </div>
           </div>
