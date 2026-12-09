@@ -137,7 +137,9 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
             <img
               src={BASIT_OFFICIAL_LOGO_PNG}
               alt="BASIT | باسط — الشعار الرسمي"
-              className="w-full h-full object-cover"
+              loading="eager"
+              decoding="async"
+              className="w-full h-full object-contain"
             />
           </div>
         </div>
@@ -169,6 +171,8 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
           <img
             src={sevenStarBuffetImg}
             alt={isRtl ? 'بوفيه مفتوح ومؤتمرات 7 نجوم — باسط' : '7-Star Open Buffet & Conferences'}
+            loading="eager"
+            decoding="async"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
           {/* Translucent Brand Pink Glow Overlay letting the 7-star buffet shine through */}
@@ -235,6 +239,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                         <img
                           src={GNH_LOGO_SRC}
                           alt={isRtl ? tile.titleAr : tile.titleEn}
+                          decoding="async"
                           className="w-full h-full object-contain"
                         />
                       </div>
@@ -307,7 +312,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
             />
             <div className="min-w-0 flex-1">
               <div className="text-[11px] font-bold text-[#1F1F24] dark:text-white leading-tight line-clamp-1">
-                {isRtl ? 'بسطناها على عيلتك (-10%)' : 'Family Fun — 10% Off'}
+                {isRtl ? 'بسطناها على عيلتك' : 'Family Fun & Benefits'}
               </div>
             </div>
           </button>

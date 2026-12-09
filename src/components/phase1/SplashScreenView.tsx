@@ -70,7 +70,7 @@ export const SplashScreenView: React.FC<SplashScreenViewProps> = ({
             <img
               src={BASIT_OFFICIAL_LOGO_PNG}
               alt="BASIT | باسط — الشعار الرسمي"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
             />
           </div>
 

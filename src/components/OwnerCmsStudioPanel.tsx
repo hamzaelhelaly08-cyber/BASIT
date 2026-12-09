@@ -776,7 +776,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
             <div className="space-y-3 pt-4 border-t border-[#E2E8F0] dark:border-[#FF4D8D]/25">
               <h3 className="text-sm sm:text-base font-black text-[#1F1F24] dark:text-white flex items-center gap-2">
                 <Ticket className="w-4 h-4 text-[#FF4D8D]" />
-                <span>طلبات كوبون خصم 10% للعاملين بالقطاعات المتعاقدة ({allBenefitBookings.length})</span>
+                <span>طلبات كوبون المزايا للعاملين بالقطاعات المتعاقدة ({allBenefitBookings.length})</span>
               </h3>
 
               {allBenefitBookings.length === 0 ? (
@@ -833,7 +833,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                             onClick={() => handleBookingReview(bk, 'approved')}
                             className="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black cursor-pointer"
                           >
-                            اعتماد خصم 10%
+                            اعتماد الميزة
                           </button>
                           <button
                             type="button"

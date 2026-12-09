@@ -45,7 +45,7 @@ export const BasitBrandMark: React.FC<BasitBrandMarkProps> = ({
           src={customLogoDataUrl || BASIT_OFFICIAL_LOGO_PNG}
           alt="BASIT | باسط — الشعار الرسمي"
           referrerPolicy="no-referrer"
-          className="relative z-0 w-full h-full object-cover rounded-[inherit]"
+          className="relative z-0 w-full h-full object-contain rounded-[inherit]"
         />
       </div>
       {showBadgeWordmark && (

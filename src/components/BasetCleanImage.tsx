@@ -36,7 +36,7 @@ export const BasetCleanImage: React.FC<BasetCleanImageProps> = ({
         const h = img.naturalHeight || img.height;
         if (!w || !h) return;
 
-        const maxDim = 900;
+        const maxDim = 2560;
         const scale = Math.min(1, maxDim / Math.max(w, h));
         const cw = Math.max(1, Math.round(w * scale));
         const ch = Math.max(1, Math.round(h * scale));
@@ -47,6 +47,8 @@ export const BasetCleanImage: React.FC<BasetCleanImageProps> = ({
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(img, 0, 0, cw, ch);
         const imageData = ctx.getImageData(0, 0, cw, ch);
         const data = imageData.data;
@@ -150,6 +152,7 @@ export const BasetCleanImage: React.FC<BasetCleanImageProps> = ({
     <img
       src={resolvedSrc}
       alt={alt}
+      decoding="async"
       referrerPolicy={referrerPolicy}
       className={className}
     />

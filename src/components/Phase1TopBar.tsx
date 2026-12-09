@@ -331,8 +331,8 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
         id: 'comp_habe',
         titleAr: 'شركة Ha-Be المصرية للخرسانة والكيماويات',
         titleEn: 'Ha-Be German Market & Corporate Portal',
-        subAr: 'بوابة موظفي Ha-Be والمنيو المعتمد وبطاقة الخصم 10%',
-        subEn: 'Dedicated Ha-Be employee dining & 10% Basit Card access',
+        subAr: 'بوابة موظفي Ha-Be والمنيو المعتمد وكارت باسط للمزايا',
+        subEn: 'Dedicated Ha-Be employee dining & Basit Card access',
         section: 'al_ain_habe',
       },
     ];
@@ -533,28 +533,28 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
       {
         id: 'baset_food_benefits_dir',
         scope: 'offers' as const,
-        titleAr: 'وجباتك واحتياجاتك أحلى مع باسط (4 عروض خصم 10%)',
-        titleEn: 'BASET Food & Meal Benefits (4 Offers · 10% Off)',
-        subAr: 'لحوم الأضحية، كرتونة رمضان، كحك العيد، وتمور زادي الوادي والفرافرة',
-        subEn: 'Eid Meat, Ramadan Carton, Eid Kahk & ZADI Oasis Dates',
+        titleAr: 'العروض والهدايا مع باسط (لحوم الأضاحي، كرتونة رمضان، الكحك، التمور، حلاوة المولد)',
+        titleEn: 'BASET Offers & Seasonal Gifts',
+        subAr: 'لحوم الأضحية، كرتونة رمضان، كحك العيد، تمور زادي، وحلاوة المولد بمزايا الكارت',
+        subEn: 'Eid Meat, Ramadan Carton, Eid Kahk, ZADI Dates & Mawlid Sweets',
         section: 'baset_food_benefits',
       },
       {
         id: 'baset_family_entertainment_dir',
         scope: 'places' as const,
-        titleAr: 'باسط بسطناها على عيلتك (8 وجهات ترفيهية)',
-        titleEn: 'BASET Family Entertainment & Lifestyle (8 Categories)',
-        subAr: 'السيرك، السينمات، الشاشات، القرى السياحية، السبا، بيت الملح، الرحلات، الشاليهات',
-        subEn: 'Circus, Cinemas, Screens, Resorts, Spa, Salt House, Trips & Chalets',
+        titleAr: 'حفلات ورحلات وترفيه عائلي وحجوزات تعاقدية',
+        titleEn: 'BASIT Family Entertainment & Contracted Bookings',
+        subAr: 'السيرك، السينمات، السبا، بيت الملح، والقرى السياحية والرحلات والشاليهات',
+        subEn: 'Circus, Cinemas, Spa, Salt House, Tourist Resorts, Trips & Chalets',
         section: 'baset_family_entertainment',
       },
       {
         id: 'baset_card_activation_dir',
         scope: 'gift_cards' as const,
-        titleAr: 'كارت باسط العائلي والتفعيل الرسمي (خصم 10%)',
+        titleAr: 'كارت باسط العائلي والتفعيل الرسمي',
         titleEn: 'BASET Family Benefits Card & Official Activation',
-        subAr: 'استعراض الكارت ثلاثي الأبعاد، الشروط، والتفعيل الموثق للخصم',
-        subEn: '3D Card showcase, explicit offer terms & verified 10% activation',
+        subAr: 'استعراض الكارت ثلاثي الأبعاد والتفعيل الموثق للمزايا',
+        subEn: '3D Card showcase & verified benefits activation',
         section: 'baset_card',
       },
     ];
@@ -955,8 +955,8 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                   </div>
                   <h3 className="text-lg font-black text-white">
                     {isRtl
-                      ? 'خصم 10% للعاملين المتعاقدين مع باسط'
-                      : '10% discount for employees contracted with Basit'}
+                      ? 'مزايا كارت باسط للعاملين المتعاقدين'
+                      : 'BASIT Card benefits for contracted employees'}
                   </h3>
                   <p className="text-xs font-semibold text-[#EDE9FE] leading-relaxed">
                     {isRtl

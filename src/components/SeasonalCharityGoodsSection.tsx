@@ -9,7 +9,6 @@ import {
   Heart,
   Package,
   Layers,
-  Percent,
 } from 'lucide-react';
 import ramadanCartonImg from '../assets/images/ramadan_pantry_clean_hamper_1795839382069.jpg';
 import eidMeatPacksImg from '../assets/images/eid_meat_clean_box_1795839381870.jpg';
@@ -56,8 +55,8 @@ export const SEASONAL_CHARITY_GOODS: SeasonalGoodItem[] = [
     originalPriceEGP: 650,
     discountedPriceEGP: 585,
     discountPct: 10,
-    badgeLabelAr: 'خصم 10% للعاملين المتعاقدين',
-    badgeLabelEn: '10% Contracted Employee Discount',
+    badgeLabelAr: 'ميزة العاملين المتعاقدين',
+    badgeLabelEn: 'Contracted Employee Benefit',
     imageUrl: ramadanCartonImg,
     entityNoteAr: 'خدمة دعم أقوى منتجات في مصر من مزارع الوادي والفرافرة ومزارع دينا ومزارع الوطنية للعاملين في كارفور والشركات المتعاقدة وتطبيق باسط.',
   },
@@ -80,8 +79,8 @@ export const SEASONAL_CHARITY_GOODS: SeasonalGoodItem[] = [
     originalPriceEGP: 480,
     discountedPriceEGP: 432,
     discountPct: 10,
-    badgeLabelAr: 'خصم 10% لقوافل الخير',
-    badgeLabelEn: '10% Charity Convoy Discount',
+    badgeLabelAr: 'ميزة قوافل الخير',
+    badgeLabelEn: 'Charity Convoy Benefit',
     imageUrl: charityCaravanImg,
     entityNoteAr: 'منتجات مزارعنا المتعاقدة بالفرافرة وسيوة لضمان أعلى جودة بأقل تكلفة للجمعيات والشركات.',
   },
@@ -103,8 +102,8 @@ export const SEASONAL_CHARITY_GOODS: SeasonalGoodItem[] = [
     originalPriceEGP: 450,
     discountedPriceEGP: 405,
     discountPct: 10,
-    badgeLabelAr: 'خصم 10% أضاحي العيد',
-    badgeLabelEn: '10% Adha Meat Discount',
+    badgeLabelAr: 'ميزة أضاحي العيد',
+    badgeLabelEn: 'Adha Meat Benefit',
     imageUrl: eidMeatPacksImg,
     entityNoteAr: 'توريد مباشر من مزارع الثروة الحيوانية للوطنية اللوجستية إلى ثلاجات المقرات والمصانع.',
   },
@@ -127,8 +126,8 @@ export const SEASONAL_CHARITY_GOODS: SeasonalGoodItem[] = [
     originalPriceEGP: 550,
     discountedPriceEGP: 495,
     discountPct: 10,
-    badgeLabelAr: 'خصم 10% لكحك العيد',
-    badgeLabelEn: '10% Festive Sweets Discount',
+    badgeLabelAr: 'ميزة كحك العيد',
+    badgeLabelEn: 'Festive Sweets Benefit',
     imageUrl: kahkEidBoxImg,
     entityNoteAr: 'مخبوز بأجود أنواع السمن البلدي الطبيعي بمواصفات كبرى مصانع الحلويات في مصر.',
   },
@@ -151,8 +150,8 @@ export const SEASONAL_CHARITY_GOODS: SeasonalGoodItem[] = [
     originalPriceEGP: 420,
     discountedPriceEGP: 378,
     discountPct: 10,
-    badgeLabelAr: 'خصم 10% حلاوة المولد',
-    badgeLabelEn: '10% Mowled Discount',
+    badgeLabelAr: 'ميزة حلاوة المولد',
+    badgeLabelEn: 'Mowled Benefit',
     imageUrl: kahkEidBoxImg,
     entityNoteAr: 'تشكيلة سنوية معتمدة للشركات والمصانع بأسعار تعاقدية تنافسية مع مزارع الوطنية.',
   },
@@ -174,8 +173,8 @@ export const SEASONAL_CHARITY_GOODS: SeasonalGoodItem[] = [
     originalPriceEGP: 350,
     discountedPriceEGP: 315,
     discountPct: 10,
-    badgeLabelAr: 'خصم 10% تمور المزارع',
-    badgeLabelEn: '10% Oasis Dates Discount',
+    badgeLabelAr: 'ميزة تمور المزارع',
+    badgeLabelEn: 'Oasis Dates Benefit',
     imageUrl: datesHarvestImg,
     entityNoteAr: 'إنتاج مزارعنا الوطنية من الغرس حتى الفرز والتعبئة الآلية لضمان الجودة والوفر.',
   },
@@ -208,8 +207,8 @@ export const SeasonalCharityGoodsSection: React.FC<SeasonalCharityGoodsProps> = 
       if (onShowToast) {
         onShowToast(
           isRtl
-            ? `تم نسخ كود الخصم (${code}) بنجاح! الصقه في السلة لتطبيق خصم الـ 10%.`
-            : `Coupon code (${code}) copied! Paste it in your cart for 10% off.`
+            ? `تم نسخ كود الكارت (${code}) بنجاح! الصقه في السلة لتطبيق الميزة.`
+            : `Coupon code (${code}) copied! Paste it in your cart.`
         );
       }
       setTimeout(() => setCopiedCoupon(false), 2400);
@@ -233,8 +232,8 @@ export const SeasonalCharityGoodsSection: React.FC<SeasonalCharityGoodsProps> = 
             </h2>
             <p className="text-xs text-[#F9F9FB]/90 leading-relaxed">
               {isRtl
-                ? 'شنط الخير الموسمية، لحوم الأضاحي، كحك العيد، حلاوة المولد، وتمور المزارع بخصم 10%.'
-                : 'Seasonal charity packs, Eid meats, festive cookies & dates with a 10% discount.'}
+                ? 'شنط الخير الموسمية، لحوم الأضاحي، كحك العيد، حلاوة المولد، وتمور المزارع بمزايا الكارت.'
+                : 'Seasonal charity packs, Eid meats, festive cookies & dates with card benefits.'}
             </p>
           </div>
 
@@ -242,7 +241,7 @@ export const SeasonalCharityGoodsSection: React.FC<SeasonalCharityGoodsProps> = 
           <div className="p-4 rounded-2xl bg-white/15 backdrop-blur-md border border-white/30 flex flex-col items-center gap-2 text-center shrink-0">
             <div className="flex items-center gap-1.5 text-xs font-bold text-white">
               <Tag className="w-4 h-4" />
-              <span>{isRtl ? 'كود الخصم الحصري' : 'Employee Coupon Code'}</span>
+              <span>{isRtl ? 'كود المزايا الحصري' : 'Employee Coupon Code'}</span>
             </div>
             <div className="px-4 py-2 rounded-xl bg-white text-[#E91E79] font-mono font-bold text-lg tracking-wider border-2 border-dashed border-[#FFB3CE] flex items-center gap-3 shadow-inner">
               <span>BAST10</span>
@@ -250,14 +249,14 @@ export const SeasonalCharityGoodsSection: React.FC<SeasonalCharityGoodsProps> = 
                 type="button"
                 onClick={() => handleCopyCoupon('BAST10')}
                 className="p-1 rounded-lg bg-[#1F1F24] text-white hover:bg-black transition-colors cursor-pointer"
-                title={isRtl ? 'نسخ كود الخصم' : 'Copy Code'}
+                title={isRtl ? 'نسخ الكود' : 'Copy Code'}
                 aria-label="Copy Code"
               >
                 {copiedCoupon ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
               </button>
             </div>
             <span className="text-[10px] text-white/80 font-bold">
-              {isRtl ? 'خصم 10% ساري على جميع منتجات المواسم' : '10% off all seasonal packages'}
+              {isRtl ? 'ساري على جميع منتجات المواسم بالكارت' : 'Active on all seasonal packages'}
             </span>
           </div>
         </div>
@@ -285,12 +284,6 @@ export const SeasonalCharityGoodsSection: React.FC<SeasonalCharityGoodsProps> = 
                 <div className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4D8D] text-[#851C2C] font-black text-xs shadow-lg border border-[#851C2C]/30">
                   <span className="text-sm">🎀</span>
                   <span>{item.badgeLabelAr}</span>
-                </div>
-
-                {/* Discount Percentage Pill */}
-                <div className="absolute bottom-3 end-3 px-2.5 py-1 rounded-xl bg-[#851C2C] text-white text-[11px] font-black flex items-center gap-1 shadow-md">
-                  <Percent className="w-3.5 h-3.5 text-[#FF4D8D]" />
-                  <span>{item.discountPct}% {isRtl ? 'وفر' : 'OFF'}</span>
                 </div>
 
                 {/* Category kicker */}
@@ -358,7 +351,7 @@ export const SeasonalCharityGoodsSection: React.FC<SeasonalCharityGoodsProps> = 
                   className="px-3 py-1.5 rounded-xl border border-[#FF4D8D] bg-[#FF4D8D]/15 hover:bg-[#FF4D8D]/30 text-xs font-black text-[#1F1F24] dark:text-[#FF4D8D] cursor-pointer flex items-center gap-1"
                 >
                   <Tag className="w-3.5 h-3.5" />
-                  <span>{isRtl ? 'كوبون 10%' : '10% Coupon'}</span>
+                  <span>{isRtl ? 'نسخ الكوبون' : 'Copy Coupon'}</span>
                 </button>
               </div>
 

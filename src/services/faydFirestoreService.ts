@@ -2062,7 +2062,7 @@ export async function submitEmployeeCouponRequest(
   const employerName = clampText(payload.employerName, 140);
   const employeeCode = clampText(payload.employeeCode, 64);
   const phone = clampText(payload.phone, 32);
-  const discountLabel = 'خصم 10% (وفق العرض) للعاملين بالقطاعات المتعاقدة مع كاترنج مصر — قطاع مول العين فقط';
+  const discountLabel = 'ميزة الكارت (وفق العرض) للعاملين بالقطاعات المتعاقدة مع كاترنج مصر — قطاع مول العين فقط';
   try {
     await setDoc(doc(db, 'benefit_bookings', bookingId), {
       bookingId,
@@ -2087,8 +2087,8 @@ export async function submitEmployeeCouponRequest(
       recipientRole: 'central_super_admin',
       tenantId: 'al_ain_contracted',
       category: 'offer',
-      titleAr: `طلب كوبون خصم 10% للعاملين: ${employerName}`,
-      titleEn: `10% Employee Coupon Request: ${employerName}`,
+      titleAr: `طلب كوبون مزايا للعاملين: ${employerName}`,
+      titleEn: `Employee Benefit Coupon Request: ${employerName}`,
       bodyAr: `الموظف: ${payload.employeeName} (كود: ${employeeCode}) · هاتف: ${phone} · ${payload.offerTitle}`,
       bodyEn: `Employee: ${payload.employeeName} (${employeeCode}) · ${payload.offerTitle}`,
       targetSection: 'fayd_admin_governance',
@@ -2098,8 +2098,8 @@ export async function submitEmployeeCouponRequest(
       recipientRole: 'employee',
       tenantId: 'al_ain_contracted',
       category: 'offer',
-      titleAr: `تم إرسال طلب خصم 10% للعاملين (${bookingId})`,
-      titleEn: `Employee 10% discount request sent (${bookingId})`,
+      titleAr: `تم إرسال طلب ميزة العاملين (${bookingId})`,
+      titleEn: `Employee benefit request sent (${bookingId})`,
       bodyAr: `بانتظار اعتماد الإدارة المركزية لجهة العمل: ${employerName}`,
       bodyEn: `Pending owner verification for ${employerName}`,
       targetSection: 'al_ain_entertainment',

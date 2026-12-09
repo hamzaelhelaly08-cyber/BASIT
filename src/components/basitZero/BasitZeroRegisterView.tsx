@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Store,
   ShieldCheck,
@@ -21,6 +21,8 @@ import type {
   BzVerificationStatus,
 } from '../../types/basitZero';
 import { registerBzRestaurant } from '../../services/basitZeroService';
+import { BasitZeroServicesSection } from './BasitZeroServicesSection';
+import type { BasitZeroServiceSpec } from './basitZeroServicesData';
 
 interface BasitZeroRegisterViewProps {
   myRestaurants: BzRestaurant[];
@@ -31,6 +33,8 @@ interface BasitZeroRegisterViewProps {
   onRequireAuth: () => void;
   onReload: () => Promise<void>;
   onOpenPortal: (restaurantId: string) => void;
+  onOpenGrow?: () => void;
+  onOpenReports?: () => void;
   onToast: (msg: string) => void;
 }
 
@@ -133,6 +137,8 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
   onRequireAuth,
   onReload,
   onOpenPortal,
+  onOpenGrow,
+  onOpenReports,
   onToast,
 }) => {
   const [draft, setDraft] = useState<RegisterDraftState>(() =>
@@ -140,6 +146,33 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
   );
   const [showNewWizard, setShowNewWizard] = useState<boolean>(myRestaurants.length === 0);
   const [submitting, setSubmitting] = useState(false);
+  const registerFormRef = useRef<HTMLFormElement | null>(null);
+
+  const handleRequestBasitZeroService = (svc: BasitZeroServiceSpec) => {
+    const approved = myRestaurants.find((r) => r.verificationStatus === 'approved');
+    if (approved) {
+      if (svc.id === 'insights' && onOpenReports) {
+        onOpenReports();
+        onToast(`تم فتح «${svc.titleAr}» ضمن تقارير مطعمك المعتمد.`);
+        return;
+      }
+      if (svc.id === 'discovery') {
+        onOpenPortal(approved.restaurantId);
+        onToast(`مطعمك مفعل في «${svc.titleAr}» — يمكنك تحديث الأصناف والمناطق من البوابة.`);
+        return;
+      }
+      if (onOpenGrow) {
+        onOpenGrow();
+        onToast(`اختر «${svc.titleAr}» وراجع التفاصيل قبل الموافقة المسبقة.`);
+        return;
+      }
+    }
+    setShowNewWizard(true);
+    onToast(`أكمل تسجيل مطعمك في النموذج أدناه لطلب وتفعيل «${svc.titleAr}».`);
+    window.setTimeout(() => {
+      registerFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  };
 
   useEffect(() => {
     try {
@@ -275,6 +308,9 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
         </p>
       </div>
 
+      {/* BASIT ZERO Approved 6 Services Section (Placed after 0% Intro Card & before Registration Form) */}
+      <BasitZeroServicesSection onRequestService={handleRequestBasitZeroService} />
+
       {/* Live Status Notifications Feed */}
       {myNotifications.length > 0 && (
         <div className="basit-pearl-card rounded-2xl p-3 space-y-2">
@@ -395,7 +431,11 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
 
       {/* 10-Step Interactive Registration Wizard */}
       {showNewWizard && (
-        <form onSubmit={handleSubmit} className="basit-pearl-card rounded-3xl p-4 space-y-3.5">
+        <form
+          ref={registerFormRef}
+          onSubmit={handleSubmit}
+          className="basit-pearl-card rounded-3xl p-4 space-y-3.5"
+        >
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-black text-[#E91E79]">
               <Store className="w-4 h-4 shrink-0" />

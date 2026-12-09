@@ -24,6 +24,7 @@ import {
 import { SIX_CORPORATE_DEPARTMENTS, CorporateDepartment } from '../data/habeAndBuffetData';
 import { ClientTenant } from '../types/dashboard';
 import { INITIAL_CLIENT_TENANTS } from '../data/mockOperationalData';
+import { BaitAlEilaBrandLogo } from './BaitAlEilaBrandLogo';
 
 interface DepartmentsHubViewProps {
   isRtl: boolean;
@@ -231,11 +232,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
               <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <img
-                      src="/assets/aistudio/image_4d372dad.png"
-                      alt="شعار مطبخ بيت العيلة"
-                      className="w-8 h-8 rounded-lg object-contain bg-white border border-slate-200 shrink-0"
-                    />
+                    <BaitAlEilaBrandLogo className="w-9 h-9 shrink-0" />
                     <h5 className="font-black text-slate-900 dark:text-white">3. مطبخ بيت العيلة</h5>
                   </div>
                   <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded shrink-0">15 صنف مسعّر</span>

@@ -270,7 +270,7 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
                 type="text"
                 value={customDiscountInput}
                 onChange={(e) => setCustomDiscountInput(e.target.value)}
-                placeholder={isRtl ? 'مثال: خصم 10%' : 'e.g. 10% Off'}
+                placeholder={isRtl ? 'مثال: مزايا الكارت' : 'e.g. Member Perk'}
                 className="mt-1 px-3 py-2 min-h-[44px] rounded-xl bg-white text-[#1F1F24] text-xs font-black w-48 focus:outline-none"
               />
             ) : (

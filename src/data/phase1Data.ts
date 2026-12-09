@@ -18,6 +18,8 @@ import charityMealsCleanImg from '../assets/images/basit_charity_meals_179584133
 import hospitalClinicalMealImg from '../assets/images/basit_hospital_clinical_meal_1795841340700.jpg';
 import healthyBowlCleanImg from '../assets/images/sector_basit_healthy_1795835812014.jpg';
 import basitOfficialBLogoImg from '../assets/basit-official-b-logo.png';
+import alAinLogoHd from '../assets/images/al_ain_logo_hd_1796755007935.jpg';
+import hungerStationLogoHd from '../assets/images/hungerstation_logo_clean_hd_1796755027776.jpg';
 
 export const BASIT_COUPONS_ARTWORK = basitCouponsImg;
 export const BASIT_MICROWAVE_ARTWORK = microwaveMealBoxesImg;
@@ -376,7 +378,7 @@ export const THREE_CENTRAL_KITCHENS: CentralKitchenProfile[] = [
     nameAr: 'مطبخ العين المركزي',
     nameEn: 'Al Ain Central Kitchen',
     imageUrl: mallAlAinImg,
-    officialLogoUrl: '/assets/branding/al_ain_central_kitchen_logo.png',
+    officialLogoUrl: alAinLogoHd,
     hasOfficialLogo: true,
     locationAr: 'مدينة بدر — المقر الرئيسي للتشغيل',
     locationEn: 'Badr City — Operations Headquarters',
@@ -424,7 +426,7 @@ export const THREE_CENTRAL_KITCHENS: CentralKitchenProfile[] = [
     nameAr: 'مطبخ أنجر ستيشن المركزي',
     nameEn: 'HUNGERSTATION Central Kitchen',
     imageUrl: hangerStationImg,
-    officialLogoUrl: '/assets/branding/hungerstation_official_logo.png',
+    officialLogoUrl: hungerStationLogoHd,
     hasOfficialLogo: true,
     locationAr: 'أرض المعارض بمدينة نصر',
     locationEn: 'Fairgrounds — Nasr City',
@@ -471,7 +473,7 @@ export const THREE_CENTRAL_KITCHENS: CentralKitchenProfile[] = [
     nameAr: 'مطبخ بيت العيلة المركزي',
     nameEn: 'Bait Al-Eila Central Kitchen',
     imageUrl: baitAlEilaImg,
-    officialLogoUrl: '/assets/branding/bait_al_eila_official_logo.png',
+    officialLogoUrl: baitAlEilaImg,
     hasOfficialLogo: true,
     locationAr: 'القاهرة الكبرى — مطبخ الطهي البيتي والولائم',
     locationEn: 'Greater Cairo — Authentic Home-Style Kitchen',
@@ -610,7 +612,7 @@ export const THREE_CENTRAL_KITCHENS: CentralKitchenProfile[] = [
     nameAr: 'مطبخ زادي المركزي',
     nameEn: 'Zadi Central Kitchen',
     imageUrl: cateringVipSpreadImg,
-    officialLogoUrl: '/assets/branding/zadi_dates_official_logo.png',
+    officialLogoUrl: '',
     hasOfficialLogo: false,
     locationAr: 'الشيخ زايد — محور 26 يوليو وغرب القاهرة',
     locationEn: 'Sheikh Zayed — West Cairo Hub',

@@ -77,9 +77,9 @@ export {
 };
 
 export const EMPLOYEE_10_PCT_DISCLOSURE_AR =
-  'خصم 10% حصري للعاملين بالمصانع والشركات المتعاقدة مع الوطنية اللوجستية في أماكن الترفيه المحددة';
+  'مزايا حصرية للعاملين بالمصانع والشركات المتعاقدة مع الوطنية اللوجستية في أماكن الترفيه المحددة';
 export const EMPLOYEE_10_PCT_DISCLOSURE_EN =
-  '10% Exclusive Discount for Contracted Factory & Corporate Employees at Designated Entertainment Venues';
+  'Exclusive Member Benefits for Contracted Factory & Corporate Employees at Designated Entertainment Venues';
 
 export const EXPERIMENTAL_TAG_AR = 'بوابة الشركاء والمزايا المعتمدة';
 export const EXPERIMENTAL_TAG_EN = 'Verified Partners & Member Perks';
@@ -745,8 +745,8 @@ export const WATANIYA_COUPONS: CouponTemplate[] = [
     categoryAr: 'مطاعم العين (الـ 12 مطعم)',
     categoryEn: 'Al Ain Restaurants (All 12)',
     code: 'CE-VIP-DINE',
-    defaultDiscountLabelAr: 'خصم 10% ومزايا لحاملي الكارت',
-    defaultDiscountLabelEn: '10% Member Discount',
+    defaultDiscountLabelAr: 'مزايا حصرية لحاملي الكارت',
+    defaultDiscountLabelEn: 'Exclusive Member Benefit',
     validityAr: 'ساري عند تفعيل الكارت',
     validityEn: 'Active with Verified Card',
     termsAr: 'قسيمة للعاملين والمتعاقدين مع الشركة الوطنية اللوجستية في مطاعم العين.',
@@ -759,8 +759,8 @@ export const WATANIYA_COUPONS: CouponTemplate[] = [
     categoryAr: 'المندي والمشاوي',
     categoryEn: 'Mandi & Charcoal Grills',
     code: 'CE-VIP-MANDI',
-    defaultDiscountLabelAr: 'خصم 10% على الولائم والمشويات',
-    defaultDiscountLabelEn: '10% Off Mandi & Grills',
+    defaultDiscountLabelAr: 'مزايا الكارت على الولائم والمشويات',
+    defaultDiscountLabelEn: 'Member Perks on Mandi & Grills',
     validityAr: 'ساري طوال أوقات العمل',
     validityEn: 'Valid during dining hours',
     termsAr: 'يُطبق على طلبات الصالات أو التوصيل وفق الشروط المعتمدة.',
@@ -801,8 +801,8 @@ export const WATANIYA_COUPONS: CouponTemplate[] = [
     categoryAr: 'السبا والحمام المغربي',
     categoryEn: 'Spa & Moroccan Hammam',
     code: 'CE-VIP-SPA',
-    defaultDiscountLabelAr: 'خصم 10% على جلسات الاستجمام',
-    defaultDiscountLabelEn: '10% Off Spa & Hammam',
+    defaultDiscountLabelAr: 'مزايا جلسات الاستجمام والعناية',
+    defaultDiscountLabelEn: 'Member Spa & Hammam Perks',
     validityAr: 'بالحجز المسبق المعتمد',
     validityEn: 'Advance reservation',
     termsAr: 'متاحة للباقات المعتمدة للعاملين وأسرهم وفق اتفاق الشراكة.',
@@ -815,8 +815,8 @@ export const WATANIYA_COUPONS: CouponTemplate[] = [
     categoryAr: 'بيت الملح',
     categoryEn: 'The Salt House',
     code: 'CE-VIP-SALT',
-    defaultDiscountLabelAr: 'خصم 10% على جلسات الاستشفاء',
-    defaultDiscountLabelEn: '10% Off Salt Therapy',
+    defaultDiscountLabelAr: 'مزايا جلسات الاستشفاء العائلية',
+    defaultDiscountLabelEn: 'Member Salt Therapy Perks',
     validityAr: 'ساري طوال الأسبوع',
     validityEn: 'Valid all week',
     termsAr: 'قسيمة جلسات استرخاء داخل غرفة الملح الهادئة.',
@@ -843,8 +843,8 @@ export const WATANIYA_COUPONS: CouponTemplate[] = [
     categoryAr: 'السيرك والترفيه',
     categoryEn: 'Circus & Live Shows',
     code: 'CE-VIP-CIRCUS',
-    defaultDiscountLabelAr: 'خصم 10% على تذاكر العروض',
-    defaultDiscountLabelEn: '10% Off Show Passes',
+    defaultDiscountLabelAr: 'مزايا تذاكر العروض والترفيه',
+    defaultDiscountLabelEn: 'Member Show Passes Perks',
     validityAr: 'وفق جدول العروض الترفيهية',
     validityEn: 'Per live show calendar',
     termsAr: 'قسيمة مخفضة لعروض السيرك والألعاب بمول العين.',

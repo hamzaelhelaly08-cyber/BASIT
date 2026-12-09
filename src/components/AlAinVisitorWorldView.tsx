@@ -135,8 +135,8 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
     if (!firebaseUser || !firebaseUser.emailVerified) {
       onShowToast?.(
         isRtl
-          ? 'سجّل الدخول بجوجل أولاً لإرسال طلب خصم 10% لصندوق اعتماد المالك.'
-          : 'Please sign in with Google first to submit the 10% discount request.'
+          ? 'سجّل الدخول بجوجل أولاً لإرسال طلب كوبون المزايا لصندوق اعتماد المالك.'
+          : 'Please sign in with Google first to submit the member coupon request.'
       );
       onRequireSignIn?.();
       return;
@@ -155,8 +155,8 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
       setEmpBookingId(id);
       onShowToast?.(
         isRtl
-          ? `تم إرسال طلب كوبون خصم 10% [${id}] للمالك لاعتماده.`
-          : `Employee 10% coupon request [${id}] sent to Owner.`
+          ? `تم إرسال طلب كوبون المزايا [${id}] للمالك لاعتماده.`
+          : `Employee coupon request [${id}] sent to Owner.`
       );
     } catch (err) {
       onShowToast?.(err instanceof Error ? err.message : 'تعذر إرسال الطلب.');
@@ -173,13 +173,13 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
             <Ticket className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-[11px] font-black text-[#FF4D8D] block">
+            <span className="text-[11px] font-black text-white/90 block">
               {isRtl ? EMPLOYEE_10_PCT_DISCLOSURE_AR : EMPLOYEE_10_PCT_DISCLOSURE_EN}
             </span>
             <h3 className="text-base sm:text-lg font-black text-white">
               {isRtl
-                ? 'طلب كوبون خصم 10% للعاملين بالقطاعات المتعاقدة'
-                : 'Request Contracted Employee 10% Coupon'}
+                ? 'طلب كوبون المزايا للعاملين بالقطاعات المتعاقدة'
+                : 'Request Contracted Employee Benefit Coupon'}
             </h3>
           </div>
         </div>
@@ -190,7 +190,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
           <div className="flex items-center gap-2.5">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
             <div className="text-xs font-black">
-              تم تسجيل طلب خصم 10% برقم <span className="font-mono text-[#FF4D8D]">{empBookingId}</span> وإشعار المالك!
+              تم تسجيل طلب الكوبون برقم <span className="font-mono text-[#FF4D8D]">{empBookingId}</span> وإشعار المالك!
             </div>
           </div>
           <button
@@ -274,7 +274,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
               className="px-6 py-3 rounded-full basit-glass-btn-yellow text-xs font-black flex items-center gap-2 cursor-pointer"
             >
               {empSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Ticket className="w-4 h-4" />}
-              <span>{isRtl ? 'إرسال طلب خصم 10% للمالك' : 'Submit 10% Request'}</span>
+              <span>{isRtl ? 'إرسال طلب المزايا للمالك' : 'Submit Member Request'}</span>
             </button>
           </div>
         </form>

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   UtensilsCrossed,
-  Percent,
   Eye,
   ShieldCheck,
   Lock,
@@ -39,16 +38,60 @@ interface BasetFoodBenefitsViewProps {
   onToast: (msg: string) => void;
 }
 
+function RibbonBowCoupon({ isRtl }: { isRtl: boolean }) {
+  return (
+    <div
+      className="pointer-events-none absolute top-2.5 end-2.5 z-10 flex flex-col items-center select-none drop-shadow-[0_6px_14px_rgba(233,30,121,0.38)]"
+      aria-label={isRtl ? 'كوبون الكارت' : 'Card Coupon'}
+    >
+      {/* Decorative Gift Ribbon Bow SVG */}
+      <svg
+        width="44"
+        height="20"
+        viewBox="0 0 44 20"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="-mb-1.5 relative z-10"
+      >
+        <path
+          d="M21 12C15 12 6 11 4 6C2.5 2.5 7 0.5 11.5 2.5C15.5 4.2 19 8.5 21 12Z"
+          fill="#FF2A85"
+          stroke="#FFF3F8"
+          strokeWidth="1.4"
+        />
+        <path
+          d="M23 12C29 12 38 11 40 6C41.5 2.5 37 0.5 32.5 2.5C28.5 4.2 25 8.5 23 12Z"
+          fill="#E91E79"
+          stroke="#FFF3F8"
+          strokeWidth="1.4"
+        />
+        <path d="M18.5 13L13 19.5L17.5 17.5L20 14" fill="#C81363" />
+        <path d="M25.5 13L31 19.5L26.5 17.5L24 14" fill="#C81363" />
+        <circle cx="22" cy="11.5" r="3.4" fill="#FFD166" stroke="#FFFFFF" strokeWidth="1.2" />
+      </svg>
+
+      {/* Coupon Tag */}
+      <div className="relative rounded-xl bg-[linear-gradient(135deg,#FF2A85,#C81363)] border border-white/80 px-2.5 py-1 text-center text-white">
+        <div className="border border-dashed border-white/55 rounded-lg px-2 py-0.5 flex items-center gap-1">
+          <span className="text-[10px] font-black tracking-tight leading-none whitespace-nowrap">
+            {isRtl ? 'كوبون الكارت' : 'CARD COUPON'}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
   lang,
-  currencyLabel,
+  currencyLabel: _currencyLabel,
   cardActivated,
   cardLoading,
   card,
   onNavigateTab,
   onBackHome,
   onRefreshCardStatus,
-  onAddToCart,
+  onAddToCart: _onAddToCart,
   onToast,
 }) => {
   const isRtl = lang === 'ar';
@@ -60,8 +103,8 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
     if (!cardActivated) {
       onToast(
         isRtl
-          ? 'يلزم تفعيل كارت باسط العائلي أولاً لتطبيق خصم 10% المعتمد.'
-          : 'Please activate your BASET Family Card first to unlock the 10% discount.'
+          ? 'يلزم تفعيل كارت باسط العائلي أولاً لتطبيق مزايا الكارت المعتمدة.'
+          : 'Please activate your BASET Family Card first to unlock member benefits.'
       );
       setSelectedOffer(null);
       onNavigateTab('baset_card');
@@ -86,27 +129,14 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
         return;
       }
 
-      if (onAddToCart && offer.basePriceEgp !== null) {
-        const finalPrice = Math.round(offer.basePriceEgp * (1 - offer.discountPct / 100));
-        onAddToCart({
-          id: `baset_food_${offer.id}`,
-          kitchenNameAr: offer.partnerBrandAr,
-          kitchenNameEn: offer.partnerBrandEn,
-          nameAr: `${offer.titleAr} (خصم كارت باسط 10%)`,
-          nameEn: `${offer.titleEn} (10% BASET Card)`,
-          approvedPrice: finalPrice,
-          imageUrl: offer.primaryImage,
-        });
-      }
-
       await onRefreshCardStatus();
       setClaimNote('');
       setSelectedOffer(null);
       onToast(
         resp.messageAr ||
           (isRtl
-            ? `تم تطبيق خصم 10% وحجز عرض "${offer.titleAr}" بنجاح.`
-            : `10% discount applied to "${offer.titleEn}".`)
+            ? `تم تطبيق ميزة الكارت وحجز عرض "${offer.titleAr}" بنجاح.`
+            : `Card benefit applied to "${offer.titleEn}".`)
       );
     } finally {
       setSubmittingId(null);
@@ -132,20 +162,16 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
             <UtensilsCrossed className="w-3.5 h-3.5 text-[#E91E79]" />
             <span>{isRtl ? 'عروض الطعام والسلع' : 'Food & Pantry Offers'}</span>
           </span>
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1F1F24] text-white text-[10px] font-bold shadow-xs">
-            <Percent className="w-3 h-3 text-white" />
-            <span>10% OFF</span>
-          </span>
         </div>
 
         <div className="relative z-10 space-y-0.5">
           <h1 className="text-lg font-bold leading-tight text-[#FFFFFF]">
-            {isRtl ? 'عروض الطعام والهدايا بخصم 10%' : 'Food & Gift Offers — 10% Off'}
+            {isRtl ? 'العروض والهدايا' : 'Offers & Seasonal Gifts'}
           </h1>
           <p className="text-[11px] text-white/90 leading-snug">
             {isRtl
               ? 'مزايا حاملي كارت باسط بالتعاون مع CATERING MISR و ZADI.'
-              : 'Exclusive 10% savings with CATERING MISR & ZADI.'}
+              : 'Exclusive cardholder benefits with CATERING MISR & ZADI.'}
           </p>
         </div>
 
@@ -160,11 +186,11 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
             <span className="text-[11px] font-extrabold text-[#FFFFFF] leading-snug">
               {cardActivated
                 ? isRtl
-                  ? 'خصم 10% مفعّل الآن على الأسعار بالأسفل'
-                  : '10% Discount Active on All 4 Offers Below'
+                  ? 'كوبون كارت باسط مفعّل الآن على العروض بالأسفل'
+                  : 'BASET Card Coupon Active on All Offers Below'
                 : isRtl
-                  ? 'فعّل كارت باسط لتطبيق خصم 10% على هذه العروض'
-                  : 'Activate BASET Card to unlock 10% savings'}
+                  ? 'فعّل كارت باسط لتفعيل كوبون هذه العروض'
+                  : 'Activate BASET Card to unlock offer coupons'}
             </span>
           </div>
           {!cardActivated && (
@@ -181,103 +207,64 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
 
       {/* Crisp Milky Cream Product Cards */}
       <div className="grid grid-cols-1 gap-4">
-        {FOOD_BENEFIT_OFFERS.map((offer) => {
-          const discountedEgp =
-            offer.basePriceEgp !== null
-              ? Math.round(offer.basePriceEgp * (1 - offer.discountPct / 100))
-              : null;
-
-          return (
-            <article
-              key={offer.id}
-              className="rounded-[24px] bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] shadow-xs overflow-hidden text-[#1F1F24] dark:text-[#F9F9FB]"
-            >
-              <div className="p-4 space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-[10px] font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
-                    <Award className="w-3.5 h-3.5 text-[#FF4D8D] shrink-0" />
-                    <span className="leading-snug">
-                      {isRtl ? offer.partnerBrandAr : offer.partnerBrandEn}
-                    </span>
+        {FOOD_BENEFIT_OFFERS.map((offer) => (
+          <article
+            key={offer.id}
+            className="rounded-[24px] bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] shadow-xs overflow-hidden text-[#1F1F24] dark:text-[#F9F9FB]"
+          >
+            <div className="p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-[10px] font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
+                  <Award className="w-3.5 h-3.5 text-[#FF4D8D] shrink-0" />
+                  <span className="leading-snug">
+                    {isRtl ? offer.partnerBrandAr : offer.partnerBrandEn}
                   </span>
-                  <span
-                    className={`shrink-0 px-2.5 py-1 rounded-full text-[10px] font-black ${
-                      cardActivated
-                        ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white'
-                        : 'bg-[#FFFFFF] dark:bg-[#1F1F24] text-[#FF4D8D] dark:text-[#FF4D8D] border border-[#ECECF2]'
-                    }`}
-                  >
-                    {cardActivated
-                      ? isRtl
-                        ? `خصم ${offer.discountPct}% مفعّل`
-                        : `${offer.discountPct}% Active`
-                      : isRtl
-                        ? `خصم ${offer.discountPct}% بالكارت`
-                        : `${offer.discountPct}% with Card`}
-                  </span>
-                </div>
-
-                {/* Clean Editorial Product Photography */}
-                <div className="relative aspect-[4/3] w-full rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] overflow-hidden">
-                  <img
-                    src={offer.primaryImage}
-                    alt={isRtl ? offer.titleAr : offer.titleEn}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                {(offer.originTagAr || offer.originTagEn) && (
-                  <div className="px-3 py-1.5 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] flex items-center gap-2 text-[11px] font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
-                    <Sparkles className="w-3.5 h-3.5 text-[#FF4D8D] shrink-0" />
-                    <span>{isRtl ? offer.originTagAr : offer.originTagEn}</span>
-                  </div>
-                )}
-
-                <div className="space-y-1">
-                  <h2 className="text-base font-black text-[#1F1F24] dark:text-[#FFFFFF] leading-snug">
-                    {isRtl ? offer.titleAr : offer.titleEn}
-                  </h2>
-                  <p className="text-xs font-medium text-[#6E6E77] dark:text-[#F9F9FB]/85 leading-relaxed">
-                    {isRtl ? offer.subtitleAr : offer.subtitleEn}
-                  </p>
-                </div>
-
-                <div className="rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] p-3 flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <div className="text-[10px] font-bold text-[#6E6E77] dark:text-[#F9F9FB]/80">
-                      {isRtl ? offer.unitLabelAr : offer.unitLabelEn}
-                    </div>
-                    {offer.basePriceEgp !== null && discountedEgp !== null && (
-                      <div className="flex items-baseline gap-2 font-mono">
-                        <span className="text-base font-black text-[#FF4D8D] dark:text-[#FF4D8D] tabular-nums">
-                          {cardActivated ? discountedEgp : offer.basePriceEgp} {currencyLabel}
-                        </span>
-                        {cardActivated ? (
-                          <span className="text-[11px] line-through text-[#64748B] tabular-nums">
-                            {offer.basePriceEgp}
-                          </span>
-                        ) : (
-                          <span className="text-[10px] font-bold text-[#6E6E77] dark:text-[#F9F9FB]/80">
-                            ({discountedEgp} {isRtl ? 'بعد التفعيل' : 'after activation'})
-                          </span>
-                        )}
-                      </div>
-                    )}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setSelectedOffer(offer)}
-                    className="min-h-[42px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#FFFFFF] text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95 transition-all"
-                  >
-                    <Eye className="w-4 h-4 text-white" />
-                    <span>{isRtl ? 'مشاهدة العرض' : 'View Offer'}</span>
-                  </button>
-                </div>
+                </span>
               </div>
-            </article>
-          );
-        })}
+
+              {/* Clean Editorial Product Photography + Ribbon Bow 10% Coupon */}
+              <div className="relative aspect-[4/3] w-full rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] overflow-hidden">
+                <img
+                  src={offer.primaryImage}
+                  alt={isRtl ? offer.titleAr : offer.titleEn}
+                  className="w-full h-full object-cover"
+                />
+                <RibbonBowCoupon isRtl={isRtl} />
+              </div>
+
+              {(offer.originTagAr || offer.originTagEn) && (
+                <div className="px-3 py-1.5 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] flex items-center gap-2 text-[11px] font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
+                  <Sparkles className="w-3.5 h-3.5 text-[#FF4D8D] shrink-0" />
+                  <span>{isRtl ? offer.originTagAr : offer.originTagEn}</span>
+                </div>
+              )}
+
+              <div className="space-y-1">
+                <h2 className="text-base font-black text-[#1F1F24] dark:text-[#FFFFFF] leading-snug">
+                  {isRtl ? offer.titleAr : offer.titleEn}
+                </h2>
+                <p className="text-xs font-medium text-[#6E6E77] dark:text-[#F9F9FB]/85 leading-relaxed">
+                  {isRtl ? offer.subtitleAr : offer.subtitleEn}
+                </p>
+              </div>
+
+              <div className="rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] p-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="text-[11px] font-bold text-[#6E6E77] dark:text-[#F9F9FB]/85">
+                  {isRtl ? offer.unitLabelAr : offer.unitLabelEn}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedOffer(offer)}
+                  className="min-h-[42px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#FFFFFF] text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95 transition-all"
+                >
+                  <Eye className="w-4 h-4 text-white" />
+                  <span>{isRtl ? 'مشاهدة العرض' : 'View Offer'}</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
 
       {/* Offer Detail & Verified Redemption Modal on Milky Cream */}
@@ -378,8 +365,8 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
                   <ShoppingCart className="w-4 h-4" />
                   <span>
                     {submittingId === selectedOffer.id
-                      ? isRtl ? 'جاري تسجيل العرض...' : 'Applying Discount...'
-                      : isRtl ? 'تأكيد طلب العرض بخصم 10%' : 'Confirm Offer with 10% Off'}
+                      ? isRtl ? 'جاري تسجيل العرض...' : 'Applying Benefit...'
+                      : isRtl ? 'تأكيد طلب العرض بالكارت' : 'Confirm Offer with Card'}
                   </span>
                 </button>
               ) : (
@@ -393,7 +380,7 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
                 >
                   <Lock className="w-4 h-4" />
                   <span>
-                    {isRtl ? 'فعّل كارت باسط الآن لفتح خصم 10%' : 'Activate BASET Card for 10% Off'}
+                    {isRtl ? 'فعّل كارت باسط الآن' : 'Activate BASET Card Now'}
                   </span>
                 </button>
               )}

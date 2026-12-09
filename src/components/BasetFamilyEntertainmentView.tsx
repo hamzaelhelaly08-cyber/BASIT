@@ -3,6 +3,7 @@ import {
   Ticket,
   Film,
   Gamepad2,
+  Target,
   Palmtree,
   Sparkles,
   Gem,
@@ -12,6 +13,13 @@ import {
   ShieldCheck,
   Lock,
   CheckCircle2,
+  PartyPopper,
+  CalendarCheck2,
+  Flag,
+  Ship,
+  Plane,
+  MoonStar,
+  Trophy,
   X,
 } from 'lucide-react';
 import type { LanguageCode } from '../data/phase1Data';
@@ -48,12 +56,26 @@ function render3DCategoryIcon(kind: EntertainmentIconKind) {
       return <Ticket className="w-4.5 h-4.5 text-[#E91E79]" strokeWidth={2.2} />;
     case 'cinema':
       return <Film className="w-4.5 h-4.5 text-[#E91E79]" strokeWidth={2.2} />;
-    case 'screens':
+    case 'park_egypt':
       return <Gamepad2 className="w-4.5 h-4.5 text-[#E91E79]" strokeWidth={2.2} />;
+    case 'paintball':
+      return <Target className="w-4.5 h-4.5 text-[#E91E79]" strokeWidth={2.2} />;
+    case 'rally_racing':
+      return <Flag className="w-4.5 h-4.5 text-[#E91E79]" strokeWidth={2.2} />;
+    case 'water_park':
+      return <Waves className="w-4.5 h-4.5 text-[#0EA5E9]" strokeWidth={2.2} />;
+    case 'nile_cruise':
+      return <Ship className="w-4.5 h-4.5 text-[#D97706]" strokeWidth={2.2} />;
+    case 'honeymoon':
+      return <Plane className="w-4.5 h-4.5 text-[#E91E79]" strokeWidth={2.2} />;
+    case 'hajj_umrah':
+      return <MoonStar className="w-4.5 h-4.5 text-[#52B714]" strokeWidth={2.2} />;
+    case 'talent':
+      return <Trophy className="w-4.5 h-4.5 text-[#E91E79]" strokeWidth={2.2} />;
     case 'resort':
       return <Palmtree className="w-4.5 h-4.5 text-[#52B714]" strokeWidth={2.2} />;
     case 'spa':
-      return <Sparkles className="w-4.5 h-4.5 text-[#E91E79]" strokeWidth={2.2} />;
+      return <Sparkles className="w-4.5 h-4.5 text-[#0EA5E9]" strokeWidth={2.2} />;
     case 'salt':
       return <Gem className="w-4.5 h-4.5 text-[#0EA5E9]" strokeWidth={2.2} />;
     case 'trips':
@@ -62,6 +84,33 @@ function render3DCategoryIcon(kind: EntertainmentIconKind) {
       return <Waves className="w-4.5 h-4.5 text-[#0EA5E9]" strokeWidth={2.2} />;
   }
 }
+
+/** 3D Glossy Coupon Pill with Ticket Notches & Depth Shadow */
+const Coupon3DBadge: React.FC<{ label: string }> = ({ label }) => (
+  <div className="relative overflow-hidden rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79_55%,#B80D57)] text-white px-2.5 py-1.5 shadow-[0_6px_14px_rgba(233,30,121,0.35),inset_0_1px_1px_rgba(255,255,255,0.55)] border border-[#FFB3CE]/80 flex items-center justify-center gap-1.5">
+    <span
+      aria-hidden="true"
+      className="w-2.5 h-2.5 rounded-full bg-white dark:bg-[#1F1F24] -ms-3.5 shrink-0 shadow-inner"
+    />
+    <Ticket className="w-3.5 h-3.5 text-[#FFE066] shrink-0 drop-shadow-xs" />
+    <span className="text-[10px] font-black tracking-tight text-center leading-tight line-clamp-1">
+      {label}
+    </span>
+    <span
+      aria-hidden="true"
+      className="w-2.5 h-2.5 rounded-full bg-white dark:bg-[#1F1F24] -me-3.5 shrink-0 shadow-inner"
+    />
+  </div>
+);
+
+/** Unified Fuchsia Pink Pill Ribbon for Contracted Bookings (Matching BASIT Identity) */
+const ContractedRibbon: React.FC<{ label: string }> = ({ label }) => (
+  <div className="pointer-events-none absolute top-1.5 inset-x-1.5 z-10 flex justify-center">
+    <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white text-[10px] font-black shadow-[0_4px_10px_rgba(233,30,121,0.38)] border border-white/80 tracking-normal whitespace-nowrap text-center">
+      {label}
+    </span>
+  </div>
+);
 
 export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentViewProps> = ({
   lang,
@@ -74,22 +123,39 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
   onToast,
 }) => {
   const isRtl = lang === 'ar';
-  const [filterMode, setFilterMode] = useState<'all' | 'approved_partner' | 'contract_tier'>('all');
-  const [selectedCategory, setSelectedCategory] = useState<FamilyEntertainmentCategoryItem | null>(null);
+  const [activeHub, setActiveHub] = useState<'entertainment_parties' | 'spa_salt'>(
+    'entertainment_parties'
+  );
+  const [selectedCategory, setSelectedCategory] = useState<FamilyEntertainmentCategoryItem | null>(
+    null
+  );
   const [bookingNotes, setBookingNotes] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  const visibleCategories = useMemo(() => {
-    if (filterMode === 'all') return FAMILY_ENTERTAINMENT_CATEGORIES;
-    return FAMILY_ENTERTAINMENT_CATEGORIES.filter((c) => c.agreementStatus === filterMode);
-  }, [filterMode]);
+  const entertainmentPartiesList = useMemo(
+    () => FAMILY_ENTERTAINMENT_CATEGORIES.filter((c) => c.group === 'entertainment_parties'),
+    []
+  );
+
+  const spaSaltList = useMemo(
+    () => FAMILY_ENTERTAINMENT_CATEGORIES.filter((c) => c.group === 'spa_salt'),
+    []
+  );
+
+  const contractedBookingsList = useMemo(
+    () => FAMILY_ENTERTAINMENT_CATEGORIES.filter((c) => c.group === 'contracted_bookings'),
+    []
+  );
+
+  const displayedPrimaryList =
+    activeHub === 'entertainment_parties' ? entertainmentPartiesList : spaSaltList;
 
   const handleReserveCategory = async (cat: FamilyEntertainmentCategoryItem) => {
     if (!cardActivated) {
       onToast(
         isRtl
-          ? 'يلزم تفعيل كارت باسط أولاً للاستفادة من خصم 10%.'
-          : 'Activate your BASIT Card first for 10% off.'
+          ? 'يلزم تفعيل كارت باسط أولاً للاستفادة من المزايا.'
+          : 'Activate your BASIT Card first to unlock benefits.'
       );
       setSelectedCategory(null);
       onNavigateTab('baset_card');
@@ -116,7 +182,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
       onToast(
         resp.messageAr ||
           (isRtl
-            ? `تم تسجيل طلب "${cat.titleAr}" بخصم 10% بنجاح.`
+            ? `تم تسجيل طلب "${cat.titleAr}" بنجاح.`
             : `Benefit submitted for ${cat.titleEn}.`)
       );
     } finally {
@@ -125,7 +191,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
   };
 
   return (
-    <div className="space-y-3 pb-3">
+    <div className="space-y-3.5 pb-4">
       <BasetBenefitsHeaderNav
         lang={lang}
         activeTab="baset_family_entertainment"
@@ -138,131 +204,242 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
 
       {/* Compact Destination Hero Banner */}
       <section className="relative overflow-hidden rounded-[20px] bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] border border-[#ECECF2] text-white shadow-sm">
-        <div className="relative h-[96px] w-full overflow-hidden bg-[#F9F9FB]">
+        <div className="relative aspect-[16/7] w-full overflow-hidden bg-white dark:bg-[#140E1C]">
+          <img
+            src={BASET_ENTERTAINMENT_HERO_ASSET}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-30"
+          />
           <img
             src={BASET_ENTERTAINMENT_HERO_ASSET}
             alt={isRtl ? 'الترفيه والرحلات والحفلات' : 'BASIT Leisure & Parties'}
-            className="w-full h-full object-cover"
+            loading="eager"
+            decoding="async"
+            className="relative z-0 w-full h-full object-contain"
           />
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(233,30,121,0.85),rgba(233,30,121,0.2))]" />
         </div>
 
         <div className="px-3.5 py-2.5 flex items-center justify-between gap-2.5">
           <div className="space-y-0.5 min-w-0 flex-1">
-            <h1 className="text-base font-bold text-white leading-tight">
-              {isRtl ? 'الحفلات والرحلات والترفيه العائلي' : 'Parties, Trips & Family Leisure'}
+            <h1 className="text-sm sm:text-base font-bold text-white leading-snug">
+              {isRtl ? 'حفلات ورحلات ترفيهية وعائلية' : 'Parties, Trips & Family Leisure'}
             </h1>
-            <p className="text-[11px] text-white/90 leading-snug">
+            <p className="text-[11px] text-white/95 leading-snug">
               {isRtl
-                ? 'خصم 10% عبر 8 وجهات ترفيهية ومناسبات خاصة'
-                : '10% savings across 8 leisure & trip perks'}
+                ? 'تطبيق باسط لخدمة إعاشة التغذية · الحفلات والعافية والحجوزات التعاقدية'
+                : 'BASIT Catering Service · Entertainment, Spa & Contracted Bookings'}
             </p>
           </div>
 
-          <div className="w-16 shrink-0 rounded-lg overflow-hidden border border-white/70 bg-white shadow-sm">
+          <div className="w-16 shrink-0 rounded-lg overflow-hidden border border-white/70 bg-white shadow-sm p-0.5">
             <img
               src={BASIT_OFFICIAL_CARD_ASSET}
               alt="كارت باسط الرسمي — الوجه الأمامي والخلفي"
+              loading="eager"
+              decoding="async"
               className="w-full h-auto object-contain"
             />
           </div>
         </div>
       </section>
 
-      {/* Filter Pills */}
-      <div className="flex flex-wrap items-center gap-1.5">
-        {[
-          { id: 'all' as const, ar: 'الكل (8)', en: 'All (8)' },
-          { id: 'approved_partner' as const, ar: 'خصم فوري 10%', en: 'Instant 10%' },
-          { id: 'contract_tier' as const, ar: 'حجوزات تعاقدية', en: 'Contract Tiers' },
-        ].map((pill) => {
-          const active = filterMode === pill.id;
-          return (
-            <button
-              key={pill.id}
-              type="button"
-              onClick={() => setFilterMode(pill.id)}
-              className={`min-h-[38px] px-3 py-1.5 rounded-xl text-[11px] font-bold cursor-pointer transition-all ${
-                active
-                  ? 'bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white shadow-xs'
-                  : 'bg-white dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] border border-[#ECECF2]'
-              }`}
-            >
-              {isRtl ? pill.ar : pill.en}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Compact Card Parties & Celebrations Banner */}
-      <div className="rounded-[18px] bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white px-3.5 py-2.5 shadow-sm flex items-center justify-between gap-2">
-        <div className="min-w-0 flex-1">
-          <div className="text-xs font-bold text-white leading-snug">
-            {isRtl ? 'حفلات ومناسبات الكارت (خصم 10%)' : 'Cardholder Parties (10% Off)'}
-          </div>
-          <div className="text-[10.5px] text-white/90 truncate">
-            {isRtl ? 'أفراح، أعياد ميلاد وبوفيهات مفتوحة' : 'Weddings, birthdays & buffets'}
-          </div>
-        </div>
+      {/* Two Primary 3D Grouped Hub Icons (Zero Duplication) */}
+      <div className="grid grid-cols-2 gap-2.5">
         <button
           type="button"
-          onClick={() =>
-            window.dispatchEvent(
-              new CustomEvent('basit:open-catering-modal', { detail: 'events_conference_quote' })
-            )
-          }
-          className="min-h-[38px] px-3 rounded-xl bg-white text-[#E91E79] text-[11px] font-bold shrink-0 cursor-pointer shadow-xs"
+          onClick={() => setActiveHub('entertainment_parties')}
+          className={`relative min-h-[78px] p-3 rounded-[20px] flex items-center gap-2.5 text-start cursor-pointer transition-all border ${
+            activeHub === 'entertainment_parties'
+              ? 'bg-[linear-gradient(135deg,#FFF3F8,#FFFFFF)] dark:bg-[#2A1B28] border-[#E91E79] shadow-[0_8px_18px_rgba(233,30,121,0.18)]'
+              : 'bg-white dark:bg-[#1F1F24] border-[#ECECF2] dark:border-[#3B243A] hover:border-[#FF4D8D]/50'
+          }`}
         >
-          {isRtl ? 'حجز حفلة' : 'Book Party'}
+          {/* 3D Embossed Icon Box */}
+          <div className="w-11 h-11 rounded-2xl bg-[linear-gradient(145deg,#FF5C97,#E91E79)] shadow-[0_6px_12px_rgba(233,30,121,0.35),inset_0_2px_2px_rgba(255,255,255,0.55)] flex items-center justify-center shrink-0">
+            <PartyPopper className="w-5.5 h-5.5 text-white drop-shadow-xs" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-[11.5px] font-black text-[#1F1F24] dark:text-white leading-tight">
+              {isRtl ? 'حفلات ورحلات ترفيهية وعائلية' : 'Parties, Trips & Family Fun'}
+            </div>
+            <div className="text-[9.5px] font-bold text-[#E91E79] dark:text-[#FF4D8D] mt-0.5">
+              {isRtl ? 'السيرك · السينما · بارك إيجيبت · ببجي · AutoVrooom' : 'Circus · Cinema · Park EG · PUBG · AutoVrooom'}
+            </div>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveHub('spa_salt')}
+          className={`relative min-h-[78px] p-3 rounded-[20px] flex items-center gap-2.5 text-start cursor-pointer transition-all border ${
+            activeHub === 'spa_salt'
+              ? 'bg-[linear-gradient(135deg,#F0F9FF,#FFFFFF)] dark:bg-[#192836] border-[#0EA5E9] shadow-[0_8px_18px_rgba(14,165,233,0.18)]'
+              : 'bg-white dark:bg-[#1F1F24] border-[#ECECF2] dark:border-[#3B243A] hover:border-[#0EA5E9]/50'
+          }`}
+        >
+          {/* 3D Embossed Wellness Icon Box */}
+          <div className="w-11 h-11 rounded-2xl bg-[linear-gradient(145deg,#38BDF8,#0284C7)] shadow-[0_6px_12px_rgba(14,165,233,0.35),inset_0_2px_2px_rgba(255,255,255,0.55)] flex items-center justify-center shrink-0">
+            <Gem className="w-5.5 h-5.5 text-white drop-shadow-xs" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-[11.5px] font-black text-[#1F1F24] dark:text-white leading-tight">
+              {isRtl ? 'السبا وبيت الملح' : 'Spa & Salt House'}
+            </div>
+            <div className="text-[9.5px] font-bold text-[#0284C7] dark:text-[#38BDF8] mt-0.5">
+              {isRtl ? 'جلسات الاسترخاء والاستشفاء' : 'Wellness & Halotherapy'}
+            </div>
+          </div>
         </button>
       </div>
 
-      {/* Compact 2-Column Geometry for All 8 Leisure Categories */}
-      <div className="grid grid-cols-2 gap-2.5">
-        {visibleCategories.map((cat) => (
+      {/* Parties & Events Card with 3D Coupon when Entertainment Hub is Active */}
+      {activeHub === 'entertainment_parties' && (
+        <div className="rounded-[20px] bg-[linear-gradient(135deg,#FFF3F8,#FFFFFF)] dark:bg-[#2A1B28] border border-[#FFB3CE] dark:border-[#3B243A] p-3 shadow-xs space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0 flex-1">
+              <div className="text-xs font-black text-[#E91E79] dark:text-[#FF4D8D] leading-snug">
+                {isRtl ? 'حفلات ومناسبات العائلة' : 'Cardholder Family Parties'}
+              </div>
+              <div className="text-[10.5px] font-medium text-[#5C5C66] dark:text-[#E2D9F3]">
+                {isRtl
+                  ? 'تنظيم الحفلات والمناسبات الخاصة للعائلات والمتعاقدين'
+                  : 'Weddings, birthdays & events for contracted staff'}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                window.dispatchEvent(
+                  new CustomEvent('basit:open-catering-modal', { detail: 'events_conference_quote' })
+                )
+              }
+              className="min-h-[40px] px-3.5 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white text-[11px] font-black shrink-0 cursor-pointer shadow-sm"
+            >
+              {isRtl ? 'حجز حفلة' : 'Book Party'}
+            </button>
+          </div>
+          <Coupon3DBadge
+            label={isRtl ? 'استفيد بالخصم مع باسط 10%' : 'Enjoy 10% Off with BASIT'}
+          />
+        </div>
+      )}
+
+      {/* Selected Hub Items Grid (Entertainment Parties OR Spa & Salt) — Unified Size */}
+      <div className="grid grid-cols-2 gap-2.5 items-stretch">
+        {displayedPrimaryList.map((cat) => (
           <button
             key={cat.id}
             type="button"
             onClick={() => setSelectedCategory(cat)}
-            className="group text-start rounded-[18px] overflow-hidden bg-white dark:bg-[#1F1F24] border border-[#ECECF2] hover:border-[#FF4D8D] shadow-xs flex flex-col justify-between cursor-pointer transition-all active:scale-[0.98]"
+            className="group text-start rounded-[18px] overflow-hidden bg-white dark:bg-[#1F1F24] border border-[#ECECF2] dark:border-[#3B243A] hover:border-[#FF4D8D] shadow-xs flex flex-col justify-between cursor-pointer transition-all active:scale-[0.98]"
           >
-            <div>
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F9F9FB] dark:bg-[#1F1F24]">
+            <div className="flex flex-col">
+              <div
+                className={`relative w-full overflow-hidden bg-white dark:bg-[#140E1C] ${
+                  cat.imageAspect === 'portrait' ? 'aspect-[3/4]' : 'aspect-square'
+                }`}
+              >
                 <img
                   src={cat.imageUrl}
                   alt={isRtl ? cat.titleAr : cat.titleEn}
+                  decoding="async"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  className={`relative z-0 w-full h-full ${
+                    cat.imageFit === 'contain'
+                      ? 'object-contain p-1.5'
+                      : 'object-cover object-center'
+                  } group-hover:scale-[1.03] transition-transform duration-300`}
                 />
-                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(26,5,46,0.45),transparent)]" />
-                <div className="absolute bottom-1.5 start-1.5 w-7 h-7 rounded-lg bg-white border border-[#ECECF2] shadow-sm flex items-center justify-center">
+                <div className="absolute bottom-1.5 start-1.5 z-10 w-7 h-7 rounded-lg bg-white border border-[#ECECF2] shadow-sm flex items-center justify-center">
                   {render3DCategoryIcon(cat.iconKind)}
                 </div>
-                <span className="absolute top-1.5 end-1.5 px-2 py-0.5 rounded-full bg-[#1F1F24]/85 text-white text-[9px] font-bold">
-                  {cardActivated
-                    ? isRtl ? 'خصم 10%' : '10% ON'
-                    : isRtl ? 'ميزة الكارت' : 'Card Perk'}
-                </span>
               </div>
 
-              <div className="px-2.5 pt-2 pb-1 space-y-0.5">
-                <h2 className="text-xs font-bold text-[#1F1F24] dark:text-[#FFFFFF] leading-snug line-clamp-1">
+              <div className="px-2.5 pt-2 pb-1 space-y-1">
+                <h2 className="text-xs font-black text-[#1F1F24] dark:text-[#FFFFFF] leading-snug">
                   {isRtl ? cat.titleAr : cat.titleEn}
                 </h2>
-                <p className="text-[10px] font-medium text-[#5C5C66] dark:text-[#F9F9FB]/80 line-clamp-1">
+                <p className="text-[10px] font-medium text-[#5C5C66] dark:text-[#F9F9FB]/80 leading-snug">
                   {isRtl ? cat.partnerAr : cat.partnerEn}
                 </p>
               </div>
             </div>
 
-            <div className="px-2 pb-2 pt-0.5">
-              <div className="w-full py-1 px-2 rounded-lg bg-[#FFF3F8] dark:bg-[#2A1B28] border border-[#FFB3CE]/50 text-[10px] font-bold text-[#E91E79] dark:text-[#FF4D8D] text-center leading-tight line-clamp-1">
-                {isRtl ? cat.discountBadgeAr : cat.discountBadgeEn}
-              </div>
+            <div className="px-2 pb-2 pt-1">
+              <Coupon3DBadge label={isRtl ? cat.discountBadgeAr : cat.discountBadgeEn} />
             </div>
           </button>
         ))}
       </div>
+
+      {/* Unified Contracted Bookings Section — Identical Card Size (2-Column Grid) & Fuchsia Pink Badge */}
+      <section aria-label={isRtl ? 'حجوزات تعاقدية' : 'Contracted Bookings'} className="space-y-2.5 pt-1">
+        <div className="flex items-center justify-between gap-2 px-0.5">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-xl bg-[linear-gradient(145deg,#FF5C97,#E91E79)] shadow-[0_4px_10px_rgba(233,30,121,0.28)] flex items-center justify-center shrink-0">
+              <CalendarCheck2 className="w-4 h-4 text-white" />
+            </div>
+            <div>
+              <h2 className="text-xs font-black text-[#1F1F24] dark:text-white leading-tight">
+                {isRtl ? 'حجوزات تعاقدية' : 'Contracted Bookings'}
+              </h2>
+              <p className="text-[10px] font-medium text-[#5C5C66] dark:text-[#E2D9F3]">
+                {isRtl
+                  ? 'بيكالباتروس · الأقصر وأسوان · ماليزيا · الحج والعمرة · القرى والرحلات والشاليهات'
+                  : 'Pickalbatros · Nile Cruise · Malaysia · Hajj & Umrah · Resorts & Chalets'}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5 items-stretch">
+          {contractedBookingsList.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              className="group text-start rounded-[18px] overflow-hidden bg-white dark:bg-[#1F1F24] border border-[#ECECF2] dark:border-[#3B243A] hover:border-[#FF4D8D] shadow-xs flex flex-col justify-between cursor-pointer transition-all active:scale-[0.98]"
+            >
+              <div className="flex flex-col">
+                <div
+                  className={`relative w-full overflow-hidden bg-white dark:bg-[#140E1C] ${
+                    cat.imageAspect === 'portrait' ? 'aspect-[3/4]' : 'aspect-square'
+                  }`}
+                >
+                  <img
+                    src={cat.imageUrl}
+                    alt={isRtl ? cat.titleAr : cat.titleEn}
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className={`relative z-0 w-full h-full ${
+                      cat.imageFit === 'contain'
+                        ? 'object-contain p-1.5'
+                        : 'object-cover object-center'
+                    } group-hover:scale-[1.03] transition-transform duration-300`}
+                  />
+                  <div className="absolute bottom-1.5 start-1.5 z-10 w-7 h-7 rounded-lg bg-white border border-[#ECECF2] shadow-sm flex items-center justify-center">
+                    {render3DCategoryIcon(cat.iconKind)}
+                  </div>
+                </div>
+
+                <div className="px-2.5 pt-2 pb-1 space-y-1">
+                  <h3 className="text-xs font-black text-[#1F1F24] dark:text-white leading-snug">
+                    {isRtl ? cat.titleAr : cat.titleEn}
+                  </h3>
+                  <p className="text-[10px] font-bold text-[#E91E79] dark:text-[#FF4D8D] leading-snug">
+                    {isRtl ? cat.discountBadgeAr : cat.discountBadgeEn}
+                  </p>
+                </div>
+              </div>
+
+              <div className="px-2 pb-2 pt-1">
+                <Coupon3DBadge label={isRtl ? cat.discountBadgeAr : cat.discountBadgeEn} />
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
 
       {/* Category Detail & Booking Modal */}
       {selectedCategory && (
@@ -298,13 +475,30 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
               </button>
             </div>
 
-            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#ECECF2]">
+            <div
+              className={`relative rounded-2xl overflow-hidden border border-[#ECECF2] bg-white dark:bg-[#140E1C] ${
+                selectedCategory.imageAspect === 'portrait'
+                  ? 'aspect-[3/4] w-full max-w-[280px] mx-auto'
+                  : 'aspect-square w-full max-w-[320px] mx-auto'
+              }`}
+            >
               <img
                 src={selectedCategory.imageUrl}
                 alt={isRtl ? selectedCategory.titleAr : selectedCategory.titleEn}
-                className="w-full h-full object-cover"
+                decoding="async"
+                className={`relative z-0 w-full h-full ${
+                  selectedCategory.imageFit === 'contain'
+                    ? 'object-contain p-2'
+                    : 'object-cover object-center'
+                }`}
               />
             </div>
+
+            {selectedCategory.group === 'entertainment_parties' && (
+              <Coupon3DBadge
+                label={isRtl ? selectedCategory.discountBadgeAr : selectedCategory.discountBadgeEn}
+              />
+            )}
 
             <div className="flex items-center gap-1.5 text-xs font-bold text-[#E91E79]">
               <MapPin className="w-4 h-4 shrink-0" />
@@ -351,7 +545,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
                 <span>
                   {submitting
                     ? isRtl ? 'جاري التسجيل...' : 'Submitting...'
-                    : isRtl ? 'تأكيد الاستفادة بخصم 10%' : 'Claim 10% Benefit'}
+                    : isRtl ? 'تأكيد الحجز والاستفادة بالكارت' : 'Confirm Card Benefit Request'}
                 </span>
               </button>
             ) : (

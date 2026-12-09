@@ -275,7 +275,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
           requestedQtyOrScope:
             offerScopeInput.trim() ||
             (offerKind === 'custom_package' ? customOfferScope.trim() : '') ||
-            'تفعيل العرض لمنسوبي المنشأة (خصم 10%)',
+            'تفعيل العرض لمنسوبي المنشأة بالكارت',
           notes: offerNotesInput.trim(),
         }),
       });

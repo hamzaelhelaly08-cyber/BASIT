@@ -52,8 +52,8 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
     },
     {
       id: 'baset_food_benefits',
-      labelAr: 'العروض والهدايا 10%',
-      labelEn: 'Offers & Gifts 10%',
+      labelAr: 'العروض والهدايا',
+      labelEn: 'Offers & Gifts',
       icon: UtensilsCrossed,
     },
     {
@@ -100,11 +100,11 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
                 : 'Checking Card...'
               : cardActivated
                 ? isRtl
-                  ? `مفعّل (10%) · ${card?.cardNumber.slice(-4) || 'VIP'}`
-                  : `Active (10%) · ${card?.cardNumber.slice(-4) || 'VIP'}`
+                  ? `مفعّل · ${card?.cardNumber.slice(-4) || 'VIP'}`
+                  : `Active · ${card?.cardNumber.slice(-4) || 'VIP'}`
                 : isRtl
-                  ? 'غير مفعّل — فعّل خصم 10%'
-                  : 'Inactive — Activate 10%'}
+                  ? 'غير مفعّل — فعّل الكارت'
+                  : 'Inactive — Activate Card'}
           </span>
         </button>
       </div>

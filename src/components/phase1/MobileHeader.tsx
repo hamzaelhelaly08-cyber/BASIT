@@ -77,7 +77,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
                 src={BASIT_OFFICIAL_LOGO_PNG}
                 alt="BASIT | باسط — الشعار الرسمي"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
             </span>
             {isRoot && (

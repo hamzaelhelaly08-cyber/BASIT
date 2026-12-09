@@ -7,6 +7,7 @@ import {
   THREE_CENTRAL_KITCHENS,
 } from '../data/phase1Data';
 import type { Phase1RfqSubmission } from './Phase1ServicesHub';
+import { BaitAlEilaBrandLogo } from './BaitAlEilaBrandLogo';
 
 interface VisitorContactViewProps {
   lang: LanguageCode;
@@ -162,12 +163,17 @@ export const VisitorContactView: React.FC<VisitorContactViewProps> = ({
               key={k.id}
               className="p-3 rounded-2xl bg-[#F9F9FB] dark:bg-[#140D22] border border-[#E6E0F5] dark:border-[#FF4D8D]/30 flex items-center gap-2.5"
             >
-              <img
-                src={k.officialLogoUrl || k.imageUrl}
-                alt={isRtl ? k.nameAr : k.nameEn}
-                referrerPolicy="no-referrer"
-                className="w-10 h-10 rounded-xl object-contain bg-white p-1 shrink-0"
-              />
+              {k.id === 'bait_al_eila' ? (
+                <BaitAlEilaBrandLogo className="w-10 h-10 shrink-0" />
+              ) : (
+                <img
+                  src={k.officialLogoUrl || k.imageUrl}
+                  alt={isRtl ? k.nameAr : k.nameEn}
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="w-10 h-10 rounded-xl object-contain bg-white p-1 shrink-0"
+                />
+              )}
               <div className="min-w-0">
                 <div className="text-xs font-black text-[#1F1F24] dark:text-white truncate">
                   {isRtl ? k.nameAr : k.nameEn}

@@ -49,7 +49,7 @@ function triggerBlobDownload(dataUrl: string, filename: string): void {
  */
 export async function downloadHabeBrandedQrCard(targetUrl: string): Promise<void> {
   const qrDataUrl = await QRCode.toDataURL(targetUrl, {
-    width: 560,
+    width: 1024,
     margin: 2,
     errorCorrectionLevel: 'H',
     color: { dark: '#1F1F24', light: '#ffffff' },
@@ -63,6 +63,8 @@ export async function downloadHabeBrandedQrCard(targetUrl: string): Promise<void
     triggerBlobDownload(qrDataUrl, 'Ha-Be-Direct-App-QR.png');
     return;
   }
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
 
   // White base
   ctx.fillStyle = '#ffffff';
@@ -143,7 +145,7 @@ export const RealQrCode: React.FC<RealQrCodeProps> = ({
     let active = true;
     const payload = value.trim() || 'tel:01041482940';
     QRCode.toDataURL(payload, {
-      width: Math.max(240, size * 2),
+      width: Math.max(512, size * 3),
       margin: 2,
       errorCorrectionLevel: 'M',
       color: {
@@ -173,6 +175,7 @@ export const RealQrCode: React.FC<RealQrCodeProps> = ({
           <img
             src={dataUrl}
             alt={alt}
+            decoding="async"
             className="w-full h-full object-contain block"
           />
         ) : (

@@ -386,8 +386,8 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
               />
               <span className="text-[11px] font-bold text-[#1E1633] dark:text-[#EDE9FE]">
                 {isRtl
-                  ? 'فتح حساب تعاقد مؤسسي (Corporate Account) لتفعيل خصم 10% ببطاقة باسط'
-                  : 'Enroll in BASIT Corporate Account to unlock 10% staff card perks'}
+                  ? 'فتح حساب تعاقد مؤسسي (Corporate Account) لتفعيل مزايا بطاقة باسط'
+                  : 'Enroll in BASIT Corporate Account to unlock staff card perks'}
               </span>
             </label>
 

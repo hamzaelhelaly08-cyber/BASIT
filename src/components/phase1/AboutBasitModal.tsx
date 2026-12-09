@@ -32,7 +32,7 @@ export const AboutBasitModal: React.FC<AboutBasitModalProps> = ({
               <img
                 src={BASIT_OFFICIAL_LOGO_PNG}
                 alt="BASIT | باسط — الشعار الرسمي"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
             </div>
             <div className="min-w-0">

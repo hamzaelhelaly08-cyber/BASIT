@@ -7,12 +7,11 @@ import familyLeisureHeroCleanImg from '../assets/images/family_leisure_hero_clea
 
 import circusImg from '../assets/images/al_ain_kids_circus_fun_1794529872787.jpg';
 import cinemaImg from '../assets/images/madinaty_cinema_vip_1794852898185.jpg';
-import screensGamingImg from '../assets/images/basit_family_screens_lounge_1795841341709.jpg';
-import touristResortsImg from '../assets/images/baset_tourist_resorts_1795635310828.jpg';
+import touristResortsImg from '../assets/images/contract_resorts_villa_1796723707720.jpg';
 import spaImg from '../assets/images/spa_relaxation_care_1794836174339.jpg';
 import saltHouseImg from '../assets/images/therapeutic_salt_cave_room_1795443030309.jpg';
-import familyTripsImg from '../assets/images/baset_family_trips_1795635311568.jpg';
-import coastalChaletsImg from '../assets/images/baset_coastal_chalets_1795635311736.jpg';
+import familyTripsImg from '../assets/images/contract_nile_excursion_1796723708515.jpg';
+import coastalChaletsImg from '../assets/images/contract_northcoast_chalet_1796723707140.jpg';
 
 export const BASIT_OFFICIAL_CARD_ASSET = '/assets/aistudio/___________________________________0dcab66a.png';
 export const BASET_FAMILY_CARD_ASSET = BASIT_OFFICIAL_CARD_ASSET;
@@ -51,7 +50,7 @@ export const FOOD_BENEFIT_OFFERS: BasetFoodOfferItem[] = [
     partnerBrandEn: 'CATERING MISR / CATERING EGYPT',
     primaryImage: eidMeatCleanImg,
     discountPct: 10,
-    basePriceEgp: 1950,
+    basePriceEgp: null,
     unitLabelAr: 'بوكس عائلي / 5 كجم',
     unitLabelEn: 'Family Box / 5 kg',
     contentsAr: [
@@ -65,12 +64,12 @@ export const FOOD_BENEFIT_OFFERS: BasetFoodOfferItem[] = [
       'Official CATERING MISR thermal packaging',
     ],
     termsAr: [
-      'يُطبّق خصم 10% فورياً فقط عند تفعيل كارت باسط العائلي والتحقق من الرقم التسلسلي.',
+      'تُطبّق المزايا الفورية فقط عند تفعيل كارت باسط العائلي والتحقق من الرقم التسلسلي.',
       'متاح للعاملين بالمنشآت المتعاقدة وللأسر المشتركة بالبرنامج.',
       'التسليم المبرد في القاهرة الكبرى، بدر، العبور، والعاشر من رمضان.',
     ],
     termsEn: [
-      '10% instant discount applies exclusively after verifying an active BASET Family Card.',
+      'Instant card benefits apply exclusively after verifying an active BASET Family Card.',
       'Available to contracted corporate staff & registered program families.',
       'Chilled delivery across Greater Cairo, Badr, Obour & 10th of Ramadan.',
     ],
@@ -85,7 +84,7 @@ export const FOOD_BENEFIT_OFFERS: BasetFoodOfferItem[] = [
     partnerBrandEn: 'CATERING MISR',
     primaryImage: ramadanPantryCleanImg,
     discountPct: 10,
-    basePriceEgp: 680,
+    basePriceEgp: null,
     unitLabelAr: 'كرتونة سلع متكاملة',
     unitLabelEn: 'Full Staple Carton',
     contentsAr: [
@@ -99,12 +98,12 @@ export const FOOD_BENEFIT_OFFERS: BasetFoodOfferItem[] = [
       'Tailored for family monthly stock & corporate Ramadan drives',
     ],
     termsAr: [
-      'خصم 10% مباشر لحاملي كارت باسط المفعّل عبر الكود الرقمي.',
+      'مزايا مباشرة لحاملي كارت باسط المفعّل عبر الكود الرقمي.',
       'تتوفر كميات تعاقدية للشركات والمصانع مع جدول تسليم موحد.',
       'لا يجمع مع خصومات التصفية الموسمية إلا بقرار الإدارة.',
     ],
     termsEn: [
-      'Direct 10% off for verified active BASET Family Card holders.',
+      'Direct card benefits for verified active BASET Family Card holders.',
       'Bulk enterprise schedules available for factories & corporate accounts.',
       'Cannot be combined with clearance markdowns unless authorized.',
     ],
@@ -119,7 +118,7 @@ export const FOOD_BENEFIT_OFFERS: BasetFoodOfferItem[] = [
     partnerBrandEn: 'CATERING MISR',
     primaryImage: eidKahkCleanImg,
     discountPct: 10,
-    basePriceEgp: 540,
+    basePriceEgp: null,
     unitLabelAr: 'علبة فاخرة 2 كجم',
     unitLabelEn: 'Luxury 2 kg Box',
     contentsAr: [
@@ -130,14 +129,14 @@ export const FOOD_BENEFIT_OFFERS: BasetFoodOfferItem[] = [
     contentsEn: [
       'Pure-ghee Kahk plain, agameya & walnut varieties',
       'Fresh daily butter biscuits, ghorayeba & petit-four',
-      'Signature CATERING MISR gift box eligible for BASET 10% discount',
+      'Signature CATERING MISR gift box eligible for BASET card benefits',
     ],
     termsAr: [
-      'يشترط إبراز QR كارت باسط المفعّل عند الطلب أو الاستلام للحصول على خصم 10%.',
+      'يشترط إبراز QR كارت باسط المفعّل عند الطلب أو الاستلام للحصول على الميزة المعتمدة.',
       'الحجز المسبق للكميات الكبيرة يُسلم قبل العيد بـ 48 ساعة على الأقل.',
     ],
     termsEn: [
-      'Active BASET QR presentation required at checkout/pickup for 10% off.',
+      'Active BASET QR presentation required at checkout/pickup for member benefits.',
       'Bulk pre-orders are delivered at least 48h prior to Eid.',
     ],
   },
@@ -153,7 +152,7 @@ export const FOOD_BENEFIT_OFFERS: BasetFoodOfferItem[] = [
     originTagEn: '100% Natural Dates — Jumbo & Super Jumbo (Grade A & AB)',
     primaryImage: oasisDatesCleanImg,
     discountPct: 10,
-    basePriceEgp: 420,
+    basePriceEgp: null,
     unitLabelAr: 'عبوة مختارة (مقاسات S, M, L, Jumbo)',
     unitLabelEn: 'Selected Box (S, M, L, Jumbo)',
     contentsAr: [
@@ -167,11 +166,11 @@ export const FOOD_BENEFIT_OFFERS: BasetFoodOfferItem[] = [
       'High-end wooden & carton gift presentation boxes',
     ],
     termsAr: [
-      'خصم 10% فوري لحاملي بطاقة باسط العائلية المفعّلة.',
+      'ميزة فورية لحاملي بطاقة باسط العائلية المفعّلة.',
       'متاح للشحن الفوري لجميع الشركات والمصانع والأفراد في مصر.',
     ],
     termsEn: [
-      'Instant 10% discount for active BASET Family Card holders.',
+      'Instant card benefit for active BASET Family Card holders.',
       'Available for immediate dispatch across corporate accounts in Egypt.',
     ],
   },
@@ -187,7 +186,7 @@ export const FOOD_BENEFIT_OFFERS: BasetFoodOfferItem[] = [
     originTagEn: 'Traditional Premium Sweets — Made in Egypt',
     primaryImage: mawlidSweetBoxImg,
     discountPct: 10,
-    basePriceEgp: 750,
+    basePriceEgp: null,
     unitLabelAr: 'صندوق خشبي تراثي فاخر',
     unitLabelEn: 'Luxury Wooden Chest',
     contentsAr: [
@@ -201,29 +200,51 @@ export const FOOD_BENEFIT_OFFERS: BasetFoodOfferItem[] = [
       'Reusable handcrafted wooden chest box with BASIT insignia',
     ],
     termsAr: [
-      'يسري خصم 10% الفوري باستخدام كارت باسط المفعّل.',
+      'تسري مزايا الكارت الفورية باستخدام كارت باسط المفعّل.',
       'متاح لحجوزات الشركات والجهات الحكومية والخاصة.',
     ],
     termsEn: [
-      '10% instant discount applies with active BASET card verification.',
+      'Instant card benefits apply with active BASET card verification.',
       'Available for corporate and institutional bulk reservations.',
     ],
   },
 ];
 
+export const PARK_EGYPT_ASSET = '/assets/aistudio/737467796_1328232779472740_6858783166757616304_n_3ff7b0a1.jpg';
+export const PAINTBALL_PUBG_ASSET = '/assets/aistudio/872007723_1433511518944865_5570099279482461810_n_c0f6d8f7.jpg';
+export const AUTOVROOOM_ASSET = '/assets/aistudio/unnamed__1__d705afdb.jpg';
+export const PICKALBATROS_NEVERLAND_ASSET = '/assets/aistudio/493198954__1__162081cf.jpg';
+export const LUXOR_ASWAN_NILE_CRUISE_ASSET = '/assets/aistudio/images__2__ff99e99d.jpg';
+export const MALAYSIA_HONEYMOON_ASSET = '/assets/aistudio/image_f8e280fd.png';
+export const BASIT_HAJJ_UMRAH_ASSET = '/assets/aistudio/_______________________8eae9be8.png';
+export const BASIT_TALENT_ASSET = '/assets/aistudio/image_7d2d174b.png';
+
 export type EntertainmentIconKind =
   | 'circus'
   | 'cinema'
-  | 'screens'
+  | 'park_egypt'
+  | 'paintball'
+  | 'rally_racing'
+  | 'water_park'
+  | 'nile_cruise'
+  | 'honeymoon'
+  | 'hajj_umrah'
+  | 'talent'
   | 'resort'
   | 'spa'
   | 'salt'
   | 'trips'
   | 'chalets';
 
+export type EntertainmentHubGroup =
+  | 'entertainment_parties'
+  | 'spa_salt'
+  | 'contracted_bookings';
+
 export interface FamilyEntertainmentCategoryItem {
   id: string;
   iconKind: EntertainmentIconKind;
+  group: EntertainmentHubGroup;
   titleAr: string;
   titleEn: string;
   partnerAr: string;
@@ -231,6 +252,9 @@ export interface FamilyEntertainmentCategoryItem {
   locationAr: string;
   locationEn: string;
   imageUrl: string;
+  imageFit?: 'cover' | 'contain';
+  imageAspect?: 'landscape' | 'portrait' | 'square';
+  hasWhiteBg?: boolean;
   discountBadgeAr: string;
   discountBadgeEn: string;
   agreementStatus: 'approved_partner' | 'contract_tier';
@@ -244,6 +268,7 @@ export const FAMILY_ENTERTAINMENT_CATEGORIES: FamilyEntertainmentCategoryItem[] 
   {
     id: 'cat_circus',
     iconKind: 'circus',
+    group: 'entertainment_parties',
     titleAr: 'السيرك',
     titleEn: 'Circus & Live Shows',
     partnerAr: 'السيرك الكبير أمام مول العين',
@@ -251,17 +276,18 @@ export const FAMILY_ENTERTAINMENT_CATEGORIES: FamilyEntertainmentCategoryItem[] 
     locationAr: 'أمام مول العين — مدينة بدر / السخنة',
     locationEn: 'Opposite Al Ain Mall — Badr / Sokhna',
     imageUrl: circusImg,
-    discountBadgeAr: 'خصم يصل إلى 10% بالكارت',
-    discountBadgeEn: 'Up to 10% Off with Card',
+    discountBadgeAr: 'استفيد بالخصم مع باسط 10%',
+    discountBadgeEn: 'Enjoy 10% Off with BASIT',
     agreementStatus: 'approved_partner',
     summaryAr: 'عروض بهلوانية ومهرجين واستعراضات عائلية حية آمنة للأطفال والكبار.',
     summaryEn: 'Live acrobatic & family shows tailored for children and families.',
-    termsAr: 'يُطبق الخصم عند تفعيل كارت باسط وإبراز الكود بشباك التذاكر أو الحجز المسبق.',
-    termsEn: 'Discount applies upon verified BASET Card QR check at box office.',
+    termsAr: 'يُطبق العرض عند تفعيل كارت باسط وإبراز الكود بشباك التذاكر أو الحجز المسبق.',
+    termsEn: 'Benefit applies upon verified BASET Card QR check at box office.',
   },
   {
     id: 'cat_cinemas',
     iconKind: 'cinema',
+    group: 'entertainment_parties',
     titleAr: 'السينمات وأحدث الأفلام',
     titleEn: 'Cinemas & Latest Movies',
     partnerAr: 'سينما مدينتي VIP وسينما دايموند العاشر',
@@ -269,53 +295,98 @@ export const FAMILY_ENTERTAINMENT_CATEGORIES: FamilyEntertainmentCategoryItem[] 
     locationAr: 'مدينتي · العاشر من رمضان',
     locationEn: 'Madinaty · 10th of Ramadan',
     imageUrl: cinemaImg,
-    discountBadgeAr: 'خصم 10% تذاكر العائلة',
-    discountBadgeEn: '10% Family Ticket Discount',
+    discountBadgeAr: 'استفيد بالخصم مع باسط 10%',
+    discountBadgeEn: 'Enjoy 10% Off with BASIT',
     agreementStatus: 'approved_partner',
     summaryAr: 'قاعات عرض مجهزة لأحدث أفلام الموسم بتجربة عائلية وباقات سناكس.',
     summaryEn: 'Latest blockbuster screenings with VIP seating and family snack packages.',
-    termsAr: 'يسري الخصم على تذاكر الدرجة القياسية والعائلية طوال أيام الأسبوع لحاملي الكارت.',
+    termsAr: 'يسري العرض على تذاكر الدرجة القياسية والعائلية طوال أيام الأسبوع لحاملي الكارت.',
     termsEn: 'Valid on standard & family tickets all week for active card holders.',
   },
   {
-    id: 'cat_screens',
-    iconKind: 'screens',
-    titleAr: 'الشاشات والترفيه',
-    titleEn: 'Screens & Interactive Play',
-    partnerAr: 'صالات الشاشات التفاعلية والألعاب',
-    partnerEn: 'Interactive Screens & Play Lounge',
-    locationAr: 'مول العين · مناطق ألعاب العائلات',
-    locationEn: 'Al Ain Mall · Family Play Zones',
-    imageUrl: screensGamingImg,
-    discountBadgeAr: 'خصم 10% باقات اللعب',
-    discountBadgeEn: '10% Play Passes Off',
+    id: 'cat_park_egypt',
+    iconKind: 'park_egypt',
+    group: 'entertainment_parties',
+    titleAr: 'بارك إيجيبت (Park Egypt)',
+    titleEn: 'Park Egypt Entertainment',
+    partnerAr: 'PARK-EG ENTERTAINMENT — كارتينج وملاهي وألعاب جماعية',
+    partnerEn: 'PARK-EG Go-Kart & Outdoor Games',
+    locationAr: 'مدينة الألعاب والترفيه — بارك إيجيبت',
+    locationEn: 'Park Egypt Entertainment Arena',
+    imageUrl: PARK_EGYPT_ASSET,
+    imageFit: 'contain',
+    imageAspect: 'portrait',
+    discountBadgeAr: 'استفيد بالخصم مع باسط 10%',
+    discountBadgeEn: 'Enjoy 10% Off with BASIT',
     agreementStatus: 'approved_partner',
-    summaryAr: 'ألعاب واقع افتراضي وشاشات تفاعلية ومسابقات عائلية وجوائز فورية.',
-    summaryEn: 'VR lounges, interactive screens, arcade stations & family tournaments.',
-    termsAr: 'خصم 10% على كروت الشحن الترفيهية عند التفعيل المسبق لكارت باسط.',
-    termsEn: '10% off entertainment recharge cards with verified BASET activation.',
+    summaryAr: 'تجربة سباقات الكارتينج والألعاب الجماعية والمنافسات العائلية والشبابية في بارك إيجيبت.',
+    summaryEn: 'Go-kart racing, outdoor arenas, and squad challenges at Park Egypt.',
+    termsAr: 'يسري الكوبون لحاملي كارت باسط المفعّل عند الحجز أو إبراز الكود في شباك التذاكر.',
+    termsEn: 'Valid for active BASIT cardholders upon booking or QR verification at gate.',
   },
   {
-    id: 'cat_resorts',
-    iconKind: 'resort',
-    titleAr: 'القرى السياحية',
-    titleEn: 'Tourist Resorts & Villages',
-    partnerAr: 'منتجعات وقرى السخنة والبحر الأحمر',
-    partnerEn: 'Ain Sokhna & Red Sea Partner Resorts',
-    locationAr: 'العين السخنة · البحر الأحمر',
-    locationEn: 'Ain Sokhna · Red Sea Coast',
-    imageUrl: touristResortsImg,
-    discountBadgeAr: 'مزايا وحجوزات تعاقدية',
-    discountBadgeEn: 'Contracted Resort Perks',
+    id: 'cat_paintball_pubg',
+    iconKind: 'paintball',
+    group: 'entertainment_parties',
+    titleAr: 'لعبة ببجي / Paintball',
+    titleEn: 'PUBG Paintball Arena',
+    partnerAr: 'PARK-EG Paintball Squad',
+    partnerEn: 'PARK-EG Paintball Squad',
+    locationAr: 'ساحة البينت بول — بارك إيجيبت',
+    locationEn: 'Paintball Tactical Field — Park Egypt',
+    imageUrl: PAINTBALL_PUBG_ASSET,
+    imageFit: 'contain',
+    imageAspect: 'portrait',
+    discountBadgeAr: 'استفيد بالخصم مع باسط 10%',
+    discountBadgeEn: 'Enjoy 10% Off with BASIT',
+    agreementStatus: 'approved_partner',
+    summaryAr: 'مباريات ومواجهات بينت بول بنظام فرق ببجي الواقعية مع تجهيزات السلامة الكاملة.',
+    summaryEn: 'Real-life PUBG-style Paintball team battles with full safety gear.',
+    termsAr: 'متاح لحجوزات المجموعات والأصدقاء والعائلات باستخدام كارت باسط المفعّل.',
+    termsEn: 'Available for groups, friends, and corporate teams with active BASIT card.',
+  },
+  {
+    id: 'cat_autovrooom_rally',
+    iconKind: 'rally_racing',
+    group: 'entertainment_parties',
+    titleAr: 'أوتو فروم — سباق الرالي (AutoVrooom)',
+    titleEn: 'AutoVrooom Rally Race Track',
+    partnerAr: 'AutoVrooom International Race Track',
+    partnerEn: 'AutoVrooom International Race Track',
+    locationAr: 'حلبة AutoVrooom الدولية لسباقات الرالي',
+    locationEn: 'AutoVrooom International Rally Circuit',
+    imageUrl: AUTOVROOOM_ASSET,
+    discountBadgeAr: 'استفيد بالخصم مع باسط 10%',
+    discountBadgeEn: 'Enjoy 10% Off with BASIT',
+    agreementStatus: 'approved_partner',
+    summaryAr: 'حلبة سباق رالي وكارتينج دولية مجهزة للمنافسات الفردية والفرق وتجربة القيادة الرياضية في مسار احترافي وآمن.',
+    summaryEn: 'International rally & karting race circuit equipped for solo sprints, team competitions, and safe motorsport thrills.',
+    termsAr: 'يسري الكوبون لحاملي كارت باسط المفعّل على جولات السباق والتذاكر عند الحجز أو إبراز الكود بالحلبة.',
+    termsEn: 'Valid for active BASIT cardholders on race sessions & tickets upon booking or trackside QR check.',
+  },
+  {
+    id: 'cat_chalets',
+    iconKind: 'chalets',
+    group: 'entertainment_parties',
+    titleAr: 'الشاليهات',
+    titleEn: 'Beachfront Family Chalets',
+    partnerAr: 'شاليهات العائلات — الساحل والسخنة',
+    partnerEn: 'Coastal & Lagoon Family Chalets',
+    locationAr: 'الساحل الشمالي · العين السخنة',
+    locationEn: 'North Coast · Ain Sokhna',
+    imageUrl: coastalChaletsImg,
+    discountBadgeAr: 'استفيد بالخصم مع باسط 10%',
+    discountBadgeEn: 'Enjoy 10% Off with BASIT',
     agreementStatus: 'contract_tier',
-    summaryAr: 'حجوزات اليوم الواحد والإقامة العائلية بأسعار تعاقدية عبر باسط.',
-    summaryEn: 'Day-use & family resort stays with partner-verified BASET rates.',
-    termsAr: 'خاضع لتوافر الغرف وموافقة الحجز المسبق وفق اتفاقية المنشأة المتعاقدة.',
-    termsEn: 'Subject to seasonal availability & verified pre-booking approval.',
+    summaryAr: 'وحدات وشاليهات عائلية مطلة على البحر بإدارة حجز مضمونة وشفافة.',
+    summaryEn: 'Handpicked family beachfront chalets with transparent partner booking.',
+    termsAr: 'يؤكد الحجز بعد مراجعة التواريخ وسريان تفعيل كارت باسط العائلي.',
+    termsEn: 'Rate confirmed upon date approval & active card verification.',
   },
   {
     id: 'cat_spa',
     iconKind: 'spa',
+    group: 'spa_salt',
     titleAr: 'السبا',
     titleEn: 'Spa & Wellness Lounge',
     partnerAr: 'سبا وحمام مغربي العائلات — العين',
@@ -323,8 +394,8 @@ export const FAMILY_ENTERTAINMENT_CATEGORIES: FamilyEntertainmentCategoryItem[] 
     locationAr: 'مول العين — مدينة بدر',
     locationEn: 'Al Ain Mall — Badr City',
     imageUrl: spaImg,
-    discountBadgeAr: 'خصم 10% جلسات العناية',
-    discountBadgeEn: '10% Wellness Sessions',
+    discountBadgeAr: 'جلسات العناية والاسترخاء',
+    discountBadgeEn: 'Wellness & Spa Sessions',
     agreementStatus: 'approved_partner',
     summaryAr: 'جلسات استرخاء، حمام مغربي وبخار، وعناية متكاملة في خصوصية تامة.',
     summaryEn: 'Relaxation therapy, steam & Moroccan hammam sessions with privacy.',
@@ -334,6 +405,7 @@ export const FAMILY_ENTERTAINMENT_CATEGORIES: FamilyEntertainmentCategoryItem[] 
   {
     id: 'cat_salt_house',
     iconKind: 'salt',
+    group: 'spa_salt',
     titleAr: 'بيت الملح',
     titleEn: 'Salt House Halotherapy',
     partnerAr: 'كهف وبيت الملح الاستشفائي',
@@ -341,17 +413,122 @@ export const FAMILY_ENTERTAINMENT_CATEGORIES: FamilyEntertainmentCategoryItem[] 
     locationAr: 'مركز العافية — مول العين',
     locationEn: 'Wellness Wing — Al Ain Mall',
     imageUrl: saltHouseImg,
-    discountBadgeAr: 'خصم 10% جلسات الاستشفاء',
-    discountBadgeEn: '10% Salt Cave Sessions',
+    discountBadgeAr: 'جلسات الاستشفاء العائلية',
+    discountBadgeEn: 'Salt Cave Sessions',
     agreementStatus: 'approved_partner',
     summaryAr: 'غرف ملح طبيعي لتنقية الجهاز التنفسي وتجديد الطاقة للعائلة والأطفال.',
     summaryEn: 'Natural mineral salt therapy rooms for respiratory wellness & calm.',
-    termsAr: 'الخصم مفعّل للعضو والتابعين من الدرجة الأولى عند التفعيل الموثق.',
-    termsEn: 'Verified 10% discount extends to member and registered family guests.',
+    termsAr: 'العرض مفعّل للعضو والتابعين من الدرجة الأولى عند التفعيل الموثق.',
+    termsEn: 'Verified benefit extends to member and registered family guests.',
+  },
+  {
+    id: 'cat_pickalbatros_neverland',
+    iconKind: 'water_park',
+    group: 'contracted_bookings',
+    titleAr: 'بيكالباتروس جنغل أكوا بارك | نيفرلاند الغردقة',
+    titleEn: 'Pickalbatros Jungle Aqua Park | Neverland Hurghada',
+    partnerAr: 'الوطنية اللوجيستية متعهدي إعاشة التغذية',
+    partnerEn: 'National Logistics Catering Contractors',
+    locationAr: 'نيفرلاند الغردقة — البحر الأحمر',
+    locationEn: 'Neverland Hurghada — Red Sea',
+    imageUrl: PICKALBATROS_NEVERLAND_ASSET,
+    imageFit: 'contain',
+    imageAspect: 'landscape',
+    discountBadgeAr: 'أيام في الصيف بأقوى خصم للعاملين والمتعاقدين مع الوطنية اللوجيستية متعهدي إعاشة التغذية',
+    discountBadgeEn: 'Summer days with top discount for National Logistics Catering Contractors',
+    agreementStatus: 'contract_tier',
+    summaryAr: 'إضافة أيام مميزة في الصيف بأقوى خصم للعاملين والمتعاقدين مع الوطنية اللوجيستية متعهدي إعاشة التغذية في منتجع وأكوا بارك بيكالباتروس نيفرلاند الغردقة.',
+    summaryEn: 'Summer stays & water park fun at Pickalbatros Jungle Aqua Park Neverland Hurghada with exclusive top discounts for National Logistics Catering Contractors.',
+    termsAr: 'أقوى خصم حصري للعاملين والمتعاقدين مع الوطنية اللوجيستية متعهدي إعاشة التغذية عبر كارت باسط المفعّل والحجز التعاقدي المسبق وفق توافر التواريخ الصيفية.',
+    termsEn: 'Exclusive summer discount for employees & contracted entities of National Logistics Catering Contractors via active BASIT Card pre-booking.',
+  },
+  {
+    id: 'cat_luxor_aswan_nile',
+    iconKind: 'nile_cruise',
+    group: 'contracted_bookings',
+    titleAr: 'رحلات الأقصر وأسوان النيلية',
+    titleEn: 'Luxor & Aswan Nile Cruises',
+    partnerAr: 'الوطنية اللوجيستية متعهدي إعاشة التغذية',
+    partnerEn: 'National Logistics Catering Contractors',
+    locationAr: 'الأقصر · أسوان · النيل الساحر',
+    locationEn: 'Luxor · Aswan · Nile Cruise',
+    imageUrl: LUXOR_ASWAN_NILE_CRUISE_ASSET,
+    imageFit: 'contain',
+    imageAspect: 'square',
+    hasWhiteBg: true,
+    discountBadgeAr: 'بأقوى خصم للعاملين والمتعاقدين مع الوطنية اللوجيستية متعهدي إعاشة التغذية',
+    discountBadgeEn: 'Top discount for National Logistics Catering Contractors',
+    agreementStatus: 'contract_tier',
+    summaryAr: 'رحلات الأقصر وأسوان النيلية بأقوى خصم للعاملين والمتعاقدين مع الوطنية اللوجيستية متعهدي إعاشة التغذية مع إقامة فندقية عائمة وبرامج سياحية متكاملة.',
+    summaryEn: 'Luxor & Aswan Nile cruises with exclusive top discounts for employees & contracted partners of National Logistics Catering Contractors.',
+    termsAr: 'يسري الخصم القوي الحصري للعاملين والمتعاقدين مع الوطنية اللوجيستية متعهدي إعاشة التغذية بالحجز التعاقدي المسبق وإبراز كارت باسط المفعّل.',
+    termsEn: 'Exclusive discount for National Logistics Catering Contractors staff & contracted partners with active BASIT Card reservation.',
+  },
+  {
+    id: 'cat_malaysia_honeymoon',
+    iconKind: 'honeymoon',
+    group: 'contracted_bookings',
+    titleAr: 'شهر العسل في ماليزيا — 10 أيام',
+    titleEn: 'Malaysia Honeymoon — 10 Days',
+    partnerAr: 'أقوى العروض الحصرية · الوطنية اللوجيستية متعهدي إعاشة التغذية',
+    partnerEn: 'Exclusive Offer · National Logistics Catering Contractors',
+    locationAr: 'ماليزيا — كوالالمبور والجزر الساحرة (10 أيام)',
+    locationEn: 'Malaysia — Kuala Lumpur & Islands (10 Days)',
+    imageUrl: MALAYSIA_HONEYMOON_ASSET,
+    imageFit: 'contain',
+    imageAspect: 'landscape',
+    discountBadgeAr: 'أقوى العروض الحصرية للعاملين والمتعاقدين مع الوطنية اللوجيستية متعهدي إعاشة التغذية',
+    discountBadgeEn: 'Exclusive offer for National Logistics Catering Contractors',
+    agreementStatus: 'contract_tier',
+    summaryAr: 'برنامج شهر العسل في ماليزيا لمدة 10 أيام بأقوى العروض الحصرية للعاملين والمتعاقدين مع الوطنية اللوجيستية متعهدي إعاشة التغذية شامل الإقامة والتنقلات والجولات السياحية.',
+    summaryEn: '10-day Malaysia Honeymoon package with exclusive top discounts for National Logistics Catering Contractors employees & contracted partners.',
+    termsAr: 'عرض حصري للعاملين والمتعاقدين مع الوطنية اللوجيستية متعهدي إعاشة التغذية عبر الحجز التعاقدي المسبق وتفعيل كارت باسط.',
+    termsEn: 'Exclusive for National Logistics Catering Contractors staff & contracted entities upon active BASIT Card pre-booking.',
+  },
+  {
+    id: 'cat_hajj_umrah',
+    iconKind: 'hajj_umrah',
+    group: 'contracted_bookings',
+    titleAr: 'رحلات الحج والعمرة (باسط)',
+    titleEn: 'BASIT Hajj & Umrah Trips',
+    partnerAr: 'فتح باب التقسيط طوال العام للعمرة طوال العام · عرض خاص للعاملين المتعاقدين مع الوطنية اللوجيستية',
+    partnerEn: 'Year-Round Umrah Installments Open · Exclusive for National Logistics Staff & Partners',
+    locationAr: 'مكة المكرمة · المدينة المنورة — رحلات طوال العام',
+    locationEn: 'Makkah & Madinah — Year-Round Departures',
+    imageUrl: BASIT_HAJJ_UMRAH_ASSET,
+    imageFit: 'contain',
+    imageAspect: 'portrait',
+    discountBadgeAr: 'عرض خاص للعاملين والمتعاقدين مع الوطنية اللوجيستية',
+    discountBadgeEn: 'Special offer for National Logistics',
+    agreementStatus: 'contract_tier',
+    summaryAr: 'فتح باب التقسيط طوال العام للعمرة طوال العام ورحلات الحج — عرض خاص وحصري للعاملين والمتعاقدين مع الوطنية اللوجيستية متعهدي إعاشة التغذية بتقسيط ميسر وإقامة فندقية قريبة من الحرم.',
+    summaryEn: 'Year-round Umrah & Hajj installment program exclusively for employees & contracted partners of National Logistics Catering Contractors.',
+    termsAr: 'يسري نظام فتح باب التقسيط طوال العام للعمرة طوال العام كعرض خاص للعاملين والمتعاقدين مع الوطنية اللوجيستية عبر الحجز التعاقدي وكارت باسط المفعّل.',
+    termsEn: 'Year-round installment plan available exclusively for National Logistics employees & contracted partners via BASIT Card.',
+  },
+  {
+    id: 'cat_resorts',
+    iconKind: 'resort',
+    group: 'contracted_bookings',
+    titleAr: 'القرى السياحية',
+    titleEn: 'Tourist Resorts & Villages',
+    partnerAr: 'منتجعات وقرى السخنة والبحر الأحمر',
+    partnerEn: 'Ain Sokhna & Red Sea Partner Resorts',
+    locationAr: 'العين السخنة · البحر الأحمر',
+    locationEn: 'Ain Sokhna · Red Sea Coast',
+    imageUrl: touristResortsImg,
+    discountBadgeAr: 'بالحجز التعاقدي',
+    discountBadgeEn: 'By Contracted Booking',
+    agreementStatus: 'contract_tier',
+    summaryAr: 'حجوزات اليوم الواحد والإقامة العائلية بباقات تعاقدية معتمدة عبر باسط.',
+    summaryEn: 'Day-use & family resort stays with partner-verified BASET rates.',
+    termsAr: 'خاضع لتوافر الغرف وموافقة الحجز المسبق وفق اتفاقية المنشأة المتعاقدة.',
+    termsEn: 'Subject to seasonal availability & verified pre-booking approval.',
   },
   {
     id: 'cat_trips',
     iconKind: 'trips',
+    group: 'contracted_bookings',
     titleAr: 'الرحلات',
     titleEn: 'Family Trips & Excursions',
     partnerAr: 'برنامج رحلات النيل والمعالم للعائلات',
@@ -359,30 +536,13 @@ export const FAMILY_ENTERTAINMENT_CATEGORIES: FamilyEntertainmentCategoryItem[] 
     locationAr: 'القاهرة · النيل · العين السخنة',
     locationEn: 'Cairo · Nile Cruise · Ain Sokhna',
     imageUrl: familyTripsImg,
-    discountBadgeAr: 'ميزة تعاقدية حتى 10%',
-    discountBadgeEn: 'Up to 10% Group Benefit',
+    discountBadgeAr: 'بالحجز التعاقدي',
+    discountBadgeEn: 'By Contracted Booking',
     agreementStatus: 'contract_tier',
     summaryAr: 'رحلات نيلية ويوميات عائلية شاملة النقل والضيافة بوجبات باسط.',
     summaryEn: 'Curated Nile & heritage day trips with transport and BASIT hospitality.',
     termsAr: 'تنفذ الرحلات وفق الجدول المعتمد للمجموعات والأسر المشتركة بالكارت.',
     termsEn: 'Scheduled group departures subject to verified card-holder roster.',
   },
-  {
-    id: 'cat_chalets',
-    iconKind: 'chalets',
-    titleAr: 'الشاليهات',
-    titleEn: 'Beachfront Family Chalets',
-    partnerAr: 'شاليهات العائلات — الساحل والسخنة',
-    partnerEn: 'Coastal & Lagoon Family Chalets',
-    locationAr: 'الساحل الشمالي · العين السخنة',
-    locationEn: 'North Coast · Ain Sokhna',
-    imageUrl: coastalChaletsImg,
-    discountBadgeAr: 'خصم 10% إقامة موثقة',
-    discountBadgeEn: '10% Verified Stay Off',
-    agreementStatus: 'contract_tier',
-    summaryAr: 'وحدات وشاليهات عائلية مطلة على البحر بإدارة حجز مضمونة وشفافة.',
-    summaryEn: 'Handpicked family beachfront chalets with transparent partner booking.',
-    termsAr: 'يؤكد الخصم 10% بعد مراجعة التواريخ وسريان تفعيل كارت باسط العائلي.',
-    termsEn: '10% rate confirmed upon date approval & active card verification.',
-  },
 ];
+

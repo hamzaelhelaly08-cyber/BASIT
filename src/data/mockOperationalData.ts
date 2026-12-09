@@ -884,8 +884,8 @@ export const ADMIN_MODULES: AdminModule[] = [
     iconName: 'TicketPercent',
     kpiPrimary: {
       value: '8 كوبونات',
-      labelAr: 'متاحة بخصم حتى 10%',
-      labelEn: 'Active coupons (up to 10%)'
+      labelAr: 'متاحة بمزايا الكارت',
+      labelEn: 'Active member coupons'
     },
     kpiSecondary: {
       value: '18,450 ج.م',
@@ -1394,7 +1394,7 @@ export const SERRATED_COUPONS = [
     id: 'cp-101',
     code: 'NAT-RAMADAN-10',
     titleAr: 'كوبون كرتونة رمضان للشركات',
-    discountText: '10% خصم',
+    discountText: 'ميزة الكارت',
     validUntil: '15 شعبان 1448',
     usedCount: 420,
     maxUses: 1000,

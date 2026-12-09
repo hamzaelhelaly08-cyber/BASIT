@@ -84,6 +84,8 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                 <img
                   src={activeKitchen.imageUrl}
                   alt={isRtl ? activeKitchen.nameAr : activeKitchen.nameEn}
+                  loading="eager"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
@@ -125,6 +127,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                       <img
                         src={activeKitchen.officialLogoUrl}
                         alt={isRtl ? `شعار ${activeKitchen.nameAr}` : `${activeKitchen.nameEn} Official Logo`}
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-11 h-11 rounded-xl object-contain bg-white"
                       />
@@ -307,6 +310,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                         src={item.dishImageUrl}
                         alt={isRtl ? item.nameAr : item.nameEn}
                         loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover"
                       />
@@ -400,6 +404,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                   <img
                     src={kitchen.officialLogoUrl}
                     alt={isRtl ? `شعار ${kitchen.nameAr}` : `${kitchen.nameEn} logo`}
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-contain rounded-lg"
                   />

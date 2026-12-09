@@ -90,6 +90,8 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
             <img
               src={BASIT_OFFICIAL_CARD_ASSET}
               alt="كارت باسط الرسمي المعتمد — الوجه الأمامي والخلفي"
+              loading="eager"
+              decoding="async"
               className="relative z-10 w-full h-auto max-h-[220px] object-contain mx-auto rounded-xl"
             />
           </div>
@@ -109,7 +111,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
           <div className="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-[#FFB3CE] via-[#FACC15] to-[#EAB308] border border-white/80 shadow-[0_8px_24px_rgba(234,179,8,0.45)]">
             <ShieldCheck className="w-5 h-5 text-[#2A1459]" />
             <span className="text-sm font-black text-[#2A1459]">
-              {isRtl ? 'خصومات ومزايا تصل إلى 10%' : 'Up to 10% Family Discounts'}
+              {isRtl ? 'مزايا وعروض حصرية للعائلة' : 'Exclusive Family Card Benefits'}
             </span>
           </div>
 

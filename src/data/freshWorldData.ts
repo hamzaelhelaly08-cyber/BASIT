@@ -178,12 +178,12 @@ export const B2B_HERO_CAROUSEL_SLIDES: B2BHeroSlide[] = [
     imageUrl: basitLoyaltyCardHeroImg,
     tagAr: 'مزايا العاملين المتعاقدين | BASIT Card',
     tagEn: 'BASIT Contracted Staff Card',
-    titleAr: 'بطاقة باسط — مزايا وخصم 10% للجهات المتعاقدة',
-    titleEn: 'BASIT Card — 10% Benefits for Contracted Staff',
+    titleAr: 'بطاقة باسط — مزايا للجهات المتعاقدة',
+    titleEn: 'BASIT Card — Benefits for Contracted Staff',
     subtitleAr:
       'مزايا معتمدة للعاملين وأسرهم في المنشآت والمصانع المتعاقدة مع منظومة باسط للإعاشة',
     subtitleEn:
-      'Approved perks and 10% benefits for employees at BASIT contracted factories & companies',
+      'Approved perks and benefits for employees at BASIT contracted factories & companies',
     ctaAr: 'عرض بطاقة باسط',
     ctaEn: 'Open BASIT Card',
     actionType: 'basit_card',

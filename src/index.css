@@ -96,6 +96,18 @@ a,
   touch-action: manipulation;
 }
 
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+svg {
+  shape-rendering: geometricPrecision;
+  text-rendering: geometricPrecision;
+}
+
 /* =========================================================
    BASIT | باسط — UNIFIED 3D PEARL SURFACES & HIGH CONTRAST
    ========================================================= */

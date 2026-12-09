@@ -122,6 +122,8 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
           src="/assets/aistudio/__________________________________751980c6.png"
           alt=""
           aria-hidden="true"
+          loading="eager"
+          decoding="async"
           referrerPolicy="no-referrer"
           className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-75 dark:opacity-60"
         />
@@ -173,6 +175,8 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
               <img
                 src="/assets/aistudio/image_04f37501.png"
                 alt="BASIT ZERO — خدمات المطاعم والنمو"
+                loading="eager"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-contain rounded-[22px] drop-shadow-[0_10px_18px_rgba(233,30,121,0.32)]"
               />
@@ -238,6 +242,8 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
             setSelectedRestId(restId);
             setActiveTab('portal');
           }}
+          onOpenGrow={() => setActiveTab('grow')}
+          onOpenReports={() => setActiveTab('reports')}
           onToast={onToast}
         />
       )}
