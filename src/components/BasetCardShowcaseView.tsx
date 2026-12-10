@@ -188,8 +188,8 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
         onBackHome={onBackHome}
       />
 
-      {/* Interactive 3D BASIT Benefits Card Stage — Frosted Glass Transparency */}
-      <section className="relative overflow-hidden rounded-[26px] bg-white/45 dark:bg-[#1F1F24]/55 backdrop-blur-xl backdrop-saturate-150 text-[#1F1F24] dark:text-[#FFFFFF] border border-white/80 dark:border-[#FF4D8D]/40 ring-1 ring-[#FF4D8D]/20 shadow-[0_20px_48px_-14px_rgba(233,30,121,0.22),inset_0_1px_1px_rgba(255,255,255,0.85)] p-4 space-y-4">
+      {/* Interactive 3D BASIT Benefits Card Stage — Royal Islamic Pearl & Gold */}
+      <section className="relative overflow-hidden rounded-[26px] basit-royale-card basit-signature-gold-edge text-[#1F1F24] dark:text-[#FFFFFF] p-4 space-y-4">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-14 -end-14 w-52 h-52 rounded-full bg-[#FF4D8D]/20 blur-3xl"

@@ -491,9 +491,9 @@ export default function App() {
     <OwnerCmsProvider>
       <div
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
-        className="min-h-dvh w-full bg-[#FFFFFF] dark:bg-[#120D1D] flex justify-center"
+        className="basit-islamic-theme min-h-dvh w-full basit-outer-stage flex justify-center"
       >
-        <div className="relative w-full max-w-[430px] mx-auto min-h-dvh bg-[#FFFFFF] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] flex flex-col shadow-2xl sm:border-x sm:border-[#ECECF2] overflow-x-clip">
+        <div className="relative w-full max-w-[430px] mx-auto min-h-dvh basit-app-islamic-canvas text-[#1F1F24] dark:text-[#F9F9FB] flex flex-col shadow-[0_24px_64px_-12px_rgba(75,10,110,0.42)] sm:border-x-[2px] sm:border-[#D9A62E]/65 overflow-x-clip">
           {activeRoute !== 'auth_gate' && (
             <MobileHeader
               activeRoute={activeRoute}
@@ -508,6 +508,11 @@ export default function App() {
               onOpenAbout={() => setAboutModalOpen(true)}
               onBack={activeRoute !== 'home' ? navigateBack : undefined}
               onNavigate={navigateTo}
+              isOwnerAdmin={isOwnerAdmin}
+              isAuthenticated={Boolean(firebaseUser || otpSession)}
+              userDisplayName={otpSession?.fullName || firebaseUser?.displayName || undefined}
+              onOpenAuthGate={() => navigateTo('auth_gate')}
+              onOpenOwnerPortal={() => navigateTo('owner_finance')}
             />
           )}
 
@@ -527,6 +532,7 @@ export default function App() {
                 isOwnerAdmin={isOwnerAdmin}
                 isAuthenticated={Boolean(firebaseUser || otpSession)}
                 userDisplayName={otpSession?.fullName || firebaseUser?.displayName || undefined}
+                onToggleLanguage={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
                 onNavigateSection={handleLegacySectionNavigate}
                 onOpenAuthGate={() => navigateTo('auth_gate')}
                 onOpenOwnerPortal={() => navigateTo('owner_finance')}
@@ -805,6 +811,7 @@ export default function App() {
               onOpenAuthGate={() => navigateTo('auth_gate')}
               onBackHome={() => navigateTo('home')}
               onShowToast={showToast}
+              onOpenPrintableReport={() => setOperationsOrderModalOpen(true)}
             />
           )}
 

@@ -13,7 +13,7 @@ import saltHouseImg from '../assets/images/therapeutic_salt_cave_room_1795443030
 import familyTripsImg from '../assets/images/contract_nile_excursion_1796723708515.jpg';
 import coastalChaletsImg from '../assets/images/contract_northcoast_chalet_1796723707140.jpg';
 
-export const BASIT_OFFICIAL_CARD_ASSET = '/assets/aistudio/___________________________________0dcab66a.png';
+export const BASIT_OFFICIAL_CARD_ASSET = '/assets/aistudio/______________________________________6f28670e.png';
 export const BASET_FAMILY_CARD_ASSET = BASIT_OFFICIAL_CARD_ASSET;
 export const BASET_ENTERTAINMENT_HERO_ASSET = familyLeisureHeroCleanImg;
 
@@ -382,6 +382,27 @@ export const FAMILY_ENTERTAINMENT_CATEGORIES: FamilyEntertainmentCategoryItem[] 
     summaryEn: 'Handpicked family beachfront chalets with transparent partner booking.',
     termsAr: 'يؤكد الحجز بعد مراجعة التواريخ وسريان تفعيل كارت باسط العائلي.',
     termsEn: 'Rate confirmed upon date approval & active card verification.',
+  },
+  {
+    id: 'cat_basit_talent',
+    iconKind: 'talent',
+    group: 'entertainment_parties',
+    titleAr: 'اختبارات المواهب',
+    titleEn: 'BASIT Talent & Trials',
+    partnerAr: 'BASIT TALENT | اختبارات الأندية والأكاديميات الرياضية',
+    partnerEn: 'BASIT TALENT | Club & Academy Sports Trials',
+    locationAr: 'الملاعب والأكاديميات الرياضية المعتمدة',
+    locationEn: 'Verified Sports Clubs & Academies',
+    imageUrl: BASIT_TALENT_ASSET,
+    imageFit: 'contain',
+    imageAspect: 'square',
+    discountBadgeAr: 'فرصتك للتعرّف على اختبارات الأندية والأكاديميات',
+    discountBadgeEn: 'Discover Club & Academy Sports Trials',
+    agreementStatus: 'approved_partner',
+    summaryAr: 'فرصتك للتعرّف على اختبارات الأندية والأكاديميات الرياضية المعتمدة. استعرض الاختبارات المتاحة، مواعيد ومقرات الاختبارات، وشروط التقديم ورسومها إن وجدت مع التسجيل ومتابعة حالة الطلب.',
+    summaryEn: 'Discover verified sports club and academy trials. Check available sessions, venue locations, trial dates, requirements, fees, and track registration status.',
+    termsAr: 'لا تعرض اختبارات غير مؤكدة، ولا تنشر فرصة إلا بعد التحقق التام من الجهة المنظمة. يجب الحصول على موافقة ولي الأمر عند تسجيل القُصّر وحماية بيانات المتقدمين.',
+    termsEn: 'Only verified trials are published after organizer validation. Guardian consent is strictly required for minors and applicant data is fully protected.',
   },
   {
     id: 'cat_spa',

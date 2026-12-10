@@ -17,6 +17,7 @@ import {
   CHARITY_GAZA_RELIEF_VIDEO,
   COMMUNITY_SEASONAL_EID_IMG,
 } from '../data/visitorWorldData';
+import charityReliefConvoyImg from '../assets/images/charity_relief_convoy_1796934080893.jpg';
 import type {
   CharityContributionDoc,
   CharityInitiativeDoc,
@@ -94,8 +95,9 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
         <div className="lg:col-span-7 bg-[#1F1F24] relative flex items-center justify-center">
           {videoFailed || !CHARITY_GAZA_RELIEF_VIDEO ? (
             <img
-              src={CHARITY_CARAVAN_CARTONS_IMG}
+              src={charityReliefConvoyImg}
               alt={isRtl ? 'حملة الإغاثة العاجلة — ساعة لغزة' : 'Urgent Relief — An Hour for Gaza'}
+              referrerPolicy="no-referrer"
               className="w-full h-full max-h-[420px] object-cover"
             />
           ) : (
@@ -103,7 +105,7 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
               controls
               playsInline
               preload="metadata"
-              poster={CHARITY_CARAVAN_CARTONS_IMG}
+              poster={charityReliefConvoyImg}
               onError={() => setVideoFailed(true)}
               className="w-full h-full max-h-[420px] object-contain bg-black"
             >

@@ -327,12 +327,16 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
 
       {/* Selected Hub Items Grid (Entertainment Parties OR Spa & Salt) — Unified Size */}
       <div className="grid grid-cols-2 gap-2.5 items-stretch">
-        {displayedPrimaryList.map((cat) => (
+        {displayedPrimaryList.map((cat, index) => (
           <button
             key={cat.id}
             type="button"
             onClick={() => setSelectedCategory(cat)}
-            className="group text-start rounded-[18px] overflow-hidden bg-white dark:bg-[#1F1F24] border border-[#ECECF2] dark:border-[#3B243A] hover:border-[#FF4D8D] shadow-xs flex flex-col justify-between cursor-pointer transition-all active:scale-[0.98]"
+            className={`group text-start rounded-[18px] overflow-hidden bg-white dark:bg-[#1F1F24] border border-[#ECECF2] dark:border-[#3B243A] hover:border-[#FF4D8D] shadow-xs flex flex-col justify-between cursor-pointer transition-all active:scale-[0.98] ${
+              displayedPrimaryList.length % 2 !== 0 && index === displayedPrimaryList.length - 1
+                ? 'col-span-2 sm:col-span-1'
+                : ''
+            }`}
           >
             <div className="flex flex-col">
               <div

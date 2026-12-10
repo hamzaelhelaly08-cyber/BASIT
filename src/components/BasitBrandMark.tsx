@@ -1,7 +1,5 @@
 import React from 'react';
-import basitOfficialBLogoImg from '../assets/basit-official-b-logo.png';
-
-export const BASIT_OFFICIAL_LOGO_PNG = basitOfficialBLogoImg;
+export const BASIT_OFFICIAL_LOGO_PNG = '/assets/aistudio/Gemini_Generated_Image_o3dq2co3dq2co3dq__1__5e34cdd2.jpg';
 export const BASIT_IDENTITY_BOARD_IMG = BASIT_OFFICIAL_LOGO_PNG;
 
 interface BasitBrandMarkProps {

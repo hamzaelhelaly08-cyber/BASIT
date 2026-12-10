@@ -61,12 +61,12 @@ export const SplashScreenView: React.FC<SplashScreenViewProps> = ({
   return (
     <div
       dir="rtl"
-      className="fixed inset-0 z-50 flex justify-center bg-[#E91E79] text-white overflow-y-auto"
+      className="basit-islamic-theme fixed inset-0 z-50 flex justify-center basit-royal-app-bg text-white overflow-y-auto"
     >
-      <div className="w-full max-w-[430px] min-h-dvh flex flex-col justify-between bg-[linear-gradient(180deg,#E91E79_0%,#FF2A85_56%,#C81363_100%)] sm:shadow-2xl overflow-hidden">
+      <div className="w-full max-w-[430px] min-h-dvh flex flex-col justify-between basit-royal-app-bg sm:shadow-2xl overflow-hidden">
         {/* Top White Quarter with Symmetric Green & Pink Curved Wave + Official New 'b' Logo */}
-        <section className="relative bg-white min-h-[27dvh] flex flex-col items-center justify-center pt-safe px-4 pt-6 pb-10">
-          <div className="w-28 h-28 rounded-[26px] overflow-hidden border-2 border-[#FFB3CE] shadow-[0_18px_36px_-8px_rgba(233,30,121,0.38)] bg-white">
+        <section className="relative basit-islamic-pattern-bg min-h-[27dvh] flex flex-col items-center justify-center pt-safe px-4 pt-6 pb-10">
+          <div className="w-28 h-28 rounded-[26px] overflow-hidden border-2 border-[#D9A62E] shadow-[0_18px_36px_-8px_rgba(233,30,121,0.38)] bg-white">
             <img
               src={BASIT_OFFICIAL_LOGO_PNG}
               alt="BASIT | باسط — الشعار الرسمي"

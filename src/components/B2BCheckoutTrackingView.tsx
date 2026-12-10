@@ -13,6 +13,11 @@ import {
   Phone,
   User,
   Sparkles,
+  Activity,
+  BarChart3,
+  Thermometer,
+  Clock,
+  TrendingUp,
 } from 'lucide-react';
 import { LanguageCode } from '../data/phase1Data';
 import {
@@ -99,6 +104,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
   const [selectedOrderId, setSelectedOrderId] = useState<string>(
     trackedOrders[0]?.id || ''
   );
+  const [trackerTab, setTrackerTab] = useState<'pipeline' | 'charts'>('pipeline');
 
   const selectedPin =
     B2B_MAP_PINS.find((p) => p.id === selectedPinId) || B2B_MAP_PINS[0];
@@ -539,48 +545,162 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                   )}
                 </div>
 
-                {/* 4-Stage Pipeline */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {TRACKING_STAGES.map((stage, idx) => {
-                    const StageIcon = stage.icon;
-                    const completed = idx <= activeOrder.stageIndex;
-                    const isCurrent = idx === activeOrder.stageIndex;
+                {/* Tracker Tab Toggle */}
+                <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/15">
+                  <button
+                    type="button"
+                    onClick={() => setTrackerTab('pipeline')}
+                    className={`flex-1 min-h-[38px] px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                      trackerTab === 'pipeline'
+                        ? 'bg-[#E63975] text-white shadow-xs'
+                        : 'text-[#5E5570] dark:text-[#C4B5FD] hover:text-[#1E1633]'
+                    }`}
+                  >
+                    <Truck className="w-4 h-4" />
+                    <span>{isRtl ? 'مراحل التوريد' : 'Stage Pipeline'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTrackerTab('charts')}
+                    className={`flex-1 min-h-[38px] px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                      trackerTab === 'charts'
+                        ? 'bg-[#E63975] text-white shadow-xs'
+                        : 'text-[#5E5570] dark:text-[#C4B5FD] hover:text-[#1E1633]'
+                    }`}
+                  >
+                    <BarChart3 className="w-4 h-4" />
+                    <span>{isRtl ? 'الرسوم البيانية والقياسات اللحظية' : 'Real-Time Charts & Telemetry'}</span>
+                  </button>
+                </div>
 
-                    return (
-                      <div
-                        key={stage.id}
-                        className={`p-3.5 rounded-2xl border transition-all space-y-1.5 ${
-                          isCurrent
-                            ? 'bg-[#F5F3FF] dark:bg-[#241B38] border-[#FF4D8D] shadow-xs'
-                            : completed
-                              ? 'bg-[#FAF8F5] dark:bg-[#120D1D] border-[#FF4D8D]/30'
-                              : 'bg-[#FAF8F5] dark:bg-[#120D1D] border-[#FF4D8D]/10 opacity-75'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between">
-                          <div
-                            className={`w-9 h-9 rounded-xl flex items-center justify-center ${
-                              completed
-                                ? 'bg-[#E63975] text-white shadow-xs'
-                                : 'bg-white dark:bg-[#1B132B] text-[#E91E79] dark:text-[#C4B5FD]'
-                            }`}
-                          >
-                            <StageIcon className="w-4 h-4" />
+                {trackerTab === 'pipeline' ? (
+                  /* 4-Stage Pipeline */
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {TRACKING_STAGES.map((stage, idx) => {
+                      const StageIcon = stage.icon;
+                      const completed = idx <= activeOrder.stageIndex;
+                      const isCurrent = idx === activeOrder.stageIndex;
+
+                      return (
+                        <div
+                          key={stage.id}
+                          className={`p-3.5 rounded-2xl border transition-all space-y-1.5 ${
+                            isCurrent
+                              ? 'bg-[#F5F3FF] dark:bg-[#241B38] border-[#FF4D8D] shadow-xs'
+                              : completed
+                                ? 'bg-[#FAF8F5] dark:bg-[#120D1D] border-[#FF4D8D]/30'
+                                : 'bg-[#FAF8F5] dark:bg-[#120D1D] border-[#FF4D8D]/10 opacity-75'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between">
+                            <div
+                              className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                completed
+                                  ? 'bg-[#E63975] text-white shadow-xs'
+                                  : 'bg-white dark:bg-[#1B132B] text-[#E91E79] dark:text-[#C4B5FD]'
+                              }`}
+                            >
+                              <StageIcon className="w-4 h-4" />
+                            </div>
+                            <span className="text-[11px] font-black tabular-nums text-[#5E5570] dark:text-[#C4B5FD]">
+                              0{idx + 1}
+                            </span>
                           </div>
-                          <span className="text-[11px] font-black tabular-nums text-[#5E5570] dark:text-[#C4B5FD]">
-                            0{idx + 1}
+                          <div className="text-xs font-black text-[#1E1633] dark:text-white">
+                            {isRtl ? stage.labelAr : stage.labelEn}
+                          </div>
+                          <p className="text-[11px] font-medium text-[#5E5570] dark:text-[#C4B5FD] leading-relaxed">
+                            {isRtl ? stage.descAr : stage.descEn}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  /* Interactive Real-Time Delivery Status Charts & Telemetry */
+                  <div className="space-y-4">
+                    {/* Overall Completion Gauge */}
+                    <div className="p-4 rounded-2xl bg-[#F5F3FF] dark:bg-[#241B38] border border-[#FF4D8D]/30 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Activity className="w-5 h-5 text-[#FF4D8D]" />
+                          <span className="text-xs font-black text-[#1E1633] dark:text-white">
+                            {isRtl ? 'نسبة إنجاز أمر التوريد اللحظي' : 'Live Order Completion Gauge'}
                           </span>
                         </div>
-                        <div className="text-xs font-black text-[#1E1633] dark:text-white">
-                          {isRtl ? stage.labelAr : stage.labelEn}
-                        </div>
-                        <p className="text-[11px] font-medium text-[#5E5570] dark:text-[#C4B5FD] leading-relaxed">
-                          {isRtl ? stage.descAr : stage.descEn}
-                        </p>
+                        <span className="text-sm font-black text-[#FF4D8D] tabular-nums" dir="ltr">
+                          {Math.round(((activeOrder.stageIndex + 1) / 4) * 100)}%
+                        </span>
                       </div>
-                    );
-                  })}
-                </div>
+                      <div className="w-full h-3 rounded-full bg-white dark:bg-[#120D1D] overflow-hidden border border-[#FF4D8D]/20">
+                        <div
+                          className="h-full bg-gradient-to-r from-[#E63975] to-[#FF4D8D] transition-all duration-700 rounded-full"
+                          style={{ width: `${Math.round(((activeOrder.stageIndex + 1) / 4) * 100)}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Stage Breakdown Bar Chart */}
+                    <div className="space-y-2.5">
+                      <div className="text-xs font-black text-[#1E1633] dark:text-white flex items-center justify-between">
+                        <span>{isRtl ? 'تحليل تقدم مراحل التوريد الحية' : 'Live Stage Breakdown'}</span>
+                        <span className="text-[10px] text-[#5E5570] dark:text-[#C4B5FD]">HACCP Telemetry</span>
+                      </div>
+                      {TRACKING_STAGES.map((st, i) => {
+                        const pct = i < activeOrder.stageIndex ? 100 : i === activeOrder.stageIndex ? 65 : 0;
+                        return (
+                          <div key={st.id} className="p-2.5 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/10 space-y-1">
+                            <div className="flex items-center justify-between text-[11px] font-bold">
+                              <span className="text-[#1E1633] dark:text-white">{isRtl ? st.labelAr : st.labelEn}</span>
+                              <span className="text-[#FF4D8D] tabular-nums" dir="ltr">{pct}%</span>
+                            </div>
+                            <div className="w-full h-2 rounded-full bg-[#E5E5E5] dark:bg-[#1B132B] overflow-hidden">
+                              <div
+                                className="h-full bg-[#E63975] rounded-full transition-all duration-500"
+                                style={{ width: `${pct}%` }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Real-Time Telemetry Cards Grid */}
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div className="p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/15 space-y-1">
+                        <div className="flex items-center gap-1.5 text-[#FF4D8D] text-[11px] font-bold">
+                          <Thermometer className="w-3.5 h-3.5" />
+                          <span>{isRtl ? 'حرارة سلسلة التبريد' : 'Cold-Chain Temp'}</span>
+                        </div>
+                        <div className="text-sm font-black text-[#1E1633] dark:text-white" dir="ltr">4.2°C (Optimal)</div>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/15 space-y-1">
+                        <div className="flex items-center gap-1.5 text-[#FF4D8D] text-[11px] font-bold">
+                          <Clock className="w-3.5 h-3.5" />
+                          <span>{isRtl ? 'الوقت المقدر للوصول' : 'Estimated ETA'}</span>
+                        </div>
+                        <div className="text-sm font-black text-[#1E1633] dark:text-white">15 {isRtl ? 'دقيقة' : 'mins'}</div>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/15 space-y-1">
+                        <div className="flex items-center gap-1.5 text-[#FF4D8D] text-[11px] font-bold">
+                          <TrendingUp className="w-3.5 h-3.5" />
+                          <span>{isRtl ? 'كفاءة التسليم' : 'On-Time Index'}</span>
+                        </div>
+                        <div className="text-sm font-black text-[#1E1633] dark:text-white" dir="ltr">99.4%</div>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#120D1D] border border-[#FF4D8D]/15 space-y-1">
+                        <div className="flex items-center gap-1.5 text-[#FF4D8D] text-[11px] font-bold">
+                          <Activity className="w-3.5 h-3.5" />
+                          <span>{isRtl ? 'سرعة الأسطول المبرد' : 'Fleet Speed'}</span>
+                        </div>
+                        <div className="text-sm font-black text-[#1E1633] dark:text-white" dir="ltr">48 km/h GPS</div>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           )}

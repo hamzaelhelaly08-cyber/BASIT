@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" class="overflow-x-hidden"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BASIT | باسط — الرئيسية (نسخة الكونسيرج الذهبي)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-magenta': '#E91E78',
+        'brand-pink': '#EC268F',
+        'brand-purple': '#6A1B9A',
+        'brand-violet': '#8E24AA',
+        'brand-gold': '#D4AF37',
+        'brand-gold-light': '#F3D06B',
+        'brand-blush': '#FFF5F8',
+        'brand-green': '#2E9E44',
+        'brand-crimson': '#D32F2F',
+        'brand-coral': '#FF5A5F',
+        'brand-orange': '#F57C00',
+        'brand-teal': '#00897B',
+        'light-primary': '#B6005A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E11372',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#6A1B9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F4D9FF',
+        'light-on-secondary-container': '#2F004B',
+        'light-tertiary': '#735C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFCC',
+        'light-on-tertiary-container': '#241A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FFF5F8',
+        'light-on-background': '#27171B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F9DBE1',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF5F8',
+        'light-surface-container': '#FFE8EC',
+        'light-surface-container-high': '#FFE1E6',
+        'light-surface-container-highest': '#F9DBE1',
+        'light-on-surface': '#27171B',
+        'light-surface-variant': '#FFD9E1',
+        'light-on-surface-variant': '#5A3F46',
+        'light-outline': '#8E6F76',
+        'light-outline-variant': '#E2BDC5',
+        'light-action-green': '#006E25',
+        'light-on-action-green': '#FFFFFF',
+        'light-action-green-container': '#E6F7EA',
+        'light-on-action-green-container': '#002106',
+        'light-emergency-red': '#BA1A20',
+        'light-on-emergency-red': '#FFFFFF',
+        'light-emergency-red-container': '#FFDAD6',
+        'light-on-emergency-red-container': '#410003',
+        'dark-primary': '#FFB1C5',
+        'dark-on-primary': '#65002F',
+        'dark-primary-container': '#E91E78',
+        'dark-on-primary-container': '#0E0E0E',
+        'dark-secondary': '#E4B5FF',
+        'dark-on-secondary': '#4E0078',
+        'dark-secondary-container': '#6A1B9A',
+        'dark-on-secondary-container': '#F4D9FF',
+        'dark-tertiary': '#F3D06B',
+        'dark-on-tertiary': '#3C2F00',
+        'dark-tertiary-container': '#735C00',
+        'dark-on-tertiary-container': '#FFEFCC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1E0F13',
+        'dark-on-background': '#F9DBE1',
+        'dark-surface': '#27171B',
+        'dark-surface-dim': '#1E0F13',
+        'dark-surface-bright': '#473439',
+        'dark-surface-container-lowest': '#180A0E',
+        'dark-surface-container-low': '#27171B',
+        'dark-surface-container': '#2B1B1F',
+        'dark-surface-container-high': '#37252A',
+        'dark-surface-container-highest': '#423034',
+        'dark-on-surface': '#F9DBE1',
+        'dark-surface-variant': '#5A3F46',
+        'dark-on-surface-variant': '#E2BDC5',
+        'dark-outline': '#AA8890',
+        'dark-outline-variant': '#5A3F46',
+        'dark-action-green': '#70DD7A',
+        'dark-on-action-green': '#00390F',
+        'dark-action-green-container': '#00531A',
+        'dark-on-action-green-container': '#8CFA94',
+        'dark-emergency-red': '#FFB3AC',
+        'dark-on-emergency-red': '#680008',
+        'dark-emergency-red-container': '#930010',
+        'dark-on-emergency-red-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cairo"', 'sans-serif'],
+        'headline': ['"Cairo"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"Tajawal"', 'sans-serif'],
+        'label': ['"Cairo"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800&amp;family=Changa:wght@500;700&amp;family=Cairo:wght@600;700&amp;family=Tajawal:wght@500;700&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .font-display, .font-headline, .font-title { font-family: 'Rubik', sans-serif !important; }
+    .font-body, .font-label { font-family: 'Changa', sans-serif !important; }
+  </style>
+<style></style></head>
+<body class="bg-light-tertiary-container text-light-on-background font-body min-h-[884px] flex flex-col overflow-x-hidden w-full" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Reusable Hidden SVG Defs for Geometric Islamic Lattice Pattern -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <pattern id="islamic-star-lattice" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M20 0 L25 15 L40 20 L25 25 L20 40 L15 25 L0 20 L15 15 Z" fill="none" stroke="currentColor" stroke-width="0.9"></path>
+        <circle cx="20" cy="20" r="3" fill="none" stroke="currentColor" stroke-width="0.8"></circle>
+        <path d="M0 0 L10 10 M40 0 L30 10 M0 40 L10 30 M40 40 L30 30" stroke="currentColor" stroke-width="0.7"></path>
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- App Shell: Warm Ivory & Gold Header -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b-2 border-brand-gold px-page-margin py-gutter-md shadow-sm overflow-hidden">
+    <svg class="pointer-events-none absolute inset-0 w-full h-full text-brand-gold opacity-20" aria-hidden="true">
+      <rect width="100%" height="100%" fill="url(#islamic-star-lattice)"></rect>
+    </svg>
+    <div class="relative w-full max-w-md mx-auto flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdlviH_h2mdyx_L5RB5qSx1-XDNB-ChdprI3A2X1qZewyqaGPD7UqAIH6nAOQnLtLETlaIlT5ET462Ic0xJSZ7-tjfXaXndr8tawarL3vo9ZOK6vpxpUN_Re4rDzsL-0Z-3YIapVR1ronFdz7_vFPnfZ-dGbV6X3cqPz63_N5hqCGfWHFXI4c2m5Z3kb_oLIGU6YHnh2qmHRbNucMJrNYdlC0pGcSbQkYptE9t-RzUp6p0c0dLw27GMvNF" alt="شعار باسط" class="w-10 h-10 rounded-full object-cover border-2 border-brand-gold shadow-sm shrink-0 bg-light-surface">
+          <div class="flex flex-col min-w-0">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="font-headline text-title-md text-brand-purple" data-design-text-token="title-md">BASIT | باسط</span>
+              <span class="px-gutter-xs py-0.5 rounded-sm bg-light-tertiary-container text-light-on-tertiary-container border border-brand-gold font-label text-label-sm" data-design-text-token="label-sm">App / PWA</span>
+            </div>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">الشركة الوطنية اللوجستية للإعاشة والتموين</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button type="button" aria-label="الوضع الليلي" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-tertiary-container text-light-on-tertiary-container border border-brand-gold">
+            <span class="material-symbols-outlined text-title-md">dark_mode</span>
+          </button>
+          <button type="button" aria-label="عن التطبيق" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-tertiary-container text-light-on-tertiary-container border border-brand-gold">
+            <span class="material-symbols-outlined text-title-md">info</span>
+          </button>
+          <button type="button" aria-label="الإشعارات" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-tertiary-container text-light-on-tertiary-container border border-brand-gold">
+            <span class="material-symbols-outlined text-title-md">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-magenta ring-2 ring-light-surface"></span>
+          </button>
+          <button type="button" class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-brand-gold font-label text-label-sm">
+            <span data-design-text-token="label-sm">EN</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container border border-brand-gold">
+          <span class="material-symbols-outlined text-body-md text-brand-purple" aria-hidden="true">public</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">مصر / KSA</span>
+        </span>
+        <a href="../basit-card/BasitBenefitsCard.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-1.5 rounded-full bg-gradient-to-l from-light-primary to-brand-purple text-light-on-primary border border-brand-gold shadow-sm">
+          <span class="material-symbols-outlined text-body-lg text-brand-gold-light" aria-hidden="true">vpn_key</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">دخول / رمز التفعيل</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content: Gold Concierge Centered-Tile Layout -->
+  <main class="flex-1 w-full max-w-md mx-auto px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-md">
+
+    <!-- Split Royal Banquet Hero Card -->
+    <section aria-label="بانر باسط للإعاشة والمؤتمرات">
+      <div class="relative w-full rounded-xl overflow-hidden shadow-md border-2 border-brand-gold bg-gradient-to-br from-brand-purple via-light-primary to-brand-magenta text-light-on-primary">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_q5aO4d9dknk4aQRB0tnBVEIrcaEa32Wul8CnjaFgjsu9ZHjGagqzVtbikfTTRQ3g1GlUYMWwgCffWranqeNbF8FFtvveUmfkRbXGw2SoWkNhSFqfezQHXhmNzB28fQKYMGcXk5exn_0XwPExMGGOjfqj1nAESqiUkdtK6OymKyhXPLeaeFUgKbWrH8Qmjkrkbua7YkOPQrC-LGCxiFa5RDN6e5nWjXexF3dpDw1cbg1kUi1lbR4we11HODKkjp7V_Hy5Aw" alt="بوفيه مفتوح 5 نجوم من باسط للإعاشة والمؤتمرات" class="w-full h-44 object-cover">
+        <div class="relative p-gutter-lg flex flex-col gap-gutter-sm border-t-2 border-brand-gold">
+          <svg class="pointer-events-none absolute inset-0 w-full h-full text-brand-gold-light opacity-20" aria-hidden="true">
+            <rect width="100%" height="100%" fill="url(#islamic-star-lattice)"></rect>
+          </svg>
+          <div class="relative flex items-center justify-between gap-gutter-sm">
+            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-brand-gold text-light-on-tertiary-container font-label text-label-sm shadow-sm" data-design-text-token="label-sm">بوفيه مفتوح 5 نجوم</span>
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-light-action-green text-light-on-action-green border border-brand-gold-light shadow-sm">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">باسط.. أذكى</span>
+              <span class="material-symbols-outlined text-body-md text-brand-gold-light" aria-hidden="true">auto_awesome</span>
+            </button>
+          </div>
+          <h1 class="relative font-display text-headline-md text-light-on-primary text-balance" data-design-text-token="headline-md">متعة باسط للإعاشة والمؤتمرات</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Emergency 24/7 Pill Bar -->
+    <section aria-label="وجبات الطوارئ">
+      <a href="#emergency" class="relative overflow-hidden w-full flex items-center justify-between px-gutter-lg py-gutter-md rounded-full bg-brand-crimson text-light-on-emergency-red border-2 border-brand-gold shadow-sm">
+        <svg class="pointer-events-none absolute inset-0 w-full h-full text-brand-gold-light opacity-15" aria-hidden="true">
+          <rect width="100%" height="100%" fill="url(#islamic-star-lattice)"></rect>
+        </svg>
+        <div class="relative flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZooItjaxpJNNIyF0CIfim5tUlgtiRTMxQuyF_MVuI21TXMyLwkVuMoLimOGB0Vao2jioGD2xEh-VRVQGH6u3QDO2Fr_oQoQX8OPm-926vn61UCoYjtIZ1bzLxS_X8Be5PoQJT6CPwpz3BIxGh9tFMZlXx-E4y520JXNsBqodYI3xCUKZQpknPY9L_fWOLo7nN3uU4J8xfeCIdAscIt8nwIgTYNHziU3Msog_prIyJ30VA6LsIR75Hs2oW3w" alt="طوارئ" class="w-8 h-8 rounded-full object-cover border border-brand-gold-light shrink-0 bg-light-surface">
+          <span class="font-headline text-title-md" data-design-text-token="title-md">وجبات الطوارئ 24/7</span>
+        </div>
+        <span class="relative material-symbols-outlined text-title-md text-brand-gold-light" aria-hidden="true">arrow_back_ios</span>
+      </a>
+    </section>
+
+    <!-- Centered Vertical-Alignment 2-Column Service Tiles -->
+    <section aria-label="القطاعات والخدمات الرئيسية" class="grid grid-cols-2 gap-gutter-md items-stretch">
+      <!-- 1. تعاقد العملاء -->
+      <a href="../client-contracts/ClientContractsRequest.html" class="relative overflow-hidden rounded-xl bg-light-surface p-gutter-md border-2 border-brand-gold shadow-sm flex flex-col items-center text-center justify-center gap-gutter-sm">
+        <svg class="pointer-events-none absolute -bottom-2 -left-2 w-20 h-20 text-brand-gold opacity-15" aria-hidden="true">
+          <rect width="100%" height="100%" fill="url(#islamic-star-lattice)"></rect>
+        </svg>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrACcVKoOyRsoGlpbBxiWCFxRuuYQ5vVdU3rNNiQRTzERJq7mP_LCppABfViY-qcEc8ieCTd6HYAQzeGxZ_NlRO-i4p9xJdSceJFeRC4_M24RpWSa9ETsplY4dzwAE_3hPpUEVjiMOKNUZ45C8tC1UMxZ55UD3b1oHq7dXn_aVNjMWUiSDnpXkLvqoqpvCUJTAieWgGCGlhVJtSFacgXfc_zg2HmWrgbzrdphf5j5ZPsIGM1lweaPBfHVSGllQ" alt="تعاقد العملاء" class="relative w-14 h-14 rounded-full object-cover border-2 border-brand-gold shadow-sm bg-light-surface">
+        <div class="relative flex flex-col gap-0.5">
+          <h2 class="font-title text-title-md text-brand-purple" data-design-text-token="title-md">تعاقد العملاء</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">عقود الشركات والمؤسسات</p>
+        </div>
+      </a>
+
+      <!-- 2. المطابخ المركزية -->
+      <a href="../central-kitchens/CentralKitchens.html" class="relative overflow-hidden rounded-xl bg-light-surface p-gutter-md border-2 border-brand-gold shadow-sm flex flex-col items-center text-center justify-center gap-gutter-sm">
+        <svg class="pointer-events-none absolute -bottom-2 -left-2 w-20 h-20 text-brand-gold opacity-15" aria-hidden="true">
+          <rect width="100%" height="100%" fill="url(#islamic-star-lattice)"></rect>
+        </svg>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlyIpuTs7h2_gRkeLMWnFR0LvBWxZNS308K40qPxEqYvLtgAxj6e2H_rmZ99ouu5FR1KeG9UDzHf1Qy8VfijuGYKJ65DQWSDngT6f00pNOF4jzMVNqr01MaYLnAQRckyNo4ci4PANzNeEOK-9SVAx348Llt_nKd7Q34BIwWFI4tSBgmpeJWEz8sw1PIQP3xObEOYz2pDQ-WoP43S2kw7o4FwMuKufEgrMEY1htS5lRdm0YjTz4VKJVTRPB" alt="المطابخ المركزية" class="relative w-14 h-14 rounded-full object-cover border-2 border-brand-gold shadow-sm bg-light-surface">
+        <div class="relative flex flex-col gap-0.5">
+          <h2 class="font-title text-title-md text-brand-purple" data-design-text-token="title-md">المطابخ المركزية</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">إنتاج وتجهيز يومي معياري</p>
+        </div>
+      </a>
+
+      <!-- 3. المنيوهات -->
+      <a href="../menus/BasitMenus.html" class="relative overflow-hidden rounded-xl bg-light-surface p-gutter-md border-2 border-brand-gold shadow-sm flex flex-col items-center text-center justify-center gap-gutter-sm">
+        <svg class="pointer-events-none absolute -bottom-2 -left-2 w-20 h-20 text-brand-gold opacity-15" aria-hidden="true">
+          <rect width="100%" height="100%" fill="url(#islamic-star-lattice)"></rect>
+        </svg>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD11-A_xKTPe-AHLtlG5N9--iuFYD9gLnIPMcRJvM6nV3IHxqqJ0oGxOIlQFmZLegZwCsmAFvLy3fBonIc5XVmgjRA_6MA8EQBEVu4DcRHxifFcYuUq-1G-mnQ5Ru2zi5RzJh_4Pk2M8cM47gU5Ng9hfumLXK554ypSYJKen1PscuMNdDnsNgh10lqxea8LxzPvJj9zRjgtDYGbrp7m9b-U5ArY4KlUvCA4daR921RLO_Xd--Qc8Czt" alt="المنيوهات" class="relative w-14 h-14 rounded-full object-cover border-2 border-brand-gold shadow-sm bg-light-surface">
+        <div class="relative flex flex-col gap-0.5">
+          <h2 class="font-title text-title-md text-brand-purple" data-design-text-token="title-md">المنيوهات</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">قوائم طعام صحية ومتنوعة</p>
+        </div>
+      </a>
+
+      <!-- 4. كارت باسط -->
+      <a href="../basit-card/BasitBenefitsCard.html" class="relative overflow-hidden rounded-xl bg-gradient-to-br from-brand-purple to-light-primary p-gutter-md border-2 border-brand-gold shadow-md flex flex-col items-center text-center justify-center gap-gutter-sm">
+        <svg class="pointer-events-none absolute inset-0 w-full h-full text-brand-gold-light opacity-20" aria-hidden="true">
+          <rect width="100%" height="100%" fill="url(#islamic-star-lattice)"></rect>
+        </svg>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDS526Zohz5W6ipc6omfg7vstqAWhAHf6etAFK3sNp6oSr41g9kmKztTZ5JeM4fSlnWNmwf4qvBsLmKcdYIJ-F8zsw_F8zOVAFj9gQTj7E5jY-uVYGdoXCldfy71c4AlQz5d3ICZdBcbba1gLcwew7Dvz_QUBZli8q0mZLOMze5rWZAi71Mdtf6fqzjsA7brl5XT7pMa31_rWOFzLQNMHUqI-X1PrexbnMrq0NF5nUWHL2gOTk8KW1LtSo" alt="كارت باسط" class="relative w-14 h-14 rounded-full object-cover border-2 border-brand-gold-light shadow-sm bg-light-surface">
+        <div class="relative flex flex-col gap-0.5">
+          <h2 class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">كارت باسط</h2>
+          <p class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">بطاقة المزايا والعضوية</p>
+        </div>
+      </a>
+
+      <!-- 5. وجبات باسط -->
+      <a href="../menus/BasitMenus.html" class="relative overflow-hidden rounded-xl bg-light-surface p-gutter-md border-2 border-brand-gold shadow-sm flex flex-col items-center text-center justify-center gap-gutter-sm">
+        <svg class="pointer-events-none absolute -bottom-2 -left-2 w-20 h-20 text-brand-gold opacity-15" aria-hidden="true">
+          <rect width="100%" height="100%" fill="url(#islamic-star-lattice)"></rect>
+        </svg>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrATxLckG6K1pSN_6OGIVUzUs7UQs29n-CKR0PNAstnATCWZc4uJ7JU24VHPTGn_pWTUn7ETf1daj1yhou9CXINPYQPozPDb53IrqZbinUaHa253KXyCQvV2foAWhUeQVHD2aJULJfqnhZziKhCzZg6pjgWYPLgJy50gDsN3pZnu39oU_5k6qv7zvA1jIFIj_3N-Xbi3n8V2n_4mdyAGMKgVaGRu9krZGo-LxgFd7GSSi_J8PtxXSqec" alt="وجبات باسط" class="relative w-14 h-14 rounded-full object-cover border-2 border-brand-gold shadow-sm bg-light-surface">
+        <div class="relative flex flex-col gap-0.5">
+          <h2 class="font-title text-title-md text-brand-purple" data-design-text-token="title-md">وجبات باسط</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">وجبات ساخنة ومغلفة جاهزة</p>
+        </div>
+      </a>
+
+      <!-- 6. حصاد النيل الأخضر -->
+      <a href="../sectors/BrowseSectors.html" class="relative overflow-hidden rounded-xl bg-light-surface p-gutter-md border-2 border-brand-gold shadow-sm flex flex-col items-center text-center justify-center gap-gutter-sm">
+        <svg class="pointer-events-none absolute -bottom-2 -left-2 w-20 h-20 text-brand-gold opacity-15" aria-hidden="true">
+          <rect width="100%" height="100%" fill="url(#islamic-star-lattice)"></rect>
+        </svg>
+        <span role="status" class="absolute top-2 left-2 px-gutter-sm py-0.5 rounded-full bg-brand-crimson text-light-on-emergency-red font-label text-label-sm" data-design-text-token="label-sm">قريباً</span>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDjlNzVSIb-xthW2dWC1OG0_wnwlURcwqfVRkNgx0UzFnw7-ycVjIJnzVT7B0bdMnSQm2xSe9ldPmj-uqF8grl1dCyNn7CHPbveJQoJ6lsjjDitid7M3xS9w2TAbKKEAe5XTCVC0yBGOBcYZCj81vdmvK-PSViIgpiq687Y_c71J6mWCQKYPSEkwP5yFZW4MGNEow85GOAe4et9_fNUKCp3DPCCNhIIBsd_w5G3zTz7l6Y-6fNolUKn3j7ZVyQ4OQ" alt="حصاد النيل الأخضر" class="relative w-14 h-14 rounded-full object-cover border-2 border-brand-gold shadow-sm bg-light-surface">
+        <div class="relative flex flex-col gap-0.5">
+          <h2 class="font-title text-title-md text-brand-purple" data-design-text-token="title-md">حصاد النيل الأخضر</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">منتجات زراعية طازجة</p>
+        </div>
+      </a>
+    </section>
+
+    <!-- Bottom Promotional & Install Cards -->
+    <section aria-label="العروض وتثبيت التطبيق" class="flex flex-col gap-gutter-md">
+      <article class="relative overflow-hidden w-full rounded-lg bg-light-surface p-gutter-lg border-2 border-brand-gold shadow-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-title-md text-brand-purple" data-design-text-token="title-md">BASITZERO · عمولة 0%</span>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">سجّل مطعمك الآن</p>
+        </div>
+        <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-action-green text-light-on-action-green border border-brand-gold shadow-sm shrink-0">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">ابدأ ←</span>
+        </button>
+      </article>
+
+      <div class="rounded-lg bg-light-surface p-gutter-md border-2 border-brand-gold shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md px-gutter-sm py-gutter-xs rounded-md bg-light-tertiary-container border border-brand-gold/50">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-brand-purple text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">visibility</span>
+            <span class="font-title text-body-lg text-light-on-tertiary-container" data-design-text-token="body-lg">بسطناها عليك...</span>
+          </div>
+          <span class="font-label text-label-sm text-brand-purple" data-design-text-token="label-sm">نسخة التطبيق السريعة</span>
+        </div>
+
+        <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-action-green text-light-on-action-green border border-brand-gold shadow-sm">
+          <span class="material-symbols-outlined text-headline-md text-brand-gold-light" aria-hidden="true">download_for_offline</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">تثبيت التطبيق</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- App Shell: Bottom Navigation Bar -->
+  <nav aria-label="التنقل الرئيسي" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface border-t-2 border-brand-gold px-gutter-sm py-gutter-sm shadow-lg">
+    <div class="max-w-md mx-auto grid grid-cols-5 items-center gap-gutter-xs">
+      <a href="BasitHomeGoldConcierge.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full bg-gradient-to-l from-light-primary to-brand-purple text-light-on-primary border border-brand-gold-light shadow-sm">
+        <span class="material-symbols-outlined text-headline-md text-brand-gold-light" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">الرئيسية</span>
+      </a>
+      <a href="../central-kitchens/CentralKitchens.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md">factory</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">المصانع</span>
+      </a>
+      <a href="../client-contracts/ClientContractsRequest.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md">assignment</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">التعاقدات</span>
+      </a>
+      <a href="../basit-card/BasitBenefitsCard.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md">credit_card</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">البطاقة</span>
+      </a>
+      <a href="../sectors/BrowseSectors.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md">grid_view</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">تصفح القطاعات</span>
+      </a>
+    </div>
+  </nav>
+
+
+
+
+</body></html>

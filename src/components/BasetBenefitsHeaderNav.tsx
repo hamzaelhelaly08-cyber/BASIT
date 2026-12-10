@@ -67,7 +67,7 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
   return (
     <div className="space-y-3">
       {/* Top Status + Back Bar */}
-      <div className="rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] border border-[#FF4D8D] p-2.5 shadow-md flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-2xl basit-islamic-royal-surface border border-[#F4D58A] p-2.5 shadow-md flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
           onClick={onBackHome}
@@ -113,7 +113,7 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
       <div
         role="tablist"
         aria-label={isRtl ? 'وجهات برنامج مزايا كارت باسط العائلي' : 'BASET Family Benefits Destinations'}
-        className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] shadow-xs"
+        className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl basit-royale-card basit-signature-gold-edge shadow-xs"
       >
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -127,8 +127,8 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
               onClick={() => onNavigateTab(tab.id)}
               className={`min-h-[48px] px-1.5 py-2 rounded-xl text-[11px] font-black flex flex-col items-center justify-center gap-1 cursor-pointer transition-all min-w-0 leading-tight text-center ${
                 active
-                  ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-[#FFFFFF] shadow-sm'
-                  : 'text-[#6E6E77] dark:text-[#F9F9FB] hover:bg-[#F9F9FB] dark:hover:bg-[#2A1B28]'
+                  ? 'basit-islamic-royal-surface border border-[#F4D58A] text-[#FFFFFF] shadow-sm'
+                  : 'text-[#6E6E77] dark:text-[#F9F9FB] hover:bg-[#FFF5F8] dark:hover:bg-[#2A1B28]'
               }`}
             >
               <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#FF4D8D]'}`} />

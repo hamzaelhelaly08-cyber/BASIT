@@ -404,10 +404,13 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
     return (
       <div
         dir="ltr"
-        className="min-h-dvh w-full bg-[#FFFFFF] dark:bg-[#1A1320] flex flex-col justify-center px-6 py-10"
+        className="min-h-dvh w-full basit-app-islamic-canvas flex flex-col justify-center px-5 py-10"
       >
-        <div className="w-full max-w-[360px] mx-auto space-y-6 text-center">
-          <div className="w-16 h-16 mx-auto rounded-2xl overflow-hidden border border-[#F3D1E2] shadow-md bg-white">
+        <div className="w-full max-w-[368px] mx-auto basit-royale-card basit-signature-gold-edge rounded-[26px] p-6 space-y-6 text-center">
+          <div
+            data-no-islamic
+            className="w-16 h-16 mx-auto rounded-2xl overflow-hidden border-2 border-[#D9A62E]/70 shadow-md bg-white"
+          >
             <img
               src={BASIT_OFFICIAL_LOGO_PNG}
               alt="BASIT"
@@ -476,12 +479,15 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
   return (
     <div
       dir="ltr"
-      className="min-h-dvh w-full bg-[#FFFFFF] dark:bg-[#1A1320] flex flex-col justify-center px-6 py-8"
+      className="min-h-dvh w-full basit-app-islamic-canvas flex flex-col justify-center px-4 py-8"
     >
-      <div className="w-full max-w-[360px] mx-auto space-y-6">
+      <div className="w-full max-w-[374px] mx-auto basit-royale-card basit-signature-gold-edge rounded-[26px] p-5 sm:p-6 space-y-5">
         {/* Clean Brand Logo + Welcome BASIT Header */}
         <div className="text-center space-y-3">
-          <div className="w-16 h-16 mx-auto rounded-2xl overflow-hidden border border-[#F3D1E2] shadow-[0_10px_24px_-8px_rgba(233,30,121,0.35)] bg-white">
+          <div
+            data-no-islamic
+            className="w-16 h-16 mx-auto rounded-2xl overflow-hidden border-2 border-[#D9A62E]/75 shadow-[0_10px_24px_-8px_rgba(233,30,121,0.35)] bg-white"
+          >
             <img
               src={BASIT_OFFICIAL_LOGO_PNG}
               alt="BASIT"
@@ -588,7 +594,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
             {/* Divider */}
             <div className="relative flex items-center justify-center py-1">
               <div className="h-px w-full bg-[#ECECF2] dark:bg-[#342845]" />
-              <span className="px-3 bg-[#FFFFFF] dark:bg-[#1A1320] text-xs font-medium text-[#6E6E77] dark:text-[#A89BBF] whitespace-nowrap">
+              <span className="px-3 rounded-full bg-white/85 dark:bg-[#1A0F24]/90 text-xs font-medium text-[#6E6E77] dark:text-[#A89BBF] whitespace-nowrap">
                 Or login with
               </span>
               <div className="h-px w-full bg-[#ECECF2] dark:bg-[#342845]" />

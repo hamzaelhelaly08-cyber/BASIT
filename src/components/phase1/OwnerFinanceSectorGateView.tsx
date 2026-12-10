@@ -13,6 +13,9 @@ import {
   ClipboardCheck,
   Gift,
   Bell,
+  FileSpreadsheet,
+  FileText,
+  Download,
 } from 'lucide-react';
 import ownerFinanceHeroImg from '../../assets/images/sector_owner_finance_1795835811089.jpg';
 import type { LanguageCode } from '../../data/phase1Data';
@@ -42,6 +45,7 @@ interface OwnerFinanceSectorGateViewProps {
   onOpenAuthGate: () => void;
   onBackHome: () => void;
   onShowToast?: (msg: string) => void;
+  onOpenPrintableReport?: () => void;
 }
 
 export const OwnerFinanceSectorGateView: React.FC<
@@ -53,6 +57,7 @@ export const OwnerFinanceSectorGateView: React.FC<
   onOpenAuthGate,
   onBackHome,
   onShowToast,
+  onOpenPrintableReport,
 }) => {
   const isRtl = lang === 'ar';
 
@@ -84,6 +89,40 @@ export const OwnerFinanceSectorGateView: React.FC<
   const [annTitle, setAnnTitle] = useState('');
   const [annBody, setAnnBody] = useState('');
   const [publishingAnn, setPublishingAnn] = useState(false);
+
+  const handleExportExcel = () => {
+    const csvRows = [
+      ['BASIT Financial & Operational Executive Report'],
+      ['Generated Date', new Date().toISOString().slice(0, 19)],
+      ['Owner Account', ownerEmail || 'Hamza El-Helaly'],
+      [],
+      ['Metric', 'Value'],
+      ['Total Activation Codes', codes.length],
+      ['Active Activation Codes', codes.filter((c) => c.active).length],
+      ['Total Client Contract Requests', clientRequests.length],
+      ['Active Offer Claims', offerClaims.length],
+      [],
+      ['Code ID', 'Code String', 'Label', 'Usage Status', 'Active State', 'Created At'],
+      ...codes.map((c) => [
+        c.codeId,
+        c.code,
+        `"${c.label.replace(/"/g, '""')}"`,
+        `${c.usedCount}/${c.maxUses}`,
+        c.active ? 'Active' : 'Paused',
+        c.createdAt,
+      ]),
+    ];
+    const csvContent = csvRows.map((e) => e.join(',')).join('\n');
+    const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `BASIT_Owner_Financial_Operational_Report_${Date.now()}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    onShowToast?.(isRtl ? 'تم تصدير التقارير المالية والتشغيلية بصيغة Excel بنجاح.' : 'Financial & Operational Excel report exported.');
+  };
 
   const buildOwnerHeaders = useCallback(async () => {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
@@ -443,11 +482,27 @@ export const OwnerFinanceSectorGateView: React.FC<
                 </p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-2.5 pt-3 border-t border-emerald-500/20">
+              <button
+                type="button"
+                onClick={handleExportExcel}
+                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
+              >
+                <FileSpreadsheet className="w-4 h-4 text-white" />
+                <span>{isRtl ? 'تصدير التقارير المالية والتشغيلية Excel (CSV)' : 'Export Excel Report'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenPrintableReport?.()}
+                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] hover:bg-[#1F1F24] text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
+              >
+                <FileText className="w-4 h-4 text-white" />
+                <span>{isRtl ? 'تصدير التقارير المالية والتشغيلية PDF' : 'Export PDF Report'}</span>
+              </button>
               <button
                 type="button"
                 onClick={onBackHome}
-                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white text-xs font-black cursor-pointer"
+                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-[#F9F9FB] cursor-pointer"
               >
                 {isRtl ? 'العودة للرئيسية' : 'Back Home'}
               </button>
