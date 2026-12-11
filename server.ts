@@ -1147,17 +1147,120 @@ interface SandboxIntentRecord {
 const sandboxIntentStore = new Map<string, SandboxIntentRecord>();
 const idempotencyStore = new Map<string, string>();
 
-function readFirebaseWebApiKey(): string {
+function readFirebaseAppletConfig(): {
+  projectId: string;
+  firestoreDatabaseId: string;
+  apiKey: string;
+} | null {
   try {
     const cfgPath = path.resolve(__dirname, 'firebase-applet-config.json');
     if (fs.existsSync(cfgPath)) {
-      const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf-8')) as { apiKey?: string };
-      return String(cfg.apiKey || '').trim();
+      const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf-8')) as {
+        projectId?: string;
+        firestoreDatabaseId?: string;
+        apiKey?: string;
+      };
+      const projectId = String(cfg.projectId || '').trim();
+      const apiKey = String(cfg.apiKey || '').trim();
+      const firestoreDatabaseId = String(cfg.firestoreDatabaseId || '(default)').trim();
+      if (projectId && apiKey) {
+        return { projectId, firestoreDatabaseId, apiKey };
+      }
     }
   } catch {
     // ignore
   }
-  return '';
+  return null;
+}
+
+function readFirebaseWebApiKey(): string {
+  return readFirebaseAppletConfig()?.apiKey || '';
+}
+
+async function lookupFirestoreActivationCode(
+  rawCode: string
+): Promise<ServerActivationCodeRecord | null> {
+  const cleanCode = String(rawCode || '')
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9_-]/g, '')
+    .slice(0, 64);
+  if (cleanCode.length < 4) return null;
+  const cfg = readFirebaseAppletConfig();
+  if (!cfg) return null;
+  try {
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+      cfg.projectId
+    )}/databases/${encodeURIComponent(
+      cfg.firestoreDatabaseId
+    )}/documents/activation_codes/${encodeURIComponent(cleanCode)}?key=${encodeURIComponent(
+      cfg.apiKey
+    )}`;
+    const res = await fetch(url, { method: 'GET' });
+    if (!res.ok) return null;
+    const docJson = (await res.json()) as {
+      fields?: Record<
+        string,
+        {
+          stringValue?: string;
+          booleanValue?: boolean;
+          integerValue?: string;
+          doubleValue?: number;
+          timestampValue?: string;
+        }
+      >;
+    };
+    const f = docJson.fields;
+    if (!f) return null;
+    const code = String(f.code?.stringValue || cleanCode).toUpperCase();
+    const label = String(f.label?.stringValue || 'عضوية مفعلة برمز باسط');
+    const assignedRole =
+      f.assignedRole?.stringValue === 'basit_admin' ? 'basit_admin' : 'customer';
+    const grantBasitCard = f.grantBasitCard?.booleanValue !== false;
+    const active = f.active?.booleanValue !== false;
+    const maxUses = Math.max(
+      1,
+      Number(f.maxUses?.integerValue ?? f.maxUses?.doubleValue ?? 1)
+    );
+    const usedCount = Math.max(
+      0,
+      Number(f.usedCount?.integerValue ?? f.usedCount?.doubleValue ?? 0)
+    );
+    const expiresAtRaw = String(f.expiresAt?.stringValue || '').trim();
+    const createdAt = String(f.createdAt?.timestampValue || new Date().toISOString());
+    const updatedAt = String(f.updatedAt?.timestampValue || createdAt);
+
+    const imported: ServerActivationCodeRecord = {
+      codeId: String(f.codeId?.stringValue || code),
+      code,
+      label,
+      assignedRole,
+      grantBasitCard,
+      maxUses,
+      usedCount,
+      active,
+      expiresAt: expiresAtRaw || null,
+      createdByEmail: BOOTSTRAPPED_OWNER_EMAIL,
+      createdAt,
+      updatedAt,
+      lastRedeemedAt: null,
+      redeemedByLabels: [],
+    };
+    const existingIdx = securityState.activationCodes.findIndex((c) => c.code === code);
+    if (existingIdx >= 0) {
+      securityState.activationCodes[existingIdx] = {
+        ...imported,
+        usedCount: Math.max(imported.usedCount, securityState.activationCodes[existingIdx].usedCount),
+        redeemedByLabels: securityState.activationCodes[existingIdx].redeemedByLabels,
+      };
+    } else {
+      securityState.activationCodes.unshift(imported);
+    }
+    saveSecurityState(securityState);
+    return securityState.activationCodes.find((c) => c.code === code) || imported;
+  } catch {
+    return null;
+  }
 }
 
 function escapeHtml(raw: string): string {
@@ -6119,7 +6222,7 @@ export async function createConfiguredApp() {
   });
 
   // Public rate-limited activation code redemption (logs user in + activates BASIT Card)
-  app.post('/api/auth/activate-code', (req: Request, res: Response) => {
+  app.post('/api/auth/activate-code', async (req: Request, res: Response) => {
     const clientIp = req.ip || 'unknown';
     const nowMs = Date.now();
     const failRecord = activationCodeFailStore.get(clientIp) || { count: 0, lockedUntilMs: 0 };
@@ -6154,7 +6257,10 @@ export async function createConfiguredApp() {
       return;
     }
 
-    const matched = securityState.activationCodes.find((c) => timingSafeTextEquals(c.code, rawCode));
+    let matched = securityState.activationCodes.find((c) => timingSafeTextEquals(c.code, rawCode));
+    if (!matched) {
+      matched = (await lookupFirestoreActivationCode(rawCode)) || undefined;
+    }
     if (!matched) {
       const nextCount = failRecord.count + 1;
       activationCodeFailStore.set(clientIp, {
@@ -8554,7 +8660,10 @@ export async function createConfiguredApp() {
         return;
       }
 
-      const found = securityState.activationCodes.find((c) => c.code === candidateCode) || null;
+      let found = securityState.activationCodes.find((c) => c.code === candidateCode) || null;
+      if (!found) {
+        found = await lookupFirestoreActivationCode(candidateCode);
+      }
       if (!found || !found.active || !found.grantBasitCard) {
         res.status(403).json({
           ok: false,
@@ -8578,6 +8687,10 @@ export async function createConfiguredApp() {
         return;
       }
       matchedActivationCode = found;
+    } else if (submittedCode) {
+      matchedActivationCode =
+        securityState.activationCodes.find((c) => c.code === submittedCode) ||
+        (await lookupFirestoreActivationCode(submittedCode));
     }
 
     const cardSerialBlockA = crypto.randomInt(1000, 9999);

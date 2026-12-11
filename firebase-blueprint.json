@@ -998,6 +998,47 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["logId", "domain", "targetId", "actorUid", "actorRole", "actionAr", "details", "createdAt"]
+    },
+    "ActivationCode": {
+      "title": "ActivationCode",
+      "description": "Owner-issued unified activation code for platform onboarding and BASIT Card activation (zero PII).",
+      "type": "object",
+      "properties": {
+        "codeId": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[A-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[A-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "assignedRole": { "type": "string", "enum": ["customer", "basit_admin"] },
+        "grantBasitCard": { "type": "boolean" },
+        "maxUses": { "type": "number" },
+        "usedCount": { "type": "number" },
+        "active": { "type": "boolean" },
+        "expiresAt": { "type": "string", "maxLength": 40 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["codeId", "code", "label", "assignedRole", "grantBasitCard", "maxUses", "usedCount", "active", "expiresAt", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "BasetCardMembership": {
+      "title": "BasetCardMembership",
+      "description": "Activated BASIT family benefits card strictly isolated per authenticated uid or admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cardId": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cardNumber": { "type": "string", "minLength": 8, "maxLength": 64 },
+        "holderName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "entityName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "employeeCode": { "type": "string", "maxLength": 64 },
+        "tier": { "type": "string", "enum": ["family_benefits"] },
+        "discountPct": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "qrPayload": { "type": "string", "minLength": 8, "maxLength": 200 },
+        "activatedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "cardId", "cardNumber", "holderName", "phone", "entityName", "employeeCode", "tier", "discountPct", "status", "qrPayload", "activatedAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -1200,6 +1241,14 @@
     "/bz_audit_logs/{logId}": {
       "schema": { "$ref": "#/entities/BzAuditLog" },
       "description": "BASIT ZERO immutable governance & operational audit trail."
+    },
+    "/activation_codes/{codeId}": {
+      "schema": { "$ref": "#/entities/ActivationCode" },
+      "description": "Owner-issued unified activation codes keyed by code string (enumeration restricted to admins)."
+    },
+    "/baset_cards/{uid}": {
+      "schema": { "$ref": "#/entities/BasetCardMembership" },
+      "description": "Activated BASIT card membership records strictly isolated per user uid."
     }
   }
 }

@@ -959,6 +959,43 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function isValidActivationCode(data) {
+      return data.keys().hasAll(['codeId', 'code', 'label', 'assignedRole', 'grantBasitCard', 'maxUses', 'usedCount', 'active', 'expiresAt', 'createdByUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['codeId', 'code', 'label', 'assignedRole', 'grantBasitCard', 'maxUses', 'usedCount', 'active', 'expiresAt', 'createdByUid', 'createdAt', 'updatedAt'])
+        && isValidId(data.codeId)
+        && data.codeId.size() >= 4 && data.codeId.size() <= 64
+        && isValidId(data.code)
+        && data.code.size() >= 4 && data.code.size() <= 64
+        && isValidString(data.label, 2, 140)
+        && data.assignedRole in ['customer', 'basit_admin']
+        && data.grantBasitCard is bool
+        && data.maxUses is number && data.maxUses >= 1 && data.maxUses <= 5000
+        && data.usedCount is number && data.usedCount >= 0 && data.usedCount <= data.maxUses
+        && data.active is bool
+        && isValidString(data.expiresAt, 0, 40)
+        && isValidId(data.createdByUid)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBasetCard(data) {
+      return data.keys().hasAll(['uid', 'cardId', 'cardNumber', 'holderName', 'phone', 'entityName', 'employeeCode', 'tier', 'discountPct', 'status', 'qrPayload', 'activatedAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'cardId', 'cardNumber', 'holderName', 'phone', 'entityName', 'employeeCode', 'tier', 'discountPct', 'status', 'qrPayload', 'activatedAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && isValidId(data.cardId)
+        && isValidString(data.cardNumber, 8, 64)
+        && isValidString(data.holderName, 2, 120)
+        && isValidString(data.phone, 6, 32)
+        && isValidString(data.entityName, 2, 140)
+        && isValidString(data.employeeCode, 0, 64)
+        && data.tier == 'family_benefits'
+        && data.discountPct is number && data.discountPct == 10
+        && data.status in ['active', 'inactive']
+        && isValidString(data.qrPayload, 8, 200)
+        && data.activatedAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // =========================================================================
     // COLLECTION MATCH BLOCKS (100% Coverage of blueprint paths)
     // =========================================================================
@@ -2277,6 +2314,90 @@ service cloud.firestore {
         && incoming().actorUid == request.auth.uid
         && incoming().createdAt == request.time;
       allow update, delete: if false;
+    }
+
+    // =========================================================================
+    // OWNER ACTIVATION CODES & BASIT CARD MEMBERSHIPS
+    // =========================================================================
+    match /activation_codes/{codeId} {
+      allow get: if isValidId(codeId) && (
+        isAdmin() ||
+        (existing().active == true && existing().grantBasitCard == true)
+      );
+      allow list: if isBootstrappedAdmin() || isAdmin();
+      allow create: if isValidId(codeId)
+        && isAdmin()
+        && isValidActivationCode(incoming())
+        && incoming().codeId == codeId
+        && incoming().code == codeId
+        && incoming().createdByUid == request.auth.uid
+        && incoming().usedCount == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(codeId)
+        && isSignedIn()
+        && isValidActivationCode(incoming())
+        && incoming().codeId == existing().codeId
+        && incoming().code == existing().code
+        && incoming().createdByUid == existing().createdByUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            existing().active == true
+            && existing().grantBasitCard == true
+            && existing().usedCount < existing().maxUses
+            && incoming().usedCount == existing().usedCount + 1
+            && incoming().diff(existing()).affectedKeys().hasOnly(['usedCount', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(codeId) && isAdmin();
+    }
+
+    match /baset_cards/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isBootstrappedAdmin() || (isSignedIn() && existing().uid == request.auth.uid);
+      allow create: if isValidId(uid)
+        && (isOwner(uid) || isAdmin())
+        && isValidBasetCard(incoming())
+        && incoming().uid == uid
+        && incoming().activatedAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            incoming().status == 'active'
+            && incoming().employeeCode.size() >= 4
+            && exists(/databases/$(database)/documents/activation_codes/$(incoming().employeeCode))
+            && get(/databases/$(database)/documents/activation_codes/$(incoming().employeeCode)).data.active == true
+            && get(/databases/$(database)/documents/activation_codes/$(incoming().employeeCode)).data.grantBasitCard == true
+            && get(/databases/$(database)/documents/activation_codes/$(incoming().employeeCode)).data.usedCount < get(/databases/$(database)/documents/activation_codes/$(incoming().employeeCode)).data.maxUses
+          )
+        );
+      allow update: if isValidId(uid)
+        && (isOwner(uid) || isAdmin())
+        && isValidBasetCard(incoming())
+        && incoming().uid == existing().uid
+        && incoming().cardId == existing().cardId
+        && incoming().activatedAt == existing().activatedAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            incoming().status == 'inactive'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          ) || (
+            incoming().status == 'active'
+            && incoming().employeeCode.size() >= 4
+            && exists(/databases/$(database)/documents/activation_codes/$(incoming().employeeCode))
+            && get(/databases/$(database)/documents/activation_codes/$(incoming().employeeCode)).data.active == true
+            && get(/databases/$(database)/documents/activation_codes/$(incoming().employeeCode)).data.grantBasitCard == true
+            && (
+              incoming().employeeCode == existing().employeeCode ||
+              get(/databases/$(database)/documents/activation_codes/$(incoming().employeeCode)).data.usedCount < get(/databases/$(database)/documents/activation_codes/$(incoming().employeeCode)).data.maxUses
+            )
+            && incoming().diff(existing()).affectedKeys().hasOnly(['holderName', 'phone', 'entityName', 'employeeCode', 'status', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(uid) && isAdmin();
     }
   }
 }

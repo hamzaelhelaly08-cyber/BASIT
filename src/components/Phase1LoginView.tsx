@@ -11,7 +11,11 @@ import {
   formatFirebaseAuthError,
 } from '../lib/firebase';
 import { safeFetchJson } from '../lib/safeFetch';
-import type { BasetCardRecord } from '../services/basetBenefitsService';
+import {
+  normalizeActivationCodeId,
+  verifyActivationCodeInFirestore,
+} from '../services/activationCodeFirestoreService';
+import { saveStaticBasetCard, type BasetCardRecord } from '../services/basetBenefitsService';
 
 export interface OtpCustomerSession {
   email: string;
@@ -341,8 +345,9 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
     setErrorMessage(null);
     setSuccessMessage(null);
 
-    if (!activationCode.trim()) {
-      setErrorMessage(isRtl ? 'يرجى إدخال رمز التفعيل.' : 'Please enter your activation code.');
+    const normalizedCode = normalizeActivationCodeId(activationCode);
+    if (normalizedCode.length < 4) {
+      setErrorMessage(isRtl ? 'يرجى إدخال رمز تفعيل صحيح.' : 'Please enter your activation code.');
       return;
     }
 
@@ -358,25 +363,85 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify({
-          code: activationCode.trim().toUpperCase(),
+          code: normalizedCode,
           fullName: activationName.trim(),
           phone: activationPhone.trim(),
         }),
       });
 
-      if (res.ok && res.data?.ok && res.data.user) {
-        onActivationCodeRedeemed?.(res.data.card || null);
-        onOtpVerified(buildSessionFromServerUser(res.data.user, isRtl));
+      if (res.isJson) {
+        if (res.ok && res.data?.ok && res.data.user) {
+          if (res.data.card) {
+            saveStaticBasetCard(res.data.card);
+          }
+          onActivationCodeRedeemed?.(res.data.card || null);
+          onOtpVerified(buildSessionFromServerUser(res.data.user, isRtl));
+          return;
+        }
+        setErrorMessage(
+          res.data?.messageAr ||
+            (isRtl
+              ? 'تعذر التحقق من رمز التفعيل. تأكد من صحة الرمز مع إدارة المنصة.'
+              : 'Invalid activation code.')
+        );
         return;
       }
 
-      setErrorMessage(
-        res.isJson && res.data?.messageAr
-          ? res.data.messageAr
-          : isRtl
-            ? 'تعذر التحقق من رمز التفعيل حالياً. يمكنك الدخول عبر Google أو البريد الإلكتروني.'
-            : 'Activation code validation requires live server connectivity. You can sign in with Google or Email.'
-      );
+      // Static hosting fallback (e.g. Vercel without Express `/api/*`): verify code directly via Firestore
+      const check = await verifyActivationCodeInFirestore(normalizedCode);
+      if (!check.valid || !check.record) {
+        setErrorMessage(
+          check.reasonAr ||
+            (isRtl
+              ? 'رمز التفعيل غير صالح أو غير موجود. تأكد من الرمز مع المالك.'
+              : 'Invalid or inactive activation code.')
+        );
+        return;
+      }
+
+      const effectiveName =
+        activationName.trim().length >= 2 ? activationName.trim() : check.record.label;
+      const nowIso = new Date().toISOString();
+      const randA = String(1000 + Math.floor(Math.random() * 9000));
+      const randB = String(1000 + Math.floor(Math.random() * 9000));
+      const cardNumber = `BASET-FAM-${randA}-${randB}`;
+      const issuedCard: BasetCardRecord | null = check.record.grantBasitCard
+        ? {
+            cardId: `BC-${Date.now().toString(36).toUpperCase()}`,
+            subjectKey: `code:${check.record.code}`,
+            cardNumber,
+            holderName: effectiveName,
+            phone: activationPhone.trim() || '01000000000',
+            entityName: check.record.label || 'عضوية مفعلة برمز باسط',
+            employeeCode: check.record.code,
+            tier: 'family_benefits',
+            discountPct: 10,
+            status: 'active',
+            qrPayload: `BASET:FAM:${cardNumber}:10PCT:VERIFIED`,
+            activatedAt: nowIso,
+            updatedAt: nowIso,
+          }
+        : null;
+
+      if (issuedCard) {
+        saveStaticBasetCard(issuedCard);
+      }
+
+      const memberSession: OtpCustomerSession = {
+        email: `member_${check.record.code.toLowerCase()}@member.basit.local`,
+        uid: `act_${check.record.code.toLowerCase()}`,
+        employeeCode: check.record.code,
+        fullName: effectiveName,
+        verifiedAt: new Date().toLocaleTimeString(isRtl ? 'ar-EG' : 'en-US'),
+        role: check.record.assignedRole === 'basit_admin' ? 'basit_admin' : 'customer',
+        canonicalRole: check.record.assignedRole === 'basit_admin' ? 'platform_admin' : 'customer',
+        tenantName: check.record.label,
+        approvalStatus: 'approved',
+        authKind: 'password',
+      };
+
+      onActivationCodeRedeemed?.(issuedCard);
+      onOtpVerified(memberSession);
     } finally {
       setBusy(false);
     }
@@ -768,6 +833,14 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
         {/* MODE 4: ACTIVATION CODE */}
         {mode === 'code' && (
           <div className="space-y-4">
+            <div
+              dir={isRtl ? 'rtl' : 'ltr'}
+              className="px-3 py-2 rounded-xl bg-[#F4F4F6] dark:bg-[#261D30] text-[11.5px] font-semibold text-[#5C5C66] dark:text-[#C5B8D9] text-center leading-relaxed"
+            >
+              {isRtl
+                ? 'رمز التفعيل الموحد من المالك يمنحك دخولاً فورياً ويُفعّل كارت باسط (خصم 10%) تلقائياً.'
+                : 'Owner-issued unified activation code signs you in and activates your BASIT Card (10% OFF).'}
+            </div>
             <form onSubmit={handleActivationCodeSubmit} className="space-y-3">
               <div className="relative">
                 <Ticket className="w-4 h-4 text-[#8E8E98] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -775,7 +848,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                   type="text"
                   value={activationCode}
                   onChange={(e) => setActivationCode(e.target.value.toUpperCase())}
-                  placeholder="Activation Code"
+                  placeholder="BST-XXXX-XXXX"
                   aria-label="Activation Code"
                   className="w-full h-12 pl-10 pr-4 rounded-xl bg-[#F4F4F6] dark:bg-[#261D30] border border-transparent focus:border-[#E91E79] focus:bg-white text-sm font-mono font-bold tracking-wider text-[#1F1F24] dark:text-white placeholder:font-sans placeholder:tracking-normal placeholder:font-medium placeholder:text-[#8E8E98] focus:outline-none"
                 />

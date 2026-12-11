@@ -20,6 +20,15 @@ import {
 import ownerFinanceHeroImg from '../../assets/images/sector_owner_finance_1795835811089.jpg';
 import type { LanguageCode } from '../../data/phase1Data';
 import { getAccessToken } from '../../lib/firebase';
+import { safeFetchJson } from '../../lib/safeFetch';
+import {
+  deleteActivationCodeInFirestore,
+  generateClientActivationCode,
+  listOwnerActivationCodesFromFirestore,
+  normalizeActivationCodeId,
+  toggleActivationCodeInFirestore,
+  upsertActivationCodeToFirestore,
+} from '../../services/activationCodeFirestoreService';
 import type { Phase1RfqSubmission } from '../Phase1ServicesHub';
 import type { ActiveClientOfferClaim } from '../ActiveContractedClientPortal';
 
@@ -138,29 +147,67 @@ export const OwnerFinanceSectorGateView: React.FC<
     setCodesLoading(true);
     try {
       const headers = await buildOwnerHeaders();
-      const [codesRes, reqsRes] = await Promise.all([
-        fetch('/api/owner/activation-codes', { headers, credentials: 'include' }),
-        fetch('/api/owner/client-requests', { headers, credentials: 'include' }),
-      ]);
-      if (codesRes.ok) {
-        const data = (await codesRes.json()) as {
+      const [codesRes, reqsRes, fsCodes] = await Promise.all([
+        safeFetchJson<{
           ok?: boolean;
           codes?: OwnerActivationCodeItem[];
-        };
-        if (data.ok && Array.isArray(data.codes)) {
-          setCodes(data.codes);
-        }
-      }
-      if (reqsRes.ok) {
-        const rData = (await reqsRes.json()) as {
+        }>('/api/owner/activation-codes', { headers, credentials: 'include' }),
+        safeFetchJson<{
           ok?: boolean;
           requests?: Phase1RfqSubmission[];
           offerClaims?: ActiveClientOfferClaim[];
-        };
-        if (rData.ok) {
-          if (Array.isArray(rData.requests)) setClientRequests(rData.requests);
-          if (Array.isArray(rData.offerClaims)) setOfferClaims(rData.offerClaims);
+        }>('/api/owner/client-requests', { headers, credentials: 'include' }),
+        listOwnerActivationCodesFromFirestore(),
+      ]);
+
+      const mergedByCode = new Map<string, OwnerActivationCodeItem>();
+      for (const fc of fsCodes) {
+        mergedByCode.set(fc.code, {
+          codeId: fc.codeId,
+          code: fc.code,
+          label: fc.label,
+          assignedRole: fc.assignedRole,
+          grantBasitCard: fc.grantBasitCard,
+          maxUses: fc.maxUses,
+          usedCount: fc.usedCount,
+          active: fc.active,
+          expiresAt: fc.expiresAt || null,
+          createdAt: fc.createdAt,
+          lastRedeemedAt: null,
+          redeemedByLabels: [],
+        });
+      }
+
+      if (codesRes.ok && codesRes.data?.ok && Array.isArray(codesRes.data.codes)) {
+        for (const sc of codesRes.data.codes) {
+          const existing = mergedByCode.get(sc.code);
+          if (!existing) {
+            mergedByCode.set(sc.code, sc);
+            void upsertActivationCodeToFirestore({
+              code: sc.code,
+              label: sc.label,
+              assignedRole: sc.assignedRole,
+              grantBasitCard: sc.grantBasitCard,
+              maxUses: sc.maxUses,
+              expiresAt: sc.expiresAt,
+            });
+          } else {
+            mergedByCode.set(sc.code, {
+              ...sc,
+              usedCount: Math.max(sc.usedCount, existing.usedCount),
+            });
+          }
         }
+      }
+
+      const combined = Array.from(mergedByCode.values()).sort(
+        (a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)
+      );
+      setCodes(combined);
+
+      if (reqsRes.ok && reqsRes.data?.ok) {
+        if (Array.isArray(reqsRes.data.requests)) setClientRequests(reqsRes.data.requests);
+        if (Array.isArray(reqsRes.data.offerClaims)) setOfferClaims(reqsRes.data.offerClaims);
       }
     } catch {
       // ignore transient fetch errors
@@ -267,52 +314,136 @@ export const OwnerFinanceSectorGateView: React.FC<
     setCodeMessage(null);
     setCreatingCode(true);
     try {
+      const label = newLabel.trim() || 'عضوية مفعلة من المالك';
+      const customNormalized = newCustomCode.trim()
+        ? normalizeActivationCodeId(newCustomCode)
+        : '';
+      if (newCustomCode.trim() && customNormalized.length < 4) {
+        setCodeMessage({
+          kind: 'err',
+          text: isRtl
+            ? 'رمز التفعيل المخصص يجب أن يتكون من 4 إلى 32 حرفاً أو رقماً إنجليزياً.'
+            : 'Custom code must be at least 4 alphanumeric characters.',
+        });
+        return;
+      }
+
       const headers = await buildOwnerHeaders();
-      const res = await fetch('/api/owner/activation-codes', {
+      const serverRes = await safeFetchJson<{
+        ok?: boolean;
+        codeRecord?: OwnerActivationCodeItem;
+        codes?: OwnerActivationCodeItem[];
+        messageAr?: string;
+      }>('/api/owner/activation-codes', {
         method: 'POST',
         headers,
         credentials: 'include',
         body: JSON.stringify({
-          label: newLabel.trim() || 'عضوية مفعلة من المالك',
-          customCode: newCustomCode.trim() || undefined,
+          label,
+          customCode: customNormalized || undefined,
           maxUses: newMaxUses,
           expiresInDays: newExpiryDays > 0 ? newExpiryDays : null,
           grantBasitCard: true,
         }),
       });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        codeRecord?: OwnerActivationCodeItem;
-        codes?: OwnerActivationCodeItem[];
-        messageAr?: string;
-      };
-      if (!res.ok || !data.ok) {
+
+      if (serverRes.isJson) {
+        if (!serverRes.ok || !serverRes.data?.ok || !serverRes.data.codeRecord) {
+          setCodeMessage({
+            kind: 'err',
+            text:
+              serverRes.data?.messageAr ||
+              (isRtl ? 'تعذر إنشاء رمز التفعيل.' : 'Failed to create code.'),
+          });
+          return;
+        }
+        const rec = serverRes.data.codeRecord;
+        await upsertActivationCodeToFirestore({
+          code: rec.code,
+          label: rec.label,
+          assignedRole: rec.assignedRole,
+          grantBasitCard: rec.grantBasitCard,
+          maxUses: rec.maxUses,
+          expiresAt: rec.expiresAt,
+        }).catch(() => null);
+
+        setCodes((prev) => {
+          const rest = prev.filter((c) => c.code !== rec.code);
+          return [rec, ...rest];
+        });
+        setNewLabel('');
+        setNewCustomCode('');
+        setCodeMessage({
+          kind: 'ok',
+          text:
+            serverRes.data.messageAr ||
+            `تم إنشاء الرمز ${rec.code} وحفظه سحابياً بنجاح.`,
+        });
+        onShowToast?.(`تم إنشاء رمز التفعيل ${rec.code}`);
+        return;
+      }
+
+      // Static hosting fallback (e.g. Vercel without Express): persist directly to Firestore
+      let chosenCode = customNormalized;
+      if (!chosenCode) {
+        do {
+          chosenCode = generateClientActivationCode();
+        } while (codes.some((c) => c.code === chosenCode));
+      } else if (codes.some((c) => c.code === chosenCode)) {
         setCodeMessage({
           kind: 'err',
-          text:
-            data.messageAr ||
-            (isRtl ? 'تعذر إنشاء رمز التفعيل.' : 'Failed to create code.'),
+          text: isRtl ? 'هذا الرمز موجود بالفعل. اختر رمزاً آخر.' : 'Code already exists.',
         });
         return;
       }
-      if (Array.isArray(data.codes)) {
-        setCodes(data.codes);
+
+      const expiresAt =
+        newExpiryDays > 0
+          ? new Date(Date.now() + newExpiryDays * 24 * 60 * 60 * 1000).toISOString()
+          : '';
+      const createdFs = await upsertActivationCodeToFirestore({
+        code: chosenCode,
+        label,
+        assignedRole: 'customer',
+        grantBasitCard: true,
+        maxUses: newMaxUses,
+        expiresAt,
+      });
+      if (!createdFs) {
+        setCodeMessage({
+          kind: 'err',
+          text: isRtl
+            ? 'تعذر حفظ الرمز سحابياً. تأكد من تسجيل الدخول بحساب المالك.'
+            : 'Could not save activation code to cloud.',
+        });
+        return;
       }
+      const newItem: OwnerActivationCodeItem = {
+        codeId: createdFs.codeId,
+        code: createdFs.code,
+        label: createdFs.label,
+        assignedRole: createdFs.assignedRole,
+        grantBasitCard: createdFs.grantBasitCard,
+        maxUses: createdFs.maxUses,
+        usedCount: createdFs.usedCount,
+        active: createdFs.active,
+        expiresAt: createdFs.expiresAt || null,
+        createdAt: createdFs.createdAt,
+        lastRedeemedAt: null,
+        redeemedByLabels: [],
+      };
+      setCodes((prev) => [newItem, ...prev.filter((c) => c.code !== newItem.code)]);
       setNewLabel('');
       setNewCustomCode('');
       setCodeMessage({
         kind: 'ok',
-        text:
-          data.messageAr ||
-          `تم إنشاء الرمز ${data.codeRecord?.code || ''} بنجاح.`,
+        text: `تم إنشاء رمز التفعيل الموحد ${newItem.code} بنجاح (صالح للدخول وتفعيل كارت باسط).`,
       });
-      onShowToast?.(
-        `تم إنشاء رمز التفعيل ${data.codeRecord?.code || ''}`
-      );
+      onShowToast?.(`تم إنشاء رمز التفعيل ${newItem.code}`);
     } catch {
       setCodeMessage({
         kind: 'err',
-        text: isRtl ? 'تعذر الاتصال بالخادم.' : 'Network error.',
+        text: isRtl ? 'تعذر حفظ رمز التفعيل. أعد المحاولة.' : 'Could not save code.',
       });
     } finally {
       setCreatingCode(false);
@@ -320,24 +451,27 @@ export const OwnerFinanceSectorGateView: React.FC<
   };
 
   const handleToggleCode = async (item: OwnerActivationCodeItem) => {
+    const nextActive = !item.active;
     try {
       const headers = await buildOwnerHeaders();
-      const res = await fetch(`/api/owner/activation-codes/${item.codeId}`, {
-        method: 'PATCH',
-        headers,
-        credentials: 'include',
-        body: JSON.stringify({ active: !item.active }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        codes?: OwnerActivationCodeItem[];
-      };
-      if (res.ok && data.ok && Array.isArray(data.codes)) {
-        setCodes(data.codes);
+      const [res, fsOk] = await Promise.all([
+        safeFetchJson<{ ok?: boolean; codes?: OwnerActivationCodeItem[] }>(
+          `/api/owner/activation-codes/${item.codeId}`,
+          {
+            method: 'PATCH',
+            headers,
+            credentials: 'include',
+            body: JSON.stringify({ active: nextActive }),
+          }
+        ),
+        toggleActivationCodeInFirestore(item.code, nextActive),
+      ]);
+      if ((res.ok && res.data?.ok) || fsOk) {
+        setCodes((prev) =>
+          prev.map((c) => (c.code === item.code ? { ...c, active: nextActive } : c))
+        );
         onShowToast?.(
-          !item.active
-            ? `تم تفعيل الرمز ${item.code}`
-            : `تم إيقاف الرمز ${item.code}`
+          nextActive ? `تم تفعيل الرمز ${item.code}` : `تم إيقاف الرمز ${item.code}`
         );
       }
     } catch {
@@ -348,17 +482,19 @@ export const OwnerFinanceSectorGateView: React.FC<
   const handleDeleteCode = async (item: OwnerActivationCodeItem) => {
     try {
       const headers = await buildOwnerHeaders();
-      const res = await fetch(`/api/owner/activation-codes/${item.codeId}`, {
-        method: 'DELETE',
-        headers,
-        credentials: 'include',
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        codes?: OwnerActivationCodeItem[];
-      };
-      if (res.ok && data.ok && Array.isArray(data.codes)) {
-        setCodes(data.codes);
+      const [res, fsOk] = await Promise.all([
+        safeFetchJson<{ ok?: boolean; codes?: OwnerActivationCodeItem[] }>(
+          `/api/owner/activation-codes/${item.codeId}`,
+          {
+            method: 'DELETE',
+            headers,
+            credentials: 'include',
+          }
+        ),
+        deleteActivationCodeInFirestore(item.code),
+      ]);
+      if ((res.ok && res.data?.ok) || fsOk) {
+        setCodes((prev) => prev.filter((c) => c.code !== item.code));
         onShowToast?.(`تم حذف الرمز ${item.code}`);
       }
     } catch {
@@ -518,12 +654,12 @@ export const OwnerFinanceSectorGateView: React.FC<
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-sm font-black text-[#1F1F24] dark:text-[#FF4D8D]">
-                    {isRtl ? 'منشئ رموز التفعيل للعملاء' : 'Activation Codes Generator'}
+                    {isRtl ? 'منشئ رموز التفعيل الموحدة (للدخول + كارت باسط)' : 'Unified Activation Codes Generator'}
                   </h3>
                   <p className="text-[11px] font-medium text-[#6E6E77] dark:text-[#F9F9FB]/80">
                     {isRtl
-                      ? 'أنشئ رمزاً وأرسله لمن تريد ليدخل التطبيق ويُفعّل كارت باسط فوراً'
-                      : 'Generate activation codes to onboard and activate users directly'}
+                      ? 'كل رمز يتم إنشاؤه هنا موحّد ويعمل في الجهتين: تسجيل الدخول للمنصة وتفعيل كارت باسط (خصم 10%)'
+                      : 'Unified codes work for both platform sign-in and BASIT Card activation (10% OFF)'}
                   </p>
                 </div>
               </div>

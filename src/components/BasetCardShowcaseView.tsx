@@ -390,11 +390,11 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
               <p className="text-xs text-[#6E6E77] dark:text-[#F9F9FB]/85 leading-relaxed">
                 {isOwnerAdmin
                   ? isRtl
-                    ? 'أنت مسجّل بصلاحية المالك — يمكنك التفعيل مباشرة أو إصدار رموز تفعيل للمستفيدين من لوحة المالك.'
+                    ? 'أنت مسجّل بصلاحية المالك — يمكنك التفعيل مباشرة أو استخدام أي رمز تفعيل موحّد صادر من لوحة المالك.'
                     : 'Signed in as Owner — direct activation and code issuance enabled.'
                   : isRtl
-                    ? 'تفعيل الكارت يتم حصراً عبر رمز التفعيل المعتمد الصادر من المالك.'
-                    : 'Card activation strictly requires an Owner-issued activation code.'}
+                    ? 'تفعيل الكارت يتم حصراً عبر رمز التفعيل الموحّد الصادر من المالك (وهو نفس الرمز المستخدم لتسجيل الدخول).'
+                    : 'Card activation strictly requires an Owner-issued activation code (same code used for login).'}
               </p>
             </div>
 
@@ -454,17 +454,23 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
 
               <div>
                 <label className="block font-bold text-[#1F1F24] dark:text-[#F9F9FB] mb-1">
-                  {isRtl ? 'رمز التفعيل المعتمد (من المالك) *' : 'Owner-Issued Activation Code *'}
+                  {isOwnerAdmin
+                    ? isRtl
+                      ? 'رمز التفعيل المعتمد (اختياري للمالك)'
+                      : 'Activation Code (Optional for Owner)'
+                    : isRtl
+                      ? 'رمز التفعيل المعتمد (من المالك) *'
+                      : 'Owner-Issued Activation Code *'}
                 </label>
                 <input
                   type="text"
-                  required
+                  required={!isOwnerAdmin}
                   value={employeeCode}
                   onChange={(e) => setEmployeeCode(e.target.value.toUpperCase())}
                   placeholder={
                     isOwnerAdmin
-                      ? 'DIRECT-VIP أو كود العميل'
-                      : 'مثال: BASIT-VIP-XXXX أو كود الشركة'
+                      ? 'اختياري للمالك أو أدخل رمزاً مثل BST-XXXX-XXXX'
+                      : 'مثال: BST-XXXX-XXXX'
                   }
                   dir="ltr"
                   className="min-h-[44px] w-full px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] font-mono font-bold text-[#1F1F24] dark:text-[#FFFFFF] focus:outline-none focus:border-[#FF4D8D]"
