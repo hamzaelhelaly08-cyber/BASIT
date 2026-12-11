@@ -16,7 +16,7 @@ import '@fontsource/plus-jakarta-sans/700.css';
 import '@fontsource/plus-jakarta-sans/800.css';
 import './index.css';
 import { HabeGermanMarketPortal } from './components/HabeGermanMarketPortal';
-import { auth, db, ecosystemGoogleSignIn, logout } from './lib/firebase';
+import { auth, db, ecosystemGoogleSignIn, getLastSocialAuthErrorMessage, logout } from './lib/firebase';
 import { BOOTSTRAPPED_ADMIN_EMAIL, type PlatformSettingsDoc } from './types/faydEcosystem';
 
 interface ServerSessionUser {
@@ -133,6 +133,9 @@ const StandaloneHabeApp: React.FC = () => {
           void ecosystemGoogleSignIn().then((u) => {
             if (u) {
               showToast(`تم تسجيل الدخول بنجاح (${u.email})`);
+            } else {
+              const errMsg = getLastSocialAuthErrorMessage('ar');
+              if (errMsg) showToast(errMsg);
             }
           });
         }}

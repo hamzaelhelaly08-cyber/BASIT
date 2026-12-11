@@ -148,7 +148,7 @@ export default defineConfig(() => {
             '**/vendor-firebase*',
             '**/vendor-qr*',
           ],
-          navigateFallbackDenylist: [/^\/habe/, /^\/api\//],
+          navigateFallbackDenylist: [/^\/habe/, /^\/api\//, /^\/__\//],
           runtimeCaching: [
             {
               urlPattern: /\/assets\/.*\.js$/i,

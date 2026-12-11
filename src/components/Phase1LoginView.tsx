@@ -1,14 +1,16 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { Eye, EyeOff, KeyRound, LogOut, ShieldCheck, Ticket } from 'lucide-react';
 import type { LanguageCode } from '../data/phase1Data';
 import type { CanonicalRole } from '../types/rbac';
 import { BASIT_OFFICIAL_LOGO_PNG } from './BasitBrandMark';
 import {
+  clearLastSocialAuthError,
   firebaseEmailSignIn,
   firebaseEmailSignUp,
   firebaseSendPasswordReset,
   formatFirebaseAuthError,
+  getLastSocialAuthErrorMessage,
 } from '../lib/firebase';
 import { safeFetchJson } from '../lib/safeFetch';
 import {
@@ -52,9 +54,9 @@ interface Phase1LoginViewProps {
   onFirebaseAuthSuccess?: (user: User) => void;
   onActivationCodeRedeemed?: (card: BasetCardRecord | null) => void;
   onClearOtpSession: () => void;
-  onGoogleSignIn: () => Promise<void> | void;
-  onFacebookSignIn?: () => Promise<void> | void;
-  onAppleSignIn?: () => Promise<void> | void;
+  onGoogleSignIn: () => Promise<string | void> | void;
+  onFacebookSignIn?: () => Promise<string | void> | void;
+  onAppleSignIn?: () => Promise<string | void> | void;
   onSignOutGoogle: () => void;
   onBackHome: () => void;
   onContinueAsGuest?: () => void;
@@ -185,6 +187,14 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
     otpSession?.fullName || googleDisplayName || (isRtl ? 'عضو باسط' : 'BASIT Member');
   const activeEmail = otpSession?.email || googleEmail || '';
 
+  useEffect(() => {
+    const pendingErr = getLastSocialAuthErrorMessage(lang);
+    if (pendingErr) {
+      setErrorMessage(pendingErr);
+      clearLastSocialAuthError();
+    }
+  }, [lang]);
+
   const switchMode = (nextMode: AuthScreenMode) => {
     setErrorMessage(null);
     setSuccessMessage(null);
@@ -235,7 +245,13 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
           if (serverRes.isJson && serverRes.data?.messageAr) {
             setErrorMessage(serverRes.data.messageAr);
           } else {
-            setErrorMessage(formatFirebaseAuthError(firebaseErr, lang));
+            setErrorMessage(
+              formatFirebaseAuthError(
+                firebaseErr,
+                lang,
+                isRtl ? 'البريد وكلمة المرور' : 'Email / Password'
+              )
+            );
           }
           return;
         }
@@ -307,7 +323,13 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
       setRegPassword('');
       onFirebaseAuthSuccess?.(user);
     } catch (err) {
-      setErrorMessage(formatFirebaseAuthError(err, lang));
+      setErrorMessage(
+        formatFirebaseAuthError(
+          err,
+          lang,
+          isRtl ? 'البريد وكلمة المرور' : 'Email / Password'
+        )
+      );
     } finally {
       setBusy(false);
     }
@@ -334,7 +356,13 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
           : 'Password reset link sent to your email.'
       );
     } catch (err) {
-      setErrorMessage(formatFirebaseAuthError(err, lang));
+      setErrorMessage(
+        formatFirebaseAuthError(
+          err,
+          lang,
+          isRtl ? 'البريد وكلمة المرور' : 'Email / Password'
+        )
+      );
     } finally {
       setBusy(false);
     }
@@ -452,13 +480,20 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
     setSuccessMessage(null);
     setSocialBusy(provider);
     try {
+      let returnedError: string | void = undefined;
       if (provider === 'google') {
-        await onGoogleSignIn();
+        returnedError = await onGoogleSignIn();
       } else if (provider === 'facebook') {
-        await onFacebookSignIn?.();
+        returnedError = await onFacebookSignIn?.();
       } else if (provider === 'apple') {
-        await onAppleSignIn?.();
+        returnedError = await onAppleSignIn?.();
       }
+      if (typeof returnedError === 'string' && returnedError.trim()) {
+        setErrorMessage(returnedError);
+      }
+    } catch (err) {
+      const label = provider === 'google' ? 'Google' : provider === 'facebook' ? 'Facebook' : 'Apple';
+      setErrorMessage(formatFirebaseAuthError(err, lang, label));
     } finally {
       setSocialBusy(null);
     }

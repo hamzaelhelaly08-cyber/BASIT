@@ -10,6 +10,7 @@ import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   sendPasswordResetEmail,
+  sendEmailVerification,
   updateProfile,
   browserPopupRedirectResolver,
   User,
@@ -57,11 +58,28 @@ try {
   // ignore in SSR
 }
 
+let lastSocialAuthError: string | null = null;
+let lastSocialProviderLabel = 'Google';
+
 export const redirectAuthResultPromise: Promise<User | null> =
   typeof window !== 'undefined'
     ? getRedirectResult(auth)
         .then((res) => res?.user || null)
-        .catch(() => null)
+        .catch((err) => {
+          const code =
+            typeof err === 'object' && err !== null && 'code' in err
+              ? String((err as { code?: unknown }).code || '')
+              : '';
+          const providerId =
+            typeof err === 'object' && err !== null && 'customData' in err
+              ? String(((err as { customData?: { providerId?: string } }).customData?.providerId) || '')
+              : '';
+          if (providerId.includes('facebook')) lastSocialProviderLabel = 'Facebook';
+          else if (providerId.includes('apple')) lastSocialProviderLabel = 'Apple';
+          else lastSocialProviderLabel = 'Google';
+          lastSocialAuthError = code || (err instanceof Error ? err.message : 'redirect_auth_failed');
+          return null;
+        })
     : Promise.resolve(null);
 
 export const ecosystemGoogleProvider = new GoogleAuthProvider();
@@ -72,6 +90,7 @@ ecosystemGoogleProvider.setCustomParameters({ prompt: 'select_account' });
 export const ecosystemFacebookProvider = new FacebookAuthProvider();
 ecosystemFacebookProvider.addScope('email');
 ecosystemFacebookProvider.addScope('public_profile');
+ecosystemFacebookProvider.setCustomParameters({ display: 'popup' });
 
 export const ecosystemAppleProvider = new OAuthProvider('apple.com');
 ecosystemAppleProvider.addScope('email');
@@ -223,9 +242,6 @@ export const initAuth = (
   });
 };
 
-let lastSocialAuthError: string | null = null;
-let lastSocialProviderLabel = 'Google';
-
 export function formatFirebaseAuthError(error: unknown, lang: 'ar' | 'en' = 'ar', providerName = 'BASIT'): string {
   const code =
     typeof error === 'object' && error !== null && 'code' in error
@@ -236,23 +252,33 @@ export function formatFirebaseAuthError(error: unknown, lang: 'ar' | 'en' = 'ar'
 
   if (code === 'POPUP_BLOCKED_IFRAME' || code === 'auth/popup-blocked') {
     return lang === 'ar'
-      ? `تم حظر نافذة تسجيل الدخول عبر ${providerName}. يرجى السماح بالنوافذ المنبثقة أو فتح التطبيق في متصفح مباشر.`
-      : `${providerName} sign-in popup was blocked. Please allow popups or open in a full tab.`;
+      ? `تم حظر نافذة تسجيل الدخول عبر ${providerName}. يرجى السماح بالنوافذ المنبثقة (Pop-ups) لهذا الموقع وإعادة المحاولة.`
+      : `${providerName} sign-in popup was blocked. Please allow popups for this site and try again.`;
   }
   if (code === 'auth/unauthorized-domain') {
     const host = typeof window !== 'undefined' ? window.location.hostname : '';
     return lang === 'ar'
-      ? `النطاق (${host}) غير مضاف في Authorized domains داخل إعدادات Firebase Authentication.`
-      : `Domain (${host}) is not listed under Authorized domains in Firebase Authentication.`;
+      ? `نطاق الموقع (${host}) غير مضاف بعد في قائمة النطاقات المعتمدة (Authorized domains) داخل Firebase Authentication. أضف "${host}" في إعدادات Firebase ثم أعد المحاولة.`
+      : `Domain (${host}) is not listed under Authorized domains in Firebase Authentication settings. Add "${host}" in Firebase Console and retry.`;
   }
   if (code === 'auth/operation-not-allowed') {
     return lang === 'ar'
-      ? `طريقة الدخول عبر ${providerName} غير مفعّلة بعد في لوحة تحكم Firebase Authentication.`
-      : `${providerName} sign-in is not enabled yet in Firebase Authentication console.`;
+      ? `طريقة الدخول عبر ${providerName} غير مفعّلة بعد في لوحة تحكم Firebase (Authentication → Sign-in method).`
+      : `${providerName} sign-in is not enabled yet in Firebase Console (Authentication → Sign-in method).`;
+  }
+  if (
+    code === 'auth/invalid-oauth-client-id' ||
+    code === 'auth/invalid-oauth-provider-id' ||
+    code === 'auth/rejected-credential' ||
+    code === 'auth/internal-error'
+  ) {
+    return lang === 'ar'
+      ? `إعدادات الربط الخارجي لمزود ${providerName} (App ID / Secret أو Redirect URI) غير مكتملة في لوحة تحكم Firebase.`
+      : `${providerName} OAuth client configuration (App ID/Secret or Redirect URI) is incomplete in Firebase Console.`;
   }
   if (code === 'auth/account-exists-with-different-credential') {
     return lang === 'ar'
-      ? 'هذا البريد مسجل بالفعل بطريقة دخول أخرى (مثل Google أو كلمة مرور). سجّل الدخول بالطريقة الأصلية.'
+      ? 'هذا البريد مسجل بالفعل بطريقة دخول أخرى (مثل Google أو كلمة مرور). سجّل الدخول بالطريقة الأصلية أولاً.'
       : 'An account already exists with this email using another sign-in method.';
   }
   if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
@@ -275,6 +301,11 @@ export function formatFirebaseAuthError(error: unknown, lang: 'ar' | 'en' = 'ar'
       ? 'كلمة المرور ضعيفة — يرجى استخدام 6 أحرف أو أرقام على الأقل.'
       : 'Password should be at least 6 characters.';
   }
+  if (code === 'auth/user-disabled') {
+    return lang === 'ar'
+      ? 'تم تعطيل هذا الحساب من قبل الإدارة.'
+      : 'This user account has been disabled.';
+  }
   if (code === 'auth/too-many-requests') {
     return lang === 'ar'
       ? 'تم تنفيذ محاولات كثيرة مؤخراً. يرجى الانتظار دقيقة ثم إعادة المحاولة.'
@@ -287,8 +318,8 @@ export function formatFirebaseAuthError(error: unknown, lang: 'ar' | 'en' = 'ar'
   }
   const rawMessage = error instanceof Error ? error.message : String(error || '');
   return lang === 'ar'
-    ? `تعذر إتمام تسجيل الدخول${code ? ` (${code})` : rawMessage ? `: ${rawMessage}` : ''}.`
-    : `Authentication failed${code ? ` (${code})` : rawMessage ? `: ${rawMessage}` : ''}.`;
+    ? `تعذر إتمام تسجيل الدخول عبر ${providerName}${code ? ` (${code})` : rawMessage ? `: ${rawMessage}` : ''}.`
+    : `Authentication failed via ${providerName}${code ? ` (${code})` : rawMessage ? `: ${rawMessage}` : ''}.`;
 }
 
 export function getLastGoogleAuthErrorMessage(lang: 'ar' | 'en' = 'ar'): string | null {
@@ -298,6 +329,10 @@ export function getLastGoogleAuthErrorMessage(lang: 'ar' | 'en' = 'ar'): string 
 
 export function getLastSocialAuthErrorMessage(lang: 'ar' | 'en' = 'ar'): string | null {
   return getLastGoogleAuthErrorMessage(lang);
+}
+
+export function clearLastSocialAuthError(): void {
+  lastSocialAuthError = null;
 }
 
 async function signInWithOAuthProvider(provider: AuthProvider, providerLabel: string): Promise<User | null> {
@@ -329,8 +364,12 @@ async function signInWithOAuthProvider(provider: AuthProvider, providerLabel: st
         try {
           await signInWithRedirect(auth, provider, browserPopupRedirectResolver);
           return null;
-        } catch {
-          lastSocialAuthError = 'auth/popup-blocked';
+        } catch (redirectErr) {
+          const redirectCode =
+            typeof redirectErr === 'object' && redirectErr !== null && 'code' in redirectErr
+              ? String((redirectErr as { code?: unknown }).code || '')
+              : '';
+          lastSocialAuthError = redirectCode || 'auth/popup-blocked';
           return null;
         }
       }
@@ -395,6 +434,7 @@ export async function firebaseEmailSignUp(
     if (fullName?.trim()) {
       await updateProfile(cred.user, { displayName: fullName.trim() }).catch(() => {});
     }
+    void sendEmailVerification(cred.user).catch(() => {});
     cachedAccessToken = await cred.user.getIdToken();
     return cred.user;
   } finally {

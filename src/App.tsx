@@ -374,13 +374,20 @@ export default function App() {
   useEffect(() => {
     let active = true;
     void redirectAuthResultPromise.then((redirectedUser) => {
-      if (!active || !redirectedUser) return;
-      completeFirebaseSignIn(redirectedUser);
+      if (!active) return;
+      if (redirectedUser) {
+        completeFirebaseSignIn(redirectedUser);
+      } else {
+        const redirectErr = getLastSocialAuthErrorMessage(lang);
+        if (redirectErr) {
+          showToast(redirectErr);
+        }
+      }
     });
     return () => {
       active = false;
     };
-  }, [completeFirebaseSignIn]);
+  }, [completeFirebaseSignIn, lang, showToast]);
 
   const navigateBack = useCallback(() => {
     if (activeRoute === 'business' && selectedKitchenId) {
@@ -778,12 +785,14 @@ export default function App() {
                   }));
                 }
               }}
-              onGoogleSignIn={() => {
-                void ecosystemGoogleSignIn().catch((err) => {
-                  showToast(
-                    err instanceof Error ? err.message : 'تعذر تسجيل الدخول بجوجل'
-                  );
-                });
+              onGoogleSignIn={async () => {
+                const user = await ecosystemGoogleSignIn();
+                if (user) {
+                  completeFirebaseSignIn(user);
+                } else {
+                  const errMsg = getLastSocialAuthErrorMessage(lang);
+                  showToast(errMsg || 'تعذر تسجيل الدخول بجوجل');
+                }
               }}
               onSignOut={() => {
                 void fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
@@ -873,27 +882,36 @@ export default function App() {
                 const user = await ecosystemGoogleSignIn();
                 if (user) {
                   completeFirebaseSignIn(user);
-                } else {
-                  const errMsg = getLastSocialAuthErrorMessage(lang);
-                  if (errMsg) showToast(errMsg);
+                  return;
+                }
+                const errMsg = getLastSocialAuthErrorMessage(lang);
+                if (errMsg) {
+                  showToast(errMsg);
+                  return errMsg;
                 }
               }}
               onFacebookSignIn={async () => {
                 const user = await ecosystemFacebookSignIn();
                 if (user) {
                   completeFirebaseSignIn(user);
-                } else {
-                  const errMsg = getLastSocialAuthErrorMessage(lang);
-                  if (errMsg) showToast(errMsg);
+                  return;
+                }
+                const errMsg = getLastSocialAuthErrorMessage(lang);
+                if (errMsg) {
+                  showToast(errMsg);
+                  return errMsg;
                 }
               }}
               onAppleSignIn={async () => {
                 const user = await ecosystemAppleSignIn();
                 if (user) {
                   completeFirebaseSignIn(user);
-                } else {
-                  const errMsg = getLastSocialAuthErrorMessage(lang);
-                  if (errMsg) showToast(errMsg);
+                  return;
+                }
+                const errMsg = getLastSocialAuthErrorMessage(lang);
+                if (errMsg) {
+                  showToast(errMsg);
+                  return errMsg;
                 }
               }}
               onSignOutGoogle={() => {
