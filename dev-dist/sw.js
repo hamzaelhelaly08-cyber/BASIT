@@ -78,12 +78,12 @@ define(['./workbox-5ccb27be'], (function (workbox) { 'use strict';
    */
   workbox.precacheAndRoute([{
     "url": "index.html",
-    "revision": "0.kapi27a3iu8"
+    "revision": "0.vbvn3opo9ag"
   }], {});
   workbox.cleanupOutdatedCaches();
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {
     allowlist: [/^\/$/],
-    denylist: [/^\/habe/, /^\/api\//]
+    denylist: [/^\/habe/, /^\/api\//, /^\/__\//]
   }));
   workbox.registerRoute(/\/assets\/.*\.js$/i, new workbox.StaleWhileRevalidate({
     "cacheName": "basit-lazy-chunks",

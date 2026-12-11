@@ -2391,16 +2391,90 @@ var passwordLoginFailStore = /* @__PURE__ */ new Map();
 var activationCodeFailStore = /* @__PURE__ */ new Map();
 var sandboxIntentStore = /* @__PURE__ */ new Map();
 var idempotencyStore = /* @__PURE__ */ new Map();
-function readFirebaseWebApiKey() {
+function readFirebaseAppletConfig() {
   try {
     const cfgPath = path2.resolve(__dirname, "firebase-applet-config.json");
     if (fs2.existsSync(cfgPath)) {
       const cfg = JSON.parse(fs2.readFileSync(cfgPath, "utf-8"));
-      return String(cfg.apiKey || "").trim();
+      const projectId = String(cfg.projectId || "").trim();
+      const apiKey = String(cfg.apiKey || "").trim();
+      const firestoreDatabaseId = String(cfg.firestoreDatabaseId || "(default)").trim();
+      if (projectId && apiKey) {
+        return { projectId, firestoreDatabaseId, apiKey };
+      }
     }
   } catch {
   }
-  return "";
+  return null;
+}
+function readFirebaseWebApiKey() {
+  return readFirebaseAppletConfig()?.apiKey || "";
+}
+async function lookupFirestoreActivationCode(rawCode) {
+  const cleanCode = String(rawCode || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 64);
+  if (cleanCode.length < 4) return null;
+  const cfg = readFirebaseAppletConfig();
+  if (!cfg) return null;
+  try {
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+      cfg.projectId
+    )}/databases/${encodeURIComponent(
+      cfg.firestoreDatabaseId
+    )}/documents/activation_codes/${encodeURIComponent(cleanCode)}?key=${encodeURIComponent(
+      cfg.apiKey
+    )}`;
+    const res = await fetch(url, { method: "GET" });
+    if (!res.ok) return null;
+    const docJson = await res.json();
+    const f = docJson.fields;
+    if (!f) return null;
+    const code = String(f.code?.stringValue || cleanCode).toUpperCase();
+    const label = String(f.label?.stringValue || "\u0639\u0636\u0648\u064A\u0629 \u0645\u0641\u0639\u0644\u0629 \u0628\u0631\u0645\u0632 \u0628\u0627\u0633\u0637");
+    const assignedRole = f.assignedRole?.stringValue === "basit_admin" ? "basit_admin" : "customer";
+    const grantBasitCard = f.grantBasitCard?.booleanValue !== false;
+    const active = f.active?.booleanValue !== false;
+    const maxUses = Math.max(
+      1,
+      Number(f.maxUses?.integerValue ?? f.maxUses?.doubleValue ?? 1)
+    );
+    const usedCount = Math.max(
+      0,
+      Number(f.usedCount?.integerValue ?? f.usedCount?.doubleValue ?? 0)
+    );
+    const expiresAtRaw = String(f.expiresAt?.stringValue || "").trim();
+    const createdAt = String(f.createdAt?.timestampValue || (/* @__PURE__ */ new Date()).toISOString());
+    const updatedAt = String(f.updatedAt?.timestampValue || createdAt);
+    const imported = {
+      codeId: String(f.codeId?.stringValue || code),
+      code,
+      label,
+      assignedRole,
+      grantBasitCard,
+      maxUses,
+      usedCount,
+      active,
+      expiresAt: expiresAtRaw || null,
+      createdByEmail: BOOTSTRAPPED_OWNER_EMAIL,
+      createdAt,
+      updatedAt,
+      lastRedeemedAt: null,
+      redeemedByLabels: []
+    };
+    const existingIdx = securityState.activationCodes.findIndex((c) => c.code === code);
+    if (existingIdx >= 0) {
+      securityState.activationCodes[existingIdx] = {
+        ...imported,
+        usedCount: Math.max(imported.usedCount, securityState.activationCodes[existingIdx].usedCount),
+        redeemedByLabels: securityState.activationCodes[existingIdx].redeemedByLabels
+      };
+    } else {
+      securityState.activationCodes.unshift(imported);
+    }
+    saveSecurityState(securityState);
+    return securityState.activationCodes.find((c) => c.code === code) || imported;
+  } catch {
+    return null;
+  }
 }
 function escapeHtml(raw) {
   return raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -6494,7 +6568,7 @@ async function createConfiguredApp() {
       codes: securityState.activationCodes
     });
   });
-  app.post("/api/auth/activate-code", (req, res) => {
+  app.post("/api/auth/activate-code", async (req, res) => {
     const clientIp = req.ip || "unknown";
     const nowMs = Date.now();
     const failRecord = activationCodeFailStore.get(clientIp) || { count: 0, lockedUntilMs: 0 };
@@ -6521,7 +6595,10 @@ async function createConfiguredApp() {
       });
       return;
     }
-    const matched = securityState.activationCodes.find((c) => timingSafeTextEquals(c.code, rawCode));
+    let matched = securityState.activationCodes.find((c) => timingSafeTextEquals(c.code, rawCode));
+    if (!matched) {
+      matched = await lookupFirestoreActivationCode(rawCode) || void 0;
+    }
     if (!matched) {
       const nextCount = failRecord.count + 1;
       activationCodeFailStore.set(clientIp, {
@@ -8463,7 +8540,10 @@ ${JSON.stringify(sampleEntries)}`
         });
         return;
       }
-      const found = securityState.activationCodes.find((c) => c.code === candidateCode) || null;
+      let found = securityState.activationCodes.find((c) => c.code === candidateCode) || null;
+      if (!found) {
+        found = await lookupFirestoreActivationCode(candidateCode);
+      }
       if (!found || !found.active || !found.grantBasitCard) {
         res.status(403).json({
           ok: false,
@@ -8486,6 +8566,8 @@ ${JSON.stringify(sampleEntries)}`
         return;
       }
       matchedActivationCode = found;
+    } else if (submittedCode) {
+      matchedActivationCode = securityState.activationCodes.find((c) => c.code === submittedCode) || await lookupFirestoreActivationCode(submittedCode);
     }
     const cardSerialBlockA = crypto2.randomInt(1e3, 9999);
     const cardSerialBlockB = crypto2.randomInt(1e3, 9999);
@@ -9184,6 +9266,7 @@ async function startServer() {
   });
   app.get("/manifest.webmanifest", (_req, res) => {
     res.setHeader("Content-Type", "application/manifest+json; charset=utf-8");
+    res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Cache-Control", "no-cache");
     res.json({
       id: "/",
