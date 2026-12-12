@@ -488,3 +488,14 @@ export async function decideBzAdminGrow(
   }
   return res.data;
 }
+export async function syncCateringOrderToInvoice(orderPayload: Record<string, unknown>) {
+  const endpointUrl = "https://mock.apidog.com/m1/1430332-1445884-default/api/create-invoice";
+  const response = await safeFetchJson(endpointUrl, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(orderPayload),
+  });
+  return response;
+}
