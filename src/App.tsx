@@ -26,6 +26,7 @@ import {
   type BasetCardRecord,
   type BasetRedemptionRecord,
 } from './services/basetBenefitsService';
+import { submitClientRequestHybrid } from './services/clientRequestFirestoreService';
 import { SplashScreenView } from './components/phase1/SplashScreenView';
 import { AboutBasitModal } from './components/phase1/AboutBasitModal';
 import {
@@ -118,7 +119,7 @@ export default function App() {
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const [lang, setLang] = useState<LanguageCode>('ar');
   const [country] = useState<CountryCode>('EG');
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(true);
 
   const [routeHistory, setRouteHistory] = useState<ExtendedAppRoute[]>(['home']);
   const activeRoute = routeHistory[routeHistory.length - 1] || 'home';
@@ -437,6 +438,8 @@ export default function App() {
         navigateTo('business');
       } else if (section === 'b2b_tracking') {
         navigateTo('factory');
+      } else if (section === 'healthy' || section === 'healthy_programs') {
+        navigateTo('healthy');
       } else if (section.startsWith('al_ain')) {
         navigateTo('al_ain');
       } else {
@@ -501,8 +504,8 @@ export default function App() {
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
         className="basit-islamic-theme min-h-dvh w-full basit-outer-stage flex justify-center"
       >
-        <div className="relative w-full max-w-[430px] mx-auto min-h-dvh basit-app-islamic-canvas text-[#2D0720] dark:text-[#FDF6F8] flex flex-col shadow-[0_24px_64px_-12px_rgba(79,12,54,0.48)] sm:border-x-[2px] sm:border-[#E5B869]/75 overflow-x-clip">
-          {activeRoute !== 'auth_gate' && (
+        <div className="relative w-full max-w-[430px] mx-auto min-h-dvh basit-app-islamic-canvas text-[#FFFFFF] flex flex-col shadow-[0_24px_64px_-12px_rgba(208,0,168,0.52)] sm:border-x-[2px] sm:border-[#F5B335]/80 overflow-x-clip">
+          {activeRoute !== 'auth_gate' && activeRoute !== 'healthy' && (
             <MobileHeader
               activeRoute={activeRoute}
               titleAr={ROUTE_TITLES_AR[activeRoute]}
@@ -528,9 +531,11 @@ export default function App() {
             className={`flex-1 w-full ${
               activeRoute === 'auth_gate'
                 ? 'px-0 pt-0 pb-0'
-                : activeRoute === 'home'
-                  ? 'px-0 pt-0 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]'
-                  : 'px-3.5 pt-3 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]'
+                : activeRoute === 'healthy'
+                  ? 'px-0 pt-0 pb-[calc(62px+env(safe-area-inset-bottom,0px))]'
+                  : activeRoute === 'home'
+                    ? 'px-0 pt-0 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]'
+                    : 'px-3.5 pt-3 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]'
             }`}
           >
             {/* HOME SCREEN: Clean Reference Mockup Layout */}
@@ -556,6 +561,7 @@ export default function App() {
               <MenusHubView
                 lang={lang}
                 onSelectMenu={(menu) => setSelectedMenu(menu)}
+                onOpenHealthyPrograms={() => navigateTo('healthy')}
                 onRequestQuote={(menuTitle) => {
                   setPreselectedKitchenName(menuTitle);
                   setActiveCateringModal('quote_tasting');
@@ -623,12 +629,12 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setActiveCateringModal('kitchen_partner_apply')}
-                    className="min-h-[64px] p-3 rounded-2xl bg-white dark:bg-[#33092A] border border-[#E5B869]/70 hover:border-[#D41872] text-[#2D0720] dark:text-white flex items-center justify-center gap-2.5 cursor-pointer shadow-xs active:scale-[0.98] transition-all"
+                    className="min-h-[64px] p-3 rounded-2xl basit-royale-card border border-[#F5B335]/75 hover:border-[#FFD966] text-white flex items-center justify-center gap-2.5 cursor-pointer shadow-md active:scale-[0.98] transition-all"
                   >
-                    <span className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] border border-[#E5B869]/70 text-white flex items-center justify-center shrink-0 shadow-xs">
-                      <ChefHat className="w-5 h-5 text-[#F3D29B]" />
+                    <span className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966]/75 text-white flex items-center justify-center shrink-0 shadow-xs">
+                      <ChefHat className="w-5 h-5 text-[#FFD966]" />
                     </span>
-                    <span className="text-xs font-black leading-tight text-start">
+                    <span className="text-xs font-black leading-tight text-start text-white">
                       {lang === 'ar' ? 'انضم كمطبخ مركزي' : 'Join Kitchen'}
                     </span>
                   </button>
@@ -639,12 +645,12 @@ export default function App() {
                       setPreselectedKitchenName(undefined);
                       setActiveCateringModal('quote_tasting');
                     }}
-                    className="min-h-[64px] p-3 rounded-2xl bg-white dark:bg-[#33092A] border border-[#52B714]/30 hover:border-[#52B714] text-[#1F1F24] dark:text-white flex items-center justify-center gap-2.5 cursor-pointer shadow-xs active:scale-[0.98] transition-all"
+                    className="min-h-[64px] p-3 rounded-2xl basit-royale-card border border-[#F5B335]/75 hover:border-[#FFD966] text-white flex items-center justify-center gap-2.5 cursor-pointer shadow-md active:scale-[0.98] transition-all"
                   >
-                    <span className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#65C41C,#52B714)] text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <span className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#65C41C,#2E9E44)] border border-[#FFD966]/60 text-white flex items-center justify-center shrink-0 shadow-xs">
                       <UtensilsCrossed className="w-5 h-5 text-white" />
                     </span>
-                    <span className="text-xs font-black leading-tight text-start">
+                    <span className="text-xs font-black leading-tight text-start text-white">
                       {lang === 'ar' ? 'طلب تسعير مطبخ' : 'Kitchen Quote'}
                     </span>
                   </button>
@@ -756,6 +762,11 @@ export default function App() {
               onOpenCart={() => setCartOpen(true)}
               onSelectMenu={(menu) => setSelectedMenu(menu)}
               onRequestHealthyQuote={() => setActiveCateringModal('quote_tasting')}
+              onBackHome={navigateBack}
+              onOpenBasitCard={() => {
+                setBasetTab('baset_card');
+                navigateTo('card');
+              }}
             />
           )}
 
@@ -973,17 +984,17 @@ export default function App() {
           onCloseMenu={() => setSelectedMenu(null)}
           onSubmitRfq={(rfq) => {
             setRfqSubmissions((prev) => [rfq, ...prev]);
-            void fetch('/api/client-requests', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              credentials: 'include',
-              body: JSON.stringify(rfq),
-            }).catch(() => {});
-            showToast(
-              rfq.id.startsWith('EMG-')
-                ? 'تم تسجيل طلب وجبات الطوارئ وتوجيهه للتنفيذ الفوري بجميع المحافظات.'
-                : 'تم إرسال وحفظ طلب عرض السعر بنجاح.'
-            );
+            void submitClientRequestHybrid(rfq).then((res) => {
+              if (res.ok) {
+                showToast(
+                  rfq.id.startsWith('EMG-')
+                    ? 'تم تسجيل طلب وجبات الطوارئ وتوجيهه للتنفيذ الفوري بجميع المحافظات.'
+                    : 'تم إرسال وحفظ طلب عرض السعر بنجاح.'
+                );
+              } else {
+                showToast(res.errorMessageAr || 'تعذر إرسال الطلب.');
+              }
+            });
           }}
           onOpenAuthGate={openAuthGate}
           onShowToast={showToast}
@@ -992,8 +1003,8 @@ export default function App() {
           {/* Toast Notification (Positioned safely below header inside 430px shell) */}
           {toastMsg && (
             <div className="fixed top-[calc(4rem+env(safe-area-inset-top,0px))] inset-x-0 mx-auto max-w-[406px] px-3 z-50 pointer-events-none">
-              <div className="pointer-events-auto rounded-2xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white px-4 py-3 shadow-2xl border border-[#E5B869] flex items-center gap-2.5 text-xs font-bold">
-                <CheckCircle2 className="w-4 h-4 text-[#F3D29B] shrink-0" />
+              <div className="pointer-events-auto rounded-2xl basit-islamic-royal-surface text-white px-4 py-3 shadow-2xl border border-[#FFD966] flex items-center gap-2.5 text-xs font-bold">
+                <CheckCircle2 className="w-4 h-4 text-[#FFD966] shrink-0" />
                 <span>{toastMsg}</span>
               </div>
             </div>

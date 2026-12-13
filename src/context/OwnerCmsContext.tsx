@@ -35,8 +35,8 @@ interface OwnerCmsContextValue {
 }
 
 const DEFAULT_CONTEXT: OwnerCmsContextValue = {
-  primaryPurple: '#D41872',
-  accentYellow: '#E5B869',
+  primaryPurple: '#D000A8',
+  accentYellow: '#F5B335',
   heroBadgeAr: DEFAULT_HERO_BADGE_AR,
   heroTitleAr: DEFAULT_HERO_TITLE_AR,
   heroSubtitleAr: DEFAULT_HERO_SUBTITLE_AR,
@@ -61,12 +61,12 @@ function isTrueRoyalPurpleHex(hex: string | undefined): hex is string {
   if (!hex || !/^#[0-9A-Fa-f]{6}$/.test(hex.trim())) return false;
   const clean = hex.trim().toUpperCase();
   if (
-    clean === '#D41872' ||
-    clean === '#EB2885' ||
-    clean === '#8F0E54' ||
-    clean === '#4F0C36' ||
-    clean === '#7B2B82' ||
-    clean === '#C45FCE'
+    clean === '#D000A8' ||
+    clean === '#FF3BCF' ||
+    clean === '#750068' ||
+    clean === '#4A004F' ||
+    clean === '#68005F' ||
+    clean === '#38003C'
   ) {
     return true;
   }
@@ -76,7 +76,7 @@ function isTrueRoyalPurpleHex(hex: string | undefined): hex is string {
 function isGoldYellowHex(hex: string | undefined): hex is string {
   if (!hex || !/^#[0-9A-Fa-f]{6}$/.test(hex.trim())) return false;
   const clean = hex.trim().toUpperCase();
-  return clean === '#E5B869' || clean === '#F3D29B' || clean === '#C98E42';
+  return clean === '#F5B335' || clean === '#FFD966' || clean === '#C88C16';
 }
 
 export const OwnerCmsProvider: React.FC<{
@@ -85,11 +85,11 @@ export const OwnerCmsProvider: React.FC<{
 }> = ({ settings, children }) => {
   const primaryPurple = isTrueRoyalPurpleHex(settings?.cmsPrimaryPurple)
     ? settings!.cmsPrimaryPurple!.trim().toUpperCase()
-    : '#D41872';
+    : '#D000A8';
 
   const accentYellow = isGoldYellowHex(settings?.cmsAccentYellow)
     ? settings!.cmsAccentYellow!.trim().toUpperCase()
-    : '#E5B869';
+    : '#F5B335';
 
   const heroBadgeAr =
     settings?.cmsHeroBadgeAr && settings.cmsHeroBadgeAr.trim().length >= 2

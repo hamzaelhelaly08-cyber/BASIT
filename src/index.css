@@ -6,87 +6,89 @@
   --font-heading: 'Cairo', system-ui, sans-serif;
   --font-latin: 'JetBrains Mono', 'Plus Jakarta Sans', system-ui, sans-serif;
 
-  /* BASIT Neon Royal Palette — Sampled Directly from Honey Jar Label & 3D Emblem */
-  --color-primary: #D41872;        /* فوشيا نيون أساسي */
-  --color-primary-bright: #EB2885; /* توهج ماجنتا نيون مضيء */
-  --color-primary-depth: #8F0E54;  /* فوشيا عميق متوهج للتدرجات */
-  --color-primary-dark: #4F0C36;   /* أرجواني ماجنتا داكن للظلال والحواف */
-  --color-secondary: #4F0C36;
-  --color-secondary-bright: #8F0E54;
-  --color-logo-violet: #7B2B82;    /* موف نيون ملكي للشعار */
-  --color-logo-violet-glow: #C45FCE;
-  --color-metallic-gold: #E5B869;  /* ذهبي لامع أساسي */
-  --color-champagne-gold: #E5B869;
-  --color-bronze-gold: #C98E42;    /* ذهبي دافئ للعمق */
-  --color-light-gold: #F3D29B;     /* ذهبي شامبين ساطع للإضاءة والنقوش */
-  --color-blush-bg: #FDF4F9;
+  /* BASIT Official Master Palette — Exact Reference Screen + Elevated Royal Gold */
+  --color-primary: #D000A8;        /* ماجنتا أساسي متوهج */
+  --color-primary-bright: #FF3BCF; /* وردي نيون ساطع */
+  --color-primary-depth: #750068;  /* بنفسجي ماجنتا متوسط للبطاقات */
+  --color-primary-dark: #4A004F;   /* أرجواني ملكي عميق */
+  --color-secondary: #38003C;
+  --color-secondary-bright: #9B0087;
+  --color-logo-violet: #68005F;
+  --color-logo-violet-glow: #FF3BCF;
+  --color-metallic-gold: #F5B335;  /* ذهبي ملكي صريح */
+  --color-champagne-gold: #F5B335;
+  --color-bronze-gold: #C88C16;    /* ذهبي ملكي عميق للتدرج */
+  --color-light-gold: #FFD966;     /* ذهبي ملكي ساطع للنقش والحواف */
+  --color-blush-bg: #38003C;
   --color-cta-green: #2E9E44;
   --color-emergency-red: #D32F2F;
 
-  --color-background: #FDF4F9;
-  --color-surface: #FFFFFF;
-  --color-surface-subtle: #FDF4F9;
-  --color-text-primary: #2D0720;
-  --color-text-secondary: #74365C;
-  --color-border: #E9C6D9;
+  --color-background: #250027;
+  --color-surface: #4A004F;
+  --color-surface-subtle: #38003C;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #FFD966;
+  --color-border: rgba(245, 179, 53, 0.64);
 
   /* Backward Compatibility Aliases */
-  --basit-purple-neon: #EB2885;
-  --basit-purple-vivid: #D41872;
-  --basit-purple: #D41872;
-  --basit-purple-depth: #8F0E54;
-  --basit-purple-dark: #4F0C36;
-  --basit-violet: #7B2B82;
-  --basit-gold: #E5B869;
-  --basit-gold-light: #F3D29B;
-  --basit-gold-bronze: #C98E42;
-  --basit-gold-classic: #E5B869;
+  --basit-purple-neon: #FF3BCF;
+  --basit-purple-vivid: #D000A8;
+  --basit-purple: #D000A8;
+  --basit-purple-depth: #750068;
+  --basit-purple-dark: #4A004F;
+  --basit-violet: #68005F;
+  --basit-gold: #F5B335;
+  --basit-gold-light: #FFD966;
+  --basit-gold-bronze: #C88C16;
+  --basit-gold-classic: #F5B335;
 
   --basit-white: #FFFFFF;
-  --basit-ivory: #FDF4F9;
-  --basit-ink: #2D0720;
-  --basit-muted: #74365C;
-  --basit-border: #E9C6D9;
+  --basit-ivory: #F8D8F2;
+  --basit-ink: #FFFFFF;
+  --basit-muted: #FFD966;
+  --basit-border: rgba(245, 179, 53, 0.58);
 
   /* BASIT FUTURE ROYALE MASTER PALETTE & TOKENS */
-  --royale-fuchsia: #D41872;
-  --royale-magenta: #8F0E54;
-  --royale-rose: #EB2885;
-  --royale-purple: #4F0C36;
-  --royale-violet: #7B2B82;
-  --metallic-gold: #E5B869;
-  --champagne-gold: #E5B869;
-  --bronze-gold: #C98E42;
-  --light-gold: #F3D29B;
-  --pearl-white: #FDF4F9;
+  --royale-fuchsia: #D000A8;
+  --royale-magenta: #9B0087;
+  --royale-rose: #FF3BCF;
+  --royale-purple: #4A004F;
+  --royale-violet: #68005F;
+  --metallic-gold: #F5B335;
+  --champagne-gold: #F5B335;
+  --bronze-gold: #C88C16;
+  --light-gold: #FFD966;
+  --pearl-white: #FFFFFF;
   --soft-blush: #F8D7EA;
-  --plum-text: #2D0720;
+  --plum-text: #FFFFFF;
 
-  /* Authentic BASIT 8-Pointed Islamic Star & Girih Geometric Lattice in Luminous Gold (#E5B869 / #F3D29B) */
-  --basit-islamic-svg-pearl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23E5B869' stroke-width='1.0' stroke-opacity='0.28'%3E%3Cpath d='M15 15h30v30H15z'/%3E%3Cpath d='M30 8.8L51.2 30 30 51.2 8.8 30z'/%3E%3Cpath d='M0 0l15 15M60 0L45 15M60 60L45 45M0 60l15-15'/%3E%3Cpath d='M30 0v8.8M60 30h-8.8M30 60v-8.8M0 30h8.8'/%3E%3Ccircle cx='30' cy='30' r='5'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='60' cy='0' r='5'/%3E%3Ccircle cx='0' cy='60' r='5'/%3E%3Ccircle cx='60' cy='60' r='5'/%3E%3C/g%3E%3C/svg%3E");
-  --basit-islamic-svg-canvas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23E5B869' stroke-width='0.9' stroke-opacity='0.2'%3E%3Cpath d='M15 15h30v30H15z'/%3E%3Cpath d='M30 8.8L51.2 30 30 51.2 8.8 30z'/%3E%3Cpath d='M0 0l15 15M60 0L45 15M60 60L45 45M0 60l15-15'/%3E%3Cpath d='M30 0v8.8M60 30h-8.8M30 60v-8.8M0 30h8.8'/%3E%3Ccircle cx='30' cy='30' r='4.5'/%3E%3Ccircle cx='0' cy='0' r='4.5'/%3E%3Ccircle cx='60' cy='0' r='4.5'/%3E%3Ccircle cx='0' cy='60' r='4.5'/%3E%3Ccircle cx='60' cy='60' r='4.5'/%3E%3C/g%3E%3C/svg%3E");
-  --basit-islamic-svg-royal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23F3D29B' stroke-width='1.05' stroke-opacity='0.34'%3E%3Cpath d='M15 15h30v30H15z'/%3E%3Cpath d='M30 8.8L51.2 30 30 51.2 8.8 30z'/%3E%3Cpath d='M0 0l15 15M60 0L45 15M60 60L45 45M0 60l15-15'/%3E%3Cpath d='M30 0v8.8M60 30h-8.8M30 60v-8.8M0 30h8.8'/%3E%3Ccircle cx='30' cy='30' r='5'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='60' cy='0' r='5'/%3E%3Ccircle cx='0' cy='60' r='5'/%3E%3Ccircle cx='60' cy='60' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  /* Inverted BASIT 8-Pointed Islamic Star & Girih Geometric Lattice in Balanced Royal Gold (#F5B335 / #FFD966) */
+  --basit-islamic-svg-pearl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23F5B335' stroke-width='1.0' stroke-opacity='0.34'%3E%3Cpath d='M15 15h30v30H15z'/%3E%3Cpath d='M30 8.8L51.2 30 30 51.2 8.8 30z'/%3E%3Cpath d='M0 0l15 15M60 0L45 15M60 60L45 45M0 60l15-15'/%3E%3Cpath d='M30 0v8.8M60 30h-8.8M30 60v-8.8M0 30h8.8'/%3E%3C/g%3E%3Cg fill='none' stroke='%23FFD966' stroke-width='1.05' stroke-opacity='0.44'%3E%3Ccircle cx='30' cy='30' r='5.2'/%3E%3Ccircle cx='0' cy='0' r='5.2'/%3E%3Ccircle cx='60' cy='0' r='5.2'/%3E%3Ccircle cx='0' cy='60' r='5.2'/%3E%3Ccircle cx='60' cy='60' r='5.2'/%3E%3C/g%3E%3C/svg%3E");
+  --basit-islamic-svg-canvas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23F5B335' stroke-width='0.95' stroke-opacity='0.24'%3E%3Cpath d='M15 15h30v30H15z'/%3E%3Cpath d='M30 8.8L51.2 30 30 51.2 8.8 30z'/%3E%3Cpath d='M0 0l15 15M60 0L45 15M60 60L45 45M0 60l15-15'/%3E%3Cpath d='M30 0v8.8M60 30h-8.8M30 60v-8.8M0 30h8.8'/%3E%3C/g%3E%3Cg fill='none' stroke='%23FFD966' stroke-width='1.0' stroke-opacity='0.32'%3E%3Ccircle cx='30' cy='30' r='4.8'/%3E%3Ccircle cx='0' cy='0' r='4.8'/%3E%3Ccircle cx='60' cy='0' r='4.8'/%3E%3Ccircle cx='0' cy='60' r='4.8'/%3E%3Ccircle cx='60' cy='60' r='4.8'/%3E%3C/g%3E%3C/svg%3E");
+  --basit-islamic-svg-royal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23F5B335' stroke-width='1.05' stroke-opacity='0.38'%3E%3Cpath d='M15 15h30v30H15z'/%3E%3Cpath d='M30 8.8L51.2 30 30 51.2 8.8 30z'/%3E%3Cpath d='M0 0l15 15M60 0L45 15M60 60L45 45M0 60l15-15'/%3E%3Cpath d='M30 0v8.8M60 30h-8.8M30 60v-8.8M0 30h8.8'/%3E%3C/g%3E%3Cg fill='none' stroke='%23FFD966' stroke-width='1.15' stroke-opacity='0.48'%3E%3Ccircle cx='30' cy='30' r='5.4'/%3E%3Ccircle cx='0' cy='0' r='5.4'/%3E%3Ccircle cx='60' cy='0' r='5.4'/%3E%3Ccircle cx='0' cy='60' r='5.4'/%3E%3Ccircle cx='60' cy='60' r='5.4'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .dark {
-  --color-background: #1D0518;
-  --color-surface: #33092A;
-  --color-surface-subtle: #4F0C36;
-  --color-text-primary: #FDF6F8;
-  --color-text-secondary: #F3D29B;
-  --color-border: #8F0E54;
+  --color-background: #250027;
+  --color-surface: #4A004F;
+  --color-surface-subtle: #38003C;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #FFD966;
+  --color-border: rgba(245, 179, 53, 0.64);
 }
 
 html {
   overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
+  background-color: #250027;
+  color: #FFFFFF;
 }
 
 body {
   font-family: var(--font-arabic);
-  background-color: var(--color-background);
-  color: var(--color-text-primary);
+  background-color: #250027;
+  color: #FFFFFF;
   overflow-x: clip;
   min-height: 100dvh;
   letter-spacing: 0;
@@ -134,52 +136,38 @@ svg {
 }
 
 /* =========================================================
-   BASIT | باسط — NEON MAGENTA & LUMINOUS GOLD SURFACES
+   BASIT | باسط — ROYAL PURPLE, MAGENTA & ELEVATED GOLD SURFACES
    ========================================================= */
 .basit-liquid-glass,
 .basit-glass-card,
 .basit-porcelain-card,
-.basit-pearl-card {
-  background-color: #FFFFFF;
-  border: 1.5px solid #E5B869;
+.basit-pearl-card,
+.dark .basit-liquid-glass,
+.dark .basit-glass-card,
+.dark .basit-porcelain-card,
+.dark .basit-pearl-card {
+  background-color: #4A004F;
+  color: #FFFFFF;
+  border: 1.5px solid rgba(245, 179, 53, 0.72);
   box-shadow:
-    0 14px 34px -10px rgba(212, 24, 114, 0.24),
-    0 4px 14px rgba(229, 184, 105, 0.24),
-    inset 0 1px 3px rgba(255, 255, 255, 0.95);
+    0 14px 34px -10px rgba(208, 0, 168, 0.44),
+    0 4px 14px rgba(245, 179, 53, 0.22),
+    inset 0 1px 2px rgba(255, 217, 102, 0.28);
   position: relative;
   overflow: hidden;
   background-image:
-    radial-gradient(circle at 100% 0%, rgba(235, 40, 133, 0.09) 0%, rgba(229, 184, 105, 0.08) 28%, transparent 56%),
-    radial-gradient(circle at 0% 100%, rgba(123, 43, 130, 0.06) 0%, transparent 48%),
+    radial-gradient(circle at 100% 0%, rgba(255, 59, 207, 0.28) 0%, rgba(245, 179, 53, 0.12) 28%, transparent 58%),
+    radial-gradient(circle at 0% 100%, rgba(208, 0, 168, 0.24) 0%, transparent 50%),
     var(--basit-islamic-svg-pearl),
-    linear-gradient(145deg, #FFF7FB 0%, #FFFFFF 58%, #FBEAF4 100%);
+    linear-gradient(155deg, #6C0063 0%, #4A004F 54%, #2F0033 100%);
   background-size: auto, auto, 52px 52px, 100% 100%;
   background-repeat: no-repeat, no-repeat, repeat, no-repeat;
   transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
-.dark .basit-liquid-glass,
-.dark .basit-glass-card,
-.dark .basit-porcelain-card,
-.dark .basit-pearl-card {
-  background-color: #33092A;
-  border: 1.5px solid rgba(243, 210, 155, 0.56);
-  box-shadow:
-    0 16px 38px -10px rgba(235, 40, 133, 0.34),
-    0 4px 14px rgba(229, 184, 105, 0.22),
-    inset 0 1px 2px rgba(255, 255, 255, 0.12);
-  background-image:
-    radial-gradient(circle at 100% 0%, rgba(235, 40, 133, 0.28) 0%, transparent 54%),
-    radial-gradient(circle at 0% 100%, rgba(243, 210, 155, 0.12) 0%, transparent 48%),
-    var(--basit-islamic-svg-royal),
-    linear-gradient(145deg, #4F0C36 0%, #33092A 60%, #1D0518 100%);
-  background-size: auto, auto, 52px 52px, 100% 100%;
-  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
-}
-
 .basit-pearl-card:hover {
-  border-color: #F3D29B;
-  box-shadow: 0 14px 36px -8px rgba(235, 40, 133, 0.42);
+  border-color: #FFD966;
+  box-shadow: 0 14px 36px -8px rgba(255, 59, 207, 0.5);
 }
 
 .basit-green-pill {
@@ -192,53 +180,51 @@ svg {
 }
 
 .basit-pink-wave {
-  background: linear-gradient(135deg, #EB2885 0%, #D41872 38%, #8F0E54 76%, #4F0C36 100%);
-  box-shadow: 0 10px 28px -6px rgba(235, 40, 133, 0.48);
+  background: linear-gradient(135deg, #FF3BCF 0%, #D000A8 38%, #750068 76%, #4A004F 100%);
+  box-shadow: 0 10px 28px -6px rgba(255, 59, 207, 0.5);
 }
 
-.basit-glass-tile {
-  background-color: var(--color-surface-subtle);
+.basit-glass-tile,
+.dark .basit-glass-tile {
+  background-color: #3E0042;
+  color: #FFFFFF;
   background-image:
     var(--basit-islamic-svg-pearl),
-    linear-gradient(145deg, #FFF7FB 0%, #FFFFFF 60%, #FBEAF4 100%);
+    linear-gradient(145deg, #62005A 0%, #4A004F 58%, #310035 100%);
   background-size: 48px 48px, 100% 100%;
-  border: 1.25px solid rgba(229, 184, 105, 0.78);
-  box-shadow: 0 6px 18px -6px rgba(212, 24, 114, 0.2);
+  border: 1.25px solid rgba(245, 179, 53, 0.65);
+  box-shadow:
+    0 8px 20px -6px rgba(208, 0, 168, 0.36),
+    inset 0 1px 1px rgba(255, 217, 102, 0.22);
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-}
-
-.dark .basit-glass-tile {
-  background-image:
-    var(--basit-islamic-svg-royal),
-    linear-gradient(145deg, #4F0C36 0%, #2D0726 100%);
-  background-size: 48px 48px, 100% 100%;
-  border-color: rgba(243, 210, 155, 0.52);
 }
 
 .basit-glass-tile:hover {
   transform: translateY(-1px);
-  border-color: #F3D29B;
-  box-shadow: 0 10px 26px -8px rgba(235, 40, 133, 0.36);
+  border-color: #FFD966;
+  box-shadow: 0 10px 26px -8px rgba(255, 59, 207, 0.48);
 }
 
 .basit-glass-pill {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  box-shadow: 0 2px 10px -4px rgba(212, 24, 114, 0.14);
+  background-color: #4A004F;
+  color: #FFFFFF;
+  border: 1px solid rgba(245, 179, 53, 0.65);
+  box-shadow: 0 4px 14px -4px rgba(208, 0, 168, 0.32);
 }
 
 .basit-glass-search {
-  background-color: var(--color-surface);
-  border: 1.5px solid var(--color-border);
-  box-shadow: 0 4px 16px -6px rgba(212, 24, 114, 0.16);
+  background-color: #38003C;
+  color: #FFFFFF;
+  border: 1.5px solid rgba(245, 179, 53, 0.62);
+  box-shadow: 0 4px 16px -6px rgba(208, 0, 168, 0.28);
 }
 
 .basit-glass-btn-primary {
-  background: linear-gradient(135deg, #EB2885 0%, #D41872 45%, #8F0E54 85%, #4F0C36 100%);
-  border: 1px solid #F3D29B;
+  background: linear-gradient(135deg, #FF3BCF 0%, #D000A8 45%, #8A0074 85%, #4A004F 100%);
+  border: 1.25px solid #FFD966;
   box-shadow:
-    0 8px 22px -4px rgba(235, 40, 133, 0.52),
-    0 0 12px rgba(212, 24, 114, 0.3);
+    0 8px 22px -4px rgba(255, 59, 207, 0.54),
+    0 0 14px rgba(245, 179, 53, 0.28);
   color: #FFFFFF;
   transition: filter 0.18s ease, transform 0.18s ease;
 }
@@ -248,21 +234,21 @@ svg {
 }
 
 .basit-glass-btn-yellow {
-  background: linear-gradient(135deg, #74D824 0%, #52B714 100%);
-  border: 1px solid #459D0E;
-  box-shadow: 0 8px 20px -8px rgba(82, 183, 20, 0.42);
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #FFD966 0%, #F5B335 55%, #C88C16 100%);
+  border: 1px solid #FFE89E;
+  box-shadow: 0 8px 20px -8px rgba(245, 179, 53, 0.55);
+  color: #250027;
   transition: filter 0.18s ease, transform 0.18s ease;
 }
 
 .basit-glass-btn-yellow:hover {
-  filter: brightness(1.03);
+  filter: brightness(1.04);
 }
 
 .basit-glass-icon-halo {
-  background-color: var(--color-surface-subtle);
-  border: 1px solid var(--color-border);
-  box-shadow: 0 4px 12px -4px rgba(212, 24, 114, 0.14);
+  background-color: #4A004F;
+  border: 1px solid rgba(245, 179, 53, 0.6);
+  box-shadow: 0 4px 12px -4px rgba(208, 0, 168, 0.3);
 }
 
 .pt-safe {
@@ -293,278 +279,221 @@ svg {
 }
 
 /* =========================================================
-   BASIT FUTURE ROYALE — CHAMPAGNE GOLD EDGE & ISLAMIC GEOMETRY
+   BASIT FUTURE ROYALE — ROYAL GOLD EDGE & INVERTED ISLAMIC GEOMETRY
    ========================================================= */
 .basit-signature-gold-edge {
-  border: 1.5px solid #F3D29B;
+  border: 1.5px solid #F5B335;
   box-shadow:
-    0 10px 30px -8px rgba(229, 184, 105, 0.42),
-    0 0 16px -4px rgba(235, 40, 133, 0.28),
-    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    0 10px 28px -8px rgba(208, 0, 168, 0.45),
+    0 0 16px -4px rgba(245, 179, 53, 0.34),
+    inset 0 1px 2px rgba(255, 217, 102, 0.36);
 }
 
-.basit-royale-card {
-  background-color: #FFFFFF;
+.basit-royale-card,
+.dark .basit-royale-card {
+  background-color: #4A004F;
+  color: #FFFFFF;
   background-image:
-    radial-gradient(circle at 100% 0%, rgba(235, 40, 133, 0.09) 0%, rgba(229, 184, 105, 0.08) 28%, transparent 56%),
-    radial-gradient(circle at 0% 100%, rgba(123, 43, 130, 0.06) 0%, transparent 48%),
-    var(--basit-islamic-svg-pearl),
-    linear-gradient(145deg, #FFF7FB 0%, #FFFFFF 58%, #FBEAF4 100%);
+    radial-gradient(circle at 100% 0%, rgba(255, 59, 207, 0.28) 0%, rgba(245, 179, 53, 0.12) 28%, transparent 56%),
+    radial-gradient(circle at 0% 100%, rgba(245, 179, 53, 0.12) 0%, transparent 48%),
+    var(--basit-islamic-svg-royal),
+    linear-gradient(155deg, #68005F 0%, #4A004F 58%, #2E0031 100%);
   background-size: auto, auto, 52px 52px, 100% 100%;
   background-repeat: no-repeat, no-repeat, repeat, no-repeat;
-  border: 1.5px solid #E5B869;
+  border: 1.5px solid rgba(245, 179, 53, 0.72);
   box-shadow:
-    0 14px 34px -10px rgba(212, 24, 114, 0.24),
-    0 4px 14px rgba(229, 184, 105, 0.24),
-    inset 0 1px 3px rgba(255, 255, 255, 0.95);
+    0 14px 34px -10px rgba(208, 0, 168, 0.42),
+    0 4px 14px rgba(245, 179, 53, 0.22),
+    inset 0 1px 2px rgba(255, 217, 102, 0.28);
   position: relative;
   overflow: hidden;
 }
 
-.dark .basit-royale-card {
-  background-color: #33092A;
-  background-image:
-    radial-gradient(circle at 100% 0%, rgba(235, 40, 133, 0.28) 0%, transparent 54%),
-    radial-gradient(circle at 0% 100%, rgba(243, 210, 155, 0.12) 0%, transparent 48%),
-    var(--basit-islamic-svg-royal),
-    linear-gradient(145deg, #4F0C36 0%, #33092A 60%, #1D0518 100%);
-  background-size: auto, auto, 52px 52px, 100% 100%;
-  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
-  border: 1.5px solid rgba(243, 210, 155, 0.56);
-  box-shadow:
-    0 16px 38px -10px rgba(235, 40, 133, 0.34),
-    0 4px 14px rgba(229, 184, 105, 0.22),
-    inset 0 1px 2px rgba(255, 255, 255, 0.12);
-}
-
 .basit-gold-gradient {
-  background: linear-gradient(135deg, #F3D29B 0%, #E5B869 50%, #C98E42 100%);
+  background: linear-gradient(135deg, #FFE694 0%, #F5B335 50%, #C88C16 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.basit-islamic-pattern-bg {
-  background-image:
-    radial-gradient(circle at 100% 0%, rgba(235, 40, 133, 0.1) 0%, rgba(229, 184, 105, 0.08) 28%, transparent 56%),
-    radial-gradient(circle at 0% 100%, rgba(123, 43, 130, 0.08) 0%, transparent 48%),
-    var(--basit-islamic-svg-pearl),
-    linear-gradient(145deg, #FFF7FB 0%, #FFFFFF 58%, #FBEAF4 100%);
-  background-size: auto, auto, 52px 52px, 100% 100%;
-  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
-}
-
+.basit-islamic-pattern-bg,
 .dark .basit-islamic-pattern-bg {
   background-image:
-    radial-gradient(circle at 100% 0%, rgba(235, 40, 133, 0.28) 0%, transparent 54%),
-    radial-gradient(circle at 0% 100%, rgba(243, 210, 155, 0.12) 0%, transparent 48%),
+    radial-gradient(circle at 100% 0%, rgba(255, 59, 207, 0.26) 0%, rgba(245, 179, 53, 0.12) 28%, transparent 56%),
+    radial-gradient(circle at 0% 100%, rgba(208, 0, 168, 0.22) 0%, transparent 48%),
     var(--basit-islamic-svg-royal),
-    linear-gradient(145deg, #4F0C36 0%, #33092A 60%, #1D0518 100%);
+    linear-gradient(155deg, #68005F 0%, #4A004F 58%, #2E0031 100%);
   background-size: auto, auto, 52px 52px, 100% 100%;
   background-repeat: no-repeat, no-repeat, repeat, no-repeat;
 }
 
-/* BASIT Neon Magenta-Fuchsia Surface with Champagne Gold Islamic Geometry */
+/* BASIT Neon Magenta-Fuchsia Surface with Elevated Royal Gold Islamic Geometry */
 .basit-islamic-royal-surface {
-  background-color: #8F0E54;
+  background-color: #750068;
   background-image:
-    radial-gradient(circle at 22% 20%, rgba(235, 40, 133, 0.56) 0%, transparent 50%),
-    radial-gradient(circle at 82% 82%, rgba(243, 210, 155, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 22% 20%, rgba(255, 59, 207, 0.56) 0%, transparent 52%),
+    radial-gradient(circle at 82% 82%, rgba(255, 217, 102, 0.26) 0%, transparent 48%),
     var(--basit-islamic-svg-royal),
-    linear-gradient(135deg, #EB2885 0%, #D41872 36%, #8F0E54 74%, #4F0C36 100%);
+    linear-gradient(135deg, #FF3BCF 0%, #D000A8 36%, #750068 74%, #4A004F 100%);
   background-size: auto, auto, 48px 48px, 100% 100%;
   background-repeat: no-repeat, no-repeat, repeat, no-repeat;
-  border: 1.5px solid #F3D29B;
+  border: 1.5px solid #FFD966;
   box-shadow:
-    0 12px 32px -6px rgba(235, 40, 133, 0.55),
-    0 0 18px -4px rgba(212, 24, 114, 0.42),
-    inset 0 1px 2px rgba(243, 210, 155, 0.65);
+    0 12px 32px -6px rgba(255, 59, 207, 0.56),
+    0 0 18px -4px rgba(245, 179, 53, 0.36),
+    inset 0 1px 2px rgba(255, 217, 102, 0.62);
 }
 
-/* Full App Canvas Backdrop — Applied Across All Views */
-.basit-app-islamic-canvas {
-  background-color: #FDF4F9;
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(235, 40, 133, 0.08) 0%, transparent 48%),
-    radial-gradient(circle at 100% 100%, rgba(229, 184, 105, 0.1) 0%, transparent 45%),
-    var(--basit-islamic-svg-canvas),
-    linear-gradient(180deg, #FDF2F8 0%, #FFFFFF 48%, #FBEAF4 100%);
-  background-size: auto, auto, 60px 60px, 100% 100%;
-  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
-}
-
+/* Full App Canvas Backdrop — Inverted Deep BASIT Purple + Elevated Royal Gold Lattice Across ALL Views */
+.basit-app-islamic-canvas,
 .dark .basit-app-islamic-canvas {
-  background-color: #1D0518;
+  background-color: #38003C;
+  color: #FFFFFF;
   background-image:
-    radial-gradient(circle at 50% 0%, rgba(235, 40, 133, 0.28) 0%, transparent 52%),
-    radial-gradient(circle at 100% 100%, rgba(229, 184, 105, 0.1) 0%, transparent 45%),
-    var(--basit-islamic-svg-royal),
-    linear-gradient(180deg, #33092A 0%, #24061E 55%, #160312 100%);
-  background-size: auto, auto, 60px 60px, 100% 100%;
+    radial-gradient(circle at 50% 0%, rgba(208, 0, 168, 0.28) 0%, transparent 52%),
+    radial-gradient(circle at 100% 100%, rgba(245, 179, 53, 0.14) 0%, transparent 48%),
+    var(--basit-islamic-svg-canvas),
+    linear-gradient(180deg, #38003C 0%, #2D0031 55%, #250027 100%);
+  background-size: auto, auto, 64px 64px, 100% 100%;
   background-repeat: no-repeat, no-repeat, repeat, no-repeat;
 }
 
-.basit-islamic-header {
-  background-color: rgba(255, 249, 253, 0.96);
-  background-image:
-    var(--basit-islamic-svg-canvas),
-    linear-gradient(180deg, #FFFFFF 0%, #FDF2F8 100%);
-  background-size: 48px 48px, 100% 100%;
-  border-bottom: 1.5px solid rgba(229, 184, 105, 0.78);
-  box-shadow: 0 6px 22px -6px rgba(212, 24, 114, 0.22);
-}
-
+.basit-islamic-header,
 .dark .basit-islamic-header {
-  background-color: rgba(79, 12, 54, 0.96);
+  background-color: rgba(74, 0, 79, 0.96);
   background-image:
     var(--basit-islamic-svg-royal),
-    linear-gradient(180deg, #4F0C36 0%, #33092A 100%);
+    linear-gradient(180deg, #5B005E 0%, #38003C 100%);
   background-size: 48px 48px, 100% 100%;
-  border-bottom: 1.5px solid rgba(243, 210, 155, 0.56);
+  border-bottom: 1.5px solid rgba(245, 179, 53, 0.78);
+  box-shadow: 0 6px 22px -6px rgba(208, 0, 168, 0.42);
 }
 
-.basit-islamic-nav {
-  background-color: rgba(255, 249, 253, 0.97);
-  background-image:
-    var(--basit-islamic-svg-canvas),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(251, 234, 244, 0.98) 100%);
-  background-size: 48px 48px, 100% 100%;
-  border-top: 1.5px solid rgba(229, 184, 105, 0.82);
-  box-shadow: 0 -10px 28px -6px rgba(212, 24, 114, 0.24);
-}
-
+/* INVERTED Bottom Nav Bar: BASIT Deep Purple-Magenta + Elevated Royal Gold Islamic Lattice ON TOP */
+.basit-islamic-nav,
 .dark .basit-islamic-nav {
-  background-color: rgba(51, 9, 42, 0.97);
+  background-color: #38003C;
   background-image:
+    radial-gradient(circle at 50% 0%, rgba(208, 0, 168, 0.28) 0%, transparent 65%),
     var(--basit-islamic-svg-royal),
-    linear-gradient(180deg, rgba(79, 12, 54, 0.97) 0%, rgba(29, 5, 24, 0.99) 100%);
-  background-size: 48px 48px, 100% 100%;
-  border-top: 1.5px solid rgba(243, 210, 155, 0.56);
+    linear-gradient(180deg, rgba(74, 0, 79, 0.98) 0%, rgba(56, 0, 60, 0.99) 55%, rgba(37, 0, 39, 1) 100%);
+  background-size: auto, 46px 46px, 100% 100%;
+  background-repeat: no-repeat, repeat, no-repeat;
+  border-top: 1.5px solid rgba(245, 179, 53, 0.85);
+  box-shadow:
+    0 -10px 28px -4px rgba(208, 0, 168, 0.42),
+    inset 0 1px 0 rgba(255, 217, 102, 0.42);
 }
 
 .basit-royal-app-bg {
-  background-color: #4F0C36;
+  background-color: #4A004F;
   background-image:
     var(--basit-islamic-svg-royal),
-    radial-gradient(circle at 50% 0%, #EB2885 0%, #D41872 34%, #8F0E54 68%, #4F0C36 100%);
+    radial-gradient(circle at 50% 0%, #FF3BCF 0%, #D000A8 34%, #750068 68%, #38003C 100%);
   background-size: 56px 56px, 100% 100%;
-  color: #FDF4F9;
+  color: #FFFFFF;
 }
 
 .basit-islamic-frame {
   position: relative;
-  border: 2px solid #E5B869;
+  border: 2px solid #F5B335;
   box-shadow:
-    0 18px 44px -8px rgba(212, 24, 114, 0.48),
-    0 0 22px -6px rgba(235, 40, 133, 0.34),
-    inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    0 18px 44px -8px rgba(208, 0, 168, 0.48),
+    0 0 22px -6px rgba(245, 179, 53, 0.36),
+    inset 0 2px 4px rgba(255, 217, 102, 0.3);
 }
 
 .basit-royale-header,
 .basit-royal-purple-header {
-  background-color: #8F0E54;
+  background-color: #4A004F;
   background-image:
-    radial-gradient(circle at 22% 10%, rgba(235, 40, 133, 0.62) 0%, transparent 55%),
-    radial-gradient(circle at 85% 100%, rgba(243, 210, 155, 0.24) 0%, transparent 50%),
+    radial-gradient(circle at 22% 10%, rgba(255, 59, 207, 0.56) 0%, transparent 55%),
+    radial-gradient(circle at 85% 100%, rgba(255, 217, 102, 0.24) 0%, transparent 50%),
     var(--basit-islamic-svg-royal),
-    linear-gradient(135deg, #4F0C36 0%, #8F0E54 42%, #D41872 78%, #EB2885 100%);
+    linear-gradient(135deg, #38003C 0%, #68005F 42%, #B50096 78%, #D000A8 100%);
   background-size: auto, auto, 48px 48px, 100% 100%;
   background-repeat: no-repeat, no-repeat, repeat, no-repeat;
-  border-bottom: 2px solid #F3D29B;
+  border-bottom: 1.5px solid #F5B335;
   box-shadow:
-    0 10px 28px -6px rgba(235, 40, 133, 0.54),
-    0 0 18px -4px rgba(212, 24, 114, 0.36);
+    0 10px 28px -6px rgba(208, 0, 168, 0.56),
+    0 0 18px -4px rgba(245, 179, 53, 0.34);
   color: #FFFFFF;
 }
 
 .basit-royal-active-tab {
-  background-color: #D41872;
+  background-color: #D000A8;
   background-image:
     var(--basit-islamic-svg-royal),
-    linear-gradient(160deg, #EB2885 0%, #D41872 46%, #8F0E54 84%, #4F0C36 100%);
+    linear-gradient(160deg, #FF3BCF 0%, #D000A8 46%, #880072 84%, #4A004F 100%);
   background-size: 40px 40px, 100% 100%;
-  border: 1.5px solid #F3D29B;
+  border: 1.5px solid #FFD966;
   box-shadow:
-    0 8px 20px -4px rgba(235, 40, 133, 0.58),
-    0 0 12px rgba(212, 24, 114, 0.35),
-    inset 0 1px 2px rgba(243, 210, 155, 0.65);
+    0 8px 20px -4px rgba(255, 59, 207, 0.62),
+    0 0 14px rgba(245, 179, 53, 0.42),
+    inset 0 1px 2px rgba(255, 217, 102, 0.72);
 }
 
-.basit-outer-stage {
-  background-color: #FBEAF4;
-  background-image:
-    radial-gradient(circle at 18% 12%, rgba(235, 40, 133, 0.16) 0%, transparent 45%),
-    radial-gradient(circle at 82% 85%, rgba(123, 43, 130, 0.16) 0%, transparent 48%),
-    var(--basit-islamic-svg-canvas),
-    linear-gradient(165deg, #FBEAF4 0%, #FDF4F9 50%, #F5D4E7 100%);
-  background-size: auto, auto, 64px 64px, 100% 100%;
-}
-
+.basit-outer-stage,
 .dark .basit-outer-stage {
-  background-color: #160312;
+  background-color: #250027;
   background-image:
-    radial-gradient(circle at 20% 15%, rgba(235, 40, 133, 0.28) 0%, transparent 45%),
-    radial-gradient(circle at 80% 85%, rgba(123, 43, 130, 0.38) 0%, transparent 50%),
+    radial-gradient(circle at 20% 15%, rgba(255, 59, 207, 0.26) 0%, transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(208, 0, 168, 0.3) 0%, transparent 50%),
     var(--basit-islamic-svg-royal),
-    linear-gradient(165deg, #2D0726 0%, #160312 100%);
+    linear-gradient(165deg, #38003C 0%, #250027 100%);
   background-size: auto, auto, 64px 64px, 100% 100%;
 }
 
-.basit-royale-nav-bar {
-  background-color: #FDF4F9;
-  background-image:
-    var(--basit-islamic-svg-canvas),
-    linear-gradient(180deg, rgba(253, 244, 249, 0.95) 0%, rgba(248, 215, 234, 0.98) 100%);
-  background-size: 48px 48px, 100% 100%;
-  border-top: 2px solid #E5B869;
-  box-shadow: 0 -10px 30px rgba(212, 24, 114, 0.28);
-}
-
+.basit-royale-nav-bar,
 .dark .basit-royale-nav-bar {
+  background-color: #38003C;
   background-image:
     var(--basit-islamic-svg-royal),
-    linear-gradient(180deg, rgba(79, 12, 54, 0.96) 0%, rgba(29, 5, 24, 0.99) 100%);
+    linear-gradient(180deg, rgba(74, 0, 79, 0.97) 0%, rgba(37, 0, 39, 1) 100%);
   background-size: 48px 48px, 100% 100%;
-  border-top: 2px solid rgba(243, 210, 155, 0.56);
+  border-top: 1.5px solid #F5B335;
+  box-shadow: 0 -10px 30px rgba(208, 0, 168, 0.36);
 }
 
 /* =========================================================
-   GLOBAL PROPAGATION: APPLY BASIT CARD ISLAMIC GEOMETRY
-   ACROSS ALL SCREEN CARDS, SECTIONS & DIALOGS
+   GLOBAL PROPAGATION: APPLY BASIT ROYAL PURPLE, MAGENTA &
+   ELEVATED GOLD ISLAMIC GEOMETRY ACROSS ALL SCREENS & DIALOGS
    ========================================================= */
-.basit-islamic-theme :is(section, article, [role="dialog"] > div):is(.rounded-2xl, .rounded-3xl, .rounded-\[18px\], .rounded-\[20px\], .rounded-\[22px\], .rounded-\[24px\], .rounded-\[26px\], .rounded-\[28px\]):not([class*="bg-[linear-gradient"]):not([class*="bg-gradient-"]):not([class*="bg-[#1F1F24]"]):not([class*="bg-[#DC2626]"]):not([class*="bg-[#52B714]"]):not([class*="bg-[#65C41C]"]):not(.basit-islamic-royal-surface):not([data-no-islamic]),
-.basit-islamic-theme :is(div, button):is(.rounded-2xl, .rounded-3xl, .rounded-\[18px\], .rounded-\[20px\], .rounded-\[22px\], .rounded-\[24px\], .rounded-\[26px\], .rounded-\[28px\]):is(.bg-white, [class*="bg-[#FFFFFF]"], [class*="bg-[#FAF8F5]"], [class*="bg-[#FDF4F9]"], [class*="bg-[#FFF5F8]"], [class*="bg-[rgba(255,255,255"]):not([class*="bg-[linear-gradient"]):not([class*="bg-gradient-"]):not(.basit-islamic-royal-surface):not(.w-10):not(.w-11):not(.w-12):not(.w-13):not(.w-14):not(.w-16):not(.w-20):not(.w-24):not(.w-28):not([data-no-islamic]) {
+.basit-islamic-theme :is(section, article, [role="dialog"] > div):is(.rounded-2xl, .rounded-3xl, .rounded-\[18px\], .rounded-\[20px\], .rounded-\[22px\], .rounded-\[24px\], .rounded-\[26px\], .rounded-\[28px\], .rounded-\[32px\]):not([class*="bg-[linear-gradient"]):not([class*="bg-gradient-"]):not([class*="bg-[#1F1F24]"]):not([class*="bg-[#DC2626]"]):not([class*="bg-[#52B714]"]):not([class*="bg-[#65C41C]"]):not(.basit-islamic-royal-surface):not([data-no-islamic]):not([data-no-islamic] *),
+.basit-islamic-theme :is(div, button):is(.rounded-2xl, .rounded-3xl, .rounded-\[18px\], .rounded-\[20px\], .rounded-\[22px\], .rounded-\[24px\], .rounded-\[26px\], .rounded-\[28px\], .rounded-\[32px\]):is(.bg-white, [class*="bg-white/9"], [class*="bg-[#FFFFFF]"], [class*="bg-[#FAF8F5]"], [class*="bg-[#FDF4F9]"], [class*="bg-[#FFF5F8]"], [class*="bg-[#F9F9FB]"], [class*="bg-[rgba(255,255,255"]):not([class*="bg-[linear-gradient"]):not([class*="bg-gradient-"]):not(.basit-islamic-royal-surface):not(.w-10):not(.w-11):not(.w-12):not(.w-13):not(.w-14):not(.w-16):not(.w-20):not(.w-24):not(.w-28):not([data-no-islamic]):not([data-no-islamic] *) {
+  background-color: #4A004F;
   background-image:
-    radial-gradient(circle at 100% 0%, rgba(235, 40, 133, 0.08) 0%, transparent 48%),
-    var(--basit-islamic-svg-canvas),
-    linear-gradient(145deg, #FFF7FB 0%, #FFFFFF 60%, #FBEAF4 100%);
-  background-size: auto, 52px 52px, 100% 100%;
-  background-repeat: no-repeat, repeat, no-repeat;
-  border-color: rgba(229, 184, 105, 0.7) !important;
+    radial-gradient(circle at 100% 0%, rgba(255, 59, 207, 0.24) 0%, transparent 52%),
+    radial-gradient(circle at 0% 100%, rgba(245, 179, 53, 0.1) 0%, transparent 48%),
+    var(--basit-islamic-svg-royal),
+    linear-gradient(155deg, #68005F 0%, #4A004F 60%, #2D0030 100%);
+  background-size: auto, auto, 52px 52px, 100% 100%;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  border-color: rgba(245, 179, 53, 0.68) !important;
+  color: #FFFFFF;
   box-shadow:
-    0 10px 26px -10px rgba(212, 24, 114, 0.2),
-    0 2px 10px -4px rgba(229, 184, 105, 0.22),
-    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    0 12px 28px -10px rgba(208, 0, 168, 0.4),
+    0 2px 10px -4px rgba(245, 179, 53, 0.24),
+    inset 0 1px 2px rgba(255, 217, 102, 0.24);
 }
 
-.dark .basit-islamic-theme :is(section, article, [role="dialog"] > div):is(.rounded-2xl, .rounded-3xl, .rounded-\[18px\], .rounded-\[20px\], .rounded-\[22px\], .rounded-\[24px\], .rounded-\[26px\], .rounded-\[28px\]):not([class*="bg-[linear-gradient"]):not([class*="bg-gradient-"]):not([class*="bg-[#DC2626]"]):not([class*="bg-[#52B714]"]):not([class*="bg-[#65C41C]"]):not(.basit-islamic-royal-surface):not([data-no-islamic]),
-.dark .basit-islamic-theme :is(div, button):is(.rounded-2xl, .rounded-3xl, .rounded-\[18px\], .rounded-\[20px\], .rounded-\[22px\], .rounded-\[24px\], .rounded-\[26px\], .rounded-\[28px\]):is(.bg-white, [class*="bg-[#FFFFFF]"], [class*="bg-[#FAF8F5]"], [class*="bg-[#FDF4F9]"], [class*="bg-[#FFF5F8]"], [class*="bg-[rgba(255,255,255"]):not([class*="bg-[linear-gradient"]):not([class*="bg-gradient-"]):not(.basit-islamic-royal-surface):not(.w-10):not(.w-11):not(.w-12):not(.w-13):not(.w-14):not(.w-16):not(.w-20):not(.w-24):not(.w-28):not([data-no-islamic]) {
-  background-image:
-    radial-gradient(circle at 100% 0%, rgba(235, 40, 133, 0.24) 0%, transparent 50%),
-    var(--basit-islamic-svg-royal),
-    linear-gradient(145deg, #4F0C36 0%, #33092A 62%, #1D0518 100%);
-  background-size: auto, 52px 52px, 100% 100%;
-  background-repeat: no-repeat, repeat, no-repeat;
-  border-color: rgba(243, 210, 155, 0.5) !important;
+/* Ensure nested inputs, selects, textareas, and secondary boxes on BASIT cards stay legible */
+.basit-islamic-theme :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([data-no-islamic]):not([data-no-islamic] *) {
+  background-color: #38003C !important;
+  color: #FFFFFF !important;
+  border-color: rgba(245, 179, 53, 0.58) !important;
+}
+.basit-islamic-theme :is(input, textarea):not([data-no-islamic]):not([data-no-islamic] *)::placeholder {
+  color: rgba(248, 215, 234, 0.68) !important;
 }
 
 /* Preserve Neon Magenta Featured Surfaces over generic card rule */
 .basit-islamic-theme .basit-islamic-royal-surface {
   background-image:
-    radial-gradient(circle at 22% 20%, rgba(235, 40, 133, 0.56) 0%, transparent 50%),
-    radial-gradient(circle at 82% 82%, rgba(243, 210, 155, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 22% 20%, rgba(255, 59, 207, 0.56) 0%, transparent 50%),
+    radial-gradient(circle at 82% 82%, rgba(255, 217, 102, 0.26) 0%, transparent 48%),
     var(--basit-islamic-svg-royal),
-    linear-gradient(135deg, #EB2885 0%, #D41872 36%, #8F0E54 74%, #4F0C36 100%) !important;
+    linear-gradient(135deg, #FF3BCF 0%, #D000A8 36%, #750068 74%, #4A004F 100%) !important;
   background-size: auto, auto, 48px 48px, 100% 100% !important;
   background-repeat: no-repeat, no-repeat, repeat, no-repeat !important;
-  border-color: #F3D29B !important;
+  border-color: #FFD966 !important;
 }

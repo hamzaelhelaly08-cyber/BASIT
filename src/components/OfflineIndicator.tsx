@@ -32,8 +32,8 @@ export const OfflineIndicator: React.FC<{ isRtl?: boolean }> = ({ isRtl = true }
       role="status"
       className="fixed bottom-20 inset-x-0 mx-auto max-w-[380px] px-3 z-50 pointer-events-none"
     >
-      <div className="pointer-events-auto flex items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] border border-[#ECECF2] px-3.5 py-2 text-[11px] font-black text-[#D41872] shadow-xl">
-        <WifiOff className="w-3.5 h-3.5 shrink-0" />
+      <div className="pointer-events-auto flex items-center justify-center gap-2 rounded-2xl basit-islamic-royal-surface border border-[#FFD966] px-3.5 py-2 text-[11px] font-black text-white shadow-xl">
+        <WifiOff className="w-3.5 h-3.5 text-[#FFD966] shrink-0" />
         <span>
           {isRtl
             ? 'وضع عدم الاتصال — يتم عرض البيانات المحفوظة محلياً'

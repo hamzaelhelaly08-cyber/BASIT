@@ -116,8 +116,11 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
 
   return (
     <div className="space-y-4 pb-8">
-      {/* BASIT ZERO Integrated Header Card — Translucent Frosted Poster Backdrop */}
-      <section className="relative overflow-hidden rounded-3xl border border-[#ECECF2] dark:border-[#8F0E54] p-4 shadow-xs">
+      {/* BASIT ZERO Integrated Header Card — Royal BASIT Purple & Gold Frame */}
+      <section
+        data-no-islamic
+        className="relative overflow-hidden rounded-3xl border border-[#F5B335]/75 p-4 shadow-md bg-[#38003C]"
+      >
         <img
           src="/assets/aistudio/__________________________________751980c6.png"
           alt=""
@@ -125,11 +128,11 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
           loading="eager"
           decoding="async"
           referrerPolicy="no-referrer"
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-75 dark:opacity-60"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-55"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-l from-white/60 via-white/35 to-white/15 dark:from-[#1F1F24]/72 dark:via-[#1F1F24]/50 dark:to-[#1F1F24]/30 backdrop-blur-[1.5px]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#250027]/85 via-[#4A004F]/65 to-[#250027]/40 backdrop-blur-[1.5px]"
         />
 
         <div className="relative z-10 space-y-3">
@@ -137,20 +140,20 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
             <button
               type="button"
               onClick={onBackHome}
-              className="min-h-[40px] px-3 rounded-xl bg-white/80 dark:bg-[#4F0C36]/80 backdrop-blur-sm border border-white/70 dark:border-[#8F0E54] text-[#1F1F24] dark:text-[#F9F9FB] text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[#D41872]/50 transition-colors"
+              className="min-h-[40px] px-3 rounded-xl bg-[#38003C]/90 backdrop-blur-sm border border-[#F5B335]/65 text-white text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[#FFD966] transition-colors"
             >
-              <ArrowRight className="w-3.5 h-3.5 text-[#D41872]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#FFD966]" />
               <span>الرئيسية (باسط)</span>
             </button>
 
-            <div className="flex items-center gap-2 text-xs font-bold bg-white/80 dark:bg-[#4F0C36]/80 backdrop-blur-sm px-2.5 py-1 rounded-xl border border-white/70 dark:border-[#8F0E54]">
-              <span className="text-[#3E910B] dark:text-[#7CE83A] font-black">عمولة 0%</span>
-              <span aria-hidden="true" className="text-[#D4D4DF] dark:text-[#4F0C36]">·</span>
+            <div className="flex items-center gap-2 text-xs font-bold bg-[#38003C]/90 backdrop-blur-sm px-2.5 py-1 rounded-xl border border-[#F5B335]/65">
+              <span className="text-[#7CE83A] font-black">عمولة 0%</span>
+              <span aria-hidden="true" className="text-[#F5B335]/40">·</span>
               <button
                 type="button"
                 onClick={() => void reloadDiscovery()}
                 aria-label="تحديث البيانات"
-                className="min-h-[32px] min-w-[32px] rounded-lg text-[#D41872] flex items-center justify-center cursor-pointer hover:bg-white/70 transition-colors"
+                className="min-h-[32px] min-w-[32px] rounded-lg text-[#FFD966] flex items-center justify-center cursor-pointer hover:bg-[#4A004F] transition-colors"
               >
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
               </button>
@@ -158,14 +161,14 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
           </div>
 
           <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0 flex-1 space-y-1 rounded-2xl bg-white/55 dark:bg-[#33092A]/55 backdrop-blur-sm px-3 py-2 border border-white/50 dark:border-white/10">
-              <div className="font-latin text-[11px] font-black tracking-wider text-[#D11468] dark:text-[#F3D29B]">
+            <div className="min-w-0 flex-1 space-y-1 rounded-2xl bg-[#38003C]/85 backdrop-blur-sm px-3 py-2 border border-[#F5B335]/55">
+              <div className="font-latin text-[11px] font-black tracking-wider text-[#FFD966]">
                 BASIT ZERO
               </div>
-              <h2 className="text-[14px] font-black leading-snug text-[#121216] dark:text-[#F9F9FB]">
+              <h2 className="text-[14px] font-black leading-snug text-white">
                 خدمات المطاعم والنمو
               </h2>
-              <p className="text-[11px] font-bold text-[#1F1F24] dark:text-[#F2ECF9]">
+              <p className="text-[11px] font-bold text-white/85">
                 0% عمولة · تقارير يومية · نمو مباشر
               </p>
             </div>
@@ -178,7 +181,7 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
                 loading="eager"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain rounded-[22px] drop-shadow-[0_10px_18px_rgba(212,24,114,0.32)]"
+                className="w-full h-full object-contain rounded-[22px] drop-shadow-[0_10px_18px_rgba(255,59,207,0.4)]"
               />
             </div>
           </div>
@@ -195,13 +198,13 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
               key={t.id}
               type="button"
               onClick={() => setActiveTab(t.id)}
-              className={`min-h-[54px] w-full px-1.5 py-2 rounded-2xl text-[11px] font-bold flex flex-col items-center justify-center gap-1 text-center cursor-pointer border transition-colors ${
+              className={`min-h-[54px] w-full px-1.5 py-2 rounded-2xl text-[11px] font-bold flex flex-col items-center justify-center gap-1 text-center cursor-pointer border transition-all ${
                 active
-                  ? 'bg-[#D41872] text-white border-[#8F0E54] shadow-xs'
-                  : 'bg-white dark:bg-[#33092A] text-[#1F1F24] dark:text-[#F9F9FB] border-[#ECECF2] dark:border-[#8F0E54] hover:border-[#D41872]/50'
+                  ? 'bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] text-white border-[#FFD966] shadow-md'
+                  : 'bg-[#4A004F] text-white border-[#F5B335]/55 hover:border-[#FFD966]'
               }`}
             >
-              <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#D41872] dark:text-[#F3D29B]'}`} />
+              <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#FFD966]'}`} />
               <span className="leading-tight whitespace-nowrap truncate max-w-full">{t.label}</span>
             </button>
           );
@@ -300,11 +303,11 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
 
       {activeTab === 'help' && (
         <div className="space-y-3">
-          <div className="basit-pearl-card rounded-2xl p-4 space-y-2.5 text-xs">
-            <h3 className="text-sm font-black text-[#D41872]">
+          <div className="basit-royale-card rounded-2xl p-4 space-y-2.5 text-xs">
+            <h3 className="text-sm font-black text-[#FFD966]">
               سياسات وقواعد BASIT ZERO الشفافة
             </h3>
-            <ul className="space-y-2 text-[#5C5C66] dark:text-[#F3D29B] leading-relaxed list-disc ps-4">
+            <ul className="space-y-2 text-white/90 leading-relaxed list-disc ps-4">
               <li>
                 <strong>عمولة 0% على طلبات المطاعم:</strong> يحصل المطعم على 100% من قيمة الطلب والتوصيل، والعميل يدفع للمطعم مباشرة (كاش أو عبر قنوات المطعم الإلكترونية).
               </li>

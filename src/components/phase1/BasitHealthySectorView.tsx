@@ -1,23 +1,24 @@
 import React, { useMemo, useState } from 'react';
-import {
-  HeartPulse,
-  Plus,
-  Check,
-  ShoppingCart,
-  Flame,
-  Salad,
-  Dumbbell,
-  CalendarClock,
-  ArrowLeft,
-} from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Plus, UtensilsCrossed, X } from 'lucide-react';
 import {
   EIGHT_CATERING_MENUS,
   type LanguageCode,
   type OrganizedCateringMenu,
 } from '../../data/phase1Data';
 import { CATERING_MEAL_PACKAGES } from '../../data/freshWorldData';
-import healthyHeroImg from '../../assets/images/sector_basit_healthy_1795835812014.jpg';
+import {
+  HEALTHY_NUTRITION_PROGRAMS,
+  loadHealthyJourneyProgress,
+  saveHealthyJourneyProgress,
+  type HealthyNutritionProgram,
+  type HealthyProgramId,
+  type ProgramProgressMap,
+} from '../../data/healthyProgramsData';
 import type { Phase1CartItem } from '../Phase1CartDrawer';
+import {
+  HealthyProgramJourneyView,
+  type SubscriptionBillingCycle,
+} from './HealthyProgramJourneyView';
 
 interface BasitHealthySectorViewProps {
   lang: LanguageCode;
@@ -27,29 +28,25 @@ interface BasitHealthySectorViewProps {
   onOpenCart: () => void;
   onSelectMenu: (menu: OrganizedCateringMenu) => void;
   onRequestHealthyQuote: () => void;
+  onOpenBasitCard?: () => void;
+  onBackHome?: () => void;
 }
 
-type HealthyFilter = 'all' | 'meals' | 'plans';
+const MAIN_FIVE_IDS: HealthyProgramId[] = [
+  'rashaqa',
+  'rashaqa_plus',
+  'fit_life',
+  'fit_life_plus',
+  'power',
+];
 
-const HEALTHY_PLANS = [
-  {
-    id: 'plan_balance',
-    titleAr: 'باقة التوازن اليومي',
-    titleEn: 'Daily Balance Track',
-    targetAr: 'وجبة غداء متكاملة + سلطة طازجة + مشروب طبيعي',
-    targetEn: 'Balanced main dish + fresh greens + natural drink',
-    kcalRange: '1,400 - 1,650 kcal',
-    proteinNote: 'غني بالبروتين والألياف',
-  },
-  {
-    id: 'plan_fitness',
-    titleAr: 'باقة الرياضيين والجيم',
-    titleEn: 'Active & Gym Track',
-    targetAr: 'صدور دجاج مشوية بالزعتر أو سلمون مع كينوا وخضار مشوي',
-    targetEn: 'Herb chicken or salmon fillet with quinoa & roasted veggies',
-    kcalRange: '1,800 - 2,100 kcal',
-    proteinNote: 'تركيز عالٍ على البروتين النظيف',
-  },
+const TRACK_SIX_IDS: HealthyProgramId[] = [
+  'rashaqa',
+  'rashaqa_plus',
+  'fit_life',
+  'fit_life_plus',
+  'power',
+  'power_max',
 ];
 
 export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
@@ -60,9 +57,16 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
   onOpenCart,
   onSelectMenu,
   onRequestHealthyQuote,
+  onOpenBasitCard,
+  onBackHome,
 }) => {
   const isRtl = lang === 'ar';
-  const [filter, setFilter] = useState<HealthyFilter>('all');
+  const [activeProgramId, setActiveProgramId] = useState<HealthyProgramId | null>(null);
+  const [allPackagesModalOpen, setAllPackagesModalOpen] = useState(false);
+  const [readyMealsModalOpen, setReadyMealsModalOpen] = useState(false);
+  const [progressMap, setProgressMap] = useState<ProgramProgressMap>(() =>
+    loadHealthyJourneyProgress()
+  );
 
   const healthyMenu = useMemo(
     () =>
@@ -76,266 +80,454 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
     []
   );
 
+  const activeProgram = useMemo(
+    () =>
+      activeProgramId
+        ? HEALTHY_NUTRITION_PROGRAMS.find((p) => p.id === activeProgramId) || null
+        : null,
+    [activeProgramId]
+  );
+
   const getQty = (id: string) =>
     cartItems.find((c) => c.id === id)?.quantity || 0;
 
+  const isProgramInCart = (programId: HealthyProgramId) =>
+    cartItems.some(
+      (c) =>
+        c.id === `prog_${programId}_weekly` || c.id === `prog_${programId}_monthly`
+    );
+
+  const handleToggleDayComplete = (programId: HealthyProgramId, dayNumber: number) => {
+    setProgressMap((prev) => {
+      const current = prev[programId] || [];
+      const nextDays = current.includes(dayNumber)
+        ? current.filter((d) => d !== dayNumber)
+        : [...current, dayNumber].sort((a, b) => a - b);
+      const updated: ProgramProgressMap = {
+        ...prev,
+        [programId]: nextDays,
+      };
+      saveHealthyJourneyProgress(updated);
+      return updated;
+    });
+  };
+
+  const handleSubscribeProgram = (
+    program: HealthyNutritionProgram,
+    cycle: SubscriptionBillingCycle = 'weekly'
+  ) => {
+    const isWeekly = cycle === 'weekly';
+    const price = isWeekly ? program.weeklyPriceEgp : program.monthlyPriceEgp;
+    onAddProduct({
+      id: `prog_${program.id}_${cycle}`,
+      nameAr: `اشتراك برنامج ${program.nameAr} (${isWeekly ? 'أسبوعي · 6 أيام' : 'شهري'})`,
+      nameEn: `${program.nameEn} (${isWeekly ? 'Weekly 6-Day' : 'Monthly'} Plan)`,
+      kitchenNameAr: 'التغذية الصحية والبرامج الغذائية · باسط',
+      kitchenNameEn: 'BASIT Healthy Nutrition Programs',
+      approvedPrice: price,
+      imageUrl: program.coverImageUrl,
+    });
+  };
+
+  const totalCartQty = useMemo(
+    () => cartItems.reduce((sum, item) => sum + item.quantity, 0),
+    [cartItems]
+  );
+
   return (
-    <div className="space-y-5 pb-8">
-      {/* 16:9 Healthy Living Hero */}
-      <section className="relative rounded-[24px] overflow-hidden bg-[#4F0C36] border border-[#ECECF2] shadow-md min-h-[236px] flex flex-col justify-end">
-        <img
-          src={healthyHeroImg}
-          alt={isRtl ? 'باسط هيلثي للوجبات الصحية المتوازنة' : 'BASIT Healthy Bowls'}
-          loading="eager"
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_top,rgba(26,5,46,0.96),rgba(212,24,114,0.25),rgba(26,5,46,0.45))]"
-        />
-        <div className="relative z-10 p-4 text-[#FFFFFF] space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-extrabold text-[#D41872]">
-            <HeartPulse className="w-4 h-4 text-[#D41872] shrink-0" />
-            <span className="font-latin tracking-wide">BASIT HEALTHY</span>
-            <span aria-hidden="true">·</span>
-            <span>{isRtl ? 'محسوب السعرات والبروتين' : 'Macro & Calorie Tracked'}</span>
-          </div>
-          <h2 className="text-xl font-black leading-tight text-[#FFFFFF]">
-            {isRtl ? 'باسط هيلثي' : 'BASIT HEALTHY'}
-          </h2>
-          <div className="flex flex-wrap items-center gap-2 pt-1">
+    <div
+      data-no-islamic
+      className={`relative w-full bg-[#38003C] text-[#FFFFFF] overflow-x-clip ${
+        activeProgram
+          ? 'min-h-full'
+          : 'h-[calc(100dvh-62px-env(safe-area-inset-bottom,0px))] flex flex-col items-center justify-center overflow-hidden px-1.5 py-1'
+      }`}
+    >
+      {/* ROUTE A: INTERACTIVE PROGRAM JOURNEY VIEW (Opens on tapping any program or track) */}
+      {activeProgram ? (
+        <>
+          <div dir="ltr" className="relative w-full select-none px-1 pt-0.5">
+            <img
+              src="/assets/basit-nutrition-ui/header_strip.png?v=2"
+              alt="BASIT | باسط — منصة الإعاشة والتوريد المتكاملة"
+              className="w-full h-auto block"
+              draggable={false}
+            />
             <button
               type="button"
-              onClick={() => onSelectMenu(healthyMenu)}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
-            >
-              <Dumbbell className="w-4 h-4 text-[#1F1F24]" />
-              <span>{isRtl ? 'عرض منيو الهيلثي والجيم' : 'Open Healthy Menu'}</span>
-            </button>
+              onClick={() => setActiveProgramId(null)}
+              aria-label="العودة للباقات"
+              className="absolute inset-y-0 left-0 w-[34%] cursor-pointer active:opacity-80"
+            />
             <button
               type="button"
-              onClick={onRequestHealthyQuote}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-[#FFFFFF] text-xs font-bold inline-flex items-center gap-1.5 backdrop-blur-xs cursor-pointer"
+              onClick={() => setReadyMealsModalOpen(true)}
+              aria-label="منيو الهيلثي والوجبات الجاهزة"
+              className="absolute inset-y-0 left-[34%] w-[48%] cursor-pointer"
+            />
+            <button
+              type="button"
+              onClick={onOpenCart}
+              aria-label="الإشعارات والسلة"
+              className="absolute inset-y-0 right-0 w-[18%] cursor-pointer active:opacity-80 flex items-start justify-end p-2"
             >
-              <span>{isRtl ? 'طلب باقة للشركات / الجيم' : 'Request Gym / Corporate Plan'}</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Filter Tabs */}
-      <div
-        role="tablist"
-        aria-label={isRtl ? 'أقسام باسط هيلثي' : 'Healthy Sections'}
-        className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] shadow-2xs"
-      >
-        <button
-          type="button"
-          onClick={() => setFilter('all')}
-          className={`min-h-[44px] px-2 py-1.5 rounded-xl text-[11px] font-extrabold transition-colors cursor-pointer text-center leading-tight ${
-            filter === 'all'
-              ? 'bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-[#FFFFFF] border border-[#ECECF2]'
-              : 'text-[#6E6E77] dark:text-[#F9F9FB]'
-          }`}
-        >
-          {isRtl ? 'الكل' : 'All'}
-        </button>
-        <button
-          type="button"
-          onClick={() => setFilter('meals')}
-          className={`min-h-[44px] px-2 py-1.5 rounded-xl text-[11px] font-extrabold transition-colors cursor-pointer text-center leading-tight ${
-            filter === 'meals'
-              ? 'bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-[#FFFFFF] border border-[#ECECF2]'
-              : 'text-[#6E6E77] dark:text-[#F9F9FB]'
-          }`}
-        >
-          {isRtl ? 'وجبات جاهزة' : 'Ready Meals'}
-        </button>
-        <button
-          type="button"
-          onClick={() => setFilter('plans')}
-          className={`min-h-[44px] px-2 py-1.5 rounded-xl text-[11px] font-extrabold transition-colors cursor-pointer text-center leading-tight ${
-            filter === 'plans'
-              ? 'bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-[#FFFFFF] border border-[#ECECF2]'
-              : 'text-[#6E6E77] dark:text-[#F9F9FB]'
-          }`}
-        >
-          {isRtl ? 'مسارات هيلثي' : 'Meal Plans'}
-        </button>
-      </div>
-
-      {/* Approved Healthy Menu Highlights */}
-      {(filter === 'all' || filter === 'plans') && (
-        <section className="space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-base font-black text-[#1F1F24] dark:text-[#FFFFFF] flex items-center gap-2">
-              <Salad className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B]" />
-              <span>{isRtl ? healthyMenu.titleAr : healthyMenu.titleEn}</span>
-            </h3>
-            <span className="text-[11px] font-bold text-[#6E6E77] dark:text-[#F3D29B]">
-              {isRtl ? 'منيو معتمد' : 'Approved Menu'}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-3">
-            {HEALTHY_PLANS.map((plan) => (
-              <div
-                key={plan.id}
-                className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] p-4 space-y-2.5 shadow-2xs"
-              >
-                <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#D41872] dark:text-[#F3D29B]">
-                  <span className="inline-flex items-center gap-1">
-                    <Flame className="w-3.5 h-3.5 text-[#D41872]" />
-                    <span className="tabular-nums">{plan.kcalRange}</span>
-                  </span>
-                  <span>{plan.proteinNote}</span>
-                </div>
-                <h4 className="text-sm font-black text-[#1F1F24] dark:text-[#FFFFFF]">
-                  {isRtl ? plan.titleAr : plan.titleEn}
-                </h4>
-                <p className="text-xs text-[#6E6E77] dark:text-[#F9F9FB]/85 leading-relaxed">
-                  {isRtl ? plan.targetAr : plan.targetEn}
-                </p>
-                <div className="pt-2 border-t border-[#ECECF2] flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold text-[#6E6E77] dark:text-[#F9F9FB]/75">
-                    {isRtl ? 'الأسعار حسب التعاقد' : 'Pricing upon contract'}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={onRequestHealthyQuote}
-                    className="min-h-[44px] px-3.5 rounded-xl bg-[#FFFFFF] dark:bg-[#33092A] border border-[#ECECF2] text-[#D41872] dark:text-[#F3D29B] text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <CalendarClock className="w-3.5 h-3.5 text-[#D41872]" />
-                    <span>{isRtl ? 'استفسار' : 'Inquire'}</span>
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Approved Ready Meals */}
-      {(filter === 'all' || filter === 'meals') && (
-        <section className="space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <h3 className="text-base font-black text-[#1F1F24] dark:text-[#FFFFFF]">
-                {isRtl ? 'وجبات جاهزة ومعتمدة' : 'Approved Ready Meals'}
-              </h3>
-              <p className="text-xs font-medium text-[#6E6E77] dark:text-[#F9F9FB]/80">
-                {isRtl
-                  ? 'أصناف وجبات بأسعار التوريد المعتمدة'
-                  : 'Ready meal options with approved pricing'}
-              </p>
-            </div>
-            {cartItems.length > 0 && (
-              <button
-                type="button"
-                onClick={onOpenCart}
-                className="min-h-[44px] px-3 rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] border border-[#ECECF2] text-[#D41872] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0"
-              >
-                <ShoppingCart className="w-4 h-4" />
-                <span className="tabular-nums">
-                  {cartItems.reduce((s, i) => s + i.quantity, 0)}
+              {totalCartQty > 0 && (
+                <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[#F5B335] text-[#250027] text-[10px] font-black flex items-center justify-center shadow-md tabular-nums">
+                  {totalCartQty}
                 </span>
-              </button>
-            )}
+              )}
+            </button>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            {healthyFreshItems.map((product) => {
-              const qty = getQty(product.id);
-              return (
-                <div
-                  key={product.id}
-                  className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] overflow-hidden shadow-2xs flex flex-col justify-between"
-                >
-                  <div className="relative aspect-[4/3] bg-[#FFFFFF] dark:bg-[#33092A] overflow-hidden">
-                    <img
-                      src={product.imageUrl}
-                      alt={isRtl ? product.nameAr : product.nameEn}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="p-2.5 flex-1 flex flex-col justify-between gap-2">
-                    <div>
-                      <h4 className="text-xs font-black text-[#1F1F24] dark:text-[#FFFFFF] leading-snug line-clamp-2">
-                        {isRtl ? product.nameAr : product.nameEn}
-                      </h4>
-                      <p className="text-[10px] font-medium text-[#6E6E77] dark:text-[#F9F9FB]/75 mt-0.5 line-clamp-1">
-                        {isRtl ? product.unitAr : product.unitEn}
-                      </p>
-                    </div>
-                    <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[#ECECF2]">
-                      <span className="text-xs font-black text-[#D41872] dark:text-[#F3D29B] tabular-nums">
-                        {product.priceEgp} {currencyLabel}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onAddProduct({
-                            id: product.id,
-                            nameAr: product.nameAr,
-                            nameEn: product.nameEn,
-                            kitchenNameAr: 'باسط هيلثي',
-                            kitchenNameEn: 'BASIT Healthy',
-                            approvedPrice: product.priceEgp,
-                            imageUrl: product.imageUrl,
-                          })
-                        }
-                        aria-label={isRtl ? `إضافة ${product.nameAr}` : `Add ${product.nameEn}`}
-                        className={`min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center transition-colors cursor-pointer ${
-                          qty > 0
-                            ? 'bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white font-black px-2 gap-1 text-[11px]'
-                            : 'bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-[#FFFFFF] border border-[#ECECF2]'
-                        }`}
-                      >
-                        {qty > 0 ? (
-                          <>
-                            <Check className="w-3.5 h-3.5" />
-                            <span className="tabular-nums">{qty}</span>
-                          </>
-                        ) : (
-                          <Plus className="w-4 h-4 text-[#D41872]" />
-                        )}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+          <div className="px-3 pt-3 pb-6">
+            <HealthyProgramJourneyView
+              lang={lang}
+              currencyLabel={currencyLabel}
+              program={activeProgram}
+              completedDays={progressMap[activeProgram.id] || []}
+              isSubscribedInCart={isProgramInCart(activeProgram.id)}
+              onToggleDayComplete={handleToggleDayComplete}
+              onSubscribe={handleSubscribeProgram}
+              onOpenCart={onOpenCart}
+              onBack={() => setActiveProgramId(null)}
+            />
           </div>
-        </section>
-      )}
+        </>
+      ) : (
+        /* ROUTE B: SINGLE-SCREEN PIXEL-FAITHFUL BASIT HUB (Fits 100% above BottomNavBar with safe margins) */
+        <div
+          dir="ltr"
+          className="w-full max-w-[calc((100dvh-72px)*0.585)] h-full mx-auto flex flex-col justify-between bg-[#38003C] select-none"
+        >
+          {/* 1. EXACT OFFICIAL TOP HEADER BAR FROM REFERENCE SCREEN */}
+          <div className="relative w-full shrink-0">
+            <img
+              src="/assets/basit-nutrition-ui/header_strip.png?v=2"
+              alt="BASIT | باسط — منصة الإعاشة والتوريد المتكاملة"
+              className="w-full h-auto block"
+              draggable={false}
+            />
 
-      {/* Healthy Menu Dishes List */}
-      <section className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] p-4 space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-black text-[#1F1F24] dark:text-[#FFFFFF]">
-            {isRtl ? 'أطباق معتمدة في منيو الهيلثي والجيم' : 'Approved Dishes'}
-          </h3>
+            {/* Interactive Hotspot: BASIT 3D Emblem & Brand -> Back / Home */}
+            <button
+              type="button"
+              onClick={() => onBackHome?.()}
+              aria-label="BASIT | باسط"
+              className="absolute inset-y-0 left-0 w-[34%] cursor-pointer active:opacity-80"
+            />
+
+            {/* Interactive Hotspot: Platform Tagline -> Ready Meals & Menu Quick Access */}
+            <button
+              type="button"
+              onClick={() => setReadyMealsModalOpen(true)}
+              aria-label="منيو الهيلثي والوجبات الجاهزة"
+              className="absolute inset-y-0 left-[34%] w-[48%] cursor-pointer"
+            />
+
+            {/* Interactive Hotspot: Notification Bell -> Cart & Alerts */}
+            <button
+              type="button"
+              onClick={onOpenCart}
+              aria-label="الإشعارات والسلة"
+              className="absolute inset-y-0 right-0 w-[18%] cursor-pointer active:opacity-80 flex items-start justify-end p-1.5"
+            >
+              {totalCartQty > 0 && (
+                <span className="min-w-[17px] h-[17px] px-1 rounded-full bg-[#F5B335] text-[#250027] text-[10px] font-black flex items-center justify-center shadow-md tabular-nums">
+                  {totalCartQty}
+                </span>
+              )}
+            </button>
+          </div>
+
+          {/* 2. بطاقة المزايا · شريكك في التميز Banner */}
           <button
             type="button"
-            onClick={() => onSelectMenu(healthyMenu)}
-            className="min-h-[44px] px-3 rounded-xl text-xs font-bold text-[#D41872] dark:text-[#F3D29B] inline-flex items-center gap-1 cursor-pointer"
+            onClick={() => onOpenBasitCard?.()}
+            aria-label="بطاقة المزايا - شريكك في التميز"
+            className="w-full shrink-0 block cursor-pointer active:scale-[0.99] transition-transform"
           >
-            <span>{isRtl ? 'التفاصيل' : 'Details'}</span>
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <img
+              src="/assets/basit-nutrition-ui/benefits_banner.png?v=2"
+              alt="بطاقة المزايا · شريكك في التميز"
+              className="w-full h-auto block"
+              draggable={false}
+            />
+          </button>
+
+          {/* 3. الباقات الرئيسية (5 Compact Side-by-Side Cards + View All Trigger) */}
+          <div className="relative w-full shrink-0">
+            <img
+              src="/assets/basit-nutrition-ui/main_packages_row.png?v=2"
+              alt="الباقات الرئيسية"
+              className="w-full h-auto block"
+              draggable={false}
+            />
+
+            {/* Hotspot: < عرض الكل */}
+            <button
+              type="button"
+              onClick={() => setAllPackagesModalOpen(true)}
+              aria-label="عرض الكل"
+              className="absolute top-0 left-0 w-[30%] h-[13%] cursor-pointer active:opacity-80"
+            />
+
+            {/* 5 Uniform Side-by-Side Card Hotspots (رشاقة | رشاقة بلس | فيت لايف | فيت لايف بلس | باور) */}
+            <div className="absolute inset-x-[1%] top-[14%] bottom-[10%] grid grid-cols-5">
+              {MAIN_FIVE_IDS.map((pid) => {
+                const prog = HEALTHY_NUTRITION_PROGRAMS.find((p) => p.id === pid);
+                return (
+                  <button
+                    key={pid}
+                    type="button"
+                    onClick={() => setActiveProgramId(pid)}
+                    aria-label={prog ? `${prog.nameAr} - تفاصيل` : pid}
+                    className="w-full h-full cursor-pointer active:bg-white/10 transition-colors rounded-xl"
+                  />
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 4. تصفح المسارات والباقات (Exact 2x3 = 6 Track Cards) */}
+          <div className="relative w-full shrink-0">
+            <img
+              src="/assets/basit-nutrition-ui/tracks_grid.png?v=2"
+              alt="تصفح المسارات والباقات"
+              className="w-full h-auto block"
+              draggable={false}
+            />
+
+            <div className="absolute inset-x-[1%] top-[10%] bottom-[1%] grid grid-cols-2 grid-rows-3">
+              {TRACK_SIX_IDS.map((pid) => {
+                const prog = HEALTHY_NUTRITION_PROGRAMS.find((p) => p.id === pid);
+                return (
+                  <button
+                    key={pid}
+                    type="button"
+                    onClick={() => setActiveProgramId(pid)}
+                    aria-label={prog ? `${prog.nameAr} - المسار` : pid}
+                    className="w-full h-full cursor-pointer active:bg-white/10 transition-colors rounded-xl"
+                  />
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 5. شركات · المكتب الصحي (للشركات والفنادق) Wide Banner */}
+          <button
+            type="button"
+            onClick={onRequestHealthyQuote}
+            aria-label="شركات - المكتب الصحي للشركات والفنادق"
+            className="w-full shrink-0 block cursor-pointer active:scale-[0.99] transition-transform"
+          >
+            <img
+              src="/assets/basit-nutrition-ui/corporate_banner.png?v=2"
+              alt="المكتب الصحي للشركات والفنادق"
+              className="w-full h-auto block"
+              draggable={false}
+            />
           </button>
         </div>
-        <ul className="divide-y divide-[rgba(212,175,55,0.25)] text-xs font-semibold text-[#1F1F24] dark:text-[#F9F9FB]">
-          {(isRtl ? healthyMenu.sampleDishesAr : healthyMenu.sampleDishesEn).map((dish) => (
-            <li key={dish} className="py-2.5 flex items-center gap-2">
-              <HeartPulse className="w-3.5 h-3.5 text-[#D41872] shrink-0" />
-              <span>{dish}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      )}
+
+      {/* Modal: عرض الكل (All 6 Programs Including باور ماكس + Quick Ready Meals Switch) */}
+      {allPackagesModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          dir={isRtl ? 'rtl' : 'ltr'}
+          className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-3"
+          onClick={() => setAllPackagesModalOpen(false)}
+        >
+          <div
+            data-no-islamic
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[405px] max-h-[84vh] overflow-y-auto rounded-[20px] p-3.5 bg-[linear-gradient(180deg,#9B0087_0%,#5B0053_100%)] border border-[#F5B335] shadow-[0_0_28px_rgba(255,59,207,0.65)] space-y-3 text-[#FFFFFF]"
+          >
+            <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#FF85EA]/40">
+              <h3 className="text-sm font-black text-[#FFFFFF]">
+                {isRtl ? 'جميع الباقات الغذائية (6 برامج)' : 'All 6 Nutrition Programs'}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setAllPackagesModalOpen(false)}
+                aria-label={isRtl ? 'إغلاق' : 'Close'}
+                className="w-9 h-9 rounded-full bg-[#43003D] border border-[#FF85EA]/60 flex items-center justify-center text-[#FFFFFF] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              {HEALTHY_NUTRITION_PROGRAMS.map((program) => (
+                <div
+                  key={program.id}
+                  data-no-islamic
+                  className="relative rounded-[18px] p-1.5 bg-[linear-gradient(180deg,#9B0087_0%,#750068_55%,#43003D_100%)] border border-[#FF85EA]/85 shadow-[0_6px_18px_rgba(208,0,168,0.45)] flex flex-col justify-between overflow-hidden"
+                >
+                  {program.badgeText && (
+                    <div className="absolute top-2 -end-7 z-20 rotate-[42deg] bg-[linear-gradient(90deg,#FFE28A,#F5B335)] text-[#250027] px-8 py-0.5 text-[9px] font-black tracking-wider">
+                      {program.badgeText}
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAllPackagesModalOpen(false);
+                      setActiveProgramId(program.id);
+                    }}
+                    className="aspect-square w-full rounded-[12px] overflow-hidden border border-white/80 bg-white block cursor-pointer"
+                  >
+                    <img
+                      src={program.coverImageUrl}
+                      alt={isRtl ? program.nameAr : program.nameEn}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </button>
+                  <div className="pt-2 pb-1 px-0.5 text-center space-y-0.5">
+                    <div className="text-xs font-black text-[#FFFFFF]">
+                      {isRtl ? program.nameAr : program.nameEn}
+                    </div>
+                    <div className="text-[10px] text-[#FFFFFF]/90">
+                      {isRtl ? program.shortDescAr : program.shortDescEn}
+                    </div>
+                    <div className="text-sm font-black text-[#F5B335] tabular-nums">
+                      {program.weeklyPriceEgp} {isRtl ? 'جنيه' : currencyLabel}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAllPackagesModalOpen(false);
+                        setActiveProgramId(program.id);
+                      }}
+                      className="mt-1 w-full min-h-[32px] px-2 rounded-full bg-[linear-gradient(180deg,#E81DC4_0%,#9B0085_62%,#5A0052_100%)] border border-[#F5B335] text-white text-[11px] font-black inline-flex items-center justify-center gap-0.5 cursor-pointer"
+                    >
+                      <span>{isRtl ? 'تفاصيل' : 'Details'}</span>
+                      {isRtl ? <ChevronLeft className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setAllPackagesModalOpen(false);
+                setReadyMealsModalOpen(true);
+              }}
+              className="w-full min-h-[42px] rounded-full bg-[#43003D] border border-[#F5B335] text-[#F5B335] text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <UtensilsCrossed className="w-4 h-4" />
+              <span>{isRtl ? 'عرض الوجبات الجاهزة ومنيو الجيم' : 'Browse Ready Meals & Gym Menu'}</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Modal: Ready Meals & Approved Gym Menu */}
+      {readyMealsModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          dir={isRtl ? 'rtl' : 'ltr'}
+          className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-3"
+          onClick={() => setReadyMealsModalOpen(false)}
+        >
+          <div
+            data-no-islamic
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[400px] max-h-[82vh] overflow-y-auto rounded-[20px] p-3.5 bg-[linear-gradient(180deg,#9B0087_0%,#5B0053_100%)] border border-[#F5B335] shadow-[0_0_28px_rgba(255,59,207,0.65)] space-y-3 text-[#FFFFFF]"
+          >
+            <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#FF85EA]/40">
+              <h3 className="text-sm font-black text-[#FFFFFF]">
+                {isRtl ? 'الوجبات الجاهزة ومنيو الهيلثي' : 'Ready Meals & Healthy Menu'}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setReadyMealsModalOpen(false)}
+                aria-label={isRtl ? 'إغلاق' : 'Close'}
+                className="w-9 h-9 rounded-full bg-[#43003D] border border-[#FF85EA]/60 flex items-center justify-center text-[#FFFFFF] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setReadyMealsModalOpen(false);
+                onSelectMenu(healthyMenu);
+              }}
+              className="w-full min-h-[40px] rounded-full bg-[linear-gradient(180deg,#E81DC4_0%,#9B0085_62%,#5A0052_100%)] border border-[#F5B335] text-xs font-black text-[#FFFFFF] cursor-pointer"
+            >
+              {isRtl ? 'فتح منيو الهيلثي والجيم المعتمد' : 'Open Approved Gym Menu'}
+            </button>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              {healthyFreshItems.map((product) => {
+                const qty = getQty(product.id);
+                return (
+                  <div
+                    key={product.id}
+                    data-no-islamic
+                    className="rounded-[16px] p-1.5 bg-[linear-gradient(180deg,#9B0087_0%,#43003D_100%)] border border-[#FF85EA]/85 flex flex-col justify-between"
+                  >
+                    <div className="aspect-[4/3] rounded-[10px] overflow-hidden border border-white/80 bg-white">
+                      <img
+                        src={product.imageUrl}
+                        alt={isRtl ? product.nameAr : product.nameEn}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="pt-2 px-0.5 flex-1 flex flex-col justify-between gap-1.5">
+                      <h4 className="text-[11px] font-black text-[#FFFFFF] leading-snug line-clamp-2">
+                        {isRtl ? product.nameAr : product.nameEn}
+                      </h4>
+                      <div className="flex items-center justify-between gap-1 pt-1 border-t border-white/15">
+                        <span className="text-xs font-black text-[#F5B335] tabular-nums">
+                          {product.priceEgp} {currencyLabel}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onAddProduct({
+                              id: product.id,
+                              nameAr: product.nameAr,
+                              nameEn: product.nameEn,
+                              kitchenNameAr: 'باسط هيلثي',
+                              kitchenNameEn: 'BASIT Healthy',
+                              approvedPrice: product.priceEgp,
+                              imageUrl: product.imageUrl,
+                            })
+                          }
+                          aria-label={isRtl ? `إضافة ${product.nameAr}` : `Add ${product.nameEn}`}
+                          className={`min-h-[34px] min-w-[34px] rounded-full flex items-center justify-center cursor-pointer border ${
+                            qty > 0
+                              ? 'bg-[#F5B335] border-white text-[#250027] font-black px-2 gap-1 text-[10px]'
+                              : 'bg-[#E81DC4] border-[#F5B335] text-white'
+                          }`}
+                        >
+                          {qty > 0 ? (
+                            <>
+                              <Check className="w-3 h-3" />
+                              <span className="tabular-nums">{qty}</span>
+                            </>
+                          ) : (
+                            <Plus className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

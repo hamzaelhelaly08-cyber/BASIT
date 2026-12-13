@@ -996,6 +996,31 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidClientRequest(data) {
+      return data.keys().hasAll(['requestId', 'submittedByUid', 'submittedByEmail', 'type', 'organizationOrKitchenName', 'contactName', 'country', 'dialCode', 'phone', 'email', 'serviceCategory', 'targetKitchen', 'estimatedMealsPerDay', 'notes', 'status', 'reviewNote', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['requestId', 'submittedByUid', 'submittedByEmail', 'type', 'organizationOrKitchenName', 'contactName', 'country', 'dialCode', 'phone', 'email', 'serviceCategory', 'targetKitchen', 'estimatedMealsPerDay', 'notes', 'cartSummary', 'status', 'reviewNote', 'createdAt', 'updatedAt'])
+        && isValidId(data.requestId)
+        && data.requestId.size() >= 3
+        && isValidId(data.submittedByUid)
+        && isValidString(data.submittedByEmail, 0, 160)
+        && data.type in ['quotation', 'join_kitchen']
+        && isValidString(data.organizationOrKitchenName, 2, 140)
+        && isValidString(data.contactName, 2, 120)
+        && isValidCountry(data.country)
+        && isValidString(data.dialCode, 2, 8)
+        && isValidString(data.phone, 6, 32)
+        && isValidString(data.email, 0, 160)
+        && isValidString(data.serviceCategory, 2, 140)
+        && isValidString(data.targetKitchen, 2, 140)
+        && isValidString(data.estimatedMealsPerDay, 0, 60)
+        && isValidString(data.notes, 0, 600)
+        && (!('cartSummary' in data) || isValidString(data.cartSummary, 0, 1000))
+        && data.status in ['جديد', 'قيد المراجعة', 'بانتظار اعتماد السعر', 'تم الاعتماد', 'مرفوض']
+        && isValidString(data.reviewNote, 0, 400)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // =========================================================================
     // COLLECTION MATCH BLOCKS (100% Coverage of blueprint paths)
     // =========================================================================
@@ -2398,6 +2423,35 @@ service cloud.firestore {
           )
         );
       allow delete: if isValidId(uid) && isAdmin();
+    }
+
+    // =========================================================================
+    // CLIENT CONTRACTING, QUOTATION & KITCHEN JOIN REQUESTS
+    // =========================================================================
+    match /client_requests/{requestId} {
+      allow get: if isValidId(requestId) && isSignedIn() && (
+        existing().submittedByUid == request.auth.uid || isAdmin()
+      );
+      allow list: if isBootstrappedAdmin() || (
+        isSignedIn() && existing().submittedByUid == request.auth.uid
+      );
+      allow create: if isValidId(requestId)
+        && isSignedIn()
+        && isValidClientRequest(incoming())
+        && incoming().requestId == requestId
+        && incoming().submittedByUid == request.auth.uid
+        && incoming().status == 'جديد'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(requestId)
+        && isAdmin()
+        && isValidClientRequest(incoming())
+        && incoming().requestId == existing().requestId
+        && incoming().submittedByUid == existing().submittedByUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewNote', 'updatedAt']);
+      allow delete: if isValidId(requestId) && isAdmin();
     }
   }
 }

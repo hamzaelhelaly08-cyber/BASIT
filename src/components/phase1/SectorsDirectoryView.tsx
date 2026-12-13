@@ -28,10 +28,10 @@ export const SectorsDirectoryView: React.FC<SectorsDirectoryViewProps> = ({
     <div className="space-y-6 pb-6">
       <div className="space-y-3">
         <div className="space-y-1">
-          <h2 className="text-xl sm:text-2xl font-black text-[#4F0C36] dark:text-white">
+          <h2 className="text-xl sm:text-2xl font-black text-white">
             جميع قطاعات باسط
           </h2>
-          <p className="text-xs sm:text-sm font-medium text-[#74365C] dark:text-slate-300">
+          <p className="text-xs sm:text-sm font-medium text-[#F8D7EA]">
             ستة قطاعات مستقلة لمنظومة الإعاشة، المطابخ المركزية، التعاقدات، التغذية، والمصانع.
           </p>
         </div>
@@ -40,15 +40,15 @@ export const SectorsDirectoryView: React.FC<SectorsDirectoryViewProps> = ({
         <div
           role="group"
           aria-label="تصفية القطاعات"
-          className="inline-flex w-full sm:w-auto items-center gap-1 p-1 rounded-xl bg-[#FDF4F9]/70 dark:bg-[#1D0518] border border-[#D41872]/10 dark:border-white/10"
+          className="inline-flex w-full sm:w-auto items-center gap-1 p-1 rounded-xl bg-[#38003C] border border-[#F5B335]/55"
         >
           <button
             type="button"
             onClick={() => setFilter('all')}
             className={`flex-1 sm:flex-initial min-h-[44px] px-2.5 sm:px-4 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
               filter === 'all'
-                ? 'bg-[#4F0C36] text-white shadow-xs dark:bg-[#F8D7EA] dark:text-[#1F1F24]'
-                : 'text-[#74365C] dark:text-slate-300 hover:text-[#1F1F24] dark:hover:text-white'
+                ? 'basit-glass-btn-primary text-white shadow-xs'
+                : 'text-[#F8D7EA] hover:text-[#FFD966]'
             }`}
           >
             الكل (<span className="tabular-nums">6</span>)
@@ -58,8 +58,8 @@ export const SectorsDirectoryView: React.FC<SectorsDirectoryViewProps> = ({
             onClick={() => setFilter('consumer')}
             className={`flex-1 sm:flex-initial min-h-[44px] px-2.5 sm:px-4 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
               filter === 'consumer'
-                ? 'bg-[#4F0C36] text-white shadow-xs dark:bg-[#F8D7EA] dark:text-[#1F1F24]'
-                : 'text-[#74365C] dark:text-slate-300 hover:text-[#1F1F24] dark:hover:text-white'
+                ? 'basit-glass-btn-primary text-white shadow-xs'
+                : 'text-[#F8D7EA] hover:text-[#FFD966]'
             }`}
           >
             البرامج والمزايا
@@ -69,8 +69,8 @@ export const SectorsDirectoryView: React.FC<SectorsDirectoryViewProps> = ({
             onClick={() => setFilter('operations')}
             className={`flex-1 sm:flex-initial min-h-[44px] px-2.5 sm:px-4 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
               filter === 'operations'
-                ? 'bg-[#4F0C36] text-white shadow-xs dark:bg-[#F8D7EA] dark:text-[#1F1F24]'
-                : 'text-[#74365C] dark:text-slate-300 hover:text-[#1F1F24] dark:hover:text-white'
+                ? 'basit-glass-btn-primary text-white shadow-xs'
+                : 'text-[#F8D7EA] hover:text-[#FFD966]'
             }`}
           >
             المطابخ والتعاقدات
@@ -84,7 +84,7 @@ export const SectorsDirectoryView: React.FC<SectorsDirectoryViewProps> = ({
             key={sector.id}
             type="button"
             onClick={() => onNavigate(sector.id)}
-            className="group text-start rounded-2xl bg-white dark:bg-[#1D0518] border border-[#D41872]/12 dark:border-white/10 shadow-xs hover:shadow-md overflow-hidden flex flex-col transition-all duration-200 cursor-pointer active:scale-[0.99]"
+            className="group text-start rounded-2xl basit-royale-card border border-[#F5B335]/70 shadow-xs hover:border-[#FFD966] overflow-hidden flex flex-col transition-all duration-200 cursor-pointer active:scale-[0.99]"
           >
             <SectorMediaImage
               src={sector.imageUrl}
@@ -97,23 +97,23 @@ export const SectorsDirectoryView: React.FC<SectorsDirectoryViewProps> = ({
             <div className="p-4 flex-1 flex flex-col justify-between gap-3 w-full">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-latin text-[11px] font-extrabold tracking-wide text-[#D41872] dark:text-[#F3D29B]">
+                  <span className="font-latin text-[11px] font-extrabold tracking-wide text-[#FFD966]">
                     {sector.codeEn}
                   </span>
                   <SectorIcon
                     name={sector.iconName}
-                    className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B] shrink-0"
+                    className="w-4 h-4 text-[#FFD966] shrink-0"
                   />
                 </div>
-                <h3 className="text-base font-extrabold text-[#4F0C36] dark:text-white">
+                <h3 className="text-base font-extrabold text-white">
                   {sector.titleAr}
                 </h3>
-                <p className="text-xs text-[#74365C] dark:text-slate-300 leading-relaxed">
+                <p className="text-xs text-[#F8D7EA] leading-relaxed">
                   {sector.summaryAr}
                 </p>
               </div>
 
-              <div className="pt-2.5 border-t border-[#D41872]/8 dark:border-white/8 flex items-center justify-between text-xs font-bold text-[#1F1F24] dark:text-[#F3D29B]">
+              <div className="pt-2.5 border-t border-[#F5B335]/25 flex items-center justify-between text-xs font-bold text-[#FFD966]">
                 <span>{sector.categoryLabelAr}</span>
                 <span className="inline-flex items-center gap-1">
                   <span>دخول</span>

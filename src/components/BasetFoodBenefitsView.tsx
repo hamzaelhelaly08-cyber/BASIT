@@ -230,13 +230,13 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
       {/* PHONE 2 HEADER BANNER: "العروض الحالية" */}
       <section
         data-no-islamic
-        className="rounded-[24px] bg-[linear-gradient(135deg,#EB2885_0%,#D41872_48%,#8F0E54_100%)] border border-[#F3D29B] px-3.5 py-3 text-white shadow-[0_10px_28px_-6px_rgba(235,40,133,0.52)] flex items-center justify-between gap-2"
+        className="rounded-[24px] bg-[linear-gradient(135deg,#FF3BCF_0%,#D000A8_48%,#750068_100%)] border border-[#FFD966] px-3.5 py-3 text-white shadow-[0_10px_28px_-6px_rgba(255,59,207,0.52)] flex items-center justify-between gap-2"
       >
         <button
           type="button"
           onClick={() => onNavigateTab('baset_family_entertainment')}
           aria-label={isRtl ? 'الرجوع' : 'Back'}
-          className="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer"
+          className="w-9 h-9 rounded-full bg-[#38003C]/65 hover:bg-[#38003C] border border-[#F5B335]/60 flex items-center justify-center cursor-pointer"
         >
           <BackIcon className="w-5 h-5 text-white" />
         </button>
@@ -255,10 +255,10 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
             )
           }
           aria-label={isRtl ? 'تنبيهات العروض' : 'Offer Alerts'}
-          className="relative w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer"
+          className="relative w-9 h-9 rounded-full bg-[#38003C]/65 hover:bg-[#38003C] border border-[#F5B335]/60 flex items-center justify-center cursor-pointer"
         >
-          <Bell className="w-4.5 h-4.5 text-[#F3D29B]" />
-          <span className="absolute top-1.5 end-1.5 w-2 h-2 rounded-full bg-[#FFE875]" />
+          <Bell className="w-4.5 h-4.5 text-[#FFD966]" />
+          <span className="absolute top-1.5 end-1.5 w-2 h-2 rounded-full bg-[#FFD966]" />
         </button>
       </section>
 
@@ -279,8 +279,8 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
               onClick={() => setFilterTab(tab.id)}
               className={`min-h-[40px] rounded-full text-xs font-black transition-all cursor-pointer ${
                 active
-                  ? 'bg-[linear-gradient(135deg,#EB2885,#D41872)] text-white border border-[#F3D29B] shadow-[0_6px_16px_-4px_rgba(235,40,133,0.55)]'
-                  : 'bg-white dark:bg-[#33092A] text-[#2D0720] dark:text-[#F3D29B] border border-[#E9C6D9] dark:border-[#E5B869]/45 hover:border-[#D41872]'
+                  ? 'bg-[linear-gradient(135deg,#FF3BCF,#D000A8)] text-white border border-[#FFD966] shadow-[0_6px_16px_-4px_rgba(255,59,207,0.55)]'
+                  : 'bg-[#4A004F] text-[#FFD966] border border-[#F5B335]/55 hover:border-[#FFD966]'
               }`}
             >
               {isRtl ? tab.ar : tab.en}
@@ -297,7 +297,7 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
             data-no-islamic
             className="relative pb-4"
           >
-            <div className="relative rounded-[24px] overflow-hidden border-2 border-[#F3D29B]/85 shadow-[0_14px_32px_-8px_rgba(212,24,114,0.36)] bg-[#1D0518]">
+            <div className="relative rounded-[24px] overflow-hidden border-2 border-[#FFD966]/85 shadow-[0_14px_32px_-8px_rgba(208,0,168,0.42)] bg-[#250027]">
               <img
                 src={offer.image}
                 alt={isRtl ? offer.titleAr : offer.titleEn}
@@ -309,15 +309,15 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
               {/* Bottom Dark Contrast Scrim */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-[linear-gradient(180deg,transparent_25%,rgba(29,5,24,0.88)_100%)]"
+                className="absolute inset-0 bg-[linear-gradient(180deg,transparent_25%,rgba(37,0,39,0.90)_100%)]"
               />
 
               {/* Neon Pink 10% Badge on Start/Right Side */}
-              <div className="absolute top-3 start-3 px-3.5 py-2 rounded-2xl bg-[linear-gradient(135deg,#EB2885,#D41872,#8F0E54)] border border-[#F3D29B] text-white shadow-[0_8px_20px_rgba(235,40,133,0.55)] text-center leading-none">
+              <div className="absolute top-3 start-3 px-3.5 py-2 rounded-2xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966] text-white shadow-[0_8px_20px_rgba(255,59,207,0.55)] text-center leading-none">
                 <div className="text-[10px] font-black text-white/95 mb-0.5">
                   {isRtl ? offer.badgeAr : offer.badgeEn}
                 </div>
-                <div className="text-xl font-black text-[#FFE875] tracking-tight">10%</div>
+                <div className="text-xl font-black text-[#FFD966] tracking-tight">10%</div>
               </div>
 
               {/* Offer Caption over Dark Scrim */}
@@ -333,10 +333,10 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedFeatured(offer)}
-                className="min-h-[38px] px-6 py-1.5 rounded-full bg-[linear-gradient(135deg,#EB2885,#D41872,#8F0E54)] border-2 border-[#F3D29B] text-white text-xs font-black flex items-center gap-1.5 shadow-[0_8px_20px_-3px_rgba(235,40,133,0.65)] hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+                className="min-h-[38px] px-6 py-1.5 rounded-full bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border-2 border-[#FFD966] text-white text-xs font-black flex items-center gap-1.5 shadow-[0_8px_20px_-3px_rgba(255,59,207,0.65)] hover:brightness-110 active:scale-95 transition-all cursor-pointer"
               >
                 <span>{isRtl ? 'احجز الآن' : 'Book Now'}</span>
-                <span className="w-4 h-4 rounded-full bg-white text-[#D41872] flex items-center justify-center">
+                <span className="w-4 h-4 rounded-full bg-white text-[#D000A8] flex items-center justify-center">
                   <CtaArrow className="w-2.5 h-2.5" strokeWidth={3} />
                 </span>
               </button>
@@ -349,8 +349,8 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
       {filterTab !== 'discounts' && (
         <section className="space-y-3 pt-2">
           <div className="flex items-center justify-between px-1">
-            <h2 className="text-xs font-black text-[#4F0C36] dark:text-[#F3D29B] flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-[#D41872]" />
+            <h2 className="text-xs font-black text-[#FFD966] flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4 text-[#FFD966]" />
               <span>
                 {isRtl ? 'مفاجآت وهدايا السلع الغذائية والتمور' : 'Pantry & Seasonal Gift Surprises'}
               </span>
@@ -361,30 +361,30 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
             {FOOD_BENEFIT_OFFERS.map((offer) => (
               <article
                 key={offer.id}
-                className="rounded-[22px] bg-white dark:bg-[#33092A] border border-[#E5B869]/75 p-3 shadow-xs flex items-center gap-3"
+                className="rounded-[22px] basit-royale-card p-3 shadow-xs flex items-center gap-3"
               >
-                <div className="relative w-24 h-20 rounded-xl overflow-hidden border border-[#E5B869]/50 shrink-0">
+                <div className="relative w-24 h-20 rounded-xl overflow-hidden border border-[#F5B335]/60 shrink-0">
                   <img
                     src={offer.primaryImage}
                     alt={isRtl ? offer.titleAr : offer.titleEn}
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute top-1 start-1 px-1.5 py-0.5 rounded-full bg-[#D41872] text-white text-[9px] font-black">
+                  <span className="absolute top-1 start-1 px-1.5 py-0.5 rounded-full bg-[#D000A8] border border-[#FFD966]/70 text-white text-[9px] font-black">
                     -{offer.discountPct}%
                   </span>
                 </div>
 
                 <div className="min-w-0 flex-1 space-y-1">
-                  <div className="text-[10px] font-black text-[#D41872] dark:text-[#F3D29B] truncate">
+                  <div className="text-[10px] font-black text-[#FFD966] truncate">
                     {isRtl ? offer.partnerBrandAr : offer.partnerBrandEn}
                   </div>
-                  <h3 className="text-xs font-black text-[#2D0720] dark:text-white leading-snug line-clamp-2">
+                  <h3 className="text-xs font-black text-white leading-snug line-clamp-2">
                     {isRtl ? offer.titleAr : offer.titleEn}
                   </h3>
                   <button
                     type="button"
                     onClick={() => setSelectedOffer(offer)}
-                    className="min-h-[32px] px-3.5 py-1 rounded-full bg-[linear-gradient(135deg,#EB2885,#D41872)] text-white text-[10.5px] font-black inline-flex items-center gap-1 cursor-pointer"
+                    className="min-h-[32px] px-3.5 py-1 rounded-full bg-[linear-gradient(135deg,#FF3BCF,#D000A8)] border border-[#FFD966]/75 text-white text-[10.5px] font-black inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>{isRtl ? 'مشاهدة العرض' : 'View Offer'}</span>
                     <CtaArrow className="w-3 h-3" />
@@ -399,32 +399,32 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
       {/* Modal for Featured Offer Booking */}
       {selectedFeatured && (
         <div
-          className="fixed inset-0 z-50 bg-[#1D0518]/80 backdrop-blur-md flex items-end sm:items-center justify-center p-3"
+          className="fixed inset-0 z-50 bg-[#250027]/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3"
           onClick={() => setSelectedFeatured(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[406px] rounded-[26px] bg-white dark:bg-[#33092A] text-[#2D0720] dark:text-[#FDF6F8] border border-[#E5B869] shadow-2xl p-4 space-y-3.5"
+            className="w-full max-w-[406px] rounded-[26px] basit-royale-card text-white border-2 border-[#FFD966] shadow-2xl p-4 space-y-3.5"
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <div className="text-[10.5px] font-black text-[#D41872] dark:text-[#F3D29B]">
+                <div className="text-[10.5px] font-black text-[#FFD966]">
                   {isRtl ? selectedFeatured.partnerAr : selectedFeatured.partnerEn}
                 </div>
-                <h3 className="text-base font-black text-[#2D0720] dark:text-white">
+                <h3 className="text-base font-black text-white">
                   {isRtl ? selectedFeatured.titleAr : selectedFeatured.titleEn}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedFeatured(null)}
-                className="w-9 h-9 rounded-xl bg-[#FDF4F9] dark:bg-[#4F0C36] border border-[#E5B869]/50 flex items-center justify-center cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-[#FFD966] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="rounded-2xl overflow-hidden border border-[#E5B869]/60 aspect-[16/9]">
+            <div className="rounded-2xl overflow-hidden border border-[#F5B335]/70 aspect-[16/9]">
               <img
                 src={selectedFeatured.image}
                 alt={isRtl ? selectedFeatured.titleAr : selectedFeatured.titleEn}
@@ -432,13 +432,13 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
               />
             </div>
 
-            <p className="text-xs text-[#74365C] dark:text-[#FDF6F8]/90 leading-relaxed">
+            <p className="text-xs text-white/90 leading-relaxed">
               {isRtl ? selectedFeatured.descriptionAr : selectedFeatured.descriptionEn}
             </p>
 
             {cardActivated && (
               <div>
-                <label className="block text-[11px] font-bold mb-1">
+                <label className="block text-[11px] font-bold text-[#FFD966] mb-1">
                   {isRtl ? 'تاريخ أو تفاصيل الحجز (اختياري)' : 'Preferred Date / Notes (Optional)'}
                 </label>
                 <input
@@ -446,7 +446,7 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
                   value={claimNote}
                   onChange={(e) => setClaimNote(e.target.value)}
                   placeholder={isRtl ? 'مثال: حجز عائلي يوم الجمعة' : 'e.g. Friday family booking'}
-                  className="min-h-[42px] w-full px-3 rounded-xl bg-[#FDF4F9] dark:bg-[#4F0C36] border border-[#E5B869]/50 text-xs focus:outline-none"
+                  className="min-h-[42px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white text-xs focus:outline-none"
                 />
               </div>
             )}
@@ -456,9 +456,9 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
                 type="button"
                 disabled={submittingId === selectedFeatured.id}
                 onClick={() => void handleClaimFeatured(selectedFeatured)}
-                className="min-h-[46px] w-full rounded-xl bg-[linear-gradient(135deg,#EB2885,#D41872,#8F0E54)] border border-[#F3D29B] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-md disabled:opacity-60"
+                className="min-h-[46px] w-full rounded-xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-md disabled:opacity-60"
               >
-                <CheckCircle2 className="w-4 h-4 text-[#F3D29B]" />
+                <CheckCircle2 className="w-4 h-4 text-[#FFD966]" />
                 <span>
                   {submittingId === selectedFeatured.id
                     ? isRtl ? 'جاري التأكيد...' : 'Confirming...'
@@ -472,9 +472,9 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
                   setSelectedFeatured(null);
                   onNavigateTab('baset_card');
                 }}
-                className="min-h-[46px] w-full rounded-xl bg-[linear-gradient(135deg,#EB2885,#D41872,#8F0E54)] border border-[#F3D29B] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-md"
+                className="min-h-[46px] w-full rounded-xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-md"
               >
-                <Lock className="w-4 h-4 text-[#F3D29B]" />
+                <Lock className="w-4 h-4 text-[#FFD966]" />
                 <span>{isRtl ? 'فعّل كارت المزايا أولاً' : 'Activate Membership Card First'}</span>
               </button>
             )}
@@ -485,19 +485,19 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
       {/* Modal for Pantry / Food Offers */}
       {selectedOffer && (
         <div
-          className="fixed inset-0 z-50 bg-[#1D0518]/80 backdrop-blur-md flex items-end sm:items-center justify-center p-3"
+          className="fixed inset-0 z-50 bg-[#250027]/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3"
           onClick={() => setSelectedOffer(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[406px] max-h-[88dvh] overflow-y-auto rounded-[28px] bg-[#FFFFFF] dark:bg-[#33092A] text-[#2D0720] dark:text-[#FDF6F8] border border-[#E5B869] shadow-2xl p-4 space-y-4"
+            className="w-full max-w-[406px] max-h-[88dvh] overflow-y-auto rounded-[28px] basit-royale-card text-white border-2 border-[#FFD966] shadow-2xl p-4 space-y-4"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <div className="text-[10px] font-black text-[#D41872] dark:text-[#F3D29B]">
+                <div className="text-[10px] font-black text-[#FFD966]">
                   {isRtl ? selectedOffer.partnerBrandAr : selectedOffer.partnerBrandEn}
                 </div>
-                <h3 className="text-lg font-black text-[#2D0720] dark:text-[#FFFFFF] leading-snug">
+                <h3 className="text-lg font-black text-white leading-snug">
                   {isRtl ? selectedOffer.titleAr : selectedOffer.titleEn}
                 </h3>
               </div>
@@ -505,13 +505,13 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
                 type="button"
                 onClick={() => setSelectedOffer(null)}
                 aria-label={isRtl ? 'إغلاق تفاصيل العرض' : 'Close offer modal'}
-                className="min-h-[44px] min-w-[44px] rounded-xl bg-[#FDF4F9] dark:bg-[#4F0C36] border border-[#E5B869]/50 flex items-center justify-center cursor-pointer shrink-0"
+                className="min-h-[44px] min-w-[44px] rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-[#FFD966] flex items-center justify-center cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#E5B869]/50">
+            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#F5B335]/60">
               <img
                 src={selectedOffer.primaryImage}
                 alt={isRtl ? selectedOffer.titleAr : selectedOffer.titleEn}
@@ -519,14 +519,14 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
               />
             </div>
 
-            <div className="rounded-2xl bg-[#FDF4F9] dark:bg-[#4F0C36] border border-[#E5B869]/45 p-3.5 space-y-2">
-              <div className="text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
+            <div className="rounded-2xl bg-[#38003C] border border-[#F5B335]/50 p-3.5 space-y-2">
+              <div className="text-xs font-black text-[#FFD966]">
                 {isRtl ? 'محتويات العرض المعتمدة:' : 'Included Package Details:'}
               </div>
-              <ul className="space-y-1.5 text-xs">
+              <ul className="space-y-1.5 text-xs text-white/95">
                 {(isRtl ? selectedOffer.contentsAr : selectedOffer.contentsEn).map((line) => (
                   <li key={line} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#FFD966] shrink-0 mt-0.5" />
                     <span>{line}</span>
                   </li>
                 ))}
@@ -535,7 +535,7 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
 
             {cardActivated && (
               <div>
-                <label className="block text-[11px] font-bold mb-1">
+                <label className="block text-[11px] font-bold text-[#FFD966] mb-1">
                   {isRtl ? 'ملاحظات التوصيل أو الفرع (اختياري)' : 'Delivery Note (Optional)'}
                 </label>
                 <input
@@ -543,7 +543,7 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
                   value={claimNote}
                   onChange={(e) => setClaimNote(e.target.value)}
                   placeholder={isRtl ? 'مثال: تسليم العاشر من رمضان' : 'e.g. 10th of Ramadan delivery'}
-                  className="min-h-[44px] w-full px-3 rounded-xl bg-[#FDF4F9] dark:bg-[#4F0C36] border border-[#E5B869]/50 text-xs focus:outline-none"
+                  className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white text-xs focus:outline-none"
                 />
               </div>
             )}
@@ -554,9 +554,9 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
                   type="button"
                   disabled={submittingId === selectedOffer.id}
                   onClick={() => void handleClaimFoodOffer(selectedOffer)}
-                  className="min-h-[48px] w-full rounded-xl bg-[linear-gradient(135deg,#EB2885,#D41872,#8F0E54)] border border-[#F3D29B] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-60"
+                  className="min-h-[48px] w-full rounded-xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-60"
                 >
-                  <ShoppingCart className="w-4 h-4" />
+                  <ShoppingCart className="w-4 h-4 text-[#FFD966]" />
                   <span>
                     {submittingId === selectedOffer.id
                       ? isRtl ? 'جاري تسجيل العرض...' : 'Applying Benefit...'
@@ -570,9 +570,9 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
                     setSelectedOffer(null);
                     onNavigateTab('baset_card');
                   }}
-                  className="min-h-[48px] w-full rounded-xl bg-[linear-gradient(135deg,#EB2885,#D41872,#8F0E54)] border border-[#F3D29B] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                  className="min-h-[48px] w-full rounded-xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
                 >
-                  <Lock className="w-4 h-4" />
+                  <Lock className="w-4 h-4 text-[#FFD966]" />
                   <span>{isRtl ? 'فعّل كارت باسط الآن' : 'Activate BASET Card Now'}</span>
                 </button>
               )}

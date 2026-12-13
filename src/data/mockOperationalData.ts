@@ -25,7 +25,7 @@ export const USER_ROLES: RoleProfile[] = [
     titleEn: 'Chief Operations Officer (Supreme Admin)',
     username: 'mostafa.shaaban',
     avatarText: 'MS',
-    badgeColor: 'bg-[#D41872] text-white',
+    badgeColor: 'bg-[#D000A8] text-white',
     descriptionAr: 'المسؤول الأعلى عن التطبيق - الصلاحيات الكاملة بنسبة 100% في الموافقة على تسجيل الحسابات، إنشاء وتفعيل وإيقاف المستخدمين، إدارة الصلاحيات، التحكم في فتح وإغلاق الوحدات، الحافظة الرسمية للمستندات، وإعدادات الأمان.',
     canManageUsers: true,
     canApproveContracts: true,
@@ -46,7 +46,7 @@ export const USER_ROLES: RoleProfile[] = [
     titleEn: 'Chief Financial Officer (Finance & Accounts)',
     username: 'abdelmegid.rakhawy',
     avatarText: 'AR',
-    badgeColor: 'bg-[#D41872] text-white',
+    badgeColor: 'bg-[#D000A8] text-white',
     descriptionAr: 'حساب مستقل للاطلاع على الوحدات المالية المصرح بها، مراجعة التقارير المالية، متابعة الحسابات والفواتير والمدفوعات والمخزون، دون صلاحية تغيير إعدادات الأمان أو إدارة صلاحيات المدير الأعلى.',
     canManageUsers: false,
     canApproveContracts: false,
@@ -99,7 +99,7 @@ export const USER_ROLES: RoleProfile[] = [
     titleEn: 'Guest Public Portal',
     username: 'guest',
     avatarText: 'GST',
-    badgeColor: 'bg-[#D41872] text-white',
+    badgeColor: 'bg-[#D000A8] text-white',
     descriptionAr: 'دخول حر للزائرين دون حساب - استعراض المينيوهات، عروض الوجبات، طلب عرض سعر، طلب عينة TEST، واقتراح منيو مخصص دون الوصول للبيانات الخاصة.',
     canManageUsers: false,
     canApproveContracts: false,
@@ -1399,7 +1399,7 @@ export const SERRATED_COUPONS = [
     usedCount: 420,
     maxUses: 1000,
     siteRestriction: 'عملاء الوطنية اللوجستية المتعاقدون',
-    color: 'from-[#D41872] to-[#4F0C36]'
+    color: 'from-[#FF3BCF] via-[#D000A8] to-[#4A004F]'
   },
   {
     id: 'cp-102',
@@ -1432,6 +1432,6 @@ export const SERRATED_COUPONS = [
     usedCount: 310,
     maxUses: 1500,
     siteRestriction: 'عملاء هابي ماركت — مدينة بدر',
-    color: 'from-[#D41872] to-pink-600'
+    color: 'from-[#D000A8] to-[#750068]'
   }
 ];

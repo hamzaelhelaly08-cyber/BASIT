@@ -125,7 +125,7 @@ const TEN_FAMILY_TILES: FamilyTileDef[] = [
     labelAr: 'رحلات سياحية',
     labelEn: 'Tourism Trips',
     icon: Umbrella,
-    iconBoxClass: 'bg-[linear-gradient(135deg,#EC4899,#D41872)] text-white',
+    iconBoxClass: 'bg-[linear-gradient(135deg,#FF3BCF,#D000A8)] text-white',
     matchKinds: ['resort', 'chalets', 'trips'],
   },
   {
@@ -133,7 +133,7 @@ const TEN_FAMILY_TILES: FamilyTileDef[] = [
     labelAr: 'سبا وتجميل',
     labelEn: 'Spa & Beauty',
     icon: Sparkles,
-    iconBoxClass: 'bg-[linear-gradient(135deg,#A855F7,#7B2B82)] text-white',
+    iconBoxClass: 'bg-[linear-gradient(135deg,#A855F7,#750068)] text-white',
     matchKinds: ['spa', 'salt'],
   },
   {
@@ -157,7 +157,7 @@ const TEN_FAMILY_TILES: FamilyTileDef[] = [
     labelAr: 'خدمات ومواصلات',
     labelEn: 'Services & Transit',
     icon: Car,
-    iconBoxClass: 'bg-[linear-gradient(135deg,#FACC15,#EAB308)] text-[#2D0720]',
+    iconBoxClass: 'bg-[linear-gradient(135deg,#FFD966,#F5B335)] text-[#250027]',
     matchKinds: ['rally_racing', 'trips'],
   },
 ];
@@ -165,25 +165,25 @@ const TEN_FAMILY_TILES: FamilyTileDef[] = [
 function render3DCategoryIcon(kind: EntertainmentIconKind) {
   switch (kind) {
     case 'circus':
-      return <Ticket className="w-4 h-4 text-[#D41872]" strokeWidth={2.2} />;
+      return <Ticket className="w-4 h-4 text-[#D000A8]" strokeWidth={2.2} />;
     case 'cinema':
-      return <Film className="w-4 h-4 text-[#D41872]" strokeWidth={2.2} />;
+      return <Film className="w-4 h-4 text-[#D000A8]" strokeWidth={2.2} />;
     case 'park_egypt':
-      return <Gamepad2 className="w-4 h-4 text-[#D41872]" strokeWidth={2.2} />;
+      return <Gamepad2 className="w-4 h-4 text-[#D000A8]" strokeWidth={2.2} />;
     case 'paintball':
-      return <Target className="w-4 h-4 text-[#D41872]" strokeWidth={2.2} />;
+      return <Target className="w-4 h-4 text-[#D000A8]" strokeWidth={2.2} />;
     case 'rally_racing':
-      return <Flag className="w-4 h-4 text-[#D41872]" strokeWidth={2.2} />;
+      return <Flag className="w-4 h-4 text-[#D000A8]" strokeWidth={2.2} />;
     case 'water_park':
       return <Waves className="w-4 h-4 text-[#0EA5E9]" strokeWidth={2.2} />;
     case 'nile_cruise':
       return <Ship className="w-4 h-4 text-[#D97706]" strokeWidth={2.2} />;
     case 'honeymoon':
-      return <Plane className="w-4 h-4 text-[#D41872]" strokeWidth={2.2} />;
+      return <Plane className="w-4 h-4 text-[#D000A8]" strokeWidth={2.2} />;
     case 'hajj_umrah':
       return <MoonStar className="w-4 h-4 text-[#52B714]" strokeWidth={2.2} />;
     case 'talent':
-      return <Trophy className="w-4 h-4 text-[#D41872]" strokeWidth={2.2} />;
+      return <Trophy className="w-4 h-4 text-[#D000A8]" strokeWidth={2.2} />;
     case 'resort':
       return <Palmtree className="w-4 h-4 text-[#52B714]" strokeWidth={2.2} />;
     case 'spa':
@@ -291,21 +291,21 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
       {/* PHONE 1 HERO: "شريكك باسط.. باسط ملك إيديك!" + Family + Dates 700g + 10% Badge */}
       <section
         data-no-islamic
-        className="relative overflow-hidden rounded-[26px] border-2 border-[#F3D29B] shadow-[0_14px_34px_-8px_rgba(235,40,133,0.48)] bg-[linear-gradient(160deg,#EB2885_0%,#D41872_45%,#8F0E54_100%)] text-white"
+        className="relative overflow-hidden rounded-[26px] border-2 border-[#FFD966] shadow-[0_14px_34px_-8px_rgba(255,59,207,0.48)] bg-[linear-gradient(160deg,#FF3BCF_0%,#D000A8_45%,#750068_100%)] text-white"
       >
         {/* Top Overlay Headlines */}
         <div className="relative z-10 px-3 pt-3 pb-1 flex items-start justify-between gap-2">
           <div className="text-start space-y-0.5">
-            <h1 className="text-[19px] leading-[1.15] font-black text-white drop-shadow-[0_2px_8px_rgba(79,12,54,0.65)]">
+            <h1 className="text-[19px] leading-[1.15] font-black text-white drop-shadow-[0_2px_8px_rgba(74,0,79,0.65)]">
               {isRtl ? 'شريكك باسط..' : 'Your Partner BASIT..'}
             </h1>
-            <div className="text-[18px] leading-[1.15] font-black text-[#FFE875] drop-shadow-[0_2px_8px_rgba(79,12,54,0.75)]">
+            <div className="text-[18px] leading-[1.15] font-black text-[#FFD966] drop-shadow-[0_2px_8px_rgba(74,0,79,0.75)]">
               {isRtl ? 'باسط ملك إيديك !' : 'In Your Hands!'}
             </div>
           </div>
 
           <div className="flex flex-col items-center shrink-0">
-            <div className="w-14 h-14 rounded-full bg-white border-2 border-[#F3D29B] shadow-lg overflow-hidden p-0.5">
+            <div data-no-islamic className="w-14 h-14 rounded-full bg-white border-2 border-[#FFD966] shadow-lg overflow-hidden p-0.5">
               <img
                 src={BASIT_OFFICIAL_LOGO_PNG}
                 alt="BASIT"
@@ -319,7 +319,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
         </div>
 
         {/* Center Visual: Happy Family + Dates Gift Box + Mosque Backdrop */}
-        <div className="relative mx-2 mt-1 rounded-[20px] overflow-hidden border border-[#F3D29B]/70 shadow-inner">
+        <div className="relative mx-2 mt-1 rounded-[20px] overflow-hidden border border-[#FFD966]/75 shadow-inner">
           <img
             src={familyPerksDatesHeroImg}
             alt={isRtl ? 'عائلة باسط وكارت المزايا وتمور الواحات' : 'BASIT Family Perks & Premium Dates'}
@@ -342,10 +342,10 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
           <button
             type="button"
             onClick={() => onNavigateTab('baset_food_benefits')}
-            className="absolute bottom-2 end-2 w-16 h-16 rounded-full bg-[linear-gradient(145deg,#EF4444,#B91C1C)] border-2 border-[#F3D29B] text-white shadow-xl flex flex-col items-center justify-center text-center leading-none p-1 cursor-pointer active:scale-95 transition-transform"
+            className="absolute bottom-2 end-2 w-16 h-16 rounded-full bg-[linear-gradient(145deg,#EF4444,#B91C1C)] border-2 border-[#FFD966] text-white shadow-xl flex flex-col items-center justify-center text-center leading-none p-1 cursor-pointer active:scale-95 transition-transform"
           >
             <span className="text-[8px] font-bold">{isRtl ? 'خصم' : 'OFF'}</span>
-            <span className="text-sm font-black text-[#FFE875]">10%</span>
+            <span className="text-sm font-black text-[#FFD966]">10%</span>
             <span className="text-[7px] font-bold leading-tight">
               {isRtl ? 'على جميع المنتجات' : 'All Products'}
             </span>
@@ -357,7 +357,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
           <button
             type="button"
             onClick={() => onNavigateTab('baset_card')}
-            className="px-5 py-1.5 rounded-full bg-[linear-gradient(135deg,#4F0C36,#8F0E54,#D41872)] border border-[#F3D29B] text-white text-xs font-black shadow-[0_6px_16px_rgba(29,5,24,0.45)] cursor-pointer hover:brightness-110 transition-all"
+            className="px-5 py-1.5 rounded-full bg-[linear-gradient(135deg,#4A004F,#9B0087,#D000A8)] border border-[#FFD966] text-white text-xs font-black shadow-[0_6px_16px_rgba(37,0,39,0.55)] cursor-pointer hover:brightness-110 transition-all"
           >
             {isRtl ? 'مع كل طلب .. كارت المزايا' : 'With Every Order .. Benefits Card'}
           </button>
@@ -366,13 +366,13 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
 
       {/* PHONE 1 SECTION TITLE PILL: "مميزات .. لك ولأسرتك" */}
       <div className="flex justify-center pt-0.5">
-        <div className="px-6 py-1.5 rounded-full bg-[linear-gradient(135deg,#EB2885,#D41872,#8F0E54)] border border-[#F3D29B] text-white text-xs font-black shadow-[0_6px_18px_-4px_rgba(235,40,133,0.52)]">
+        <div className="px-6 py-1.5 rounded-full bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966] text-white text-xs font-black shadow-[0_6px_18px_-4px_rgba(255,59,207,0.52)]">
           {isRtl ? 'مميزات .. لك ولأسرتك' : 'Benefits .. For You & Your Family'}
         </div>
       </div>
 
       {/* PHONE 1 GRID: 2 Rows x 5 Columns = 10 Interactive Benefit Icons */}
-      <section className="rounded-[24px] bg-white/95 dark:bg-[#33092A] border border-[#E5B869]/75 p-2.5 shadow-sm">
+      <section className="rounded-[24px] basit-royale-card p-2.5 shadow-sm">
         <div className="grid grid-cols-5 gap-1.5">
           {TEN_FAMILY_TILES.map((tile) => {
             const Icon = tile.icon;
@@ -384,8 +384,8 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
                 onClick={() => handleTileClick(tile)}
                 className={`min-h-[82px] px-1 py-2 rounded-2xl flex flex-col items-center justify-start gap-1.5 text-center transition-all cursor-pointer active:scale-95 ${
                   isSelected
-                    ? 'bg-[#F8D7EA] dark:bg-[#4F0C36] border-2 border-[#D41872] shadow-md'
-                    : 'bg-[#FDF4F9] dark:bg-[#1D0518]/85 border border-[#E9C6D9] dark:border-[#E5B869]/40 hover:border-[#D41872]'
+                    ? 'bg-[#D000A8]/55 border-2 border-[#FFD966] shadow-md'
+                    : 'bg-[#38003C] border border-[#F5B335]/45 hover:border-[#FFD966]'
                 }`}
               >
                 <div
@@ -393,7 +393,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
                 >
                   <Icon className="w-5 h-5" strokeWidth={2.2} />
                 </div>
-                <span className="text-[9px] font-black text-[#2D0720] dark:text-[#FDF6F8] leading-[1.18] line-clamp-2">
+                <span className="text-[9px] font-black text-white leading-[1.18] line-clamp-2">
                   {isRtl ? tile.labelAr : tile.labelEn}
                 </span>
               </button>
@@ -406,14 +406,14 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
       <button
         type="button"
         onClick={() => onNavigateTab('baset_card')}
-        className="w-full text-start relative overflow-hidden rounded-[22px] bg-[linear-gradient(135deg,#4F0C36_0%,#8F0E54_48%,#D41872_100%)] border-2 border-[#F3D29B] px-3.5 py-3 text-white shadow-[0_12px_28px_-6px_rgba(212,24,114,0.45)] flex items-center justify-between gap-2.5 cursor-pointer active:scale-[0.99] transition-transform"
+        className="w-full text-start relative overflow-hidden rounded-[22px] basit-islamic-royal-surface border-2 border-[#FFD966] px-3.5 py-3 text-white shadow-[0_12px_28px_-6px_rgba(255,59,207,0.45)] flex items-center justify-between gap-2.5 cursor-pointer active:scale-[0.99] transition-transform"
       >
-        <div className="w-12 h-12 rounded-2xl bg-[linear-gradient(135deg,#F3D29B,#C98E42)] border border-white/70 flex items-center justify-center shrink-0 shadow-lg">
-          <Crown className="w-7 h-7 text-[#4F0C36]" strokeWidth={2.2} />
+        <div className="w-12 h-12 rounded-2xl bg-[linear-gradient(135deg,#FFD966,#F5B335,#C88C16)] border border-white/70 flex items-center justify-center shrink-0 shadow-lg">
+          <Crown className="w-7 h-7 text-[#4A004F]" strokeWidth={2.2} />
         </div>
 
         <div className="min-w-0 flex-1 space-y-0.5">
-          <div className="text-xs font-black text-[#F3D29B] leading-tight">
+          <div className="text-xs font-black text-[#FFD966] leading-tight">
             {isRtl
               ? 'باسط ملك إيديك .. و 7 مميزات في أسرتك'
               : 'BASIT In Your Hands .. 7 Family Perks'}
@@ -427,7 +427,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
 
         <div className="shrink-0 text-end">
           <div className="text-sm font-black text-white">باسط</div>
-          <div className="text-[8.5px] font-bold text-[#F3D29B]">
+          <div className="text-[8.5px] font-bold text-[#FFD966]">
             {isRtl ? 'تطبيقك في التميز' : 'Excellence App'}
           </div>
         </div>
@@ -436,7 +436,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
       {/* INTERACTIVE FILTERED PARTNER OFFERS (Opens on Tile Click or Browsing) */}
       <section ref={partnersShelfRef} className="space-y-2.5 pt-1">
         <div className="flex items-center justify-between px-1">
-          <h2 className="text-xs font-black text-[#4F0C36] dark:text-[#F3D29B]">
+          <h2 className="text-xs font-black text-[#FFD966]">
             {selectedTileId === 'all'
               ? isRtl
                 ? 'الشركاء والوجهات المتاحة بالحجز الفوري'
@@ -449,7 +449,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
             <button
               type="button"
               onClick={() => setSelectedTileId('all')}
-              className="text-[11px] font-black text-[#D41872] dark:text-[#F3D29B] underline cursor-pointer"
+              className="text-[11px] font-black text-[#FFD966] underline cursor-pointer"
             >
               {isRtl ? 'عرض الكل' : 'Show All'}
             </button>
@@ -462,10 +462,10 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
               key={cat.id}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className="group rounded-[20px] bg-white dark:bg-[#33092A] border border-[#E5B869]/70 shadow-xs overflow-hidden text-start cursor-pointer hover:border-[#D41872] transition-all flex flex-col justify-between"
+              className="group rounded-[20px] basit-royale-card shadow-xs overflow-hidden text-start cursor-pointer hover:border-[#FFD966] transition-all flex flex-col justify-between"
             >
               <div>
-                <div className="relative aspect-[16/10] w-full bg-[#FDF4F9] dark:bg-[#1D0518] overflow-hidden">
+                <div className="relative aspect-[16/10] w-full bg-[#38003C] overflow-hidden">
                   <img
                     src={cat.imageUrl}
                     alt={isRtl ? cat.titleAr : cat.titleEn}
@@ -475,21 +475,21 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
                       cat.imageFit === 'contain' ? 'object-contain p-1' : 'object-cover'
                     } group-hover:scale-105 transition-transform duration-300`}
                   />
-                  <div className="absolute bottom-1.5 start-1.5 w-6 h-6 rounded-lg bg-white border border-[#E5B869]/60 shadow-xs flex items-center justify-center">
+                  <div className="absolute bottom-1.5 start-1.5 w-6 h-6 rounded-lg bg-white border border-[#F5B335]/70 shadow-xs flex items-center justify-center">
                     {render3DCategoryIcon(cat.iconKind)}
                   </div>
                 </div>
                 <div className="p-2.5 space-y-0.5">
-                  <h3 className="text-[11.5px] font-black text-[#2D0720] dark:text-white leading-snug line-clamp-1">
+                  <h3 className="text-[11.5px] font-black text-white leading-snug line-clamp-1">
                     {isRtl ? cat.titleAr : cat.titleEn}
                   </h3>
-                  <p className="text-[10px] font-bold text-[#D41872] dark:text-[#F3D29B] line-clamp-1">
+                  <p className="text-[10px] font-bold text-[#FFD966] line-clamp-1">
                     {isRtl ? cat.discountBadgeAr : cat.discountBadgeEn}
                   </p>
                 </div>
               </div>
               <div className="px-2.5 pb-2.5">
-                <span className="block w-full text-center py-1 rounded-full bg-[linear-gradient(135deg,#EB2885,#D41872)] text-white text-[10px] font-black">
+                <span className="block w-full text-center py-1 rounded-full bg-[linear-gradient(135deg,#FF3BCF,#D000A8)] border border-[#FFD966]/70 text-white text-[10px] font-black">
                   {isRtl ? 'احجز الآن' : 'Book Now'}
                 </span>
               </div>
@@ -501,23 +501,23 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
       {/* Category Detail & Reservation Modal */}
       {selectedCategory && (
         <div
-          className="fixed inset-0 z-50 bg-[#1D0518]/80 backdrop-blur-md flex items-end sm:items-center justify-center p-3"
+          className="fixed inset-0 z-50 bg-[#250027]/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3"
           onClick={() => setSelectedCategory(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[406px] max-h-[88dvh] overflow-y-auto rounded-[24px] bg-white dark:bg-[#33092A] text-[#2D0720] dark:text-[#FDF6F8] border border-[#E5B869] shadow-2xl p-4 space-y-3.5"
+            className="w-full max-w-[406px] max-h-[88dvh] overflow-y-auto rounded-[24px] basit-royale-card text-white border-2 border-[#FFD966] shadow-2xl p-4 space-y-3.5"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-[#FDF4F9] border border-[#E5B869]/60 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-white border border-[#F5B335]/70 flex items-center justify-center shrink-0">
                   {render3DCategoryIcon(selectedCategory.iconKind)}
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-base font-black text-[#2D0720] dark:text-white leading-snug">
+                  <h3 className="text-base font-black text-white leading-snug">
                     {isRtl ? selectedCategory.titleAr : selectedCategory.titleEn}
                   </h3>
-                  <p className="text-[11px] font-bold text-[#D41872] dark:text-[#F3D29B] leading-snug">
+                  <p className="text-[11px] font-bold text-[#FFD966] leading-snug">
                     {isRtl ? selectedCategory.partnerAr : selectedCategory.partnerEn}
                   </p>
                 </div>
@@ -526,13 +526,13 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
                 type="button"
                 onClick={() => setSelectedCategory(null)}
                 aria-label={isRtl ? 'إغلاق' : 'Close'}
-                className="min-h-[40px] min-w-[40px] rounded-xl bg-[#FDF4F9] dark:bg-[#4F0C36] border border-[#E5B869]/50 flex items-center justify-center cursor-pointer shrink-0"
+                className="min-h-[40px] min-w-[40px] rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-[#FFD966] flex items-center justify-center cursor-pointer shrink-0"
               >
-                <X className="w-5 h-5 text-[#2D0720] dark:text-white" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="relative rounded-2xl overflow-hidden border border-[#E5B869]/50 bg-[#FDF4F9] dark:bg-[#1D0518] aspect-[16/10] w-full">
+            <div className="relative rounded-2xl overflow-hidden border border-[#F5B335]/60 bg-[#38003C] aspect-[16/10] w-full">
               <img
                 src={selectedCategory.imageUrl}
                 alt={isRtl ? selectedCategory.titleAr : selectedCategory.titleEn}
@@ -543,28 +543,28 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
               />
             </div>
 
-            <div className="flex items-center gap-1.5 text-xs font-bold text-[#D41872] dark:text-[#F3D29B]">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#FFD966]">
               <MapPin className="w-4 h-4 shrink-0" />
               <span>{isRtl ? selectedCategory.locationAr : selectedCategory.locationEn}</span>
             </div>
 
-            <p className="text-xs text-[#74365C] dark:text-[#FDF6F8]/90 leading-relaxed">
+            <p className="text-xs text-white/90 leading-relaxed">
               {isRtl ? selectedCategory.summaryAr : selectedCategory.summaryEn}
             </p>
 
-            <div className="rounded-2xl bg-[#FDF4F9] dark:bg-[#4F0C36] border border-[#E5B869]/45 p-3 space-y-1">
-              <div className="flex items-center gap-1.5 text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
+            <div className="rounded-2xl bg-[#38003C] border border-[#F5B335]/50 p-3 space-y-1">
+              <div className="flex items-center gap-1.5 text-xs font-black text-[#FFD966]">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{isRtl ? 'شروط الاستفادة:' : 'Terms:'}</span>
               </div>
-              <p className="text-[11px] text-[#74365C] dark:text-[#FDF6F8]/85 leading-relaxed">
+              <p className="text-[11px] text-white/85 leading-relaxed">
                 {isRtl ? selectedCategory.termsAr : selectedCategory.termsEn}
               </p>
             </div>
 
             {cardActivated && (
               <div>
-                <label className="block text-[11px] font-bold mb-1">
+                <label className="block text-[11px] font-bold text-[#FFD966] mb-1">
                   {isRtl ? 'عدد الأفراد / التاريخ المقترح' : 'Guests & Date (Optional)'}
                 </label>
                 <input
@@ -572,7 +572,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
                   value={bookingNotes}
                   onChange={(e) => setBookingNotes(e.target.value)}
                   placeholder={isRtl ? 'مثال: 4 أفراد — الجمعة' : 'e.g. 4 guests — Friday'}
-                  className="min-h-[42px] w-full px-3 rounded-xl bg-[#FDF4F9] dark:bg-[#4F0C36] border border-[#E5B869]/50 text-xs focus:outline-none"
+                  className="min-h-[42px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white text-xs focus:outline-none"
                 />
               </div>
             )}
@@ -582,9 +582,9 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
                 type="button"
                 disabled={submitting}
                 onClick={() => void handleReserveCategory(selectedCategory)}
-                className="min-h-[46px] w-full rounded-xl bg-[linear-gradient(135deg,#EB2885,#D41872,#8F0E54)] border border-[#F3D29B] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-md disabled:opacity-60"
+                className="min-h-[46px] w-full rounded-xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-md disabled:opacity-60"
               >
-                <ShieldCheck className="w-4 h-4" />
+                <ShieldCheck className="w-4 h-4 text-[#FFD966]" />
                 <span>
                   {submitting
                     ? isRtl ? 'جاري التسجيل...' : 'Submitting...'
@@ -598,9 +598,9 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
                   setSelectedCategory(null);
                   onNavigateTab('baset_card');
                 }}
-                className="min-h-[46px] w-full rounded-xl bg-[linear-gradient(135deg,#EB2885,#D41872,#8F0E54)] border border-[#F3D29B] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-md"
+                className="min-h-[46px] w-full rounded-xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-md"
               >
-                <Lock className="w-4 h-4" />
+                <Lock className="w-4 h-4 text-[#FFD966]" />
                 <span>{isRtl ? 'فعّل كارت باسط أولاً' : 'Activate Card First'}</span>
               </button>
             )}

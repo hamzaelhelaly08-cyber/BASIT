@@ -237,22 +237,22 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
         <button
           type="button"
           onClick={onBackHome}
-          className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full basit-glass-pill text-xs font-extrabold text-[#1F1F24] dark:text-white cursor-pointer"
+          className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full basit-glass-pill border border-[#F5B335]/65 text-xs font-extrabold text-white cursor-pointer"
         >
-          <BackIcon className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B]" />
+          <BackIcon className="w-4 h-4 text-[#FFD966]" />
           <span>{isRtl ? 'العودة للرئيسية' : 'Back Home'}</span>
         </button>
 
         {myTenant ? (
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F9F9FB] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/35 text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#38003C] border border-[#F5B335]/65 text-xs font-black text-[#FFD966]">
             <Building2 className="w-4 h-4" />
             <span>
               {isRtl ? `حساب جهة مرتبط: ${myTenant.name}` : `Entity Linked: ${myTenant.name}`}
             </span>
           </div>
         ) : (
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full basit-glass-pill text-xs font-bold text-[#64748B] dark:text-[#94A3B8]">
-            <ShieldCheck className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B]" />
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full basit-glass-pill border border-[#F5B335]/55 text-xs font-bold text-white/80">
+            <ShieldCheck className="w-4 h-4 text-[#FFD966]" />
             <span>
               {isRtl
                 ? 'المزايا المخصصة للجهات المتعاقدة تظهر بعد ربط الحساب بالمنشأة'
@@ -263,9 +263,9 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
       </div>
 
       {/* Hero Header */}
-      <section className="rounded-3xl overflow-hidden bg-gradient-to-br from-[#D41872] via-[#8F0E54] to-[#1F1F24] text-white shadow-lg grid grid-cols-1 lg:grid-cols-12">
+      <section className="rounded-3xl overflow-hidden basit-islamic-royal-surface bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966]/75 text-white shadow-lg grid grid-cols-1 lg:grid-cols-12">
         <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-4">
-          <div className="inline-flex items-center gap-2 text-xs font-black text-[#BAE6FD]">
+          <div className="inline-flex items-center gap-2 text-xs font-black text-[#FFD966]">
             <Sparkles className="w-4 h-4" />
             <span>
               {isRtl
@@ -273,31 +273,31 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
                 : 'Corporate & Employee Entertainment Benefits'}
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black leading-tight">
+          <h1 className="text-2xl sm:text-3xl font-black leading-tight text-white">
             {isRtl
               ? 'مزايا ترفيهية وسياحية معتمدة للعاملين والأفراد والشركات'
               : 'Verified Leisure, Parks, Clubs & Resorts Benefits'}
           </h1>
-          <p className="text-xs sm:text-sm text-[#F9F9FB] leading-relaxed max-w-2xl">
+          <p className="text-xs sm:text-sm text-white/90 leading-relaxed max-w-2xl">
             {isRtl
               ? 'أكوا بارك للأطفال، سباق الرالي بالعبور، سيرك العين أمام مول العين، سينما دايموند العاشر من رمضان، سينما مدينتي، وبيت الملح والسبا — تُفعّل المزايا التعاقدية بشروط وصلاحية واضحة من الإدارة المركزية.'
               : 'Access partner-approved perks across Aqua Park, Obour Rally, Al Ain Circus, Cinemas, Kids Area, Clubs & Salt House Spa with verified validity dates.'}
           </p>
         </div>
 
-        <div className="lg:col-span-5 relative min-h-[210px]">
+        <div className="lg:col-span-5 relative min-h-[210px] bg-[#38003C]">
           <img
             src={entertainmentClubImg}
             alt={isRtl ? 'مزايا الترفيه والنوادي والفنادق عبر باسط' : 'BASIT Entertainment & Resort Benefits'}
             className="w-full h-full object-cover"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#8F0E54]/60 via-transparent to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#38003C]/65 via-transparent to-transparent" />
         </div>
       </section>
 
       {/* Market Note for inactive countries */}
       {countryCode !== 'EG' && (
-        <div className="p-3.5 rounded-2xl bg-[#F9F9FB] dark:bg-[#1E293B] border border-[#C7D2FE] dark:border-[#334155] text-xs font-black text-[#8F0E54] dark:text-[#F3D29B]">
+        <div className="p-3.5 rounded-2xl bg-[#38003C] border border-[#F5B335]/60 text-xs font-black text-[#FFD966]">
           {isRtl
             ? `السوق المختار (${countryCode}) في انتظار الافتتاح الرسمي؛ التشغيل الفعلي حالياً في مصر (EG) فقط.`
             : `Selected market (${countryCode}) is awaiting official opening; live operations are currently active in Egypt (EG) only.`}
@@ -317,7 +317,7 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
                 className={`min-h-[44px] shrink-0 px-4 py-2 rounded-full text-xs font-black transition-colors cursor-pointer ${
                   active
                     ? 'basit-glass-btn-primary text-white'
-                    : 'basit-glass-pill text-[#1F1F24] dark:text-white hover:border-[#D41872]'
+                    : 'basit-glass-pill border border-[#F5B335]/55 text-white/90 hover:border-[#FFD966]'
                 }`}
               >
                 {isRtl ? cat.ar : cat.en}
@@ -331,7 +331,7 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
             value={selectedLocation}
             onChange={(e) => setSelectedLocation(e.target.value)}
             aria-label={isRtl ? 'تصفية حسب المدينة' : 'Filter by location'}
-            className="min-h-[44px] px-3.5 py-2 rounded-2xl bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#E5B869]/35 text-xs font-bold text-[#1F1F24] dark:text-white"
+            className="min-h-[44px] px-3.5 py-2 rounded-2xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white focus:border-[#FFD966] focus:outline-none"
           >
             {CITY_FILTERS.map((c) => (
               <option key={c.id} value={c.id}>
@@ -344,7 +344,7 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
             value={scopeFilter}
             onChange={(e) => setScopeFilter(e.target.value as ScopeFilterValue)}
             aria-label={isRtl ? 'تصفية حسب الفئة المستفيدة' : 'Filter by tier'}
-            className="min-h-[44px] px-3.5 py-2 rounded-2xl bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#E5B869]/35 text-xs font-bold text-[#1F1F24] dark:text-white"
+            className="min-h-[44px] px-3.5 py-2 rounded-2xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white focus:border-[#FFD966] focus:outline-none"
           >
             <option value="all">{isRtl ? 'كل الفئات والنطاقات' : 'All Scopes'}</option>
             <option value="public">{isRtl ? 'متاح للجميع' : 'Public'}</option>
@@ -357,11 +357,11 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
             onClick={() => setWishlistOnly((p) => !p)}
             className={`min-h-[44px] px-4 py-2 rounded-2xl text-xs font-black flex items-center gap-1.5 cursor-pointer border transition-colors ${
               wishlistOnly
-                ? 'bg-[#D41872] text-white border-[#D41872]'
-                : 'bg-white dark:bg-[#111827] border-[#E2E8F0] dark:border-[#E5B869]/35 text-[#1F1F24] dark:text-white'
+                ? 'bg-[#D000A8] text-white border-[#FFD966]'
+                : 'bg-[#38003C] border-[#F5B335]/55 text-white hover:border-[#FFD966]'
             }`}
           >
-            <Heart className={`w-4 h-4 ${wishlistOnly ? 'fill-[#7B2B82] text-[#7B2B82]' : 'text-rose-500'}`} />
+            <Heart className={`w-4 h-4 ${wishlistOnly ? 'fill-[#FFD966] text-[#FFD966]' : 'text-[#FF3BCF]'}`} />
             <span>
               {isRtl ? `المفضلة (${wishlistIds.length})` : `Wishlist (${wishlistIds.length})`}
             </span>
@@ -371,14 +371,14 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
 
       {/* Benefits Grid */}
       {visibleBenefits.length === 0 ? (
-        <div className="p-8 rounded-3xl basit-liquid-glass text-center space-y-2.5">
-          <Ticket className="w-7 h-7 text-[#D41872] dark:text-[#F3D29B] mx-auto" />
-          <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
+        <div className="p-8 rounded-3xl basit-royale-card border border-[#F5B335]/70 text-white text-center space-y-2.5">
+          <Ticket className="w-7 h-7 text-[#FFD966] mx-auto" />
+          <h3 className="text-base font-black text-white">
             {isRtl
               ? 'لا توجد مزايا ترفيهية معتمدة تطابق الفلاتر المختارة حالياً'
               : 'No active approved entertainment benefits match your filters'}
           </h3>
-          <p className="text-xs text-[#64748B] dark:text-[#94A3B8] max-w-xl mx-auto">
+          <p className="text-xs text-white/80 max-w-xl mx-auto">
             {isRtl
               ? 'لا تعرض المنصة أي خصومات أو شركاء ترفيه غير معتمدين. فور اعتماد اتفاق الشريك ونشره من الإدارة المركزية سيظهر هنا بصلاحيته وشروطه.'
               : 'Unverified partner discounts are never fabricated. Once Central Admin approves a partner benefit, it appears here automatically.'}
@@ -392,27 +392,27 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
             return (
               <div
                 key={b.benefitId}
-                className="rounded-3xl basit-glass-tile overflow-hidden flex flex-col justify-between"
+                className="rounded-3xl basit-glass-tile border border-[#F5B335]/60 text-white overflow-hidden flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative h-36 bg-[#F8FAFC] dark:bg-[#1E293B]">
+                  <div className="relative h-36 bg-[#38003C]">
                     <img
                       src={b.imageUrl || entertainmentClubImg}
                       alt={b.venueName}
                       className="w-full h-full object-cover"
                     />
-                    <span className="absolute top-2.5 start-2.5 px-2.5 py-0.5 rounded-lg bg-[#4F0C36]/90 border border-[#E5B869]/60 text-[#F3D29B] text-[10px] font-black">
+                    <span className="absolute top-2.5 start-2.5 px-2.5 py-0.5 rounded-lg bg-[#38003C]/90 border border-[#FFD966]/70 text-[#FFD966] text-[10px] font-black">
                       {getCategoryLabel(b.category)}
                     </span>
                     <button
                       type="button"
                       onClick={() => toggleWishlist(b.benefitId)}
                       aria-label={isRtl ? 'حفظ في المفضلة' : 'Toggle wishlist'}
-                      className="absolute top-2 end-2 w-9 h-9 rounded-full bg-white/90 dark:bg-[#111827]/90 flex items-center justify-center shadow-sm cursor-pointer"
+                      className="absolute top-2 end-2 w-9 h-9 rounded-full bg-[#38003C]/90 border border-[#F5B335]/70 flex items-center justify-center shadow-sm cursor-pointer"
                     >
                       <Heart
                         className={`w-4 h-4 ${
-                          isFav ? 'fill-rose-500 text-rose-500' : 'text-[#1F1F24] dark:text-white'
+                          isFav ? 'fill-[#FF3BCF] text-[#FF3BCF]' : 'text-white'
                         }`}
                       />
                     </button>
@@ -420,10 +420,10 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
 
                   <div className="p-4 space-y-2">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
+                      <h3 className="text-base font-black text-white">
                         {b.venueName}
                       </h3>
-                      <span className="shrink-0 px-2.5 py-0.5 rounded-full bg-[#F9F9FB] dark:bg-[#1E293B] text-[#D41872] dark:text-[#F3D29B] text-[10px] font-black">
+                      <span className="shrink-0 px-2.5 py-0.5 rounded-full bg-[#38003C] border border-[#F5B335]/55 text-[#FFD966] text-[10px] font-black">
                         {b.eligibilityScope === 'public'
                           ? isRtl ? 'عام' : 'Public'
                           : b.eligibilityScope === 'employee_tier'
@@ -432,23 +432,23 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
                       </span>
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/25 text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
+                    <div className="p-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/50 text-xs font-black text-[#FFD966]">
                       {b.approvedBenefitText}
                     </div>
-                    <p className="text-xs text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
+                    <p className="text-xs text-white/80 leading-relaxed">
                       {b.description}
                     </p>
                     {b.terms && (
-                      <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
-                        <span className="font-black text-[#1F1F24] dark:text-white">
+                      <p className="text-[11px] text-white/75">
+                        <span className="font-black text-[#FFD966]">
                           {isRtl ? 'الشروط: ' : 'Terms: '}
                         </span>
                         {b.terms}
                       </p>
                     )}
                     {(b.validFrom || b.validTo) && (
-                      <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#1F1F24] dark:text-white">
-                        <Calendar className="w-3.5 h-3.5 text-[#D41872] dark:text-[#F3D29B]" />
+                      <div className="flex items-center gap-1.5 text-[11px] font-bold text-white">
+                        <Calendar className="w-3.5 h-3.5 text-[#FFD966]" />
                         <span dir="ltr" className="tabular-nums">
                           {b.validFrom || '—'} → {b.validTo || '—'}
                         </span>
@@ -457,7 +457,7 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
 
                     {/* Interactive 1–5 Star Rating */}
                     <div className="flex items-center justify-between pt-1">
-                      <span className="text-[10px] font-bold text-[#64748B] dark:text-[#94A3B8]">
+                      <span className="text-[10px] font-bold text-white/75">
                         {isRtl ? 'تقييم الزوار:' : 'Your Rating:'}
                       </span>
                       <div className="flex items-center gap-0.5">
@@ -472,8 +472,8 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
                             <Star
                               className={`w-4 h-4 ${
                                 curRating >= star
-                                  ? 'fill-[#7B2B82] text-[#7B2B82]'
-                                  : 'text-[#E2E8F0] dark:text-slate-600'
+                                  ? 'fill-[#FFD966] text-[#FFD966]'
+                                  : 'text-white/30'
                               }`}
                             />
                           </button>
@@ -495,7 +495,7 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
                     }}
                     className="w-full min-h-[44px] py-2.5 rounded-full basit-glass-btn-primary text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <Ticket className="w-4 h-4 text-[#7B2B82]" />
+                    <Ticket className="w-4 h-4 text-[#FFD966]" />
                     <span>{isRtl ? 'تقديم طلب استفادة / حجز' : 'Request Benefit Booking'}</span>
                   </button>
                 </div>
@@ -506,14 +506,14 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
       )}
 
       {/* Separated Partner Destinations Directory */}
-      <section className="p-5 sm:p-6 rounded-3xl basit-liquid-glass space-y-4">
+      <section className="p-5 sm:p-6 rounded-3xl basit-royale-card border border-[#F5B335]/70 text-white space-y-4">
         <div>
-          <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
+          <h3 className="text-base font-black text-white">
             {isRtl
               ? 'دليل الوجهات الترفيهية والشركاء قيد الربط التعاقدي'
               : 'Separated Partner Leisure Destinations Directory'}
           </h3>
-          <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+          <p className="text-xs text-white/80 mt-0.5">
             {isRtl
               ? 'أكوا بارك للأطفال، سباق الرالي بالعبور، سيرك العين أمام مول العين، سينما دايموند العاشر من رمضان، سينما في مدينتي، منطقة الأطفال، وبيت الملح والسبا.'
               : 'Distinct imagery and profiles for each leisure partner without mixing venues.'}
@@ -527,10 +527,10 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
             return (
               <div
                 key={venue.id}
-                className="rounded-2xl overflow-hidden basit-glass-tile flex flex-col justify-between"
+                className="rounded-2xl overflow-hidden basit-glass-tile border border-[#F5B335]/60 text-white flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#4F0C36]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#38003C]">
                     <img
                       src={venue.imageUrl}
                       alt={isRtl ? venue.nameAr : venue.nameEn}
@@ -540,11 +540,11 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
                       type="button"
                       onClick={() => toggleWishlist(venue.id)}
                       aria-label={isRtl ? 'حفظ الوجهة في المفضلة' : 'Save venue to wishlist'}
-                      className="absolute top-2.5 end-2.5 w-10 h-10 rounded-full bg-white/90 dark:bg-[#111827]/90 flex items-center justify-center shadow-sm cursor-pointer"
+                      className="absolute top-2.5 end-2.5 w-10 h-10 rounded-full bg-[#38003C]/90 border border-[#F5B335]/70 flex items-center justify-center shadow-sm cursor-pointer"
                     >
                       <Heart
                         className={`w-4 h-4 ${
-                          isFav ? 'fill-rose-500 text-rose-500' : 'text-[#1F1F24] dark:text-white'
+                          isFav ? 'fill-[#FF3BCF] text-[#FF3BCF]' : 'text-white'
                         }`}
                       />
                     </button>
@@ -553,23 +553,23 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
                     <div className="flex items-start gap-3">
                       <Service3DIcon iconKey={venue.iconKey} size="sm" />
                       <div>
-                        <div className="text-[10px] font-black text-[#D41872] dark:text-[#F3D29B]">
+                        <div className="text-[10px] font-black text-[#FFD966]">
                           {isRtl ? venue.categoryAr : venue.categoryEn}
                         </div>
-                        <h4 className="text-xs sm:text-sm font-black text-[#1F1F24] dark:text-white leading-snug">
+                        <h4 className="text-xs sm:text-sm font-black text-white leading-snug">
                           {isRtl ? venue.nameAr : venue.nameEn}
                         </h4>
                       </div>
                     </div>
-                    <div className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#D41872] dark:text-[#F3D29B] shrink-0" />
+                    <div className="text-[11px] font-semibold text-white/80 flex items-center gap-1">
+                      <MapPin className="w-3.5 h-3.5 text-[#FFD966] shrink-0" />
                       <span className="truncate">{isRtl ? venue.locationAr : venue.locationEn}</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="px-4 pb-3 pt-1 flex items-center justify-between border-t border-[#E2E8F0] dark:border-[#E5B869]/20">
-                  <span className="text-[10px] font-bold text-[#64748B] dark:text-[#94A3B8]">
+                <div className="px-4 pb-3 pt-1 flex items-center justify-between border-t border-[#F5B335]/30">
+                  <span className="text-[10px] font-bold text-white/75">
                     {isRtl ? 'تقييم الوجهة' : 'Rate Venue'}
                   </span>
                   <div className="flex items-center gap-0.5">
@@ -584,8 +584,8 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
                         <Star
                           className={`w-3.5 h-3.5 ${
                             curRating >= star
-                              ? 'fill-[#7B2B82] text-[#7B2B82]'
-                              : 'text-[#E2E8F0] dark:text-slate-600'
+                              ? 'fill-[#FFD966] text-[#FFD966]'
+                              : 'text-white/30'
                           }`}
                         />
                       </button>
@@ -599,10 +599,10 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
       </section>
 
       {/* User Bookings & Activity History */}
-      <section className="p-5 rounded-3xl basit-liquid-glass space-y-3">
+      <section className="p-5 rounded-3xl basit-royale-card border border-[#F5B335]/70 text-white space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-base font-black text-[#1F1F24] dark:text-white flex items-center gap-2">
-            <Users className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B]" />
+          <h3 className="text-base font-black text-white flex items-center gap-2">
+            <Users className="w-4 h-4 text-[#FFD966]" />
             <span>{isRtl ? 'طلبات الحجز وسجل النشاط' : 'Bookings & Activity History'}</span>
           </h3>
 
@@ -612,8 +612,8 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
               onClick={() => setBookingTab('active')}
               className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-black cursor-pointer ${
                 bookingTab === 'active'
-                  ? 'bg-[#D41872] text-white'
-                  : 'bg-[#F8FAFC] dark:bg-[#1E293B] text-[#64748B] dark:text-white'
+                  ? 'bg-[#D000A8] border border-[#FFD966] text-white'
+                  : 'bg-[#38003C] border border-[#F5B335]/50 text-white/85'
               }`}
             >
               {isRtl ? 'الطلبات النشطة' : 'Active'}
@@ -623,8 +623,8 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
               onClick={() => setBookingTab('history')}
               className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-black flex items-center gap-1 cursor-pointer ${
                 bookingTab === 'history'
-                  ? 'bg-[#D41872] text-white'
-                  : 'bg-[#F8FAFC] dark:bg-[#1E293B] text-[#64748B] dark:text-white'
+                  ? 'bg-[#D000A8] border border-[#FFD966] text-white'
+                  : 'bg-[#38003C] border border-[#F5B335]/50 text-white/85'
               }`}
             >
               <History className="w-3.5 h-3.5" />
@@ -635,7 +635,7 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
 
         {!user && (
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+            <span className="text-xs text-white/75">
               {isRtl ? 'سجّل الدخول لعرض ومتابعة طلباتك الترفيهية.' : 'Sign in to track your benefit requests.'}
             </span>
             <button
@@ -643,14 +643,14 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
               onClick={onRequireSignIn}
               className="min-h-[44px] px-4 py-2 rounded-full basit-glass-btn-primary text-xs font-black flex items-center gap-1.5 cursor-pointer"
             >
-              <Lock className="w-3.5 h-3.5 text-[#7B2B82]" />
+              <Lock className="w-3.5 h-3.5 text-[#FFD966]" />
               <span>{isRtl ? 'دخول لمتابعة حجوزاتك' : 'Sign in to view bookings'}</span>
             </button>
           </div>
         )}
 
         {user && filteredBookings.length === 0 ? (
-          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+          <p className="text-xs text-white/75">
             {isRtl ? 'لا توجد طلبات استفادة ترفيهية مسجلة في هذا العرض.' : 'No benefit bookings found.'}
           </p>
         ) : (
@@ -658,11 +658,11 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
             {filteredBookings.map((bk) => (
               <div
                 key={bk.bookingId}
-                className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30 flex flex-wrap items-center justify-between gap-2 text-xs"
+                className="p-3.5 rounded-2xl bg-[#38003C] border border-[#F5B335]/50 flex flex-wrap items-center justify-between gap-2 text-xs"
               >
                 <div>
-                  <div className="font-black text-[#1F1F24] dark:text-white">{bk.venueName}</div>
-                  <div dir="ltr" className="text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular-nums">
+                  <div className="font-black text-white">{bk.venueName}</div>
+                  <div dir="ltr" className="text-[11px] text-white/75 tabular-nums">
                     {bk.bookingId} · {bk.requestedDate} · {bk.peopleCount}{' '}
                     {isRtl ? 'أفراد' : 'guests'}
                   </div>
@@ -670,10 +670,10 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
                 <span
                   className={`px-3 py-1 rounded-full font-black flex items-center gap-1 ${
                     bk.status === 'approved'
-                      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                      ? 'bg-emerald-950/70 border border-emerald-400/50 text-emerald-300'
                       : bk.status === 'rejected'
-                        ? 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300'
-                        : 'bg-[#7B2B82]/25 text-[#1F1F24] dark:text-[#F3D29B]'
+                        ? 'bg-rose-950/70 border border-rose-400/50 text-rose-300'
+                        : 'bg-[#250027] border border-[#F5B335]/55 text-[#FFD966]'
                   }`}
                 >
                   {bk.status === 'approved' ? (
@@ -700,23 +700,23 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
       {/* Booking Modal */}
       {bookingTarget && (
         <div
-          className="fixed inset-0 z-50 bg-[#1D0518]/70 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#250027]/85 backdrop-blur-md flex items-center justify-center p-4"
           onClick={() => setBookingTarget(null)}
         >
           <form
             onSubmit={handleBookSubmit}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl basit-liquid-glass p-6 space-y-4 text-xs"
+            className="w-full max-w-md rounded-3xl basit-royale-card border-2 border-[#F5B335] text-white p-6 space-y-4 text-xs shadow-2xl"
           >
-            <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
+            <h3 className="text-base font-black text-white">
               {isRtl ? `حجز ميزة: ${bookingTarget.venueName}` : `Request Benefit: ${bookingTarget.venueName}`}
             </h3>
-            <p className="text-[#D41872] dark:text-[#F3D29B] font-bold">
+            <p className="text-[#FFD966] font-bold">
               {bookingTarget.approvedBenefitText}
             </p>
             <div className="space-y-3">
               <div>
-                <label className="block font-bold mb-1">
+                <label className="block font-bold text-[#FFD966] mb-1">
                   {isRtl ? 'التاريخ المطلوب *' : 'Requested Date *'}
                 </label>
                 <input
@@ -724,11 +724,11 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
                   required
                   value={requestedDate}
                   onChange={(e) => setRequestedDate(e.target.value)}
-                  className="min-h-[44px] w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30"
+                  className="min-h-[44px] w-full px-3 py-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 focus:border-[#FFD966] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block font-bold mb-1">
+                <label className="block font-bold text-[#FFD966] mb-1">
                   {isRtl ? 'عدد الأفراد المستفيدين *' : 'Number of Guests *'}
                 </label>
                 <input
@@ -738,11 +738,11 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
                   required
                   value={peopleCount}
                   onChange={(e) => setPeopleCount(e.target.value)}
-                  className="min-h-[44px] w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30"
+                  className="min-h-[44px] w-full px-3 py-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 focus:border-[#FFD966] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block font-bold mb-1">
+                <label className="block font-bold text-[#FFD966] mb-1">
                   {isRtl ? 'ملاحظات أو بيانات التابعين' : 'Notes / Companion Details'}
                 </label>
                 <textarea
@@ -750,7 +750,7 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder={isRtl ? 'اختياري: بيانات التواصل أو متطلبات خاصة' : 'Optional notes...'}
-                  className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30"
+                  className="w-full px-3 py-2.5 rounded-xl bg-[#38003C] text-white placeholder:text-white/55 border border-[#F5B335]/55 focus:border-[#FFD966] focus:outline-none"
                 />
               </div>
             </div>
@@ -758,14 +758,14 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
               <button
                 type="button"
                 onClick={() => setBookingTarget(null)}
-                className="min-h-[44px] px-4 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] font-bold cursor-pointer"
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-white font-bold cursor-pointer"
               >
                 {isRtl ? 'إلغاء' : 'Cancel'}
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#D41872] text-white font-black cursor-pointer disabled:opacity-60"
+                className="min-h-[44px] px-5 py-2.5 rounded-xl basit-glass-btn-primary text-white font-black cursor-pointer disabled:opacity-60"
               >
                 {submitting
                   ? isRtl ? 'جاري الإرسال...' : 'Submitting...'

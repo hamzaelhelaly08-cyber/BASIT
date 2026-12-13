@@ -66,6 +66,7 @@ export const HabeDirectInstallModal: React.FC<HabeDirectInstallModalProps> = ({
     >
       <div
         dir="rtl"
+        data-no-islamic="true"
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-2xl bg-white text-slate-950 rounded-3xl border-2 border-red-600 shadow-2xl overflow-hidden my-auto max-h-[94vh] flex flex-col"
       >

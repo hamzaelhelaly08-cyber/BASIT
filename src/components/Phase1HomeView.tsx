@@ -54,7 +54,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
       subtitleAr: 'عقود الشركات والمؤسسات',
       subtitleEn: 'Corporate Contracts',
       icon: Handshake,
-      badgeBg: 'bg-[linear-gradient(135deg,#EB2885,#D41872)] shadow-[0_4px_14px_-2px_rgba(235,40,133,0.52)]',
+      badgeBg: 'bg-[linear-gradient(135deg,#FF3BCF,#D000A8)] shadow-[0_4px_14px_-2px_rgba(255,59,207,0.52)]',
       action: () => onNavigateSection('quotation'),
     },
     {
@@ -64,7 +64,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
       subtitleAr: 'إنتاج وتجهيز وجبات الإعاشة',
       subtitleEn: 'Standard Daily Prep',
       icon: ChefHat,
-      badgeBg: 'bg-[linear-gradient(135deg,#FF3D9A,#D41872)] shadow-[0_4px_14px_-2px_rgba(235,40,133,0.55)]',
+      badgeBg: 'bg-[linear-gradient(135deg,#FF3BCF,#D000A8)] shadow-[0_4px_14px_-2px_rgba(255,59,207,0.55)]',
       action: () => onNavigateSection('central_kitchens'),
     },
     {
@@ -75,7 +75,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
       subtitleEn: 'Benefits & Membership',
       icon: CreditCard,
       isRoyalCard: true,
-      badgeBg: 'bg-[linear-gradient(135deg,#C45FCE,#7B2B82,#4F0C36)] border border-[#F3D29B] shadow-[0_4px_14px_-2px_rgba(196,95,206,0.5)]',
+      badgeBg: 'bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#4A004F)] border border-[#FFD966] shadow-[0_4px_14px_-2px_rgba(208,0,168,0.55)]',
       action: () => onNavigateSection('baset_card'),
     },
     {
@@ -114,12 +114,12 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
   return (
     <div className="w-full pb-3 basit-app-islamic-canvas">
       {/* Top Curved Utility Bar Under Royal Plum Header */}
-      <div className="px-3 pt-2.5 pb-1.5 flex items-center justify-between gap-2 border-b border-[#E5B869]/45 bg-white/85 dark:bg-[#1D0518]/90 backdrop-blur-xs">
+      <div className="px-3 pt-2.5 pb-1.5 flex items-center justify-between gap-2 border-b border-[#F5B335]/55 bg-[#4A004F]/90 backdrop-blur-xs">
         {/* Brand Badge Lockup */}
         <div className="flex items-center gap-1.5 min-w-0">
           <div
             data-no-islamic
-            className="w-8 h-8 rounded-full border border-[#E5B869] bg-white p-0.5 shadow-xs shrink-0 overflow-hidden"
+            className="w-8 h-8 rounded-full border border-[#F5B335] bg-white p-0.5 shadow-xs shrink-0 overflow-hidden"
           >
             <img
               src={BASIT_OFFICIAL_LOGO_PNG}
@@ -129,10 +129,10 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
             />
           </div>
           <div className="min-w-0 leading-tight">
-            <div className="text-[11px] font-black text-[#4F0C36] dark:text-[#F3D29B] truncate">
+            <div className="text-[11px] font-black text-[#FFD966] truncate">
               BASIT | باسط
             </div>
-            <div className="text-[9px] font-bold text-[#74365C] dark:text-[#E5B869] truncate">
+            <div className="text-[9px] font-bold text-white/90 truncate">
               {isRtl ? 'شريكك في التميز' : 'Partner in Excellence'}
             </div>
           </div>
@@ -145,11 +145,11 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
               type="button"
               onClick={onToggleLanguage}
               aria-label={isRtl ? 'Switch language' : 'تبديل اللغة'}
-              className="min-h-[36px] px-2.5 rounded-full bg-white dark:bg-[#4F0C36] border border-[#E5B869]/70 dark:border-[#E5B869]/50 shadow-xs flex items-center gap-1.5 text-[11px] font-black cursor-pointer active:scale-95 transition-transform"
+              className="min-h-[36px] px-2.5 rounded-full bg-[#38003C] border border-[#F5B335]/75 shadow-xs flex items-center gap-1.5 text-[11px] font-black cursor-pointer active:scale-95 transition-transform"
             >
-              <span className={isRtl ? 'text-[#D41872] dark:text-[#F3D29B]' : 'text-[#74365C] dark:text-[#F3D29B]/60'}>ع</span>
-              <span className="text-[#E5B869]">|</span>
-              <span className={!isRtl ? 'text-[#D41872] dark:text-[#F3D29B]' : 'text-[#2D0720] dark:text-white'}>EN</span>
+              <span className={isRtl ? 'text-[#FFD966]' : 'text-white/75'}>ع</span>
+              <span className="text-[#F5B335]">|</span>
+              <span className={!isRtl ? 'text-[#FFD966]' : 'text-white'}>EN</span>
             </button>
           )}
 
@@ -157,12 +157,12 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
             type="button"
             id="basit-home-auth-btn"
             onClick={isOwnerAdmin ? onOpenOwnerPortal : onOpenAuthGate}
-            className="min-h-[36px] px-3 py-1 rounded-full bg-[linear-gradient(135deg,#EB2885,#D41872,#8F0E54)] border border-[#F3D29B] text-white text-[11px] font-black flex items-center gap-1.5 shadow-[0_6px_18px_-4px_rgba(235,40,133,0.6)] cursor-pointer active:scale-95 transition-transform"
+            className="min-h-[36px] px-3 py-1 rounded-full bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966] text-white text-[11px] font-black flex items-center gap-1.5 shadow-[0_6px_18px_-4px_rgba(255,59,207,0.6)] cursor-pointer active:scale-95 transition-transform"
           >
             {isOwnerAdmin ? (
-              <ShieldCheck className="w-3.5 h-3.5 text-[#F3D29B]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#FFD966]" />
             ) : (
-              <KeyRound className="w-3.5 h-3.5 text-[#F3D29B]" />
+              <KeyRound className="w-3.5 h-3.5 text-[#FFD966]" />
             )}
             <span className="truncate max-w-[96px]">
               {isOwnerAdmin
@@ -190,7 +190,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') onNavigateSection('menus');
           }}
-          className="relative h-[94px] rounded-[20px] overflow-hidden border-[1.5px] border-[#E5B869] shadow-[0_10px_24px_-8px_rgba(79,12,54,0.35)] cursor-pointer group"
+          className="relative h-[94px] rounded-[20px] overflow-hidden border-[1.5px] border-[#F5B335] shadow-[0_10px_24px_-8px_rgba(74,0,79,0.45)] cursor-pointer group"
         >
           <img
             src={sevenStarBuffetImg}
@@ -203,8 +203,8 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
             aria-hidden="true"
             className={`absolute inset-0 ${
               isRtl
-                ? 'bg-[linear-gradient(270deg,rgba(79,12,54,0.68)_0%,rgba(212,24,114,0.28)_55%,transparent_100%)]'
-                : 'bg-[linear-gradient(90deg,rgba(79,12,54,0.68)_0%,rgba(212,24,114,0.28)_55%,transparent_100%)]'
+                ? 'bg-[linear-gradient(270deg,rgba(74,0,79,0.72)_0%,rgba(208,0,168,0.28)_55%,transparent_100%)]'
+                : 'bg-[linear-gradient(90deg,rgba(74,0,79,0.72)_0%,rgba(208,0,168,0.28)_55%,transparent_100%)]'
             }`}
           />
           <div className="absolute inset-x-3 bottom-2.5 flex items-end justify-between gap-2">
@@ -217,7 +217,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
               </span>
             </div>
 
-            <span className="px-2.5 py-1 rounded-full bg-[#4F0C36]/90 border border-[#E5B869]/85 text-[#F3D29B] text-[10px] font-black backdrop-blur-xs">
+            <span className="px-2.5 py-1 rounded-full bg-[#4A004F]/90 border border-[#F5B335]/85 text-[#FFD966] text-[10px] font-black backdrop-blur-xs">
               {isRtl ? 'بوفيه 5 نجوم' : '5-Star Buffet'}
             </span>
           </div>
@@ -228,11 +228,11 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
           <button
             type="button"
             onClick={() => onOpenCateringModal?.('emergency_catering')}
-            className="w-full min-h-[46px] px-2.5 py-1.5 rounded-full bg-[linear-gradient(135deg,#EF4444,#DC2626,#B91C1C)] border border-[#E5B869]/85 text-white text-xs font-black flex items-center justify-between gap-2 shadow-[0_8px_20px_-6px_rgba(220,38,38,0.45)] cursor-pointer active:scale-[0.98] transition-transform"
+            className="w-full min-h-[46px] px-2.5 py-1.5 rounded-full bg-[linear-gradient(135deg,#EF4444,#DC2626,#B91C1C)] border border-[#F5B335]/85 text-white text-xs font-black flex items-center justify-between gap-2 shadow-[0_8px_20px_-6px_rgba(220,38,38,0.45)] cursor-pointer active:scale-[0.98] transition-transform"
           >
             <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-full bg-[linear-gradient(135deg,#D41872,#4F0C36)] border border-[#E5B869]/70 flex items-center justify-center shrink-0 shadow-xs">
-                <CalendarClock className="w-4 h-4 text-[#F3D29B]" />
+              <span className="w-8 h-8 rounded-full bg-[linear-gradient(135deg,#D000A8,#4A004F)] border border-[#FFD966]/75 flex items-center justify-center shrink-0 shadow-xs">
+                <CalendarClock className="w-4 h-4 text-[#FFD966]" />
               </span>
               <span className="text-sm font-black tracking-tight">
                 {isRtl ? 'وجبات الطوارئ 24/7' : 'Emergency Meals 24/7'}
@@ -256,8 +256,8 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                 onClick={tile.action}
                 className={`relative min-h-[68px] px-2.5 py-2.5 rounded-[22px] flex items-center gap-2 text-start cursor-pointer active:scale-[0.98] transition-all ${
                   isRoyal
-                    ? 'basit-islamic-royal-surface text-white border-[1.5px] border-[#E5B869] shadow-[0_10px_22px_-6px_rgba(79,12,54,0.55)]'
-                    : 'basit-royale-card basit-signature-gold-edge basit-islamic-pattern-bg text-[#2D0720] dark:text-white'
+                    ? 'basit-islamic-royal-surface text-white border-[1.5px] border-[#FFD966] shadow-[0_10px_22px_-6px_rgba(208,0,168,0.58)]'
+                    : 'basit-royale-card basit-signature-gold-edge basit-islamic-pattern-bg text-white'
                 }`}
               >
                 {'isGnhImage' in tile && tile.isGnhImage ? (
@@ -267,7 +267,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                     </span>
                     <div
                       data-no-islamic
-                      className="w-10 h-10 rounded-xl bg-white border border-[#E5B869]/60 p-1 flex items-center justify-center shadow-xs shrink-0"
+                      className="w-10 h-10 rounded-xl bg-white border border-[#F5B335]/80 p-1 flex items-center justify-center shadow-xs shrink-0"
                     >
                       <img
                         src={GNH_LOGO_SRC}
@@ -280,7 +280,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                 ) : (
                   Icon && (
                     <div
-                      className={`w-10 h-10 rounded-xl ${tile.badgeBg} text-white flex items-center justify-center shadow-[0_6px_14px_-4px_rgba(79,12,54,0.42)] border border-white/45 shrink-0`}
+                      className={`w-10 h-10 rounded-xl ${tile.badgeBg} text-white flex items-center justify-center shadow-[0_6px_14px_-4px_rgba(208,0,168,0.45)] border border-[#FFD966]/55 shrink-0`}
                     >
                       <Icon className="w-5 h-5 text-white" strokeWidth={2.2} />
                     </div>
@@ -288,18 +288,10 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                 )}
 
                 <div className="min-w-0 flex-1 space-y-0.5">
-                  <div
-                    className={`text-[11.5px] font-black leading-tight truncate ${
-                      isRoyal ? 'text-white' : 'text-[#2D0720] dark:text-white'
-                    }`}
-                  >
+                  <div className="text-[11.5px] font-black leading-tight truncate text-white">
                     {isRtl ? tile.titleAr : tile.titleEn}
                   </div>
-                  <div
-                    className={`text-[9.5px] font-bold leading-tight truncate ${
-                      isRoyal ? 'text-[#F3D29B]' : 'text-[#74365C] dark:text-[#F3D29B]'
-                    }`}
-                  >
+                  <div className="text-[9.5px] font-bold leading-tight truncate text-[#FFD966]">
                     {isRtl ? tile.subtitleAr : tile.subtitleEn}
                   </div>
                 </div>
@@ -319,7 +311,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
             <div className="flex items-center gap-2.5 min-w-0">
               <div
                 data-no-islamic
-                className="w-11 h-11 rounded-full overflow-hidden bg-white border-2 border-[#E5B869] shadow-sm shrink-0"
+                className="w-11 h-11 rounded-full overflow-hidden bg-white border-2 border-[#F5B335] shadow-sm shrink-0"
               >
                 <img
                   src="/assets/aistudio/image_04f37501.png"
@@ -329,10 +321,10 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                 />
               </div>
               <div className="min-w-0 space-y-0.5">
-                <div className="text-xs font-black text-[#2D0720] dark:text-white leading-tight truncate">
+                <div className="text-xs font-black text-white leading-tight truncate">
                   {isRtl ? 'باسط زيرو' : 'BASIT ZERO'}
                 </div>
-                <div className="text-[10px] font-black text-[#52B714] leading-tight truncate">
+                <div className="text-[10px] font-black text-[#74D824] leading-tight truncate">
                   {isRtl ? 'عمولة 0% للمطاعم' : '0% Commission'}
                 </div>
               </div>
@@ -345,7 +337,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
           </button>
         </section>
 
-        {/* 5. Bottom Pearl-Blush "Order Now / Family Benefits & Install App" Card */}
+        {/* 5. Bottom Royal "Order Now / Family Benefits & Install App" Card */}
         <section className="basit-royale-card basit-signature-gold-edge basit-islamic-pattern-bg rounded-[22px] px-3 py-2.5 flex items-center justify-between gap-2.5">
           <button
             type="button"
@@ -356,17 +348,17 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
               <img
                 src={BASIT_OFFICIAL_CARD_ASSET}
                 alt={isRtl ? 'بسطناها عليك' : 'Family Benefits'}
-                className="w-12 h-9 rounded-lg object-contain bg-white border border-[#E5B869]/70 p-0.5 shadow-xs"
+                className="w-12 h-9 rounded-lg object-contain bg-white border border-[#F5B335]/80 p-0.5 shadow-xs"
               />
-              <span className="absolute -top-1 -end-1 w-4 h-4 rounded-full bg-[#4F0C36] border border-[#E5B869] text-[#F3D29B] flex items-center justify-center shadow-xs">
+              <span className="absolute -top-1 -end-1 w-4 h-4 rounded-full bg-[#4A004F] border border-[#F5B335] text-[#FFD966] flex items-center justify-center shadow-xs">
                 <ShoppingCart className="w-2.5 h-2.5" />
               </span>
             </div>
             <div className="min-w-0 flex-1 space-y-0.5">
-              <div className="text-xs font-black text-[#D41872] dark:text-[#F3D29B] leading-tight truncate">
+              <div className="text-xs font-black text-[#FFD966] leading-tight truncate">
                 {isRtl ? 'اطلب الآن · بسطناها عليك' : 'Order Now · Family Perks'}
               </div>
-              <div className="text-[10px] font-bold text-[#74365C] dark:text-[#E5B869] truncate">
+              <div className="text-[10px] font-bold text-white/90 truncate">
                 {isRtl ? 'بسهولة ومرونة مع خصم 10%' : 'Easy & flexible with 10% off'}
               </div>
             </div>

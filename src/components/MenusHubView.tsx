@@ -13,6 +13,7 @@ import {
 interface MenusHubViewProps {
   lang: LanguageCode;
   onSelectMenu: (menu: OrganizedCateringMenu) => void;
+  onOpenHealthyPrograms?: () => void;
   onRequestQuote: (preselectedMenuTitle?: string) => void;
   onBackHome: () => void;
 }
@@ -33,6 +34,7 @@ const MENU_GROUP_MAP: Record<string, Exclude<MenuFilter, 'all'>> = {
 export const MenusHubView: React.FC<MenusHubViewProps> = ({
   lang,
   onSelectMenu,
+  onOpenHealthyPrograms,
   onRequestQuote,
 }) => {
   const isRtl = lang === 'ar';
@@ -57,9 +59,9 @@ export const MenusHubView: React.FC<MenusHubViewProps> = ({
       <button
         type="button"
         onClick={() => onRequestQuote()}
-        className="w-full min-h-[46px] px-4 rounded-2xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+        className="w-full min-h-[46px] px-4 rounded-2xl basit-islamic-royal-surface text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
       >
-        <FileText className="w-4 h-4 text-white" />
+        <FileText className="w-4 h-4 text-[#FFD966]" />
         <span>{isRtl ? 'اطلب تسعير منيو' : 'Request Menu Quote'}</span>
       </button>
 
@@ -80,8 +82,8 @@ export const MenusHubView: React.FC<MenusHubViewProps> = ({
               onClick={() => setFilter(tab.id)}
               className={`min-h-[40px] px-3 py-1.5 rounded-xl text-[11px] font-black transition-all cursor-pointer ${
                 active
-                  ? 'bg-[#D41872] text-white shadow-xs'
-                  : 'bg-white dark:bg-[#33092A] text-[#1F1F24] dark:text-[#F9F9FB] border border-[#ECECF2] hover:border-[#D41872]'
+                  ? 'bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966] text-white shadow-xs'
+                  : 'bg-[#4A004F] text-white/90 border border-[#F5B335]/50 hover:border-[#FFD966]'
               }`}
             >
               {isRtl ? tab.labelAr : tab.labelEn}
@@ -95,9 +97,9 @@ export const MenusHubView: React.FC<MenusHubViewProps> = ({
         {filteredMenus.map((menu) => (
           <article
             key={menu.id}
-            className="rounded-3xl bg-white dark:bg-[#33092A] border border-[#ECECF2] overflow-hidden shadow-xs flex flex-col"
+            className="basit-royale-card rounded-3xl overflow-hidden shadow-xs flex flex-col"
           >
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F9F9FB] dark:bg-[#4F0C36]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#38003C]">
               <img
                 src={menu.imageUrl}
                 alt={isRtl ? menu.titleAr : menu.titleEn}
@@ -108,7 +110,7 @@ export const MenusHubView: React.FC<MenusHubViewProps> = ({
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
               <div className="absolute bottom-2.5 inset-x-3 flex items-end justify-between gap-2 text-white">
                 <div className="min-w-0">
-                  <div className="text-[10px] font-bold text-[#E5B869]">
+                  <div className="text-[10px] font-bold text-[#FFD966]">
                     #{String(menu.order).padStart(2, '0')} · {isRtl ? menu.clientTierNoteAr : menu.clientTierNoteEn}
                   </div>
                   <h2 className="text-base font-black text-white leading-snug">
@@ -123,9 +125,9 @@ export const MenusHubView: React.FC<MenusHubViewProps> = ({
                 {(isRtl ? menu.sampleDishesAr : menu.sampleDishesEn).map((dish, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-2 text-xs font-semibold text-[#1F1F24] dark:text-[#F9F9FB]"
+                    className="flex items-start gap-2 text-xs font-semibold text-white/95"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#52B714] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#74D824] shrink-0 mt-0.5" />
                     <span>{dish}</span>
                   </li>
                 ))}
@@ -135,20 +137,34 @@ export const MenusHubView: React.FC<MenusHubViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectMenu(menu)}
-                  className="min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#4F0C36] border border-[#ECECF2] hover:border-[#D41872] text-[#1F1F24] dark:text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/65 hover:border-[#FFD966] text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <Eye className="w-4 h-4 text-[#D41872]" />
+                  <Eye className="w-4 h-4 text-[#FFD966]" />
                   <span>{isRtl ? 'تفاصيل المنيو' : 'View Dishes'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onRequestQuote(isRtl ? menu.titleAr : menu.titleEn)}
-                  className="min-h-[44px] px-3 rounded-xl bg-[linear-gradient(135deg,#65C41C,#52B714)] text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                  className="min-h-[44px] px-3 rounded-xl bg-[linear-gradient(135deg,#65C41C,#52B714)] border border-[#FFD966]/45 text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <FileText className="w-4 h-4 text-white" />
                   <span>{isRtl ? 'تعاقد / تسعير' : 'Get Quote'}</span>
                 </button>
               </div>
+
+              {menu.id === 'menu_healthy_gym' && onOpenHealthyPrograms && (
+                <button
+                  type="button"
+                  onClick={onOpenHealthyPrograms}
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#4A004F)] border border-[#FFD966] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                >
+                  <span>
+                    {isRtl
+                      ? 'استكشف باقات التغذية الصحية الـ 6 التفاعلية'
+                      : 'Explore 6 Interactive Healthy Programs'}
+                  </span>
+                </button>
+              )}
             </div>
           </article>
         ))}

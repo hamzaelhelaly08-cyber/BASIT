@@ -77,14 +77,14 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
               key={item.id}
               type="button"
               onClick={() => handleEgyptSectorClick(item)}
-              className="basit-pearl-card min-h-[96px] p-3 rounded-2xl text-center flex flex-col items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
+              className="basit-royale-card min-h-[96px] p-3 rounded-2xl text-center flex flex-col items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
             >
               <div
-                className={`w-11 h-11 rounded-xl bg-gradient-to-br ${item.accentBg} flex items-center justify-center shadow-sm shrink-0`}
+                className={`w-11 h-11 rounded-xl bg-gradient-to-br ${item.accentBg} border border-[#FFD966]/55 flex items-center justify-center shadow-sm shrink-0`}
               >
                 {renderSectorEmblem(item.id)}
               </div>
-              <h3 className="text-xs font-black text-[#1F1F24] dark:text-white leading-snug line-clamp-2">
+              <h3 className="text-xs font-black text-white leading-snug line-clamp-2">
                 {isRtl ? item.titleAr : item.titleEn}
               </h3>
             </button>
@@ -94,12 +94,12 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('healthy')}
-            className="basit-pearl-card min-h-[96px] p-3 rounded-2xl text-center flex flex-col items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
+            className="basit-royale-card min-h-[96px] p-3 rounded-2xl text-center flex flex-col items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
           >
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#65C41C] to-[#52B714] flex items-center justify-center shadow-sm shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#65C41C] to-[#52B714] border border-[#FFD966]/55 flex items-center justify-center shadow-sm shrink-0">
               <HeartPulse className="w-5 h-5 text-white" strokeWidth={2.2} />
             </div>
-            <h3 className="text-xs font-black text-[#1F1F24] dark:text-white leading-snug line-clamp-2">
+            <h3 className="text-xs font-black text-white leading-snug line-clamp-2">
               {isRtl ? 'باسط هيلثي' : 'BASIT Healthy'}
             </h3>
           </button>
@@ -111,7 +111,7 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
         <button
           type="button"
           onClick={onOpenPaymentMethods}
-          className="w-full min-h-[54px] px-3.5 py-2.5 rounded-2xl bg-[linear-gradient(135deg,#65C41C,#52B714)] text-white text-start flex items-center justify-between gap-3 shadow-sm cursor-pointer transition-all active:scale-[0.99]"
+          className="w-full min-h-[54px] px-3.5 py-2.5 rounded-2xl bg-[linear-gradient(135deg,#65C41C,#52B714)] border border-[#FFD966]/65 text-white text-start flex items-center justify-between gap-3 shadow-sm cursor-pointer transition-all active:scale-[0.99]"
         >
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-white/20 text-white flex items-center justify-center shrink-0">
@@ -127,33 +127,33 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
         <button
           type="button"
           onClick={onOpenAlAinWorld}
-          className="min-h-[54px] px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#33092A] border border-[#E5B869]/60 text-start flex items-center justify-between gap-3 cursor-pointer transition-all active:scale-[0.99]"
+          className="basit-royale-card min-h-[54px] px-3.5 py-2.5 rounded-2xl text-start flex items-center justify-between gap-3 cursor-pointer transition-all active:scale-[0.99]"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#FDF4F9] dark:bg-[#4F0C36] border border-[#E5B869]/50 text-[#D41872] dark:text-[#F3D29B] flex items-center justify-center shrink-0">
-              <UtensilsCrossed className="w-5 h-5 text-[#D41872] dark:text-[#F3D29B]" />
+            <div className="w-10 h-10 rounded-xl bg-[#38003C] border border-[#F5B335]/70 text-[#FFD966] flex items-center justify-center shrink-0">
+              <UtensilsCrossed className="w-5 h-5 text-[#FFD966]" />
             </div>
-            <div className="text-xs font-black text-[#2D0720] dark:text-[#FDF6F8] truncate">
+            <div className="text-xs font-black text-white truncate">
               {isRtl ? 'عالم الزوار ومطاعم العين' : 'Al Ain Visitor World'}
             </div>
           </div>
-          <ArrowLeft className="w-4 h-4 text-[#D41872] dark:text-[#E5B869] shrink-0" />
+          <ArrowLeft className="w-4 h-4 text-[#FFD966] shrink-0" />
         </button>
 
         <button
           type="button"
           onClick={() => onNavigate('owner_finance')}
-          className="min-h-[54px] px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#33092A] border border-[#E5B869]/60 text-start flex items-center justify-between gap-3 cursor-pointer transition-all active:scale-[0.99]"
+          className="basit-royale-card min-h-[54px] px-3.5 py-2.5 rounded-2xl text-start flex items-center justify-between gap-3 cursor-pointer transition-all active:scale-[0.99]"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#4F0C36] border border-[#E5B869]/70 text-[#F3D29B] flex items-center justify-center shrink-0">
-              <Landmark className="w-5 h-5 text-[#F3D29B]" />
+            <div className="w-10 h-10 rounded-xl bg-[#38003C] border border-[#F5B335]/80 text-[#FFD966] flex items-center justify-center shrink-0">
+              <Landmark className="w-5 h-5 text-[#FFD966]" />
             </div>
-            <div className="text-xs font-black text-[#2D0720] dark:text-[#FDF6F8] truncate">
+            <div className="text-xs font-black text-white truncate">
               {isRtl ? 'بوابة المالك والتحكم' : 'Owner Control Portal'}
             </div>
           </div>
-          <ArrowLeft className="w-4 h-4 text-[#D41872] dark:text-[#E5B869] shrink-0" />
+          <ArrowLeft className="w-4 h-4 text-[#FFD966] shrink-0" />
         </button>
       </div>
     </div>

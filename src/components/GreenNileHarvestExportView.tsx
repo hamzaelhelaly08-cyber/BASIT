@@ -77,7 +77,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
   return (
     <div className="space-y-5 pb-20" dir={isRtl ? 'rtl' : 'ltr'}>
       {/* Official GNH Header with Red Corner Ribbon */}
-      <section className="relative overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#064E3B,#047857,#022C22)] text-white p-5 shadow-xl border border-[#E5B869]/50">
+      <section className="relative overflow-hidden rounded-3xl basit-royale-card text-white p-5 shadow-xl border border-[#F5B335]/85">
         {/* Crisp Red Corner Ribbon */}
         <div
           aria-hidden="true"
@@ -91,7 +91,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
         <div className="space-y-4">
 
           <div className="flex items-center gap-3.5">
-            <div className="w-20 h-20 rounded-2xl bg-white p-1.5 shadow-lg shrink-0 flex items-center justify-center border-2 border-amber-400 overflow-hidden">
+            <div data-no-islamic className="w-20 h-20 rounded-2xl bg-white p-1.5 shadow-lg shrink-0 flex items-center justify-center border-2 border-[#FFD966] overflow-hidden">
               <img
                 src={GNH_OFFICIAL_LOGO_SRC}
                 alt="Green Nile Harvest"
@@ -102,7 +102,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
               <span className="inline-block px-3 py-0.5 rounded-sm bg-[#DC2626] text-white text-[11px] font-black shadow-xs">
                 {isRtl ? 'التصدير قريباً' : 'Export Coming Soon'}
               </span>
-              <h1 className="text-base sm:text-lg font-black text-[#D41872] leading-snug">
+              <h1 className="text-base sm:text-lg font-black text-[#FFD966] leading-snug">
                 {isRtl
                   ? 'الوطنية اللوجيستية لتصدير الحاصلات الزراعية المصرية'
                   : 'National Logistics for Egyptian Agricultural Export'}
@@ -113,8 +113,8 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
       </section>
 
       {/* Official National Project Poster (Eng. Mostafa Shaban Elhelaly) */}
-      <section className="rounded-3xl overflow-hidden bg-white dark:bg-[#33092A] border-2 border-amber-400/60 shadow-lg">
-        <div className="bg-black">
+      <section className="rounded-3xl overflow-hidden basit-royale-card border-2 border-[#F5B335]/80 shadow-lg">
+        <div className="bg-[#250027]">
           <img
             src={GNH_POSTER_SRC}
             alt={isRtl ? 'مهندس مصطفى شعبان الهلالي' : 'Eng. Mostafa Shaban Elhelaly'}
@@ -122,7 +122,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
           />
         </div>
         <div className="px-4 py-3 flex items-center justify-between gap-2 bg-[linear-gradient(135deg,#064E3B,#022C22)] text-white">
-          <span className="text-xs sm:text-sm font-black text-[#D41872]">
+          <span className="text-xs sm:text-sm font-black text-[#FFD966]">
             {isRtl ? 'المهندس / مصطفى شعبان الهلالي' : 'Eng. Mostafa Shaban Elhelaly'}
           </span>
           <span className="px-2.5 py-0.5 rounded-sm bg-[#DC2626] text-white text-[10px] font-black">
@@ -144,9 +144,9 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
                   : `${item.titleEn} — Export Coming Soon`
               )
             }
-            className="group relative bg-white dark:bg-[#33092A] rounded-2xl overflow-hidden shadow-sm border border-emerald-500/25 flex flex-col text-start cursor-pointer hover:shadow-md transition-all active:scale-[0.98]"
+            className="group relative basit-royale-card rounded-2xl overflow-hidden shadow-md border border-[#F5B335]/65 hover:border-[#FFD966] flex flex-col text-start cursor-pointer transition-all active:scale-[0.98]"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F9F9FB] dark:bg-[#1D0518]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#38003C]">
               <img
                 src={item.image}
                 alt={isRtl ? item.titleAr : item.titleEn}
@@ -165,7 +165,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
             </div>
 
             <div className="px-3 py-2.5">
-              <div className="text-xs font-black text-[#1F1F24] dark:text-white leading-snug line-clamp-2">
+              <div className="text-xs font-black text-white leading-snug line-clamp-2">
                 {isRtl ? item.titleAr : item.titleEn}
               </div>
             </div>

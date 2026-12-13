@@ -70,13 +70,13 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
   return (
     <div className="space-y-2.5">
       {/* Top Status + Back Bar */}
-      <div className="rounded-2xl basit-islamic-royal-surface border border-[#F3D29B] p-2.5 shadow-md flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-2xl basit-islamic-royal-surface border border-[#FFD966] p-2.5 shadow-md flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
           onClick={onBackHome}
-          className="min-h-[40px] px-3 rounded-xl bg-white/15 hover:bg-white/25 border border-[#F3D29B]/55 text-[#FFFFFF] text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors"
+          className="min-h-[40px] px-3 rounded-xl bg-[#38003C]/70 hover:bg-[#38003C] border border-[#FFD966]/70 text-[#FFFFFF] text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors"
         >
-          <BackIcon className="w-4 h-4 text-[#F3D29B]" />
+          <BackIcon className="w-4 h-4 text-[#FFD966]" />
           <span>{isRtl ? 'الرئيسية' : 'Home'}</span>
         </button>
 
@@ -85,16 +85,16 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
           onClick={() => onNavigateTab('baset_card')}
           className={`min-h-[40px] px-3 py-1.5 rounded-xl text-[11px] font-black flex items-center gap-1.5 cursor-pointer transition-all max-w-full ${
             cardLoading
-              ? 'bg-white/20 text-white'
+              ? 'bg-[#38003C]/65 text-white border border-[#F5B335]/50'
               : cardActivated
-                ? 'bg-white text-[#D41872] border border-[#E5B869] shadow-xs'
-                : 'bg-[#4F0C36]/75 text-white border border-[#F3D29B]/55 hover:bg-[#4F0C36]/95'
+                ? 'bg-[#38003C] text-[#FFD966] border border-[#FFD966] shadow-xs'
+                : 'bg-[#38003C]/85 text-white border border-[#FFD966]/70 hover:bg-[#4A004F]'
           }`}
         >
           {cardActivated ? (
-            <ShieldCheck className="w-4 h-4 text-[#D41872] shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-[#FFD966] shrink-0" />
           ) : (
-            <Lock className="w-4 h-4 text-[#F3D29B] shrink-0" />
+            <Lock className="w-4 h-4 text-[#FFD966] shrink-0" />
           )}
           <span className="leading-tight text-start">
             {cardLoading
@@ -130,11 +130,11 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
               onClick={() => onNavigateTab(tab.id)}
               className={`min-h-[46px] px-1 py-1.5 rounded-xl text-[10.5px] font-black flex flex-col items-center justify-center gap-1 cursor-pointer transition-all min-w-0 leading-tight text-center ${
                 active
-                  ? 'basit-islamic-royal-surface border border-[#F3D29B] text-[#FFFFFF] shadow-sm'
-                  : 'text-[#74365C] dark:text-[#F3D29B] hover:bg-[#FDF4F9] dark:hover:bg-[#4F0C36]'
+                  ? 'basit-islamic-royal-surface border border-[#FFD966] text-[#FFFFFF] shadow-sm'
+                  : 'text-[#FFD966] hover:bg-[#38003C]/80'
               }`}
             >
-              <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#F3D29B]' : 'text-[#D41872] dark:text-[#E5B869]'}`} />
+              <Icon className="w-4 h-4 shrink-0 text-[#FFD966]" />
               <span className="leading-tight truncate max-w-full">{isRtl ? tab.labelAr : tab.labelEn}</span>
             </button>
           );
@@ -144,9 +144,9 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
           <button
             type="button"
             onClick={onOpenAccount}
-            className="min-h-[46px] px-1 py-1.5 rounded-xl text-[10.5px] font-black flex flex-col items-center justify-center gap-1 cursor-pointer transition-all min-w-0 leading-tight text-center text-[#74365C] dark:text-[#F3D29B] hover:bg-[#FDF4F9] dark:hover:bg-[#4F0C36]"
+            className="min-h-[46px] px-1 py-1.5 rounded-xl text-[10.5px] font-black flex flex-col items-center justify-center gap-1 cursor-pointer transition-all min-w-0 leading-tight text-center text-[#FFD966] hover:bg-[#38003C]/80"
           >
-            <UserRound className="w-4 h-4 shrink-0 text-[#D41872] dark:text-[#E5B869]" />
+            <UserRound className="w-4 h-4 shrink-0 text-[#FFD966]" />
             <span className="leading-tight truncate max-w-full">{isRtl ? 'حسابي' : 'Account'}</span>
           </button>
         )}

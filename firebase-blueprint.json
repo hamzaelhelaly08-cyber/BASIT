@@ -1039,6 +1039,33 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["uid", "cardId", "cardNumber", "holderName", "phone", "entityName", "employeeCode", "tier", "discountPct", "status", "qrPayload", "activatedAt", "updatedAt"]
+    },
+    "ClientRequest": {
+      "title": "ClientRequest",
+      "description": "Corporate client quotation, kitchen onboarding, test sample, or emergency catering request routed to Platform Owner.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "submittedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "submittedByEmail": { "type": "string", "maxLength": 160 },
+        "type": { "type": "string", "enum": ["quotation", "join_kitchen"] },
+        "organizationOrKitchenName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "contactName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "country": { "type": "string", "enum": ["EG", "AE", "QA", "OM", "GB"] },
+        "dialCode": { "type": "string", "minLength": 2, "maxLength": 8 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 160 },
+        "serviceCategory": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "targetKitchen": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "estimatedMealsPerDay": { "type": "string", "maxLength": 60 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "cartSummary": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["جديد", "قيد المراجعة", "بانتظار اعتماد السعر", "تم الاعتماد", "مرفوض"] },
+        "reviewNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "submittedByUid", "submittedByEmail", "type", "organizationOrKitchenName", "contactName", "country", "dialCode", "phone", "email", "serviceCategory", "targetKitchen", "estimatedMealsPerDay", "notes", "status", "reviewNote", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -1249,6 +1276,10 @@
     "/baset_cards/{uid}": {
       "schema": { "$ref": "#/entities/BasetCardMembership" },
       "description": "Activated BASIT card membership records strictly isolated per user uid."
+    },
+    "/client_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/ClientRequest" },
+      "description": "Client contracting, quotation, emergency, and kitchen join requests isolated per submitter UID and Platform Owner."
     }
   }
 }

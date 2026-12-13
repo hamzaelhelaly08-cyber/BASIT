@@ -153,19 +153,19 @@ export const Service3DIcon: React.FC<Service3DIconProps> = ({
 
   return (
     <div
-      className={`relative ${containerSizeClass} rounded-2xl flex items-center justify-center shrink-0 select-none ${
+      className={`relative ${containerSizeClass} rounded-2xl flex items-center justify-center shrink-0 select-none border ${
         highlighted
-          ? 'bg-[#F8D7EA]/35 dark:bg-[#D41872]/15'
-          : 'bg-[#F2ECF9] dark:bg-[#2A1E40]'
+          ? 'bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border-[#FFD966] shadow-[0_6px_16px_rgba(255,59,207,0.45)]'
+          : 'bg-[#38003C] border-[#F5B335]/60 shadow-[0_4px_12px_rgba(208,0,168,0.28)]'
       } transition-transform duration-200 group-hover:scale-105`}
     >
       <IconComponent
-        className={`${iconSizeClass} text-[#D41872] dark:text-[#F3D29B]`}
+        className={`${iconSizeClass} ${highlighted ? 'text-white' : 'text-[#FFD966]'}`}
         strokeWidth={1.85}
       />
       <span
         aria-hidden="true"
-        className="absolute -top-0.5 -end-0.5 w-2.5 h-2.5 rounded-full bg-[#D41872] ring-2 ring-white dark:ring-[#4F0C36]"
+        className="absolute -top-0.5 -end-0.5 w-2.5 h-2.5 rounded-full bg-[#FF3BCF] ring-2 ring-[#38003C]"
       />
     </div>
   );

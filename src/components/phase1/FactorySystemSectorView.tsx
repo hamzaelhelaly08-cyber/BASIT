@@ -113,7 +113,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
   return (
     <div className="space-y-5 pb-8">
       {/* 16:9 Factory Operations Hero */}
-      <section className="relative rounded-[24px] overflow-hidden bg-[#4F0C36] border border-[#ECECF2] shadow-md min-h-[236px] flex flex-col justify-end">
+      <section data-no-islamic className="relative rounded-[24px] overflow-hidden bg-[#4A004F] border-2 border-[#F5B335]/80 shadow-md min-h-[236px] flex flex-col justify-end">
         <img
           src={factoryHeroImg}
           alt={isRtl ? 'نظام المصانع والإعاشة الصناعية' : 'Factory System'}
@@ -123,11 +123,11 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_top,rgba(26,5,46,0.96),rgba(212,24,114,0.25),rgba(26,5,46,0.45))]"
+          className="absolute inset-0 bg-[linear-gradient(to_top,rgba(37,0,39,0.96),rgba(208,0,168,0.28),rgba(56,0,60,0.48))]"
         />
         <div className="relative z-10 p-4 text-[#FFFFFF] space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-extrabold text-[#E5B869]">
-            <Factory className="w-4 h-4 text-[#E5B869] shrink-0" />
+          <div className="flex items-center gap-2 text-xs font-extrabold text-[#FFD966]">
+            <Factory className="w-4 h-4 text-[#FFD966] shrink-0" />
             <span className="font-latin tracking-wide">FACTORY SYSTEM</span>
             <span aria-hidden="true">·</span>
             <span>{isRtl ? 'تغذية خطوط الإنتاج' : 'Industrial Catering'}</span>
@@ -139,15 +139,15 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
             <button
               type="button"
               onClick={onRequestFactoryQuote}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966] text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
             >
-              <FileText className="w-4 h-4 text-white" />
+              <FileText className="w-4 h-4 text-[#FFD966]" />
               <span>{isRtl ? 'طلب تعاقد مصنع / شركة' : 'Request Factory Contract'}</span>
             </button>
             <button
               type="button"
               onClick={() => onSelectMenu(workersMenu)}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-[#FFFFFF] text-xs font-bold inline-flex items-center gap-1.5 backdrop-blur-xs cursor-pointer"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#38003C]/80 hover:bg-[#4A004F] border border-[#F5B335]/60 text-[#FFFFFF] text-xs font-bold inline-flex items-center gap-1.5 backdrop-blur-xs cursor-pointer"
             >
               <span>{isRtl ? 'استعراض منيو العمالة' : 'View Workforce Menu'}</span>
             </button>
@@ -155,7 +155,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
               <button
                 type="button"
                 onClick={onOpenOperationsOrder}
-                className="min-h-[44px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black inline-flex items-center gap-1.5 shadow-sm cursor-pointer"
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-[#FFD966]/70 text-white text-xs font-black inline-flex items-center gap-1.5 shadow-sm cursor-pointer"
               >
                 <FileText className="w-4 h-4 shrink-0" />
                 <span>{isRtl ? 'أمر التشغيل النهائي' : 'Final Operating Order'}</span>
@@ -166,7 +166,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
       </section>
 
       {/* Live Central Kitchen Preparation Video Intro */}
-      <section className="rounded-3xl overflow-hidden bg-black border-2 border-[#E5B869]/50 shadow-xl relative aspect-[16/9]">
+      <section data-no-islamic className="rounded-3xl overflow-hidden bg-black border-2 border-[#F5B335]/80 shadow-xl relative aspect-[16/9]">
         <video
           src={KITCHEN_PREP_VIDEO_SRC}
           autoPlay
@@ -179,14 +179,14 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
           className="w-full h-full object-cover"
         />
         <div className="pointer-events-none absolute top-3 start-3 z-10">
-          <div className="px-2.5 py-1 rounded-full bg-[#D41872] text-white text-[#1F1F24] text-[10px] font-black inline-flex items-center gap-1 shadow-md">
+          <div className="px-2.5 py-1 rounded-full bg-[linear-gradient(135deg,#FF3BCF,#D000A8)] border border-[#FFD966]/70 text-white text-[10px] font-black inline-flex items-center gap-1 shadow-md">
             <span>{isRtl ? 'تجهيز وتوريد الوجبات — المطبخ المركزي' : 'Central Kitchen Meal Prep'}</span>
           </div>
         </div>
       </section>
 
       {/* Sub-navigation Tabs (Zero Duplicate Kitchens Tab) */}
-      <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] shadow-2xs">
+      <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl basit-royale-card shadow-xs">
         {(
           [
             { id: 'lines', label: isRtl ? 'الوجبات' : 'Meal Packs' },
@@ -200,8 +200,8 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
             onClick={() => setActiveTab(tab.id)}
             className={`min-h-[44px] px-2 py-1.5 rounded-xl text-xs font-extrabold transition-colors cursor-pointer text-center leading-tight ${
               activeTab === tab.id
-                ? 'bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-[#FFFFFF] border border-[#ECECF2]'
-                : 'text-[#6E6E77] dark:text-[#F9F9FB]'
+                ? 'bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] text-[#FFFFFF] border border-[#FFD966]'
+                : 'text-[#FFFFFF]/85 hover:bg-[#38003C]/70'
             }`}
           >
             {tab.label}
@@ -216,9 +216,9 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
             {factoryMealPacks.map((pack) => (
               <div
                 key={pack.id}
-                className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] overflow-hidden shadow-2xs flex flex-col"
+                className="rounded-2xl basit-royale-card overflow-hidden flex flex-col"
               >
-                <div className="aspect-[16/9] bg-[#FFFFFF] dark:bg-[#33092A] overflow-hidden">
+                <div className="aspect-[16/9] bg-[#38003C] overflow-hidden">
                   <img
                     src={pack.imageUrl}
                     alt={isRtl ? pack.nameAr : pack.nameEn}
@@ -229,18 +229,18 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
                 </div>
                 <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                   <div className="space-y-1">
-                    <span className="text-[11px] font-bold text-[#D41872] dark:text-[#F3D29B]">
+                    <span className="text-[11px] font-bold text-[#FFD966]">
                       {isRtl ? pack.unitAr : pack.unitEn}
                     </span>
-                    <h3 className="text-sm font-black text-[#1F1F24] dark:text-[#FFFFFF]">
+                    <h3 className="text-sm font-black text-[#FFFFFF]">
                       {isRtl ? pack.nameAr : pack.nameEn}
                     </h3>
-                    <p className="text-xs text-[#6E6E77] dark:text-[#F9F9FB]/85 leading-relaxed">
+                    <p className="text-xs text-[#FFFFFF]/85 leading-relaxed">
                       {isRtl ? pack.subtitleAr : pack.subtitleEn}
                     </p>
                   </div>
-                  <div className="pt-2.5 border-t border-[#ECECF2] flex items-center justify-between gap-2">
-                    <span className="text-sm font-black text-[#D41872] dark:text-[#F3D29B] tabular-nums">
+                  <div className="pt-2.5 border-t border-[#F5B335]/35 flex items-center justify-between gap-2">
+                    <span className="text-sm font-black text-[#FFD966] tabular-nums">
                       {pack.priceEgp} {currencyLabel}
                     </span>
                     <button
@@ -256,9 +256,9 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
                           imageUrl: pack.imageUrl,
                         })
                       }
-                      className="min-h-[44px] px-4 rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] border border-[#ECECF2] text-[#FFFFFF] text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-[44px] px-4 rounded-xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966] text-[#FFFFFF] text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      <ShoppingCart className="w-4 h-4 text-[#D41872]" />
+                      <ShoppingCart className="w-4 h-4 text-[#FFD966]" />
                       <span>{isRtl ? 'إضافة للسلة' : 'Add to Cart'}</span>
                     </button>
                   </div>
@@ -267,20 +267,20 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
             ))}
           </div>
 
-          <div className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] p-4 space-y-2.5">
+          <div className="rounded-2xl basit-royale-card p-4 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-black text-[#1F1F24] dark:text-[#FFFFFF] flex items-center gap-2">
-                <PackageCheck className="w-4 h-4 text-[#D41872]" />
+              <h3 className="text-sm font-black text-[#FFFFFF] flex items-center gap-2">
+                <PackageCheck className="w-4 h-4 text-[#FFD966]" />
                 <span>{workersMenu.titleAr}</span>
               </h3>
-              <span className="text-[11px] font-bold text-[#D41872] dark:text-[#F3D29B]">
+              <span className="text-[11px] font-bold text-[#FFD966]">
                 {workersMenu.clientTierNoteAr}
               </span>
             </div>
-            <ul className="divide-y divide-[rgba(212,175,55,0.25)] text-xs font-semibold text-[#1F1F24] dark:text-[#F9F9FB]">
+            <ul className="divide-y divide-[#F5B335]/25 text-xs font-semibold text-[#FFFFFF]/95">
               {workersMenu.sampleDishesAr.map((dish) => (
                 <li key={dish} className="py-2.5 flex items-center gap-2">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#D41872] shrink-0" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#FFD966] shrink-0" />
                   <span>{dish}</span>
                 </li>
               ))}
@@ -291,31 +291,31 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
 
       {/* Tab 2: Factory Shift Schedule */}
       {activeTab === 'shifts' && (
-        <div className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] p-4 space-y-3">
+        <div className="rounded-2xl basit-royale-card p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-black text-[#1F1F24] dark:text-[#FFFFFF] flex items-center gap-2">
-                <CalendarClock className="w-4 h-4 text-[#D41872]" />
+              <h3 className="text-sm font-black text-[#FFFFFF] flex items-center gap-2">
+                <CalendarClock className="w-4 h-4 text-[#FFD966]" />
                 <span>{isRtl ? 'جدول ورديات توريد المصانع' : 'Factory Shift Schedule'}</span>
               </h3>
-              <p className="text-xs text-[#6E6E77] dark:text-[#F9F9FB]/80">
+              <p className="text-xs text-[#FFFFFF]/80">
                 {isRtl
                   ? 'توزيع الوجبات الساخنة والمبردة حسب مواعيد كل وردية معتمدة.'
                   : 'Scheduled hot and thermal meal deliveries per plant shift.'}
               </p>
             </div>
           </div>
-          <div className="divide-y divide-[rgba(212,175,55,0.25)]">
+          <div className="divide-y divide-[#F5B335]/25">
             {FACTORY_SHIFT_BLOCKS.map((shift) => (
               <div key={shift.id} className="py-3 flex flex-col justify-between gap-1.5">
                 <div className="space-y-0.5">
-                  <h4 className="text-xs font-black text-[#1F1F24] dark:text-[#FFFFFF]">
+                  <h4 className="text-xs font-black text-[#FFFFFF]">
                     {shift.nameAr}
                   </h4>
-                  <p className="text-xs text-[#6E6E77] dark:text-[#F9F9FB]/85">{shift.focusAr}</p>
+                  <p className="text-xs text-[#FFFFFF]/85">{shift.focusAr}</p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#D41872] dark:text-[#F3D29B] tabular-nums">
-                  <Clock className="w-3.5 h-3.5 text-[#D41872]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FFD966] tabular-nums">
+                  <Clock className="w-3.5 h-3.5 text-[#FFD966]" />
                   <span>{shift.windowAr}</span>
                 </span>
               </div>
@@ -326,14 +326,14 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
 
       {/* Tab 4: Live Ha-Be Germany Factory Portal & Direct Standalone App */}
       {activeTab === 'habe_portal' && (
-        <div className="rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] p-3 space-y-3">
-          <div className="rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white p-3 flex flex-wrap items-center justify-between gap-2.5 border border-[#ECECF2]">
+        <div className="rounded-2xl basit-royale-card p-3 space-y-3">
+          <div className="rounded-xl basit-islamic-royal-surface text-white p-3 flex flex-wrap items-center justify-between gap-2.5 border border-[#FFD966]">
             <div className="min-w-0 space-y-0.5">
-              <div className="text-xs font-black text-[#D41872] flex items-center gap-1.5">
+              <div className="text-xs font-black text-[#FFD966] flex items-center gap-1.5">
                 <Smartphone className="w-4 h-4 shrink-0" />
                 <span>{isRtl ? 'تطبيق Ha-Be الألمانية المستقل' : 'Ha-Be Germany Standalone App'}</span>
               </div>
-              <div className="text-[11px] text-[#F9F9FB]/85">
+              <div className="text-[11px] text-[#FFFFFF]/90">
                 {isRtl
                   ? 'فتح وتثبيت تطبيق موظفي Ha-Be بشكل مستقل تماماً'
                   : 'Launch & install Ha-Be employee app standalone'}
@@ -343,7 +343,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
               href="/habe"
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[40px] px-3.5 rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white text-[11px] font-black inline-flex items-center gap-1.5 shadow-sm shrink-0"
+              className="min-h-[40px] px-3.5 rounded-xl bg-[#38003C] hover:bg-[#4A004F] border border-[#FFD966] text-[#FFD966] text-[11px] font-black inline-flex items-center gap-1.5 shadow-sm shrink-0"
             >
               <ExternalLink className="w-3.5 h-3.5 shrink-0" />
               <span>{isRtl ? 'فتح / تثبيت Ha-Be المستقل' : 'Open Standalone Ha-Be'}</span>

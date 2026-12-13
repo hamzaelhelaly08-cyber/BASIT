@@ -37,7 +37,8 @@ export const BasitBrandMark: React.FC<BasitBrandMarkProps> = ({
   return (
     <div className="inline-flex items-center gap-3 shrink-0">
       <div
-        className={`relative shrink-0 ${sizeClass} bg-white border border-[#E5B869] shadow-sm flex items-center justify-center overflow-hidden ${className}`}
+        data-no-islamic="true"
+        className={`relative shrink-0 ${sizeClass} bg-white border-2 border-[#F5B335] shadow-[0_4px_14px_rgba(245,179,53,0.4)] flex items-center justify-center overflow-hidden ${className}`}
       >
         <img
           src={customLogoDataUrl || BASIT_OFFICIAL_LOGO_PNG}
@@ -49,14 +50,14 @@ export const BasitBrandMark: React.FC<BasitBrandMarkProps> = ({
       {showBadgeWordmark && (
         <div className="min-w-0 text-start">
           <div className="flex items-center gap-1.5">
-            <span className="text-sm sm:text-base font-black tracking-tight text-[#2D0720] dark:text-white">
+            <span className="text-sm sm:text-base font-black tracking-tight text-white">
               BASIT
             </span>
-            <span className="text-xs font-extrabold text-[#D41872] dark:text-[#F3D29B]">
+            <span className="text-xs font-extrabold text-[#FFD966]">
               | باسط
             </span>
           </div>
-          <span className="block text-[10px] font-bold text-[#74365C] dark:text-[#E5B869] truncate">
+          <span className="block text-[10px] font-bold text-[#F8D7EA] truncate">
             {isRtl ? 'الهوية الرسمية المعتمدة' : 'Official Brand Identity'}
           </span>
         </div>

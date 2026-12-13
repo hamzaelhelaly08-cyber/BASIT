@@ -168,7 +168,8 @@ export const RealQrCode: React.FC<RealQrCodeProps> = ({
   return (
     <div className={`inline-flex flex-col items-center gap-2 ${className}`}>
       <div
-        className="bg-white rounded-xl border border-slate-200 p-2 flex items-center justify-center overflow-hidden shadow-xs"
+        data-no-islamic="true"
+        className="bg-white rounded-xl border-2 border-[#F5B335] p-2 flex items-center justify-center overflow-hidden shadow-xs"
         style={{ width: size, height: size }}
       >
         {dataUrl ? (
@@ -187,9 +188,9 @@ export const RealQrCode: React.FC<RealQrCodeProps> = ({
         <button
           type="button"
           onClick={() => triggerBlobDownload(dataUrl, downloadFilename)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-red-600 text-white text-[11px] font-bold transition-colors print:hidden cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg basit-glass-btn-primary text-white text-[11px] font-bold transition-all print:hidden cursor-pointer"
         >
-          <Download className="w-3.5 h-3.5" />
+          <Download className="w-3.5 h-3.5 text-[#FFD966]" />
           <span>{downloadLabel || 'تنزيل QR PNG'}</span>
         </button>
       )}

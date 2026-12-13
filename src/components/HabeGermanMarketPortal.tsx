@@ -1166,39 +1166,39 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
     const unclaimedExecs = executivesStatus.filter((ex) => !ex.hasPassword);
     return (
       <div dir={dir} className="w-full max-w-xl mx-auto px-2 py-4 sm:py-8 font-sans">
-        <div className="rounded-[28px] overflow-hidden border-2 border-[#0f172a] shadow-2xl bg-gradient-to-br from-[#E5B869] via-[#D41872] to-[#F59E0B] text-slate-950">
-          {/* Top Golden Header Bar */}
-          <div className="px-4 py-3 bg-white/90 backdrop-blur-md border-b border-[#ECECF2] flex items-center justify-between gap-2">
+        <div className="rounded-[28px] overflow-hidden border-2 border-[#FFD966] shadow-2xl basit-royale-card text-white">
+          {/* Top Royal Header Bar */}
+          <div className="px-4 py-3 bg-[#38003C]/95 backdrop-blur-md border-b border-[#F5B335]/55 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               {onClose ? (
                 <button
                   type="button"
                   onClick={onClose}
-                  className="min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-red-600 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#250027] border border-[#F5B335]/60 hover:bg-[#D000A8] text-white text-xs font-black flex items-center gap-1.5 cursor-pointer"
                 >
-                  <BackArrow className="w-4 h-4" />
+                  <BackArrow className="w-4 h-4 text-[#FFD966]" />
                   <span>{txt.backToBasit}</span>
                 </button>
               ) : (
                 <a
                   href="/"
-                  className="min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-red-600 text-white text-xs font-black flex items-center gap-1.5"
+                  className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#250027] border border-[#F5B335]/60 hover:bg-[#D000A8] text-white text-xs font-black flex items-center gap-1.5"
                 >
-                  <BackArrow className="w-4 h-4" />
+                  <BackArrow className="w-4 h-4 text-[#FFD966]" />
                   <span>{txt.backToBasit}</span>
                 </a>
               )}
               <HabeAwningLogo size="sm" showDots={false} />
             </div>
 
-            <div className="inline-flex items-center rounded-full bg-slate-100 p-1 border border-slate-200 text-[11px] font-black">
+            <div className="inline-flex items-center rounded-full bg-[#250027] p-1 border border-[#F5B335]/50 text-[11px] font-black">
               {(['ar', 'en', 'de'] as HabeLang[]).map((l) => (
                 <button
                   key={l}
                   type="button"
                   onClick={() => setUiLang(l)}
                   className={`min-h-[36px] px-2.5 rounded-full uppercase cursor-pointer transition-all ${
-                    uiLang === l ? 'bg-red-600 text-white shadow-xs' : 'text-slate-700 hover:text-red-600'
+                    uiLang === l ? 'bg-[#D000A8] text-white shadow-xs' : 'text-white/80 hover:text-[#FFD966]'
                   }`}
                 >
                   {l}
@@ -1209,14 +1209,14 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
 
           <div className="p-5 sm:p-7 space-y-5">
             <div className="text-center space-y-2">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950 text-[#F3D29B] text-[11px] font-black">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#38003C] border border-[#FFD966]/70 text-[#FFD966] text-[11px] font-black">
                 <Lock className="w-3.5 h-3.5" />
                 <span>H-A-B-E Portal · بوابة موظفي وإدارة ها-بي</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-black text-slate-950">
+              <h1 className="text-2xl sm:text-3xl font-black text-white">
                 {claimMode ? 'تفعيل كلمة مرور الإدارة المستقلة' : 'تسجيل الدخول قبل الدخول للنظام'}
               </h1>
-              <p className="text-xs sm:text-sm font-bold text-slate-900/85">
+              <p className="text-xs sm:text-sm font-bold text-white/85">
                 {claimMode
                   ? `تعيين كلمة مرور خاصة للحساب التنفيذي (${claimFullName || claimIdentifier})`
                   : 'جميع القوائم والطلبات وكشوف الموظفين محمية بالكامل وتتطلب تسجيل الدخول الفعلي أولاً.'}
@@ -1230,9 +1230,9 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
             )}
 
             {!claimMode ? (
-              <form onSubmit={(e) => void handleAuthGatePasswordLogin(e)} className="p-4 sm:p-5 rounded-3xl bg-white/95 border border-[#ECECF2] shadow-lg space-y-3.5">
+              <form onSubmit={(e) => void handleAuthGatePasswordLogin(e)} className="p-4 sm:p-5 rounded-3xl basit-glass-tile border border-[#F5B335]/60 shadow-lg space-y-3.5 text-white">
                 <div>
-                  <label className="block text-xs font-black text-slate-900 mb-1">
+                  <label className="block text-xs font-black text-[#FFD966] mb-1">
                     اسم المستخدم أو البريد أو رقم الموبايل
                   </label>
                   <input
@@ -1242,12 +1242,12 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
                     value={loginIdentifier}
                     onChange={(e) => setLoginIdentifier(e.target.value)}
                     placeholder="hamza / ahmed.adly / ahmed.wahid / @hb.xxx"
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-slate-950 focus:border-red-600 focus:outline-none"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-sm font-bold text-white placeholder:text-white/55 focus:border-[#FFD966] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black text-slate-900 mb-1">
+                  <label className="block text-xs font-black text-[#FFD966] mb-1">
                     كلمة المرور
                   </label>
                   <div className="relative">
@@ -1258,12 +1258,12 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full min-h-[46px] ps-3.5 pe-11 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-slate-950 focus:border-red-600 focus:outline-none"
+                      className="w-full min-h-[46px] ps-3.5 pe-11 py-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-sm font-bold text-white placeholder:text-white/55 focus:border-[#FFD966] focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => setShowLoginPassword((p) => !p)}
-                      className="min-w-[44px] min-h-[44px] absolute end-0 top-1/2 -translate-y-1/2 flex items-center justify-center text-slate-600 cursor-pointer"
+                      className="min-w-[44px] min-h-[44px] absolute end-0 top-1/2 -translate-y-1/2 flex items-center justify-center text-white/75 hover:text-[#FFD966] cursor-pointer"
                       aria-label="Toggle password"
                     >
                       {showLoginPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -1274,7 +1274,7 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
                 <button
                   type="submit"
                   disabled={authLoading}
-                  className="w-full min-h-[48px] py-3 rounded-2xl bg-slate-950 hover:bg-red-600 text-white text-sm font-black cursor-pointer transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="w-full min-h-[48px] py-3 rounded-2xl basit-glass-btn-primary text-white text-sm font-black cursor-pointer transition-all flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   <LogIn className="w-4 h-4" />
                   <span>{authLoading ? 'جاري التحقق...' : 'دخول إلى H-A-B-E'}</span>
@@ -1284,16 +1284,16 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
                   <button
                     type="button"
                     onClick={onGoogleSignIn}
-                    className="w-full min-h-[46px] py-2.5 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-950 text-slate-950 text-xs font-black cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full min-h-[46px] py-2.5 rounded-2xl bg-[#38003C] hover:bg-[#4A004F] border-2 border-[#F5B335]/75 text-white text-xs font-black cursor-pointer flex items-center justify-center gap-2"
                   >
-                    <ShieldCheck className="w-4 h-4 text-red-600" />
+                    <ShieldCheck className="w-4 h-4 text-[#FFD966]" />
                     <span>دخول المعتمدين عبر Google</span>
                   </button>
                 )}
 
                 {unclaimedExecs.length > 0 && (
-                  <div className="pt-2 border-t border-slate-200 space-y-2">
-                    <div className="text-[11px] font-black text-amber-900 flex items-center gap-1.5">
+                  <div className="pt-2 border-t border-[#F5B335]/30 space-y-2">
+                    <div className="text-[11px] font-black text-[#FFD966] flex items-center gap-1.5">
                       <KeyRound className="w-3.5 h-3.5" />
                       <span>تفعيل أول دخول للإدارة (بدون كلمة مرور افتراضية):</span>
                     </div>
@@ -1308,7 +1308,7 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
                             setClaimMode(true);
                             setAuthError(null);
                           }}
-                          className="min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-400 text-[11px] font-black text-slate-950 cursor-pointer"
+                          className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#38003C] hover:bg-[#4A004F] border border-[#F5B335]/70 text-[11px] font-black text-[#FFD966] cursor-pointer"
                         >
                           {ex.fullNameAr} ({ex.username})
                         </button>
@@ -1318,34 +1318,34 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
                 )}
               </form>
             ) : (
-              <form onSubmit={(e) => void handleClaimExecutivePassword(e)} className="p-4 sm:p-5 rounded-3xl bg-white/95 border border-[#ECECF2] shadow-lg space-y-3">
+              <form onSubmit={(e) => void handleClaimExecutivePassword(e)} className="p-4 sm:p-5 rounded-3xl basit-glass-tile border border-[#F5B335]/60 shadow-lg space-y-3 text-white">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-black text-red-600">تعيين كلمة المرور لأول مرة</span>
+                  <span className="text-xs font-black text-[#FFD966]">تعيين كلمة المرور لأول مرة</span>
                   <button
                     type="button"
                     onClick={() => {
                       setClaimMode(false);
                       setAuthError(null);
                     }}
-                    className="min-h-[36px] px-2.5 text-xs font-black text-slate-700 hover:text-red-600 cursor-pointer"
+                    className="min-h-[36px] px-2.5 text-xs font-black text-white/80 hover:text-[#FFD966] cursor-pointer"
                   >
                     العودة للدخول
                   </button>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black text-slate-900 mb-1">الحساب التنفيذي</label>
+                  <label className="block text-xs font-black text-[#FFD966] mb-1">الحساب التنفيذي</label>
                   <input
                     type="text"
                     required
                     dir="ltr"
                     value={claimIdentifier}
                     onChange={(e) => setClaimIdentifier(e.target.value)}
-                    className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-slate-100 border border-slate-300 text-xs font-mono font-bold text-slate-950"
+                    className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-mono font-bold text-white focus:border-[#FFD966] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-black text-slate-900 mb-1">كلمة المرور الجديدة (8 أحرف فأكثر)</label>
+                  <label className="block text-xs font-black text-[#FFD966] mb-1">كلمة المرور الجديدة (8 أحرف فأكثر)</label>
                   <input
                     type="password"
                     required
@@ -1353,11 +1353,11 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
                     dir="ltr"
                     value={claimNewPassword}
                     onChange={(e) => setClaimNewPassword(e.target.value)}
-                    className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold text-slate-950"
+                    className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-sm font-bold text-white focus:border-[#FFD966] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-black text-slate-900 mb-1">تأكيد كلمة المرور</label>
+                  <label className="block text-xs font-black text-[#FFD966] mb-1">تأكيد كلمة المرور</label>
                   <input
                     type="password"
                     required
@@ -1365,13 +1365,13 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
                     dir="ltr"
                     value={claimConfirmPassword}
                     onChange={(e) => setClaimConfirmPassword(e.target.value)}
-                    className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold text-slate-950"
+                    className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-sm font-bold text-white focus:border-[#FFD966] focus:outline-none"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={authLoading}
-                  className="w-full min-h-[48px] py-3 rounded-2xl bg-red-600 hover:bg-slate-950 text-white text-sm font-black cursor-pointer"
+                  className="w-full min-h-[48px] py-3 rounded-2xl basit-glass-btn-yellow text-[#250027] text-sm font-black cursor-pointer"
                 >
                   {authLoading ? 'جاري التفعيل...' : 'حفظ كلمة المرور والدخول'}
                 </button>
@@ -1384,7 +1384,7 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
   }
 
   return (
-    <div dir={dir} className="w-full max-w-6xl mx-auto pb-8 font-sans">
+    <div dir={dir} data-no-islamic="true" className="w-full max-w-6xl mx-auto pb-8 font-sans">
       <div className="rounded-3xl bg-white text-slate-950 border border-slate-200 shadow-xl overflow-hidden flex flex-col min-h-[820px]">
         {/* TOP HEADER (Mobile-first >= 44px touch targets) */}
         <header className="px-3 sm:px-6 py-2.5 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
@@ -2939,9 +2939,9 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
                 </div>
 
                 {!canApproveHabePurchases && (
-                  <div className="p-4 rounded-2xl bg-[#F9F9FB] border border-[#ECECF2] flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-amber-950">
+                  <div className="p-4 rounded-2xl bg-[#38003C] border border-[#F5B335]/60 flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-white">
                     <div className="flex items-center gap-2.5">
-                      <Lock className="w-5 h-5 text-red-600 shrink-0" />
+                      <Lock className="w-5 h-5 text-[#FFD966] shrink-0" />
                       <span>
                         {uiLang === 'ar'
                           ? 'اعتماد مشتريات Ha-Be والخصم على الراتب مقصور حصرياً على المالك أو المعتمدين المعينين (1–2 مستخدم) بعد تسجيل الدخول بـ Google.'
@@ -3768,7 +3768,7 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
       {/* EMPLOYEE PERSONAL QR BADGE MODAL */}
       {selectedQrEmployee && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-sm bg-white text-slate-950 rounded-3xl border-2 border-slate-950 shadow-2xl overflow-hidden">
+          <div data-no-islamic="true" className="w-full max-w-sm bg-white text-slate-950 rounded-3xl border-2 border-slate-950 shadow-2xl overflow-hidden">
             <div className="p-4 bg-slate-950 text-white flex items-center justify-between">
               <span className="text-xs font-black">
                 بطاقة وكود QR الموظف — {selectedQrEmployee.code}

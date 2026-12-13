@@ -96,9 +96,9 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
 
   if (!isAuthenticated) {
     return (
-      <div className="basit-pearl-card rounded-3xl p-5 text-center space-y-3">
-        <FileSpreadsheet className="w-8 h-8 text-[#D41872] mx-auto" />
-        <p className="text-xs font-bold text-[#5C5C66]">
+      <div className="basit-royale-card rounded-3xl p-5 text-center space-y-3">
+        <FileSpreadsheet className="w-8 h-8 text-[#FFD966] mx-auto" />
+        <p className="text-xs font-bold text-white/85">
           سجّل الدخول بحساب باسط للاطلاع على تقارير مبيعاتك ومطابقة التحصيل أو فتح ومتابعة النزاعات.
         </p>
         <button
@@ -117,12 +117,12 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
       {/* Restaurant Daily Sales & Collection Reconciliation Report */}
       {activeRestId && myRestaurants.length > 0 && (
         <div className="space-y-3">
-          <div className="rounded-2xl bg-[#FDF4F9] dark:bg-[#4F0C36] border border-[#E5B869] p-3.5 space-y-1.5">
-            <div className="flex items-center gap-2 text-xs font-black text-[#D41872]">
+          <div className="basit-royale-card rounded-2xl p-3.5 space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-black text-[#FFD966]">
               <FileSpreadsheet className="w-4 h-4 shrink-0" />
               <span>تقرير المبيعات اليومي ومطابقة التحصيل (عمولة 0% — ليس تسوية مالية)</span>
             </div>
-            <p className="text-[11px] font-medium text-[#5C5C66] dark:text-[#F3D29B] leading-relaxed">
+            <p className="text-[11px] font-medium text-white/85 leading-relaxed">
               تُحتسب المبيعات فقط من الطلبات المسلمة فعلياً؛ الطلبات الملغاة أو المرفوضة أو غير المكتملة مستبعدة تماماً وتُعرض منفصلة للمراجعة.
             </p>
           </div>
@@ -132,7 +132,7 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
             <select
               value={activeRestId}
               onChange={(e) => onSelectRestaurantId(e.target.value)}
-              className="min-h-[42px] px-3 rounded-xl bg-white dark:bg-[#33092A] border border-[#ECECF2] text-xs font-black"
+              className="min-h-[42px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/65 text-white text-xs font-black focus:outline-none focus:border-[#FFD966]"
             >
               {myRestaurants.map((r) => (
                 <option key={r.restaurantId} value={r.restaurantId}>
@@ -141,18 +141,18 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
               ))}
             </select>
             <div className="relative flex items-center">
-              <Calendar className="w-4 h-4 text-[#D41872] absolute start-3 pointer-events-none" />
+              <Calendar className="w-4 h-4 text-[#FFD966] absolute start-3 pointer-events-none" />
               <input
                 type="date"
                 value={reportDate}
                 onChange={(e) => setReportDate(e.target.value)}
-                className="w-full min-h-[42px] ps-9 pe-3 rounded-xl bg-white dark:bg-[#33092A] border border-[#ECECF2] text-xs font-black"
+                className="w-full min-h-[42px] ps-9 pe-3 rounded-xl bg-[#38003C] border border-[#F5B335]/65 text-white text-xs font-black focus:outline-none focus:border-[#FFD966]"
               />
             </div>
           </div>
 
           {loading && !portal ? (
-            <div className="p-5 text-center text-xs font-bold text-[#D41872]">
+            <div className="p-5 text-center text-xs font-bold text-[#FFD966]">
               جاري إعداد التقرير اليومي...
             </div>
           ) : portal ? (
@@ -161,18 +161,18 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
               {(() => {
                 const st = REPORT_STATUS_LABELS[portal.dailyReport.reconciliationStatus];
                 return (
-                  <div className="basit-pearl-card rounded-2xl p-3.5 space-y-2.5">
+                  <div className="basit-royale-card rounded-2xl p-3.5 space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className={`px-2.5 py-1 rounded-full text-[10.5px] font-black ${st.cls}`}>
                         {st.label}
                       </span>
-                      <span className="text-[10.5px] font-bold text-[#5C5C66] inline-flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-[#D41872]" />
+                      <span className="text-[10.5px] font-bold text-white/85 inline-flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-[#FFD966]" />
                         نهاية نافذة المراجعة (12س):{' '}
-                        <span dir="ltr">{portal.dailyReport.reviewWindowEndsAt.slice(0, 16).replace('T', ' ')}</span>
+                        <span dir="ltr" className="text-[#FFD966]">{portal.dailyReport.reviewWindowEndsAt.slice(0, 16).replace('T', ' ')}</span>
                       </span>
                     </div>
-                    <p className="text-[10.5px] text-[#5C5C66] bg-[#F9F9FB] dark:bg-[#4F0C36] p-2 rounded-xl">
+                    <p className="text-[10.5px] text-white/85 bg-[#38003C] border border-[#F5B335]/40 p-2 rounded-xl">
                       نافذة الـ 12 ساعة مخصصة لتنظيم المراجعة اليومية فقط ولا تُسقط حق التصحيح أو الاعتراض أو الحقوق القانونية لأي طرف.
                     </p>
                   </div>
@@ -181,48 +181,48 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
 
               {/* Summary Metrics Grid */}
               <div className="grid grid-cols-2 gap-2.5">
-                <div className="basit-pearl-card rounded-2xl p-3">
-                  <div className="text-[10.5px] font-bold text-[#5C5C66]">مبيعات المسلمة فقط (100% للمطعم)</div>
-                  <div className="text-lg font-black text-[#52B714] tabular-nums">
+                <div className="basit-royale-card rounded-2xl p-3">
+                  <div className="text-[10.5px] font-bold text-white/80">مبيعات المسلمة فقط (100% للمطعم)</div>
+                  <div className="text-lg font-black text-[#7CE83A] tabular-nums">
                     {portal.dailyReport.deliveredSalesEGP} ج.م
                   </div>
-                  <div className="text-[10px] text-[#5C5C66]">
+                  <div className="text-[10px] text-white/75">
                     {portal.dailyReport.deliveredCount} طلب مسلم من أصل {portal.dailyReport.totalOrdersCount}
                   </div>
                 </div>
 
-                <div className="basit-pearl-card rounded-2xl p-3">
-                  <div className="text-[10.5px] font-bold text-[#5C5C66]">ملغاة / مرفوضة (مستبعدة)</div>
-                  <div className="text-lg font-black text-rose-600 tabular-nums">
+                <div className="basit-royale-card rounded-2xl p-3">
+                  <div className="text-[10.5px] font-bold text-white/80">ملغاة / مرفوضة (مستبعدة)</div>
+                  <div className="text-lg font-black text-rose-300 tabular-nums">
                     {portal.dailyReport.cancelledOrIncompleteValueEGP} ج.م
                   </div>
-                  <div className="text-[10px] text-[#5C5C66]">
+                  <div className="text-[10px] text-white/75">
                     ملغى: {portal.dailyReport.cancelledCount} · مرفوض: {portal.dailyReport.rejectedCount}
                   </div>
                 </div>
 
-                <div className="basit-pearl-card rounded-2xl p-3">
-                  <div className="text-[10.5px] font-bold text-[#5C5C66]">تحصيل كاش مسجل</div>
-                  <div className="text-base font-black text-[#1F1F24] dark:text-white tabular-nums">
+                <div className="basit-royale-card rounded-2xl p-3">
+                  <div className="text-[10.5px] font-bold text-white/80">تحصيل كاش مسجل</div>
+                  <div className="text-base font-black text-white tabular-nums">
                     {portal.dailyReport.cashRecordedEGP} ج.م
                   </div>
                 </div>
 
-                <div className="basit-pearl-card rounded-2xl p-3">
-                  <div className="text-[10.5px] font-bold text-[#5C5C66]">تحصيل إلكتروني مسجل</div>
-                  <div className="text-base font-black text-indigo-700 dark:text-indigo-300 tabular-nums">
+                <div className="basit-royale-card rounded-2xl p-3">
+                  <div className="text-[10.5px] font-bold text-white/80">تحصيل إلكتروني مسجل</div>
+                  <div className="text-base font-black text-[#FFD966] tabular-nums">
                     {portal.dailyReport.electronicRecordedEGP} ج.م
                   </div>
                 </div>
               </div>
 
               {/* Weekly & Monthly Rollups */}
-              <div className="basit-pearl-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div className="flex items-center gap-1.5 font-black text-[#D41872]">
+              <div className="basit-royale-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-1.5 font-black text-[#FFD966]">
                   <TrendingUp className="w-4 h-4" />
                   <span>التجميع الدوري (المسلمة فقط):</span>
                 </div>
-                <div className="flex flex-wrap gap-3 font-bold tabular-nums text-[11px]">
+                <div className="flex flex-wrap gap-3 font-bold text-white tabular-nums text-[11px]">
                   <span>
                     أسبوعياً: {portal.aggregations.weeklyDeliveredSalesEGP} ج.م ({portal.aggregations.weeklyDeliveredCount})
                   </span>
@@ -265,7 +265,7 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
                       onToast(err instanceof Error ? err.message : 'تعذر التحديث.');
                     }
                   }}
-                  className="min-h-[42px] px-4 rounded-xl bg-rose-100 text-rose-900 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[42px] px-4 rounded-xl bg-rose-950/70 border border-rose-400/60 text-rose-200 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <AlertTriangle className="w-4 h-4" />
                   <span>اعتراض / طلب مراجعة</span>
@@ -274,28 +274,28 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
 
               {/* Daily Orders Breakdown Rows */}
               <div className="space-y-2">
-                <h4 className="text-xs font-black text-[#1F1F24] dark:text-white">
+                <h4 className="text-xs font-black text-white">
                   تفصيل طلبات اليوم ({portal.dailyReport.rows.length})
                 </h4>
                 {portal.dailyReport.rows.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-[#ECECF2] p-4 text-center text-xs text-[#5C5C66]">
+                  <div className="rounded-2xl border border-dashed border-[#F5B335]/50 bg-[#38003C]/70 p-4 text-center text-xs text-white/80">
                     لا توجد طلبات مسجلة في تاريخ {reportDate}.
                   </div>
                 ) : (
                   portal.dailyReport.rows.map((row) => (
-                    <div key={row.orderId} className="basit-pearl-card rounded-2xl p-3 space-y-1.5 text-xs">
+                    <div key={row.orderId} className="basit-royale-card rounded-2xl p-3 space-y-1.5 text-xs">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[10.5px] font-black text-[#D41872]" dir="ltr">
+                        <span className="font-mono text-[10.5px] font-black text-[#FFD966]" dir="ltr">
                           {row.orderId} · {row.time}
                         </span>
-                        <span className="font-black text-[#1F1F24] dark:text-white tabular-nums">
+                        <span className="font-black text-white tabular-nums">
                           {row.totalEGP} ج.م
                         </span>
                       </div>
-                      <div className="text-[11px] font-bold text-[#1F1F24] dark:text-white">
+                      <div className="text-[11px] font-bold text-white/90">
                         {row.customerDisplay} — {row.itemsSummary}
                       </div>
-                      <div className="flex flex-wrap items-center justify-between gap-1 text-[10.5px] text-[#5C5C66]">
+                      <div className="flex flex-wrap items-center justify-between gap-1 text-[10.5px] text-white/75">
                         <span>
                           أصناف {row.subtotalEGP} + توصيل {row.deliveryFeeEGP} · حالة: {row.status}
                         </span>
@@ -319,8 +319,8 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
       )}
 
       {/* Disputes & Evidence Section */}
-      <div className="space-y-3 pt-2 border-t border-[#ECECF2] dark:border-[#8F0E54]">
-        <div className="flex items-center gap-2 text-sm font-black text-[#D41872]">
+      <div className="space-y-3 pt-2 border-t border-[#F5B335]/40">
+        <div className="flex items-center gap-2 text-sm font-black text-[#FFD966]">
           <ShieldCheck className="w-4 h-4" />
           <span>سجل النزاعات والأدلة</span>
         </div>
@@ -348,9 +348,9 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
               setSubmittingDispute(false);
             }
           }}
-          className="basit-pearl-card rounded-2xl p-3.5 space-y-2"
+          className="basit-royale-card rounded-2xl p-3.5 space-y-2"
         >
-          <div className="text-xs font-black text-[#1F1F24] dark:text-white">
+          <div className="text-xs font-black text-white">
             فتح نزاع أو اعتراض على طلب
           </div>
 
@@ -358,7 +358,7 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
             <select
               value={orderIdInput}
               onChange={(e) => setOrderIdInput(e.target.value)}
-              className="w-full min-h-[40px] px-2.5 rounded-xl bg-[#F9F9FB] border border-[#ECECF2] text-xs font-bold"
+              className="w-full min-h-[40px] px-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white text-xs font-bold focus:outline-none focus:border-[#FFD966]"
             >
               <option value="">اختر رقم الطلب أو اكتبه بالأسفل</option>
               {selectableOrders.map((o) => (
@@ -376,7 +376,7 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
             value={orderIdInput}
             onChange={(e) => setOrderIdInput(e.target.value)}
             placeholder="رقم الطلب (مثال: BZO_...)"
-            className="w-full min-h-[40px] px-2.5 rounded-xl bg-[#F9F9FB] border border-[#ECECF2] text-xs font-mono"
+            className="w-full min-h-[40px] px-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-mono focus:outline-none focus:border-[#FFD966]"
           />
           <input
             type="text"
@@ -384,7 +384,7 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             placeholder="سبب النزاع (فرق تحصيل، تأخير، نقص طلب...)"
-            className="w-full min-h-[40px] px-2.5 rounded-xl bg-[#F9F9FB] border border-[#ECECF2] text-xs font-bold"
+            className="w-full min-h-[40px] px-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
           />
           <textarea
             required
@@ -392,14 +392,14 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
             value={details}
             onChange={(e) => setDetails(e.target.value)}
             placeholder="تفاصيل الحالة والوقائع..."
-            className="w-full p-2.5 rounded-xl bg-[#F9F9FB] border border-[#ECECF2] text-xs"
+            className="w-full p-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs focus:outline-none focus:border-[#FFD966]"
           />
           <input
             type="text"
             value={evidenceRef}
             onChange={(e) => setEvidenceRef(e.target.value)}
             placeholder="مرجع إثبات أو إيصال أو ملاحظة موثقة (اختياري)"
-            className="w-full min-h-[40px] px-2.5 rounded-xl bg-[#F9F9FB] border border-[#ECECF2] text-xs"
+            className="w-full min-h-[40px] px-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs focus:outline-none focus:border-[#FFD966]"
           />
           <button
             type="submit"
@@ -413,7 +413,7 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
 
         {/* Disputes Timeline List */}
         {displayedDisputes.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#ECECF2] p-4 text-center text-xs text-[#5C5C66]">
+          <div className="rounded-2xl border border-dashed border-[#F5B335]/50 bg-[#38003C]/70 p-4 text-center text-xs text-white/80">
             لا توجد نزاعات مسجلة لحسابك حالياً.
           </div>
         ) : (
@@ -421,13 +421,13 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
             {displayedDisputes.map((dsp) => {
               const dst = DISPUTE_STATUS_LABELS[dsp.status];
               return (
-                <div key={dsp.disputeId} className="basit-pearl-card rounded-2xl p-3.5 space-y-2">
+                <div key={dsp.disputeId} className="basit-royale-card rounded-2xl p-3.5 space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="font-mono text-[10.5px] font-black text-[#D41872]" dir="ltr">
+                      <div className="font-mono text-[10.5px] font-black text-[#FFD966]" dir="ltr">
                         {dsp.disputeId} · {dsp.orderId}
                       </div>
-                      <div className="text-xs font-black text-[#1F1F24] dark:text-white">
+                      <div className="text-xs font-black text-white">
                         {dsp.reason}
                       </div>
                     </div>
@@ -435,20 +435,20 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
                       {dst.label}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#5C5C66] dark:text-[#F3D29B]">{dsp.details}</p>
+                  <p className="text-[11px] text-white/80">{dsp.details}</p>
                   {dsp.evidenceRef && (
-                    <div className="text-[10.5px] font-bold text-[#52B714]">
+                    <div className="text-[10.5px] font-bold text-[#7CE83A]">
                       الإثبات المرفق: {dsp.evidenceRef}
                     </div>
                   )}
                   {dsp.resolutionNote && (
-                    <div className="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-900">
+                    <div className="p-2 rounded-xl bg-emerald-950/60 border border-emerald-400/60 text-[11px] font-bold text-emerald-200">
                       قرار الإدارة: {dsp.resolutionNote}
                     </div>
                   )}
-                  <div className="space-y-1 pt-1 border-t border-[#ECECF2]">
+                  <div className="space-y-1 pt-1 border-t border-[#F5B335]/30">
                     {dsp.history.map((h, i) => (
-                      <div key={i} className="text-[10px] text-[#5C5C66] flex justify-between gap-2">
+                      <div key={i} className="text-[10px] text-white/75 flex justify-between gap-2">
                         <span>
                           {h.actionAr} ({h.actorRole})
                         </span>

@@ -200,10 +200,10 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
   return (
     <div className="space-y-4">
       {/* 90-Day Trial & No Auto-Billing Guarantee Banner */}
-      <div className="rounded-3xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white p-4 space-y-2 shadow-md">
+      <div className="basit-islamic-royal-surface rounded-3xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966] text-white p-4 space-y-2 shadow-md">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-latin text-xs font-black tracking-wider">BASIT GROW SUITE</span>
-          <span className="px-2.5 py-0.5 rounded-full bg-white text-[#D41872] text-[10px] font-black">
+          <span className="font-latin text-xs font-black tracking-wider text-[#FFD966]">BASIT GROW SUITE</span>
+          <span className="px-2.5 py-0.5 rounded-full bg-[#FFD966] text-[#250027] text-[10px] font-black">
             تجربة أساسية مجانية 90 يوماً
           </span>
         </div>
@@ -212,15 +212,15 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
           التشغيل الأساسي وطلبات العملاء بعمولة 0% مجاناً لمدة 90 يوماً. أي خدمة إضافية في BASIT GROW لا تتفعل ولا تصدر لها فاتورة إلا بموافقة صريحة ومسبقة من المطعم.
         </p>
         {activeRest && (
-          <div className="rounded-xl bg-white/15 px-3 py-2 text-[11px] font-bold flex items-center justify-between">
+          <div className="rounded-xl bg-[#250027]/55 border border-[#F5B335]/55 px-3 py-2 text-[11px] font-bold flex items-center justify-between">
             <span>فترة تجربة {activeRest.nameAr} تنتهي:</span>
-            <span dir="ltr">{activeRest.trialEndsAt.slice(0, 10)} (تلقائي: معطل)</span>
+            <span dir="ltr" className="text-[#FFD966]">{activeRest.trialEndsAt.slice(0, 10)} (تلقائي: معطل)</span>
           </div>
         )}
       </div>
 
       {lastInvoice && (
-        <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 text-xs font-black text-emerald-900 flex items-center gap-2">
+        <div className="rounded-2xl bg-emerald-950/60 border border-emerald-400/60 p-3 text-xs font-black text-emerald-200 flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>تم تسجيل طلب الخدمة وإصدار الفاتورة رقم {lastInvoice} بنجاح.</span>
         </div>
@@ -230,7 +230,7 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
         <select
           value={activeRestId || ''}
           onChange={(e) => onSelectRestaurantId(e.target.value)}
-          className="w-full min-h-[42px] px-3 rounded-xl bg-white dark:bg-[#33092A] border border-[#ECECF2] text-xs font-black"
+          className="w-full min-h-[42px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/65 text-white text-xs font-black focus:outline-none focus:border-[#FFD966]"
         >
           {myRestaurants.map((r) => (
             <option key={r.restaurantId} value={r.restaurantId}>
@@ -239,8 +239,8 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
           ))}
         </select>
       ) : (
-        <div className="basit-pearl-card rounded-2xl p-3.5 flex items-center justify-between gap-2 text-xs">
-          <span className="font-bold text-[#5C5C66]">سجّل مطعمك أولاً لتفعيل خدمات النمو.</span>
+        <div className="basit-royale-card rounded-2xl p-3.5 flex items-center justify-between gap-2 text-xs">
+          <span className="font-bold text-white/85">سجّل مطعمك أولاً لتفعيل خدمات النمو.</span>
           <button
             type="button"
             onClick={onGoRegister}
@@ -256,32 +256,32 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
         {GROW_PROGRAMS.map((prog) => {
           const Icon = prog.icon;
           return (
-            <div key={prog.id} className="basit-pearl-card rounded-2xl p-3.5 space-y-2.5">
+            <div key={prog.id} className="basit-royale-card rounded-2xl p-3.5 space-y-2.5">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-[#FDF4F9] border border-[#E5B869] text-[#D41872] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#38003C] border border-[#F5B335]/70 text-[#FFD966] flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <div className="font-latin text-[10.5px] font-black text-[#D41872]">
+                    <div className="font-latin text-[10.5px] font-black text-[#FFD966]">
                       {prog.code}
                     </div>
-                    <h4 className="text-xs font-black text-[#1F1F24] dark:text-white">
+                    <h4 className="text-xs font-black text-white">
                       {prog.titleAr}
                     </h4>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-[#F9F9FB] border border-[#ECECF2] text-[10.5px] font-black text-[#52B714] tabular-nums shrink-0">
+                <span className="px-2.5 py-1 rounded-full bg-[#38003C] border border-[#F5B335]/60 text-[10.5px] font-black text-[#7CE83A] tabular-nums shrink-0">
                   {prog.priceEGP} ج.م / {prog.durationDays} يوم
                 </span>
               </div>
 
-              <p className="text-[11px] text-[#5C5C66] dark:text-[#F3D29B] leading-relaxed">
+              <p className="text-[11px] text-white/80 leading-relaxed">
                 {prog.subtitleAr}
               </p>
 
               {prog.criteriaAr && (
-                <div className="rounded-xl bg-amber-50 border border-amber-200 p-2 text-[10.5px] font-bold text-amber-900">
+                <div className="rounded-xl bg-[#38003C] border border-[#F5B335]/55 p-2 text-[10.5px] font-bold text-[#FFD966]">
                   {prog.criteriaAr}
                 </div>
               )}
@@ -304,41 +304,41 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
 
       {/* Explicit Consent Confirmation Modal */}
       {selectedProgram && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+        <div className="fixed inset-0 z-50 bg-[#250027]/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3">
           <form
             onSubmit={handleConfirmSubscription}
-            className="w-full max-w-[410px] rounded-3xl bg-white dark:bg-[#33092A] border border-[#E5B869] p-4 space-y-3 shadow-2xl"
+            className="w-full max-w-[410px] rounded-3xl basit-royale-card text-white p-4 space-y-3 shadow-2xl"
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <div className="font-latin text-[11px] font-black text-[#D41872]">
+                <div className="font-latin text-[11px] font-black text-[#FFD966]">
                   {selectedProgram.code}
                 </div>
-                <h4 className="text-sm font-black text-[#1F1F24] dark:text-white">
+                <h4 className="text-sm font-black text-white">
                   تأكيد الموافقة الصريحة على الخدمة المدفوعة
                 </h4>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedProgram(null)}
-                className="w-8 h-8 rounded-full bg-[#F9F9FB] flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#38003C] border border-[#F5B335]/60 text-white flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="rounded-2xl bg-[#F9F9FB] dark:bg-[#4F0C36] p-3 space-y-1.5 text-xs">
+            <div className="rounded-2xl bg-[#38003C] border border-[#F5B335]/55 p-3 space-y-1.5 text-xs">
               <div className="flex justify-between">
-                <span className="text-[#5C5C66]">المطعم المستفيد</span>
-                <span className="font-black">{activeRest?.nameAr}</span>
+                <span className="text-white/75">المطعم المستفيد</span>
+                <span className="font-black text-white">{activeRest?.nameAr}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#5C5C66]">النطاق والمدة</span>
-                <span className="font-black">{selectedProgram.durationDays} يوم</span>
+                <span className="text-white/75">النطاق والمدة</span>
+                <span className="font-black text-white">{selectedProgram.durationDays} يوم</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#5C5C66]">التكلفة الواضحة</span>
-                <span className="font-black text-[#D41872] tabular-nums">
+                <span className="text-white/75">التكلفة الواضحة</span>
+                <span className="font-black text-[#FFD966] tabular-nums">
                   {selectedProgram.priceEGP} ج.م (شامل الفاتورة)
                 </span>
               </div>
@@ -352,7 +352,7 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
                   value={entityClientName}
                   onChange={(e) => setEntityClientName(e.target.value)}
                   placeholder="اسم الجهة أو الشركة طالبة الوجبات *"
-                  className="w-full min-h-[40px] px-3 rounded-xl bg-[#F9F9FB] border border-[#ECECF2] text-xs font-bold"
+                  className="w-full min-h-[40px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
                 />
                 <input
                   type="number"
@@ -361,17 +361,17 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
                   value={monthlyMealsTarget}
                   onChange={(e) => setMonthlyMealsTarget(Number(e.target.value))}
                   placeholder="متوسط عدد الوجبات الشهرية"
-                  className="w-full min-h-[40px] px-3 rounded-xl bg-[#F9F9FB] border border-[#ECECF2] text-xs font-bold"
+                  className="w-full min-h-[40px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
                 />
               </div>
             )}
 
-            <label className="flex items-start gap-2.5 p-3 rounded-2xl bg-[#FDF4F9] border border-[#E5B869] text-[11px] font-bold text-[#1F1F24] cursor-pointer">
+            <label className="flex items-start gap-2.5 p-3 rounded-2xl bg-[#38003C] border border-[#F5B335]/65 text-[11px] font-bold text-white cursor-pointer">
               <input
                 type="checkbox"
                 checked={consentAccepted}
                 onChange={(e) => setConsentAccepted(e.target.checked)}
-                className="mt-0.5 w-4 h-4 accent-[#D41872] shrink-0"
+                className="mt-0.5 w-4 h-4 accent-[#FF3BCF] shrink-0"
               />
               <span>
                 أقر بالموافقة الصريحة على تفعيل باقة «{selectedProgram.titleAr}» بقيمة{' '}

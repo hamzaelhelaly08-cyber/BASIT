@@ -340,14 +340,14 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
   return (
     <div className="space-y-3.5">
       {/* Sub-navigation between Discovery and My Orders */}
-      <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#F9F9FB] dark:bg-[#4F0C36] border border-[#ECECF2] dark:border-[#8F0E54]">
+      <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#38003C] border border-[#F5B335]/60">
         <button
           type="button"
           onClick={() => setSubTab('discover')}
           className={`min-h-[44px] rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
             subTab === 'discover'
-              ? 'bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white shadow-xs'
-              : 'text-[#5C5C66] dark:text-[#F3D29B]'
+              ? 'basit-glass-btn-primary text-white border border-[#FFD966] shadow-xs'
+              : 'text-white/80 hover:text-[#FFD966]'
           }`}
         >
           <Store className="w-4 h-4" />
@@ -358,8 +358,8 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
           onClick={() => setSubTab('orders')}
           className={`min-h-[44px] rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
             subTab === 'orders'
-              ? 'bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white shadow-xs'
-              : 'text-[#5C5C66] dark:text-[#F3D29B]'
+              ? 'basit-glass-btn-primary text-white border border-[#FFD966] shadow-xs'
+              : 'text-white/80 hover:text-[#FFD966]'
           }`}
         >
           <ShoppingBag className="w-4 h-4" />
@@ -371,13 +371,13 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
         <div className="space-y-3">
           {/* Search & Categories */}
           <div className="basit-glass-search rounded-2xl px-3 py-2 flex items-center gap-2">
-            <Search className="w-4 h-4 text-[#D41872] shrink-0" />
+            <Search className="w-4 h-4 text-[#FFD966] shrink-0" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="ابحث باسم المطعم، المدينة، أو نوع الطعام..."
-              className="w-full bg-transparent text-xs font-bold text-[#1F1F24] dark:text-white focus:outline-none min-h-[34px]"
+              className="w-full bg-transparent text-xs font-bold text-white placeholder:text-white/55 focus:outline-none min-h-[34px]"
             />
           </div>
 
@@ -390,8 +390,8 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                   onClick={() => setSelectedCategory(cat)}
                   className={`min-h-[36px] px-3 rounded-full text-[11px] font-bold whitespace-nowrap cursor-pointer border ${
                     selectedCategory === cat
-                      ? 'bg-[#D41872] text-white border-[#D41872]'
-                      : 'bg-white dark:bg-[#33092A] text-[#5C5C66] dark:text-[#F3D29B] border-[#ECECF2] dark:border-[#8F0E54]'
+                      ? 'basit-glass-btn-primary text-white border-[#FFD966]'
+                      : 'bg-[#38003C] text-white/85 border-[#F5B335]/55 hover:border-[#FFD966]'
                   }`}
                 >
                   {cat}
@@ -402,15 +402,15 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
 
           {/* Restaurant Grid or Clean Empty State */}
           {filteredRestaurants.length === 0 ? (
-            <div className="basit-pearl-card rounded-3xl p-5 text-center space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-[#FDF4F9] dark:bg-[#4F0C36] text-[#F3D29B] mx-auto flex items-center justify-center">
+            <div className="basit-royale-card rounded-3xl p-5 text-center space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-[#38003C] border border-[#F5B335]/65 text-[#FFD966] mx-auto flex items-center justify-center">
                 <Store className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
+                <h3 className="text-sm font-black text-white">
                   لا توجد مطاعم منشورة مطابقة حالياً
                 </h3>
-                <p className="text-xs text-[#5C5C66] dark:text-[#F3D29B] leading-relaxed">
+                <p className="text-xs text-white/80 leading-relaxed">
                   يظهر هنا فقط المطاعم المعتمدة رسمياً من إدارة باسط بعمولة 0% على الطلبات. يمكنك تسجيل مطعم جديد الآن ليظهر هنا بعد المراجعة والاعتماد.
                 </p>
               </div>
@@ -441,27 +441,27 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                       const zList = zones.filter((z) => z.branchId === firstBranch?.branchId && z.isActive);
                       setDeliveryZone(zList[0]?.zoneNameAr || firstBranch?.zones[0] || '');
                     }}
-                    className="basit-pearl-card rounded-2xl p-3.5 text-start space-y-2.5 cursor-pointer"
+                    className="basit-royale-card rounded-2xl p-3.5 text-start space-y-2.5 cursor-pointer"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 space-y-0.5">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
+                          <h3 className="text-sm font-black text-white">
                             {rest.nameAr}
                           </h3>
                           {promoBadge === 'SPOTLIGHT' && (
-                            <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[9.5px] font-black inline-flex items-center gap-1">
+                            <span className="px-2 py-0.5 rounded-full bg-[#FFD966] text-[#250027] text-[9.5px] font-black inline-flex items-center gap-1">
                               <Sparkles className="w-3 h-3" />
                               <span>SPOTLIGHT</span>
                             </span>
                           )}
                           {promoBadge === 'BOOST' && (
-                            <span className="px-2 py-0.5 rounded-full bg-[#FDF4F9] text-[#D41872] border border-[#E5B869] text-[9.5px] font-black">
+                            <span className="px-2 py-0.5 rounded-full bg-[#38003C] text-[#FFD966] border border-[#F5B335] text-[9.5px] font-black">
                               مُروّج
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] font-bold text-[#D41872]">
+                        <div className="text-[11px] font-bold text-[#FFD966]">
                           {rest.cuisineCategory} · {rest.city}
                         </div>
                       </div>
@@ -474,26 +474,26 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#5C5C66] dark:text-[#F3D29B]">
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-white/80">
                       <span className="inline-flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-[#D41872]" />
+                        <Clock className="w-3.5 h-3.5 text-[#FFD966]" />
                         {rest.hoursText}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-[#52B714]" />
+                        <MapPin className="w-3.5 h-3.5 text-[#7CE83A]" />
                         توصيل من {firstBranch?.deliveryFeeEGP ?? 0} ج.م
                       </span>
                       {rest.ratingCount > 0 && (
-                        <span className="inline-flex items-center gap-1 font-bold text-amber-600">
-                          <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
+                        <span className="inline-flex items-center gap-1 font-bold text-[#FFD966]">
+                          <Star className="w-3.5 h-3.5 fill-[#FFD966] text-[#FFD966]" />
                           {rest.ratingAvg} ({rest.ratingCount})
                         </span>
                       )}
                     </div>
 
-                    <div className="pt-2 border-t border-[#ECECF2] dark:border-[#8F0E54] flex items-center justify-between text-[10.5px] font-bold">
-                      <span className="text-[#52B714]">عمولة باسط: 0% · الطلب مباشر للمطعم</span>
-                      <span className="text-[#D41872]">عرض المنيو والطلب ←</span>
+                    <div className="pt-2 border-t border-[#F5B335]/35 flex items-center justify-between text-[10.5px] font-bold">
+                      <span className="text-[#7CE83A]">عمولة باسط: 0% · الطلب مباشر للمطعم</span>
+                      <span className="text-[#FFD966]">عرض المنيو والطلب ←</span>
                     </div>
                   </button>
                 );
@@ -510,7 +510,7 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
             <button
               type="button"
               onClick={() => setSelectedRestId(null)}
-              className="min-h-[40px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#4F0C36] border border-[#ECECF2] text-xs font-black text-[#F3D29B] cursor-pointer"
+              className="min-h-[40px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-xs font-black text-[#FFD966] cursor-pointer"
             >
               → الرجوع لقائمة المطاعم
             </button>
@@ -524,13 +524,13 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
           </div>
 
           {/* Transparent Legal & Commercial Disclosure Banner */}
-          <div className="rounded-2xl bg-[#FDF4F9] dark:bg-[#4F0C36] border border-[#E5B869] p-3.5 space-y-2">
+          <div className="basit-royale-card rounded-2xl p-3.5 space-y-2">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
+                <h3 className="text-base font-black text-white">
                   {activeRestaurant.nameAr}
                 </h3>
-                <p className="text-[11px] font-bold text-[#5C5C66] dark:text-[#F3D29B]">
+                <p className="text-[11px] font-bold text-white/80">
                   {activeRestaurant.addressAr} · {activeRestaurant.hoursText}
                 </p>
               </div>
@@ -538,7 +538,7 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                 عمولة باسط 0%
               </span>
             </div>
-            <div className="text-[11px] font-bold text-[#8F0E54] dark:text-[#E5B869] flex items-center gap-1.5">
+            <div className="text-[11px] font-bold text-[#FFD966] flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 shrink-0" />
               <span>
                 البائع والمسؤول عن التجهيز والتوصيل والتحصيل: {activeRestaurant.nameAr} (الدفع مباشرة للمطعم)
@@ -558,8 +558,8 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                     }}
                     className={`min-h-[36px] px-3 rounded-xl text-[11px] font-black border cursor-pointer ${
                       activeBranch?.branchId === br.branchId
-                        ? 'bg-[#D41872] text-white border-[#D41872]'
-                        : 'bg-white dark:bg-[#33092A] text-[#1F1F24] dark:text-white border-[#ECECF2]'
+                        ? 'basit-glass-btn-primary text-white border-[#FFD966]'
+                        : 'bg-[#38003C] text-white/85 border-[#F5B335]/55'
                     }`}
                   >
                     {br.nameAr} ({br.isOpen ? 'مفتوح' : 'مغلق'})
@@ -571,22 +571,22 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
 
           {/* Menu Items */}
           <div className="space-y-2">
-            <h4 className="text-xs font-black text-[#1F1F24] dark:text-white">
+            <h4 className="text-xs font-black text-white">
               قائمة الأصناف ({restaurantProducts.length})
             </h4>
             {restaurantProducts.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#ECECF2] p-4 text-center text-xs text-[#5C5C66]">
+              <div className="rounded-2xl border border-dashed border-[#F5B335]/50 bg-[#38003C]/70 p-4 text-center text-xs text-white/80">
                 لم يضف المطعم أصنافاً للمنيو بعد.
               </div>
             ) : (
               restaurantProducts.map((prod) => (
                 <div
                   key={prod.productId}
-                  className="basit-pearl-card rounded-2xl p-3 flex items-center justify-between gap-3"
+                  className="basit-royale-card rounded-2xl p-3 flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0 space-y-0.5">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[10px] font-bold text-[#D41872]">
+                      <span className="text-[10px] font-bold text-[#FFD966]">
                         {prod.categoryNameAr}
                       </span>
                       {!prod.isAvailable && (
@@ -595,15 +595,15 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                         </span>
                       )}
                     </div>
-                    <div className="text-xs font-black text-[#1F1F24] dark:text-white">
+                    <div className="text-xs font-black text-white">
                       {prod.nameAr}
                     </div>
                     {prod.descriptionAr && (
-                      <div className="text-[11px] text-[#5C5C66] dark:text-[#F3D29B] line-clamp-2">
+                      <div className="text-[11px] text-white/80 line-clamp-2">
                         {prod.descriptionAr}
                       </div>
                     )}
-                    <div className="text-xs font-black text-[#52B714] tabular-nums">
+                    <div className="text-xs font-black text-[#7CE83A] tabular-nums">
                       {prod.priceEGP} ج.م
                     </div>
                   </div>
@@ -626,16 +626,16 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
           {cart.restaurantId === activeRestaurant.restaurantId && cart.items.length > 0 && (
             <form
               onSubmit={handlePlaceOrder}
-              className="rounded-3xl bg-white dark:bg-[#33092A] border-2 border-[#D41872] p-4 space-y-3 shadow-md"
+              className="basit-royale-card rounded-3xl border-2 border-[#FFD966] p-4 space-y-3 shadow-md"
             >
               <div className="flex items-center justify-between">
-                <h4 className="text-sm font-black text-[#D41872]">
+                <h4 className="text-sm font-black text-[#FFD966]">
                   سلة طلبك المباشر ({cart.items.length})
                 </h4>
                 <button
                   type="button"
                   onClick={() => onChangeCart({ restaurantId: null, branchId: null, items: [] })}
-                  className="text-[11px] font-bold text-rose-600 inline-flex items-center gap-1 cursor-pointer"
+                  className="text-[11px] font-bold text-rose-300 inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>إفراغ</span>
@@ -646,13 +646,13 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                 {cart.items.map((it) => (
                   <div
                     key={it.product.productId}
-                    className="flex items-center justify-between gap-2 text-xs bg-[#F9F9FB] dark:bg-[#4F0C36] p-2.5 rounded-xl"
+                    className="flex items-center justify-between gap-2 text-xs bg-[#38003C] border border-[#F5B335]/45 p-2.5 rounded-xl"
                   >
                     <div className="min-w-0">
-                      <div className="font-black text-[#1F1F24] dark:text-white truncate">
+                      <div className="font-black text-white truncate">
                         {it.product.nameAr}
                       </div>
-                      <div className="text-[11px] text-[#5C5C66] tabular-nums">
+                      <div className="text-[11px] text-white/75 tabular-nums">
                         {it.product.priceEGP} × {it.quantity} = {it.product.priceEGP * it.quantity} ج.م
                       </div>
                     </div>
@@ -660,15 +660,15 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                       <button
                         type="button"
                         onClick={() => updateCartQty(it.product.productId, -1)}
-                        className="w-8 h-8 rounded-lg bg-white border border-[#ECECF2] flex items-center justify-center cursor-pointer"
+                        className="w-8 h-8 rounded-lg bg-[#250027] border border-[#F5B335]/60 text-white flex items-center justify-center cursor-pointer"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
-                      <span className="w-5 text-center font-black tabular-nums">{it.quantity}</span>
+                      <span className="w-5 text-center font-black text-white tabular-nums">{it.quantity}</span>
                       <button
                         type="button"
                         onClick={() => updateCartQty(it.product.productId, 1)}
-                        className="w-8 h-8 rounded-lg bg-[#D41872] text-white flex items-center justify-center cursor-pointer"
+                        className="w-8 h-8 rounded-lg basit-glass-btn-primary text-white flex items-center justify-center cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -679,14 +679,14 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
 
               {/* Zone, Customer Info, Expected Direct Payment */}
               <div className="space-y-2 pt-1">
-                <label className="block text-[11px] font-black text-[#1F1F24] dark:text-white">
+                <label className="block text-[11px] font-black text-[#FFD966]">
                   نطاق التوصيل (توصيل المطعم)
                 </label>
                 <select
                   value={deliveryZone}
                   onChange={(e) => setDeliveryZone(e.target.value)}
                   required
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#4F0C36] border border-[#ECECF2] text-xs font-bold"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white text-xs font-bold focus:outline-none focus:border-[#FFD966]"
                 >
                   <option value="">اختر منطقة التوصيل المغطاة</option>
                   {branchZones.map((z) => (
@@ -703,7 +703,7 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="الاسم الكامل"
-                    className="w-full min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#4F0C36] border border-[#ECECF2] text-xs font-bold"
+                    className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
                   />
                   <input
                     type="tel"
@@ -712,7 +712,7 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     placeholder="01XXXXXXXXX"
-                    className="w-full min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#4F0C36] border border-[#ECECF2] text-xs font-bold"
+                    className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
                   />
                 </div>
 
@@ -722,7 +722,7 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                   value={deliveryAddress}
                   onChange={(e) => setDeliveryAddress(e.target.value)}
                   placeholder="العنوان بالتفصيل (الشارع، العمارة، الدور، الشقة)"
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#4F0C36] border border-[#ECECF2] text-xs font-bold"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
                 />
 
                 <div className="grid grid-cols-2 gap-2">
@@ -731,8 +731,8 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                     onClick={() => setPaymentMethod('cash')}
                     className={`min-h-[44px] px-2 rounded-xl border text-xs font-black cursor-pointer ${
                       paymentMethod === 'cash'
-                        ? 'bg-[#D41872]/10 border-[#D41872] text-[#D41872]'
-                        : 'border-[#ECECF2] text-[#5C5C66]'
+                        ? 'basit-glass-btn-primary border-[#FFD966] text-white'
+                        : 'bg-[#38003C] border-[#F5B335]/55 text-white/80'
                     }`}
                   >
                     كاش مباشر للمطعم
@@ -742,8 +742,8 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                     onClick={() => setPaymentMethod('electronic')}
                     className={`min-h-[44px] px-2 rounded-xl border text-xs font-black cursor-pointer ${
                       paymentMethod === 'electronic'
-                        ? 'bg-[#D41872]/10 border-[#D41872] text-[#D41872]'
-                        : 'border-[#ECECF2] text-[#5C5C66]'
+                        ? 'basit-glass-btn-primary border-[#FFD966] text-white'
+                        : 'bg-[#38003C] border-[#F5B335]/55 text-white/80'
                     }`}
                   >
                     إلكتروني لقناة المطعم
@@ -752,22 +752,22 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
               </div>
 
               {/* Financial Breakdown (Strictly Zero Commission) */}
-              <div className="rounded-2xl bg-[#F9F9FB] dark:bg-[#4F0C36] p-3 space-y-1 text-xs">
+              <div className="rounded-2xl bg-[#38003C] border border-[#F5B335]/50 p-3 space-y-1 text-xs text-white">
                 <div className="flex justify-between">
-                  <span className="text-[#5C5C66]">قيمة الأصناف</span>
+                  <span className="text-white/80">قيمة الأصناف</span>
                   <span className="font-bold tabular-nums">{cartTotals.subtotalEGP} ج.م</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#5C5C66]">رسوم توصيل المطعم</span>
+                  <span className="text-white/80">رسوم توصيل المطعم</span>
                   <span className="font-bold tabular-nums">{cartTotals.deliveryFeeEGP} ج.م</span>
                 </div>
-                <div className="flex justify-between text-[#52B714]">
+                <div className="flex justify-between text-[#7CE83A]">
                   <span className="font-bold">عمولة باسط</span>
                   <span className="font-black tabular-nums">0 ج.م (0%)</span>
                 </div>
-                <div className="flex justify-between pt-1.5 border-t border-[#ECECF2] text-sm font-black">
+                <div className="flex justify-between pt-1.5 border-t border-[#F5B335]/40 text-sm font-black">
                   <span>الإجمالي المستحق للمطعم مباشرة</span>
-                  <span className="text-[#D41872] tabular-nums">{cartTotals.totalEGP} ج.م</span>
+                  <span className="text-[#FFD966] tabular-nums">{cartTotals.totalEGP} ج.م</span>
                 </div>
               </div>
 
@@ -794,8 +794,8 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
       {subTab === 'orders' && (
         <div className="space-y-3">
           {!isAuthenticated ? (
-            <div className="basit-pearl-card rounded-3xl p-5 text-center space-y-3">
-              <p className="text-xs font-bold text-[#5C5C66]">
+            <div className="basit-royale-card rounded-3xl p-5 text-center space-y-3">
+              <p className="text-xs font-bold text-white/85">
                 سجّل الدخول بحساب باسط لمتابعة طلباتك المباشرة، التقييم، وإعادة الطلب.
               </p>
               <button
@@ -807,8 +807,8 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
               </button>
             </div>
           ) : myOrders.length === 0 ? (
-            <div className="basit-pearl-card rounded-3xl p-5 text-center space-y-2">
-              <p className="text-xs font-bold text-[#5C5C66]">
+            <div className="basit-royale-card rounded-3xl p-5 text-center space-y-2">
+              <p className="text-xs font-bold text-white/85">
                 لا توجد طلبات مسجلة باسمك في BASIT ZERO حتى الآن.
               </p>
               <button
@@ -823,16 +823,16 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
             myOrders.map((ord) => {
               const st = ORDER_STATUS_AR[ord.status];
               return (
-                <div key={ord.orderId} className="basit-pearl-card rounded-2xl p-3.5 space-y-2.5">
+                <div key={ord.orderId} className="basit-royale-card rounded-2xl p-3.5 space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="font-mono text-[10.5px] font-black text-[#D41872]" dir="ltr">
+                      <div className="font-mono text-[10.5px] font-black text-[#FFD966]" dir="ltr">
                         {ord.orderId}
                       </div>
-                      <div className="text-sm font-black text-[#1F1F24] dark:text-white">
+                      <div className="text-sm font-black text-white">
                         {ord.restaurantNameAr}
                       </div>
-                      <div className="text-[11px] text-[#5C5C66]">
+                      <div className="text-[11px] text-white/75">
                         {ord.branchNameAr} · {ord.deliveryZone}
                       </div>
                     </div>
@@ -841,15 +841,15 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                     </span>
                   </div>
 
-                  <div className="text-xs text-[#1F1F24] dark:text-[#F9F9FB] bg-[#F9F9FB] dark:bg-[#4F0C36] p-2.5 rounded-xl">
+                  <div className="text-xs text-white bg-[#38003C] border border-[#F5B335]/40 p-2.5 rounded-xl">
                     {ord.itemsSummary}
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-                    <span className="tabular-nums text-[#D41872]">
+                    <span className="tabular-nums text-[#FFD966]">
                       الإجمالي: {ord.totalEGP} ج.م (عمولة باسط 0 ج.م)
                     </span>
-                    <span className="text-[10.5px] text-[#5C5C66]">
+                    <span className="text-[10.5px] text-white/75">
                       الدفع: {ord.paymentMethodExpected === 'cash' ? 'كاش مباشر' : 'إلكتروني للمطعم'}
                     </span>
                   </div>
@@ -885,7 +885,7 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                           setRatingScore(5);
                           setRatingComment('');
                         }}
-                        className="min-h-[38px] px-3 rounded-xl bg-amber-100 text-amber-900 text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
+                        className="min-h-[38px] px-3 rounded-xl bg-[#FFD966] text-[#250027] text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
                       >
                         <Star className="w-3.5 h-3.5" />
                         <span>تقييم الطلب</span>
@@ -895,7 +895,7 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleReorder(ord)}
-                      className="min-h-[38px] px-3 rounded-xl bg-[#FDF4F9] border border-[#E5B869] text-[#D41872] text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
+                      className="min-h-[38px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/65 text-[#FFD966] text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>إعادة الطلب</span>
@@ -908,7 +908,7 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                         setDisputeReason('');
                         setDisputeDetails('');
                       }}
-                      className="min-h-[38px] px-3 rounded-xl bg-slate-100 text-slate-800 text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
+                      className="min-h-[38px] px-3 rounded-xl bg-[#38003C] border border-rose-400/50 text-rose-200 text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
                     >
                       <AlertTriangle className="w-3.5 h-3.5" />
                       <span>شكوى / نزاع</span>
@@ -917,7 +917,7 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
 
                   {/* Inline rating drawer */}
                   {ratingOrderId === ord.orderId && (
-                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+                    <div className="p-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 space-y-2">
                       <div className="flex items-center gap-1.5">
                         {[1, 2, 3, 4, 5].map((n) => (
                           <button
@@ -928,7 +928,7 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                           >
                             <Star
                               className={`w-5 h-5 ${
-                                n <= ratingScore ? 'fill-amber-400 text-amber-500' : 'text-slate-300'
+                                n <= ratingScore ? 'fill-[#FFD966] text-[#FFD966]' : 'text-white/30'
                               }`}
                             />
                           </button>
@@ -939,7 +939,7 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                         value={ratingComment}
                         onChange={(e) => setRatingComment(e.target.value)}
                         placeholder="رأيك في جودة الوجبة وسرعة توصيل المطعم"
-                        className="w-full min-h-[38px] px-2.5 rounded-lg bg-white border border-amber-200 text-xs"
+                        className="w-full min-h-[38px] px-2.5 rounded-lg bg-[#250027] border border-[#F5B335]/55 text-white placeholder:text-white/55 text-xs focus:outline-none focus:border-[#FFD966]"
                       />
                       <div className="flex gap-2">
                         <button
@@ -957,14 +957,14 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                               onToast(err instanceof Error ? err.message : 'تعذر حفظ التقييم.');
                             }
                           }}
-                          className="min-h-[36px] px-3 rounded-lg bg-amber-600 text-white text-xs font-black cursor-pointer"
+                          className="min-h-[36px] px-3 rounded-lg basit-glass-btn-primary text-white text-xs font-black cursor-pointer"
                         >
                           حفظ التقييم
                         </button>
                         <button
                           type="button"
                           onClick={() => setRatingOrderId(null)}
-                          className="min-h-[36px] px-3 rounded-lg bg-white text-xs font-bold cursor-pointer"
+                          className="min-h-[36px] px-3 rounded-lg bg-[#250027] border border-[#F5B335]/50 text-white text-xs font-bold cursor-pointer"
                         >
                           إلغاء
                         </button>
@@ -974,20 +974,20 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
 
                   {/* Inline dispute drawer */}
                   {disputeOrderId === ord.orderId && (
-                    <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 space-y-2">
+                    <div className="p-3 rounded-xl bg-rose-950/65 border border-rose-400/55 space-y-2">
                       <input
                         type="text"
                         value={disputeReason}
                         onChange={(e) => setDisputeReason(e.target.value)}
                         placeholder="سبب الشكوى أو النزاع"
-                        className="w-full min-h-[38px] px-2.5 rounded-lg bg-white border border-rose-200 text-xs font-bold"
+                        className="w-full min-h-[38px] px-2.5 rounded-lg bg-[#250027] border border-rose-400/50 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none"
                       />
                       <input
                         type="text"
                         value={disputeDetails}
                         onChange={(e) => setDisputeDetails(e.target.value)}
                         placeholder="تفاصيل إضافية (نقص صنف، تأخير، فرق مبلغ...)"
-                        className="w-full min-h-[38px] px-2.5 rounded-lg bg-white border border-rose-200 text-xs"
+                        className="w-full min-h-[38px] px-2.5 rounded-lg bg-[#250027] border border-rose-400/50 text-white placeholder:text-white/55 text-xs focus:outline-none"
                       />
                       <div className="flex gap-2">
                         <button
@@ -1013,7 +1013,7 @@ export const BasitZeroCustomerView: React.FC<BasitZeroCustomerViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setDisputeOrderId(null)}
-                          className="min-h-[36px] px-3 rounded-lg bg-white text-xs font-bold cursor-pointer"
+                          className="min-h-[36px] px-3 rounded-lg bg-[#250027] border border-rose-400/50 text-white text-xs font-bold cursor-pointer"
                         >
                           إغلاق
                         </button>
