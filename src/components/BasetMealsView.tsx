@@ -69,7 +69,7 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
       <div
         role="tablist"
         aria-label={isRtl ? 'فئات وجبات باسط الثلاث' : 'Three BASIT Meal Categories'}
-        className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] shadow-xs"
+        className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-[#33092A] border border-[#ECECF2] shadow-xs"
       >
         {categories.map((cat) => {
           const Icon = cat.icon;
@@ -85,13 +85,13 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
                 active
                   ? cat.id === 'emergency'
                     ? 'bg-[#DC2626] text-white shadow-sm'
-                    : 'bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white shadow-sm'
-                  : 'text-[#1F1F24] dark:text-[#F9F9FB] hover:bg-[#F9F9FB] dark:hover:bg-[#2A1B28]'
+                    : 'bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white shadow-sm'
+                  : 'text-[#1F1F24] dark:text-[#F9F9FB] hover:bg-[#F9F9FB] dark:hover:bg-[#8F0E54]'
               }`}
             >
               <Icon
                 className={`w-4 h-4 shrink-0 ${
-                  active ? 'text-white' : cat.id === 'emergency' ? 'text-[#DC2626]' : 'text-[#E91E79]'
+                  active ? 'text-white' : cat.id === 'emergency' ? 'text-[#DC2626]' : 'text-[#D41872]'
                 }`}
               />
               <span>{isRtl ? cat.titleAr : cat.titleEn}</span>
@@ -115,8 +115,8 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
 
       {/* Category 2: وجبات الإغاثة والكوارث (Visual Card + Concise Icon Specs Only) */}
       {activeCategory === 'relief' && (
-        <div className="rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] overflow-hidden shadow-xs">
-          <div className="aspect-[16/9] w-full bg-[#1F1F24] overflow-hidden">
+        <div className="rounded-3xl bg-white dark:bg-[#33092A] border border-[#ECECF2] overflow-hidden shadow-xs">
+          <div className="aspect-[16/9] w-full bg-[#4F0C36] overflow-hidden">
             <img
               src={CHARITY_CARAVAN_CARTONS_IMG}
               alt={isRtl ? 'قافلة الإغاثة والكوارث' : 'Disaster Relief Convoy'}
@@ -125,20 +125,20 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
           </div>
           <div className="p-3.5 space-y-3">
             <div className="grid grid-cols-2 gap-2 text-[11px] font-black">
-              <div className="p-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] flex items-center gap-2">
+              <div className="p-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#4F0C36] flex items-center gap-2">
                 <PackageCheck className="w-4 h-4 text-[#52B714] shrink-0" />
                 <span>{isRtl ? 'عبوات إغاثة معقمة' : 'Sealed Packs'}</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] flex items-center gap-2">
-                <Truck className="w-4 h-4 text-[#E91E79] shrink-0" />
+              <div className="p-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#4F0C36] flex items-center gap-2">
+                <Truck className="w-4 h-4 text-[#D41872] shrink-0" />
                 <span>{isRtl ? '5 مطابخ مركزية' : '5 Kitchens'}</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-[#E91E79] shrink-0" />
+              <div className="p-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#4F0C36] flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-[#D41872] shrink-0" />
                 <span className="truncate tabular-nums">ADIB: 200000584581</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#E91E79] shrink-0" />
+              <div className="p-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#4F0C36] flex items-center gap-2">
+                <Phone className="w-4 h-4 text-[#D41872] shrink-0" />
                 <span dir="ltr" className="font-mono">{VODAFONE_CASH_NUMBER}</span>
               </div>
             </div>
@@ -146,7 +146,7 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
             <button
               type="button"
               onClick={onOpenReliefQuoteModal}
-              className="w-full min-h-[46px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+              className="w-full min-h-[46px] rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
             >
               <ShieldAlert className="w-4 h-4 text-white" />
               <span>{isRtl ? 'تنسيق قافلة إغاثة' : 'Coordinate Relief Convoy'}</span>
@@ -157,18 +157,18 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
 
       {/* Category 3: الوجبات الطارئة (Icon-Driven Concise Specs + Direct CTA) */}
       {activeCategory === 'emergency' && (
-        <div className="rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] p-4 space-y-3.5 shadow-xs">
+        <div className="rounded-3xl bg-white dark:bg-[#33092A] border border-[#ECECF2] p-4 space-y-3.5 shadow-xs">
           <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-black">
             <div className="p-2.5 rounded-2xl bg-red-50 dark:bg-red-950/30 flex flex-col items-center gap-1.5">
               <Siren className="w-5 h-5 text-[#DC2626]" />
               <span>{isRtl ? 'استجابة 24/7' : '24/7 Dispatch'}</span>
             </div>
-            <div className="p-2.5 rounded-2xl bg-[#F9F9FB] dark:bg-[#2A1B28] flex flex-col items-center gap-1.5">
+            <div className="p-2.5 rounded-2xl bg-[#F9F9FB] dark:bg-[#4F0C36] flex flex-col items-center gap-1.5">
               <PackageCheck className="w-5 h-5 text-[#52B714]" />
               <span>{isRtl ? '50–5,000+ وجبة' : '50–5,000+ Meals'}</span>
             </div>
-            <div className="p-2.5 rounded-2xl bg-[#F9F9FB] dark:bg-[#2A1B28] flex flex-col items-center gap-1.5">
-              <Truck className="w-5 h-5 text-[#E91E79]" />
+            <div className="p-2.5 rounded-2xl bg-[#F9F9FB] dark:bg-[#4F0C36] flex flex-col items-center gap-1.5">
+              <Truck className="w-5 h-5 text-[#D41872]" />
               <span>{isRtl ? 'كافة المحافظات' : 'Nationwide'}</span>
             </div>
           </div>

@@ -166,7 +166,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
   };
 
   const renderEmployee10Card = () => (
-    <div className="rounded-[24px] bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white p-4 sm:p-5 border border-[#ECECF2] shadow-xl space-y-4">
+    <div className="rounded-[24px] bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white p-4 sm:p-5 border border-[#ECECF2] shadow-xl space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl basit-glass-btn-yellow flex items-center justify-center shrink-0">
@@ -190,13 +190,13 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
           <div className="flex items-center gap-2.5">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
             <div className="text-xs font-black">
-              تم تسجيل طلب الكوبون برقم <span className="font-mono text-[#FF4D8D]">{empBookingId}</span> وإشعار المالك!
+              تم تسجيل طلب الكوبون برقم <span className="font-mono text-[#D41872]">{empBookingId}</span> وإشعار المالك!
             </div>
           </div>
           <button
             type="button"
             onClick={() => setEmpBookingId(null)}
-            className="px-3 py-1.5 rounded-xl bg-[#FF4D8D] text-white text-xs font-black cursor-pointer"
+            className="px-3 py-1.5 rounded-xl bg-[#D41872] text-white text-xs font-black cursor-pointer"
           >
             طلب جديد
           </button>
@@ -265,7 +265,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
           </div>
           <div className="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between gap-2 pt-1">
             <span className="text-[11px] text-[#F8FAFC]/90 font-semibold flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#FF4D8D]" />
+              <ShieldCheck className="w-4 h-4 text-[#D41872]" />
               <span>يُطبق الخصم بعد مطابقة الكود مع القطاعات المتعاقدة بقطاع مول العين فقط.</span>
             </span>
             <button
@@ -324,9 +324,9 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigateSection('al_ain_restaurants')}
-            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] hover:border-[#FFB3CE] text-xs font-extrabold text-[#1F1F24] dark:text-[#F9F9FB] cursor-pointer whitespace-nowrap"
+            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] hover:border-[#E5B869] text-xs font-extrabold text-[#1F1F24] dark:text-[#F9F9FB] cursor-pointer whitespace-nowrap"
           >
-            <BackIcon className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D]" />
+            <BackIcon className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B]" />
             <span>
               {isRtl ? 'العودة إلى مطاعم العين' : 'Back to Al Ain Restaurants'}
             </span>
@@ -347,8 +347,8 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
               onClick={() => onNavigateSection(tab.id)}
               className={`min-h-[44px] px-3 py-2 rounded-xl text-[11px] font-black leading-tight text-center transition-all cursor-pointer flex items-center justify-center ${
                 selected
-                  ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white border border-[#ECECF2] shadow-xs'
-                  : 'bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] border border-[#ECECF2] hover:border-[#FFB3CE]'
+                  ? 'bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white border border-[#ECECF2] shadow-xs'
+                  : 'bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] text-[#1F1F24] dark:text-[#F9F9FB] border border-[#ECECF2] hover:border-[#E5B869]'
               }`}
             >
               {isRtl ? tab.ar : tab.en}
@@ -383,8 +383,8 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
         const defaultDishPrice = activeRestaurant.id === 'pizza_al_ain' ? 89 : 95;
         return (
           <div className="space-y-6">
-            <div className="rounded-[28px] overflow-hidden basit-liquid-glass border border-[#FF4D8D]/15">
-              <div className="relative h-60 sm:h-80 overflow-hidden bg-[#F9F9FB] dark:bg-[#1F172F]">
+            <div className="rounded-[28px] overflow-hidden basit-liquid-glass border border-[#D41872]/15">
+              <div className="relative h-60 sm:h-80 overflow-hidden bg-[#F9F9FB] dark:bg-[#1D0518]">
                 <img
                   src={activeRestaurant.imageUrl}
                   alt={isRtl ? activeRestaurant.nameAr : activeRestaurant.nameEn}
@@ -407,20 +407,20 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                         targetSection: `al_ain_restaurant:${activeRestaurant.id}`,
                       })
                     }
-                    className="absolute top-4 end-4 min-w-[44px] min-h-[44px] rounded-full bg-white/95 dark:bg-[#1F172F]/95 text-[#FF4D8D] dark:text-[#FF4D8D] shadow-lg flex items-center justify-center cursor-pointer transition-transform active:scale-90"
+                    className="absolute top-4 end-4 min-w-[44px] min-h-[44px] rounded-full bg-white/95 dark:bg-[#1D0518]/95 text-[#D41872] dark:text-[#F3D29B] shadow-lg flex items-center justify-center cursor-pointer transition-transform active:scale-90"
                     aria-label={isRtl ? 'حفظ في المفضلة' : 'Toggle favorite'}
                   >
-                    <Heart className={`w-5 h-5 ${isRestFav ? 'fill-[#FF4D8D] dark:fill-[#FF4D8D]' : ''}`} />
+                    <Heart className={`w-5 h-5 ${isRestFav ? 'fill-[#D41872] dark:fill-[#D41872]' : ''}`} />
                   </button>
                 )}
 
-                <span className="absolute bottom-3.5 start-3.5 px-3 py-1 rounded-full bg-white/95 dark:bg-[#1F172F]/95 text-[#1F1F24] dark:text-white text-[11px] font-black shadow-sm flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#FF4D8D] dark:text-[#FF4D8D]" />
+                <span className="absolute bottom-3.5 start-3.5 px-3 py-1 rounded-full bg-white/95 dark:bg-[#1D0518]/95 text-[#1F1F24] dark:text-white text-[11px] font-black shadow-sm flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#D41872] dark:text-[#F3D29B]" />
                   <span>{isRtl ? 'مول العين — عالم من المذاقات' : 'Al Ain Mall — World of Flavors'}</span>
                 </span>
               </div>
 
-              <div className="p-5 sm:p-8 space-y-5 bg-white dark:bg-[#1F172F]">
+              <div className="p-5 sm:p-8 space-y-5 bg-white dark:bg-[#1D0518]">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-4">
                     <Service3DIcon iconKey={activeRestaurant.iconKey} size="lg" />
@@ -434,10 +434,10 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                         <div className="inline-flex items-center gap-1" dir="ltr">
                           <span className="font-black text-[#1F1F24] dark:text-white tabular-nums">4.8</span>
                           {[1, 2, 3, 4, 5].map((s) => (
-                            <Star key={s} className="w-4 h-4 text-[#FF4D8D] fill-[#FF4D8D]" />
+                            <Star key={s} className="w-4 h-4 text-[#D41872] fill-[#D41872]" />
                           ))}
                         </div>
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F9F9FB] dark:bg-[#271E3B] text-[#E63975] dark:text-[#FF4D8D] tabular-nums">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F9F9FB] dark:bg-[#4F0C36] text-[#F3D29B] dark:text-[#F3D29B] tabular-nums">
                           <Clock className="w-3.5 h-3.5" />
                           <span>{isRtl ? '25 - 35 دقيقة' : '25 - 35 min'}</span>
                         </span>
@@ -477,7 +477,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                     }}
                     className="min-h-[48px] px-7 py-2.5 rounded-full basit-glass-btn-primary text-sm font-black flex items-center gap-2 cursor-pointer whitespace-nowrap shadow-md"
                   >
-                    <ShoppingCart className="w-4 h-4 text-[#FF4D8D]" />
+                    <ShoppingCart className="w-4 h-4 text-[#D41872]" />
                     <span>
                       {isGuestMode
                         ? isRtl
@@ -491,7 +491,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                 </div>
 
                 {/* Poster 1 Segmented Tabs: القائمة | التقييمات | المعلومات */}
-                <div className="flex items-center gap-2 border-b border-[#E6E0F5] dark:border-[#FF4D8D]/25 pb-2">
+                <div className="flex items-center gap-2 border-b border-[#FDF4F9] dark:border-[#E5B869]/25 pb-2">
                   {(
                     [
                       ['menu', isRtl ? 'القائمة' : 'Menu'],
@@ -505,8 +505,8 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                       onClick={() => setDetailTab(key)}
                       className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer ${
                         detailTab === key
-                          ? 'bg-[#FF4D8D] text-white shadow-xs'
-                          : 'bg-[#F9F9FB] dark:bg-[#271E3B] text-[#5E5570] dark:text-[#C4B5FD] hover:text-[#FF4D8D]'
+                          ? 'bg-[#D41872] text-white shadow-xs'
+                          : 'bg-[#F9F9FB] dark:bg-[#4F0C36] text-[#74365C] dark:text-[#F3D29B] hover:text-[#F3D29B]'
                       }`}
                     >
                       {label}
@@ -537,12 +537,12 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                             className="p-4 rounded-2xl basit-glass-tile flex flex-col justify-between gap-3"
                           >
                             <div className="flex items-start gap-2.5">
-                              <CheckCircle2 className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B] shrink-0 mt-0.5" />
                               <div className="min-w-0">
                                 <div className="text-xs sm:text-sm font-black text-[#1F1F24] dark:text-white">
                                   {hl}
                                 </div>
-                                <div className="text-[11px] font-bold text-[#FF4D8D] dark:text-[#FF4D8D] mt-1 tabular-nums" dir={isGuestMode ? (isRtl ? 'rtl' : 'ltr') : 'ltr'}>
+                                <div className="text-[11px] font-bold text-[#D41872] dark:text-[#F3D29B] mt-1 tabular-nums" dir={isGuestMode ? (isRtl ? 'rtl' : 'ltr') : 'ltr'}>
                                   {isGuestMode
                                     ? isRtl
                                       ? 'الأسعار بعد التسجيل — اطلب عرض سعر'
@@ -600,11 +600,11 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                           <span className="text-xs font-black text-[#1F1F24] dark:text-white">{rev.nameAr}</span>
                           <div className="flex items-center gap-0.5" dir="ltr">
                             {Array.from({ length: rev.stars }).map((_, sIdx) => (
-                              <Star key={sIdx} className="w-3.5 h-3.5 text-[#FF4D8D] fill-[#FF4D8D]" />
+                              <Star key={sIdx} className="w-3.5 h-3.5 text-[#D41872] fill-[#D41872]" />
                             ))}
                           </div>
                         </div>
-                        <p className="text-[11px] font-medium text-[#5E5570] dark:text-[#C4B5FD] leading-relaxed">
+                        <p className="text-[11px] font-medium text-[#74365C] dark:text-[#F3D29B] leading-relaxed">
                           {rev.commentAr}
                         </p>
                       </div>
@@ -614,7 +614,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
 
                 {detailTab === 'info' && (
                   <div className="space-y-2 p-4 rounded-2xl basit-glass-tile">
-                    <div className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
+                    <div className="text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
                       {isRtl ? activeRestaurant.taglineAr : activeRestaurant.taglineEn}
                     </div>
                     <p className="text-xs sm:text-sm text-[#1F1F24] dark:text-[#E2E8F0] leading-relaxed">
@@ -624,9 +624,9 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                 )}
 
                 {activeRestaurant.id === 'dates_world_al_ain' && (
-                  <div className="space-y-4 pt-2 border-t border-[#E6E0F5] dark:border-[#FF4D8D]/25">
+                  <div className="space-y-4 pt-2 border-t border-[#FDF4F9] dark:border-[#E5B869]/25">
                     <div className="space-y-1">
-                      <div className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
+                      <div className="text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
                         {isRtl
                           ? 'أفضل جودة في مصر — منتجين منذ الإنتاجية وحتى التعبئة والتغليف'
                           : 'Egypt’s Finest Quality — Farm Production through Packaging & Wrapping'}
@@ -641,10 +641,10 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       {DATES_VALUE_CHAIN_STAGES.map((st) => (
                         <div key={st.step} className="p-4 rounded-2xl basit-glass-tile space-y-1">
-                          <div className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D] tabular-nums">
+                          <div className="text-xs font-black text-[#D41872] dark:text-[#F3D29B] tabular-nums">
                             {st.step}. {isRtl ? st.titleAr : st.titleEn}
                           </div>
-                          <p className="text-xs text-[#5E5570] dark:text-[#C4B5FD] leading-relaxed">
+                          <p className="text-xs text-[#74365C] dark:text-[#F3D29B] leading-relaxed">
                             {isRtl ? st.descAr : st.descEn}
                           </p>
                         </div>
@@ -657,13 +657,13 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                           <h4 className="text-sm font-black text-[#1F1F24] dark:text-white">
                             {isRtl ? v.nameAr : v.nameEn}
                           </h4>
-                          <div className="text-[11px] font-bold text-[#FF4D8D] dark:text-[#FF4D8D]">
+                          <div className="text-[11px] font-bold text-[#D41872] dark:text-[#F3D29B]">
                             {isRtl ? v.originAr : v.originEn}
                           </div>
-                          <p className="text-xs text-[#5E5570] dark:text-[#C4B5FD] leading-relaxed">
+                          <p className="text-xs text-[#74365C] dark:text-[#F3D29B] leading-relaxed">
                             {isRtl ? v.specAr : v.specEn}
                           </p>
-                          <div className="pt-1.5 border-t border-[#E6E0F5] dark:border-[#FF4D8D]/25 text-[11px] font-extrabold text-[#1F1F24] dark:text-[#E2E8F0]">
+                          <div className="pt-1.5 border-t border-[#FDF4F9] dark:border-[#E5B869]/25 text-[11px] font-extrabold text-[#1F1F24] dark:text-[#E2E8F0]">
                             {isRtl ? v.packagingAr : v.packagingEn}
                           </div>
                         </div>
@@ -678,7 +678,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                     onClick={() => onNavigateSection('al_ain_coupons')}
                     className="min-h-[44px] px-6 py-2.5 rounded-full basit-glass-btn-primary text-xs sm:text-sm font-black flex items-center gap-2 cursor-pointer whitespace-nowrap"
                   >
-                    <Ticket className="w-4 h-4 text-[#FF4D8D]" />
+                    <Ticket className="w-4 h-4 text-[#D41872]" />
                     <span>{isRtl ? 'استعراض كوبون الخصم التجريبي' : 'View Demo Discount Coupon'}</span>
                   </button>
                   <button
@@ -700,18 +700,18 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
       {activeSection === 'al_ain_restaurants' && (
         <div className="space-y-6">
           {/* Dedicated Al Ain World (13 Activities) Gateway Showcase */}
-          <div className="rounded-[28px] overflow-hidden basit-liquid-glass border border-[#FF4D8D]/20">
+          <div className="rounded-[28px] overflow-hidden basit-liquid-glass border border-[#D41872]/20">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-5 relative min-h-[210px] bg-[#1F1F24] overflow-hidden">
+              <div className="lg:col-span-5 relative min-h-[210px] bg-[#4F0C36] overflow-hidden">
                 <img
                   src={AL_AIN_WORLD_ACTIVITIES_COVER}
                   alt={isRtl ? 'مجلس وأنشطة عالم العين الـ 13' : 'Al Ain World 13 Activities Showcase'}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1F172F]/90 via-black/30 to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#4F0C36]/90 via-black/30 to-transparent" />
                 <div className="absolute bottom-4 inset-x-4 text-white space-y-1">
-                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FF4D8D] text-[#1F1F24] text-[10px] font-black">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D41872] text-[#1F1F24] text-[10px] font-black">
                     AL AIN WORLD · 13 {isRtl ? 'نشاطاً متكاملاً' : 'Activities'}
                   </span>
                   <h2 className="text-lg sm:text-xl font-black text-white">
@@ -726,7 +726,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                     <h3 className="text-base sm:text-lg font-black text-[#1F1F24] dark:text-white">
                       {isRtl ? 'دليل الأنشطة الـ 13 المعتمدة داخل عالم العين' : 'The 13 Approved Activities inside Al Ain World'}
                     </h3>
-                    <p className="text-xs font-medium text-[#5E5570] dark:text-[#C4B5FD]">
+                    <p className="text-xs font-medium text-[#74365C] dark:text-[#F3D29B]">
                       {isRtl
                         ? 'فصل كامل عن نشاط الإعاشة المؤسسية BASIT — اضغط على أي نشاط للانتقال المباشر.'
                         : 'Separated from BASIT B2B Catering — tap any activity to explore.'}
@@ -764,9 +764,9 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                         key={act.id}
                         type="button"
                         onClick={() => onNavigateSection(act.targetSection)}
-                        className="group text-start rounded-2xl overflow-hidden bg-white dark:bg-[#1F172F] border border-[#FF4D8D]/15 hover:border-[#FF4D8D] transition-all cursor-pointer flex flex-col"
+                        className="group text-start rounded-2xl overflow-hidden bg-white dark:bg-[#1D0518] border border-[#D41872]/15 hover:border-[#D41872] transition-all cursor-pointer flex flex-col"
                       >
-                        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#1F1F24]">
+                        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#4F0C36]">
                           <img
                             src={act.imageUrl}
                             alt={isRtl ? act.nameAr : act.nameEn}
@@ -774,18 +774,18 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                          <span className="absolute top-2 start-2 w-6 h-6 rounded-lg bg-[#FF4D8D] text-[#1F1F24] text-[10px] font-black flex items-center justify-center tabular-nums shadow-xs">
+                          <span className="absolute top-2 start-2 w-6 h-6 rounded-lg bg-[#D41872] text-[#1F1F24] text-[10px] font-black flex items-center justify-center tabular-nums shadow-xs">
                             {String(act.orderNumber).padStart(2, '0')}
                           </span>
-                          <span className="absolute bottom-2 end-2 w-7 h-7 rounded-lg bg-white/95 text-[#FF4D8D] flex items-center justify-center shadow-xs">
+                          <span className="absolute bottom-2 end-2 w-7 h-7 rounded-lg bg-white/95 text-[#D41872] flex items-center justify-center shadow-xs">
                             <ActIcon className="w-4 h-4" strokeWidth={1.85} />
                           </span>
                         </div>
                         <div className="p-2.5 space-y-0.5 flex-1">
-                          <div className="text-[11px] font-black text-[#1F1F24] dark:text-white leading-snug line-clamp-1 group-hover:text-[#FF4D8D] dark:group-hover:text-[#FF4D8D]">
+                          <div className="text-[11px] font-black text-[#1F1F24] dark:text-white leading-snug line-clamp-1 group-hover:text-[#D41872] dark:group-hover:text-[#D41872]">
                             {isRtl ? act.nameAr : act.nameEn}
                           </div>
-                          <p className="text-[10px] font-medium text-[#5E5570] dark:text-[#C4B5FD] line-clamp-1">
+                          <p className="text-[10px] font-medium text-[#74365C] dark:text-[#F3D29B] line-clamp-1">
                             {isRtl ? act.descAr : act.descEn}
                           </p>
                         </div>
@@ -806,7 +806,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                     ? 'مطاعم العين | عالم من المذاقات'
                     : 'Al Ain Restaurants | World of Flavors'}
                 </h2>
-                <p className="text-xs sm:text-sm font-medium text-[#5E5570] dark:text-[#C4B5FD] mt-1">
+                <p className="text-xs sm:text-sm font-medium text-[#74365C] dark:text-[#F3D29B] mt-1">
                   {isRtl
                     ? `${AL_AIN_RESTAURANTS.length} منفذاً وجناحاً لرواد مول العين — أقسام متنوعة ومميزة تشمل التمور ومحمصة البن.`
                     : `${AL_AIN_RESTAURANTS.length} dedicated dining & specialty outlets in Al Ain Mall.`}
@@ -820,9 +820,9 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigateSection('al_ain_restaurant:dates_world_al_ain')}
-              className="group text-start rounded-[28px] overflow-hidden basit-liquid-glass hover:border-[#FF4D8D] transition-all cursor-pointer flex flex-col sm:flex-row"
+              className="group text-start rounded-[28px] overflow-hidden basit-liquid-glass hover:border-[#D41872] transition-all cursor-pointer flex flex-col sm:flex-row"
             >
-              <div className="sm:w-52 h-48 sm:h-auto shrink-0 overflow-hidden bg-[#1F1F24]">
+              <div className="sm:w-52 h-48 sm:h-auto shrink-0 overflow-hidden bg-[#4F0C36]">
                 <img
                   src={DATES_PRODUCTION_PACKAGING_IMG}
                   alt={isRtl ? 'تمور المجدول والبرحي والوادي والفرافرة' : 'Medjool, Barhi, Wadi & Farafra Dates'}
@@ -834,20 +834,20 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                 <div className="space-y-2">
                   <div className="flex items-center gap-3">
                     <Service3DIcon iconKey="dates_harvest" size="md" />
-                    <span className="text-[11px] font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
+                    <span className="text-[11px] font-black text-[#D41872] dark:text-[#F3D29B]">
                       {isRtl ? 'عالم من المذاقات · أفضل جودة في مصر' : 'World of Flavors · Finest Quality'}
                     </span>
                   </div>
-                  <h3 className="text-base sm:text-lg font-black text-[#1F1F24] dark:text-white group-hover:text-[#FF4D8D] dark:group-hover:text-[#FF4D8D]">
+                  <h3 className="text-base sm:text-lg font-black text-[#1F1F24] dark:text-white group-hover:text-[#D41872] dark:group-hover:text-[#D41872]">
                     {isRtl ? 'تمور المجدول والبرحي والوادي والفرافرة' : 'Medjool, Barhi, Wadi & Farafra Dates'}
                   </h3>
-                  <p className="text-xs text-[#5E5570] dark:text-[#C4B5FD] leading-relaxed">
+                  <p className="text-xs text-[#74365C] dark:text-[#F3D29B] leading-relaxed">
                     {isRtl
                       ? 'منتجين منذ الإنتاجية بالمزارع وحتى الفرز والتعبئة والتغليف الفاخر والتصدير الدولي.'
                       : 'Farm production through grading, luxury packaging and export.'}
                   </p>
                 </div>
-                <div className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
+                <div className="text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
                   {isRtl ? 'عرض مراحل الإنتاج والأصناف ←' : 'Explore Production & Varieties →'}
                 </div>
               </div>
@@ -856,9 +856,9 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigateSection('al_ain_restaurant:coffee_nuts')}
-              className="group text-start rounded-[28px] overflow-hidden basit-liquid-glass hover:border-[#FF4D8D] transition-all cursor-pointer flex flex-col sm:flex-row"
+              className="group text-start rounded-[28px] overflow-hidden basit-liquid-glass hover:border-[#D41872] transition-all cursor-pointer flex flex-col sm:flex-row"
             >
-              <div className="sm:w-52 h-48 sm:h-auto shrink-0 overflow-hidden bg-[#1F1F24]">
+              <div className="sm:w-52 h-48 sm:h-auto shrink-0 overflow-hidden bg-[#4F0C36]">
                 <img
                   src={COFFEE_NUTS_ROASTERY_IMG}
                   alt={isRtl ? 'البن والمكسرات' : 'Coffee & Luxury Nuts'}
@@ -870,20 +870,20 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                 <div className="space-y-2">
                   <div className="flex items-center gap-3">
                     <Service3DIcon iconKey="coffee" size="md" />
-                    <span className="text-[11px] font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
+                    <span className="text-[11px] font-black text-[#D41872] dark:text-[#F3D29B]">
                       {isRtl ? 'عالم من المذاقات · محمصة طازجة' : 'World of Flavors · Fresh Roastery'}
                     </span>
                   </div>
-                  <h3 className="text-base sm:text-lg font-black text-[#1F1F24] dark:text-white group-hover:text-[#FF4D8D] dark:group-hover:text-[#FF4D8D]">
+                  <h3 className="text-base sm:text-lg font-black text-[#1F1F24] dark:text-white group-hover:text-[#D41872] dark:group-hover:text-[#D41872]">
                     {isRtl ? 'البن والمكسرات' : 'Coffee & Luxury Nuts'}
                   </h3>
-                  <p className="text-xs text-[#5E5570] dark:text-[#C4B5FD] leading-relaxed">
+                  <p className="text-xs text-[#74365C] dark:text-[#F3D29B] leading-relaxed">
                     {isRtl
                       ? 'توليفات البن التركي والعربي المحوج بالهيل، الفستق، الكاجو، اللوز، والبندق المحمص يومياً.'
                       : 'Freshly roasted Turkish & Arabic coffee blends with premium roasted nuts.'}
                   </p>
                 </div>
-                <div className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
+                <div className="text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
                   {isRtl ? 'استعراض أصناف المحمصة ←' : 'Explore Coffee & Nuts →'}
                 </div>
               </div>
@@ -905,8 +905,8 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                 onClick={() => setRestaurantFilter(key)}
                 className={`min-h-[44px] px-3 py-2 rounded-xl text-[11px] font-black cursor-pointer transition-all flex items-center justify-center ${
                   restaurantFilter === key
-                    ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white border border-[#ECECF2] shadow-xs'
-                    : 'bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] border border-[#ECECF2] hover:border-[#FFB3CE]'
+                    ? 'bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white border border-[#ECECF2] shadow-xs'
+                    : 'bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] text-[#1F1F24] dark:text-[#F9F9FB] border border-[#ECECF2] hover:border-[#E5B869]'
                 }`}
               >
                 {label}
@@ -934,7 +934,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                 >
                   {/* 3D Festive Ribbon for Coming Soon Outlets */}
                   {r.ribbonText && (
-                    <div className="absolute top-3 start-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#851C2C] to-[#B91C1C] text-white font-black text-[11px] shadow-lg border border-[#FF4D8D]/60">
+                    <div className="absolute top-3 start-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#851C2C] to-[#B91C1C] text-white font-black text-[11px] shadow-lg border border-[#D41872]/60">
                       <span>{r.ribbonText}</span>
                     </div>
                   )}
@@ -954,10 +954,10 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                           targetSection: `al_ain_restaurant:${r.id}`,
                         });
                       }}
-                      className="absolute top-3 end-3 z-10 min-w-[44px] min-h-[44px] rounded-full bg-white/95 dark:bg-[#1F1F24]/95 text-[#FF4D8D] dark:text-[#FF4D8D] border border-[#ECECF2] shadow-md flex items-center justify-center cursor-pointer transition-transform active:scale-90"
+                      className="absolute top-3 end-3 z-10 min-w-[44px] min-h-[44px] rounded-full bg-white/95 dark:bg-[#33092A]/95 text-[#D41872] dark:text-[#F3D29B] border border-[#ECECF2] shadow-md flex items-center justify-center cursor-pointer transition-transform active:scale-90"
                       aria-label={isRtl ? 'حفظ في المفضلة' : 'Toggle Favorite'}
                     >
-                      <Heart className={`w-4 h-4 ${isFav ? 'fill-[#FF4D8D] dark:fill-[#FFB3CE]' : ''}`} />
+                      <Heart className={`w-4 h-4 ${isFav ? 'fill-[#D41872] dark:fill-[#E5B869]' : ''}`} />
                     </button>
                   )}
 
@@ -966,7 +966,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                     onClick={() => onNavigateSection(`al_ain_restaurant:${r.id}`)}
                     className="text-start flex-1 flex flex-col cursor-pointer"
                   >
-                    <div className="h-44 w-full overflow-hidden bg-[#F9F9FB] dark:bg-[#1F172F]">
+                    <div className="h-44 w-full overflow-hidden bg-[#F9F9FB] dark:bg-[#1D0518]">
                       <img
                         src={r.imageUrl}
                         alt={isRtl ? r.nameAr : r.nameEn}
@@ -978,15 +978,15 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                       <div className="flex items-start gap-3.5">
                         <Service3DIcon iconKey={r.iconKey} size="md" />
                         <div>
-                          <h3 className="text-base font-black text-[#1F1F24] dark:text-white group-hover:text-[#FF4D8D] dark:group-hover:text-[#FF4D8D] transition-colors">
+                          <h3 className="text-base font-black text-[#1F1F24] dark:text-white group-hover:text-[#D41872] dark:group-hover:text-[#D41872] transition-colors">
                             {isRtl ? r.nameAr : r.nameEn}
                           </h3>
-                          <p className="text-xs font-medium text-[#5E5570] dark:text-[#C4B5FD] mt-0.5 line-clamp-2">
+                          <p className="text-xs font-medium text-[#74365C] dark:text-[#F3D29B] mt-0.5 line-clamp-2">
                             {isRtl ? r.taglineAr : r.taglineEn}
                           </p>
                         </div>
                       </div>
-                      <div className="pt-2 border-t border-[#E6E0F5] dark:border-[#FF4D8D]/25 flex items-center justify-between text-[11px] font-extrabold text-[#FF4D8D] dark:text-[#FF4D8D]">
+                      <div className="pt-2 border-t border-[#FDF4F9] dark:border-[#E5B869]/25 flex items-center justify-between text-[11px] font-extrabold text-[#D41872] dark:text-[#F3D29B]">
                         <span>
                           {r.isComingSoon
                             ? isRtl
@@ -1008,10 +1008,10 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
           {/* Poster 2 "مستقبل قريباً*" Section + "المزيد من المطاعم" Purple CTA */}
           <div className="p-5 rounded-[28px] basit-liquid-glass space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-base font-black text-[#E63975] dark:text-[#FF4D8D]">
+              <h3 className="text-base font-black text-[#8F0E54] dark:text-[#F3D29B]">
                 {isRtl ? 'مستقبل قريباً*' : 'Launching Soon Expansion*'}
               </h3>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#FF4D8D] text-[#1F1F24] text-[10px] font-black">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#D41872] text-[#1F1F24] text-[10px] font-black">
                 {isRtl ? 'توسعات عالم من المذاقات' : 'Specialty Expansions'}
               </span>
             </div>
@@ -1035,7 +1035,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                   key={soon.target}
                   type="button"
                   onClick={() => onNavigateSection(soon.target)}
-                  className="p-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#271E3B] border border-[#FF4D8D]/15 flex items-center justify-between gap-3 cursor-pointer hover:border-[#FF4D8D] transition-colors"
+                  className="p-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#4F0C36] border border-[#D41872]/15 flex items-center justify-between gap-3 cursor-pointer hover:border-[#D41872] transition-colors"
                 >
                   <div className="flex items-center gap-3">
                     <Service3DIcon iconKey={soon.iconKey} size="sm" />
@@ -1043,7 +1043,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                       {isRtl ? soon.titleAr : soon.titleEn}
                     </span>
                   </div>
-                  <span className="text-[11px] font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
+                  <span className="text-[11px] font-black text-[#D41872] dark:text-[#F3D29B]">
                     {isRtl ? 'معاينة ←' : 'Preview →'}
                   </span>
                 </button>
@@ -1073,7 +1073,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                     ? 'دليل الترفيه والملاهي والسينمات والسبا — BASIT | باسط'
                     : 'Entertainment, Aqua Park, Rally & Cinemas Directory'}
                 </h2>
-                <p className="text-xs sm:text-sm font-medium text-[#5E5570] dark:text-[#94A3B8] mt-1">
+                <p className="text-xs sm:text-sm font-medium text-[#74365C] dark:text-[#94A3B8] mt-1">
                   {isRtl
                     ? 'فصل كامل بين كل وجهة ترفيهية بهويتها وصورتها الحقيقية: أكوا بارك للأطفال، سباق الرالي في العبور، سيرك العين أمام مول العين، سينما دايموند العاشر من رمضان، وسينما في مدينتي.'
                     : 'Clear separation between Aqua Park, Obour Rally, Al Ain Circus, Cinemas, Kids Area, and Salt House Spa.'}
@@ -1088,7 +1088,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                 key={venue.id}
                 className="rounded-[28px] overflow-hidden basit-glass-tile flex flex-col"
               >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[#F8FAFC] dark:bg-[#1F172F]">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[#F8FAFC] dark:bg-[#1D0518]">
                   <img
                     src={venue.imageUrl}
                     alt={isRtl ? venue.nameAr : venue.nameEn}
@@ -1100,7 +1100,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                     <div className="flex items-start gap-3.5">
                       <Service3DIcon iconKey={venue.iconKey} size="md" />
                       <div>
-                        <div className="text-[11px] font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
+                        <div className="text-[11px] font-black text-[#D41872] dark:text-[#F3D29B]">
                           {isRtl ? venue.categoryAr : venue.categoryEn}
                         </div>
                         <h3 className="text-base font-black text-[#1F1F24] dark:text-white mt-0.5">
@@ -1108,16 +1108,16 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                         </h3>
                       </div>
                     </div>
-                    <p className="text-xs text-[#5E5570] dark:text-[#94A3B8] leading-relaxed">
+                    <p className="text-xs text-[#74365C] dark:text-[#94A3B8] leading-relaxed">
                       {isRtl ? venue.descAr : venue.descEn}
                     </p>
                     <div className="text-[11px] font-bold text-[#1F1F24] dark:text-[#E2E8F0] flex items-center gap-1.5">
-                      <MapPin className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0" />
+                      <MapPin className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B] shrink-0" />
                       <span>{isRtl ? venue.locationAr : venue.locationEn}</span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 pt-3 border-t border-white/40 dark:border-[#FF4D8D]/25">
+                  <div className="flex items-center gap-2 pt-3 border-t border-white/40 dark:border-[#E5B869]/25">
                     <button
                       type="button"
                       onClick={() =>
@@ -1140,7 +1140,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onNavigateSection('al_ain_coupons')}
-                      className="py-2.5 px-4 rounded-full basit-glass-pill hover:border-[#FF4D8D] text-[#1F1F24] dark:text-white text-xs font-extrabold cursor-pointer whitespace-nowrap"
+                      className="py-2.5 px-4 rounded-full basit-glass-pill hover:border-[#D41872] text-[#1F1F24] dark:text-white text-xs font-extrabold cursor-pointer whitespace-nowrap"
                     >
                       {isRtl ? 'القسائم' : 'Vouchers'}
                     </button>
@@ -1156,7 +1156,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
       {activeSection === 'al_ain_majlis' && (
         <div className="space-y-6">
           <div className="rounded-[28px] overflow-hidden basit-liquid-glass">
-            <div className="relative h-64 sm:h-80 overflow-hidden bg-[#1F172F]">
+            <div className="relative h-64 sm:h-80 overflow-hidden bg-[#4F0C36]">
               <img
                 src={AL_AIN_WORLD_ACTIVITIES_COVER}
                 alt="مجلس ضيافة العين"
@@ -1169,7 +1169,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                   <div className="flex items-center gap-4">
                     <Service3DIcon iconKey="sparkles" size="md" />
                     <div>
-                      <span className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
+                      <span className="text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
                         {isRtl
                           ? 'تجربة ضيافة مستقلة بطابع عربي فخم'
                           : 'Independent Luxury Arabian Hospitality'}
@@ -1185,12 +1185,12 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                       onClick={onOpenCamelLiverModal}
                       className="px-5 py-3 rounded-full basit-glass-btn-primary text-xs font-black flex items-center gap-2 cursor-pointer"
                     >
-                      <Flame className="w-4 h-4 text-[#FF4D8D]" />
+                      <Flame className="w-4 h-4 text-[#D41872]" />
                       <span>طلب صينية كبدة جملي VIP مباشرة</span>
                     </button>
                   )}
                 </div>
-                <p className="text-sm text-[#5E5570] dark:text-[#CBD5E1] leading-relaxed max-w-3xl">
+                <p className="text-sm text-[#74365C] dark:text-[#CBD5E1] leading-relaxed max-w-3xl">
                   {isRtl
                     ? 'قسم مستقل للتجمعات وضيافة كبار الزوار والعائلات — يضم تجربة الكبدة الجمالي، ولائم المندي، وجلسات الضيافة الراقية.'
                     : 'An upscale independent destination for VIP gatherings, Camel Liver culinary tasting, saffron Mandi feasts, and curated lounge hospitality.'}
@@ -1206,7 +1206,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                   key={exp.id}
                   className="rounded-[28px] overflow-hidden basit-glass-tile flex flex-col"
                 >
-                  <div className="h-52 overflow-hidden bg-[#F8FAFC] dark:bg-[#1F172F]">
+                  <div className="h-52 overflow-hidden bg-[#F8FAFC] dark:bg-[#1D0518]">
                     <img
                       src={exp.imageUrl}
                       alt={isRtl ? exp.titleAr : exp.titleEn}
@@ -1219,12 +1219,12 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                       <h3 className="text-lg font-black text-[#1F1F24] dark:text-white">
                         {isRtl ? exp.titleAr : exp.titleEn}
                       </h3>
-                      <p className="text-xs text-[#5E5570] dark:text-[#94A3B8] leading-relaxed mt-1">
+                      <p className="text-xs text-[#74365C] dark:text-[#94A3B8] leading-relaxed mt-1">
                         {isRtl ? exp.descAr : exp.descEn}
                       </p>
                     </div>
                     <div className="pt-3 flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold text-[#FF4D8D] dark:text-[#FF4D8D]">
+                      <span className="text-[11px] font-bold text-[#D41872] dark:text-[#F3D29B]">
                         {isCamel
                           ? isRtl ? 'توريد وضيافة حية + فاتورة PDF' : 'Live Griddle + Invoice PDF'
                           : isRtl ? 'تجريبي — بانتظار اعتماد الأسعار' : 'Demo Pricing'}
@@ -1261,7 +1261,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                     ? 'بيت الملح والسبا وصالون الحلاقة في مول العين'
                     : 'Salt House, Spa & Luxury Salon at Al Ain Mall'}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#5E5570] dark:text-[#94A3B8] mt-1">
+                <p className="text-xs sm:text-sm text-[#74365C] dark:text-[#94A3B8] mt-1">
                   {isRtl
                     ? 'صالون الحلاقة الرجالي · حمام البخار · السبا · الحمام المغربي · بيت الملح'
                     : 'Luxury Men’s Salon · Steam Room · Spa · Moroccan Hammam · Salt House'}
@@ -1275,10 +1275,10 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
               <div
                 key={svc.id}
                 className={`rounded-[28px] overflow-hidden basit-glass-tile flex flex-col ${
-                  svc.isSaltHouse ? 'ring-2 ring-[#FF4D8D]/70 dark:ring-[#FF4D8D]/60' : ''
+                  svc.isSaltHouse ? 'ring-2 ring-[#D41872]/70 dark:ring-[#D41872]/60' : ''
                 }`}
               >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[#F8FAFC] dark:bg-[#1F172F]">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[#F8FAFC] dark:bg-[#1D0518]">
                   <img
                     src={svc.imageUrl}
                     alt={isRtl ? svc.titleAr : svc.titleEn}
@@ -1293,14 +1293,14 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                         {isRtl ? svc.titleAr : svc.titleEn}
                       </h4>
                     </div>
-                    <p className="text-xs text-[#5E5570] dark:text-[#94A3B8] leading-relaxed">
+                    <p className="text-xs text-[#74365C] dark:text-[#94A3B8] leading-relaxed">
                       {isRtl ? svc.descAr : svc.descEn}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => onNavigateSection('al_ain_coupons')}
-                    className="w-full py-2.5 rounded-full basit-glass-pill hover:bg-[#FF4D8D] hover:text-white text-[#FF4D8D] dark:text-[#FF4D8D] text-xs font-black transition-colors cursor-pointer"
+                    className="w-full py-2.5 rounded-full basit-glass-pill hover:bg-[#D41872] hover:text-white text-[#D41872] dark:text-[#F3D29B] text-xs font-black transition-colors cursor-pointer"
                   >
                     {svc.isSaltHouse
                       ? isRtl ? 'عرض كوبون بيت الملح' : 'Salt House Voucher'
@@ -1330,7 +1330,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
             <div className="flex items-center gap-4">
               <Service3DIcon iconKey="kids" size="lg" />
               <div>
-                <span className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
+                <span className="text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
                   Kids Area · {isRtl ? 'منطقة العائلة المستقلة عن السيرك' : 'Family Soft-Play Zone'}
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-black text-[#1F1F24] dark:text-white">
@@ -1350,7 +1350,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                   key={idx}
                   className="p-3.5 rounded-2xl basit-glass-tile font-extrabold text-[#1F1F24] dark:text-white flex items-center gap-2"
                 >
-                  <Crown className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0" />
+                  <Crown className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B] shrink-0" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -1382,7 +1382,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
             <div className="flex items-center gap-4">
               <Service3DIcon iconKey="circus" size="lg" />
               <div>
-                <span className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
+                <span className="text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
                   {isRtl ? 'أمام مول العين مباشرة — عروض حية وأضواء مبهجة' : 'Directly Opposite Al Ain Mall — Live Shows'}
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-black text-[#1F1F24] dark:text-white">
@@ -1390,7 +1390,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                 </h2>
               </div>
             </div>
-            <p className="text-sm text-[#5E5570] dark:text-[#CBD5E1] leading-relaxed max-w-3xl">
+            <p className="text-sm text-[#74365C] dark:text-[#CBD5E1] leading-relaxed max-w-3xl">
               {isRtl
                 ? 'أجواء خيمة سيرك العين المضيئة أمام مول العين، العروض البهلوانية والاستعراضية، والألعاب الترفيهية للعائلات — مدمجة مع منظومة كوبونات باسط والوطنية اللوجستية.'
                 : 'Festive big-top circus marquee directly opposite Al Ain Mall with live acrobatic stage performances — eligible for voucher discounts upon activation.'}
@@ -1408,7 +1408,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
 
       {/* 7) ORIENTAL TAKHT MUSIC NIGHTS */}
       {activeSection === 'al_ain_oriental_nights' && (
-        <div className="rounded-[28px] overflow-hidden bg-[#1F172F]/95 backdrop-blur-xl text-white border border-[#FF4D8D]/45 shadow-2xl">
+        <div className="rounded-[28px] overflow-hidden bg-[#4F0C36]/95 backdrop-blur-xl text-white border border-[#D41872]/45 shadow-2xl">
           <div className="h-64 sm:h-84 overflow-hidden">
             <img
               src={oudNightImg}
@@ -1421,7 +1421,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
             <div className="flex items-center gap-4">
               <Service3DIcon iconKey="oud" size="lg" />
               <div>
-                <span className="text-xs font-black text-[#FF4D8D] flex items-center gap-1.5">
+                <span className="text-xs font-black text-[#D41872] flex items-center gap-1.5">
                   <Music className="w-4 h-4" />
                   <span>{isRtl ? 'كل خميس وجمعة' : 'Every Thursday & Friday'}</span>
                 </span>
@@ -1458,7 +1458,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
       {/* 8) DISCOUNT VOUCHERS SYSTEM (9 CATEGORIES) */}
       {activeSection === 'al_ain_coupons' && (
         <div className="space-y-6">
-          <div className="p-5 sm:p-6 rounded-[24px] bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white border border-[#ECECF2] shadow-xl space-y-2">
+          <div className="p-5 sm:p-6 rounded-[24px] bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white border border-[#ECECF2] shadow-xl space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-4">
                 <Service3DIcon iconKey="coupon" size="md" />
@@ -1518,7 +1518,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
               <div className="flex items-center gap-4">
                 <Service3DIcon iconKey="party" size="md" />
                 <div>
-                  <span className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
+                  <span className="text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
                     {isRtl
                       ? 'حملات المواسم، كحك المصانع، وعبوات الضيافة الفاخرة'
                       : 'Seasonal Campaigns, Factory Packs & Luxury Packaging'}
@@ -1531,7 +1531,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#5E5570] dark:text-[#CBD5E1] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#74365C] dark:text-[#CBD5E1] leading-relaxed">
                 {isRtl
                   ? 'تصميمات وتوزيعات مخصصة لرمضان، عيد الفطر وموسم الكحك للمصانع، عيد الأضحى، أعياد الميلاد والكريسماس للشركات، والأفراح والبوفيهات المفتوحة — مطبوعة بالختم الرسمي المعتمد لشعار BASIT | باسط.'
                   : 'Curated hospitality packaging, factory seasonal gifts & corporate Christmas celebrations sealed with the official BASIT | باسط crest.'}
@@ -1549,7 +1549,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
           {/* Dedicated Highlight: Corporate & Factory Birthdays & Christmas + Open Buffet Showcase */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div className="rounded-[28px] overflow-hidden basit-glass-tile flex flex-col sm:flex-row">
-              <div className="sm:w-56 h-48 sm:h-auto shrink-0 overflow-hidden bg-[#1F172F]">
+              <div className="sm:w-56 h-48 sm:h-auto shrink-0 overflow-hidden bg-[#4F0C36]">
                 <img
                   src={CORPORATE_CHRISTMAS_XD_IMG}
                   alt={isRtl ? 'أعياد الميلاد والكريسماس للشركات والمصانع — XD | EGEMAC' : 'Corporate & Factory Birthdays & Christmas — XD EGEMAC'}
@@ -1567,7 +1567,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                   <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
                     {isRtl ? 'أعياد الميلاد والكريسماس للشركات والمصانع' : 'Corporate & Factory Birthdays & Christmas'}
                   </h3>
-                  <p className="text-xs text-[#5E5570] dark:text-[#94A3B8] leading-relaxed">
+                  <p className="text-xs text-[#74365C] dark:text-[#94A3B8] leading-relaxed">
                     {isRtl
                       ? 'تجهيز وإدارة احتفالات رأس السنة وأعياد الميلاد السنوية وتكريم فرق العمل للمصانع والشركات الكبرى (XD | EGEMAC & MAM FOODS).'
                       : 'Complete corporate & factory end-of-year galas, birthdays and Christmas receptions.'}
@@ -1584,7 +1584,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
             </div>
 
             <div className="rounded-[28px] overflow-hidden basit-glass-tile flex flex-col sm:flex-row">
-              <div className="sm:w-56 h-48 sm:h-auto shrink-0 overflow-hidden bg-[#1F172F]">
+              <div className="sm:w-56 h-48 sm:h-auto shrink-0 overflow-hidden bg-[#4F0C36]">
                 <img
                   src={LUXURY_OPEN_BUFFET_IMG}
                   alt={isRtl ? 'الضيافات والبوفيه المفتوح الفاخر — باسط' : 'Luxury Open Buffet & Hospitality'}
@@ -1595,14 +1595,14 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                 <div className="space-y-2">
                   <div className="flex items-center gap-3">
                     <Service3DIcon iconKey="utensils" size="md" />
-                    <span className="px-3 py-1 rounded-full basit-glass-pill text-[#FF4D8D] dark:text-[#FF4D8D] text-[10px] font-black">
+                    <span className="px-3 py-1 rounded-full basit-glass-pill text-[#D41872] dark:text-[#F3D29B] text-[10px] font-black">
                       {isRtl ? 'ضيافة وبوفيه مفتوح' : 'VIP Open Buffet'}
                     </span>
                   </div>
                   <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
                     {isRtl ? 'الضيافات الراقية والبوفيه المفتوح المتكامل' : 'Luxury Hospitality & Open Buffets'}
                   </h3>
-                  <p className="text-xs text-[#5E5570] dark:text-[#94A3B8] leading-relaxed">
+                  <p className="text-xs text-[#74365C] dark:text-[#94A3B8] leading-relaxed">
                     {isRtl
                       ? 'خطوط بوفيه مفتوح فندقية متكاملة للمؤتمرات والأفراح واستقبال الوفود بأطقم خدمة متخصصة.'
                       : 'Turnkey open buffet chafing lines, carving stations & uniformed hospitality brigade.'}
@@ -1625,7 +1625,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                 key={occ.id}
                 className="rounded-[28px] overflow-hidden basit-glass-tile flex flex-col"
               >
-                <div className="h-44 overflow-hidden bg-[#F8FAFC] dark:bg-[#1F172F]">
+                <div className="h-44 overflow-hidden bg-[#F8FAFC] dark:bg-[#1D0518]">
                   <img
                     src={occ.imageUrl}
                     alt={isRtl ? occ.titleAr : occ.titleEn}
@@ -1640,7 +1640,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                       <h3 className="text-sm sm:text-base font-black text-[#1F1F24] dark:text-white">
                         {isRtl ? occ.titleAr : occ.titleEn}
                       </h3>
-                      <p className="text-xs text-[#5E5570] dark:text-[#94A3B8] mt-1 leading-relaxed">
+                      <p className="text-xs text-[#74365C] dark:text-[#94A3B8] mt-1 leading-relaxed">
                         {isRtl ? occ.subtitleAr : occ.subtitleEn}
                       </p>
                     </div>
@@ -1648,7 +1648,7 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigateSection('quotation')}
-                    className="w-full py-2.5 rounded-full basit-glass-pill hover:bg-[#FF4D8D] hover:text-white text-[#1F1F24] dark:text-white text-xs font-extrabold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full py-2.5 rounded-full basit-glass-pill hover:bg-[#D41872] hover:text-white text-[#1F1F24] dark:text-white text-xs font-extrabold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Gift className="w-4 h-4" />
                     <span>

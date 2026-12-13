@@ -84,8 +84,8 @@ export default defineConfig(() => {
           description: 'الذراع الرقمي للشركة الوطنية اللوجستية لإدارة الإعاشة والتغذية للمصانع والشركات والمطابخ المركزية وكارت باسط.',
           lang: 'ar',
           dir: 'rtl',
-          theme_color: '#E91E79',
-          background_color: '#FFFFFF',
+          theme_color: '#8F0E54',
+          background_color: '#4F0C36',
           display: 'standalone',
           display_override: ['standalone', 'minimal-ui'],
           prefer_related_applications: false,
@@ -94,19 +94,19 @@ export default defineConfig(() => {
           scope: '/',
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: '/pwa-192x192.png?v=4',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: '/pwa-512x512.png?v=4',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: '/pwa-maskable-512x512.png?v=4',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -115,6 +115,8 @@ export default defineConfig(() => {
         },
         workbox: {
           // Precache App Shell safely (2 MiB limit avoids build failure when feature chunks grow)
+          skipWaiting: true,
+          clientsClaim: true,
           cleanupOutdatedCaches: true,
           maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
           globPatterns: [
@@ -209,7 +211,7 @@ export default defineConfig(() => {
           ],
         },
         devOptions: {
-          enabled: true,
+          enabled: false,
           type: 'module',
         },
       }),

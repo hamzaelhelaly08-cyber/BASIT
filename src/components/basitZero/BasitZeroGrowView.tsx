@@ -200,10 +200,10 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
   return (
     <div className="space-y-4">
       {/* 90-Day Trial & No Auto-Billing Guarantee Banner */}
-      <div className="rounded-3xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white p-4 space-y-2 shadow-md">
+      <div className="rounded-3xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white p-4 space-y-2 shadow-md">
         <div className="flex items-center justify-between gap-2">
           <span className="font-latin text-xs font-black tracking-wider">BASIT GROW SUITE</span>
-          <span className="px-2.5 py-0.5 rounded-full bg-white text-[#E91E79] text-[10px] font-black">
+          <span className="px-2.5 py-0.5 rounded-full bg-white text-[#D41872] text-[10px] font-black">
             تجربة أساسية مجانية 90 يوماً
           </span>
         </div>
@@ -230,7 +230,7 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
         <select
           value={activeRestId || ''}
           onChange={(e) => onSelectRestaurantId(e.target.value)}
-          className="w-full min-h-[42px] px-3 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-black"
+          className="w-full min-h-[42px] px-3 rounded-xl bg-white dark:bg-[#33092A] border border-[#ECECF2] text-xs font-black"
         >
           {myRestaurants.map((r) => (
             <option key={r.restaurantId} value={r.restaurantId}>
@@ -259,11 +259,11 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
             <div key={prog.id} className="basit-pearl-card rounded-2xl p-3.5 space-y-2.5">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-[#FFF3F8] border border-[#FFB3CE] text-[#E91E79] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#FDF4F9] border border-[#E5B869] text-[#D41872] flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <div className="font-latin text-[10.5px] font-black text-[#E91E79]">
+                    <div className="font-latin text-[10.5px] font-black text-[#D41872]">
                       {prog.code}
                     </div>
                     <h4 className="text-xs font-black text-[#1F1F24] dark:text-white">
@@ -276,7 +276,7 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
                 </span>
               </div>
 
-              <p className="text-[11px] text-[#5C5C66] dark:text-[#E2D9F3] leading-relaxed">
+              <p className="text-[11px] text-[#5C5C66] dark:text-[#F3D29B] leading-relaxed">
                 {prog.subtitleAr}
               </p>
 
@@ -307,11 +307,11 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
           <form
             onSubmit={handleConfirmSubscription}
-            className="w-full max-w-[410px] rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#FFB3CE] p-4 space-y-3 shadow-2xl"
+            className="w-full max-w-[410px] rounded-3xl bg-white dark:bg-[#33092A] border border-[#E5B869] p-4 space-y-3 shadow-2xl"
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <div className="font-latin text-[11px] font-black text-[#E91E79]">
+                <div className="font-latin text-[11px] font-black text-[#D41872]">
                   {selectedProgram.code}
                 </div>
                 <h4 className="text-sm font-black text-[#1F1F24] dark:text-white">
@@ -327,7 +327,7 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
               </button>
             </div>
 
-            <div className="rounded-2xl bg-[#F9F9FB] dark:bg-[#2A1B28] p-3 space-y-1.5 text-xs">
+            <div className="rounded-2xl bg-[#F9F9FB] dark:bg-[#4F0C36] p-3 space-y-1.5 text-xs">
               <div className="flex justify-between">
                 <span className="text-[#5C5C66]">المطعم المستفيد</span>
                 <span className="font-black">{activeRest?.nameAr}</span>
@@ -338,7 +338,7 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
               </div>
               <div className="flex justify-between">
                 <span className="text-[#5C5C66]">التكلفة الواضحة</span>
-                <span className="font-black text-[#E91E79] tabular-nums">
+                <span className="font-black text-[#D41872] tabular-nums">
                   {selectedProgram.priceEGP} ج.م (شامل الفاتورة)
                 </span>
               </div>
@@ -366,12 +366,12 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
               </div>
             )}
 
-            <label className="flex items-start gap-2.5 p-3 rounded-2xl bg-[#FFF3F8] border border-[#FFB3CE] text-[11px] font-bold text-[#1F1F24] cursor-pointer">
+            <label className="flex items-start gap-2.5 p-3 rounded-2xl bg-[#FDF4F9] border border-[#E5B869] text-[11px] font-bold text-[#1F1F24] cursor-pointer">
               <input
                 type="checkbox"
                 checked={consentAccepted}
                 onChange={(e) => setConsentAccepted(e.target.checked)}
-                className="mt-0.5 w-4 h-4 accent-[#E91E79] shrink-0"
+                className="mt-0.5 w-4 h-4 accent-[#D41872] shrink-0"
               />
               <span>
                 أقر بالموافقة الصريحة على تفعيل باقة «{selectedProgram.titleAr}» بقيمة{' '}

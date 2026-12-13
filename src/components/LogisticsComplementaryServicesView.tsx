@@ -150,18 +150,18 @@ export const LogisticsComplementaryServicesView: React.FC<
           onClick={onBackHome}
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full basit-glass-pill text-xs font-extrabold text-[#1F1F24] dark:text-white cursor-pointer"
         >
-          <BackIcon className="w-4 h-4 text-[#FF4D8D] dark:text-[#A34FE8]" />
+          <BackIcon className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B]" />
           <span>{isRtl ? 'العودة للرئيسية' : 'Back Home'}</span>
         </button>
-        <span className="px-4 py-2 rounded-full basit-glass-pill text-xs font-black text-[#FF4D8D] dark:text-[#A34FE8]">
+        <span className="px-4 py-2 rounded-full basit-glass-pill text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
           {isRtl ? 'الشركة الوطنية اللوجستية — 7 خدمات متكاملة' : 'Elwataniya Logistics — 7 Services'}
         </span>
       </div>
 
       {/* Hero Section */}
-      <section className="rounded-[28px] overflow-hidden bg-gradient-to-br from-[#1F1F24]/95 via-[#1E293B]/95 to-[#FF4D8D]/95 backdrop-blur-xl text-white border border-white/25 shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+      <section className="rounded-[28px] overflow-hidden bg-gradient-to-br from-[#1F1F24]/95 via-[#1E293B]/95 to-[#8F0E54]/95 backdrop-blur-xl text-white border border-white/25 shadow-2xl grid grid-cols-1 lg:grid-cols-12">
         <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-4">
-          <div className="text-xs font-black text-[#A34FE8]">
+          <div className="text-xs font-black text-[#7B2B82]">
             {isRtl
               ? 'الخدمات المكملة — الشركة الوطنية اللوجستية & BASIT'
               : 'Complementary Operational Services — Elwataniya Logistics'}
@@ -198,7 +198,7 @@ export const LogisticsComplementaryServicesView: React.FC<
               onClick={() => setServiceKey(srv.key)}
               className={`text-start p-5 rounded-[28px] transition-all cursor-pointer flex flex-col justify-between gap-3 ${
                 selected
-                  ? 'basit-glass-btn-primary text-white ring-2 ring-[#A34FE8]/80'
+                  ? 'basit-glass-btn-primary text-white ring-2 ring-[#7B2B82]/80'
                   : 'basit-glass-tile text-[#1F1F24] dark:text-white'
               }`}
             >
@@ -211,7 +211,7 @@ export const LogisticsComplementaryServicesView: React.FC<
                   {isRtl ? srv.descAr : srv.descEn}
                 </p>
               </div>
-              <span className={`text-[11px] font-black flex items-center gap-1 ${selected ? 'text-[#A34FE8]' : 'text-[#FF4D8D] dark:text-[#A34FE8]'}`}>
+              <span className={`text-[11px] font-black flex items-center gap-1 ${selected ? 'text-[#7B2B82]' : 'text-[#D41872] dark:text-[#F3D29B]'}`}>
                 {selected ? (
                   <>
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -248,7 +248,7 @@ export const LogisticsComplementaryServicesView: React.FC<
               onClick={onRequireSignIn}
               className="px-4 py-2 rounded-full basit-glass-btn-primary font-black flex items-center gap-1.5 cursor-pointer"
             >
-              <Lock className="w-3.5 h-3.5 text-[#A34FE8]" />
+              <Lock className="w-3.5 h-3.5 text-[#7B2B82]" />
               <span>{isRtl ? 'دخول بحساب Google للإرسال' : 'Sign in to Submit'}</span>
             </button>
           )}
@@ -260,7 +260,7 @@ export const LogisticsComplementaryServicesView: React.FC<
             <select
               value={serviceKey}
               onChange={(e) => setServiceKey(e.target.value as LogisticsServiceKey)}
-              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30 font-bold"
+              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30 font-bold"
             >
               {LOGISTICS_SERVICES.map((srv) => (
                 <option key={srv.key} value={srv.key}>
@@ -279,7 +279,7 @@ export const LogisticsComplementaryServicesView: React.FC<
               value={organizationName}
               onChange={(e) => setOrganizationName(e.target.value)}
               placeholder={isRtl ? 'مثال: مصنع أو شركة أو عائلة...' : 'Entity or client name'}
-              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
+              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30"
             />
           </div>
           <div>
@@ -289,7 +289,7 @@ export const LogisticsComplementaryServicesView: React.FC<
               required
               value={contactName}
               onChange={(e) => setContactName(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
+              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30"
             />
           </div>
           <div>
@@ -299,7 +299,7 @@ export const LogisticsComplementaryServicesView: React.FC<
               required
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
+              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30"
             />
           </div>
           <div>
@@ -309,7 +309,7 @@ export const LogisticsComplementaryServicesView: React.FC<
               required
               value={eventDate}
               onChange={(e) => setEventDate(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
+              className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30"
             />
           </div>
           <div className="grid grid-cols-2 gap-2">
@@ -321,7 +321,7 @@ export const LogisticsComplementaryServicesView: React.FC<
                 required
                 value={guestCount}
                 onChange={(e) => setGuestCount(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30"
               />
             </div>
             <div>
@@ -331,7 +331,7 @@ export const LogisticsComplementaryServicesView: React.FC<
                 required
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30"
               />
             </div>
           </div>
@@ -344,7 +344,7 @@ export const LogisticsComplementaryServicesView: React.FC<
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder={isRtl ? 'أوضح تفاصيل الوجبات، التجهيزات، الموقع، أو نظام التشغيل المطلوب...' : 'Specify menus, kitchen specs, location, or schedule...'}
-            className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
+            className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30"
           />
         </div>
 
@@ -353,7 +353,7 @@ export const LogisticsComplementaryServicesView: React.FC<
           disabled={submitting}
           className="px-6 py-3 rounded-full basit-glass-btn-primary font-black flex items-center gap-2 cursor-pointer disabled:opacity-60"
         >
-          <Send className="w-4 h-4 text-[#A34FE8]" />
+          <Send className="w-4 h-4 text-[#7B2B82]" />
           <span>
             {submitting
               ? isRtl ? 'جاري تسجيل الطلب...' : 'Submitting...'
@@ -382,7 +382,7 @@ export const LogisticsComplementaryServicesView: React.FC<
                     {inq.inquiryId} · {inq.serviceKey} · {inq.eventDate}
                   </div>
                 </div>
-                <span className="px-3 py-1 rounded-full basit-glass-pill text-[#FF4D8D] dark:text-[#A34FE8] font-black flex items-center gap-1">
+                <span className="px-3 py-1 rounded-full basit-glass-pill text-[#D41872] dark:text-[#F3D29B] font-black flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>{inq.status}</span>
                 </span>
@@ -393,7 +393,7 @@ export const LogisticsComplementaryServicesView: React.FC<
       )}
       {/* Proven Corporate Track Record & Long-Standing Partners */}
       <section className="rounded-[28px] basit-liquid-glass overflow-hidden">
-        <div className="p-5 sm:p-6 bg-gradient-to-l from-[#1F1F24]/95 via-[#1E293B]/95 to-[#FF4D8D]/95 text-white flex items-center gap-4">
+        <div className="p-5 sm:p-6 bg-gradient-to-l from-[#1F1F24]/95 via-[#1E293B]/95 to-[#8F0E54]/95 text-white flex items-center gap-4">
           <Service3DIcon iconKey="portfolio" size="md" />
           <div>
             <span className="inline-block px-3 py-0.5 rounded-full basit-glass-btn-yellow text-[10px] font-black mb-1">
@@ -405,7 +405,7 @@ export const LogisticsComplementaryServicesView: React.FC<
           </div>
         </div>
         <div className="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-white/40 dark:border-[#FF4D8D]/35 bg-[#1F1F24]">
+          <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-white/40 dark:border-[#E5B869]/35 bg-[#4F0C36]">
             <img
               src={PARTNERS_PORTFOLIO_BOARD_IMG}
               alt={isRtl ? 'شعارات الشركات والمؤسسات الشريكة — سابقة الأعمال' : 'Partner Corporate Logos Board'}
@@ -420,7 +420,7 @@ export const LogisticsComplementaryServicesView: React.FC<
               >
                 <div className="flex items-center gap-3">
                   <Service3DIcon iconKey={sec.iconKey} size="md" />
-                  <h4 className="text-xs font-black text-[#FF4D8D] dark:text-[#A34FE8]">
+                  <h4 className="text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
                     {isRtl ? sec.sectorTitleAr : sec.sectorTitleEn}
                   </h4>
                 </div>

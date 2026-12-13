@@ -1,12 +1,13 @@
 import React from 'react';
 import {
-  UtensilsCrossed,
+  Tag,
   Sparkles,
   CreditCard,
   ShieldCheck,
   Lock,
   ArrowRight,
   ArrowLeft,
+  UserRound,
 } from 'lucide-react';
 import type { LanguageCode } from '../data/phase1Data';
 import type { BasetCardRecord } from '../services/basetBenefitsService';
@@ -24,6 +25,7 @@ interface BasetBenefitsHeaderNavProps {
   card?: BasetCardRecord | null;
   onNavigateTab: (tab: BasetProgramTab) => void;
   onBackHome: () => void;
+  onOpenAccount?: () => void;
 }
 
 export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
@@ -34,6 +36,7 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
   card,
   onNavigateTab,
   onBackHome,
+  onOpenAccount,
 }) => {
   const isRtl = lang === 'ar';
   const BackIcon = isRtl ? ArrowRight : ArrowLeft;
@@ -45,75 +48,75 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
     icon: React.ComponentType<{ className?: string }>;
   }[] = [
     {
-      id: 'baset_card',
-      labelAr: 'كارت باسط',
-      labelEn: 'BASIT Card',
-      icon: CreditCard,
+      id: 'baset_family_entertainment',
+      labelAr: 'مميزات الأسرة',
+      labelEn: 'Family Perks',
+      icon: Sparkles,
     },
     {
       id: 'baset_food_benefits',
-      labelAr: 'العروض والهدايا',
-      labelEn: 'Offers & Gifts',
-      icon: UtensilsCrossed,
+      labelAr: 'العروض الحالية',
+      labelEn: 'Offers',
+      icon: Tag,
     },
     {
-      id: 'baset_family_entertainment',
-      labelAr: 'الحفلات والرحلات',
-      labelEn: 'Parties & Trips',
-      icon: Sparkles,
+      id: 'baset_card',
+      labelAr: 'كارت المزايا',
+      labelEn: 'BASIT Card',
+      icon: CreditCard,
     },
   ];
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2.5">
       {/* Top Status + Back Bar */}
-      <div className="rounded-2xl basit-islamic-royal-surface border border-[#F4D58A] p-2.5 shadow-md flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-2xl basit-islamic-royal-surface border border-[#F3D29B] p-2.5 shadow-md flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
           onClick={onBackHome}
-          className="min-h-[44px] px-3.5 rounded-xl bg-white/20 hover:bg-white/30 border border-white/20 text-[#FFFFFF] text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors"
+          className="min-h-[40px] px-3 rounded-xl bg-white/15 hover:bg-white/25 border border-[#F3D29B]/55 text-[#FFFFFF] text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors"
         >
-          <BackIcon className="w-4 h-4 text-white" />
+          <BackIcon className="w-4 h-4 text-[#F3D29B]" />
           <span>{isRtl ? 'الرئيسية' : 'Home'}</span>
         </button>
 
         <button
           type="button"
           onClick={() => onNavigateTab('baset_card')}
-          className={`min-h-[44px] px-3.5 py-1.5 rounded-xl text-[11px] font-black flex items-center gap-1.5 cursor-pointer transition-all max-w-full ${
+          className={`min-h-[40px] px-3 py-1.5 rounded-xl text-[11px] font-black flex items-center gap-1.5 cursor-pointer transition-all max-w-full ${
             cardLoading
               ? 'bg-white/20 text-white'
               : cardActivated
-                ? 'bg-white text-[#E63975] shadow-xs'
-                : 'bg-black/20 text-white border border-white/30 hover:bg-black/30'
+                ? 'bg-white text-[#D41872] border border-[#E5B869] shadow-xs'
+                : 'bg-[#4F0C36]/75 text-white border border-[#F3D29B]/55 hover:bg-[#4F0C36]/95'
           }`}
         >
           {cardActivated ? (
-            <ShieldCheck className="w-4 h-4 text-[#E63975] shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-[#D41872] shrink-0" />
           ) : (
-            <Lock className="w-4 h-4 text-white shrink-0" />
+            <Lock className="w-4 h-4 text-[#F3D29B] shrink-0" />
           )}
           <span className="leading-tight text-start">
             {cardLoading
               ? isRtl
-                ? 'جاري التحقق من الكارت...'
-                : 'Checking Card...'
+                ? 'جاري التحقق...'
+                : 'Checking...'
               : cardActivated
                 ? isRtl
                   ? `مفعّل · ${card?.cardNumber.slice(-4) || 'VIP'}`
                   : `Active · ${card?.cardNumber.slice(-4) || 'VIP'}`
                 : isRtl
-                  ? 'غير مفعّل — فعّل الكارت'
-                  : 'Inactive — Activate Card'}
+                  ? 'فعّل الكارت'
+                  : 'Activate Card'}
           </span>
         </button>
       </div>
 
-      {/* 3-Destination Switcher Tabs on Clean Surface */}
+      {/* 4-Destination Switcher Bar */}
       <div
         role="tablist"
-        aria-label={isRtl ? 'وجهات برنامج مزايا كارت باسط العائلي' : 'BASET Family Benefits Destinations'}
-        className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl basit-royale-card basit-signature-gold-edge shadow-xs"
+        aria-label={isRtl ? 'وجهات برنامج مزايا كارت باسط' : 'BASIT Benefits Destinations'}
+        className={`grid ${onOpenAccount ? 'grid-cols-4' : 'grid-cols-3'} gap-1.5 p-1.5 rounded-2xl basit-royale-card basit-signature-gold-edge shadow-xs`}
       >
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -125,17 +128,28 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
               aria-selected={active}
               type="button"
               onClick={() => onNavigateTab(tab.id)}
-              className={`min-h-[48px] px-1.5 py-2 rounded-xl text-[11px] font-black flex flex-col items-center justify-center gap-1 cursor-pointer transition-all min-w-0 leading-tight text-center ${
+              className={`min-h-[46px] px-1 py-1.5 rounded-xl text-[10.5px] font-black flex flex-col items-center justify-center gap-1 cursor-pointer transition-all min-w-0 leading-tight text-center ${
                 active
-                  ? 'basit-islamic-royal-surface border border-[#F4D58A] text-[#FFFFFF] shadow-sm'
-                  : 'text-[#6E6E77] dark:text-[#F9F9FB] hover:bg-[#FFF5F8] dark:hover:bg-[#2A1B28]'
+                  ? 'basit-islamic-royal-surface border border-[#F3D29B] text-[#FFFFFF] shadow-sm'
+                  : 'text-[#74365C] dark:text-[#F3D29B] hover:bg-[#FDF4F9] dark:hover:bg-[#4F0C36]'
               }`}
             >
-              <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#FF4D8D]'}`} />
-              <span className="leading-tight break-words">{isRtl ? tab.labelAr : tab.labelEn}</span>
+              <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#F3D29B]' : 'text-[#D41872] dark:text-[#E5B869]'}`} />
+              <span className="leading-tight truncate max-w-full">{isRtl ? tab.labelAr : tab.labelEn}</span>
             </button>
           );
         })}
+
+        {onOpenAccount && (
+          <button
+            type="button"
+            onClick={onOpenAccount}
+            className="min-h-[46px] px-1 py-1.5 rounded-xl text-[10.5px] font-black flex flex-col items-center justify-center gap-1 cursor-pointer transition-all min-w-0 leading-tight text-center text-[#74365C] dark:text-[#F3D29B] hover:bg-[#FDF4F9] dark:hover:bg-[#4F0C36]"
+          >
+            <UserRound className="w-4 h-4 shrink-0 text-[#D41872] dark:text-[#E5B869]" />
+            <span className="leading-tight truncate max-w-full">{isRtl ? 'حسابي' : 'Account'}</span>
+          </button>
+        )}
       </div>
     </div>
   );

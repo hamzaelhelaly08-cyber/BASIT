@@ -58,7 +58,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
   const buttonClasses = isGreen
     ? `flex items-center justify-center gap-1.5 min-h-[42px] rounded-full basit-green-pill hover:brightness-105 px-4 py-2 text-xs font-black text-white transition-all cursor-pointer whitespace-nowrap ${className}`
-    : `flex items-center justify-center gap-2 min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] border border-[#ECECF2] hover:brightness-105 px-3.5 py-2 text-xs font-black text-[#FFFFFF] shadow-md transition-all cursor-pointer whitespace-nowrap ${className}`;
+    : `flex items-center justify-center gap-2 min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] border border-[#E5B869] hover:brightness-105 px-3.5 py-2 text-xs font-black text-[#FFFFFF] shadow-md transition-all cursor-pointer whitespace-nowrap ${className}`;
 
   const defaultLabel = labelOverride
     ? labelOverride
@@ -106,16 +106,16 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
       {showInstallGuide && (
         <div
           dir={isRtl ? 'rtl' : 'ltr'}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-[#1F1F24]/75 backdrop-blur-md p-4"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-[#1D0518]/75 backdrop-blur-md p-4"
           onClick={() => setShowInstallGuide(false)}
         >
           <div
-            className="w-full max-w-[390px] rounded-[28px] bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] p-5 shadow-2xl text-[#1F1F24] dark:text-[#F9F9FB] space-y-4"
+            className="w-full max-w-[390px] rounded-[28px] bg-[#FFFFFF] dark:bg-[#33092A] border border-[#E5B869] p-5 shadow-2xl text-[#2D0720] dark:text-[#FDF6F8] space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#ECECF2]">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E5B869]/40">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-11 h-11 rounded-2xl border border-[#FFB3CE]/70 shadow-sm shrink-0 overflow-hidden bg-white">
+                <div className="w-11 h-11 rounded-2xl border border-[#E5B869] shadow-sm shrink-0 overflow-hidden bg-white">
                   <img
                     src={BASIT_OFFICIAL_LOGO_PNG}
                     alt="BASIT | باسط"
@@ -126,7 +126,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                   <h3 className="text-sm font-black truncate">
                     {isRtl ? 'تثبيت BASIT كتطبيق مستقل' : 'Install BASIT Standalone App'}
                   </h3>
-                  <p className="text-[11px] font-bold text-[#E91E79]">
+                  <p className="text-[11px] font-bold text-[#D41872] dark:text-[#F3D29B]">
                     {isRtl ? 'أيقونة باسط الرسمية بدون علامة المتصفح' : 'Official App Icon (No Browser Badge)'}
                   </p>
                 </div>
@@ -134,7 +134,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
               <button
                 type="button"
                 onClick={() => setShowInstallGuide(false)}
-                className="min-h-[44px] min-w-[44px] rounded-xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] flex items-center justify-center cursor-pointer shrink-0"
+                className="min-h-[44px] min-w-[44px] rounded-xl bg-white dark:bg-[#4F0C36] border border-[#E5B869]/60 flex items-center justify-center cursor-pointer shrink-0"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />
@@ -155,9 +155,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             )}
 
             {isInIframe && (
-              <div className="p-3.5 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white border border-[#ECECF2] space-y-2.5">
+              <div className="p-3.5 rounded-2xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white border border-[#E5B869] space-y-2.5">
                 <div className="flex items-start gap-2 text-xs font-black text-white">
-                  <Smartphone className="w-4 h-4 shrink-0 mt-0.5" />
+                  <Smartphone className="w-4 h-4 shrink-0 mt-0.5 text-[#F3D29B]" />
                   <span>
                     {isRtl
                       ? 'هام: أنت تفتح التطبيق حالياً من داخل إطار المعاينة'
@@ -173,7 +173,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                   href={standaloneUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full min-h-[44px] px-4 rounded-xl bg-white text-[#E91E79] text-xs font-black flex items-center justify-center gap-2 shadow-sm"
+                  className="w-full min-h-[44px] px-4 rounded-xl bg-white text-[#D41872] text-xs font-black flex items-center justify-center gap-2 shadow-sm"
                 >
                   <ExternalLink className="w-4 h-4 shrink-0" />
                   <span>
@@ -186,20 +186,20 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             )}
 
             {isIOS ? (
-              <div className="space-y-3 text-xs leading-relaxed text-[#5C5C66] dark:text-[#F9F9FB]/90">
+              <div className="space-y-3 text-xs leading-relaxed text-[#74365C] dark:text-[#FDF6F8]/90">
                 <div className="flex items-start gap-2.5">
-                  <span className="w-6 h-6 rounded-full bg-[#E91E79] text-white flex items-center justify-center font-black shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[#D41872] border border-[#E5B869] text-white flex items-center justify-center font-black shrink-0">
                     1
                   </span>
                   <p className="flex-1">
                     {isRtl
                       ? 'افتح الرابط المباشر في متصفح Safari ثم اضغط زر المشاركة (Share) بالأسفل.'
                       : 'Open the direct link in Safari and tap the Share icon.'}
-                    <Share2 className="inline w-3.5 h-3.5 mx-1 text-[#E91E79]" />
+                    <Share2 className="inline w-3.5 h-3.5 mx-1 text-[#D41872] dark:text-[#E5B869]" />
                   </p>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <span className="w-6 h-6 rounded-full bg-[#E91E79] text-white flex items-center justify-center font-black shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[#D41872] border border-[#E5B869] text-white flex items-center justify-center font-black shrink-0">
                     2
                   </span>
                   <p className="flex-1">
@@ -220,20 +220,20 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="space-y-3 text-xs leading-relaxed text-[#5C5C66] dark:text-[#F9F9FB]/90">
+              <div className="space-y-3 text-xs leading-relaxed text-[#74365C] dark:text-[#FDF6F8]/90">
                 <div className="flex items-start gap-2.5">
-                  <span className="w-6 h-6 rounded-full bg-[#E91E79] text-white flex items-center justify-center font-black shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[#D41872] border border-[#E5B869] text-white flex items-center justify-center font-black shrink-0">
                     1
                   </span>
                   <p className="flex-1">
                     {isRtl
                       ? 'افتح الرابط المباشر في متصفح Google Chrome واضغط قائمة النقاط الثلاث بالأعلى.'
                       : 'Open the direct URL in Chrome and tap the 3-dots menu.'}
-                    <MoreVertical className="inline w-3.5 h-3.5 mx-1 text-[#E91E79]" />
+                    <MoreVertical className="inline w-3.5 h-3.5 mx-1 text-[#D41872] dark:text-[#E5B869]" />
                   </p>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <span className="w-6 h-6 rounded-full bg-[#E91E79] text-white flex items-center justify-center font-black shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[#D41872] border border-[#E5B869] text-white flex items-center justify-center font-black shrink-0">
                     2
                   </span>
                   <p className="flex-1">
@@ -268,7 +268,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             <button
               type="button"
               onClick={() => setShowInstallGuide(false)}
-              className="w-full min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-xs font-black text-white shadow-md cursor-pointer"
+              className="w-full min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] border border-[#E5B869] text-xs font-black text-white shadow-md cursor-pointer"
             >
               {isRtl ? 'تم الفهم' : 'Got it'}
             </button>

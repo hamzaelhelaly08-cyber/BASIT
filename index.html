@@ -14,7 +14,7 @@
       content="منصة BASIT | باسط — تعاقدات الإعاشة، المطابخ المركزية، وجبات المصانع، كارت باسط للمزايا، وبوابة Ha-Be الألمانية."
     />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" id="app-theme-color" content="#E91E79" />
+    <meta name="theme-color" id="app-theme-color" content="#8F0E54" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -29,9 +29,10 @@
       href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
-    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png?v=4" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/pwa-512x512.png?v=4" />
+    <link rel="shortcut icon" href="/favicon.ico?v=4" />
     <script>
       window.__basitDeferredInstallPrompt = null;
       window.addEventListener('beforeinstallprompt', function (e) {
@@ -40,23 +41,41 @@
         window.__basitPromptBootPath = window.location.search;
         window.dispatchEvent(new CustomEvent('basit:install-ready'));
       });
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          var removed = false;
+          var tasks = regs.map(function (reg) {
+            var url = (reg.active && reg.active.scriptURL) || (reg.waiting && reg.waiting.scriptURL) || (reg.installing && reg.installing.scriptURL) || '';
+            if (url.indexOf('dev-sw') !== -1 || url.indexOf('dev-dist') !== -1) {
+              return reg.unregister().then(function (ok) {
+                if (ok) removed = true;
+              });
+            }
+            return Promise.resolve();
+          });
+          Promise.all(tasks).then(function () {
+            if (removed && 'caches' in window) {
+              caches.keys().then(function (keys) {
+                return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+              }).finally(function () {
+                try {
+                  if (window.sessionStorage.getItem('basit_dev_sw_cleaned_v2') !== '1') {
+                    window.sessionStorage.setItem('basit_dev_sw_cleaned_v2', '1');
+                    window.location.reload();
+                  }
+                } catch (_) {}
+              });
+            }
+          });
+        }).catch(function () {});
+      }
     </script>
   </head>
-  <body class="bg-[#FFFFFF] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] antialiased selection:bg-[#E91E79] selection:text-white">
+  <body class="bg-[#2D0720] dark:bg-[#1D0518] text-[#2D0720] dark:text-[#FDF6F8] antialiased selection:bg-[#D41872] selection:text-white">
     <div id="root">
-      <div style="min-height:100dvh;width:100%;display:flex;justify-content:center;background:#E91E79;">
-        <div style="width:100%;max-width:430px;min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#E91E79 0%,#FF2A85 58%,#C81363 100%);color:#FFFFFF;overflow:hidden;">
-          <div style="position:relative;background:#FFFFFF;min-height:28dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px 36px;">
-            <img src="/basit-official-logo.png?v=3" alt="BASIT" style="width:104px;height:104px;border-radius:26px;object-fit:cover;box-shadow:0 16px 34px -8px rgba(233,30,121,0.35);border:2px solid #FFB3CE;" />
-            <svg viewBox="0 0 430 40" preserveAspectRatio="none" style="position:absolute;bottom:-1px;left:0;width:100%;height:34px;display:block;">
-              <path d="M0,4 Q215,40 430,4 L430,40 L0,40 Z" fill="#65C41C" />
-              <path d="M0,12 Q215,44 430,12 L430,40 L0,40 Z" fill="#E91E79" />
-            </svg>
-          </div>
-          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;">
-            <div style="font-size:24px;font-weight:900;letter-spacing:-0.02em;">BASIT | باسط</div>
-            <div style="font-size:13px;font-weight:700;opacity:0.92;">الشركة الوطنية اللوجستية للإعاشة والتموين</div>
-          </div>
+      <div style="min-height:100dvh;width:100%;display:flex;justify-content:center;background:#2D0720;">
+        <div style="position:relative;width:100%;max-width:430px;height:100dvh;overflow:hidden;background:#2D0720;">
+          <img src="/assets/aistudio/basit_welcome_splash.png" alt="باسط BASIT — بطاقة المزايا وشريكك في التميز" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
         </div>
       </div>
     </div>

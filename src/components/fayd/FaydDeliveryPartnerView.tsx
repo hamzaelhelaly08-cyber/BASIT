@@ -93,14 +93,14 @@ export const FaydDeliveryPartnerView: React.FC<FaydDeliveryPartnerViewProps> = (
   if (!user) {
     return (
       <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 text-center space-y-3 shadow-xs">
-        <Lock className="w-8 h-8 text-[#FF4D8D] mx-auto" />
+        <Lock className="w-8 h-8 text-[#D41872] mx-auto" />
         <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
           {isRtl ? 'بوابة التوصيل للشركاء والمصانع BASIT | باسط' : 'BASIT Delivery Partner Portal'}
         </h3>
         <button
           type="button"
           onClick={onRequireSignIn}
-          className="px-5 py-2.5 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white text-xs font-black cursor-pointer"
+          className="px-5 py-2.5 rounded-xl bg-[#D41872] hover:bg-[#8F0E54] text-white text-xs font-black cursor-pointer"
         >
           {isRtl ? 'تسجيل الدخول بحساب Google' : 'Sign in with Google'}
         </button>
@@ -111,7 +111,7 @@ export const FaydDeliveryPartnerView: React.FC<FaydDeliveryPartnerViewProps> = (
   if (!myTenant) {
     return (
       <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 text-center space-y-3 shadow-xs">
-        <Truck className="w-8 h-8 text-[#FF4D8D] mx-auto" />
+        <Truck className="w-8 h-8 text-[#D41872] mx-auto" />
         <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
           {isRtl
             ? 'بوابة التوصيل مخصصة للجهات والتجار والمصانع المعتمدة في باسط'
@@ -125,7 +125,7 @@ export const FaydDeliveryPartnerView: React.FC<FaydDeliveryPartnerViewProps> = (
         <button
           type="button"
           onClick={onGoToOnboarding}
-          className="px-5 py-2.5 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white text-xs font-black cursor-pointer"
+          className="px-5 py-2.5 rounded-xl bg-[#D41872] hover:bg-[#8F0E54] text-white text-xs font-black cursor-pointer"
         >
           {isRtl ? 'التقديم على الانضمام' : 'Apply Now'}
         </button>
@@ -138,7 +138,7 @@ export const FaydDeliveryPartnerView: React.FC<FaydDeliveryPartnerViewProps> = (
       <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 space-y-4 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="text-xs font-extrabold text-[#FF4D8D] dark:text-[#A34FE8]">
+            <span className="text-xs font-extrabold text-[#D41872] dark:text-[#F3D29B]">
               BASIT DELIVERY NETWORK — شبكة توصيل باسط
             </span>
             <h2 className="text-lg font-black text-[#1F1F24] dark:text-white">
@@ -215,7 +215,7 @@ export const FaydDeliveryPartnerView: React.FC<FaydDeliveryPartnerViewProps> = (
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-black flex items-center gap-1.5 cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#D41872] hover:bg-[#8F0E54] text-white font-black flex items-center gap-1.5 cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>{isRtl ? 'طلب مندوب توصيل الآن' : 'Dispatch Courier'}</span>
@@ -243,7 +243,7 @@ export const FaydDeliveryPartnerView: React.FC<FaydDeliveryPartnerViewProps> = (
                 <div className="space-y-1">
                   <div className="font-mono text-[10px] text-[#64748B]">{del.deliveryId}</div>
                   <div className="font-bold text-[#1F1F24] dark:text-white flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#FF4D8D]" />
+                    <MapPin className="w-3.5 h-3.5 text-[#D41872]" />
                     <span>
                       {del.pickupLocation} ← {del.dropoffLocation}
                     </span>
@@ -256,7 +256,7 @@ export const FaydDeliveryPartnerView: React.FC<FaydDeliveryPartnerViewProps> = (
                     className={`px-3 py-1 rounded-full font-bold text-[11px] flex items-center gap-1 ${
                       del.status === 'delivered'
                         ? 'bg-emerald-100 text-emerald-700'
-                        : 'bg-[#0EA5E9]/15 text-[#0369A1] dark:text-[#A34FE8]'
+                        : 'bg-[#0EA5E9]/15 text-[#0369A1] dark:text-[#F3D29B]'
                     }`}
                   >
                     {del.status === 'delivered' ? <CheckCircle2 className="w-3 h-3" /> : <Clock className="w-3 h-3" />}

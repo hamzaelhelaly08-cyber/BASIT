@@ -26,14 +26,14 @@ export const StatsBanner: React.FC<StatsBannerProps> = ({
   return (
     <div className="mb-8 space-y-4">
       {/* Corporate Trust Banner */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#FF4D8D] via-[#E63975] to-[#FF4D8D] p-4 sm:p-6 text-white shadow-xl shadow-[#FF4D8D]/25 border border-[#FF4D8D]/40">
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#D41872] via-[#8F0E54] to-[#8F0E54] p-4 sm:p-6 text-white shadow-xl shadow-[#D41872]/25 border border-[#D41872]/40">
         <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-64 h-64 rounded-full bg-black/10 blur-2xl pointer-events-none" />
         
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <Award className="w-5 h-5 text-[#FFB3CE]" />
+              <Award className="w-5 h-5 text-[#E5B869]" />
               <span className="text-xs font-bold tracking-wider uppercase text-white bg-black/20 px-2 py-0.5 rounded">
                 {isRtl ? 'الشركة الوطنية اللوجستية' : 'National Logistics Corporation'}
               </span>
@@ -56,7 +56,7 @@ export const StatsBanner: React.FC<StatsBannerProps> = ({
           {/* Quick RBAC indicator status */}
           <div className="bg-black/25 backdrop-blur-md rounded-xl p-3 border border-white/15 flex items-center gap-4 shrink-0">
             <div>
-              <div className="text-[11px] text-[#FFB3CE] font-medium">
+              <div className="text-[11px] text-[#E5B869] font-medium">
                 {isRtl ? 'صلاحياتك الحالية' : 'Current RBAC Scope'}
               </div>
               <div className="text-sm font-extrabold text-white truncate max-w-[160px]">
@@ -66,9 +66,9 @@ export const StatsBanner: React.FC<StatsBannerProps> = ({
             <div className="h-8 w-px bg-white/20" />
             <div className="text-center">
               <div className="text-lg font-black text-white tabular-nums">
-                {accessibleCount}<span className="text-xs text-[#FFB3CE] font-normal">/{totalModules}</span>
+                {accessibleCount}<span className="text-xs text-[#E5B869] font-normal">/{totalModules}</span>
               </div>
-              <div className="text-[10px] text-[#FFB3CE] font-semibold uppercase">
+              <div className="text-[10px] text-[#E5B869] font-semibold uppercase">
                 {isRtl ? 'موديول متاح' : 'Unlocked'}
               </div>
             </div>
@@ -93,7 +93,7 @@ export const StatsBanner: React.FC<StatsBannerProps> = ({
               <span>{isRtl ? '14,240 منتجة اليوم' : '14,240 cooked today'}</span>
             </div>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-[#FF4D8D]/10 dark:bg-[#FF4D8D]/20 text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-lg bg-[#D41872]/10 dark:bg-[#D41872]/20 text-[#D41872] dark:text-[#F3D29B] flex items-center justify-center shrink-0">
             <ChefHat className="w-5 h-5" />
           </div>
         </div>
@@ -122,14 +122,14 @@ export const StatsBanner: React.FC<StatsBannerProps> = ({
             <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               {isRtl ? 'صفقات تحت الانتظار' : 'Pending Deals'}
             </div>
-            <div className="text-xl sm:text-2xl font-black text-amber-600 dark:text-[#FF4D8D] tabular-nums mt-0.5">
+            <div className="text-xl sm:text-2xl font-black text-amber-600 dark:text-[#F3D29B] tabular-nums mt-0.5">
               14.8M <span className="text-xs font-semibold text-slate-500">{isRtl ? 'ج.م قيمة متوقعة' : 'EGP Pipeline'}</span>
             </div>
-            <div className="text-[11px] text-amber-600 dark:text-[#FF4D8D] font-medium mt-1">
+            <div className="text-[11px] text-amber-600 dark:text-[#F3D29B] font-medium mt-1">
               {isRtl ? '5 جهات قيد التفاوض' : '5 prospects in pipeline'}
             </div>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-[#F9F9FB]0/10 dark:bg-[#F9F9FB]0/20 text-amber-600 dark:text-[#FF4D8D] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-lg bg-[#F9F9FB]0/10 dark:bg-[#F9F9FB]0/20 text-amber-600 dark:text-[#F3D29B] flex items-center justify-center shrink-0">
             <Hourglass className="w-5 h-5" />
           </div>
         </div>

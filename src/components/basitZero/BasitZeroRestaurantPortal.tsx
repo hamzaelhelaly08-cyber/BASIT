@@ -104,7 +104,7 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
   if (!activeRestId || myRestaurants.length === 0) {
     return (
       <div className="basit-pearl-card rounded-3xl p-5 text-center space-y-3">
-        <ChefHat className="w-8 h-8 text-[#E91E79] mx-auto" />
+        <ChefHat className="w-8 h-8 text-[#D41872] mx-auto" />
         <div className="space-y-1">
           <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
             لا يوجد مطعم مسجل مرتبط بحسابك حالياً
@@ -131,7 +131,7 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
         <select
           value={activeRestId}
           onChange={(e) => onSelectRestaurantId(e.target.value)}
-          className="min-h-[42px] px-3 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-black flex-1"
+          className="min-h-[42px] px-3 rounded-xl bg-white dark:bg-[#33092A] border border-[#ECECF2] text-xs font-black flex-1"
         >
           {myRestaurants.map((r) => (
             <option key={r.restaurantId} value={r.restaurantId}>
@@ -141,14 +141,14 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
         </select>
 
         {portal && (
-          <span className="px-2.5 py-1 rounded-full bg-[#FFF3F8] border border-[#FFB3CE] text-[#E91E79] text-[10px] font-black">
+          <span className="px-2.5 py-1 rounded-full bg-[#FDF4F9] border border-[#E5B869] text-[#D41872] text-[10px] font-black">
             صلاحيتك: {portal.callerRole}
           </span>
         )}
       </div>
 
       {/* Portal Tabs */}
-      <div className="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2]">
+      <div className="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-[#F9F9FB] dark:bg-[#4F0C36] border border-[#ECECF2]">
         {[
           { id: 'home', label: 'الرئيسية', icon: ChefHat },
           { id: 'orders', label: 'الطلبات', icon: ClipboardList },
@@ -163,8 +163,8 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
               onClick={() => setTab(t.id as typeof tab)}
               className={`min-h-[44px] rounded-xl text-[11px] font-black flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
                 tab === t.id
-                  ? 'bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white shadow-xs'
-                  : 'text-[#5C5C66] dark:text-[#E2D9F3]'
+                  ? 'bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white shadow-xs'
+                  : 'text-[#5C5C66] dark:text-[#F3D29B]'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -175,7 +175,7 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
       </div>
 
       {loading && !portal ? (
-        <div className="p-6 text-center text-xs font-bold text-[#E91E79]">
+        <div className="p-6 text-center text-xs font-bold text-[#D41872]">
           جاري تحميل بوابة المطعم...
         </div>
       ) : portal ? (
@@ -210,7 +210,7 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white p-4 space-y-1.5">
+              <div className="rounded-2xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white p-4 space-y-1.5">
                 <div className="text-[11px] font-bold text-white/90">
                   مبيعات اليوم المُسلمة (100% للمطعم · عمولة باسط 0 ج.م)
                 </div>
@@ -221,7 +221,7 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                   <button
                     type="button"
                     onClick={() => onOpenReports(portal.restaurant.restaurantId)}
-                    className="min-h-[40px] px-3.5 rounded-xl bg-white text-[#E91E79] text-xs font-black cursor-pointer"
+                    className="min-h-[40px] px-3.5 rounded-xl bg-white text-[#D41872] text-xs font-black cursor-pointer"
                   >
                     فتح التقرير اليومي والمطابقة ←
                   </button>
@@ -242,7 +242,7 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                   <div key={ord.orderId} className="basit-pearl-card rounded-2xl p-3.5 space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="font-mono text-[10.5px] font-black text-[#E91E79]" dir="ltr">
+                        <div className="font-mono text-[10.5px] font-black text-[#D41872]" dir="ltr">
                           {ord.orderId}
                         </div>
                         <div className="text-xs font-black text-[#1F1F24] dark:text-white">
@@ -252,12 +252,12 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                           {ord.deliveryZone} — {ord.deliveryAddress}
                         </div>
                       </div>
-                      <span className="px-2 py-0.5 rounded-full bg-[#FFF3F8] border border-[#FFB3CE] text-[#E91E79] text-[10px] font-black">
+                      <span className="px-2 py-0.5 rounded-full bg-[#FDF4F9] border border-[#E5B869] text-[#D41872] text-[10px] font-black">
                         {ord.status}
                       </span>
                     </div>
 
-                    <div className="text-xs bg-[#F9F9FB] dark:bg-[#2A1B28] p-2.5 rounded-xl">
+                    <div className="text-xs bg-[#F9F9FB] dark:bg-[#4F0C36] p-2.5 rounded-xl">
                       {ord.itemsSummary}
                     </div>
 
@@ -435,7 +435,7 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                 }}
                 className="basit-pearl-card rounded-2xl p-3.5 space-y-2.5"
               >
-                <div className="text-xs font-black text-[#E91E79]">إضافة صنف جديد للمنيو</div>
+                <div className="text-xs font-black text-[#D41872]">إضافة صنف جديد للمنيو</div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <input
                     type="text"
@@ -567,7 +567,7 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                 }}
                 className="basit-pearl-card rounded-2xl p-3.5 space-y-2"
               >
-                <div className="text-xs font-black text-[#E91E79]">إضافة فرع جديد</div>
+                <div className="text-xs font-black text-[#D41872]">إضافة فرع جديد</div>
                 <div className="grid grid-cols-2 gap-2">
                   <input
                     type="text"
@@ -641,7 +641,7 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                 }}
                 className="basit-pearl-card rounded-2xl p-3.5 space-y-2"
               >
-                <div className="flex items-center gap-1.5 text-xs font-black text-[#E91E79]">
+                <div className="flex items-center gap-1.5 text-xs font-black text-[#D41872]">
                   <Users className="w-4 h-4" />
                   <span>صلاحيات فريق المطعم ({portal.staff.length})</span>
                 </div>
@@ -675,7 +675,7 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                 </div>
                 <button
                   type="submit"
-                  className="w-full min-h-[40px] rounded-xl bg-[#1F1F24] text-white text-xs font-black cursor-pointer"
+                  className="w-full min-h-[40px] rounded-xl bg-[#4F0C36] text-white text-xs font-black cursor-pointer"
                 >
                   منح صلاحية لموظف في هذا المطعم فقط
                 </button>

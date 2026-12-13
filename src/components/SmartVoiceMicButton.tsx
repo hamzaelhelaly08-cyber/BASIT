@@ -189,8 +189,8 @@ export const SmartVoiceMicButton: React.FC<SmartVoiceMicButtonProps> = ({
         disabled={processing}
         className={`min-h-[40px] px-3 py-2 rounded-xl font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition-all shadow-xs ${
           recording
-            ? 'bg-rose-600 text-white animate-pulse border-2 border-[#FFB3CE]'
-            : 'bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-white border border-[#FFB3CE]/70 hover:brightness-110'
+            ? 'bg-rose-600 text-white animate-pulse border-2 border-[#E5B869]'
+            : 'bg-gradient-to-r from-[#D41872] to-[#4F0C36] text-white border border-[#E5B869]/70 hover:brightness-110'
         } ${compact ? 'w-auto' : 'w-full'} disabled:opacity-60`}
       >
         {processing ? (
@@ -210,8 +210,8 @@ export const SmartVoiceMicButton: React.FC<SmartVoiceMicButtonProps> = ({
       </button>
 
       {lastTranscript && (
-        <div className="px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#1B132B] border border-[#E6E0F5] dark:border-[#1F1F24]/50 text-[10px] font-bold text-[#1F1F24] dark:text-[#FF4D8D] flex items-start gap-1.5 break-words">
-          <Sparkles className="w-3.5 h-3.5 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0 mt-0.5" />
+        <div className="px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#1D0518] border border-[#FDF4F9] dark:border-[#1F1F24]/50 text-[10px] font-bold text-[#1F1F24] dark:text-[#F3D29B] flex items-start gap-1.5 break-words">
+          <Sparkles className="w-3.5 h-3.5 text-[#D41872] dark:text-[#F3D29B] shrink-0 mt-0.5" />
           <span className="min-w-0">النص المُلتقط: «{lastTranscript}»</span>
         </div>
       )}

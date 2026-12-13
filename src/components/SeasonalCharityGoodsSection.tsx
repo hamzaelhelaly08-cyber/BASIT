@@ -218,11 +218,11 @@ export const SeasonalCharityGoodsSection: React.FC<SeasonalCharityGoodsProps> = 
   return (
     <section className="space-y-4">
       {/* Section Header & Festive 10% Banner */}
-      <div className="rounded-[28px] overflow-hidden p-5 sm:p-7 bg-gradient-to-br from-[#851C2C] via-[#FF4D8D] to-[#1F1F24] text-white shadow-xl relative border border-[#FFB3CE]/30">
+      <div className="rounded-[28px] overflow-hidden p-5 sm:p-7 bg-gradient-to-br from-[#851C2C] via-[#D41872] to-[#1F1F24] text-white shadow-xl relative border border-[#E5B869]/30">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#E91E79] text-xs font-bold shadow-sm">
-              <Gift className="w-4 h-4 text-[#E91E79]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#D41872] text-xs font-bold shadow-sm">
+              <Gift className="w-4 h-4 text-[#D41872]" />
               <span>{isRtl ? 'إمدادات الخير الموسمية ومنتجات المزارع' : 'Seasonal Provisions & Farm Harvest'}</span>
             </div>
             <h2 className="text-lg sm:text-xl font-bold text-white">
@@ -243,12 +243,12 @@ export const SeasonalCharityGoodsSection: React.FC<SeasonalCharityGoodsProps> = 
               <Tag className="w-4 h-4" />
               <span>{isRtl ? 'كود المزايا الحصري' : 'Employee Coupon Code'}</span>
             </div>
-            <div className="px-4 py-2 rounded-xl bg-white text-[#E91E79] font-mono font-bold text-lg tracking-wider border-2 border-dashed border-[#FFB3CE] flex items-center gap-3 shadow-inner">
+            <div className="px-4 py-2 rounded-xl bg-white text-[#D41872] font-mono font-bold text-lg tracking-wider border-2 border-dashed border-[#E5B869] flex items-center gap-3 shadow-inner">
               <span>BAST10</span>
               <button
                 type="button"
                 onClick={() => handleCopyCoupon('BAST10')}
-                className="p-1 rounded-lg bg-[#1F1F24] text-white hover:bg-black transition-colors cursor-pointer"
+                className="p-1 rounded-lg bg-[#4F0C36] text-white hover:bg-black transition-colors cursor-pointer"
                 title={isRtl ? 'نسخ الكود' : 'Copy Code'}
                 aria-label="Copy Code"
               >
@@ -267,21 +267,21 @@ export const SeasonalCharityGoodsSection: React.FC<SeasonalCharityGoodsProps> = 
         {SEASONAL_CHARITY_GOODS.map((item) => (
           <div
             key={item.id}
-            className="group rounded-[26px] basit-liquid-glass overflow-hidden border border-[#FF4D8D]/20 hover:border-[#FF4D8D] transition-all duration-300 flex flex-col justify-between"
+            className="group rounded-[26px] basit-liquid-glass overflow-hidden border border-[#D41872]/20 hover:border-[#D41872] transition-all duration-300 flex flex-col justify-between"
           >
             <div>
               {/* Product Visual with Festive Ribbon Badge */}
-              <div className="relative h-56 bg-[#1F1F24] overflow-hidden">
+              <div className="relative h-56 bg-[#4F0C36] overflow-hidden">
                 <img
                   src={item.imageUrl}
                   alt={isRtl ? item.nameAr : item.nameEn}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1F172F]/90 via-black/25 to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#4F0C36]/90 via-black/25 to-transparent" />
 
                 {/* Festive Ribbon Badge (Yellow with Red Accent & Bow) */}
-                <div className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4D8D] text-[#851C2C] font-black text-xs shadow-lg border border-[#851C2C]/30">
+                <div className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#D41872] text-[#851C2C] font-black text-xs shadow-lg border border-[#851C2C]/30">
                   <span className="text-sm">🎀</span>
                   <span>{item.badgeLabelAr}</span>
                 </div>
@@ -300,14 +300,14 @@ export const SeasonalCharityGoodsSection: React.FC<SeasonalCharityGoodsProps> = 
                   <h3 className="text-base font-black text-[#1F1F24] dark:text-white leading-snug">
                     {isRtl ? item.nameAr : item.nameEn}
                   </h3>
-                  <p className="text-xs text-[#5E5570] dark:text-[#C4B5FD] mt-1 leading-relaxed">
+                  <p className="text-xs text-[#74365C] dark:text-[#F3D29B] mt-1 leading-relaxed">
                     {isRtl ? item.descAr : item.descEn}
                   </p>
                 </div>
 
                 {/* Package Highlights */}
-                <div className="p-3 rounded-2xl bg-[#F9F9FB] dark:bg-[#271E3B] space-y-1.5 text-xs">
-                  <div className="font-extrabold text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center gap-1.5">
+                <div className="p-3 rounded-2xl bg-[#F9F9FB] dark:bg-[#4F0C36] space-y-1.5 text-xs">
+                  <div className="font-extrabold text-[#D41872] dark:text-[#F3D29B] flex items-center gap-1.5">
                     <Package className="w-3.5 h-3.5" />
                     <span>{isRtl ? 'محتويات الصندوق المعتمدة:' : 'Box Contents:'}</span>
                   </div>
@@ -322,21 +322,21 @@ export const SeasonalCharityGoodsSection: React.FC<SeasonalCharityGoodsProps> = 
                 </div>
 
                 {/* Entity backing note */}
-                <p className="text-[10px] font-bold text-[#FF4D8D] dark:text-[#FF4D8D] bg-[#FF4D8D]/10 dark:bg-[#FF4D8D]/10 p-2 rounded-xl">
+                <p className="text-[10px] font-bold text-[#D41872] dark:text-[#F3D29B] bg-[#D41872]/10 dark:bg-[#D41872]/10 p-2 rounded-xl">
                   {item.entityNoteAr}
                 </p>
               </div>
             </div>
 
             {/* Price & Action Bar */}
-            <div className="p-4 sm:p-5 pt-0 border-t border-[#FF4D8D]/15 mt-3 space-y-2.5">
+            <div className="p-4 sm:p-5 pt-0 border-t border-[#D41872]/15 mt-3 space-y-2.5">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] text-[#5E5570] dark:text-[#94A3B8] line-through block" dir="ltr">
+                  <span className="text-[10px] text-[#74365C] dark:text-[#94A3B8] line-through block" dir="ltr">
                     {item.originalPriceEGP} ج.م
                   </span>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-lg font-black text-[#FF4D8D] dark:text-[#FF4D8D] tabular-nums" dir="ltr">
+                    <span className="text-lg font-black text-[#D41872] dark:text-[#F3D29B] tabular-nums" dir="ltr">
                       {item.discountedPriceEGP}
                     </span>
                     <span className="text-xs font-black text-[#1F1F24] dark:text-white">
@@ -348,7 +348,7 @@ export const SeasonalCharityGoodsSection: React.FC<SeasonalCharityGoodsProps> = 
                 <button
                   type="button"
                   onClick={() => handleCopyCoupon('BAST10')}
-                  className="px-3 py-1.5 rounded-xl border border-[#FF4D8D] bg-[#FF4D8D]/15 hover:bg-[#FF4D8D]/30 text-xs font-black text-[#1F1F24] dark:text-[#FF4D8D] cursor-pointer flex items-center gap-1"
+                  className="px-3 py-1.5 rounded-xl border border-[#D41872] bg-[#D41872]/15 hover:bg-[#D41872]/30 text-xs font-black text-[#1F1F24] dark:text-[#F3D29B] cursor-pointer flex items-center gap-1"
                 >
                   <Tag className="w-3.5 h-3.5" />
                   <span>{isRtl ? 'نسخ الكوبون' : 'Copy Coupon'}</span>

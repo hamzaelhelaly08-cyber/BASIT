@@ -19,16 +19,16 @@ export const AboutBasitModal: React.FC<AboutBasitModalProps> = ({
   return (
     <div
       dir="rtl"
-      className="fixed inset-0 z-50 bg-[#1F1F24]/75 backdrop-blur-md flex items-end sm:items-center justify-center p-3"
+      className="fixed inset-0 z-50 bg-[#1D0518]/75 backdrop-blur-md flex items-end sm:items-center justify-center p-3"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[406px] max-h-[90dvh] overflow-y-auto rounded-[28px] bg-[#FFFFFF] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] border border-[#ECECF2] shadow-2xl p-5 space-y-5"
+        className="w-full max-w-[406px] max-h-[90dvh] overflow-y-auto rounded-[28px] bg-[#FFFFFF] dark:bg-[#33092A] text-[#2D0720] dark:text-[#FDF6F8] border border-[#E5B869] shadow-2xl p-5 space-y-5"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-14 h-14 rounded-2xl border border-[#FFB3CE]/70 shadow-sm shrink-0 overflow-hidden bg-white">
+            <div className="w-14 h-14 rounded-2xl border border-[#E5B869] shadow-sm shrink-0 overflow-hidden bg-white">
               <img
                 src={BASIT_OFFICIAL_LOGO_PNG}
                 alt="BASIT | باسط — الشعار الرسمي"
@@ -36,10 +36,10 @@ export const AboutBasitModal: React.FC<AboutBasitModalProps> = ({
               />
             </div>
             <div className="min-w-0">
-              <h2 className="text-base font-black text-[#1F1F24] dark:text-[#F9F9FB]">
+              <h2 className="text-base font-black text-[#2D0720] dark:text-[#FDF6F8]">
                 عن BASIT | باسط
               </h2>
-              <p className="text-xs font-bold text-[#E91E79] leading-snug">
+              <p className="text-xs font-bold text-[#D41872] dark:text-[#F3D29B] leading-snug">
                 الشركة الوطنية اللوجستية
               </p>
             </div>
@@ -49,14 +49,14 @@ export const AboutBasitModal: React.FC<AboutBasitModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="إغلاق"
-            className="min-h-[44px] min-w-[44px] rounded-xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] flex items-center justify-center cursor-pointer shrink-0"
+            className="min-h-[44px] min-w-[44px] rounded-xl bg-white dark:bg-[#4F0C36] border border-[#E5B869]/60 flex items-center justify-center cursor-pointer shrink-0"
           >
-            <X className="w-5 h-5 text-[#5C5C66] dark:text-[#FF4D8D]" />
+            <X className="w-5 h-5 text-[#74365C] dark:text-[#F3D29B]" />
           </button>
         </div>
 
-        <p className="text-xs text-[#5C5C66] dark:text-[#F9F9FB]/85 leading-relaxed">
-          منصة <span className="font-black text-[#E91E79]">BASIT | باسط</span>{' '}
+        <p className="text-xs text-[#74365C] dark:text-[#FDF6F8]/85 leading-relaxed">
+          منصة <span className="font-black text-[#D41872] dark:text-[#F3D29B]">BASIT | باسط</span>{' '}
           هي الذراع الرقمي الموحد للشركة الوطنية اللوجستية في تجربة تطبيق موبايل متكاملة
           تشمل تعاقدات العملاء، المطابخ المركزية، المنيوهات المعتمدة، كارت باسط، وجبات الخير والإغاثة والطوارئ، ونظام المصانع.
         </p>
@@ -69,19 +69,19 @@ export const AboutBasitModal: React.FC<AboutBasitModalProps> = ({
             onClose();
             onReplayWelcomeVideo();
           }}
-          className="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white text-xs font-black flex items-center justify-center gap-2 border border-[#ECECF2] shadow-sm cursor-pointer transition-all hover:brightness-105"
+          className="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white text-xs font-black flex items-center justify-center gap-2 border border-[#E5B869] shadow-sm cursor-pointer transition-all hover:brightness-105"
         >
-          <PlayCircle className="w-5 h-5 text-white" />
-          <span>إعادة مشاهدة الفيديو الترحيبي الرسمي</span>
+          <PlayCircle className="w-5 h-5 text-[#F3D29B]" />
+          <span>إعادة عرض شاشة الترحيب الرسمية</span>
         </button>
 
         {/* App Installation Section (PWA + Android Capacitor Readiness) */}
-        <div className="rounded-2xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] p-4 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-black text-[#E91E79]">
-            <Smartphone className="w-4 h-4 text-[#E91E79]" />
+        <div className="rounded-2xl bg-[#FDF4F9] dark:bg-[#4F0C36] border border-[#E5B869]/50 p-4 space-y-3">
+          <div className="flex items-center gap-2 text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
+            <Smartphone className="w-4 h-4 text-[#D41872] dark:text-[#E5B869]" />
             <span>تثبيت تطبيق BASIT على الهاتف</span>
           </div>
-          <p className="text-[11px] text-[#5C5C66] dark:text-[#F9F9FB]/80 leading-relaxed">
+          <p className="text-[11px] text-[#74365C] dark:text-[#FDF6F8]/80 leading-relaxed">
             يمكن تثبيت المنصة كتطبيق ويب تقدمي (PWA) عبر المتصفح على Android وiPhone بالأيقونة
             الرسمية المعتمدة دون شريط المتصفح.
           </p>
@@ -90,9 +90,9 @@ export const AboutBasitModal: React.FC<AboutBasitModalProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-[11px] font-bold text-[#5C5C66] dark:text-[#F9F9FB]/75 pt-1">
+        <div className="flex items-center gap-2 text-[11px] font-bold text-[#74365C] dark:text-[#F3D29B]/85 pt-1">
           <ShieldCheck className="w-4 h-4 text-[#52B714] shrink-0" />
-          <span>الهوية الرسمية والشعار والفيديو وبطاقة باسط مفعّلة ومعتمدة من الشركة الوطنية اللوجستية.</span>
+          <span>الهوية الرسمية والشعار وشاشة الترحيب وبطاقة باسط مفعّلة ومعتمدة من الشركة الوطنية اللوجستية.</span>
         </div>
       </div>
     </div>

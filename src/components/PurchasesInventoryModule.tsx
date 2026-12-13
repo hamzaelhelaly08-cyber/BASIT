@@ -168,8 +168,8 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
               onClick={() => setSubTab(t.id)}
               className={`min-h-[42px] px-2.5 py-2 rounded-xl text-[11px] font-black flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                 active
-                  ? 'bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-white shadow-sm border border-[#FFB3CE]'
-                  : 'bg-[#F9F9FB] text-[#1F1F24] border border-[#FF4D8D]/30'
+                  ? 'bg-gradient-to-r from-[#D41872] to-[#4F0C36] text-white shadow-sm border border-[#E5B869]'
+                  : 'bg-[#F9F9FB] text-[#1F1F24] border border-[#D41872]/30'
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />
@@ -207,7 +207,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
                 value={supplierName}
                 onChange={(e) => setSupplierName(e.target.value)}
                 placeholder="اسم المورد"
-                className="w-full min-h-[40px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
+                className="w-full min-h-[40px] px-2.5 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24]"
               />
               <select
                 value={supplierScope}
@@ -216,7 +216,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
                     e.target.value === 'internal_platform' ? 'internal_platform' : 'external_supplier'
                   )
                 }
-                className="w-full min-h-[40px] px-2 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
+                className="w-full min-h-[40px] px-2 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24]"
               >
                 <option value="external_supplier">مورد خارجي</option>
                 <option value="internal_platform">مورد داخلي بالمنصة</option>
@@ -226,7 +226,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
             <select
               value={selectedItemId}
               onChange={(e) => setSelectedItemId(e.target.value)}
-              className="w-full min-h-[40px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
+              className="w-full min-h-[40px] px-2.5 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24]"
             >
               <option value="">-- إضافة صنف مخزني جديد --</option>
               {inventoryItems.map((item) => (
@@ -244,14 +244,14 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
                   value={customItemName}
                   onChange={(e) => setCustomItemName(e.target.value)}
                   placeholder="اسم الصنف الجديد"
-                  className="col-span-2 min-h-[40px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
+                  className="col-span-2 min-h-[40px] px-2.5 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24]"
                 />
                 <input
                   type="text"
                   value={unitAr}
                   onChange={(e) => setUnitAr(e.target.value)}
                   placeholder="الوحدة"
-                  className="min-h-[40px] px-2 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
+                  className="min-h-[40px] px-2 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24]"
                 />
               </div>
             )}
@@ -265,7 +265,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
                 value={qty}
                 onChange={(e) => setQty(e.target.value)}
                 placeholder="الكمية"
-                className="min-h-[40px] px-2 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24] tabular-nums"
+                className="min-h-[40px] px-2 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24] tabular-nums"
               />
               <input
                 type="number"
@@ -275,7 +275,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
                 value={unitCostEGP}
                 onChange={(e) => setUnitCostEGP(e.target.value)}
                 placeholder="سعر الوحدة"
-                className="min-h-[40px] px-2 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24] tabular-nums"
+                className="min-h-[40px] px-2 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24] tabular-nums"
               />
               <input
                 type="number"
@@ -284,7 +284,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
                 value={paidEGP}
                 onChange={(e) => setPaidEGP(e.target.value)}
                 placeholder="المدفوع الآن"
-                className="min-h-[40px] px-2 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24] tabular-nums"
+                className="min-h-[40px] px-2 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24] tabular-nums"
               />
             </div>
 
@@ -292,7 +292,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
               <select
                 value={invChannel}
                 onChange={(e) => setInvChannel(e.target.value as OwnerFinanceChannel)}
-                className="min-h-[40px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
+                className="min-h-[40px] px-2.5 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24]"
               >
                 <option value="bank">بنك</option>
                 <option value="e_wallet">محفظة إلكترونية</option>
@@ -303,14 +303,14 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
                 value={invNotes}
                 onChange={(e) => setInvNotes(e.target.value)}
                 placeholder="ملاحظات الفاتورة"
-                className="min-h-[40px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
+                className="min-h-[40px] px-2.5 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24]"
               />
             </div>
 
             <button
               type="submit"
               disabled={busy}
-              className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+              className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#D41872] to-[#4F0C36] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
             >
               {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
               <span>اعتماد فاتورة المشتريات وتحديث المخزون</span>
@@ -319,7 +319,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
 
           <div className="space-y-2">
             {purchaseInvoices.length === 0 ? (
-              <div className="p-4 text-center rounded-xl border border-dashed border-[#FF4D8D]/30 bg-[#F9F9FB] text-xs font-bold text-[#6E6E77]">
+              <div className="p-4 text-center rounded-xl border border-dashed border-[#D41872]/30 bg-[#F9F9FB] text-xs font-bold text-[#6E6E77]">
                 لا توجد فواتير مشتريات مسجلة بعد.
               </div>
             ) : (
@@ -347,7 +347,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
                   <div className="text-[11px] font-bold text-[#6E6E77]">
                     {inv.items.map((it) => `${it.itemName} (${it.qty} × ${it.unitCostEGP})`).join(' · ')}
                   </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-black tabular-nums pt-1 border-t border-[#FF4D8D]/15">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-black tabular-nums pt-1 border-t border-[#D41872]/15">
                     <span className="text-[#1F1F24]">الإجمالي: {inv.totalEGP.toLocaleString()} ج.م</span>
                     <span className="text-emerald-700">مدفوع: {inv.paidEGP.toLocaleString()}</span>
                     <span className="text-rose-700">متبقي: {inv.remainingEGP.toLocaleString()}</span>
@@ -374,7 +374,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
               required
               value={retInvoiceId}
               onChange={(e) => setRetInvoiceId(e.target.value)}
-              className="w-full min-h-[40px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
+              className="w-full min-h-[40px] px-2.5 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24]"
             >
               <option value="">-- اختر فاتورة المشتريات --</option>
               {purchaseInvoices.map((inv) => (
@@ -393,14 +393,14 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
                 value={qtyReturned}
                 onChange={(e) => setQtyReturned(e.target.value)}
                 placeholder="الكمية المرتجعة"
-                className="min-h-[40px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24] tabular-nums"
+                className="min-h-[40px] px-2.5 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24] tabular-nums"
               />
               <select
                 value={settlementMode}
                 onChange={(e) =>
                   setSettlementMode(e.target.value === 'cash_refund' ? 'cash_refund' : 'reduce_payable')
                 }
-                className="min-h-[40px] px-2 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
+                className="min-h-[40px] px-2 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24]"
               >
                 <option value="reduce_payable">خصم من مديونية المورد</option>
                 <option value="cash_refund">استرداد نقدي للحساب</option>
@@ -411,7 +411,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
               <select
                 value={retChannel}
                 onChange={(e) => setRetChannel(e.target.value as OwnerFinanceChannel)}
-                className="w-full min-h-[40px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
+                className="w-full min-h-[40px] px-2.5 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24]"
               >
                 <option value="bank">إيداع بالبنك</option>
                 <option value="e_wallet">إيداع بالمحفظة</option>
@@ -424,13 +424,13 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
               value={retReason}
               onChange={(e) => setRetReason(e.target.value)}
               placeholder="سبب المرتجع (تلف، اختلاف مواصفات، فائض)"
-              className="w-full min-h-[40px] px-3 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
+              className="w-full min-h-[40px] px-3 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24]"
             />
 
             <button
               type="submit"
               disabled={busy}
-              className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+              className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#D41872] to-[#4F0C36] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
             >
               {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
               <span>تأكيد مرتجع المشتريات</span>
@@ -489,7 +489,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
                   setPartyType(pt);
                   setDirection(pt === 'customer' ? 'credit' : 'debit');
                 }}
-                className="min-h-[40px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
+                className="min-h-[40px] px-2.5 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24]"
               >
                 <option value="supplier">سداد لمورد</option>
                 <option value="customer">تحصيل من عميل</option>
@@ -497,7 +497,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
               <select
                 value={direction}
                 onChange={(e) => setDirection(e.target.value === 'credit' ? 'credit' : 'debit')}
-                className="min-h-[40px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
+                className="min-h-[40px] px-2.5 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24]"
               >
                 <option value="debit">حركة مدين (Debit)</option>
                 <option value="credit">حركة دائن (Credit)</option>
@@ -510,7 +510,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
               value={partyName}
               onChange={(e) => setPartyName(e.target.value)}
               placeholder={partyType === 'supplier' ? 'اسم المورد' : 'اسم العميل'}
-              className="w-full min-h-[40px] px-3 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
+              className="w-full min-h-[40px] px-3 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24]"
             />
 
             <div className="grid grid-cols-2 gap-2">
@@ -522,12 +522,12 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
                 value={pmtAmount}
                 onChange={(e) => setPmtAmount(e.target.value)}
                 placeholder="المبلغ بالجنيه"
-                className="min-h-[40px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24] tabular-nums"
+                className="min-h-[40px] px-2.5 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24] tabular-nums"
               />
               <select
                 value={pmtChannel}
                 onChange={(e) => setPmtChannel(e.target.value as OwnerFinanceChannel)}
-                className="min-h-[40px] px-2.5 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
+                className="min-h-[40px] px-2.5 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24]"
               >
                 <option value="bank">البنك (1020)</option>
                 <option value="e_wallet">المحفظة (1020)</option>
@@ -540,13 +540,13 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
               value={pmtNotes}
               onChange={(e) => setPmtNotes(e.target.value)}
               placeholder="البيان / رقم الشيك أو التحويل"
-              className="w-full min-h-[40px] px-3 rounded-xl border border-[#FF4D8D]/35 bg-white text-xs font-bold text-[#1F1F24]"
+              className="w-full min-h-[40px] px-3 rounded-xl border border-[#D41872]/35 bg-white text-xs font-bold text-[#1F1F24]"
             />
 
             <button
               type="submit"
               disabled={busy}
-              className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+              className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#D41872] to-[#4F0C36] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
             >
               {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
               <span>ترحيل الحركة لدفتر الأستاذ</span>

@@ -50,21 +50,21 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className={`fixed inset-0 max-w-[430px] w-full mx-auto z-[100] flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#2A1459] via-[#E63975] to-[#1F1F24] text-white transition-opacity duration-300 ${
+      className={`fixed inset-0 max-w-[430px] w-full mx-auto z-[100] flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#4F0C36] via-[#8F0E54] to-[#1F1F24] text-white transition-opacity duration-300 ${
         exiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
       {/* Top Royal Purple Cover */}
-      <div className="relative z-20 bg-gradient-to-b from-[#2A1459] via-[#1F1F24] to-[#E63975] pt-safe">
+      <div className="relative z-20 bg-gradient-to-b from-[#4F0C36] via-[#1F1F24] to-[#4F0C36] pt-safe">
         <div className="px-4 pt-3 pb-2 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#FFB3CE]/45 text-[10px] font-black text-[#FF4D8D]">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#E5B869]/45 text-[10px] font-black text-[#D41872]">
             <CreditCard className="w-3.5 h-3.5" />
             <span>{isRtl ? 'برنامج مزايا كارت باسط العائلي' : 'BASET Family Benefits'}</span>
           </span>
           <button
             type="button"
             onClick={handleSkip}
-            className="min-h-[36px] px-4 py-1 rounded-full bg-gradient-to-r from-[#FFB3CE] to-[#FACC15] hover:brightness-105 text-[#2A1459] text-xs font-black shadow-sm transition-all cursor-pointer"
+            className="min-h-[36px] px-4 py-1 rounded-full bg-gradient-to-r from-[#E5B869] to-[#FACC15] hover:brightness-105 text-[#4F0C36] text-xs font-black shadow-sm transition-all cursor-pointer"
           >
             {isRtl ? 'تخطي' : 'Skip'}
           </button>
@@ -78,15 +78,15 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
           {/* Distant Luminous Golden & Royal Purple Halo */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute w-64 h-64 rounded-full bg-[#FFB3CE]/35 blur-3xl ce-splash-ring"
+            className="pointer-events-none absolute w-64 h-64 rounded-full bg-[#F8D7EA]/35 blur-3xl ce-splash-ring"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute w-52 h-40 rounded-3xl bg-[#C084FC]/30 blur-2xl"
+            className="pointer-events-none absolute w-52 h-40 rounded-3xl bg-[#E5B869]/30 blur-2xl"
           />
 
           {/* Frosted Glassmorphism Card Showcase Pedestal */}
-          <div className="relative w-full rounded-[28px] p-2.5 bg-[#16082E] border border-[#FFB3CE]/60 shadow-[0_24px_60px_rgba(0,0,0,0.5),0_0_32px_rgba(255,213,79,0.28)] overflow-hidden">
+          <div className="relative w-full rounded-[28px] p-2.5 bg-[#16082E] border border-[#E5B869]/60 shadow-[0_24px_60px_rgba(0,0,0,0.5),0_0_32px_rgba(255,213,79,0.28)] overflow-hidden">
             <img
               src={BASIT_OFFICIAL_CARD_ASSET}
               alt="كارت باسط الرسمي المعتمد — الوجه الأمامي والخلفي"
@@ -98,7 +98,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
         </div>
 
         <div className="space-y-1.5 mb-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px] font-black text-[#FF4D8D]">
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px] font-black text-[#D41872]">
             <Sparkles className="w-3 h-3" />
             <span>BASET | باسط</span>
           </div>
@@ -108,14 +108,14 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
         </div>
 
         <div className="space-y-2 max-w-xs">
-          <div className="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-[#FFB3CE] via-[#FACC15] to-[#EAB308] border border-white/80 shadow-[0_8px_24px_rgba(234,179,8,0.45)]">
-            <ShieldCheck className="w-5 h-5 text-[#2A1459]" />
-            <span className="text-sm font-black text-[#2A1459]">
+          <div className="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-[#E5B869] via-[#FACC15] to-[#EAB308] border border-white/80 shadow-[0_8px_24px_rgba(234,179,8,0.45)]">
+            <ShieldCheck className="w-5 h-5 text-[#4F0C36]" />
+            <span className="text-sm font-black text-[#4F0C36]">
               {isRtl ? 'مزايا وعروض حصرية للعائلة' : 'Exclusive Family Card Benefits'}
             </span>
           </div>
 
-          <p className="text-xs font-extrabold text-[#EDE9FE] tracking-wide pt-0.5">
+          <p className="text-xs font-extrabold text-[#FDF4F9] tracking-wide pt-0.5">
             {isRtl ? 'وجبات باسط · ترفيه العائلة · توفير واستمرارية' : 'Meals · Family Entertainment · Verified Savings'}
           </p>
         </div>
@@ -125,15 +125,15 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
       <BottomRoyalWaveFooter>
         <div className="flex flex-col items-center gap-2">
           <div
-            className="w-7 h-7 rounded-full border-[3px] border-[#FFB3CE]/30 border-t-[#FFB3CE] animate-spin"
+            className="w-7 h-7 rounded-full border-[3px] border-[#E5B869]/30 border-t-[#E5B869] animate-spin"
             style={{ animationDuration: '1.15s' }}
             aria-hidden="true"
           />
-          <span className="text-xs font-extrabold text-[#FF4D8D] tracking-wide">
+          <span className="text-xs font-extrabold text-[#D41872] tracking-wide">
             {isRtl ? 'جاري تجهيز برنامج مزايا كارت باسط...' : 'Preparing BASET Family Benefits...'}
           </span>
           <div className="w-40 h-1.5 rounded-full bg-[#D8B4FE]/25 overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-[#FFB3CE] via-[#FACC15] to-white ce-splash-5s-bar" />
+            <div className="h-full bg-gradient-to-r from-[#E5B869] via-[#FACC15] to-white ce-splash-5s-bar" />
           </div>
         </div>
       </BottomRoyalWaveFooter>

@@ -81,7 +81,7 @@ export const EGYPT_CATERING_SECTORS: EgyptCateringSectorItem[] = [
     subtitleEn: 'Weddings, birthdays & private celebrations with full catering',
     badgeAr: 'حفلات وأفراح',
     badgeEn: 'Events',
-    accentBg: 'from-[#FF4D8D] to-[#E91E79]',
+    accentBg: 'from-[#D41872] to-[#8F0E54]',
     targetModal: 'events_conference_quote',
   },
   {
@@ -103,7 +103,7 @@ export const EGYPT_CATERING_SECTORS: EgyptCateringSectorItem[] = [
     subtitleEn: 'Daily staff meals & executive boardroom boxes',
     badgeAr: 'تعاقد الشركات',
     badgeEn: 'Corporate',
-    accentBg: 'from-[#EC4899] to-[#BE185D]',
+    accentBg: 'from-[#EB2885] to-[#D41872]',
     targetRoute: 'business',
   },
   {
@@ -136,7 +136,7 @@ export const EGYPT_CATERING_SECTORS: EgyptCateringSectorItem[] = [
     subtitleEn: 'Open buffets, coffee breaks & live cooking stations',
     badgeAr: 'المؤتمرات',
     badgeEn: 'Buffets',
-    accentBg: 'from-[#8B5CF6] to-[#6D28D9]',
+    accentBg: 'from-[#7B2B82] to-[#4F0C36]',
     targetModal: 'events_conference_quote',
   },
   {

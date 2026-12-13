@@ -33,12 +33,12 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="space-y-0.5">
           <div className="flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-[#E91E79]" />
+            <Sparkles className="w-4 h-4 text-[#D41872]" />
             <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
               خدمات باسط زيرو
             </h3>
           </div>
-          <p className="text-[11px] font-medium text-[#5C5C66] dark:text-[#E2D9F3]">
+          <p className="text-[11px] font-medium text-[#5C5C66] dark:text-[#F3D29B]">
             منظومة نمو متكاملة لمطعمك بعمولة 0% على الطلبات
           </p>
         </div>
@@ -46,7 +46,7 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
         <button
           type="button"
           onClick={() => setShowRightsModal(true)}
-          className="min-h-[38px] px-3 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#FFB3CE] dark:border-[#3B243A] text-[#E91E79] dark:text-[#FF4D8D] text-[11px] font-black inline-flex items-center gap-1.5 cursor-pointer hover:bg-[#FFF3F8] transition-colors shadow-2xs"
+          className="min-h-[38px] px-3 rounded-xl bg-white dark:bg-[#33092A] border border-[#E5B869] dark:border-[#8F0E54] text-[#D41872] dark:text-[#F3D29B] text-[11px] font-black inline-flex items-center gap-1.5 cursor-pointer hover:bg-[#FDF4F9] transition-colors shadow-2xs"
         >
           <Scale className="w-3.5 h-3.5 shrink-0" />
           <span>حقوق المطعم والتزاماته</span>
@@ -67,11 +67,11 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
                 setSelectedService(svc);
               }
             }}
-            className="group rounded-[20px] bg-white dark:bg-[#1F1F24] border border-[#ECECF2] dark:border-[#3B243A] hover:border-[#E91E79]/60 shadow-xs p-2.5 flex flex-col justify-between gap-2 cursor-pointer transition-all active:scale-[0.98]"
+            className="group rounded-[20px] bg-white dark:bg-[#33092A] border border-[#ECECF2] dark:border-[#8F0E54] hover:border-[#D41872]/60 shadow-xs p-2.5 flex flex-col justify-between gap-2 cursor-pointer transition-all active:scale-[0.98]"
           >
             <div className="space-y-2">
               {/* Service Photography Card */}
-              <div className="w-full aspect-[4/3] rounded-2xl bg-white dark:bg-[#2A1B28] border border-[#F5DCE8] dark:border-[#3B243A] overflow-hidden flex items-center justify-center">
+              <div className="w-full aspect-[4/3] rounded-2xl bg-white dark:bg-[#4F0C36] border border-[#F5DCE8] dark:border-[#8F0E54] overflow-hidden flex items-center justify-center">
                 <img
                   src={svc.imageUrl}
                   alt={svc.titleAr}
@@ -84,13 +84,13 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
               </div>
 
               <div className="space-y-1 px-0.5 text-start">
-                <div className="font-latin text-[9.5px] font-black tracking-wider text-[#E91E79] dark:text-[#FF4D8D] truncate">
+                <div className="font-latin text-[9.5px] font-black tracking-wider text-[#D41872] dark:text-[#F3D29B] truncate">
                   {svc.code}
                 </div>
                 <h4 className="text-xs font-black text-[#1F1F24] dark:text-white leading-snug line-clamp-1">
                   {svc.titleAr}
                 </h4>
-                <p className="text-[10.5px] font-medium text-[#5C5C66] dark:text-[#E2D9F3] leading-snug line-clamp-2 min-h-[28px]">
+                <p className="text-[10.5px] font-medium text-[#5C5C66] dark:text-[#F3D29B] leading-snug line-clamp-2 min-h-[28px]">
                   {svc.shortDescAr}
                 </p>
               </div>
@@ -102,7 +102,7 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
                 e.stopPropagation();
                 setSelectedService(svc);
               }}
-              className="w-full min-h-[38px] px-2.5 rounded-xl bg-[#FFF3F8] dark:bg-[#2A1B28] border border-[#FFB3CE]/70 dark:border-[#3B243A] text-[#E91E79] dark:text-[#FF4D8D] text-[11px] font-black inline-flex items-center justify-center gap-1 cursor-pointer hover:bg-[#E91E79] hover:text-white transition-colors"
+              className="w-full min-h-[38px] px-2.5 rounded-xl bg-[#FDF4F9] dark:bg-[#4F0C36] border border-[#E5B869]/70 dark:border-[#8F0E54] text-[#F3D29B] dark:text-[#F3D29B] text-[11px] font-black inline-flex items-center justify-center gap-1 cursor-pointer hover:bg-[#D41872] hover:text-white transition-colors"
             >
               <span>اعرف المزيد</span>
               <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
@@ -114,17 +114,17 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
       {/* Interactive Service Detail Modal */}
       {selectedService && (
         <div
-          className="fixed inset-0 z-50 bg-[#1F1F24]/75 backdrop-blur-md flex items-end sm:items-center justify-center p-3"
+          className="fixed inset-0 z-50 bg-[#1D0518]/75 backdrop-blur-md flex items-end sm:items-center justify-center p-3"
           onClick={() => setSelectedService(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[420px] max-h-[88dvh] overflow-y-auto rounded-[24px] bg-white dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] border border-[#ECECF2] dark:border-[#3B243A] shadow-2xl p-4 space-y-3.5"
+            className="w-full max-w-[420px] max-h-[88dvh] overflow-y-auto rounded-[24px] bg-white dark:bg-[#33092A] text-[#1F1F24] dark:text-[#F9F9FB] border border-[#ECECF2] dark:border-[#8F0E54] shadow-2xl p-4 space-y-3.5"
           >
             {/* Modal Header */}
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <div className="font-latin text-[10.5px] font-black tracking-wider text-[#E91E79] dark:text-[#FF4D8D]">
+                <div className="font-latin text-[10.5px] font-black tracking-wider text-[#D41872] dark:text-[#F3D29B]">
                   {selectedService.code}
                 </div>
                 <h4 className="text-base font-black text-[#1F1F24] dark:text-white leading-snug">
@@ -135,14 +135,14 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
                 type="button"
                 onClick={() => setSelectedService(null)}
                 aria-label="إغلاق"
-                className="min-h-[40px] min-w-[40px] rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] dark:border-[#3B243A] flex items-center justify-center cursor-pointer shrink-0"
+                className="min-h-[40px] min-w-[40px] rounded-xl bg-[#F9F9FB] dark:bg-[#4F0C36] border border-[#ECECF2] dark:border-[#8F0E54] flex items-center justify-center cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Full Service Image Container */}
-            <div className="w-full aspect-[4/3] rounded-2xl bg-white dark:bg-[#2A1B28] border border-[#F5DCE8] dark:border-[#3B243A] overflow-hidden flex items-center justify-center">
+            <div className="w-full aspect-[4/3] rounded-2xl bg-white dark:bg-[#4F0C36] border border-[#F5DCE8] dark:border-[#8F0E54] overflow-hidden flex items-center justify-center">
               <img
                 src={selectedService.imageUrl}
                 alt={selectedService.titleAr}
@@ -153,12 +153,12 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
             </div>
 
             {/* Simple Clear Explanation */}
-            <div className="rounded-2xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] dark:border-[#3B243A] p-3 space-y-1">
-              <div className="flex items-center gap-1.5 text-xs font-black text-[#E91E79] dark:text-[#FF4D8D]">
+            <div className="rounded-2xl bg-[#F9F9FB] dark:bg-[#4F0C36] border border-[#ECECF2] dark:border-[#8F0E54] p-3 space-y-1">
+              <div className="flex items-center gap-1.5 text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
                 <Info className="w-4 h-4 shrink-0" />
                 <span>نبذة عن الخدمة</span>
               </div>
-              <p className="text-[11.5px] font-medium text-[#3A3A44] dark:text-[#E2D9F3] leading-relaxed">
+              <p className="text-[11.5px] font-medium text-[#3A3A44] dark:text-[#F3D29B] leading-relaxed">
                 {selectedService.explanationAr}
               </p>
             </div>
@@ -177,8 +177,8 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
             </div>
 
             {/* What the Restaurant Must Provide/Commit */}
-            <div className="rounded-2xl bg-[#FFF3F8]/80 dark:bg-[#2A1B28] border border-[#FFB3CE]/70 dark:border-[#3B243A] p-3 space-y-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-black text-[#E91E79] dark:text-[#FF4D8D]">
+            <div className="rounded-2xl bg-[#FDF4F9]/80 dark:bg-[#4F0C36] border border-[#E5B869]/70 dark:border-[#8F0E54] p-3 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
                 <ClipboardCheck className="w-4 h-4 shrink-0" />
                 <span>ما الذي يحتاج المطعم إلى تقديمه أو الالتزام به؟</span>
               </div>
@@ -190,12 +190,12 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
             </div>
 
             {/* How to Activate / Benefit */}
-            <div className="rounded-2xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] dark:border-[#3B243A] p-3 space-y-1">
+            <div className="rounded-2xl bg-[#F9F9FB] dark:bg-[#4F0C36] border border-[#ECECF2] dark:border-[#8F0E54] p-3 space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-black text-[#1F1F24] dark:text-white">
-                <FileCheck2 className="w-4 h-4 text-[#E91E79] shrink-0" />
+                <FileCheck2 className="w-4 h-4 text-[#D41872] shrink-0" />
                 <span>طريقة الاستفادة من الخدمة</span>
               </div>
-              <p className="text-[11px] font-medium text-[#5C5C66] dark:text-[#E2D9F3] leading-relaxed">
+              <p className="text-[11px] font-medium text-[#5C5C66] dark:text-[#F3D29B] leading-relaxed">
                 {selectedService.howToUseAr}
               </p>
             </div>
@@ -206,7 +206,7 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
                 <span className="text-xs font-black text-sky-900 dark:text-sky-300">
                   هل الخدمة مجانية أم مدفوعة؟
                 </span>
-                <span className="px-2 py-0.5 rounded-lg bg-white dark:bg-[#1F1F24] border border-sky-200 dark:border-sky-800 text-[10px] font-black text-sky-800 dark:text-sky-200 shrink-0">
+                <span className="px-2 py-0.5 rounded-lg bg-white dark:bg-[#33092A] border border-sky-200 dark:border-sky-800 text-[10px] font-black text-sky-800 dark:text-sky-200 shrink-0">
                   {selectedService.pricingBadgeAr}
                 </span>
               </div>
@@ -235,9 +235,9 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
                   setSelectedService(null);
                   setShowRightsModal(true);
                 }}
-                className="min-h-[46px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] dark:border-[#3B243A] text-[#1F1F24] dark:text-white text-[11px] font-black inline-flex items-center justify-center gap-1 cursor-pointer"
+                className="min-h-[46px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#4F0C36] border border-[#ECECF2] dark:border-[#8F0E54] text-[#1F1F24] dark:text-white text-[11px] font-black inline-flex items-center justify-center gap-1 cursor-pointer"
               >
-                <Scale className="w-3.5 h-3.5 text-[#E91E79]" />
+                <Scale className="w-3.5 h-3.5 text-[#D41872]" />
                 <span>حقوق المطعم</span>
               </button>
             </div>
@@ -248,20 +248,20 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
       {/* Restaurant Rights & Obligations Modal (Approved Business Model) */}
       {showRightsModal && (
         <div
-          className="fixed inset-0 z-50 bg-[#1F1F24]/75 backdrop-blur-md flex items-end sm:items-center justify-center p-3"
+          className="fixed inset-0 z-50 bg-[#1D0518]/75 backdrop-blur-md flex items-end sm:items-center justify-center p-3"
           onClick={() => setShowRightsModal(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[420px] max-h-[86dvh] overflow-y-auto rounded-[24px] bg-white dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] border border-[#FFB3CE] dark:border-[#3B243A] shadow-2xl p-4 space-y-3.5"
+            className="w-full max-w-[420px] max-h-[86dvh] overflow-y-auto rounded-[24px] bg-white dark:bg-[#33092A] text-[#1F1F24] dark:text-[#F9F9FB] border border-[#E5B869] dark:border-[#8F0E54] shadow-2xl p-4 space-y-3.5"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-xl bg-[#FFF3F8] border border-[#FFB3CE] flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-5 h-5 text-[#E91E79]" />
+                <div className="w-9 h-9 rounded-xl bg-[#FDF4F9] border border-[#E5B869] flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-5 h-5 text-[#D41872]" />
                 </div>
                 <div>
-                  <div className="font-latin text-[10px] font-black tracking-wider text-[#E91E79]">
+                  <div className="font-latin text-[10px] font-black tracking-wider text-[#D41872]">
                     BASIT ZERO · CHARTER
                   </div>
                   <h4 className="text-sm font-black text-[#1F1F24] dark:text-white">
@@ -273,13 +273,13 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
                 type="button"
                 onClick={() => setShowRightsModal(false)}
                 aria-label="إغلاق"
-                className="min-h-[40px] min-w-[40px] rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] dark:border-[#3B243A] flex items-center justify-center cursor-pointer shrink-0"
+                className="min-h-[40px] min-w-[40px] rounded-xl bg-[#F9F9FB] dark:bg-[#4F0C36] border border-[#ECECF2] dark:border-[#8F0E54] flex items-center justify-center cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="rounded-2xl bg-[linear-gradient(135deg,#FFF3F8,#FFFFFF)] dark:bg-[#2A1B28] border border-[#FFB3CE]/70 dark:border-[#3B243A] p-3 text-[11.5px] font-bold text-[#1F1F24] dark:text-[#F2ECF9] leading-relaxed">
+            <div className="rounded-2xl bg-[linear-gradient(135deg,#FDF4F9,#FFFFFF)] dark:bg-[#4F0C36] border border-[#E5B869]/70 dark:border-[#8F0E54] p-3 text-[11.5px] font-bold text-[#1F1F24] dark:text-[#F2ECF9] leading-relaxed">
               نموذج العمل المعتمد في باسط زيرو قائم على الشفافية الكاملة وحماية دخل المطعم بنسبة 100%:
             </div>
 
@@ -287,7 +287,7 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
               {BASIT_ZERO_RESTAURANT_RIGHTS.map((rule, idx) => (
                 <li
                   key={idx}
-                  className="rounded-2xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] dark:border-[#3B243A] p-3 flex items-start gap-2.5 text-xs font-bold text-[#1F1F24] dark:text-white leading-relaxed"
+                  className="rounded-2xl bg-[#F9F9FB] dark:bg-[#4F0C36] border border-[#ECECF2] dark:border-[#8F0E54] p-3 flex items-start gap-2.5 text-xs font-bold text-[#1F1F24] dark:text-white leading-relaxed"
                 >
                   <CheckCircle2 className="w-4 h-4 text-[#52B714] shrink-0 mt-0.5" />
                   <span>{rule}</span>

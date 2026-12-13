@@ -69,6 +69,7 @@ import {
 import { GreenNileHarvestExportView } from './components/GreenNileHarvestExportView';
 import { BasitZeroHub } from './components/basitZero/BasitZeroHub';
 import type { BzCartItem } from './components/basitZero/BasitZeroCustomerView';
+import { ExclusivePromoModule } from './components/promo/ExclusivePromoModule';
 const PrintableReportModal = React.lazy(() =>
   import('./components/PrintableReportModal').then((m) => ({
     default: m.PrintableReportModal,
@@ -111,18 +112,8 @@ const ROUTE_TITLES_EN: Record<ExtendedAppRoute, string> = {
   basit_zero: 'BASIT ZERO',
 };
 
-const WELCOME_VIDEO_SEEN_KEY = 'basit_welcome_video_seen_v1';
-
-function readWelcomeVideoNeedsShow(): boolean {
-  try {
-    return window.localStorage.getItem(WELCOME_VIDEO_SEEN_KEY) !== '1';
-  } catch {
-    return true;
-  }
-}
-
 export default function App() {
-  const [showSplash, setShowSplash] = useState<boolean>(readWelcomeVideoNeedsShow);
+  const [showSplash, setShowSplash] = useState<boolean>(true);
   const [replayingWelcome, setReplayingWelcome] = useState(false);
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const [lang, setLang] = useState<LanguageCode>('ar');
@@ -137,6 +128,7 @@ export default function App() {
   const [factoryTab, setFactoryTab] = useState<FactoryTab>('lines');
   const [selectedKitchenId, setSelectedKitchenId] = useState<CentralKitchenId | null>(null);
   const [basetTab, setBasetTab] = useState<BasetProgramTab>('baset_card');
+  const [authViewMode, setAuthViewMode] = useState<'profile' | 'login'>('login');
 
   // Auth & RBAC state (Strict Owner protection, zero automatic financial bypass)
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
@@ -313,6 +305,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    void refreshBasetCard();
+  }, [refreshBasetCard, otpSession?.uid, firebaseUser?.uid]);
+
+  useEffect(() => {
     if (activeRoute === 'card') {
       void refreshBasetCard();
     }
@@ -358,6 +354,16 @@ export default function App() {
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  const openAuthGate = useCallback(() => {
+    setAuthViewMode(firebaseUser || otpSession ? 'profile' : 'login');
+    navigateTo('auth_gate');
+  }, [firebaseUser, navigateTo, otpSession]);
+
+  const openAccountHub = useCallback(() => {
+    setAuthViewMode('profile');
+    navigateTo('auth_gate');
+  }, [navigateTo]);
 
   const completeFirebaseSignIn = useCallback(
     (user: User) => {
@@ -472,11 +478,6 @@ export default function App() {
   );
 
   const handleFinishWelcome = useCallback(() => {
-    try {
-      window.localStorage.setItem(WELCOME_VIDEO_SEEN_KEY, '1');
-    } catch {
-      // ignore storage failure
-    }
     setShowSplash(false);
     setReplayingWelcome(false);
   }, []);
@@ -488,7 +489,7 @@ export default function App() {
         onContinue={handleFinishWelcome}
         onEnterAuthGate={() => {
           handleFinishWelcome();
-          navigateTo('auth_gate');
+          openAuthGate();
         }}
       />
     );
@@ -500,7 +501,7 @@ export default function App() {
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
         className="basit-islamic-theme min-h-dvh w-full basit-outer-stage flex justify-center"
       >
-        <div className="relative w-full max-w-[430px] mx-auto min-h-dvh basit-app-islamic-canvas text-[#1F1F24] dark:text-[#F9F9FB] flex flex-col shadow-[0_24px_64px_-12px_rgba(75,10,110,0.42)] sm:border-x-[2px] sm:border-[#D9A62E]/65 overflow-x-clip">
+        <div className="relative w-full max-w-[430px] mx-auto min-h-dvh basit-app-islamic-canvas text-[#2D0720] dark:text-[#FDF6F8] flex flex-col shadow-[0_24px_64px_-12px_rgba(79,12,54,0.48)] sm:border-x-[2px] sm:border-[#E5B869]/75 overflow-x-clip">
           {activeRoute !== 'auth_gate' && (
             <MobileHeader
               activeRoute={activeRoute}
@@ -518,7 +519,7 @@ export default function App() {
               isOwnerAdmin={isOwnerAdmin}
               isAuthenticated={Boolean(firebaseUser || otpSession)}
               userDisplayName={otpSession?.fullName || firebaseUser?.displayName || undefined}
-              onOpenAuthGate={() => navigateTo('auth_gate')}
+              onOpenAuthGate={openAuthGate}
               onOpenOwnerPortal={() => navigateTo('owner_finance')}
             />
           )}
@@ -541,7 +542,7 @@ export default function App() {
                 userDisplayName={otpSession?.fullName || firebaseUser?.displayName || undefined}
                 onToggleLanguage={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
                 onNavigateSection={handleLegacySectionNavigate}
-                onOpenAuthGate={() => navigateTo('auth_gate')}
+                onOpenAuthGate={openAuthGate}
                 onOpenOwnerPortal={() => navigateTo('owner_finance')}
                 onOpenCateringModal={(modal, kitchenName) => {
                   setPreselectedKitchenName(kitchenName);
@@ -568,7 +569,7 @@ export default function App() {
               <BasetMealsView
                 lang={lang}
                 user={firebaseUser}
-                onRequireSignIn={() => navigateTo('auth_gate')}
+                onRequireSignIn={openAuthGate}
                 onOpenEmergencyModal={() => setActiveCateringModal('emergency_catering')}
                 onOpenReliefQuoteModal={() => setActiveCateringModal('quote_tasting')}
                 onBackHome={() => navigateTo('home')}
@@ -595,7 +596,7 @@ export default function App() {
                 launchTrigger={bzLaunchTrigger}
                 cart={bzCart}
                 onChangeCart={setBzCart}
-                onRequireAuth={() => navigateTo('auth_gate')}
+                onRequireAuth={openAuthGate}
                 onOpenOwnerFinance={() => navigateTo('owner_finance')}
                 onBackHome={() => navigateTo('home')}
                 onToast={showToast}
@@ -608,7 +609,7 @@ export default function App() {
                 lang={lang}
                 onNavigate={navigateTo}
                 onOpenAlAinWorld={() => navigateTo('al_ain')}
-                onOpenAuthGate={() => navigateTo('auth_gate')}
+                onOpenAuthGate={openAuthGate}
                 onOpenPaymentMethods={() => setPaymentHubModalOpen(true)}
                 onOpenCateringModal={(modal) => setActiveCateringModal(modal)}
                 onOpenAbout={() => setAboutModalOpen(true)}
@@ -622,10 +623,10 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setActiveCateringModal('kitchen_partner_apply')}
-                    className="min-h-[64px] p-3 rounded-2xl bg-white dark:bg-[#1F1F24] border border-[#FF4D8D]/25 hover:border-[#E91E79] text-[#1F1F24] dark:text-white flex items-center justify-center gap-2.5 cursor-pointer shadow-xs active:scale-[0.98] transition-all"
+                    className="min-h-[64px] p-3 rounded-2xl bg-white dark:bg-[#33092A] border border-[#E5B869]/70 hover:border-[#D41872] text-[#2D0720] dark:text-white flex items-center justify-center gap-2.5 cursor-pointer shadow-xs active:scale-[0.98] transition-all"
                   >
-                    <span className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white flex items-center justify-center shrink-0 shadow-xs">
-                      <ChefHat className="w-5 h-5 text-white" />
+                    <span className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] border border-[#E5B869]/70 text-white flex items-center justify-center shrink-0 shadow-xs">
+                      <ChefHat className="w-5 h-5 text-[#F3D29B]" />
                     </span>
                     <span className="text-xs font-black leading-tight text-start">
                       {lang === 'ar' ? 'انضم كمطبخ مركزي' : 'Join Kitchen'}
@@ -638,7 +639,7 @@ export default function App() {
                       setPreselectedKitchenName(undefined);
                       setActiveCateringModal('quote_tasting');
                     }}
-                    className="min-h-[64px] p-3 rounded-2xl bg-white dark:bg-[#1F1F24] border border-[#52B714]/30 hover:border-[#52B714] text-[#1F1F24] dark:text-white flex items-center justify-center gap-2.5 cursor-pointer shadow-xs active:scale-[0.98] transition-all"
+                    className="min-h-[64px] p-3 rounded-2xl bg-white dark:bg-[#33092A] border border-[#52B714]/30 hover:border-[#52B714] text-[#1F1F24] dark:text-white flex items-center justify-center gap-2.5 cursor-pointer shadow-xs active:scale-[0.98] transition-all"
                   >
                     <span className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#65C41C,#52B714)] text-white flex items-center justify-center shrink-0 shadow-xs">
                       <UtensilsCrossed className="w-5 h-5 text-white" />
@@ -681,7 +682,7 @@ export default function App() {
                   }}
                   rfqSubmissions={rfqSubmissions}
                   isOwnerAdmin={isOwnerAdmin}
-                  onOpenAuthGate={() => navigateTo('auth_gate')}
+                  onOpenAuthGate={openAuthGate}
                   onOpenOwnerFinance={() => navigateTo('owner_finance')}
                   onShowToast={showToast}
                 />
@@ -703,6 +704,7 @@ export default function App() {
                   defaultActivationCode={otpSession?.employeeCode || ''}
                   onNavigateTab={setBasetTab}
                   onBackHome={() => navigateTo('home')}
+                  onOpenAccount={openAccountHub}
                   onCardStateUpdated={(next) => {
                     setCardActivated(next.activated);
                     setCardRecord(next.card);
@@ -721,6 +723,7 @@ export default function App() {
                   card={cardRecord}
                   onNavigateTab={setBasetTab}
                   onBackHome={() => navigateTo('home')}
+                  onOpenAccount={openAccountHub}
                   onRefreshCardStatus={refreshBasetCard}
                   onAddToCart={handleAddToCart}
                   onToast={showToast}
@@ -735,6 +738,7 @@ export default function App() {
                   card={cardRecord}
                   onNavigateTab={setBasetTab}
                   onBackHome={() => navigateTo('home')}
+                  onOpenAccount={openAccountHub}
                   onRefreshCardStatus={refreshBasetCard}
                   onToast={showToast}
                 />
@@ -817,7 +821,7 @@ export default function App() {
               lang={lang}
               isOwnerAdmin={isOwnerAdmin}
               ownerEmail={firebaseUser?.email || otpSession?.email}
-              onOpenAuthGate={() => navigateTo('auth_gate')}
+              onOpenAuthGate={openAuthGate}
               onBackHome={() => navigateTo('home')}
               onShowToast={showToast}
               onOpenPrintableReport={() => setOperationsOrderModalOpen(true)}
@@ -833,7 +837,7 @@ export default function App() {
               onUploadLogo={() => {}}
               onNavigateSection={handleLegacySectionNavigate}
               firebaseUser={firebaseUser}
-              onRequireSignIn={() => navigateTo('auth_gate')}
+              onRequireSignIn={openAuthGate}
               onShowToast={showToast}
               isOwnerAdmin={isOwnerAdmin}
               isGuestMode={!firebaseUser && !otpSession}
@@ -841,16 +845,22 @@ export default function App() {
             />
           )}
 
-          {/* CLEAN STANDALONE AUTH GATE */}
+          {/* CLEAN STANDALONE AUTH GATE + PHONE 4 ACCOUNT HUB */}
           {activeRoute === 'auth_gate' && (
             <Phase1LoginView
               lang={lang}
+              onToggleLang={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
               isAuthGateMode
+              initialViewMode={authViewMode}
               isGoogleAuthenticated={Boolean(firebaseUser)}
               googleDisplayName={firebaseUser?.displayName || undefined}
               googleEmail={firebaseUser?.email || undefined}
               isOwnerAdmin={isOwnerAdmin}
               otpSession={otpSession}
+              redemptionsCount={cardRedemptions.length}
+              redemptions={cardRedemptions}
+              rfqCount={rfqSubmissions.length}
+              cardRecord={cardRecord}
               onOtpVerified={(session) => {
                 setOtpSession(session);
                 showToast(`مرحباً ${session.fullName}`);
@@ -922,6 +932,11 @@ export default function App() {
               onBackHome={() => navigateTo('home')}
               onContinueAsGuest={() => navigateTo('home')}
               onOpenAdminHub={() => navigateTo('owner_finance')}
+              onOpenAbout={() => setAboutModalOpen(true)}
+              onOpenCardView={() => {
+                setBasetTab('baset_card');
+                navigateTo('card');
+              }}
               onShowToast={showToast}
             />
           )}
@@ -970,22 +985,35 @@ export default function App() {
                 : 'تم إرسال وحفظ طلب عرض السعر بنجاح.'
             );
           }}
-          onOpenAuthGate={() => navigateTo('auth_gate')}
+          onOpenAuthGate={openAuthGate}
           onShowToast={showToast}
         />
 
           {/* Toast Notification (Positioned safely below header inside 430px shell) */}
           {toastMsg && (
             <div className="fixed top-[calc(4rem+env(safe-area-inset-top,0px))] inset-x-0 mx-auto max-w-[406px] px-3 z-50 pointer-events-none">
-              <div className="pointer-events-auto rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white px-4 py-3 shadow-2xl border border-[#FF4D8D] flex items-center gap-2.5 text-xs font-bold">
-                <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
+              <div className="pointer-events-auto rounded-2xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white px-4 py-3 shadow-2xl border border-[#E5B869] flex items-center gap-2.5 text-xs font-bold">
+                <CheckCircle2 className="w-4 h-4 text-[#F3D29B] shrink-0" />
                 <span>{toastMsg}</span>
               </div>
             </div>
           )}
 
+          <ExclusivePromoModule
+            lang={lang}
+            isActiveShell={!showSplash && !replayingWelcome}
+            isAuthGateActive={activeRoute === 'auth_gate'}
+            firebaseUser={firebaseUser}
+            otpSession={otpSession}
+            isOwnerAdmin={isOwnerAdmin}
+            cardActivated={cardActivated}
+            cardRecord={cardRecord}
+            onOpenAuthGate={openAuthGate}
+            onShowToast={showToast}
+          />
+
           <OfflineIndicator isRtl={lang === 'ar'} />
-          {activeRoute !== 'auth_gate' && (
+          {(activeRoute !== 'auth_gate' || authViewMode === 'profile' || Boolean(firebaseUser || otpSession)) && (
             <BottomNavBar activeRoute={activeRoute} lang={lang} onNavigate={navigateTo} />
           )}
 

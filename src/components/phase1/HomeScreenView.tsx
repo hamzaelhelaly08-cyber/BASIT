@@ -22,7 +22,7 @@ export const HomeScreenView: React.FC<HomeScreenViewProps> = ({
     <div className="space-y-8 pb-6">
       {/* 1. Primary Focal Hero Showcase */}
       <section aria-label="الواجهة الرئيسية لمنصة باسط">
-        <div className="relative rounded-3xl overflow-hidden bg-[#1F1F24] shadow-md min-h-[248px] sm:min-h-[300px] flex flex-col justify-end">
+        <div className="relative rounded-3xl overflow-hidden bg-[#4F0C36] shadow-md min-h-[248px] sm:min-h-[300px] flex flex-col justify-end">
           <img
             src={heroSector.imageUrl}
             alt="خدمات الإعاشة والضيافة من الشركة الوطنية اللوجستية"
@@ -36,13 +36,13 @@ export const HomeScreenView: React.FC<HomeScreenViewProps> = ({
           />
           <div className="relative z-10 p-5 sm:p-8 text-white">
             <div className="max-w-xl space-y-2.5">
-              <p className="text-xs font-bold text-[#FF4D8D]">
+              <p className="text-xs font-bold text-[#D41872]">
                 الشركة الوطنية اللوجستية
               </p>
               <h2 className="text-xl sm:text-3xl font-black leading-snug">
                 منظومة BASIT | باسط للخدمات المتكاملة
               </h2>
-              <p className="text-xs sm:text-sm font-medium text-[#EDE9FE]/90 leading-relaxed">
+              <p className="text-xs sm:text-sm font-medium text-[#FDF4F9]/90 leading-relaxed">
                 منظومة متعهدي الإعاشة والكاترينج لربط المطابخ المركزية على مستوى
                 الجمهورية بتعاقدات العملاء والمصانع والشركات.
               </p>
@@ -50,7 +50,7 @@ export const HomeScreenView: React.FC<HomeScreenViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('sectors')}
-                  className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#FFB3CE] hover:bg-[#EAB308] active:scale-[0.98] text-[#1F1F24] text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap"
+                  className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#F8D7EA] hover:bg-[#EAB308] active:scale-[0.98] text-[#1F1F24] text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap"
                 >
                   <span>استعراض القطاعات الستة</span>
                   <ArrowLeft className="w-4 h-4" strokeWidth={2.2} />
@@ -67,18 +67,18 @@ export const HomeScreenView: React.FC<HomeScreenViewProps> = ({
           <div className="space-y-1">
             <h2
               id="home-sectors-heading"
-              className="text-lg sm:text-xl font-black text-[#1E1633] dark:text-white"
+              className="text-lg sm:text-xl font-black text-[#4F0C36] dark:text-white"
             >
               قطاعات منصة باسط
             </h2>
-            <p className="text-xs font-medium text-[#5B5270] dark:text-slate-300">
+            <p className="text-xs font-medium text-[#74365C] dark:text-slate-300">
               اختر القطاع للدخول إلى صفحته المستقلة
             </p>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('sectors')}
-            className="min-h-[44px] px-3 text-xs font-bold text-[#FF4D8D] dark:text-[#FF4D8D] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+            className="min-h-[44px] px-3 text-xs font-bold text-[#D41872] dark:text-[#F3D29B] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
           >
             عرض الكل
           </button>
@@ -90,7 +90,7 @@ export const HomeScreenView: React.FC<HomeScreenViewProps> = ({
               key={sector.id}
               type="button"
               onClick={() => onNavigate(sector.id)}
-              className="group text-start rounded-2xl bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/12 dark:border-white/10 shadow-xs hover:shadow-md hover:border-[#FF4D8D]/30 dark:hover:border-[#FFB3CE]/40 overflow-hidden flex flex-col transition-all duration-200 cursor-pointer active:scale-[0.99]"
+              className="group text-start rounded-2xl bg-white dark:bg-[#1D0518] border border-[#D41872]/12 dark:border-white/10 shadow-xs hover:shadow-md hover:border-[#D41872]/30 dark:hover:border-[#E5B869]/40 overflow-hidden flex flex-col transition-all duration-200 cursor-pointer active:scale-[0.99]"
             >
               <SectorMediaImage
                 src={sector.imageUrl}
@@ -102,28 +102,28 @@ export const HomeScreenView: React.FC<HomeScreenViewProps> = ({
 
               <div className="p-4 flex-1 flex flex-col justify-between gap-3 w-full">
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#5B5270] dark:text-slate-400">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#74365C] dark:text-slate-400">
                     <span className="tabular-nums">
                       {String(index + 1).padStart(2, '0')} · {sector.categoryLabelAr}
                     </span>
                     <SectorIcon
                       name={sector.iconName}
-                      className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0"
+                      className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B] shrink-0"
                     />
                   </div>
 
-                  <p className="font-latin text-[11px] font-extrabold tracking-wide text-[#FF4D8D] dark:text-[#FF4D8D]">
+                  <p className="font-latin text-[11px] font-extrabold tracking-wide text-[#D41872] dark:text-[#F3D29B]">
                     {sector.codeEn}
                   </p>
-                  <h3 className="text-base font-extrabold text-[#1E1633] dark:text-white leading-snug">
+                  <h3 className="text-base font-extrabold text-[#4F0C36] dark:text-white leading-snug">
                     {sector.titleAr}
                   </h3>
-                  <p className="text-xs text-[#5B5270] dark:text-slate-300 leading-relaxed line-clamp-2">
+                  <p className="text-xs text-[#74365C] dark:text-slate-300 leading-relaxed line-clamp-2">
                     {sector.subtitleAr}
                   </p>
                 </div>
 
-                <div className="pt-2.5 border-t border-[#FF4D8D]/8 dark:border-white/8 flex items-center justify-between text-xs font-bold text-[#1F1F24] dark:text-[#FF4D8D]">
+                <div className="pt-2.5 border-t border-[#D41872]/8 dark:border-white/8 flex items-center justify-between text-xs font-bold text-[#1F1F24] dark:text-[#F3D29B]">
                   <span>فتح صفحة القطاع</span>
                   <ArrowLeft
                     className="w-4 h-4 transition-transform group-hover:-translate-x-0.5"
@@ -138,19 +138,19 @@ export const HomeScreenView: React.FC<HomeScreenViewProps> = ({
 
       {/* 3. Featured BASIT CARD Spotlight */}
       <section aria-label="بطاقة باسط المميزة">
-        <div className="rounded-3xl bg-[#1F1F24] text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <div className="rounded-3xl bg-[#4F0C36] text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
           <div className="flex items-start gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-[#FFB3CE]/15 border border-[#FFB3CE]/35 text-[#FF4D8D] flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-[#F8D7EA]/15 border border-[#E5B869]/35 text-[#D41872] flex items-center justify-center shrink-0">
               <CreditCard className="w-5 h-5" strokeWidth={1.85} />
             </div>
             <div className="space-y-1">
-              <p className="font-latin text-[11px] font-extrabold tracking-wide text-[#FF4D8D]">
+              <p className="font-latin text-[11px] font-extrabold tracking-wide text-[#D41872]">
                 {cardSector.codeEn}
               </p>
               <h3 className="text-base font-extrabold text-white">
                 {cardSector.titleAr} — مزايا حصرية للأعضاء والعائلات
               </h3>
-              <p className="text-xs text-[#EDE9FE]/85 leading-relaxed">
+              <p className="text-xs text-[#FDF4F9]/85 leading-relaxed">
                 {cardSector.summaryAr}
               </p>
             </div>
@@ -159,7 +159,7 @@ export const HomeScreenView: React.FC<HomeScreenViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('card')}
-            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#FFB3CE] hover:bg-[#EAB308] active:scale-[0.98] text-[#1F1F24] text-xs font-extrabold inline-flex items-center justify-center gap-2 shrink-0 transition-all cursor-pointer whitespace-nowrap"
+            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#F8D7EA] hover:bg-[#EAB308] active:scale-[0.98] text-[#1F1F24] text-xs font-extrabold inline-flex items-center justify-center gap-2 shrink-0 transition-all cursor-pointer whitespace-nowrap"
           >
             <span>تصفح البطاقة</span>
             <ArrowLeft className="w-4 h-4" strokeWidth={2.2} />

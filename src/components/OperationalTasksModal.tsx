@@ -174,7 +174,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-[#1F1F24]/30 flex items-center justify-between bg-gradient-to-r from-pink-50/70 to-amber-50/30 dark:from-[#1F1F24]/40 dark:to-transparent">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#FF4D8D] text-white flex items-center justify-center shadow-md shadow-[#FF4D8D]/20">
+            <div className="w-10 h-10 rounded-2xl bg-[#D41872] text-white flex items-center justify-center shadow-md shadow-[#D41872]/20">
               <ClipboardList className="w-5 h-5" />
             </div>
             <div>
@@ -182,12 +182,12 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                 <h3 className="font-black text-base sm:text-lg text-slate-900 dark:text-white">
                   {isRtl ? 'إدارة مهام تشغيل وتوريد الإعاشة' : 'Catering Operations & Dispatch Tasks'}
                 </h3>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-[#FF4D8D] flex items-center gap-1">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-[#F3D29B] flex items-center gap-1">
                   <Database className="w-3 h-3" />
                   <span>{isRtl ? 'حفظ محلي فوري' : 'Local Active'}</span>
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-[#FFB3CE]/70">
+              <p className="text-xs text-slate-500 dark:text-[#E5B869]/70">
                 {isRtl
                   ? 'متابعة طلبات التوريد، طهي بيت العيلة، ومهام الإعاشة اليومية داخل باسط'
                   : 'Track catering orders, central kitchen batches & daily logistics tasks'}
@@ -212,7 +212,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
           >
             <div className="flex items-center justify-between flex-wrap gap-2">
               <h5 className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
-                <Plus className="w-3.5 h-3.5 text-[#FF4D8D]" />
+                <Plus className="w-3.5 h-3.5 text-[#D41872]" />
                 <span>{isRtl ? 'إضافة مهمة تشغيلية جديدة' : 'Add Operational Task'}</span>
               </h5>
               <div className="flex flex-wrap gap-1.5">
@@ -222,7 +222,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                     setNewTitle('توريد وجبات مطبخ بيت العيلة (15 صنف مسعر)');
                     setNewNotes('التسليم في تمام الساعة 1:30 ظهراً — تعبئة حرارية معقمة مع فواتير ضريبية معتمدة.');
                   }}
-                  className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-[#F9F9FB] dark:bg-[#1F1F24]/60 text-[#FF4D8D] dark:text-[#FFB3CE] hover:bg-pink-50 transition-colors cursor-pointer"
+                  className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-[#F9F9FB] dark:bg-[#33092A]/60 text-[#D41872] dark:text-[#E5B869] hover:bg-pink-50 transition-colors cursor-pointer"
                 >
                   {isRtl ? '+ توريد بيت العيلة' : '+ Bait Al-Eila'}
                 </button>
@@ -232,7 +232,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                     setNewTitle('مطابقة فواتير الإعاشة الشهرية للشركات');
                     setNewNotes('مراجعة نسب الهدر و10 مؤشرات حقيقية لحسابات التكلفة والوفورات.');
                   }}
-                  className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-[#F9F9FB] dark:bg-amber-950/60 text-amber-800 dark:text-[#FF4D8D] hover:bg-amber-100 transition-colors cursor-pointer"
+                  className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-[#F9F9FB] dark:bg-amber-950/60 text-amber-800 dark:text-[#F3D29B] hover:bg-amber-100 transition-colors cursor-pointer"
                 >
                   {isRtl ? '+ مطابقة الفواتير' : '+ Audit Invoice'}
                 </button>
@@ -244,7 +244,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder={isRtl ? 'عنوان المهمة (مثال: تجهيز 200 وجبة لمصنع الأغذية)' : 'Task title...'}
-              className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 text-xs border border-slate-200 dark:border-[#1F1F24]/50 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#FF4D8D]"
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 text-xs border border-slate-200 dark:border-[#1F1F24]/50 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D41872]"
               required
             />
 
@@ -272,7 +272,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
               <button
                 type="submit"
                 disabled={!newTitle.trim()}
-                className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#A34FE8] text-white text-xs font-bold shadow-md hover:brightness-105 transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#D41872] to-[#7B2B82] text-white text-xs font-bold shadow-md hover:brightness-105 transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>{isRtl ? 'حفظ في مهام التشغيل' : 'Add Task'}</span>
@@ -284,14 +284,14 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs text-slate-500 font-bold px-1">
               <span>{isRtl ? `المهام الحالية (${tasks.length})` : `Current Tasks (${tasks.length})`}</span>
-              <span className="text-[10px] text-amber-700 dark:text-[#FF4D8D] flex items-center gap-1">
+              <span className="text-[10px] text-amber-700 dark:text-[#F3D29B] flex items-center gap-1">
                 <Database className="w-3 h-3" />
                 <span>{isRtl ? 'محفوظة محلياً وآمنة' : 'Stored locally in browser'}</span>
               </span>
             </div>
 
             {tasks.length === 0 ? (
-              <div className="p-8 text-center rounded-2xl bg-slate-50 dark:bg-[#1F1F24]/20 text-slate-400 text-xs">
+              <div className="p-8 text-center rounded-2xl bg-slate-50 dark:bg-[#33092A]/20 text-slate-400 text-xs">
                 {isRtl
                   ? 'لا توجد مهام تشغيلية حالياً. أضف مهمتك الأولى بالأعلى.'
                   : 'No operational tasks yet.'}
@@ -306,13 +306,13 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                       className={`p-3.5 rounded-2xl border transition-all flex items-start gap-3 ${
                         isCompleted
                           ? 'bg-slate-50 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800 opacity-60'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-[#1F1F24]/30 hover:border-[#FFB3CE] shadow-sm'
+                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-[#1F1F24]/30 hover:border-[#E5B869] shadow-sm'
                       }`}
                     >
                       <button
                         type="button"
                         onClick={() => requestCompleteToggle(task)}
-                        className="mt-0.5 text-slate-400 hover:text-[#FF4D8D] dark:hover:text-[#A34FE8] transition-colors shrink-0 cursor-pointer"
+                        className="mt-0.5 text-slate-400 hover:text-[#D41872] dark:hover:text-[#E5B869] transition-colors shrink-0 cursor-pointer"
                         title={isCompleted ? (isRtl ? 'إعادة المهمة' : 'Reopen') : isRtl ? 'اكتمال المهمة' : 'Complete'}
                       >
                         {isCompleted ? (
@@ -338,7 +338,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                           </p>
                         )}
                         {task.due && (
-                          <div className="flex items-center gap-1 text-[10px] text-amber-700 dark:text-[#FF4D8D] mt-1 font-semibold">
+                          <div className="flex items-center gap-1 text-[10px] text-amber-700 dark:text-[#F3D29B] mt-1 font-semibold">
                             <Calendar className="w-3 h-3" />
                             <span>{new Date(task.due).toLocaleDateString(isRtl ? 'ar-EG' : 'en-US')}</span>
                           </div>
@@ -362,14 +362,14 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-slate-100 dark:border-[#1F1F24]/30 bg-slate-50 dark:bg-[#1F1F24]/20 flex items-center justify-between text-xs">
+        <div className="p-4 border-t border-slate-100 dark:border-[#1F1F24]/30 bg-slate-50 dark:bg-[#33092A]/20 flex items-center justify-between text-xs">
           <span className="text-slate-400 text-[11px]">
             {isRtl ? 'إدارة المهام التشغيلية المحلية — باسط' : 'BASIT Local Operational Task Manager'}
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-slate-200 dark:bg-[#1F1F24]/50 text-slate-700 dark:text-[#FFB3CE] font-bold hover:bg-slate-300 transition-colors cursor-pointer"
+            className="px-4 py-1.5 rounded-xl bg-slate-200 dark:bg-[#33092A]/50 text-slate-700 dark:text-[#E5B869] font-bold hover:bg-slate-300 transition-colors cursor-pointer"
           >
             {isRtl ? 'إغلاق' : 'Close'}
           </button>

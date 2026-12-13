@@ -64,7 +64,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
             >
               <div
                 data-no-islamic
-                className="w-10 h-10 rounded-full border-2 border-[#F4D58A] bg-white shadow-[0_4px_12px_rgba(244,213,138,0.45)] flex items-center justify-center overflow-hidden p-0.5 shrink-0"
+                className="w-10 h-10 rounded-full border-2 border-[#E5B869] bg-white shadow-[0_4px_12px_rgba(229,184,105,0.45)] flex items-center justify-center overflow-hidden p-0.5 shrink-0"
               >
                 <img
                   src={BASIT_OFFICIAL_LOGO_PNG}
@@ -79,8 +79,8 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
             <div className="min-w-0 flex-1 text-center leading-tight px-1">
               <div className="text-[16px] font-black tracking-tight text-white drop-shadow-xs truncate">
                 {isRtl ? 'باسط' : 'BASIT'}
-                <span className="mx-1.5 text-[#F4D58A] font-bold text-xs">|</span>
-                <span className="font-latin text-xs font-extrabold text-[#F4D58A]">
+                <span className="mx-1.5 text-[#E5B869] font-bold text-xs">|</span>
+                <span className="font-latin text-xs font-extrabold text-[#F3D29B]">
                   {isRtl ? 'BASIT' : 'باسط'}
                 </span>
               </div>
@@ -106,14 +106,14 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
                 aria-label="Theme"
                 className="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center cursor-pointer transition-colors"
               >
-                {darkMode ? <Sun className="w-4 h-4 text-[#F4D58A]" /> : <Moon className="w-4 h-4" />}
+                {darkMode ? <Sun className="w-4 h-4 text-[#F3D29B]" /> : <Moon className="w-4 h-4" />}
               </button>
 
               <button
                 type="button"
                 onClick={onOpenCart}
                 aria-label={isRtl ? 'السلة والإشعارات' : 'Cart & Notifications'}
-                className="relative w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-[#F4D58A]/55 text-white flex items-center justify-center cursor-pointer transition-colors"
+                className="relative w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-[#E5B869]/60 text-white flex items-center justify-center cursor-pointer transition-colors"
               >
                 <Bell className="w-4 h-4 text-white" />
                 {cartCount > 0 && (
@@ -146,7 +146,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
               >
                 <span
                   data-no-islamic
-                  className="w-9 h-9 rounded-full border-2 border-[#F4D58A] shadow-xs flex items-center justify-center overflow-hidden shrink-0 bg-white p-0.5"
+                  className="w-9 h-9 rounded-full border-2 border-[#E5B869] shadow-xs flex items-center justify-center overflow-hidden shrink-0 bg-white p-0.5"
                 >
                   <img
                     src={BASIT_OFFICIAL_LOGO_PNG}
@@ -170,7 +170,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
                 onClick={onToggleLanguage}
                 className="min-h-[36px] px-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center gap-1 font-black text-xs cursor-pointer"
               >
-                <Globe className="w-3.5 h-3.5 text-[#F4D58A]" />
+                <Globe className="w-3.5 h-3.5 text-[#F3D29B]" />
                 <span>{isRtl ? 'EN' : 'ع'}</span>
               </button>
 
@@ -178,7 +178,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
                 type="button"
                 onClick={onOpenCart}
                 aria-label={isRtl ? 'السلة والإشعارات' : 'Cart & Notifications'}
-                className="relative min-h-[36px] min-w-[36px] rounded-full bg-white/15 hover:bg-white/25 border border-[#F4D58A]/50 text-white flex items-center justify-center cursor-pointer"
+                className="relative min-h-[36px] min-w-[36px] rounded-full bg-white/15 hover:bg-white/25 border border-[#E5B869]/55 text-white flex items-center justify-center cursor-pointer"
               >
                 <Bell className="w-4 h-4" />
                 {cartCount > 0 && (

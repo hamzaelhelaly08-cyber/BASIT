@@ -67,7 +67,7 @@ export const FullBleedAdvertisingHero: React.FC<FullBleedAdvertisingHeroProps> =
   };
 
   return (
-    <section className="relative w-full rounded-3xl overflow-hidden shadow-2xl border-2 border-[#FF4D8D]/50 bg-[#1F1F24] text-white select-none my-2">
+    <section className="relative w-full rounded-3xl overflow-hidden shadow-2xl border-2 border-[#D41872]/50 bg-[#4F0C36] text-white select-none my-2">
       <div className="absolute inset-0 z-0">
         <img
           src={basitCateringHeroImg}
@@ -75,7 +75,7 @@ export const FullBleedAdvertisingHero: React.FC<FullBleedAdvertisingHeroProps> =
           className="w-full h-full object-cover object-center filter brightness-90 contrast-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#1F1F24] via-[#1F1F24]/75 to-[#1F1F24]/45" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1F1F24] via-[#FF4D8D]/45 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1F1F24] via-[#D41872]/45 to-transparent" />
       </div>
 
       <div className="relative z-10 px-4 sm:px-8 lg:px-10 py-7 sm:py-10 flex flex-col justify-between min-h-[580px]">
@@ -86,9 +86,9 @@ export const FullBleedAdvertisingHero: React.FC<FullBleedAdvertisingHeroProps> =
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-black text-xl sm:text-2xl text-white tracking-tight">
-                  BASIT <span className="text-[#A34FE8]">| باسط</span>
+                  BASIT <span className="text-[#7B2B82]">| باسط</span>
                 </span>
-                <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-[#FF4D8D] text-white border border-white/20">
+                <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-[#D41872] text-white border border-white/20">
                   الذراع الرقمي للشركة الوطنية اللوجستية
                 </span>
               </div>
@@ -98,7 +98,7 @@ export const FullBleedAdvertisingHero: React.FC<FullBleedAdvertisingHeroProps> =
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 bg-[#1F1F24]/90 backdrop-blur-md px-3 py-2 rounded-2xl border border-[#FF4D8D]/50 shadow-xl self-end sm:self-auto">
+          <div className="flex flex-wrap items-center gap-1.5 bg-[#1D0518]/90 backdrop-blur-md px-3 py-2 rounded-2xl border border-[#D41872]/50 shadow-xl self-end sm:self-auto">
             <button
               type="button"
               onClick={() => handleBranchClick('EG')}
@@ -117,8 +117,8 @@ export const FullBleedAdvertisingHero: React.FC<FullBleedAdvertisingHeroProps> =
               onClick={() => handleBranchClick('QA')}
               className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 selectedBranch === 'QA'
-                  ? 'bg-[#FF4D8D] text-white'
-                  : 'text-white/75 hover:text-[#A34FE8]'
+                  ? 'bg-[#D41872] text-white'
+                  : 'text-white/75 hover:text-[#7B2B82]'
               }`}
               title="في انتظار الافتتاح"
             >
@@ -131,8 +131,8 @@ export const FullBleedAdvertisingHero: React.FC<FullBleedAdvertisingHeroProps> =
               onClick={() => handleBranchClick('OM')}
               className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 selectedBranch === 'OM'
-                  ? 'bg-[#FF4D8D] text-white'
-                  : 'text-white/75 hover:text-[#A34FE8]'
+                  ? 'bg-[#D41872] text-white'
+                  : 'text-white/75 hover:text-[#7B2B82]'
               }`}
               title="في انتظار الافتتاح"
             >
@@ -145,8 +145,8 @@ export const FullBleedAdvertisingHero: React.FC<FullBleedAdvertisingHeroProps> =
               onClick={() => handleBranchClick('GB')}
               className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 selectedBranch === 'GB'
-                  ? 'bg-[#FF4D8D] text-white'
-                  : 'text-white/75 hover:text-[#A34FE8]'
+                  ? 'bg-[#D41872] text-white'
+                  : 'text-white/75 hover:text-[#7B2B82]'
               }`}
               title="في انتظار الافتتاح"
             >
@@ -159,9 +159,9 @@ export const FullBleedAdvertisingHero: React.FC<FullBleedAdvertisingHeroProps> =
         {/* Main Hero Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-6">
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 bg-[#1F1F24]/90 px-4 py-2 rounded-full border border-[#A34FE8]/60 shadow-lg">
+            <div className="inline-flex items-center gap-2 bg-[#1D0518]/90 px-4 py-2 rounded-full border border-[#7B2B82]/60 shadow-lg">
               <OfficialCountryFlag country={selectedBranch} className="w-5 h-3.5" />
-              <span className="text-xs font-black text-[#A34FE8] tracking-wide">
+              <span className="text-xs font-black text-[#7B2B82] tracking-wide">
                 {selectedBranch === 'EG'
                   ? 'النطاق التشغيلي المعتمد: جمهورية مصر العربية'
                   : 'في انتظار الافتتاح الرسمي واعتماد الإدارة'}
@@ -181,7 +181,7 @@ export const FullBleedAdvertisingHero: React.FC<FullBleedAdvertisingHeroProps> =
               <button
                 type="button"
                 onClick={() => onOpenServiceTab('test_sample')}
-                className="px-5 py-3.5 rounded-2xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-black text-xs sm:text-sm shadow-xl shadow-[#FF4D8D]/40 transition-all flex items-center gap-2 cursor-pointer"
+                className="px-5 py-3.5 rounded-2xl bg-[#D41872] hover:bg-[#8F0E54] text-white font-black text-xs sm:text-sm shadow-xl shadow-[#D41872]/40 transition-all flex items-center gap-2 cursor-pointer"
               >
                 <ChefHat className="w-4 h-4 text-[#BAE6FD]" />
                 <span>اطلب عينة تذوق أو عرض تعاقد</span>
@@ -206,13 +206,13 @@ export const FullBleedAdvertisingHero: React.FC<FullBleedAdvertisingHeroProps> =
 
           {/* Service Guide Rail */}
           <div className="lg:col-span-5">
-            <div className="bg-[#1F1F24]/90 backdrop-blur-md p-4 rounded-3xl border border-[#FF4D8D]/50 shadow-2xl space-y-2">
+            <div className="bg-[#1D0518]/90 backdrop-blur-md p-4 rounded-3xl border border-[#D41872]/50 shadow-2xl space-y-2">
               <div className="flex items-center justify-between px-2 pb-2 border-b border-white/15">
-                <span className="text-xs font-black text-[#A34FE8] flex items-center gap-1.5">
+                <span className="text-xs font-black text-[#7B2B82] flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>مسارات الخدمة والتشغيل في BASIT | باسط</span>
                 </span>
-                <ArrowUpRight className="w-4 h-4 text-[#A34FE8]" />
+                <ArrowUpRight className="w-4 h-4 text-[#7B2B82]" />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 max-h-[380px] overflow-y-auto pr-1">
@@ -223,9 +223,9 @@ export const FullBleedAdvertisingHero: React.FC<FullBleedAdvertisingHeroProps> =
                       key={srv.id}
                       type="button"
                       onClick={() => onOpenServiceTab(srv.tab)}
-                      className="group flex items-center gap-3 p-2 rounded-2xl bg-white/5 hover:bg-[#FF4D8D]/35 border border-white/10 hover:border-[#A34FE8]/60 transition-all text-start cursor-pointer"
+                      className="group flex items-center gap-3 p-2 rounded-2xl bg-white/5 hover:bg-[#D41872]/35 border border-white/10 hover:border-[#7B2B82]/60 transition-all text-start cursor-pointer"
                     >
-                      <div className="w-9 h-9 rounded-xl bg-[#FF4D8D] flex items-center justify-center text-[#BAE6FD] shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-[#D41872] flex items-center justify-center text-[#BAE6FD] shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>
                       <div className="flex-1 min-w-0 flex items-center justify-between gap-2">

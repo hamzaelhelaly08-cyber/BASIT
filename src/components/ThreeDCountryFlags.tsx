@@ -87,9 +87,9 @@ export const ThreeDCountryFlags: React.FC<ThreeDCountryFlagsProps> = ({
 }) => {
   return (
     <div className={`space-y-4 ${className}`}>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] dark:border-[#FF4D8D]/30 pb-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] dark:border-[#E5B869]/30 pb-2.5">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#FF4D8D] flex items-center justify-center text-white shadow-sm shadow-[#FF4D8D]/30">
+          <div className="w-8 h-8 rounded-xl bg-[#D41872] flex items-center justify-center text-white shadow-sm shadow-[#D41872]/30">
             <Globe2 className="w-4 h-4 text-[#BAE6FD]" />
           </div>
           <div>
@@ -120,8 +120,8 @@ export const ThreeDCountryFlags: React.FC<ThreeDCountryFlagsProps> = ({
               onClick={() => onSelectCountry(country.code)}
               className={`group text-start p-3.5 rounded-2xl border transition-all duration-200 cursor-pointer flex items-start gap-3 ${
                 isSelected
-                  ? 'bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9FF] dark:from-[#1E293B] dark:to-[#1F1F24] border-[#FF4D8D] shadow-lg shadow-[#FF4D8D]/15 ring-1 ring-[#FF4D8D]/40'
-                  : 'bg-white dark:bg-[#1F1F24] border-[#E2E8F0] dark:border-[#FF4D8D]/25 hover:border-[#FF4D8D]/70 hover:shadow-md'
+                  ? 'bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9FF] dark:from-[#1E293B] dark:to-[#1F1F24] border-[#D41872] shadow-lg shadow-[#D41872]/15 ring-1 ring-[#D41872]/40'
+                  : 'bg-white dark:bg-[#33092A] border-[#E2E8F0] dark:border-[#E5B869]/25 hover:border-[#D41872]/70 hover:shadow-md'
               }`}
             >
               <div className="shrink-0">
@@ -134,7 +134,7 @@ export const ThreeDCountryFlags: React.FC<ThreeDCountryFlagsProps> = ({
                     {isRtl ? country.nameAr : country.nameEn}
                   </h5>
                   {isSelected ? (
-                    <span className="w-5 h-5 rounded-full bg-[#FF4D8D] text-white flex items-center justify-center shrink-0">
+                    <span className="w-5 h-5 rounded-full bg-[#D41872] text-white flex items-center justify-center shrink-0">
                       <Check className="w-3 h-3 stroke-[3]" />
                     </span>
                   ) : !country.isActive ? (
@@ -142,7 +142,7 @@ export const ThreeDCountryFlags: React.FC<ThreeDCountryFlagsProps> = ({
                   ) : null}
                 </div>
 
-                <p className="text-[11px] font-bold text-[#FF4D8D] dark:text-[#A34FE8] truncate">
+                <p className="text-[11px] font-bold text-[#D41872] dark:text-[#F3D29B] truncate">
                   {isRtl ? country.statusAr : country.statusEn}
                 </p>
 

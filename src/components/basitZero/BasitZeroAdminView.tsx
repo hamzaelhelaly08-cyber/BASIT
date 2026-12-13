@@ -76,8 +76,8 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
       {/* 3 STRICTLY SEPARATED FINANCIAL TOTALS */}
       {overview && (
         <div className="space-y-2.5">
-          <div className="rounded-2xl bg-[#1F1F24] text-white p-3.5 space-y-2">
-            <div className="text-[11px] font-black text-[#FFB3CE]">
+          <div className="rounded-2xl bg-[#4F0C36] text-white p-3.5 space-y-2">
+            <div className="text-[11px] font-black text-[#E5B869]">
               الفصل المالي والمحاسبي الصارم (3 دفاتر منفصلة تماماً)
             </div>
             <div className="grid grid-cols-1 gap-2 text-xs">
@@ -97,7 +97,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
 
               <div className="rounded-xl bg-white/10 p-2.5 flex items-center justify-between">
                 <div>
-                  <div className="font-black text-[#FFB3CE]">
+                  <div className="font-black text-[#E5B869]">
                     2. إيرادات ومصروفات خدمات BASIT ZERO
                   </div>
                   <div className="text-[10.5px] text-white/80">
@@ -105,7 +105,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
                     {overview.financialSeparation.basitZeroExpensesEGP} ج.م
                   </div>
                 </div>
-                <div className="text-sm font-black tabular-nums text-[#FFB3CE]">
+                <div className="text-sm font-black tabular-nums text-[#E5B869]">
                   {overview.financialSeparation.basitZeroNetServicesEGP} ج.م
                 </div>
               </div>
@@ -133,7 +133,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
       )}
 
       {/* Admin Sub-tabs */}
-      <div className="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2]">
+      <div className="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-[#F9F9FB] dark:bg-[#4F0C36] border border-[#ECECF2]">
         {[
           { id: 'restaurants', label: 'المطاعم', icon: Store },
           { id: 'disputes', label: 'النزاعات', icon: AlertTriangle },
@@ -148,7 +148,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
               onClick={() => setTab(t.id as typeof tab)}
               className={`min-h-[42px] rounded-xl text-[10.5px] font-black flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
                 tab === t.id
-                  ? 'bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white'
+                  ? 'bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white'
                   : 'text-[#5C5C66]'
               }`}
             >
@@ -160,7 +160,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
       </div>
 
       {loading && !overview ? (
-        <div className="p-6 text-center text-xs font-bold text-[#E91E79]">
+        <div className="p-6 text-center text-xs font-bold text-[#D41872]">
           جاري تحميل بيانات الحوكمة...
         </div>
       ) : overview ? (
@@ -184,7 +184,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
                           {rest.ownerName} · {rest.city} · ترخيص {rest.licenseRef}
                         </div>
                       </div>
-                      <span className="px-2 py-0.5 rounded-full bg-[#FFF3F8] border border-[#FFB3CE] text-[#E91E79] text-[10px] font-black">
+                      <span className="px-2 py-0.5 rounded-full bg-[#FDF4F9] border border-[#E5B869] text-[#D41872] text-[10px] font-black">
                         {rest.verificationStatus}
                       </span>
                     </div>
@@ -252,7 +252,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
                   <div key={dsp.disputeId} className="basit-pearl-card rounded-2xl p-3.5 space-y-2">
                     <div className="flex justify-between gap-2">
                       <div>
-                        <div className="font-mono text-[10.5px] font-black text-[#E91E79]" dir="ltr">
+                        <div className="font-mono text-[10.5px] font-black text-[#D41872]" dir="ltr">
                           {dsp.disputeId} · {dsp.orderId}
                         </div>
                         <div className="text-xs font-black">
@@ -297,7 +297,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
                               onToast(err instanceof Error ? err.message : 'تعذر الفصل.');
                             }
                           }}
-                          className="min-h-[36px] px-3 rounded-xl bg-[#1F1F24] text-white text-[11px] font-black cursor-pointer"
+                          className="min-h-[36px] px-3 rounded-xl bg-[#4F0C36] text-white text-[11px] font-black cursor-pointer"
                         >
                           {act.label}
                         </button>
@@ -328,7 +328,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
                 }}
                 className="basit-pearl-card rounded-2xl p-3.5 space-y-2"
               >
-                <div className="text-xs font-black text-[#E91E79]">
+                <div className="text-xs font-black text-[#D41872]">
                   تسجيل مصروف تشغيلي خاص بخدمات BASIT ZERO
                 </div>
                 <div className="grid grid-cols-[1fr_100px] gap-2">
@@ -352,7 +352,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
                 </div>
                 <button
                   type="submit"
-                  className="w-full min-h-[38px] rounded-xl bg-[#1F1F24] text-white text-xs font-black inline-flex items-center justify-center gap-1 cursor-pointer"
+                  className="w-full min-h-[38px] rounded-xl bg-[#4F0C36] text-white text-xs font-black inline-flex items-center justify-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>إضافة مصروف BASIT ZERO</span>
@@ -369,7 +369,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
                         {c.restaurantNameAr} · {c.budgetEGP} ج.م · فاتورة {c.invoiceNumber}
                       </div>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full bg-[#FFF3F8] text-[#E91E79] text-[10px] font-black h-fit">
+                    <span className="px-2 py-0.5 rounded-full bg-[#FDF4F9] text-[#D41872] text-[10px] font-black h-fit">
                       {c.approvalStatus}
                     </span>
                   </div>
@@ -435,7 +435,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
             <div className="space-y-2">
               {overview.auditLogs.slice(0, 60).map((log) => (
                 <div key={log.logId} className="basit-pearl-card rounded-2xl p-3 space-y-1 text-[11px]">
-                  <div className="flex items-center justify-between font-black text-[#E91E79]">
+                  <div className="flex items-center justify-between font-black text-[#D41872]">
                     <span>{log.actionAr}</span>
                     <span dir="ltr" className="text-[10px] text-[#5C5C66]">
                       {log.createdAt.slice(0, 19).replace('T', ' ')}

@@ -57,7 +57,7 @@ export const MenusHubView: React.FC<MenusHubViewProps> = ({
       <button
         type="button"
         onClick={() => onRequestQuote()}
-        className="w-full min-h-[46px] px-4 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E91E79)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+        className="w-full min-h-[46px] px-4 rounded-2xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
       >
         <FileText className="w-4 h-4 text-white" />
         <span>{isRtl ? 'اطلب تسعير منيو' : 'Request Menu Quote'}</span>
@@ -80,8 +80,8 @@ export const MenusHubView: React.FC<MenusHubViewProps> = ({
               onClick={() => setFilter(tab.id)}
               className={`min-h-[40px] px-3 py-1.5 rounded-xl text-[11px] font-black transition-all cursor-pointer ${
                 active
-                  ? 'bg-[#E91E79] text-white shadow-xs'
-                  : 'bg-white dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] border border-[#ECECF2] hover:border-[#FF4D8D]'
+                  ? 'bg-[#D41872] text-white shadow-xs'
+                  : 'bg-white dark:bg-[#33092A] text-[#1F1F24] dark:text-[#F9F9FB] border border-[#ECECF2] hover:border-[#D41872]'
               }`}
             >
               {isRtl ? tab.labelAr : tab.labelEn}
@@ -95,9 +95,9 @@ export const MenusHubView: React.FC<MenusHubViewProps> = ({
         {filteredMenus.map((menu) => (
           <article
             key={menu.id}
-            className="rounded-3xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] overflow-hidden shadow-xs flex flex-col"
+            className="rounded-3xl bg-white dark:bg-[#33092A] border border-[#ECECF2] overflow-hidden shadow-xs flex flex-col"
           >
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F9F9FB] dark:bg-[#2A1B28]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F9F9FB] dark:bg-[#4F0C36]">
               <img
                 src={menu.imageUrl}
                 alt={isRtl ? menu.titleAr : menu.titleEn}
@@ -108,7 +108,7 @@ export const MenusHubView: React.FC<MenusHubViewProps> = ({
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
               <div className="absolute bottom-2.5 inset-x-3 flex items-end justify-between gap-2 text-white">
                 <div className="min-w-0">
-                  <div className="text-[10px] font-bold text-[#FFB3CE]">
+                  <div className="text-[10px] font-bold text-[#E5B869]">
                     #{String(menu.order).padStart(2, '0')} · {isRtl ? menu.clientTierNoteAr : menu.clientTierNoteEn}
                   </div>
                   <h2 className="text-base font-black text-white leading-snug">
@@ -135,9 +135,9 @@ export const MenusHubView: React.FC<MenusHubViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectMenu(menu)}
-                  className="min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] hover:border-[#E91E79] text-[#1F1F24] dark:text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#4F0C36] border border-[#ECECF2] hover:border-[#D41872] text-[#1F1F24] dark:text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <Eye className="w-4 h-4 text-[#E91E79]" />
+                  <Eye className="w-4 h-4 text-[#D41872]" />
                   <span>{isRtl ? 'تفاصيل المنيو' : 'View Dishes'}</span>
                 </button>
                 <button

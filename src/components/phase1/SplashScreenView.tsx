@@ -1,8 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Play, Volume2, VolumeX, X } from 'lucide-react';
-import { BASIT_OFFICIAL_LOGO_PNG } from '../BasitBrandMark';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 
-export const BASIT_WELCOME_VIDEO_SRC = '/assets/aistudio/__________________7__035816fc.mp4';
+export const BASIT_WELCOME_SPLASH_IMAGE_SRC = '/assets/aistudio/basit_welcome_splash.png';
+export const BASIT_WELCOME_VIDEO_SRC = BASIT_WELCOME_SPLASH_IMAGE_SRC;
+export const BASIT_WELCOME_DURATION_MS = 3000;
 
 interface SplashScreenViewProps {
   onContinue: () => void;
@@ -12,185 +13,88 @@ interface SplashScreenViewProps {
 
 export const SplashScreenView: React.FC<SplashScreenViewProps> = ({
   onContinue,
-  onEnterAuthGate,
   isReplayMode = false,
 }) => {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [showVideo, setShowVideo] = useState<boolean>(isReplayMode);
-  const [isMuted, setIsMuted] = useState<boolean>(!isReplayMode);
-  const [videoProgress, setVideoProgress] = useState<number>(0);
-  const [videoError, setVideoError] = useState<boolean>(false);
+  const [progress, setProgress] = useState<number>(0);
+  const completedRef = useRef<boolean>(false);
+
+  const finishSplash = useCallback(() => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    onContinue();
+  }, [onContinue]);
 
   useEffect(() => {
-    if (!showVideo) return;
-    const vid = videoRef.current;
-    if (!vid) return;
+    completedRef.current = false;
+    setProgress(0);
 
-    vid.muted = isMuted;
-    const playPromise = vid.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        if (!vid.muted) {
-          vid.muted = true;
-          setIsMuted(true);
-          void vid.play().catch(() => {});
-        }
-      });
-    }
-  }, [showVideo, isMuted]);
+    const startTime = performance.now();
+    let rafId = 0;
 
-  const handleToggleSound = () => {
-    const vid = videoRef.current;
-    const nextMuted = !isMuted;
-    setIsMuted(nextMuted);
-    if (vid) {
-      vid.muted = nextMuted;
-      if (vid.paused) {
-        void vid.play().catch(() => {});
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const pct = Math.min(100, (elapsed / BASIT_WELCOME_DURATION_MS) * 100);
+      setProgress(pct);
+
+      if (elapsed < BASIT_WELCOME_DURATION_MS) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        finishSplash();
       }
-    }
-  };
+    };
 
-  const handleTimeUpdate = () => {
-    const vid = videoRef.current;
-    if (!vid || !vid.duration || Number.isNaN(vid.duration)) return;
-    const pct = Math.min(100, Math.max(0, (vid.currentTime / vid.duration) * 100));
-    setVideoProgress(pct);
-  };
+    rafId = window.requestAnimationFrame(tick);
+    const timeoutId = window.setTimeout(finishSplash, BASIT_WELCOME_DURATION_MS + 40);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timeoutId);
+    };
+  }, [finishSplash]);
 
   return (
     <div
       dir="rtl"
-      className="basit-islamic-theme fixed inset-0 z-50 flex justify-center basit-royal-app-bg text-white overflow-y-auto"
+      className="fixed inset-0 z-50 flex justify-center bg-[#2D0720] text-white overflow-hidden select-none"
     >
-      <div className="w-full max-w-[430px] min-h-dvh flex flex-col justify-between basit-royal-app-bg sm:shadow-2xl overflow-hidden">
-        {/* Top White Quarter with Symmetric Green & Pink Curved Wave + Official New 'b' Logo */}
-        <section className="relative basit-islamic-pattern-bg min-h-[27dvh] flex flex-col items-center justify-center pt-safe px-4 pt-6 pb-10">
-          <div className="w-28 h-28 rounded-[26px] overflow-hidden border-2 border-[#D9A62E] shadow-[0_18px_36px_-8px_rgba(233,30,121,0.38)] bg-white">
-            <img
-              src={BASIT_OFFICIAL_LOGO_PNG}
-              alt="BASIT | باسط — الشعار الرسمي"
-              className="w-full h-full object-contain"
-            />
-          </div>
+      <div className="relative w-full max-w-[430px] h-dvh bg-[#2D0720] overflow-hidden">
+        {/* Full-screen borderless BASIT welcome graphic */}
+        <img
+          src={BASIT_WELCOME_SPLASH_IMAGE_SRC}
+          alt="باسط BASIT — بطاقة المزايا وشريكك في التميز"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          loading="eager"
+          decoding="sync"
+        />
 
-          {/* 100% Symmetric Bottom Curved Green & Magenta Wave */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 430 42"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute -bottom-px inset-x-0 w-full h-9 block"
-          >
-            <path d="M0,4 Q215,42 430,4 L430,42 L0,42 Z" fill="#65C41C" />
-            <path d="M0,13 Q215,46 430,13 L430,42 L0,42 Z" fill="#E91E79" />
-          </svg>
-        </section>
-
-        {/* Center Brand Identity & Optional Welcome Video */}
-        <div className="flex-1 flex flex-col items-center justify-center px-4 py-4 space-y-4 text-center">
-          <div className="space-y-1">
-            <h1 className="text-2xl font-black tracking-tight text-white">
-              BASIT <span className="text-[#FFB3CE]">|</span> باسط
-            </h1>
-            <p className="text-xs font-extrabold text-white/95">
-              الشركة الوطنية اللوجستية للإعاشة والتغذية المركزية
-            </p>
-          </div>
-
-          {showVideo ? (
-            <div className="w-full space-y-2">
-              <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border-2 border-white/85 shadow-2xl">
-                {!videoError ? (
-                  <video
-                    ref={videoRef}
-                    src={BASIT_WELCOME_VIDEO_SRC}
-                    autoPlay
-                    muted={isMuted}
-                    playsInline
-                    preload="auto"
-                    poster={BASIT_OFFICIAL_LOGO_PNG}
-                    onTimeUpdate={handleTimeUpdate}
-                    onEnded={() => {
-                      if (isReplayMode) onContinue();
-                      else setShowVideo(false);
-                    }}
-                    onError={() => setVideoError(true)}
-                    className="w-full h-full object-contain bg-black"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center p-4 text-xs font-bold text-white">
-                    تعذر تحميل الفيديو التعريفي — مرحباً بكم في باسط
-                  </div>
-                )}
-
-                <div className="absolute top-2 inset-x-2 flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={handleToggleSound}
-                    aria-label={isMuted ? 'تفعيل صوت الفيديو' : 'كتم صوت الفيديو'}
-                    className="min-h-[36px] px-2.5 rounded-full bg-black/65 text-white text-[11px] font-black flex items-center gap-1 cursor-pointer"
-                  >
-                    {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-                    <span>{isMuted ? 'الصوت' : 'كتم'}</span>
-                  </button>
-
-                  {!isReplayMode && (
-                    <button
-                      type="button"
-                      onClick={() => setShowVideo(false)}
-                      aria-label="إغلاق الفيديو"
-                      className="min-h-[36px] min-w-[36px] rounded-full bg-black/65 text-white flex items-center justify-center cursor-pointer"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              <div className="w-full h-1.5 rounded-full bg-white/25 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-[#65C41C] transition-all duration-150"
-                  style={{ width: `${videoProgress}%` }}
-                />
-              </div>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => {
-                setIsMuted(false);
-                setShowVideo(true);
-              }}
-              className="min-h-[44px] px-5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/60 text-white text-xs font-black flex items-center gap-2 shadow-sm cursor-pointer transition-colors"
-            >
-              <Play className="w-4 h-4 fill-white text-white" />
-              <span>مشاهدة الفيديو التعريفي</span>
-            </button>
-          )}
-        </div>
-
-        {/* Bottom Entry Actions */}
-        <div className="w-full px-4 pb-6 pb-safe space-y-2.5">
+        {/* Discreet Top Skip / Close Control */}
+        <div className="absolute top-3 inset-x-3 z-10 flex items-center justify-end pt-safe">
           <button
             type="button"
             id="basit-splash-skip-btn"
-            onClick={onContinue}
-            className="w-full min-h-[48px] px-6 py-3 rounded-2xl bg-white hover:bg-[#FFF5F9] active:scale-[0.98] text-[#E91E79] text-sm font-black flex items-center justify-center gap-2 shadow-xl transition-all cursor-pointer"
+            onClick={finishSplash}
+            aria-label={isReplayMode ? 'إغلاق شاشة الترحيب' : 'تخطي شاشة الترحيب'}
+            className="min-h-[34px] px-3.5 rounded-full bg-[#2D0720]/55 hover:bg-[#2D0720]/75 border border-[#F3D29B]/55 backdrop-blur-md text-white text-[11px] font-black flex items-center gap-1.5 shadow-lg cursor-pointer transition-colors"
           >
-            <span>{isReplayMode ? 'العودة إلى التطبيق' : 'دخول الزائر — تصفح المنصة'}</span>
-            <ArrowLeft className="w-4 h-4 text-[#E91E79]" strokeWidth={2.4} />
+            {isReplayMode && <X className="w-3.5 h-3.5 text-[#F3D29B]" />}
+            <span>{isReplayMode ? 'إغلاق' : 'تخطي'}</span>
           </button>
+        </div>
 
-          {!isReplayMode && onEnterAuthGate && (
-            <button
-              type="button"
-              id="basit-splash-auth-btn"
-              onClick={onEnterAuthGate}
-              className="w-full min-h-[44px] px-5 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-[0.98] text-white text-xs font-black flex items-center justify-center gap-2 border border-white/55 transition-all cursor-pointer"
-            >
-              <span>دخول الأعضاء والشركات / رمز التفعيل</span>
-            </button>
-          )}
+        {/* Sleek 3-Second Loading Progress Bar at Bottom */}
+        <div className="absolute inset-x-0 bottom-0 z-10 px-5 pb-5 pt-10 pb-safe bg-gradient-to-t from-[#2D0720]/85 via-[#4F0C36]/35 to-transparent space-y-2 pointer-events-none">
+          <div className="flex items-center justify-between text-[11px] font-bold text-[#FDF6F8]/95 drop-shadow">
+            <span>جاري تجهيز تجربة BASIT | باسط...</span>
+            <span className="text-[#F3D29B] tabular-nums">
+              {Math.max(1, Math.ceil(((100 - progress) / 100) * 3))}ث
+            </span>
+          </div>
+          <div className="w-full h-1.5 rounded-full bg-white/25 overflow-hidden backdrop-blur-sm">
+            <div
+              className="h-full rounded-full bg-[linear-gradient(90deg,#F3D29B,#EB2885,#D41872)] shadow-[0_0_12px_rgba(235,40,133,0.75)]"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
         </div>
       </div>
     </div>

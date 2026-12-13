@@ -408,7 +408,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
             <span className="text-xs font-mono font-bold text-slate-500">
               {doc.documentNumber}
             </span>
-            <span className="text-sm font-black text-[#FF4D8D]">
+            <span className="text-sm font-black text-[#D41872]">
               معاينة وتنزيل PDF والطباعة (A4 RTL)
             </span>
           </div>
@@ -434,7 +434,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                 }}
                 className={`px-2.5 py-1.5 rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                   docType === key
-                    ? 'bg-[#FF4D8D] text-white shadow-xs'
+                    ? 'bg-[#D41872] text-white shadow-xs'
                     : 'text-slate-700 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700'
                 }`}
               >
@@ -449,7 +449,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
               onClick={() => setIsPreviewExpanded((p) => !p)}
               className="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold text-xs flex items-center gap-1.5 cursor-pointer"
             >
-              <Eye className="w-3.5 h-3.5 text-[#FF4D8D]" />
+              <Eye className="w-3.5 h-3.5 text-[#D41872]" />
               <span>{isPreviewExpanded ? 'المعاينة مفعّلة' : 'تفعيل المعاينة'}</span>
             </button>
 
@@ -458,12 +458,12 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
               onClick={() => setIncludeExtendedTestRows((p) => !p)}
               className={`px-3 py-2 rounded-xl font-bold text-xs flex items-center gap-1.5 cursor-pointer border ${
                 includeExtendedTestRows
-                  ? 'bg-[#F9F9FB] dark:bg-amber-950/40 border-amber-400 text-amber-800 dark:text-[#FF4D8D]'
+                  ? 'bg-[#F9F9FB] dark:bg-amber-950/40 border-amber-400 text-amber-800 dark:text-[#F3D29B]'
                   : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200'
               }`}
               title="تفعيل صفوف اختبارية متعددة لاختبار تعدد صفحات A4"
             >
-              <Layers className="w-3.5 h-3.5 text-[#FF4D8D]" />
+              <Layers className="w-3.5 h-3.5 text-[#D41872]" />
               <span>
                 {includeExtendedTestRows
                   ? `متعدد الصفحات (${itemPages.length} صفحة)`
@@ -488,7 +488,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
             <button
               type="button"
               onClick={handlePrint}
-              className="px-4 py-2 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-black text-xs flex items-center gap-1.5 shadow-md transition-all cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#D41872] hover:bg-[#8F0E54] text-white font-black text-xs flex items-center gap-1.5 shadow-md transition-all cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               <span>طباعة A4</span>
@@ -559,8 +559,8 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                   <div
                     className={`flex items-center justify-between pb-4 mb-5 ${
                       doc.type === 'operations_order'
-                        ? 'rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white p-4 border-b-4 border-[#FFB3CE]'
-                        : 'border-b-2 border-[#FF4D8D]'
+                        ? 'rounded-2xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white p-4 border-b-4 border-[#E5B869]'
+                        : 'border-b-2 border-[#D41872]'
                     }`}
                   >
                     <div className="flex items-center gap-3.5">
@@ -568,14 +568,14 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                       <div>
                         <div
                           className={`text-lg sm:text-xl font-black leading-tight ${
-                            doc.type === 'operations_order' ? 'text-[#FF4D8D]' : 'text-[#1F1F24]'
+                            doc.type === 'operations_order' ? 'text-[#D41872]' : 'text-[#1F1F24]'
                           }`}
                         >
                           BASIT | باسط
                         </div>
                         {doc.type !== 'operations_order' ? (
                           <>
-                            <div className="text-xs font-extrabold text-[#FF4D8D]">
+                            <div className="text-xs font-extrabold text-[#D41872]">
                               الشركة الوطنية اللوجستية — منظومة الإعاشة والمطابخ المركزية
                             </div>
                             <div className="text-[10px] text-slate-500 font-mono mt-0.5">
@@ -599,7 +599,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                         رقم المستند:{' '}
                         <span
                           className={`font-mono ${
-                            doc.type === 'operations_order' ? 'text-[#FF4D8D]' : 'text-[#FF4D8D]'
+                            doc.type === 'operations_order' ? 'text-[#D41872]' : 'text-[#D41872]'
                           }`}
                         >
                           {doc.documentNumber}
@@ -614,7 +614,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                       </div>
                       <div
                         className={`text-[11px] font-bold ${
-                          doc.type === 'operations_order' ? 'text-[#FF4D8D]/90' : 'text-slate-500'
+                          doc.type === 'operations_order' ? 'text-[#D41872]/90' : 'text-slate-500'
                         }`}
                       >
                         صفحة {pageIndex + 1} من {itemPages.length}
@@ -628,8 +628,8 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                       <div
                         className={`rounded-xl p-3.5 text-center mb-5 border ${
                           doc.type === 'operations_order'
-                            ? 'bg-[linear-gradient(135deg,#F9F9FB,#FDE68A)] border-[#FFB3CE] text-[#1F1F24]'
-                            : 'bg-[#F9F9FB]/70 border-[#FF4D8D]/20 text-slate-900'
+                            ? 'bg-[linear-gradient(135deg,#F9F9FB,#FDE68A)] border-[#E5B869] text-[#1F1F24]'
+                            : 'bg-[#F9F9FB]/70 border-[#D41872]/20 text-slate-900'
                         }`}
                       >
                         <h2 className="text-base sm:text-lg font-black">
@@ -637,9 +637,9 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                         </h2>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs mb-5 bg-[#F9F9FB] p-3.5 rounded-xl border border-[#FF4D8D]/20">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs mb-5 bg-[#F9F9FB] p-3.5 rounded-xl border border-[#D41872]/20">
                         <div>
-                          <span className="text-[#FF4D8D] font-bold block">
+                          <span className="text-[#D41872] font-bold block">
                             {doc.type === 'operations_order' ? 'الموجه إليه:' : 'الجهة الموجه إليها:'}
                           </span>
                           <div className="font-black text-[#1F1F24] text-sm mt-0.5">
@@ -650,7 +650,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                           </div>
                         </div>
                         <div className="sm:text-end">
-                          <span className="text-[#FF4D8D] font-bold block">
+                          <span className="text-[#D41872] font-bold block">
                             نطاق التشغيل والتسليم:
                           </span>
                           <div className="font-bold text-slate-900 mt-0.5">
@@ -665,7 +665,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                   ) : (
                     <div className="bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-xs font-bold text-slate-700 mb-4 flex items-center justify-between">
                       <span>تابع: {doc.titleAr}</span>
-                      <span className="font-mono text-[#FF4D8D]">
+                      <span className="font-mono text-[#D41872]">
                         {doc.documentNumber}
                       </span>
                     </div>
@@ -677,7 +677,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                       <thead
                         className={`text-white font-bold ${
                           doc.type === 'operations_order'
-                            ? 'bg-[linear-gradient(135deg,#1F1F24,#FF4D8D)]'
+                            ? 'bg-[linear-gradient(135deg,#1F1F24,#D41872)]'
                             : 'bg-slate-900'
                         }`}
                       >
@@ -700,7 +700,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                             key={`row-${pageIndex}-${idx}`}
                             className="even:bg-[#F9F9FB]/70"
                           >
-                            <td className="p-2.5 text-center font-mono font-bold text-[#FF4D8D] tabular-nums">
+                            <td className="p-2.5 text-center font-mono font-bold text-[#D41872] tabular-nums">
                               {startingRowNumber + idx}
                             </td>
                             <td className="p-2.5 font-bold text-slate-900 leading-relaxed break-words">
@@ -715,7 +715,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                             <td className="p-2.5 text-end font-bold text-emerald-700 tabular-nums">
                               {item.unitPrice || '—'}
                             </td>
-                            <td className="p-2.5 text-end font-extrabold text-[#FF4D8D] tabular-nums">
+                            <td className="p-2.5 text-end font-extrabold text-[#D41872] tabular-nums">
                               {item.totalPrice || '—'}
                             </td>
                           </tr>
@@ -758,7 +758,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                             <div className="font-bold text-slate-600">
                               اعتماد إدارة العمليات المركزية:
                             </div>
-                            <div className="text-[#FF4D8D] font-black">
+                            <div className="text-[#D41872] font-black">
                               {doc.approvedBy}
                             </div>
                             <div className="text-[10px] text-slate-500">

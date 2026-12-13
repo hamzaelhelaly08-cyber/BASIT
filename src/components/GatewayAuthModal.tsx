@@ -133,9 +133,9 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
           
           <div>
             <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-              CATERING <span className="text-[#FF4D8D]">EGYPT</span>
+              CATERING <span className="text-[#D41872]">EGYPT</span>
             </h2>
-            <p className="text-xs font-bold text-[#FF4D8D] dark:text-[#FF4D8D]">
+            <p className="text-xs font-bold text-[#D41872] dark:text-[#F3D29B]">
               An ELWATANYA LOGISTICS Company · كاترينج مصر — إحدى شركات الوطنية اللوجستية
             </p>
             <p className="text-[11px] text-slate-400 mt-0.5">
@@ -159,10 +159,10 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
                 onGuestAccess();
                 onClose();
               }}
-              className="group p-4 sm:p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-[#FF4D8D] bg-slate-50/50 dark:bg-slate-950/40 hover:bg-[#F9F9FB]/20 dark:hover:bg-[#2A2040]/40 cursor-pointer transition-all flex items-center justify-between shadow-xs hover:shadow-md"
+              className="group p-4 sm:p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-[#D41872] bg-slate-50/50 dark:bg-slate-950/40 hover:bg-[#F9F9FB]/20 dark:hover:bg-[#8F0E54]/40 cursor-pointer transition-all flex items-center justify-between shadow-xs hover:shadow-md"
             >
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#FF4D8D]/10 text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center justify-center font-bold shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-12 h-12 rounded-2xl bg-[#D41872]/10 text-[#D41872] dark:text-[#F3D29B] flex items-center justify-center font-bold shrink-0 group-hover:scale-105 transition-transform">
                   <Globe className="w-6 h-6" />
                 </div>
                 <div>
@@ -170,7 +170,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
                     <h3 className="text-sm font-black text-slate-900 dark:text-white">
                       دخول زائر (GUEST ACCESS)
                     </h3>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#F9F9FB] dark:bg-[#2A2040] text-[#FF4D8D]">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#F9F9FB] dark:bg-[#4F0C36] text-[#F3D29B]">
                       بدون حساب
                     </span>
                   </div>
@@ -179,7 +179,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
                   </p>
                 </div>
               </div>
-              <ArrowRight className={`w-5 h-5 text-slate-400 group-hover:text-[#FF4D8D] transition-transform ${isRtl ? 'rotate-180' : ''}`} />
+              <ArrowRight className={`w-5 h-5 text-slate-400 group-hover:text-[#D41872] transition-transform ${isRtl ? 'rotate-180' : ''}`} />
             </div>
 
             {/* Option 2: Create New Account (تسجيل حساب جديد) */}
@@ -188,7 +188,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
               className="group p-4 sm:p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-amber-500 bg-slate-50/50 dark:bg-slate-950/40 hover:bg-[#F9F9FB]/20 dark:hover:bg-amber-950/20 cursor-pointer transition-all flex items-center justify-between shadow-xs hover:shadow-md"
             >
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#F9F9FB]0/10 text-amber-600 dark:text-[#FF4D8D] flex items-center justify-center font-bold shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-12 h-12 rounded-2xl bg-[#F9F9FB]0/10 text-amber-600 dark:text-[#F3D29B] flex items-center justify-center font-bold shrink-0 group-hover:scale-105 transition-transform">
                   <UserPlus className="w-6 h-6" />
                 </div>
                 <div>
@@ -196,7 +196,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
                     <h3 className="text-sm font-black text-slate-900 dark:text-white">
                       تسجيل حساب منشأة جديد (CREATE NEW ACCOUNT)
                     </h3>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-[#FF4D8D]">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-[#F3D29B]">
                       طلب مراجعة
                     </span>
                   </div>
@@ -211,7 +211,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
             {/* Option 3: Login (تسجيل الدخول) */}
             <div
               onClick={() => setAuthMode('login')}
-              className="group p-4 sm:p-5 rounded-2xl border-2 border-[#FF4D8D]/35 bg-gradient-to-r from-[#FF4D8D] to-[#E63975] text-white cursor-pointer transition-all flex items-center justify-between shadow-lg shadow-[#FF4D8D]/25 hover:scale-[1.01]"
+              className="group p-4 sm:p-5 rounded-2xl border-2 border-[#D41872]/35 bg-gradient-to-r from-[#D41872] to-[#4F0C36] text-white cursor-pointer transition-all flex items-center justify-between shadow-lg shadow-[#D41872]/25 hover:scale-[1.01]"
             >
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md text-white flex items-center justify-center font-bold shrink-0">
@@ -222,7 +222,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
                     <h3 className="text-sm font-black text-white">
                       تسجيل الدخول (LOGIN)
                     </h3>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-black/30 text-[#FFB3CE]">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-black/30 text-[#E5B869]">
                       حساب مفعل
                     </span>
                   </div>
@@ -241,13 +241,13 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
           <form onSubmit={handleLoginSubmit} className="space-y-4 text-xs animate-in fade-in duration-150">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <h3 className="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <LogIn className="w-4 h-4 text-[#FF4D8D]" />
+                <LogIn className="w-4 h-4 text-[#D41872]" />
                 <span>تسجيل الدخول الآمن للحساب</span>
               </h3>
               <button
                 type="button"
                 onClick={() => setAuthMode('gateway')}
-                className="text-[#FF4D8D] dark:text-[#FF4D8D] font-bold hover:underline"
+                className="text-[#D41872] dark:text-[#F3D29B] font-bold hover:underline"
               >
                 ← العودة للاختيارات
               </button>
@@ -279,7 +279,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
                   value={loginUsername}
                   onChange={(e) => setLoginUsername(e.target.value)}
                   placeholder="mostafa.shaaban أو abdelmegid.rakhawy"
-                  className={`w-full py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold outline-none focus:ring-1 focus:ring-[#FF4D8D] ${isRtl ? 'pr-9 pl-3' : 'pl-9 pr-3'}`}
+                  className={`w-full py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold outline-none focus:ring-1 focus:ring-[#D41872] ${isRtl ? 'pr-9 pl-3' : 'pl-9 pr-3'}`}
                 />
               </div>
             </div>
@@ -289,7 +289,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
                 <label className="font-bold text-slate-700 dark:text-slate-300">
                   كلمة المرور *
                 </label>
-                <span className="text-[11px] text-[#FF4D8D] hover:underline cursor-pointer">
+                <span className="text-[11px] text-[#D41872] hover:underline cursor-pointer">
                   نسيت كلمة المرور؟
                 </span>
               </div>
@@ -300,7 +300,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
                   required
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
-                  className={`w-full py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-mono outline-none focus:ring-1 focus:ring-[#FF4D8D] ${isRtl ? 'pr-9 pl-10' : 'pl-9 pr-10'}`}
+                  className={`w-full py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-mono outline-none focus:ring-1 focus:ring-[#D41872] ${isRtl ? 'pr-9 pl-10' : 'pl-9 pr-10'}`}
                 />
                 
                 {/* Mandatory Eye Toggle Button (Section 3) */}
@@ -321,7 +321,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="rounded text-[#FF4D8D] focus:ring-[#FF4D8D]"
+                  className="rounded text-[#D41872] focus:ring-[#D41872]"
                 />
                 <span>تذكر جلستي وفق معايير الأمان</span>
               </label>
@@ -329,7 +329,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
 
             <button
               type="submit"
-              className="w-full py-3 rounded-xl bg-[#FF4D8D] hover:bg-[#E63975] text-white font-black text-xs shadow-lg shadow-[#FF4D8D]/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 rounded-xl bg-[#D41872] hover:bg-[#8F0E54] text-white font-black text-xs shadow-lg shadow-[#D41872]/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <LogIn className="w-4 h-4" />
               <span>تسجيل الدخول</span>
@@ -340,7 +340,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
               <button
                 type="button"
                 onClick={() => setAuthMode('register')}
-                className="text-[#FF4D8D] font-bold hover:underline"
+                className="text-[#D41872] font-bold hover:underline"
               >
                 قدم طلب تسجيل حساب جديد الآن
               </button>
@@ -359,7 +359,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
               <button
                 type="button"
                 onClick={() => setAuthMode('gateway')}
-                className="text-[#FF4D8D] dark:text-[#FF4D8D] font-bold hover:underline"
+                className="text-[#D41872] dark:text-[#F3D29B] font-bold hover:underline"
               >
                 ← العودة للاختيارات
               </button>
@@ -400,7 +400,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
                       value={regFullName}
                       onChange={(e) => setRegFullName(e.target.value)}
                       placeholder="الاسم الثلاثي"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:ring-1 focus:ring-[#FF4D8D]"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:ring-1 focus:ring-[#D41872]"
                     />
                   </div>
 
@@ -414,7 +414,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
                       value={regCompanyName}
                       onChange={(e) => setRegCompanyName(e.target.value)}
                       placeholder="مثال: شركة العاشر للغزل والنسيج"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:ring-1 focus:ring-[#FF4D8D]"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:ring-1 focus:ring-[#D41872]"
                     />
                   </div>
                 </div>
@@ -430,7 +430,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
                       value={regJobTitle}
                       onChange={(e) => setRegJobTitle(e.target.value)}
                       placeholder="مثال: مدير المشتريات / مدير الموارد البشرية"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:ring-1 focus:ring-[#FF4D8D]"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:ring-1 focus:ring-[#D41872]"
                     />
                   </div>
 
@@ -462,7 +462,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
                       value={regEmail}
                       onChange={(e) => setRegEmail(e.target.value)}
                       placeholder="name@company.com"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:ring-1 focus:ring-[#FF4D8D]"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:ring-1 focus:ring-[#D41872]"
                     />
                   </div>
 
@@ -476,7 +476,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
                       value={regPhone}
                       onChange={(e) => setRegPhone(e.target.value)}
                       placeholder="010XXXXXXXX"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:ring-1 focus:ring-[#FF4D8D]"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:ring-1 focus:ring-[#D41872]"
                     />
                   </div>
                 </div>
@@ -545,7 +545,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
                       required
                       checked={regPrivacyAgreed}
                       onChange={(e) => setRegPrivacyAgreed(e.target.checked)}
-                      className="rounded text-[#FF4D8D] focus:ring-[#FF4D8D]"
+                      className="rounded text-[#D41872] focus:ring-[#D41872]"
                     />
                     <span>أوافق على سياسة الخصوصية وشروط الاستخدام لنظام كاترينج مصر</span>
                   </label>

@@ -9677,6 +9677,29 @@ async function startServer() {
 
   if (!isProd) {
     try {
+      app.get(['/dev-sw.js', '/dev-dist/sw.js'], (_req: Request, res: Response) => {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+        res.type('application/javascript; charset=utf-8');
+        res.send(`
+self.addEventListener('install', function () {
+  self.skipWaiting();
+});
+self.addEventListener('activate', function (event) {
+  event.waitUntil((async function () {
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+      await self.registration.unregister();
+      const clients = await self.clients.matchAll({ type: 'window' });
+      clients.forEach(function (client) {
+        if ('navigate' in client) client.navigate(client.url);
+      });
+    } catch (_) {}
+  })());
+});
+`);
+      });
+
       app.get('/@vite/client', (_req: Request, res: Response) => {
         res.type('application/javascript; charset=utf-8');
         res.send(`

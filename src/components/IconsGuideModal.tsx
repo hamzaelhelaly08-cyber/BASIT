@@ -112,19 +112,19 @@ export const IconsGuideModal: React.FC<IconsGuideModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-[#F9F9FB] dark:bg-[#140F1F] border border-[#FF4D8D]/20 shadow-2xl"
+        className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-[#F9F9FB] dark:bg-[#1D0518] border border-[#D41872]/20 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Poster Header */}
-        <div className="p-4 sm:p-5 bg-gradient-to-l from-[#E63975] via-[#FF4D8D] to-[#5B2BA8] text-white flex items-center justify-between gap-3">
+        <div className="p-4 sm:p-5 bg-gradient-to-l from-[#8F0E54] via-[#D41872] to-[#5B2BA8] text-white flex items-center justify-between gap-3">
           <div>
-            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FF4D8D] text-[#1F1F24] text-[10px] font-black mb-1">
+            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D41872] text-[#1F1F24] text-[10px] font-black mb-1">
               {isRtl ? 'دليل الاستخدام السريع' : 'Quick Walkthrough'}
             </span>
             <h2 className="text-base sm:text-xl font-black">
               {isRtl ? 'استخدام الأيقونات العلوية' : 'Using the Top Navigation Icons'}
             </h2>
-            <p className="text-[11px] font-bold text-[#EDE9FE]">
+            <p className="text-[11px] font-bold text-[#FDF4F9]">
               {isRtl
                 ? 'لتتنقل بسهولة بين الإعدادات والخيارات المختلفة'
                 : 'Navigate effortlessly between preferences and channels'}
@@ -148,12 +148,12 @@ export const IconsGuideModal: React.FC<IconsGuideModalProps> = ({
               return (
                 <div
                   key={item.id}
-                  className="p-3.5 rounded-2xl bg-white dark:bg-[#221936] border border-[#FF4D8D]/12 shadow-xs flex flex-col items-center text-center gap-2"
+                  className="p-3.5 rounded-2xl bg-white dark:bg-[#4F0C36] border border-[#D41872]/12 shadow-xs flex flex-col items-center text-center gap-2"
                 >
-                  <div className="relative w-11 h-11 rounded-full bg-gradient-to-br from-[#FF4D8D] to-[#E63975] text-white flex items-center justify-center shadow-sm">
+                  <div className="relative w-11 h-11 rounded-full bg-gradient-to-br from-[#D41872] to-[#4F0C36] text-white flex items-center justify-center shadow-sm">
                     <Icon className="w-5 h-5" />
                     {item.badge && (
-                      <span className="absolute -top-1 -end-1 w-5 h-5 rounded-full bg-[#FF4D8D] text-[#1F1F24] text-[10px] font-black flex items-center justify-center ring-2 ring-white">
+                      <span className="absolute -top-1 -end-1 w-5 h-5 rounded-full bg-[#D41872] text-[#1F1F24] text-[10px] font-black flex items-center justify-center ring-2 ring-white">
                         {item.badge}
                       </span>
                     )}
@@ -161,7 +161,7 @@ export const IconsGuideModal: React.FC<IconsGuideModalProps> = ({
                   <div className="text-xs font-black text-[#1F1F24] dark:text-white">
                     {isRtl ? item.titleAr : item.titleEn}
                   </div>
-                  <p className="text-[11px] font-medium text-[#64748B] dark:text-[#C4B5FD] leading-snug">
+                  <p className="text-[11px] font-medium text-[#64748B] dark:text-[#F3D29B] leading-snug">
                     {isRtl ? item.descAr : item.descEn}
                   </p>
                 </div>
@@ -170,12 +170,12 @@ export const IconsGuideModal: React.FC<IconsGuideModalProps> = ({
           </div>
 
           {/* Country Flags Row */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#221936] border border-[#FF4D8D]/15 flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#4F0C36] border border-[#D41872]/15 flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="text-xs font-black text-[#1F1F24] dark:text-white">
                 {isRtl ? 'اختيار الدولة المتاحة' : 'Supported Countries'}
               </div>
-              <p className="text-[11px] font-medium text-[#64748B] dark:text-[#C4B5FD]">
+              <p className="text-[11px] font-medium text-[#64748B] dark:text-[#F3D29B]">
                 {isRtl
                   ? 'اضغط على العلم في الشريط العلوي لعرض الدول المتاحة'
                   : 'Tap the flag in the header bar to pick a region'}
@@ -187,8 +187,8 @@ export const IconsGuideModal: React.FC<IconsGuideModalProps> = ({
                   key={c.code}
                   className={`p-1.5 rounded-full border-2 ${
                     c.code === country
-                      ? 'border-[#FF4D8D] bg-[#F5F0FF] dark:bg-[#2D2145]'
-                      : 'border-[#E6E0F5] dark:border-[#FF4D8D]/25'
+                      ? 'border-[#D41872] bg-[#F5F0FF] dark:bg-[#2D2145]'
+                      : 'border-[#FDF4F9] dark:border-[#E5B869]/25'
                   }`}
                 >
                   <OfficialCountryFlag country={c.code} className="w-7 h-5" />
@@ -198,14 +198,14 @@ export const IconsGuideModal: React.FC<IconsGuideModalProps> = ({
           </div>
 
           {/* 3-Step Walkthrough matching Poster 2 Bottom */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#221936] border border-[#FF4D8D]/15 space-y-3">
+          <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#4F0C36] border border-[#D41872]/15 space-y-3">
             <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
               {isRtl ? 'طريقة استخدام الأيقونات' : 'How to Use Icons & Markets'}
             </h3>
             <div className="space-y-2.5">
               {steps.map((s) => (
                 <div key={s.num} className="flex items-center gap-3">
-                  <span className="w-7 h-7 rounded-full bg-[#FF4D8D] text-[#1F1F24] text-xs font-black flex items-center justify-center shrink-0 tabular-nums">
+                  <span className="w-7 h-7 rounded-full bg-[#D41872] text-[#1F1F24] text-xs font-black flex items-center justify-center shrink-0 tabular-nums">
                     {s.num}
                   </span>
                   <span className="text-xs font-bold text-[#1F1F24] dark:text-white">
@@ -215,8 +215,8 @@ export const IconsGuideModal: React.FC<IconsGuideModalProps> = ({
               ))}
             </div>
 
-            <div className="p-3 rounded-xl bg-[#F5F0FF] dark:bg-[#2D2145] border border-[#FF4D8D]/20 flex items-center gap-2 text-xs font-bold text-[#E63975] dark:text-[#FF4D8D]">
-              <Lightbulb className="w-4 h-4 text-[#FF4D8D] shrink-0" />
+            <div className="p-3 rounded-xl bg-[#F5F0FF] dark:bg-[#2D2145] border border-[#D41872]/20 flex items-center gap-2 text-xs font-bold text-[#8F0E54] dark:text-[#F3D29B]">
+              <Lightbulb className="w-4 h-4 text-[#D41872] shrink-0" />
               <span>
                 {isRtl
                   ? 'يعمل التطبيق بعدة دول ولغات لراحتك.'
@@ -234,7 +234,7 @@ export const IconsGuideModal: React.FC<IconsGuideModalProps> = ({
                   onClose();
                   onOpenFavorites();
                 }}
-                className="min-h-[44px] px-4 py-2 rounded-full bg-white dark:bg-[#221936] border border-[#FF4D8D]/20 text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] px-4 py-2 rounded-full bg-white dark:bg-[#4F0C36] border border-[#D41872]/20 text-xs font-black text-[#F3D29B] dark:text-[#F3D29B] flex items-center gap-1.5 cursor-pointer"
               >
                 <Heart className="w-4 h-4" />
                 <span>{isRtl ? 'فتح المفضلة' : 'Open Favorites'}</span>
@@ -245,9 +245,9 @@ export const IconsGuideModal: React.FC<IconsGuideModalProps> = ({
                   onClose();
                   onOpenCart();
                 }}
-                className="min-h-[44px] px-4 py-2 rounded-full bg-white dark:bg-[#221936] border border-[#FF4D8D]/20 text-xs font-black text-[#1F1F24] dark:text-white flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] px-4 py-2 rounded-full bg-white dark:bg-[#4F0C36] border border-[#D41872]/20 text-xs font-black text-[#1F1F24] dark:text-white flex items-center gap-1.5 cursor-pointer"
               >
-                <ShoppingCart className="w-4 h-4 text-[#FF4D8D]" />
+                <ShoppingCart className="w-4 h-4 text-[#D41872]" />
                 <span>{isRtl ? 'عرض السلة' : 'View Cart'}</span>
               </button>
             </div>

@@ -62,9 +62,9 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
           <button
             type="button"
             onClick={() => onSelectKitchen(null)}
-            className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full basit-glass-pill hover:border-[#FF4D8D] text-xs font-extrabold text-slate-800 dark:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full basit-glass-pill hover:border-[#D41872] text-xs font-extrabold text-slate-800 dark:text-white transition-colors cursor-pointer"
           >
-            <BackIcon className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D]" strokeWidth={1.85} />
+            <BackIcon className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B]" strokeWidth={1.85} />
             <span>{t.backToAllKitchens}</span>
           </button>
 
@@ -77,10 +77,10 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
         </div>
 
         {/* Dedicated Kitchen Hero */}
-        <div className="rounded-[24px] bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/12 dark:border-[#C084FC]/20 shadow-sm overflow-hidden">
+        <div className="rounded-[24px] bg-white dark:bg-[#1D0518] border border-[#D41872]/12 dark:border-[#E5B869]/20 shadow-sm overflow-hidden">
           <div className="grid grid-cols-1">
             <div className="flex flex-col">
-              <div className="relative aspect-[16/9] bg-[#F5F3FF] dark:bg-[#241B38] overflow-hidden">
+              <div className="relative aspect-[16/9] bg-[#FDF4F9] dark:bg-[#4F0C36] overflow-hidden">
                 <img
                   src={activeKitchen.imageUrl}
                   alt={isRtl ? activeKitchen.nameAr : activeKitchen.nameEn}
@@ -90,8 +90,8 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="px-3.5 py-2 bg-[#FAF8F5] dark:bg-[#120D1D] border-t border-[#FF4D8D]/10 dark:border-white/10 flex items-center gap-1.5 text-[11px] font-bold text-[#5E5570] dark:text-[#C4B5FD]">
-                <Info className="w-3.5 h-3.5 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0" strokeWidth={1.85} />
+              <div className="px-3.5 py-2 bg-[#FAF8F5] dark:bg-[#1D0518] border-t border-[#D41872]/10 dark:border-white/10 flex items-center gap-1.5 text-[11px] font-bold text-[#74365C] dark:text-[#F3D29B]">
+                <Info className="w-3.5 h-3.5 text-[#D41872] dark:text-[#F3D29B] shrink-0" strokeWidth={1.85} />
                 <span>{t.illustrativePhotoNote}</span>
               </div>
             </div>
@@ -101,29 +101,29 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
               <div className="space-y-3.5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-[#FF4D8D] dark:text-[#FF4D8D] font-extrabold">
+                    <div className="text-[11px] font-mono uppercase tracking-wider text-[#D41872] dark:text-[#F3D29B] font-extrabold">
                       {activeKitchen.codeNameEn}
                     </div>
-                    <h1 className="text-lg sm:text-xl font-black text-[#1E1633] dark:text-white mt-0.5">
+                    <h1 className="text-lg sm:text-xl font-black text-[#4F0C36] dark:text-white mt-0.5">
                       {isRtl ? activeKitchen.nameAr : activeKitchen.nameEn}
                     </h1>
                   </div>
 
                   {/* Official Logo */}
                   {activeKitchen.id === 'bait_al_eila' ? (
-                    <div className="flex items-center gap-2 p-2 rounded-2xl bg-[#FAF8F5] dark:bg-[#241B38] border border-[#FF4D8D]/15 shadow-xs">
+                    <div className="flex items-center gap-2 p-2 rounded-2xl bg-[#FAF8F5] dark:bg-[#4F0C36] border border-[#D41872]/15 shadow-xs">
                       <BaitAlEilaBrandLogo className="w-11 h-11" />
                       <div className="pe-1">
-                        <span className="text-[10px] font-black text-[#1E1633] dark:text-white block">
+                        <span className="text-[10px] font-black text-[#4F0C36] dark:text-white block">
                           {isRtl ? 'شعار مطبخ بيت العيلة المعتمد' : 'Bait Al-Eila Kitchen Logo'}
                         </span>
-                        <span className="text-[9px] font-bold text-[#5E5570] dark:text-[#C4B5FD]">
+                        <span className="text-[9px] font-bold text-[#74365C] dark:text-[#F3D29B]">
                           {isRtl ? 'أشهى المأكولات المنزلية والولائم' : 'Authentic Home-Style Kitchen'}
                         </span>
                       </div>
                     </div>
                   ) : activeKitchen.hasOfficialLogo && activeKitchen.officialLogoUrl ? (
-                    <div className="flex items-center gap-2 p-2 rounded-2xl bg-[#FAF8F5] dark:bg-[#241B38] border border-[#FF4D8D]/15 shadow-xs">
+                    <div className="flex items-center gap-2 p-2 rounded-2xl bg-[#FAF8F5] dark:bg-[#4F0C36] border border-[#D41872]/15 shadow-xs">
                       <img
                         src={activeKitchen.officialLogoUrl}
                         alt={isRtl ? `شعار ${activeKitchen.nameAr}` : `${activeKitchen.nameEn} Official Logo`}
@@ -131,12 +131,12 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                         referrerPolicy="no-referrer"
                         className="w-11 h-11 rounded-xl object-contain bg-white"
                       />
-                      <span className="text-[10px] font-black text-[#1E1633] dark:text-white pe-1">
+                      <span className="text-[10px] font-black text-[#4F0C36] dark:text-white pe-1">
                         {isRtl ? 'الشعار الرسمي المعتمد' : 'Verified Logo'}
                       </span>
                     </div>
                   ) : (
-                    <div className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FAF8F5] dark:bg-[#241B38] border border-[#FF4D8D]/15 text-[11px] font-bold text-[#5E5570] dark:text-[#C4B5FD]">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FAF8F5] dark:bg-[#4F0C36] border border-[#D41872]/15 text-[11px] font-bold text-[#74365C] dark:text-[#F3D29B]">
                       <ImageOff className="w-4 h-4 shrink-0" strokeWidth={1.85} />
                       <span>
                         {isRtl
@@ -150,7 +150,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                 {/* Location & Coverage */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="p-3.5 rounded-2xl basit-glass-tile space-y-1">
-                    <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#FF4D8D] dark:text-[#FF4D8D]">
+                    <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#D41872] dark:text-[#F3D29B]">
                       <MapPin className="w-4 h-4" strokeWidth={1.85} />
                       <span>{t.locationLabel}</span>
                     </div>
@@ -160,7 +160,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                   </div>
 
                   <div className="p-3.5 rounded-2xl basit-glass-tile space-y-1">
-                    <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#FF4D8D] dark:text-[#FF4D8D]">
+                    <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#D41872] dark:text-[#F3D29B]">
                       <ShieldCheck className="w-4 h-4" strokeWidth={1.85} />
                       <span>{t.coverageLabel}</span>
                     </div>
@@ -174,7 +174,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                 <div className="space-y-2.5">
                   <h2 className="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2">
                     <span className="w-8 h-8 rounded-xl basit-glass-btn-primary flex items-center justify-center">
-                      <ChefHat className="w-4 h-4 text-[#FF4D8D]" strokeWidth={1.85} />
+                      <ChefHat className="w-4 h-4 text-[#D41872]" strokeWidth={1.85} />
                     </span>
                     <span>{t.servicesOfferedLabel}</span>
                   </h2>
@@ -185,7 +185,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                           key={idx}
                           className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-semibold"
                         >
-                          <CheckCircle2 className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D] shrink-0 mt-0.5" strokeWidth={1.85} />
+                          <CheckCircle2 className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B] shrink-0 mt-0.5" strokeWidth={1.85} />
                           <span>{srv}</span>
                         </li>
                       )
@@ -214,7 +214,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
               </div>
 
               {/* Action Bar */}
-              <div className="pt-4 border-t border-white/40 dark:border-[#FF4D8D]/25 flex flex-wrap items-center justify-between gap-3">
+              <div className="pt-4 border-t border-white/40 dark:border-[#E5B869]/25 flex flex-wrap items-center justify-between gap-3">
                 {hasPricedMenu ? (
                   <div className="flex items-center gap-2 text-[11px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50/90 dark:bg-emerald-950/40 px-3.5 py-2 rounded-full border border-emerald-200 dark:border-emerald-800">
                     <CheckCircle2 className="w-4 h-4 shrink-0" strokeWidth={1.85} />
@@ -225,7 +225,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                     </span>
                   </div>
                 ) : (
-                  <div className="flex items-center gap-2 text-[11px] font-bold text-amber-800 dark:text-[#FF4D8D] bg-[#F9F9FB]/90 dark:bg-amber-950/40 px-3.5 py-2 rounded-full border border-[#ECECF2] dark:border-amber-800">
+                  <div className="flex items-center gap-2 text-[11px] font-bold text-amber-800 dark:text-[#F3D29B] bg-[#F9F9FB]/90 dark:bg-amber-950/40 px-3.5 py-2 rounded-full border border-[#ECECF2] dark:border-amber-800">
                     <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.85} />
                     <span>
                       {isRtl
@@ -249,9 +249,9 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                             : `Central Kitchen: ${activeKitchen.codeNameEn}\nLocation: ${activeKitchen.locationEn}`
                         )
                       }
-                      className="min-h-[44px] px-5 py-2.5 rounded-full basit-glass-pill hover:border-[#FF4D8D] text-xs font-extrabold text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center gap-2 transition-all cursor-pointer"
+                      className="min-h-[44px] px-5 py-2.5 rounded-full basit-glass-pill hover:border-[#D41872] text-xs font-extrabold text-[#D41872] dark:text-[#F3D29B] flex items-center gap-2 transition-all cursor-pointer"
                     >
-                      <ClipboardList className="w-4 h-4 text-[#FF4D8D] dark:text-[#FF4D8D]" strokeWidth={1.85} />
+                      <ClipboardList className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B]" strokeWidth={1.85} />
                       <span>{isRtl ? 'مهام التشغيل والمتابعة' : 'Operational Tasks'}</span>
                     </button>
                   )}
@@ -287,11 +287,11 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                   : 'Operational Meal Templates'}
             </h3>
             {hasPricedMenu ? (
-              <span className="text-[11px] font-black text-[#FF4D8D] dark:text-[#FF4D8D] bg-[#F9F9FB] dark:bg-[#2A2040] px-3 py-1 rounded-full border border-[#FF4D8D]/20">
+              <span className="text-[11px] font-black text-[#F3D29B] dark:text-[#F3D29B] bg-[#F9F9FB] dark:bg-[#4F0C36] px-3 py-1 rounded-full border border-[#D41872]/20">
                 {isRtl ? 'الأسعار بالجنيه المصري — طلب فوري للسلة' : 'Approved EGP Pricing — Direct Cart'}
               </span>
             ) : (
-              <span className="text-[11px] font-bold text-amber-800 dark:text-[#FF4D8D] bg-[#F9F9FB] dark:bg-amber-950/40 px-3 py-1 rounded-full border border-[#ECECF2] dark:border-amber-800">
+              <span className="text-[11px] font-bold text-amber-800 dark:text-[#F3D29B] bg-[#F9F9FB] dark:bg-amber-950/40 px-3 py-1 rounded-full border border-[#ECECF2] dark:border-amber-800">
                 {t.awaitingApproval}
               </span>
             )}
@@ -301,11 +301,11 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
             {activeKitchen.sampleMenuItems.map((item) => (
               <div
                 key={item.id}
-                className="rounded-[20px] bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/12 dark:border-[#C084FC]/20 shadow-xs overflow-hidden flex flex-col justify-between"
+                className="rounded-[20px] bg-white dark:bg-[#1D0518] border border-[#D41872]/12 dark:border-[#E5B869]/20 shadow-xs overflow-hidden flex flex-col justify-between"
               >
                 <div>
                   {item.dishImageUrl ? (
-                    <div className="aspect-[4/3] w-full overflow-hidden bg-[#F5F3FF] dark:bg-[#241B38]">
+                    <div className="aspect-[4/3] w-full overflow-hidden bg-[#FDF4F9] dark:bg-[#4F0C36]">
                       <img
                         src={item.dishImageUrl}
                         alt={isRtl ? item.nameAr : item.nameEn}
@@ -316,36 +316,36 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                       />
                     </div>
                   ) : (
-                    <div className="aspect-[4/3] w-full bg-[#F5F3FF] dark:bg-[#241B38] flex items-center justify-center text-[#FF4D8D] dark:text-[#FF4D8D]">
+                    <div className="aspect-[4/3] w-full bg-[#FDF4F9] dark:bg-[#4F0C36] flex items-center justify-center text-[#F3D29B] dark:text-[#F3D29B]">
                       <ChefHat className="w-8 h-8" strokeWidth={1.75} />
                     </div>
                   )}
 
                   <div className="p-3.5 space-y-1">
                     <div className="flex items-start justify-between gap-2">
-                      <h4 className="text-sm font-black text-[#1E1633] dark:text-white leading-snug">
+                      <h4 className="text-sm font-black text-[#4F0C36] dark:text-white leading-snug">
                         {isRtl ? item.nameAr : item.nameEn}
                       </h4>
                       {item.rating !== null && (
-                        <div className="inline-flex items-center gap-1 text-[11px] font-black text-[#FF4D8D] dark:text-[#FF4D8D] tabular-nums shrink-0">
-                          <Star className="w-3.5 h-3.5 text-[#FF4D8D] fill-[#FFB3CE]" />
+                        <div className="inline-flex items-center gap-1 text-[11px] font-black text-[#D41872] dark:text-[#F3D29B] tabular-nums shrink-0">
+                          <Star className="w-3.5 h-3.5 text-[#D41872] fill-[#E5B869]" />
                           <span>{item.rating.toFixed(1)}</span>
                         </div>
                       )}
                     </div>
-                    <p className="text-xs font-medium text-[#5E5570] dark:text-[#C4B5FD] leading-relaxed line-clamp-2">
+                    <p className="text-xs font-medium text-[#74365C] dark:text-[#F3D29B] leading-relaxed line-clamp-2">
                       {isRtl ? item.descAr : item.descEn}
                     </p>
                   </div>
                 </div>
 
-                <div className="px-3.5 pb-3.5 pt-2.5 border-t border-[#FF4D8D]/10 dark:border-white/10 flex items-center justify-between gap-2">
+                <div className="px-3.5 pb-3.5 pt-2.5 border-t border-[#D41872]/10 dark:border-white/10 flex items-center justify-between gap-2">
                   {item.approvedPrice !== null ? (
-                    <div className="text-sm font-black text-[#FF4D8D] dark:text-[#FF4D8D] tabular-nums">
+                    <div className="text-sm font-black text-[#D41872] dark:text-[#F3D29B] tabular-nums">
                       {item.approvedPrice.toLocaleString()} {isRtl ? 'ج.م' : 'EGP'}
                     </div>
                   ) : (
-                    <span className="text-[11px] font-semibold text-[#5E5570] dark:text-[#C4B5FD]">
+                    <span className="text-[11px] font-semibold text-[#74365C] dark:text-[#F3D29B]">
                       {isRtl ? 'السعر وفق التعاقد' : 'Contract pricing'}
                     </span>
                   )}
@@ -363,7 +363,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                         imageUrl: item.dishImageUrl || activeKitchen.imageUrl,
                       })
                     }
-                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] border border-[#ECECF2] text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-colors"
+                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] border border-[#ECECF2] text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <ShoppingCart className="w-3.5 h-3.5 text-white" strokeWidth={1.85} />
                     <span>{item.approvedPrice !== null ? (isRtl ? 'أضف للسلة' : 'Add to Cart') : t.addToCartTest}</span>
@@ -384,9 +384,9 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
         {THREE_CENTRAL_KITCHENS.map((kitchen) => (
           <div
             key={kitchen.id}
-            className="group rounded-[22px] bg-white dark:bg-[#1B132B] border border-[#FF4D8D]/15 dark:border-[#C084FC]/20 shadow-xs overflow-hidden flex flex-col"
+            className="group rounded-[22px] bg-white dark:bg-[#1D0518] border border-[#D41872]/15 dark:border-[#E5B869]/20 shadow-xs overflow-hidden flex flex-col"
           >
-            <div className="relative aspect-[16/9] w-full bg-[#F5F3FF] dark:bg-[#241B38] overflow-hidden">
+            <div className="relative aspect-[16/9] w-full bg-[#FDF4F9] dark:bg-[#4F0C36] overflow-hidden">
               <img
                 src={kitchen.imageUrl}
                 alt={isRtl ? kitchen.nameAr : kitchen.nameEn}
@@ -416,7 +416,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                   <h3 className="text-base font-black text-white leading-snug truncate">
                     {isRtl ? kitchen.nameAr : kitchen.nameEn}
                   </h3>
-                  <div className="flex items-center gap-1 text-[11px] font-bold text-[#FFB3CE]">
+                  <div className="flex items-center gap-1 text-[11px] font-bold text-[#E5B869]">
                     <MapPin className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
                     <span className="truncate">{isRtl ? kitchen.locationAr : kitchen.locationEn}</span>
                   </div>
@@ -428,7 +428,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectKitchen(kitchen.id)}
-                className="w-full min-h-[44px] py-2 px-4 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black flex items-center justify-center gap-2 transition-opacity hover:opacity-95 cursor-pointer shadow-xs"
+                className="w-full min-h-[44px] py-2 px-4 rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white text-xs font-black flex items-center justify-center gap-2 transition-opacity hover:opacity-95 cursor-pointer shadow-xs"
               >
                 <ChefHat className="w-4 h-4 text-white shrink-0" />
                 <span>

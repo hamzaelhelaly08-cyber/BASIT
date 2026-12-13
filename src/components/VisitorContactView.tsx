@@ -58,9 +58,9 @@ export const VisitorContactView: React.FC<VisitorContactViewProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-[24px] bg-gradient-to-r from-[#2D0E4E] to-[#FF4D8D] text-white flex flex-wrap items-center justify-between gap-3">
+      <div className="p-4 rounded-[24px] bg-gradient-to-r from-[#2D0E4E] to-[#8F0E54] text-white flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#FF4D8D] text-[#22093A] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-[#D41872] text-[#4F0C36] flex items-center justify-center shrink-0">
             <PhoneCall className="w-6 h-6" />
           </div>
           <div>
@@ -77,7 +77,7 @@ export const VisitorContactView: React.FC<VisitorContactViewProps> = ({
         <button
           type="button"
           onClick={onOpenAuthGate}
-          className="min-h-[44px] px-4 rounded-xl bg-[#FF4D8D] text-[#22093A] text-xs font-black flex items-center gap-1.5 cursor-pointer"
+          className="min-h-[44px] px-4 rounded-xl bg-[#D41872] text-[#4F0C36] text-xs font-black flex items-center gap-1.5 cursor-pointer"
         >
           <LogIn className="w-4 h-4" />
           <span>{isRtl ? 'تسجيل حساب كامل' : 'Sign In / Register'}</span>
@@ -90,11 +90,11 @@ export const VisitorContactView: React.FC<VisitorContactViewProps> = ({
           <div className="text-sm font-black text-[#1F1F24] dark:text-white">
             {isRtl ? 'تم استلام طلبك بنجاح!' : 'Inquiry Received!'}
           </div>
-          <div className="text-xs font-mono font-bold text-[#FF4D8D] dark:text-[#FF4D8D]">{sentId}</div>
+          <div className="text-xs font-mono font-bold text-[#D41872] dark:text-[#F3D29B]">{sentId}</div>
           <button
             type="button"
             onClick={() => setSentId(null)}
-            className="min-h-[40px] px-4 rounded-xl bg-[#FF4D8D] text-white text-xs font-black cursor-pointer"
+            className="min-h-[40px] px-4 rounded-xl bg-[#D41872] text-white text-xs font-black cursor-pointer"
           >
             {isRtl ? 'إرسال استفسار آخر' : 'Send Another'}
           </button>
@@ -102,7 +102,7 @@ export const VisitorContactView: React.FC<VisitorContactViewProps> = ({
       ) : (
         <form
           onSubmit={handleSubmit}
-          className="p-4 rounded-[24px] bg-white dark:bg-[#1E1430] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 space-y-3 text-xs"
+          className="p-4 rounded-[24px] bg-white dark:bg-[#1E1430] border border-[#FDF4F9] dark:border-[#E5B869]/35 space-y-3 text-xs"
         >
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <input
@@ -111,7 +111,7 @@ export const VisitorContactView: React.FC<VisitorContactViewProps> = ({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={isRtl ? 'الاسم أو اسم المصنع / الشركة *' : 'Name / Organization *'}
-              className="min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#140D22] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 font-bold"
+              className="min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#140D22] border border-[#FDF4F9] dark:border-[#E5B869]/35 font-bold"
             />
             <input
               type="tel"
@@ -120,12 +120,12 @@ export const VisitorContactView: React.FC<VisitorContactViewProps> = ({
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder={`${countryObj.dialCode} 10XXXXXXXX *`}
-              className="min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#140D22] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 font-bold"
+              className="min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#140D22] border border-[#FDF4F9] dark:border-[#E5B869]/35 font-bold"
             />
             <select
               value={zone}
               onChange={(e) => setZone(e.target.value)}
-              className="min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#140D22] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 font-bold"
+              className="min-h-[44px] px-3 rounded-xl bg-[#F9F9FB] dark:bg-[#140D22] border border-[#FDF4F9] dark:border-[#E5B869]/35 font-bold"
             >
               <option value="العاصمة الإدارية">العاصمة الإدارية</option>
               <option value="مدينة بدر">مدينة بدر</option>
@@ -139,11 +139,11 @@ export const VisitorContactView: React.FC<VisitorContactViewProps> = ({
             value={details}
             onChange={(e) => setDetails(e.target.value)}
             placeholder={isRtl ? 'اكتب طلب عرض السعر أو موعد التست المطلوب...' : 'Inquiry details...'}
-            className="w-full px-3 py-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#140D22] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 font-bold"
+            className="w-full px-3 py-2.5 rounded-xl bg-[#F9F9FB] dark:bg-[#140D22] border border-[#FDF4F9] dark:border-[#E5B869]/35 font-bold"
           />
           <button
             type="submit"
-            className="min-h-[46px] w-full rounded-2xl bg-gradient-to-r from-[#FFDF66] to-[#FF4D8D] text-[#22093A] font-black flex items-center justify-center gap-2 cursor-pointer"
+            className="min-h-[46px] w-full rounded-2xl bg-gradient-to-r from-[#FFDF66] to-[#8F0E54] text-[#4F0C36] font-black flex items-center justify-center gap-2 cursor-pointer"
           >
             <Send className="w-4 h-4" />
             <span>{isRtl ? 'إرسال طلب التواصل وعرض السعر' : 'Send Quote Request'}</span>
@@ -152,8 +152,8 @@ export const VisitorContactView: React.FC<VisitorContactViewProps> = ({
       )}
 
       {/* Coverage Directory */}
-      <div className="p-4 rounded-[24px] bg-white dark:bg-[#1E1430] border border-[#E6E0F5] dark:border-[#FF4D8D]/35 space-y-2.5">
-        <div className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D] flex items-center gap-1.5">
+      <div className="p-4 rounded-[24px] bg-white dark:bg-[#1E1430] border border-[#FDF4F9] dark:border-[#E5B869]/35 space-y-2.5">
+        <div className="text-xs font-black text-[#D41872] dark:text-[#F3D29B] flex items-center gap-1.5">
           <ChefHat className="w-4 h-4" />
           <span>{isRtl ? 'نطاق تغطية المطابخ المركزية:' : 'Central Kitchens Coverage:'}</span>
         </div>
@@ -161,7 +161,7 @@ export const VisitorContactView: React.FC<VisitorContactViewProps> = ({
           {THREE_CENTRAL_KITCHENS.map((k) => (
             <div
               key={k.id}
-              className="p-3 rounded-2xl bg-[#F9F9FB] dark:bg-[#140D22] border border-[#E6E0F5] dark:border-[#FF4D8D]/30 flex items-center gap-2.5"
+              className="p-3 rounded-2xl bg-[#F9F9FB] dark:bg-[#140D22] border border-[#FDF4F9] dark:border-[#E5B869]/30 flex items-center gap-2.5"
             >
               {k.id === 'bait_al_eila' ? (
                 <BaitAlEilaBrandLogo className="w-10 h-10 shrink-0" />
@@ -179,7 +179,7 @@ export const VisitorContactView: React.FC<VisitorContactViewProps> = ({
                   {isRtl ? k.nameAr : k.nameEn}
                 </div>
                 <div className="text-[10px] font-bold text-slate-500 dark:text-slate-300 flex items-center gap-1 truncate">
-                  <MapPin className="w-3 h-3 text-[#FF4D8D] shrink-0" />
+                  <MapPin className="w-3 h-3 text-[#D41872] shrink-0" />
                   <span className="truncate">{isRtl ? k.coverageAr : k.coverageEn}</span>
                 </div>
               </div>

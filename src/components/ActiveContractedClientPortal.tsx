@@ -427,8 +427,8 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
 
   if (loading) {
     return (
-      <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] p-8 text-center space-y-2 shadow-sm">
-        <RefreshCw className="w-6 h-6 text-[#FF4D8D] dark:text-[#FF4D8D] mx-auto animate-spin" />
+      <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] p-8 text-center space-y-2 shadow-sm">
+        <RefreshCw className="w-6 h-6 text-[#D41872] dark:text-[#F3D29B] mx-auto animate-spin" />
         <p className="text-xs font-black text-[#1F1F24] dark:text-white">
           {isRtl ? 'جاري تحميل بوابة العميل المتعاقد النشط...' : 'Loading Active Client Portal...'}
         </p>
@@ -440,13 +440,13 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
     const isAuthGate = gateError?.code === 'AUTH_REQUIRED';
     const isPending = gateError?.approvalStatus === 'pending_review';
     return (
-      <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] p-5 space-y-4 shadow-md">
+      <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] p-5 space-y-4 shadow-md">
         <div className="flex items-start gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[linear-gradient(135deg,#1F1F24,#FF4D8D)] text-[#FF4D8D] flex items-center justify-center shrink-0 border border-[#ECECF2]">
+          <div className="w-11 h-11 rounded-2xl bg-[linear-gradient(135deg,#1F1F24,#D41872)] text-[#D41872] flex items-center justify-center shrink-0 border border-[#ECECF2]">
             {isAuthGate ? <Lock className="w-5 h-5" /> : <ShieldAlert className="w-5 h-5" />}
           </div>
           <div className="space-y-1">
-            <h3 className="text-sm font-black text-[#1F1F24] dark:text-[#FF4D8D]">
+            <h3 className="text-sm font-black text-[#1F1F24] dark:text-[#F3D29B]">
               {isRtl
                 ? 'بوابة العميل المتعاقد النشط'
                 : 'Active Contracted Client Portal'}
@@ -464,9 +464,9 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
           <button
             type="button"
             onClick={onOpenAuthGate}
-            className="min-h-[46px] px-4 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer border border-[#ECECF2]"
+            className="min-h-[46px] px-4 rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer border border-[#ECECF2]"
           >
-            <KeyRound className="w-4 h-4 text-[#FF4D8D]" />
+            <KeyRound className="w-4 h-4 text-[#D41872]" />
             <span>
               {isRtl ? 'تسجيل الدخول / رمز التفعيل' : 'Sign In / Activation Code'}
             </span>
@@ -476,7 +476,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
             <button
               type="button"
               onClick={onOpenPendingReview}
-              className="min-h-[46px] px-4 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
+              className="min-h-[46px] px-4 rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
             >
               <ClipboardCheck className="w-4 h-4" />
               <span>{isRtl ? 'متابعة تعاقد قيد المراجعة' : 'Track Pending Contract'}</span>
@@ -485,9 +485,9 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
             <button
               type="button"
               onClick={onOpenJoinClient}
-              className="min-h-[46px] px-4 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-[#1F1F24] dark:text-[#FF4D8D] text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
+              className="min-h-[46px] px-4 rounded-xl bg-[#FFFFFF] dark:bg-[#33092A] border border-[#ECECF2] text-[#1F1F24] dark:text-[#F3D29B] text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
             >
-              <UserPlus className="w-4 h-4 text-[#FF4D8D]" />
+              <UserPlus className="w-4 h-4 text-[#D41872]" />
               <span>{isRtl ? 'انضم كعميل الآن' : 'Join as Client'}</span>
             </button>
           )}
@@ -506,14 +506,14 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
   return (
     <div className="space-y-4 pb-6">
       {/* Active Contracted Client Banner */}
-      <section className="rounded-3xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white p-4 border border-[#ECECF2] shadow-lg space-y-3">
+      <section className="rounded-3xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white p-4 border border-[#ECECF2] shadow-lg space-y-3">
         <div className="flex items-start justify-between gap-2.5">
           <div className="flex items-start gap-2.5 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-11 h-11 rounded-2xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white flex items-center justify-center shrink-0 shadow-sm">
               <Building2 className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[10.5px] font-black text-[#FF4D8D]">
+              <div className="flex items-center gap-1.5 text-[10.5px] font-black text-[#D41872]">
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                 <span>{isRtl ? 'عميل متعاقد نشط' : 'ACTIVE CONTRACTED CLIENT'}</span>
               </div>
@@ -530,7 +530,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
             aria-label={isRtl ? 'تحديث البيانات' : 'Refresh'}
             className="min-h-[44px] min-w-[44px] rounded-xl bg-white/12 hover:bg-white/20 border border-[#ECECF2] flex items-center justify-center cursor-pointer shrink-0"
           >
-            <RefreshCw className="w-4 h-4 text-[#FF4D8D]" />
+            <RefreshCw className="w-4 h-4 text-[#D41872]" />
           </button>
         </div>
 
@@ -539,7 +539,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
           portalData.availableClientTenants &&
           portalData.availableClientTenants.length > 1 && (
             <div className="pt-1">
-              <label className="block text-[10.5px] font-bold text-[#FF4D8D] mb-1">
+              <label className="block text-[10.5px] font-bold text-[#D41872] mb-1">
                 {isRtl ? 'معاينة وإدارة منشأة متعاقدة:' : 'Switch Active Client Entity:'}
               </label>
               <select
@@ -562,7 +562,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
         {/* Live Real KPI Row */}
         <div className="grid grid-cols-3 gap-2 pt-1">
           <div className="rounded-2xl bg-white/10 border border-white/15 p-2.5 text-center">
-            <div className="text-base font-black text-[#FF4D8D] tabular-nums">
+            <div className="text-base font-black text-[#D41872] tabular-nums">
               {summary.active}/{summary.total}
             </div>
             <div className="text-[10px] font-bold text-white/85">
@@ -589,7 +589,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
       </section>
 
       {/* 4 Real Portal Navigation Tabs */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] shadow-xs">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] shadow-xs">
         {[
           { id: 'offers' as const, labelAr: 'العروض الجديدة', labelEn: 'New Offers', icon: Gift },
           {
@@ -615,13 +615,13 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
               onClick={() => setActiveTab(tab.id)}
               className={`min-h-[44px] px-2 py-2 rounded-xl text-[11px] font-black flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                 isActive
-                  ? 'bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white shadow-sm border border-[#ECECF2]'
-                  : 'text-[#1F1F24] dark:text-[#F9F9FB]/85 hover:bg-[#FF4D8D]/10'
+                  ? 'bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white shadow-sm border border-[#ECECF2]'
+                  : 'text-[#1F1F24] dark:text-[#F9F9FB]/85 hover:bg-[#D41872]/10'
               }`}
             >
               <Icon
                 className={`w-3.5 h-3.5 shrink-0 ${
-                  isActive ? 'text-[#FF4D8D]' : 'text-[#FF4D8D] dark:text-[#FF4D8D]'
+                  isActive ? 'text-[#D41872]' : 'text-[#D41872] dark:text-[#F3D29B]'
                 }`}
               />
               <span className="truncate">{isRtl ? tab.labelAr : tab.labelEn}</span>
@@ -633,17 +633,17 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
       {/* TAB 1: NEW OFFERS & CORPORATE BENEFITS */}
       {activeTab === 'offers' && (
         <div className="space-y-4">
-          <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] p-4 space-y-3">
+          <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#FF4D8D] shrink-0" />
+                <Sparkles className="w-4 h-4 text-[#D41872] shrink-0" />
                 <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
                   {isRtl
                     ? 'العروض الغذائية والتموينية المتاحة للشركات المتعاقدة'
                     : 'Corporate Food & Seasonal Offers'}
                 </h3>
               </div>
-              <span className="text-[11px] font-black text-[#FF4D8D] dark:text-[#FF4D8D] tabular-nums">
+              <span className="text-[11px] font-black text-[#D41872] dark:text-[#F3D29B] tabular-nums">
                 {FOOD_BENEFIT_OFFERS.length} {isRtl ? 'عروض' : 'Offers'}
               </span>
             </div>
@@ -657,7 +657,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                 return (
                   <div
                     key={offer.id}
-                    className="rounded-2xl border border-[#ECECF2] bg-[#FFFFFF] dark:bg-[#1F1F24] overflow-hidden"
+                    className="rounded-2xl border border-[#ECECF2] bg-[#FFFFFF] dark:bg-[#33092A] overflow-hidden"
                   >
                     <div className="flex gap-3 p-3">
                       <img
@@ -678,7 +678,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                           {isRtl ? offer.subtitleAr : offer.subtitleEn}
                         </p>
                         {discounted !== null && (
-                          <div className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D] tabular-nums">
+                          <div className="text-xs font-black text-[#D41872] dark:text-[#F3D29B] tabular-nums">
                             {discounted.toLocaleString('en-US')} ج.م{' '}
                             <span className="text-[10px] font-medium text-[#64748B] line-through ms-1">
                               {offer.basePriceEgp?.toLocaleString('en-US')}
@@ -697,9 +697,9 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                             setOfferScopeInput('');
                             setOfferNotesInput('');
                           }}
-                          className="w-full min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black cursor-pointer flex items-center justify-center gap-1.5"
+                          className="w-full min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white text-xs font-black cursor-pointer flex items-center justify-center gap-1.5"
                         >
-                          <Gift className="w-3.5 h-3.5 text-[#FF4D8D]" />
+                          <Gift className="w-3.5 h-3.5 text-[#D41872]" />
                           <span>
                             {isRtl ? 'طلب تفعيل وحجز العرض للمنشأة' : 'Request Offer for Company'}
                           </span>
@@ -715,14 +715,14 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                                 ? 'الكمية أو عدد الموظفين المستفيدين (مثال: 120 كرتونة)'
                                 : 'Quantity or staff count'
                             }
-                            className="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
+                            className="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#33092A] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
                           />
                           <input
                             type="text"
                             value={offerNotesInput}
                             onChange={(e) => setOfferNotesInput(e.target.value)}
                             placeholder={isRtl ? 'ملاحظات التوصيل أو الفروع (اختياري)' : 'Notes'}
-                            className="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
+                            className="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#33092A] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
                           />
                           <div className="flex gap-2">
                             <button
@@ -735,7 +735,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                                   'food_offer'
                                 )
                               }
-                              className="flex-1 min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black cursor-pointer disabled:opacity-60"
+                              className="flex-1 min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white text-xs font-black cursor-pointer disabled:opacity-60"
                             >
                               {submittingOffer ? 'جاري الإرسال...' : 'تأكيد طلب العرض'}
                             </button>
@@ -757,7 +757,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
           </div>
 
           {/* Family & Corporate Entertainment Offers */}
-          <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] p-4 space-y-3">
+          <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] p-4 space-y-3">
             <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
               {isRtl
                 ? 'باقات الترفيه والرحلات والمنتجعات للمتعاقدين'
@@ -767,7 +767,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
               {FAMILY_ENTERTAINMENT_CATEGORIES.slice(0, 6).map((ent) => (
                 <div
                   key={ent.id}
-                  className="rounded-2xl border border-[#ECECF2] bg-[#FFFFFF] dark:bg-[#1F1F24] overflow-hidden flex flex-col justify-between"
+                  className="rounded-2xl border border-[#ECECF2] bg-[#FFFFFF] dark:bg-[#33092A] overflow-hidden flex flex-col justify-between"
                 >
                   <div>
                     <img
@@ -779,7 +779,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                       <div className="text-xs font-black text-[#1F1F24] dark:text-white">
                         {isRtl ? ent.titleAr : ent.titleEn}
                       </div>
-                      <div className="text-[10.5px] font-bold text-[#FF4D8D] dark:text-[#FF4D8D]">
+                      <div className="text-[10.5px] font-bold text-[#D41872] dark:text-[#F3D29B]">
                         {isRtl ? ent.discountBadgeAr : ent.discountBadgeEn}
                       </div>
                     </div>
@@ -795,7 +795,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                           'entertainment'
                         )
                       }
-                      className="w-full min-h-[40px] rounded-xl bg-[#FF4D8D]/10 hover:bg-[#FF4D8D] text-[#FF4D8D] hover:text-white dark:text-[#FF4D8D] text-[11px] font-black transition-colors cursor-pointer"
+                      className="w-full min-h-[40px] rounded-xl bg-[#D41872]/10 hover:bg-[#D41872] text-[#D41872] hover:text-white dark:text-[#F3D29B] text-[11px] font-black transition-colors cursor-pointer"
                     >
                       {isRtl ? 'حجز للمجموعة' : 'Book Group'}
                     </button>
@@ -806,7 +806,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
           </div>
 
           {/* Custom Package Offer Request */}
-          <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] p-4 space-y-3">
+          <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] p-4 space-y-3">
             <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
               {isRtl ? 'طلب عرض تعاقدي مخصص أو توسعة التوريد' : 'Request Custom Offer Expansion'}
             </h3>
@@ -816,7 +816,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                 value={customOfferTitle}
                 onChange={(e) => setCustomOfferTitle(e.target.value)}
                 placeholder={isRtl ? 'اسم العرض أو التوسعة المطلوبة' : 'Custom package title'}
-                className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#33092A] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
               />
               <input
                 type="text"
@@ -825,7 +825,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                 placeholder={
                   isRtl ? 'النطاق (مثال: إضافة وجبات ليلية لـ 80 موظف)' : 'Scope & quantity'
                 }
-                className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#33092A] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
               />
               <button
                 type="button"
@@ -837,7 +837,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                     'custom_package'
                   )
                 }
-                className="w-full min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#1F1F24)] text-white text-xs font-black cursor-pointer disabled:opacity-50"
+                className="w-full min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#D41872,#1F1F24)] text-white text-xs font-black cursor-pointer disabled:opacity-50"
               >
                 {isRtl ? 'إرسال طلب العرض المخصص' : 'Submit Custom Offer Request'}
               </button>
@@ -846,14 +846,14 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
 
           {/* Submitted Offer Claims */}
           {offerClaims.length > 0 && (
-            <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] p-4 space-y-2.5">
-              <h3 className="text-xs font-black text-[#FF4D8D] dark:text-[#FF4D8D]">
+            <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] p-4 space-y-2.5">
+              <h3 className="text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
                 {isRtl ? 'سجل طلبات العروض المقدمة' : 'Your Submitted Offer Requests'}
               </h3>
               {offerClaims.map((cl) => (
                 <div
                   key={cl.claimId}
-                  className="p-3 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] space-y-1 text-xs"
+                  className="p-3 rounded-2xl bg-[#FFFFFF] dark:bg-[#33092A] border border-[#ECECF2] space-y-1 text-xs"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-black text-[#1F1F24] dark:text-white">
@@ -896,10 +896,10 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
           {/* Place Direct Contracted Kitchen Order */}
           <form
             onSubmit={handlePlaceKitchenOrder}
-            className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] p-4 space-y-3"
+            className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] p-4 space-y-3"
           >
             <div className="flex items-center gap-2">
-              <UtensilsCrossed className="w-4 h-4 text-[#FF4D8D]" />
+              <UtensilsCrossed className="w-4 h-4 text-[#D41872]" />
               <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
                 {isRtl
                   ? 'إرسال طلب إعاشة مباشر للمطبخ المتعاقد'
@@ -908,7 +908,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
             </div>
 
             {contractedKitchens.length === 0 ? (
-              <div className="p-3 rounded-2xl bg-[#F9F9FB] dark:bg-amber-950/30 border border-[#ECECF2] text-xs font-bold text-amber-900 dark:text-[#FFB3CE]">
+              <div className="p-3 rounded-2xl bg-[#F9F9FB] dark:bg-amber-950/30 border border-[#ECECF2] text-xs font-bold text-amber-900 dark:text-[#E5B869]">
                 {isRtl
                   ? 'لم يتم ربط مطبخ مركزي بعقد المنشأة بعد.'
                   : 'No contracted central kitchen linked yet.'}
@@ -918,7 +918,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                 <select
                   value={orderKitchenId}
                   onChange={(e) => setOrderKitchenId(e.target.value)}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#33092A] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
                 >
                   {contractedKitchens.map((k) => (
                     <option key={k.tenantId} value={k.tenantId}>
@@ -936,7 +936,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                       ? 'تفاصيل الوجبات (مثال: 150 وجبة غداء + 150 إفطار)'
                       : 'Meals summary'
                   }
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#33092A] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
                 />
                 <div className="grid grid-cols-2 gap-2">
                   <input
@@ -945,7 +945,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                     value={orderMealsCount}
                     onChange={(e) => setOrderMealsCount(e.target.value)}
                     placeholder={isRtl ? 'عدد الوجبات' : 'Meals count'}
-                    className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white tabular-nums"
+                    className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#33092A] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white tabular-nums"
                   />
                   <input
                     type="number"
@@ -954,13 +954,13 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                     value={orderTotalEgp}
                     onChange={(e) => setOrderTotalEgp(e.target.value)}
                     placeholder={isRtl ? 'الإجمالي (ج.م)' : 'Total (EGP)'}
-                    className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white tabular-nums"
+                    className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#33092A] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white tabular-nums"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={submittingOrder}
-                  className="w-full min-h-[46px] rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                  className="w-full min-h-[46px] rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
                   <Send className="w-4 h-4" />
                   <span>
@@ -978,15 +978,15 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
           </form>
 
           {/* Invite & Manage Staff / Sub-Clients */}
-          <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] p-4 space-y-3.5">
+          <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] p-4 space-y-3.5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <UserPlus className="w-4 h-4 text-[#FF4D8D]" />
+                <UserPlus className="w-4 h-4 text-[#D41872]" />
                 <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
                   {isRtl ? 'إدارة موظفي وعملاء المنشأة' : 'Manage Staff & Sub-Clients'}
                 </h3>
               </div>
-              <span className="text-[11px] font-black text-[#FF4D8D] dark:text-[#FF4D8D] tabular-nums">
+              <span className="text-[11px] font-black text-[#D41872] dark:text-[#F3D29B] tabular-nums">
                 {members.length}
               </span>
             </div>
@@ -999,7 +999,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                   value={inviteName}
                   onChange={(e) => setInviteName(e.target.value)}
                   placeholder={isRtl ? 'اسم الموظف / العميل الفرعي' : 'Employee full name'}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#33092A] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
                 />
                 <input
                   type="email"
@@ -1008,7 +1008,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
                   placeholder="employee@company.com"
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#33092A] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
                 />
               </div>
               <div className="flex gap-2">
@@ -1017,7 +1017,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                   onChange={(e) =>
                     setInviteRole(e.target.value as 'client_manager' | 'client_employee')
                   }
-                  className="flex-1 min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
+                  className="flex-1 min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] dark:bg-[#33092A] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
                 >
                   <option value="client_employee">
                     {isRtl ? 'موظف / مستفيد' : 'Employee'}
@@ -1029,9 +1029,9 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                 <button
                   type="submit"
                   disabled={invitingMember}
-                  className="min-h-[44px] px-4 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#1F1F24)] text-white text-xs font-black flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                  className="min-h-[44px] px-4 rounded-xl bg-[linear-gradient(135deg,#D41872,#1F1F24)] text-white text-xs font-black flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                 >
-                  <Plus className="w-4 h-4 text-[#FF4D8D]" />
+                  <Plus className="w-4 h-4 text-[#D41872]" />
                   <span>{isRtl ? 'إصدار دعوة' : 'Invite'}</span>
                 </button>
               </div>
@@ -1065,7 +1065,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
 
             {/* Existing Tenant Accounts List */}
             {members.length === 0 ? (
-              <div className="p-3 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-dashed border-[#ECECF2] text-center text-xs font-bold text-[#64748B]">
+              <div className="p-3 rounded-2xl bg-[#FFFFFF] dark:bg-[#33092A] border border-dashed border-[#ECECF2] text-center text-xs font-bold text-[#64748B]">
                 {isRtl
                   ? 'لا يوجد حسابات مسجلة حتى الآن — استخدم نموذج الدعوة أعلاه لإضافة فريقك.'
                   : 'No registered staff accounts yet.'}
@@ -1075,7 +1075,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                 {members.map((m) => (
                   <div
                     key={m.uid}
-                    className="p-3 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] space-y-2"
+                    className="p-3 rounded-2xl bg-[#FFFFFF] dark:bg-[#33092A] border border-[#ECECF2] space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="min-w-0">
@@ -1115,7 +1115,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                                   : 'client_manager',
                             })
                           }
-                          className="min-h-[38px] px-2.5 rounded-lg border border-[#ECECF2] text-[11px] font-bold text-[#FF4D8D] dark:text-[#FF4D8D] cursor-pointer"
+                          className="min-h-[38px] px-2.5 rounded-lg border border-[#ECECF2] text-[11px] font-bold text-[#D41872] dark:text-[#F3D29B] cursor-pointer"
                         >
                           {m.canonicalRole === 'client_manager' ? 'تحويل لموظف' : 'ترقية لمدير'}
                         </button>
@@ -1146,12 +1146,12 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
 
       {/* TAB 3: WHAT'S NEW / UPDATES FEED */}
       {activeTab === 'updates' && (
-        <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] p-4 space-y-3">
+        <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
               {isRtl ? 'كل جديد وتحديثات التعاقد والطلبات' : 'Live Updates & New Bulletins'}
             </h3>
-            <span className="text-[11px] font-black text-[#FF4D8D] dark:text-[#FF4D8D] tabular-nums">
+            <span className="text-[11px] font-black text-[#D41872] dark:text-[#F3D29B] tabular-nums">
               {filteredUpdates.length}
             </span>
           </div>
@@ -1168,8 +1168,8 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                 onClick={() => setUpdatesFilter(f.id)}
                 className={`min-h-[40px] px-3 rounded-xl text-[11px] font-black cursor-pointer ${
                   updatesFilter === f.id
-                    ? 'bg-[#FF4D8D] text-white'
-                    : 'bg-[#FFFFFF] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-white border border-[#ECECF2]'
+                    ? 'bg-[#D41872] text-white'
+                    : 'bg-[#FFFFFF] dark:bg-[#33092A] text-[#1F1F24] dark:text-white border border-[#ECECF2]'
                 }`}
               >
                 {isRtl ? f.ar : f.en}
@@ -1186,10 +1186,10 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
               {filteredUpdates.map((upd) => (
                 <div
                   key={upd.updateId}
-                  className="p-3.5 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] space-y-1"
+                  className="p-3.5 rounded-2xl bg-[#FFFFFF] dark:bg-[#33092A] border border-[#ECECF2] space-y-1"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <h4 className="text-xs font-black text-[#1F1F24] dark:text-[#FF4D8D]">
+                    <h4 className="text-xs font-black text-[#1F1F24] dark:text-[#F3D29B]">
                       {isRtl ? upd.titleAr : upd.titleEn}
                     </h4>
                     <span className="text-[10px] font-mono text-[#64748B] shrink-0 tabular-nums" dir="ltr">
@@ -1208,7 +1208,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
 
       {/* TAB 4: NAMES & BASIT CARD ACTIVATION ROSTER (ACTIVE vs INACTIVE) */}
       {activeTab === 'cards_roster' && (
-        <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#1F1F24] border border-[#ECECF2] p-4 space-y-3.5">
+        <div className="rounded-3xl bg-[rgba(255,255,255,0.95)] dark:bg-[#33092A] border border-[#ECECF2] p-4 space-y-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
@@ -1224,7 +1224,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
               <button
                 type="button"
                 onClick={onOpenOwnerFinance}
-                className="min-h-[40px] px-3 rounded-xl bg-[linear-gradient(135deg,#FF4D8D,#E63975)] text-white text-[11px] font-black cursor-pointer"
+                className="min-h-[40px] px-3 rounded-xl bg-[linear-gradient(135deg,#D41872,#8F0E54,#4F0C36)] text-white text-[11px] font-black cursor-pointer"
               >
                 {isRtl ? 'إصدار رمز تفعيل' : 'Issue Code'}
               </button>
@@ -1234,7 +1234,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
           {/* Search & Status Filter */}
           <div className="space-y-2">
             <div className="relative">
-              <Search className="w-4 h-4 text-[#FF4D8D] absolute top-1/2 -translate-y-1/2 start-3" />
+              <Search className="w-4 h-4 text-[#D41872] absolute top-1/2 -translate-y-1/2 start-3" />
               <input
                 type="text"
                 value={rosterSearch}
@@ -1244,7 +1244,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                     ? 'بحث بالاسم، الكود الوظيفي، الهاتف، أو رقم الكارت...'
                     : 'Search by name, code, phone, or card serial...'
                 }
-                className="w-full min-h-[44px] ps-9 pe-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
+                className="w-full min-h-[44px] ps-9 pe-3 rounded-xl bg-[#FFFFFF] dark:bg-[#33092A] border border-[#ECECF2] text-xs font-bold text-[#1F1F24] dark:text-white"
               />
             </div>
 
@@ -1268,8 +1268,8 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                   onClick={() => setRosterFilter(flt.id)}
                   className={`min-h-[40px] px-2 rounded-xl text-[11px] font-black tabular-nums cursor-pointer ${
                     rosterFilter === flt.id
-                      ? 'bg-[#FF4D8D] text-white'
-                      : 'bg-[#FFFFFF] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-white border border-[#ECECF2]'
+                      ? 'bg-[#D41872] text-white'
+                      : 'bg-[#FFFFFF] dark:bg-[#33092A] text-[#1F1F24] dark:text-white border border-[#ECECF2]'
                   }`}
                 >
                   {isRtl ? flt.ar : flt.en}
@@ -1279,7 +1279,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
           </div>
 
           {filteredRoster.length === 0 ? (
-            <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#1F1F24] border border-dashed border-[#ECECF2] text-center text-xs font-bold text-[#64748B]">
+            <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#33092A] border border-dashed border-[#ECECF2] text-center text-xs font-bold text-[#64748B]">
               {isRtl
                 ? 'لا توجد أسماء مطابقة لخيارات البحث الحالية.'
                 : 'No matching roster entries found.'}
@@ -1294,7 +1294,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                     className={`p-3 rounded-2xl border space-y-1.5 ${
                       isActive
                         ? 'bg-emerald-50/70 dark:bg-emerald-950/25 border-emerald-300 dark:border-emerald-700'
-                        : 'bg-[#FFFFFF] dark:bg-[#1F1F24] border-[#ECECF2]'
+                        : 'bg-[#FFFFFF] dark:bg-[#33092A] border-[#ECECF2]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -1334,7 +1334,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                           {entry.cardNumber}
                         </span>
                       ) : (
-                        <span className="font-bold text-amber-700 dark:text-[#FF4D8D]">
+                        <span className="font-bold text-amber-700 dark:text-[#F3D29B]">
                           {isRtl ? 'بانتظار التفعيل من المالك' : 'Awaiting Owner Activation'}
                         </span>
                       )}

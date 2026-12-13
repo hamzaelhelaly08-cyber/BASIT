@@ -127,33 +127,33 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
         <button
           type="button"
           onClick={onOpenAlAinWorld}
-          className="min-h-[54px] px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] text-start flex items-center justify-between gap-3 cursor-pointer transition-all active:scale-[0.99]"
+          className="min-h-[54px] px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#33092A] border border-[#E5B869]/60 text-start flex items-center justify-between gap-3 cursor-pointer transition-all active:scale-[0.99]"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#F9F9FB] dark:bg-[#2A1B28] border border-[#ECECF2] text-[#E91E79] flex items-center justify-center shrink-0">
-              <UtensilsCrossed className="w-5 h-5 text-[#E91E79]" />
+            <div className="w-10 h-10 rounded-xl bg-[#FDF4F9] dark:bg-[#4F0C36] border border-[#E5B869]/50 text-[#D41872] dark:text-[#F3D29B] flex items-center justify-center shrink-0">
+              <UtensilsCrossed className="w-5 h-5 text-[#D41872] dark:text-[#F3D29B]" />
             </div>
-            <div className="text-xs font-black text-[#1F1F24] dark:text-[#F9F9FB] truncate">
+            <div className="text-xs font-black text-[#2D0720] dark:text-[#FDF6F8] truncate">
               {isRtl ? 'عالم الزوار ومطاعم العين' : 'Al Ain Visitor World'}
             </div>
           </div>
-          <ArrowLeft className="w-4 h-4 text-[#E91E79] shrink-0" />
+          <ArrowLeft className="w-4 h-4 text-[#D41872] dark:text-[#E5B869] shrink-0" />
         </button>
 
         <button
           type="button"
           onClick={() => onNavigate('owner_finance')}
-          className="min-h-[54px] px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#1F1F24] border border-[#ECECF2] text-start flex items-center justify-between gap-3 cursor-pointer transition-all active:scale-[0.99]"
+          className="min-h-[54px] px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#33092A] border border-[#E5B869]/60 text-start flex items-center justify-between gap-3 cursor-pointer transition-all active:scale-[0.99]"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#1F1F24] text-[#FF4D8D] flex items-center justify-center shrink-0">
-              <Landmark className="w-5 h-5 text-[#FF4D8D]" />
+            <div className="w-10 h-10 rounded-xl bg-[#4F0C36] border border-[#E5B869]/70 text-[#F3D29B] flex items-center justify-center shrink-0">
+              <Landmark className="w-5 h-5 text-[#F3D29B]" />
             </div>
-            <div className="text-xs font-black text-[#1F1F24] dark:text-[#F9F9FB] truncate">
+            <div className="text-xs font-black text-[#2D0720] dark:text-[#FDF6F8] truncate">
               {isRtl ? 'بوابة المالك والتحكم' : 'Owner Control Portal'}
             </div>
           </div>
-          <ArrowLeft className="w-4 h-4 text-[#E91E79] shrink-0" />
+          <ArrowLeft className="w-4 h-4 text-[#D41872] dark:text-[#E5B869] shrink-0" />
         </button>
       </div>
     </div>

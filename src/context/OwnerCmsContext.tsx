@@ -35,8 +35,8 @@ interface OwnerCmsContextValue {
 }
 
 const DEFAULT_CONTEXT: OwnerCmsContextValue = {
-  primaryPurple: '#FF4D8D',
-  accentYellow: '#FF4D8D',
+  primaryPurple: '#D41872',
+  accentYellow: '#E5B869',
   heroBadgeAr: DEFAULT_HERO_BADGE_AR,
   heroTitleAr: DEFAULT_HERO_TITLE_AR,
   heroSubtitleAr: DEFAULT_HERO_SUBTITLE_AR,
@@ -60,20 +60,23 @@ function safeParseJson<T>(raw: string | undefined, fallback: T): T {
 function isTrueRoyalPurpleHex(hex: string | undefined): hex is string {
   if (!hex || !/^#[0-9A-Fa-f]{6}$/.test(hex.trim())) return false;
   const clean = hex.trim().toUpperCase();
-  if (clean === '#4F46E5' || clean === '#3730A3' || clean === '#312E81') return false;
-  const r = parseInt(clean.slice(1, 3), 16);
-  const g = parseInt(clean.slice(3, 5), 16);
-  const b = parseInt(clean.slice(5, 7), 16);
-  return b >= 140 && b > g + 40 && r >= 65 && r <= 170;
+  if (
+    clean === '#D41872' ||
+    clean === '#EB2885' ||
+    clean === '#8F0E54' ||
+    clean === '#4F0C36' ||
+    clean === '#7B2B82' ||
+    clean === '#C45FCE'
+  ) {
+    return true;
+  }
+  return false;
 }
 
 function isGoldYellowHex(hex: string | undefined): hex is string {
   if (!hex || !/^#[0-9A-Fa-f]{6}$/.test(hex.trim())) return false;
   const clean = hex.trim().toUpperCase();
-  const r = parseInt(clean.slice(1, 3), 16);
-  const g = parseInt(clean.slice(3, 5), 16);
-  const b = parseInt(clean.slice(5, 7), 16);
-  return r >= 220 && g >= 180 && b <= 110;
+  return clean === '#E5B869' || clean === '#F3D29B' || clean === '#C98E42';
 }
 
 export const OwnerCmsProvider: React.FC<{
@@ -82,11 +85,11 @@ export const OwnerCmsProvider: React.FC<{
 }> = ({ settings, children }) => {
   const primaryPurple = isTrueRoyalPurpleHex(settings?.cmsPrimaryPurple)
     ? settings!.cmsPrimaryPurple!.trim().toUpperCase()
-    : '#FF4D8D';
+    : '#D41872';
 
   const accentYellow = isGoldYellowHex(settings?.cmsAccentYellow)
     ? settings!.cmsAccentYellow!.trim().toUpperCase()
-    : '#FF4D8D';
+    : '#E5B869';
 
   const heroBadgeAr =
     settings?.cmsHeroBadgeAr && settings.cmsHeroBadgeAr.trim().length >= 2

@@ -97,13 +97,13 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               aria-current={isActive ? 'page' : undefined}
               className={`relative min-h-[44px] min-w-[44px] flex flex-col items-center justify-center gap-0.5 px-0.5 transition-all cursor-pointer ${
                 isActive
-                  ? 'text-[#E91E79]'
-                  : 'text-[#4B4B54] dark:text-[#E2D9F3] hover:text-[#E91E79]'
+                  ? 'text-[#D41872] dark:text-[#F3D29B]'
+                  : 'text-[#4B4B54] dark:text-[#F3D29B] hover:text-[#D41872] dark:hover:text-[#E5B869]'
               }`}
             >
               {isActive ? (
                 <div className="-mt-1.5 px-2.5 py-1.5 rounded-2xl basit-royal-active-tab text-white flex flex-col items-center justify-center gap-0.5 min-w-[56px]">
-                  <IconComponent className="w-[18px] h-[18px] text-white shrink-0" strokeWidth={2.3} />
+                  <IconComponent className="w-[18px] h-[18px] text-[#F3D29B] shrink-0" strokeWidth={2.3} />
                   <span className="text-[9.5px] font-black leading-tight text-white text-center">
                     {isRtl ? tab.labelAr : tab.labelEn}
                   </span>
@@ -111,7 +111,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               ) : (
                 <>
                   <IconComponent
-                    className="w-[19px] h-[19px] shrink-0 text-[#4B4B54] dark:text-[#E2D9F3]"
+                    className="w-[19px] h-[19px] shrink-0 text-[#4F0C36] dark:text-[#F3D29B]"
                     strokeWidth={1.9}
                   />
                   <span className="text-[9.5px] font-bold leading-tight text-center">

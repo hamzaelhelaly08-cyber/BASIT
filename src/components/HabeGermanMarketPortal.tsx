@@ -1166,7 +1166,7 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
     const unclaimedExecs = executivesStatus.filter((ex) => !ex.hasPassword);
     return (
       <div dir={dir} className="w-full max-w-xl mx-auto px-2 py-4 sm:py-8 font-sans">
-        <div className="rounded-[28px] overflow-hidden border-2 border-[#0f172a] shadow-2xl bg-gradient-to-br from-[#FFB3CE] via-[#FF4D8D] to-[#F59E0B] text-slate-950">
+        <div className="rounded-[28px] overflow-hidden border-2 border-[#0f172a] shadow-2xl bg-gradient-to-br from-[#E5B869] via-[#D41872] to-[#F59E0B] text-slate-950">
           {/* Top Golden Header Bar */}
           <div className="px-4 py-3 bg-white/90 backdrop-blur-md border-b border-[#ECECF2] flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -1209,7 +1209,7 @@ export const HabeGermanMarketPortal: React.FC<HabeGermanMarketPortalProps> = ({
 
           <div className="p-5 sm:p-7 space-y-5">
             <div className="text-center space-y-2">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950 text-[#FF4D8D] text-[11px] font-black">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950 text-[#F3D29B] text-[11px] font-black">
                 <Lock className="w-3.5 h-3.5" />
                 <span>H-A-B-E Portal · بوابة موظفي وإدارة ها-بي</span>
               </div>

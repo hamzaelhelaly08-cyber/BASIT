@@ -93,20 +93,20 @@ export const KaffarahView: React.FC<KaffarahViewProps> = ({
           onClick={onBackHome}
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full basit-glass-pill text-xs font-extrabold text-[#1F1F24] dark:text-white cursor-pointer"
         >
-          <BackIcon className="w-4 h-4 text-[#FF4D8D] dark:text-[#A34FE8]" />
+          <BackIcon className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B]" />
           <span>{isRtl ? 'العودة للرئيسية' : 'Back Home'}</span>
         </button>
 
-        <span className="px-4 py-2 rounded-full basit-glass-pill text-[#FF4D8D] dark:text-[#A34FE8] text-xs font-black">
+        <span className="px-4 py-2 rounded-full basit-glass-pill text-[#D41872] dark:text-[#F3D29B] text-xs font-black">
           {isRtl ? 'قسم مستقل ومنضبط شرعياً — كفارات اليمين' : 'Standalone Governed Module — Kaffarah'}
         </span>
       </div>
 
       {/* Header */}
-      <section className="rounded-[28px] bg-gradient-to-br from-[#1F1F24]/95 via-[#1E293B]/95 to-[#FF4D8D]/95 backdrop-blur-xl text-white p-6 sm:p-8 shadow-2xl border border-white/25 flex flex-col sm:flex-row sm:items-center gap-5">
+      <section className="rounded-[28px] bg-gradient-to-br from-[#1F1F24]/95 via-[#1E293B]/95 to-[#8F0E54]/95 backdrop-blur-xl text-white p-6 sm:p-8 shadow-2xl border border-white/25 flex flex-col sm:flex-row sm:items-center gap-5">
         <Service3DIcon iconKey="scale" size="lg" />
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-black text-[#A34FE8]">
+          <div className="inline-flex items-center gap-2 text-xs font-black text-[#7B2B82]">
             <Scale className="w-4 h-4" />
             <span>{isRtl ? 'نظام كفارات اليمين الموثق — BASIT | باسط' : 'BASIT Verified Kaffarah Execution'}</span>
           </div>
@@ -123,8 +123,8 @@ export const KaffarahView: React.FC<KaffarahViewProps> = ({
 
       {/* Sharia Gate Status */}
       {!isRuleActive || !kaffarahRule ? (
-        <div className="p-8 rounded-[28px] basit-liquid-glass ring-2 ring-[#A34FE8]/80 space-y-3 text-center">
-          <AlertTriangle className="w-10 h-10 text-[#FF4D8D] dark:text-[#A34FE8] mx-auto" />
+        <div className="p-8 rounded-[28px] basit-liquid-glass ring-2 ring-[#7B2B82]/80 space-y-3 text-center">
+          <AlertTriangle className="w-10 h-10 text-[#D41872] dark:text-[#F3D29B] mx-auto" />
           <h2 className="text-lg font-black text-[#1F1F24] dark:text-white">
             {isRtl
               ? 'الخدمة متوقفة لحين اعتماد المرجعية الشرعية الرسمية من الإدارة المركزية'
@@ -140,12 +140,12 @@ export const KaffarahView: React.FC<KaffarahViewProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Official Rule Summary */}
           <div className="lg:col-span-5 p-6 rounded-[28px] basit-liquid-glass space-y-4 text-xs">
-            <div className="flex items-center gap-2 text-sm font-black text-[#FF4D8D] dark:text-[#A34FE8]">
+            <div className="flex items-center gap-2 text-sm font-black text-[#D41872] dark:text-[#F3D29B]">
               <ShieldCheck className="w-5 h-5" />
               <span>{isRtl ? 'المرجعية الشرعية والتسعير المعتمد' : 'Approved Sharia Authority & Pricing'}</span>
             </div>
 
-            <div className="space-y-2.5 p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30">
+            <div className="space-y-2.5 p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30">
               <div>
                 <span className="text-[#64748B] dark:text-[#94A3B8] block">
                   {isRtl ? 'الجهة / المرجعية الشرعية:' : 'Sharia Authority:'}
@@ -158,11 +158,11 @@ export const KaffarahView: React.FC<KaffarahViewProps> = ({
                 <span className="text-[#64748B] dark:text-[#94A3B8] block">
                   {isRtl ? 'رقم المرجع / الفتوى المعتمدة:' : 'Reference Code:'}
                 </span>
-                <span className="font-mono font-black text-[#FF4D8D] dark:text-[#A34FE8]">
+                <span className="font-mono font-black text-[#D41872] dark:text-[#F3D29B]">
                   {kaffarahRule.referenceCode}
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#E2E8F0] dark:border-[#FF4D8D]/25">
+              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#E2E8F0] dark:border-[#E5B869]/25">
                 <div>
                   <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8] block">
                     {isRtl ? 'عدد الوجبات / الكفارة' : 'Meals / Kaffarah'}
@@ -175,7 +175,7 @@ export const KaffarahView: React.FC<KaffarahViewProps> = ({
                   <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8] block">
                     {isRtl ? 'القيمة المعتمدة / الكفارة' : 'Approved Cost'}
                   </span>
-                  <span className="font-black text-base text-[#FF4D8D] dark:text-[#A34FE8] tabular-nums">
+                  <span className="font-black text-base text-[#D41872] dark:text-[#F3D29B] tabular-nums">
                     {kaffarahRule.unitCostEGP} {isRtl ? 'ج.م' : 'EGP'}
                   </span>
                 </div>
@@ -204,7 +204,7 @@ export const KaffarahView: React.FC<KaffarahViewProps> = ({
                   onClick={onRequireSignIn}
                   className="px-4 py-2 rounded-full basit-glass-btn-primary font-black flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Lock className="w-3.5 h-3.5 text-[#A34FE8]" />
+                  <Lock className="w-3.5 h-3.5 text-[#7B2B82]" />
                   <span>{isRtl ? 'دخول بحساب Google' : 'Sign in'}</span>
                 </button>
               )}
@@ -218,7 +218,7 @@ export const KaffarahView: React.FC<KaffarahViewProps> = ({
                   required
                   value={donorName}
                   onChange={(e) => setDonorName(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
+                  className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30"
                 />
               </div>
               <div>
@@ -229,7 +229,7 @@ export const KaffarahView: React.FC<KaffarahViewProps> = ({
                   minLength={6}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
+                  className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30"
                 />
               </div>
             </div>
@@ -244,10 +244,10 @@ export const KaffarahView: React.FC<KaffarahViewProps> = ({
                   required
                   value={kaffarahCount}
                   onChange={(e) => setKaffarahCount(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
+                  className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30"
                 />
               </div>
-              <div className="p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/25">
+              <div className="p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/25">
                 <span className="block text-[10px] text-[#64748B] dark:text-[#94A3B8]">
                   {isRtl ? 'إجمالي الوجبات' : 'Total Meals'}
                 </span>
@@ -255,11 +255,11 @@ export const KaffarahView: React.FC<KaffarahViewProps> = ({
                   {calculatedMeals} {isRtl ? 'وجبة' : 'meals'}
                 </span>
               </div>
-              <div className="p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#FF4D8D]/30">
+              <div className="p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#33092A] border border-[#D41872]/30">
                 <span className="block text-[10px] text-[#64748B] dark:text-[#94A3B8]">
                   {isRtl ? 'الإجمالي المعتمد' : 'Total Cost'}
                 </span>
-                <span className="font-black text-sm text-[#FF4D8D] dark:text-[#A34FE8] tabular-nums">
+                <span className="font-black text-sm text-[#D41872] dark:text-[#F3D29B] tabular-nums">
                   {calculatedTotalEGP.toLocaleString()} {isRtl ? 'ج.م' : 'EGP'}
                 </span>
               </div>
@@ -273,7 +273,7 @@ export const KaffarahView: React.FC<KaffarahViewProps> = ({
                 rows={2}
                 value={distributionNotes}
                 onChange={(e) => setDistributionNotes(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1F1F24] border border-[#E2E8F0] dark:border-[#FF4D8D]/30"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30"
               />
             </div>
 
@@ -326,7 +326,7 @@ export const KaffarahView: React.FC<KaffarahViewProps> = ({
                       href={ord.executionProofUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-[#1E293B] border border-[#FF4D8D]/30 text-[#FF4D8D] dark:text-[#A34FE8] font-black hover:underline"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-[#1E293B] border border-[#D41872]/30 text-[#D41872] dark:text-[#F3D29B] font-black hover:underline"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>{isRtl ? 'إثبات التنفيذ' : 'Execution Proof'}</span>
@@ -336,7 +336,7 @@ export const KaffarahView: React.FC<KaffarahViewProps> = ({
                     className={`px-3 py-1 rounded-full font-black flex items-center gap-1 ${
                       ord.executionStatus === 'executed_verified'
                         ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                        : 'bg-[#0EA5E9]/20 text-[#0369A1] dark:text-[#A34FE8]'
+                        : 'bg-[#0EA5E9]/20 text-[#0369A1] dark:text-[#F3D29B]'
                     }`}
                   >
                     {ord.executionStatus === 'executed_verified' ? (

@@ -117,7 +117,7 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
   return (
     <div className="space-y-4 pb-8">
       {/* BASIT ZERO Integrated Header Card — Translucent Frosted Poster Backdrop */}
-      <section className="relative overflow-hidden rounded-3xl border border-[#ECECF2] dark:border-[#3B243A] p-4 shadow-xs">
+      <section className="relative overflow-hidden rounded-3xl border border-[#ECECF2] dark:border-[#8F0E54] p-4 shadow-xs">
         <img
           src="/assets/aistudio/__________________________________751980c6.png"
           alt=""
@@ -137,20 +137,20 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
             <button
               type="button"
               onClick={onBackHome}
-              className="min-h-[40px] px-3 rounded-xl bg-white/80 dark:bg-[#2A1B28]/80 backdrop-blur-sm border border-white/70 dark:border-[#3B243A] text-[#1F1F24] dark:text-[#F9F9FB] text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[#E91E79]/50 transition-colors"
+              className="min-h-[40px] px-3 rounded-xl bg-white/80 dark:bg-[#4F0C36]/80 backdrop-blur-sm border border-white/70 dark:border-[#8F0E54] text-[#1F1F24] dark:text-[#F9F9FB] text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[#D41872]/50 transition-colors"
             >
-              <ArrowRight className="w-3.5 h-3.5 text-[#E91E79]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#D41872]" />
               <span>الرئيسية (باسط)</span>
             </button>
 
-            <div className="flex items-center gap-2 text-xs font-bold bg-white/80 dark:bg-[#2A1B28]/80 backdrop-blur-sm px-2.5 py-1 rounded-xl border border-white/70 dark:border-[#3B243A]">
+            <div className="flex items-center gap-2 text-xs font-bold bg-white/80 dark:bg-[#4F0C36]/80 backdrop-blur-sm px-2.5 py-1 rounded-xl border border-white/70 dark:border-[#8F0E54]">
               <span className="text-[#3E910B] dark:text-[#7CE83A] font-black">عمولة 0%</span>
-              <span aria-hidden="true" className="text-[#D4D4DF] dark:text-[#3B243A]">·</span>
+              <span aria-hidden="true" className="text-[#D4D4DF] dark:text-[#4F0C36]">·</span>
               <button
                 type="button"
                 onClick={() => void reloadDiscovery()}
                 aria-label="تحديث البيانات"
-                className="min-h-[32px] min-w-[32px] rounded-lg text-[#E91E79] flex items-center justify-center cursor-pointer hover:bg-white/70 transition-colors"
+                className="min-h-[32px] min-w-[32px] rounded-lg text-[#D41872] flex items-center justify-center cursor-pointer hover:bg-white/70 transition-colors"
               >
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
               </button>
@@ -158,8 +158,8 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
           </div>
 
           <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0 flex-1 space-y-1 rounded-2xl bg-white/55 dark:bg-[#1F1F24]/55 backdrop-blur-sm px-3 py-2 border border-white/50 dark:border-white/10">
-              <div className="font-latin text-[11px] font-black tracking-wider text-[#D11468] dark:text-[#FF4D8D]">
+            <div className="min-w-0 flex-1 space-y-1 rounded-2xl bg-white/55 dark:bg-[#33092A]/55 backdrop-blur-sm px-3 py-2 border border-white/50 dark:border-white/10">
+              <div className="font-latin text-[11px] font-black tracking-wider text-[#D11468] dark:text-[#F3D29B]">
                 BASIT ZERO
               </div>
               <h2 className="text-[14px] font-black leading-snug text-[#121216] dark:text-[#F9F9FB]">
@@ -178,7 +178,7 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
                 loading="eager"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain rounded-[22px] drop-shadow-[0_10px_18px_rgba(233,30,121,0.32)]"
+                className="w-full h-full object-contain rounded-[22px] drop-shadow-[0_10px_18px_rgba(212,24,114,0.32)]"
               />
             </div>
           </div>
@@ -197,11 +197,11 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
               onClick={() => setActiveTab(t.id)}
               className={`min-h-[54px] w-full px-1.5 py-2 rounded-2xl text-[11px] font-bold flex flex-col items-center justify-center gap-1 text-center cursor-pointer border transition-colors ${
                 active
-                  ? 'bg-[#E91E79] text-white border-[#C81363] shadow-xs'
-                  : 'bg-white dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] border-[#ECECF2] dark:border-[#3B243A] hover:border-[#E91E79]/50'
+                  ? 'bg-[#D41872] text-white border-[#8F0E54] shadow-xs'
+                  : 'bg-white dark:bg-[#33092A] text-[#1F1F24] dark:text-[#F9F9FB] border-[#ECECF2] dark:border-[#8F0E54] hover:border-[#D41872]/50'
               }`}
             >
-              <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#E91E79] dark:text-[#FF4D8D]'}`} />
+              <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#D41872] dark:text-[#F3D29B]'}`} />
               <span className="leading-tight whitespace-nowrap truncate max-w-full">{t.label}</span>
             </button>
           );
@@ -301,10 +301,10 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
       {activeTab === 'help' && (
         <div className="space-y-3">
           <div className="basit-pearl-card rounded-2xl p-4 space-y-2.5 text-xs">
-            <h3 className="text-sm font-black text-[#E91E79]">
+            <h3 className="text-sm font-black text-[#D41872]">
               سياسات وقواعد BASIT ZERO الشفافة
             </h3>
-            <ul className="space-y-2 text-[#5C5C66] dark:text-[#E2D9F3] leading-relaxed list-disc ps-4">
+            <ul className="space-y-2 text-[#5C5C66] dark:text-[#F3D29B] leading-relaxed list-disc ps-4">
               <li>
                 <strong>عمولة 0% على طلبات المطاعم:</strong> يحصل المطعم على 100% من قيمة الطلب والتوصيل، والعميل يدفع للمطعم مباشرة (كاش أو عبر قنوات المطعم الإلكترونية).
               </li>
