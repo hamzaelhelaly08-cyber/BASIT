@@ -252,7 +252,8 @@ export type PrintableDocType =
   | 'haccp_certificate' 
   | 'operations_order'
   | 'menu_catalog'
-  | 'charity_delegation';
+  | 'charity_delegation'
+  | 'commercial_invoice';
 
 export interface PrintableDocData {
   type: PrintableDocType;

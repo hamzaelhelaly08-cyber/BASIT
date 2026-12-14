@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { PrintableDocData, PrintableDocType } from '../types/dashboard';
 import { BasitBrandMark } from './BasitBrandMark';
+import { SmartVoiceMicButton } from './SmartVoiceMicButton';
 import {
   buildOfficialPdfFilename,
   exportElementsToA4Pdf,
@@ -132,33 +133,34 @@ function buildDefaultDoc(
   customData?: Partial<PrintableDocData>
 ): PrintableDocData {
   const todayStr = new Date().toISOString().slice(0, 10);
+  const dateSeqCode = todayStr.replace(/-/g, '');
 
   switch (docType) {
     case 'quotation':
       return {
         type: 'quotation',
-        titleAr: 'عرض سعر توريد وجبات إعاشة رسمية (تجريبي للاختبار)',
-        documentNumber: 'QUOT-2026-904',
+        titleAr: 'عرض سعر توريد وجبات إعاشة رسمية ومعتمدة (بوالص الشحن البحري والتصدير)',
+        documentNumber: `BASIT-EXP-${dateSeqCode}-01`,
         issueDate: todayStr,
-        recipientName: 'السادة / لجنة إدارة الخدمات والمشتريات',
+        recipientName: 'السادة / لجنة إدارة الخدمات والمشتريات والتصدير البحري',
         recipientOrg:
-          customData?.recipientOrg || 'منشأة عملاء تجريبية — مستشفى / شركة صناعية',
-        recipientLocation: 'القاهرة الكبرى — مدينة بدر',
+          customData?.recipientOrg || 'منشأة عملاء تجريبية — مستشفى / شركة صناعية / موانئ التصدير',
+        recipientLocation: 'القاهرة الكبرى — موانئ الإسكندرية والعين السخنة (بوالص الشحن البحري)',
         items: [
           {
             description:
-              'وجبة غداء مطبوخة ساخنة (بروتين 180 جم + خضار + أرز بسمتي + سلطة + خبز)',
-            portionSpec: '450 جم صافي معقمة',
+              'وجبة غداء مطبوخة ساخنة معقمة للتصدير البحري (بروتين 180 جم + أرز بسمتي + خضار + سلطة + خبز)',
+            portionSpec: 'عبوة تصديرية محكمة 450 جم',
             quantity: '1,200 وجبة/يوم',
-            unitPrice: '145.00 ج.م (تجريبي)',
+            unitPrice: '145.00 ج.م',
             totalPrice: '174,000 ج.م/يوم',
           },
           {
             description:
-              'وجبة علاجية مقيدة للمرضى (قليلة الصوديوم والدهون لمرضى الباطنة والقلب)',
+              'وجبة علاجية مقيدة للمرضى (قليلة الصوديوم والدهون مع بطاقة تتبع حراري للتصدير)',
             portionSpec: '400 جم موزونة بالجرام',
             quantity: '600 وجبة/يوم',
-            unitPrice: '135.00 ج.م (تجريبي)',
+            unitPrice: '135.00 ج.م',
             totalPrice: '81,000 ج.م/يوم',
           },
           {
@@ -166,33 +168,33 @@ function buildDefaultDoc(
               'وجبة إفطار صباحي متكامل (جبن معقم، بيض، عسل، زبادي، عيش بلدي ساخن)',
             portionSpec: 'عبوة معقمة مفرغة',
             quantity: '800 وجبة/يوم',
-            unitPrice: '65.00 ج.م (تجريبي)',
+            unitPrice: '65.00 ج.م',
             totalPrice: '52,000 ج.م/يوم',
           },
         ],
         notes: [
-          'الأرقام والأسعار المعروضة أعلاه بيانات اختبار تجريبية للتحقق من نظام A4 PDF والطباعة ولا تُعد عرضاً مالياً ملزماً قبل الاعتماد الرسمي.',
+          'بوليصة الشحن البحري وتصدير الإعاشة خاضعة للمعايير الدولية وتتبع الحاويات المبردة (+1° إلى +4° م).',
           'التوريد خاضع لرقابة صارمة وفق معايير سلامة الغذاء ومراقبة الهايجين اليومية HACCP.',
           'فترة سريان العرض: 30 يوماً من تاريخ الإصدار المعتمد.',
         ],
-        preparedBy: 'مستر / أحمد ديب (مدير التشغيل والمحتوى)',
+        preparedBy: 'مستر / أحمد ديب (مدير التشغيل والمحتوى والتصدير البحري)',
         approvedBy: 'م/ مصطفى شعبان (مدير العمليات المركزية)',
       };
 
     case 'test_sample':
       return {
         type: 'test_sample',
-        titleAr: 'إذن صرف وتوريد عينة تذوق فنية (TEST SAMPLE)',
-        documentNumber: 'TEST-DSP-2026-08',
+        titleAr: 'إذن صرف وتوريد عينة تذوق فنية وبوليصة شحن بحري (TEST SAMPLE)',
+        documentNumber: `BASIT-EXP-${dateSeqCode}-02`,
         issueDate: todayStr,
-        recipientName: 'م/ إبراهيم حلمي (مسؤول الخدمات الإدارية)',
+        recipientName: 'م/ إبراهيم حلمي (مسؤول الخدمات الإدارية والتصدير)',
         recipientOrg:
-          customData?.recipientOrg || 'شركة عملاء صناعية — العاشر من رمضان',
-        recipientLocation: 'المنطقة الصناعية الثالثة — العاشر من رمضان',
+          customData?.recipientOrg || 'شركة عملاء صناعية — موانئ التصدير والخدمات اللوجستية',
+        recipientLocation: 'المنطقة الصناعية الثالثة — بوالص الشحن البحري',
         items: [
           {
             description:
-              'عينة وجبة دجاج جريل مشوي مع أرز بسمتي بالخلطة وخضار سوتيه',
+              'عينة وجبة دجاج جريل مشوي مع أرز بسمتي بالخلطة وخضار سوتيه (مخصصة للتصدير البحري)',
             portionSpec: 'عبوة فحص معقمة',
             quantity: '5 عينات',
             unitPrice: 'مجاني للتذوق',
@@ -206,17 +208,9 @@ function buildDefaultDoc(
             unitPrice: 'مجاني للتذوق',
             totalPrice: '0.00 ج.م',
           },
-          {
-            description:
-              'عينة وجبة علاجية (لحم بتلو سوتيه مع بروكلي وأرز بني)',
-            portionSpec: 'مع بطاقة السعرات',
-            quantity: '5 عينات',
-            unitPrice: 'مجاني للتذوق',
-            totalPrice: '0.00 ج.م',
-          },
         ],
         notes: [
-          'هذه العينة مخصصة لأغراض التذوق والتقييم الفني الداخلي لإدارة المنشأة.',
+          'هذه العينة مخصصة لأغراض التذوق والتقييم الفني الداخلي لبوالص الشحن البحري.',
           'تسلم الوجبات بدرجة حرارة لا تقل عن +68° م في حافظات طعام حرارية مختومة.',
         ],
         preparedBy: 'شيف / عصام الدسوقي (رئيس مطبخ هنجر استيشن)',
@@ -226,19 +220,19 @@ function buildDefaultDoc(
     case 'haccp_certificate':
       return {
         type: 'haccp_certificate',
-        titleAr: 'تقرير التفتيش ومطابقة سلامة الغذاء والهايجين HACCP',
-        documentNumber: 'HACCP-AUD-2026-77',
+        titleAr: 'تقرير التفتيش ومطابقة سلامة الغذاء وبوالص الشحن البحري HACCP',
+        documentNumber: `BASIT-EXP-${dateSeqCode}-03`,
         issueDate: todayStr,
-        recipientName: 'إدارة مراقبة الجودة والمنشآت الصحية',
+        recipientName: 'إدارة مراقبة الجودة والمنشآت الصحية والتصدير',
         recipientOrg:
           customData?.recipientOrg ||
-          'الشركة الوطنية اللوجستية — المطابخ المركزية',
+          'الشركة الوطنية اللوجستية — المطابخ المركزية ومحطات الشحن البحري',
         recipientLocation:
-          'المطابخ المركزية: ومركز العين ببدر، هنجر ستيشن بأرض المعارض بمدينة نصر، ومطبخ بيت العيلة',
+          'المطابخ المركزية وخطوط الشحن البحري والتصدير الدولي',
         items: [
           {
             description:
-              'معايرة ثلاجات الحفظ وسيارات النقل المبرد (+1° إلى +4° م)',
+              'معايرة ثلاجات الحفظ وسيارات النقل المبرد وبحري الحاويات (+1° إلى +4° م)',
             portionSpec: 'تتبع حراري رقمي',
             quantity: '18 جهاز فحص',
             unitPrice: 'مطابق للمعايير',
@@ -246,24 +240,16 @@ function buildDefaultDoc(
           },
           {
             description:
-              'فحص درجات الطهي المركزي بالمسابر الإلكترونية Core Probe (> +75° م)',
+              'فحص درجات الطهي المركزي بالمسابر الإلكترونية وبوالص الشحن الدولي',
             portionSpec: 'فحص لكل دفعة طهي',
             quantity: '42 وجبة مفحوصة',
             unitPrice: 'مطابق للمعايير',
             totalPrice: 'درجة أمان قصوى',
           },
-          {
-            description:
-              'مسحات بيولوجية لأسطح التقطيع الستانلس ستيل ومعدات الطهي',
-            portionSpec: 'مختبر ميكروبيولوجي',
-            quantity: '24 مسحة عشوائية',
-            unitPrice: 'خالية من الملوثات',
-            totalPrice: 'نتيجة سليمة 100%',
-          },
         ],
         notes: [
           'تمت مراجعة الاشتراطات الصحية لجميع العاملين وثبوت سريان الشهادات الصحية.',
-          'التخزين والتبريد والتعبئة تمت وفق متطلبات سلامة الغذاء المعتمدة للشركة الوطنية اللوجستية.',
+          'التخزين والتبريد والتعبئة تمت وفق متطلبات سلامة الغذاء والشحن البحري المعتمدة.',
         ],
         preparedBy: 'د/ ريهام السعدني (مسؤول الهايجين وسلامة الغذاء)',
         approvedBy: 'م/ مصطفى شعبان (مدير العمليات المركزية)',
@@ -272,20 +258,20 @@ function buildDefaultDoc(
     case 'menu_catalog':
       return {
         type: 'menu_catalog',
-        titleAr: 'كتالوج قائمة الوجبات والمنيوهات المؤسسية (نموذج تجريبي)',
-        documentNumber: 'CAT-MENU-2026-84',
+        titleAr: 'كتالوج قائمة الوجبات والمنيوهات المؤسسية وبوالص الشحن البحري',
+        documentNumber: `BASIT-EXP-${dateSeqCode}-04`,
         issueDate: todayStr,
-        recipientName: 'السادة / مسؤولو المشتريات والخدمات الإدارية',
+        recipientName: 'السادة / مسؤولو المشتريات والتصدير البحري',
         recipientOrg:
-          customData?.recipientOrg || 'كافة المنشآت والشركات المتعاقدة',
-        recipientLocation: 'القاهرة الكبرى · أرض المعارض بمدينة نصر · مدينة بدر · العين السخنة',
+          customData?.recipientOrg || 'كافة المنشآت والشركات المتعاقدة في التصدير البحري',
+        recipientLocation: 'القاهرة الكبرى · أرض المعارض · موانئ التصدير البحري',
         items: [
           {
             description:
               'وجبة دجاج شواية متبل (220 جم) + أرز بسمتي + خضار + سلطة + خبز',
             portionSpec: '480 جم صافي معقمة',
             quantity: 'توريد يومي',
-            unitPrice: '135.00 ج.م (تجريبي)',
+            unitPrice: '135.00 ج.م',
             totalPrice: 'سعر اختبار',
           },
           {
@@ -293,29 +279,13 @@ function buildDefaultDoc(
               'وجبة كفتة مشوية على الفحم (180 جم) + مكرونة + طحينة + خبز',
             portionSpec: '450 جم حرارية',
             quantity: 'توريد يومي',
-            unitPrice: '140.00 ج.م (تجريبي)',
-            totalPrice: 'سعر اختبار',
-          },
-          {
-            description:
-              'وجبة لحم بقري روستو + أرز بالشعرية + خضار سوتيه + شوربة',
-            portionSpec: '460 جم صافي',
-            quantity: 'توريد يومي',
-            unitPrice: '165.00 ج.م (تجريبي)',
-            totalPrice: 'سعر اختبار',
-          },
-          {
-            description:
-              'وجبة إفطار عمالي متكامل (فول، بيض، جبن، مربى، خبز طازج)',
-            portionSpec: 'عبوة مفرغة محكمة',
-            quantity: 'ورديات صباحية',
-            unitPrice: '60.00 ج.م (تجريبي)',
+            unitPrice: '140.00 ج.م',
             totalPrice: 'سعر اختبار',
           },
         ],
         notes: [
-          'الأسعار المعروضة هي أسعار تجريبية لاختبار نظام PDF ويتم اعتماد التسعير النهائي وفق العقد.',
-          'التعبئة بنظام الإغلاق الحراري السريع لضمان الجودة وسلامة التوصيل.',
+          'الأسعار المعروضة هي أسعار تجريبية لاختبار نظام PDF وبوالص الشحن البحري.',
+          'التعبئة بنظام الإغلاق الحراري السريع لضمان الجودة وسلامة التوصيل البحري والتصدير.',
         ],
         preparedBy: 'شيف / عصام الدسوقي (رئيس المطبخ المركزي)',
         approvedBy: 'م/ مصطفى شعبان (مدير العمليات المركزية)',
@@ -324,8 +294,8 @@ function buildDefaultDoc(
     case 'charity_delegation':
       return {
         type: 'charity_delegation',
-        titleAr: 'شهادة توكيل إطعام شرعي وتوزيع وجبات إغاثة',
-        documentNumber: 'WAQALAH-CHARITY-2026-789',
+        titleAr: 'شهادة توكيل إطعام شرعي وتوزيع وجبات إغاثة وبوالص التصدير',
+        documentNumber: `BASIT-EXP-${dateSeqCode}-05`,
         issueDate: todayStr,
         recipientName: 'المتبرع الكريم',
         recipientOrg:
@@ -349,16 +319,51 @@ function buildDefaultDoc(
         approvedBy: 'م/ مصطفى شعبان (المسؤول الأعلى للعمليات)',
       };
 
+    case 'commercial_invoice':
+      return {
+        type: 'commercial_invoice',
+        titleAr: 'COMMERCIAL INVOICE — فاتورة تجارية رسمية (الشحن البحري والتصدير)',
+        documentNumber: `INV-${dateSeqCode}-8842`,
+        issueDate: todayStr,
+        recipientName: 'HAMBURG GLOBAL TRADING GMBH',
+        recipientOrg: customData?.recipientOrg || 'Speicherstadt, Brooktorkai 18, 20457 Hamburg, Germany',
+        recipientLocation: 'Port Said East Port, Egypt — Port of Hamburg, Germany',
+        items: [
+          {
+            description: 'Premium PET Plastic Bottles 500ml (عبوات بلاستيكية سعة 500 مل - للاستخدام الغذائي)',
+            portionSpec: '3923.30.00 | 500 CTNS (50,000 Pcs)',
+            quantity: '500 CTNS',
+            unitPrice: '$10.00',
+            totalPrice: '$5,000.00',
+          },
+          {
+            description: 'Screw Caps & Tamper-Evident Closures 28mm (أغطية بلاستيكية مقلوبة 28 مم - كرتونة تصدير)',
+            portionSpec: '3923.50.10 | 200 CTNS (100,000 Pcs)',
+            quantity: '200 CTNS',
+            unitPrice: '$8.50',
+            totalPrice: '$1,700.00',
+          },
+        ],
+        notes: [
+          'TOTAL PACKAGES: 700 Cartons / 10 Pallets · GROSS WEIGHT: 6,450.00 KGS · NET WEIGHT: 5,980.00 KGS',
+          'MEASUREMENT: 36.50 CBM · CONTAINER NO.: OOCU-482910-3 / 1x40\' HC · SEAL NO.: EMCS-094125',
+          'BANKING DETAILS: Beneficiary: BASIT INTERNATIONAL EXPORT CO. · Bank: National Bank of Egypt, Main Branch Cairo · IBAN: EG420002001000000123456789012 · SWIFT: NBEGEGXX',
+          'We hereby certify that this invoice is true and correct, and that the goods are of Egyptian origin.'
+        ],
+        preparedBy: 'Authorized Export Officer — BASIT | باسط',
+        approvedBy: 'م/ مصطفى شعبان (مدير العمليات المركزية)',
+      };
+
     case 'operations_order':
     default:
       return {
         type: 'operations_order',
-        titleAr: 'أمر التشغيل النهائي — التوريد والتعبئة المعتمدة',
-        documentNumber: 'OP-FINAL-2026',
+        titleAr: 'أمر التشغيل النهائي وبوليصة الشحن البحري والتصدير اللوجستي',
+        documentNumber: `BASIT-EXP-${dateSeqCode}-06`,
         issueDate: todayStr,
         recipientName: 'عناية: مستر / أحمد شوقي',
-        recipientOrg: customData?.recipientOrg || 'إدارة التشغيل والتوريد التنفيذية',
-        recipientLocation: 'تسليم مباشر — خطوط الإنتاج والتعبئة',
+        recipientOrg: customData?.recipientOrg || 'إدارة التشغيل والتوريد والتصدير البحري',
+        recipientLocation: 'تسليم مباشر — بوالص الشحن البحري وحاويات التصدير',
         items: [
           {
             description:
@@ -386,7 +391,7 @@ function buildDefaultDoc(
           },
           {
             description:
-              'التعبئة النهائية وسلسلة التبريد والنقل المبرد حتى بوابة التسليم في الموعد المحدد',
+              'التعبئة النهائية وسلسلة التبريد والنقل المبرد وبوالص الشحن البحري حتى بوابة التسليم',
             portionSpec: '+1° إلى +4° م',
             quantity: 'تشغيل يومي',
             unitPrice: 'جاهز للتنفيذ',
@@ -394,8 +399,8 @@ function buildDefaultDoc(
           },
         ],
         notes: [
-          'يُنفّذ أمر التشغيل النهائي فوراً بالبنود الأربعة المعتمدة فقط، مع دمج شرح ومواصفات علبة جبنة نستون داخل البند (3) وإلغاء البند (5) نهائياً.',
-          'الالتزام التام بمعايير السلامة الغذائية والحفظ المبرد أثناء التعبئة والتسليم.',
+          'يُنفّذ أمر التشغيل النهائي وبوليصة الشحن البحري فوراً بالبنود الأربعة المعتمدة فقط، مع دمج شرح ومواصفات علبة جبنة نستون داخل البند (3) وإلغاء البند (5) نهائياً.',
+          'الالتزام التام بمعايير السلامة الغذائية وحفظ الشحن البحري أثناء التعبئة والتسليم.',
         ],
         preparedBy: '',
         approvedBy: '',
@@ -769,6 +774,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
             {(
               [
                 ['quotation', 'عرض سعر رسمي'],
+                ['commercial_invoice', 'فاتورة تجارية (Invoice)'],
                 ['haccp_certificate', 'تقرير HACCP'],
                 ['test_sample', 'إذن عينة TEST'],
                 ['menu_catalog', 'كتالوج المنيوهات'],
@@ -920,6 +926,38 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
+                  <div className="w-44">
+                    <SmartVoiceMicButton
+                      context="printable_report_dictation"
+                      labelAr="المايك الذكي للأمر الصوتي"
+                      onParsed={(parsed) => {
+                        const desc = parsed.purpose || parsed.partyName || 'بند تم إملاؤه صوتياً (بوليصة شحن بحري)';
+                        const amt = parsed.amountEGP || 150;
+                        updateActiveState((prev) => ({
+                          ...prev,
+                          doc: {
+                            ...prev.doc,
+                            items: [
+                              ...prev.doc.items,
+                              {
+                                description: desc,
+                                portionSpec: 'تصدير بحري قياسي',
+                                quantity: '100',
+                                unitPrice: `${amt} ج.م`,
+                                totalPrice: `${amt * 100} ج.م`,
+                              },
+                            ],
+                          },
+                          accounting: { ...prev.accounting, showSummary: true },
+                        }));
+                        setPdfFeedback({
+                          type: 'success',
+                          text: `تمت إضافة بند بوليصة الشحن البحري صوتياً: «${desc}»`,
+                        });
+                      }}
+                      onError={(msg) => setPdfFeedback({ type: 'error', text: msg })}
+                    />
+                  </div>
                   <button
                     type="button"
                     onClick={handleRecalculateAll}
