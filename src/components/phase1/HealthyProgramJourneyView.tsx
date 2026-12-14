@@ -98,10 +98,10 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
         )}
       </div>
 
-      {/* 1. CLONED BASIT HERO PROGRAM CARD (Identical Card Frame & Border System) */}
+      {/* 1. CLONED BASIT HERO PROGRAM CARD (Edge-to-Edge Image Fill) */}
       <section
         data-no-islamic
-        className="relative rounded-[18px] p-2 overflow-hidden bg-[linear-gradient(180deg,#9B0087_0%,#750068_55%,#43003D_100%)] border border-[#FF85EA]/85 shadow-[0_6px_24px_rgba(208,0,168,0.55),inset_0_1px_1.5px_rgba(255,255,255,0.45)]"
+        className="relative rounded-[18px] p-0 overflow-hidden bg-[linear-gradient(180deg,#5A0B52_0%,#350930_100%)] border border-[#F5B335]/70 shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
       >
         {program.badgeText && (
           <div className="absolute top-3 -end-8 z-20 rotate-[40deg] bg-[linear-gradient(90deg,#FFE28A,#F5B335)] text-[#250027] px-9 py-0.5 text-[10px] font-black tracking-wider shadow-sm">
@@ -109,8 +109,8 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
           </div>
         )}
 
-        {/* Bright Untinted Photo */}
-        <div className="aspect-[4/3] w-full rounded-[12px] overflow-hidden border border-[#FFFFFF]/85 bg-white">
+        {/* Full-Bleed Edge-to-Edge Photo */}
+        <div className="aspect-[4/3] w-full overflow-hidden bg-[#260422]">
           <img
             src={program.coverImageUrl}
             alt={isRtl ? program.nameAr : program.nameEn}
@@ -120,7 +120,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
           />
         </div>
 
-        <div className="p-2.5 pt-3 space-y-3">
+        <div className="p-3.5 space-y-3">
           <div className="flex items-start justify-between gap-2">
             <div className="space-y-0.5">
               <div className="flex items-center gap-1.5">
@@ -329,14 +329,14 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
                 type="button"
                 data-no-islamic
                 onClick={() => handleOpenDay(day.dayNumber)}
-                className={`rounded-[18px] p-1.5 text-start transition-transform active:scale-[0.98] flex flex-col justify-between cursor-pointer bg-[linear-gradient(180deg,#9B0087_0%,#750068_55%,#43003D_100%)] border ${
+                className={`rounded-[18px] p-0 overflow-hidden text-start transition-transform active:scale-[0.98] flex flex-col justify-between cursor-pointer bg-[linear-gradient(180deg,#5A0B52_0%,#350930_100%)] border ${
                   isActive
                     ? 'border-[#F5B335] ring-1 ring-[#F5B335] shadow-[0_0_20px_rgba(245,179,53,0.65)]'
-                    : 'border-[#FF85EA]/85 shadow-[0_6px_18px_rgba(208,0,168,0.45),inset_0_1px_1px_rgba(255,255,255,0.4)]'
+                    : 'border-[#F5B335]/55 shadow-[0_6px_18px_rgba(0,0,0,0.45)]'
                 }`}
               >
-                {/* Clean Framed Untinted Meal Image */}
-                <div className="aspect-[4/3] w-full rounded-[12px] overflow-hidden border border-[#FFFFFF]/80 bg-white">
+                {/* Full-Bleed Flush Meal Image */}
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#260422]">
                   <img
                     src={day.imageUrl}
                     alt={isRtl ? day.mealNameAr : day.mealNameEn}
@@ -347,7 +347,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
                 </div>
 
                 {/* Clean Footer Below Photo */}
-                <div className="pt-2 pb-1 px-0.5 flex-1 flex flex-col justify-between gap-1">
+                <div className="p-2.5 flex-1 flex flex-col justify-between gap-1">
                   <div className="flex items-center justify-between gap-1">
                     <span className="inline-flex items-center gap-1 text-[10.5px] font-black text-[#F5B335]">
                       <HealthyDayMealIcon iconKey={day.mealIconKey} className="w-3.5 h-3.5" />
@@ -371,13 +371,13 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
         </div>
       </section>
 
-      {/* 4. DAY DETAILS VIEW (Identical Cloned BASIT Card) */}
+      {/* 4. DAY DETAILS VIEW (Full-Bleed Image Fill Card) */}
       <section
         ref={dayDetailRef}
         data-no-islamic
-        className="rounded-[18px] p-2 overflow-hidden bg-[linear-gradient(180deg,#9B0087_0%,#750068_55%,#43003D_100%)] border border-[#F5B335] shadow-[0_0_24px_rgba(245,179,53,0.45),0_0_18px_rgba(255,59,207,0.45)]"
+        className="rounded-[18px] p-0 overflow-hidden bg-[linear-gradient(180deg,#5A0B52_0%,#350930_100%)] border border-[#F5B335] shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
       >
-        <div className="aspect-[16/10] w-full rounded-[12px] overflow-hidden border border-[#FFFFFF]/85 bg-white">
+        <div className="aspect-[16/10] w-full overflow-hidden bg-[#260422]">
           <img
             src={selectedDay.imageUrl}
             alt={isRtl ? selectedDay.mealNameAr : selectedDay.mealNameEn}
@@ -386,7 +386,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
           />
         </div>
 
-        <div className="p-2.5 pt-3 space-y-3">
+        <div className="p-3.5 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#F5B335]">
               <HealthyDayMealIcon iconKey={selectedDay.mealIconKey} className="w-4 h-4" />

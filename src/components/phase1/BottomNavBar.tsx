@@ -1,10 +1,10 @@
 import React from 'react';
 import {
   Home,
-  Factory,
-  Handshake,
-  CreditCard,
   LayoutGrid,
+  Crown,
+  ClipboardList,
+  UserRound,
 } from 'lucide-react';
 import type { ExtendedAppRoute } from './MobileHeader';
 import type { LanguageCode } from '../../data/phase1Data';
@@ -32,30 +32,9 @@ const NAV_TABS: NavTabItem[] = [
     matchRoutes: ['home'],
   },
   {
-    id: 'factory',
-    labelAr: 'المصانع',
-    labelEn: 'Factories',
-    icon: Factory,
-    matchRoutes: ['factory'],
-  },
-  {
-    id: 'business',
-    labelAr: 'التعاقدات',
-    labelEn: 'Contracts',
-    icon: Handshake,
-    matchRoutes: ['business'],
-  },
-  {
-    id: 'card',
-    labelAr: 'البطاقة',
-    labelEn: 'Card',
-    icon: CreditCard,
-    matchRoutes: ['card'],
-  },
-  {
     id: 'sectors',
-    labelAr: 'تصفح القطاعات',
-    labelEn: 'Sectors',
+    labelAr: 'الخدمات',
+    labelEn: 'Services',
     icon: LayoutGrid,
     matchRoutes: [
       'sectors',
@@ -63,12 +42,34 @@ const NAV_TABS: NavTabItem[] = [
       'menus',
       'baset_meals',
       'healthy',
+      'factory',
+      'business',
       'owner_finance',
       'al_ain',
-      'auth_gate',
       'gnh_export',
       'basit_zero',
     ],
+  },
+  {
+    id: 'card',
+    labelAr: 'المزايا',
+    labelEn: 'Benefits',
+    icon: Crown,
+    matchRoutes: ['card'],
+  },
+  {
+    id: 'orders',
+    labelAr: 'طلباتي',
+    labelEn: 'Orders',
+    icon: ClipboardList,
+    matchRoutes: ['orders'],
+  },
+  {
+    id: 'auth_gate',
+    labelAr: 'حسابي',
+    labelEn: 'Account',
+    icon: UserRound,
+    matchRoutes: ['auth_gate'],
   },
 ];
 
@@ -82,9 +83,9 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
   return (
     <nav
       aria-label={isRtl ? 'شريط التنقل السفلي' : 'Bottom Tab Bar'}
-      className="fixed bottom-0 inset-x-0 mx-auto max-w-[430px] z-40 basit-islamic-nav backdrop-blur-md pb-safe"
+      className="sticky bottom-0 shrink-0 w-full z-40 bg-[#260422]/96 backdrop-blur-md border-t border-[#F5B335]/40 shadow-[0_-8px_24px_-6px_rgba(0,0,0,0.65)] pb-[env(safe-area-inset-bottom,0px)]"
     >
-      <div className="grid grid-cols-5 h-[62px] w-full px-1">
+      <div className="grid grid-cols-5 h-[50px] w-full px-3 items-center gap-1">
         {NAV_TABS.map((tab) => {
           const IconComponent = tab.icon;
           const isActive = tab.matchRoutes.includes(activeRoute);
@@ -95,30 +96,25 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               type="button"
               onClick={() => onNavigate(tab.id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`relative min-h-[44px] min-w-[44px] flex flex-col items-center justify-center gap-0.5 px-0.5 transition-all cursor-pointer ${
+              className={`relative h-[44px] min-w-[40px] rounded-xl flex flex-col items-center justify-center gap-0.5 px-1 transition-all cursor-pointer ${
                 isActive
-                  ? 'text-[#FFD966]'
-                  : 'text-[#FFFFFF] hover:text-[#FFD966]'
+                  ? 'text-[#FFD966] bg-[#4A004F]/75 border border-[#F5B335]/45 shadow-[0_0_12px_rgba(245,179,53,0.18)]'
+                  : 'text-white/75 hover:text-[#FFD966]'
               }`}
             >
-              {isActive ? (
-                <div className="-mt-1.5 px-2.5 py-1.5 rounded-2xl basit-royal-active-tab text-white flex flex-col items-center justify-center gap-0.5 min-w-[56px]">
-                  <IconComponent className="w-[18px] h-[18px] text-[#FFD966] shrink-0" strokeWidth={2.3} />
-                  <span className="text-[9.5px] font-black leading-tight text-white text-center drop-shadow-xs">
-                    {isRtl ? tab.labelAr : tab.labelEn}
-                  </span>
-                </div>
-              ) : (
-                <>
-                  <IconComponent
-                    className="w-[19px] h-[19px] shrink-0 text-[#FFD966]"
-                    strokeWidth={1.95}
-                  />
-                  <span className="text-[9.5px] font-bold leading-tight text-white/95 text-center">
-                    {isRtl ? tab.labelAr : tab.labelEn}
-                  </span>
-                </>
-              )}
+              <IconComponent
+                className={`w-[20px] h-[20px] shrink-0 ${
+                  isActive ? 'text-[#FFD966]' : 'text-white/75'
+                }`}
+                strokeWidth={isActive ? 2.3 : 1.85}
+              />
+              <span
+                className={`text-[10px] leading-none whitespace-nowrap truncate max-w-full ${
+                  isActive ? 'font-black text-[#FFD966]' : 'font-bold text-white/80'
+                }`}
+              >
+                {isRtl ? tab.labelAr : tab.labelEn}
+              </span>
             </button>
           );
         })}

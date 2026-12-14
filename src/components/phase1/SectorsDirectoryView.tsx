@@ -92,6 +92,7 @@ export const SectorsDirectoryView: React.FC<SectorsDirectoryViewProps> = ({
               fallbackTitle={sector.titleAr}
               iconName={sector.iconName}
               aspectClass="aspect-[4/3]"
+              fit={sector.id === 'card' ? 'contain' : 'cover'}
             />
 
             <div className="p-4 flex-1 flex flex-col justify-between gap-3 w-full">

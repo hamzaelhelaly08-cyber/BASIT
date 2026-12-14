@@ -91,11 +91,11 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
         <div className="space-y-4">
 
           <div className="flex items-center gap-3.5">
-            <div data-no-islamic className="w-20 h-20 rounded-2xl bg-white p-1.5 shadow-lg shrink-0 flex items-center justify-center border-2 border-[#FFD966] overflow-hidden">
+            <div data-no-islamic className="w-20 h-20 rounded-2xl bg-[#260422] shadow-lg shrink-0 flex items-center justify-center border-2 border-[#FFD966] overflow-hidden">
               <img
                 src={GNH_OFFICIAL_LOGO_SRC}
                 alt="Green Nile Harvest"
-                className="w-full h-full object-contain"
+                className="w-full h-full object-cover"
               />
             </div>
             <div className="min-w-0 space-y-1.5">
@@ -114,11 +114,11 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
 
       {/* Official National Project Poster (Eng. Mostafa Shaban Elhelaly) */}
       <section className="rounded-3xl overflow-hidden basit-royale-card border-2 border-[#F5B335]/80 shadow-lg">
-        <div className="bg-[#250027]">
+        <div className="bg-[#250027] overflow-hidden">
           <img
             src={GNH_POSTER_SRC}
             alt={isRtl ? 'مهندس مصطفى شعبان الهلالي' : 'Eng. Mostafa Shaban Elhelaly'}
-            className="w-full h-auto object-contain"
+            className="w-full h-auto block object-cover"
           />
         </div>
         <div className="px-4 py-3 flex items-center justify-between gap-2 bg-[linear-gradient(135deg,#064E3B,#022C22)] text-white">
@@ -144,7 +144,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
                   : `${item.titleEn} — Export Coming Soon`
               )
             }
-            className="group relative basit-royale-card rounded-2xl overflow-hidden shadow-md border border-[#F5B335]/65 hover:border-[#FFD966] flex flex-col text-start cursor-pointer transition-all active:scale-[0.98]"
+            className="group relative basit-royale-card rounded-[18px] p-0 overflow-hidden shadow-md border border-[#F5B335]/55 hover:border-[#FFD966] flex flex-col text-start cursor-pointer transition-all active:scale-[0.98]"
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#38003C]">
               <img

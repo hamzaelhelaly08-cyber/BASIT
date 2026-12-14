@@ -26,8 +26,7 @@ import {
   BasetBenefitsHeaderNav,
   type BasetProgramTab,
 } from './BasetBenefitsHeaderNav';
-import { BASIT_OFFICIAL_LOGO_PNG } from './BasitBrandMark';
-import basitRoyalCardBgImg from '../assets/images/basit_royal_card_bg_1797107222589.jpg';
+import { BASIT_OFFICIAL_CARD_ASSET } from '../data/basetBenefitsData';
 
 interface BasetCardShowcaseViewProps {
   lang: LanguageCode;
@@ -252,7 +251,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
         </span>
       </section>
 
-      {/* PHONE 3 HERO CARD STAGE: Neon Magenta + Gold Mosque Card with QR */}
+      {/* PHONE 3 HERO CARD STAGE: Official BASIT BENEFITS Platinum Card (Front & Back) */}
       <section
         onPointerMove={handleCardPointerMove}
         onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
@@ -264,67 +263,45 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
           style={{
             transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
           }}
-          className="relative rounded-[26px] overflow-hidden border-2 border-[#FFD966] shadow-[0_18px_40px_-8px_rgba(255,59,207,0.55)] aspect-[16/10] transition-transform duration-200 ease-out"
+          className="relative rounded-[26px] overflow-hidden bg-[#210424] border-2 border-[#FFD966] shadow-[0_18px_40px_-8px_rgba(255,59,207,0.55)] transition-transform duration-200 ease-out"
         >
-          <img
-            src={basitRoyalCardBgImg}
-            alt="كارت المزايا BASIT"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
+          <div className="bg-[#210424] overflow-hidden">
+            <img
+              src={BASIT_OFFICIAL_CARD_ASSET}
+              alt={isRtl ? 'كارت باسط الرسمي للمزايا — الوجه الأمامي والخلفي' : 'BASIT Benefits Card — Front & Back'}
+              loading="eager"
+              decoding="async"
+              className="w-full h-auto object-cover block mx-auto"
+            />
+          </div>
 
-          <div className="relative z-10 h-full p-4 flex flex-col justify-between text-white">
-            {/* Top Row: Brand Lockup */}
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <div data-no-islamic className="w-14 h-14 rounded-full bg-white border-2 border-[#FFD966] shadow-lg overflow-hidden p-0.5 shrink-0">
-                  <img
-                    src={BASIT_OFFICIAL_LOGO_PNG}
-                    alt="BASIT"
-                    className="w-full h-full object-contain rounded-full"
-                  />
-                </div>
-                <div className="leading-tight">
-                  <div className="text-lg font-black text-white drop-shadow">بـاسـط</div>
-                  <div className="font-latin text-xs font-extrabold tracking-widest text-[#FFD966]">
-                    BASIT
-                  </div>
-                </div>
-              </div>
-
-              <div className="text-end leading-tight">
-                <div className="text-lg font-black text-[#FFD966] drop-shadow">
-                  {isRtl ? 'كارت المزايا' : 'BASIT Perks'}
-                </div>
-                <div className="font-latin text-[11px] font-bold text-white/95">
-                  Membership Card
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom Row: Member Name + Real Scannable QR */}
-            <div className="flex items-end justify-between gap-3">
-              <div className="space-y-0.5 bg-[#4A004F]/75 backdrop-blur-xs border border-[#FFD966]/65 rounded-xl px-3 py-1.5">
-                <div className="text-[10px] font-bold text-[#FFD966]">
+          <div className="px-3.5 py-2.5 bg-[linear-gradient(135deg,#38003C_0%,#250027_100%)] border-t border-[#FFD966]/45 flex items-center justify-between gap-2.5 text-white">
+            <div className="min-w-0 space-y-0.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-black text-[#FFD966] truncate">
                   {cardActivated && card
                     ? card.holderName
                     : isRtl
                       ? 'عضوية باسط المعتمدة'
                       : 'Verified BASIT Member'}
-                </div>
-                <div className="font-mono text-xs font-black tracking-wider text-white" dir="ltr">
-                  {displayedCardNumber}
-                </div>
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-[linear-gradient(135deg,#FFD966,#F5B335)] text-[#250027] text-[9px] font-black tracking-wide shrink-0">
+                  PLATINUM MEMBER
+                </span>
               </div>
-
-              <button
-                type="button"
-                onClick={() => setBarcodeModalOpen(true)}
-                aria-label={isRtl ? 'تكبير الباركود' : 'Enlarge QR'}
-                className="cursor-pointer active:scale-95 transition-transform"
-              >
-                <VerifiedCardQrImg payload={displayedQrPayload} sizeClass="w-16 h-16" />
-              </button>
+              <div className="font-mono text-xs font-black tracking-wider text-white/95" dir="ltr">
+                {displayedCardNumber}
+              </div>
             </div>
+
+            <button
+              type="button"
+              onClick={() => setBarcodeModalOpen(true)}
+              aria-label={isRtl ? 'تكبير الباركود' : 'Enlarge QR'}
+              className="shrink-0 cursor-pointer active:scale-95 transition-transform"
+            >
+              <VerifiedCardQrImg payload={displayedQrPayload} sizeClass="w-12 h-12" />
+            </button>
           </div>
         </div>
       </section>

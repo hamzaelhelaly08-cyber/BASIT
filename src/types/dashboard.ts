@@ -263,9 +263,52 @@ export interface PrintableDocData {
   recipientName: string;
   recipientOrg: string;
   recipientLocation: string;
+  blNumber?: string;
+  bookingRef?: string;
+  acidNumber?: string;
+  exporterName?: string;
+  exporterAddress?: string;
+  exporterTaxId?: string;
+  exporterTel?: string;
+  exporterEmail?: string;
+  consigneeVat?: string;
+  consigneeTel?: string;
+  consigneeEmail?: string;
+  notifyPartyName?: string;
+  notifyPartyAddress?: string;
+  notifyPartyTel?: string;
+  shippingDetails?: {
+    modeOfTransport?: string;
+    vesselVoyage?: string;
+    portOfLoading?: string;
+    portOfDischarge?: string;
+    countryOfOrigin?: string;
+    incoterms?: string;
+    paymentTerms?: string;
+  };
+  cargoSummary?: {
+    totalPackages?: string;
+    grossWeight?: string;
+    netWeight?: string;
+    measurement?: string;
+    containerNo?: string;
+    sealNo?: string;
+  };
+  bankingDetails?: {
+    beneficiary?: string;
+    bankName?: string;
+    iban?: string;
+    swiftCode?: string;
+  };
+  seaFreightAmount?: number;
+  marineInsuranceAmount?: number;
+  declarationTextEn?: string;
+  declarationTextAr?: string;
   items: {
     description: string;
     portionSpec?: string;
+    marksAndNos?: string;
+    hsCode?: string;
     quantity: number | string;
     unitPrice?: number | string;
     totalPrice?: number | string;

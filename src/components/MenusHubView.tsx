@@ -97,7 +97,7 @@ export const MenusHubView: React.FC<MenusHubViewProps> = ({
         {filteredMenus.map((menu) => (
           <article
             key={menu.id}
-            className="basit-royale-card rounded-3xl overflow-hidden shadow-xs flex flex-col"
+            className="basit-royale-card rounded-[18px] border border-[#F5B335]/55 overflow-hidden shadow-xs flex flex-col"
           >
             <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#38003C]">
               <img

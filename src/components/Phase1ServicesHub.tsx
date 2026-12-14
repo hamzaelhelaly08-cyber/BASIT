@@ -1523,26 +1523,39 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
           {catalogEntries.map((item) => (
             <div
               key={item.id}
-              className="p-5 rounded-3xl basit-glass-tile flex flex-col justify-between gap-4"
+              className="rounded-[18px] p-0 overflow-hidden basit-glass-tile border border-[#F5B335]/50 flex flex-col justify-between"
             >
-              <div className="space-y-1.5">
-                <div className="flex items-start justify-between gap-2">
-                  <h4 className="text-sm font-black text-white">
-                    {isRtl ? item.nameAr : item.nameEn}
-                  </h4>
-                  <span className="text-[10px] font-bold text-[#FFD966] bg-[#38003C] border border-[#F5B335]/50 px-2.5 py-0.5 rounded-full shrink-0">
-                    {t.awaitingApproval}
-                  </span>
+              <div>
+                {item.dishImageUrl && (
+                  <div className="aspect-[16/9] w-full overflow-hidden bg-[#260422]">
+                    <img
+                      src={item.dishImageUrl}
+                      alt={isRtl ? item.nameAr : item.nameEn}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                )}
+                <div className="p-4 space-y-1.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <h4 className="text-sm font-black text-white">
+                      {isRtl ? item.nameAr : item.nameEn}
+                    </h4>
+                    <span className="text-[10px] font-bold text-[#FFD966] bg-[#38003C] border border-[#F5B335]/50 px-2.5 py-0.5 rounded-full shrink-0">
+                      {t.awaitingApproval}
+                    </span>
+                  </div>
+                  <p className="text-xs font-extrabold text-[#FFD966]">
+                    {isRtl ? item.kitchenNameAr : item.kitchenNameEn}
+                  </p>
+                  <p className="text-xs font-medium text-white/80 leading-relaxed">
+                    {isRtl ? item.descAr : item.descEn}
+                  </p>
                 </div>
-                <p className="text-xs font-extrabold text-[#FFD966]">
-                  {isRtl ? item.kitchenNameAr : item.kitchenNameEn}
-                </p>
-                <p className="text-xs font-medium text-white/80 leading-relaxed">
-                  {isRtl ? item.descAr : item.descEn}
-                </p>
               </div>
 
-              <div className="pt-3 border-t border-[#F5B335]/25 flex items-center justify-between gap-2">
+              <div className="px-4 pb-4 pt-3 border-t border-[#F5B335]/25 flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold text-white/80 flex items-center gap-1">
                   <AlertCircle className="w-3.5 h-3.5 text-[#FFD966]" />
                   <span>{isRtl ? 'السعر عند الاعتماد' : 'Price on approval'}</span>
@@ -1557,6 +1570,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                       kitchenNameAr: item.kitchenNameAr,
                       kitchenNameEn: item.kitchenNameEn,
                       approvedPrice: item.approvedPrice,
+                      imageUrl: item.dishImageUrl,
                     })
                   }
                   className="min-h-[44px] px-4 py-2 rounded-full basit-glass-btn-primary text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"

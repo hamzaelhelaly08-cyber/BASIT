@@ -50,6 +50,7 @@ export const SectorDetailView: React.FC<SectorDetailViewProps> = ({
               fallbackTitle={sector.titleAr}
               iconName={sector.iconName}
               aspectClass="h-full w-full"
+              fit={sector.id === 'card' ? 'contain' : 'cover'}
               eager
             />
           </div>

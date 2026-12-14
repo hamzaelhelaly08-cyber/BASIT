@@ -67,11 +67,11 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
                 setSelectedService(svc);
               }
             }}
-            className="group basit-royale-card rounded-[20px] p-2.5 flex flex-col justify-between gap-2 cursor-pointer transition-all active:scale-[0.98]"
+            className="group basit-royale-card rounded-[18px] p-0 overflow-hidden border border-[#F5B335]/50 hover:border-[#FFD966] flex flex-col justify-between cursor-pointer transition-all active:scale-[0.98]"
           >
-            <div className="space-y-2">
-              {/* Service Photography Card */}
-              <div className="w-full aspect-[4/3] rounded-2xl bg-[#250027] border border-[#F5B335]/55 overflow-hidden flex items-center justify-center">
+            <div>
+              {/* Full-Bleed Edge-to-Edge Service Photography */}
+              <div className="w-full aspect-[4/3] bg-[#250027] overflow-hidden">
                 <img
                   src={svc.imageUrl}
                   alt={svc.titleAr}
@@ -83,7 +83,7 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
                 />
               </div>
 
-              <div className="space-y-1 px-0.5 text-start">
+              <div className="p-2.5 pb-2 space-y-1 text-start">
                 <div className="font-latin text-[9.5px] font-black tracking-wider text-[#FFD966] truncate">
                   {svc.code}
                 </div>
@@ -96,17 +96,19 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSelectedService(svc);
-              }}
-              className="w-full min-h-[38px] px-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/70 text-[#FFD966] text-[11px] font-black inline-flex items-center justify-center gap-1 cursor-pointer hover:bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] hover:text-white transition-colors"
-            >
-              <span>اعرف المزيد</span>
-              <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
-            </button>
+            <div className="px-2.5 pb-2.5">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedService(svc);
+                }}
+                className="w-full min-h-[38px] px-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/70 text-[#FFD966] text-[11px] font-black inline-flex items-center justify-center gap-1 cursor-pointer hover:bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] hover:text-white transition-colors"
+              >
+                <span>اعرف المزيد</span>
+                <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+              </button>
+            </div>
           </div>
         ))}
       </div>
@@ -142,13 +144,15 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
             </div>
 
             {/* Full Service Image Container */}
-            <div className="w-full aspect-[4/3] rounded-2xl bg-[#250027] border border-[#F5B335]/60 overflow-hidden flex items-center justify-center">
+            <div className="w-full aspect-[4/3] rounded-2xl bg-[#250027] border border-[#F5B335]/60 overflow-hidden">
               <img
                 src={selectedService.imageUrl}
                 alt={selectedService.titleAr}
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain"
+                className={`w-full h-full object-cover ${
+                  selectedService.imageFocus === 'top' ? 'object-top' : 'object-center'
+                }`}
               />
             </div>
 

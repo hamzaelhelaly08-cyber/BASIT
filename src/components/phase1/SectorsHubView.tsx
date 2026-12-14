@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   ArrowLeft,
+  ArrowRight,
   CreditCard,
   UtensilsCrossed,
   PartyPopper,
@@ -10,20 +11,32 @@ import {
   Flame,
   Presentation,
   Hospital,
-  HeartPulse,
   Landmark,
+  Info,
+  Siren,
+  Crown,
 } from 'lucide-react';
 import {
   EGYPT_CATERING_SECTORS,
-  type AppRoute,
   type EgyptCateringSectorItem,
 } from '../../data/phase1Sectors';
 import type { LanguageCode } from '../../data/phase1Data';
 import type { AndroidModalType } from '../AndroidCateringModals';
+import type { ExtendedAppRoute } from './MobileHeader';
+
+import cateringVipImg from '../../assets/images/catering_vip_spread_1794513442775.jpg';
+import sevenStarBuffetImg from '../../assets/images/basit_catering_buffet_1795841338773.jpg';
+import chefToqueFactoryImg from '../../assets/images/chef_toque_factory_card_1797267472429.jpg';
+import healthyProgramImg from '../../assets/images/program_fit_life_1797153734494.jpg';
+import factorySystemImg from '../../assets/images/sector_factory_system_1795835811281.jpg';
+import businessSectorImg from '../../assets/images/sector_basit_business_1795835809972.jpg';
+import basitZeroGymIcon from '../../assets/images/basit_zero_gym_icon_1797267470844.jpg';
+
+const GNH_OFFICIAL_BANNER_IMG = '/assets/aistudio/Gemini_Generated_Image_nqu3ubnqu3ubnqu3_49b644c0.jpeg';
 
 interface SectorsHubViewProps {
   lang?: LanguageCode;
-  onNavigate: (route: AppRoute | 'basit_zero') => void;
+  onNavigate: (route: ExtendedAppRoute) => void;
   onOpenAlAinWorld: () => void;
   onOpenAuthGate: () => void;
   onOpenPaymentMethods: () => void;
@@ -56,8 +69,93 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
   onOpenAlAinWorld,
   onOpenPaymentMethods,
   onOpenCateringModal,
+  onOpenAbout,
 }) => {
   const isRtl = lang === 'ar';
+  const NavArrow = isRtl ? ArrowLeft : ArrowRight;
+
+  const coreServices: {
+    id: string;
+    route: ExtendedAppRoute;
+    titleAr: string;
+    titleEn: string;
+    subAr: string;
+    subEn: string;
+    image: string;
+  }[] = [
+    {
+      id: 'menus',
+      route: 'menus',
+      titleAr: 'الضيافة والمنيوهات',
+      titleEn: 'Hospitality & Menus',
+      subAr: 'بوفيهات 5 نجوم',
+      subEn: '5-Star Buffets',
+      image: cateringVipImg,
+    },
+    {
+      id: 'baset_meals',
+      route: 'baset_meals',
+      titleAr: 'وجبات باسط والخير',
+      titleEn: 'BASIT Meals & Aid',
+      subAr: 'إطعام وإغاثة يومية',
+      subEn: 'Daily Meals & Relief',
+      image: sevenStarBuffetImg,
+    },
+    {
+      id: 'central_kitchens',
+      route: 'central_kitchens',
+      titleAr: 'المصانع وتوريد الوجبات',
+      titleEn: 'Factories & Meal Supply',
+      subAr: 'طاقة تشغيل معتمدة',
+      subEn: 'HACCP Certified',
+      image: chefToqueFactoryImg,
+    },
+    {
+      id: 'healthy',
+      route: 'healthy',
+      titleAr: 'البرامج الغذائية',
+      titleEn: 'Healthy Programs',
+      subAr: 'تغذية لياقة وصحية',
+      subEn: 'Macro Nutrition',
+      image: healthyProgramImg,
+    },
+    {
+      id: 'factory',
+      route: 'factory',
+      titleAr: 'نظام المصانع',
+      titleEn: 'Factory System',
+      subAr: 'تشغيل وورديات الإنتاج',
+      subEn: 'Shift Operations',
+      image: factorySystemImg,
+    },
+    {
+      id: 'business',
+      route: 'business',
+      titleAr: 'تعاقدات الشركات',
+      titleEn: 'Corporate Contracts',
+      subAr: 'عروض الأسعار والـ RFQ',
+      subEn: 'B2B Quotes & RFQs',
+      image: businessSectorImg,
+    },
+    {
+      id: 'gnh_export',
+      route: 'gnh_export',
+      titleAr: 'حصاد النيل الأخضر',
+      titleEn: 'Green Nile Harvest',
+      subAr: 'تصدير زراعي دولي',
+      subEn: 'Global Export Hub',
+      image: GNH_OFFICIAL_BANNER_IMG,
+    },
+    {
+      id: 'basit_zero',
+      route: 'basit_zero',
+      titleAr: 'باسط زيرو',
+      titleEn: 'BASIT ZERO',
+      subAr: '0% عمولة للمطاعم',
+      subEn: '0% Commission',
+      image: basitZeroGymIcon,
+    },
+  ];
 
   const handleEgyptSectorClick = (item: EgyptCateringSectorItem) => {
     if (item.targetRoute) {
@@ -68,19 +166,65 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
   };
 
   return (
-    <div className="space-y-4 pb-8">
-      {/* 1. Specialized Catering Sectors Grid — Icon + Short Title Only */}
+    <div className="space-y-5 pb-6" dir={isRtl ? 'rtl' : 'ltr'}>
+      {/* 1. Core Visual Services Directory (Unified 18px Image Fill Cards) */}
       <section className="space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm font-black text-white">
+            {isRtl ? 'منظومة خدمات باسط' : 'BASIT Core Services'}
+          </h2>
+          <span className="text-[11px] font-bold text-[#FFD966]">
+            {isRtl ? '8 خدمات متكاملة' : '8 Services'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          {coreServices.map((svc) => (
+            <button
+              key={svc.id}
+              type="button"
+              onClick={() => onNavigate(svc.route)}
+              data-no-islamic
+              className="relative h-[114px] rounded-[18px] overflow-hidden border border-[#F5B335]/50 hover:border-[#FFD966] bg-[#350930] text-start cursor-pointer group active:scale-[0.98] transition-all shadow-[0_10px_24px_-8px_rgba(0,0,0,0.65)]"
+            >
+              <img
+                src={svc.image}
+                alt={isRtl ? svc.titleAr : svc.titleEn}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[linear-gradient(180deg,transparent_15%,rgba(22,2,19,0.94)_100%)]"
+              />
+              <div className="absolute inset-x-3 bottom-2.5 space-y-0.5">
+                <h3 className="text-xs font-black text-white truncate drop-shadow-sm">
+                  {isRtl ? svc.titleAr : svc.titleEn}
+                </h3>
+                <p className="text-[10px] font-semibold text-[#FFD966]/90 truncate">
+                  {isRtl ? svc.subAr : svc.subEn}
+                </p>
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* 2. Specialized Catering Sectors Grid */}
+      <section className="space-y-2.5">
+        <h2 className="text-sm font-black text-white px-0.5">
+          {isRtl ? 'القطاعات التخصصية للإعاشة' : 'Specialized Catering Sectors'}
+        </h2>
         <div className="grid grid-cols-2 gap-2.5 items-stretch">
           {EGYPT_CATERING_SECTORS.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => handleEgyptSectorClick(item)}
-              className="basit-royale-card min-h-[96px] p-3 rounded-2xl text-center flex flex-col items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
+              className="rounded-2xl bg-[#38003C] border border-[#F5B335]/45 hover:border-[#FFD966] min-h-[94px] p-3 text-center flex flex-col items-center justify-center gap-2 cursor-pointer active:scale-[0.98] shadow-sm transition-all"
             >
               <div
-                className={`w-11 h-11 rounded-xl bg-gradient-to-br ${item.accentBg} border border-[#FFD966]/55 flex items-center justify-center shadow-sm shrink-0`}
+                className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.accentBg} border border-[#FFD966]/55 flex items-center justify-center shadow-sm shrink-0`}
               >
                 {renderSectorEmblem(item.id)}
               </div>
@@ -90,72 +234,108 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
             </button>
           ))}
 
-          {/* Healthy Sector Tile (Unique destination not on Home) */}
           <button
             type="button"
-            onClick={() => onNavigate('healthy')}
-            className="basit-royale-card min-h-[96px] p-3 rounded-2xl text-center flex flex-col items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
+            onClick={() => onOpenCateringModal('emergency_catering')}
+            className="rounded-2xl bg-rose-950/75 border border-rose-400/55 hover:border-rose-300 min-h-[94px] p-3 text-center flex flex-col items-center justify-center gap-2 cursor-pointer active:scale-[0.98] shadow-sm transition-all"
           >
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#65C41C] to-[#52B714] border border-[#FFD966]/55 flex items-center justify-center shadow-sm shrink-0">
-              <HeartPulse className="w-5 h-5 text-white" strokeWidth={2.2} />
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#E11D48] to-[#881337] border border-[#FFD966]/55 flex items-center justify-center shadow-sm shrink-0">
+              <Siren className="w-5 h-5 text-white" strokeWidth={2.2} />
             </div>
-            <h3 className="text-xs font-black text-white leading-snug line-clamp-2">
-              {isRtl ? 'باسط هيلثي' : 'BASIT Healthy'}
+            <h3 className="text-xs font-black text-rose-100 leading-snug line-clamp-2">
+              {isRtl ? 'طوارئ وإغاثة 24/7' : 'Emergency 24/7'}
             </h3>
           </button>
         </div>
       </section>
 
-      {/* 2. Unique Utility Gateways (Zero Duplicates from Home/BottomNav) */}
-      <div className="grid grid-cols-1 gap-2.5">
-        <button
-          type="button"
-          onClick={onOpenPaymentMethods}
-          className="w-full min-h-[54px] px-3.5 py-2.5 rounded-2xl bg-[linear-gradient(135deg,#65C41C,#52B714)] border border-[#FFD966]/65 text-white text-start flex items-center justify-between gap-3 shadow-sm cursor-pointer transition-all active:scale-[0.99]"
-        >
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-white/20 text-white flex items-center justify-center shrink-0">
-              <CreditCard className="w-5 h-5 text-white" />
+      {/* 3. Platform Utilities & Portals */}
+      <section className="space-y-2">
+        <h2 className="text-sm font-black text-white px-0.5">
+          {isRtl ? 'بوابات وخدمات مساندة' : 'Additional Portals'}
+        </h2>
+        <div className="grid grid-cols-1 gap-2">
+          <button
+            type="button"
+            onClick={() => onNavigate('card')}
+            className="rounded-2xl bg-[#38003C] border border-[#F5B335]/50 min-h-[52px] px-3.5 py-2 text-start flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99]"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-[#250027] border border-[#F5B335]/65 text-[#FFD966] flex items-center justify-center shrink-0">
+                <Crown className="w-4.5 h-4.5" />
+              </div>
+              <span className="text-xs font-black text-white truncate">
+                {isRtl ? 'كارت باسط والمزايا' : 'BASIT Card & Benefits'}
+              </span>
             </div>
-            <div className="text-xs font-black text-white truncate">
-              {isRtl ? 'طرق الدفع المعتمدة' : 'Payment Methods'}
-            </div>
-          </div>
-          <ArrowLeft className="w-4 h-4 text-white shrink-0" />
-        </button>
+            <NavArrow className="w-4 h-4 text-[#FFD966] shrink-0" />
+          </button>
 
-        <button
-          type="button"
-          onClick={onOpenAlAinWorld}
-          className="basit-royale-card min-h-[54px] px-3.5 py-2.5 rounded-2xl text-start flex items-center justify-between gap-3 cursor-pointer transition-all active:scale-[0.99]"
-        >
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#38003C] border border-[#F5B335]/70 text-[#FFD966] flex items-center justify-center shrink-0">
-              <UtensilsCrossed className="w-5 h-5 text-[#FFD966]" />
+          <button
+            type="button"
+            onClick={onOpenPaymentMethods}
+            className="w-full min-h-[52px] px-3.5 py-2 rounded-2xl bg-[linear-gradient(135deg,#65C41C,#52B714)] border border-[#FFD966]/65 text-white text-start flex items-center justify-between gap-3 shadow-sm cursor-pointer active:scale-[0.99]"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-white/20 text-white flex items-center justify-center shrink-0">
+                <CreditCard className="w-4.5 h-4.5 text-white" />
+              </div>
+              <span className="text-xs font-black text-white truncate">
+                {isRtl ? 'طرق الدفع المعتمدة' : 'Payment Methods'}
+              </span>
             </div>
-            <div className="text-xs font-black text-white truncate">
-              {isRtl ? 'عالم الزوار ومطاعم العين' : 'Al Ain Visitor World'}
-            </div>
-          </div>
-          <ArrowLeft className="w-4 h-4 text-[#FFD966] shrink-0" />
-        </button>
+            <NavArrow className="w-4 h-4 text-white shrink-0" />
+          </button>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('owner_finance')}
-          className="basit-royale-card min-h-[54px] px-3.5 py-2.5 rounded-2xl text-start flex items-center justify-between gap-3 cursor-pointer transition-all active:scale-[0.99]"
-        >
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#38003C] border border-[#F5B335]/80 text-[#FFD966] flex items-center justify-center shrink-0">
-              <Landmark className="w-5 h-5 text-[#FFD966]" />
+          <button
+            type="button"
+            onClick={onOpenAlAinWorld}
+            className="rounded-2xl bg-[#38003C] border border-[#F5B335]/50 min-h-[52px] px-3.5 py-2 text-start flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99]"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-[#250027] border border-[#F5B335]/65 text-[#FFD966] flex items-center justify-center shrink-0">
+                <UtensilsCrossed className="w-4.5 h-4.5" />
+              </div>
+              <span className="text-xs font-black text-white truncate">
+                {isRtl ? 'عالم الزوار ومطاعم العين' : 'Al Ain Visitor World'}
+              </span>
             </div>
-            <div className="text-xs font-black text-white truncate">
-              {isRtl ? 'بوابة المالك والتحكم' : 'Owner Control Portal'}
+            <NavArrow className="w-4 h-4 text-[#FFD966] shrink-0" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenAbout}
+            className="rounded-2xl bg-[#38003C] border border-[#F5B335]/50 min-h-[52px] px-3.5 py-2 text-start flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99]"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-[#250027] border border-[#F5B335]/65 text-[#FFD966] flex items-center justify-center shrink-0">
+                <Info className="w-4.5 h-4.5" />
+              </div>
+              <span className="text-xs font-black text-white truncate">
+                {isRtl ? 'عن مجموعة باسط' : 'About BASIT Group'}
+              </span>
             </div>
-          </div>
-          <ArrowLeft className="w-4 h-4 text-[#FFD966] shrink-0" />
-        </button>
-      </div>
+            <NavArrow className="w-4 h-4 text-[#FFD966] shrink-0" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('owner_finance')}
+            className="rounded-2xl bg-[#38003C] border border-[#F5B335]/50 min-h-[52px] px-3.5 py-2 text-start flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99]"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-[#250027] border border-[#F5B335]/65 text-[#FFD966] flex items-center justify-center shrink-0">
+                <Landmark className="w-4.5 h-4.5" />
+              </div>
+              <span className="text-xs font-black text-white truncate">
+                {isRtl ? 'بوابة المالك والتحكم' : 'Owner Control Portal'}
+              </span>
+            </div>
+            <NavArrow className="w-4 h-4 text-[#FFD966] shrink-0" />
+          </button>
+        </div>
+      </section>
     </div>
   );
 };

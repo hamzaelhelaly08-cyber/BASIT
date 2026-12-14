@@ -13,7 +13,7 @@ import saltHouseImg from '../assets/images/therapeutic_salt_cave_room_1795443030
 import familyTripsImg from '../assets/images/contract_nile_excursion_1796723708515.jpg';
 import coastalChaletsImg from '../assets/images/contract_northcoast_chalet_1796723707140.jpg';
 
-export const BASIT_OFFICIAL_CARD_ASSET = '/assets/aistudio/______________________________________6f28670e.png';
+export const BASIT_OFFICIAL_CARD_ASSET = '/assets/aistudio/image_34dded3f.png';
 export const BASET_FAMILY_CARD_ASSET = BASIT_OFFICIAL_CARD_ASSET;
 export const BASET_ENTERTAINMENT_HERO_ASSET = familyLeisureHeroCleanImg;
 

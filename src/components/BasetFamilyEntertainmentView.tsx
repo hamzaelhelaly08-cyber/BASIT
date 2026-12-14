@@ -319,13 +319,13 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
         </div>
 
         {/* Center Visual: Happy Family + Dates Gift Box + Mosque Backdrop */}
-        <div className="relative mx-2 mt-1 rounded-[20px] overflow-hidden border border-[#FFD966]/75 shadow-inner">
+        <div className="relative mt-1 overflow-hidden border-y border-[#FFD966]/65">
           <img
             src={familyPerksDatesHeroImg}
             alt={isRtl ? 'عائلة باسط وكارت المزايا وتمور الواحات' : 'BASIT Family Perks & Premium Dates'}
             loading="eager"
             decoding="async"
-            className="w-full aspect-[16/10] object-cover object-center"
+            className="w-full aspect-[16/10] object-cover object-center block"
           />
 
           {/* Green 700g Dates Offer Pill */}
@@ -462,7 +462,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
               key={cat.id}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className="group rounded-[20px] basit-royale-card shadow-xs overflow-hidden text-start cursor-pointer hover:border-[#FFD966] transition-all flex flex-col justify-between"
+              className="group rounded-[18px] basit-royale-card border border-[#F5B335]/50 shadow-xs overflow-hidden text-start cursor-pointer hover:border-[#FFD966] transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="relative aspect-[16/10] w-full bg-[#38003C] overflow-hidden">
@@ -471,11 +471,9 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
                     alt={isRtl ? cat.titleAr : cat.titleEn}
                     loading="lazy"
                     decoding="async"
-                    className={`w-full h-full ${
-                      cat.imageFit === 'contain' ? 'object-contain p-1' : 'object-cover'
-                    } group-hover:scale-105 transition-transform duration-300`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="absolute bottom-1.5 start-1.5 w-6 h-6 rounded-lg bg-white border border-[#F5B335]/70 shadow-xs flex items-center justify-center">
+                  <div className="absolute bottom-1.5 start-1.5 w-6 h-6 rounded-lg bg-[#350930]/90 border border-[#F5B335]/70 shadow-xs flex items-center justify-center">
                     {render3DCategoryIcon(cat.iconKind)}
                   </div>
                 </div>
@@ -510,7 +508,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-white border border-[#F5B335]/70 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[#38003C] border border-[#F5B335]/70 flex items-center justify-center shrink-0">
                   {render3DCategoryIcon(selectedCategory.iconKind)}
                 </div>
                 <div className="min-w-0">
@@ -537,9 +535,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
                 src={selectedCategory.imageUrl}
                 alt={isRtl ? selectedCategory.titleAr : selectedCategory.titleEn}
                 decoding="async"
-                className={`w-full h-full ${
-                  selectedCategory.imageFit === 'contain' ? 'object-contain p-2' : 'object-cover'
-                }`}
+                className="w-full h-full object-cover"
               />
             </div>
 

@@ -361,30 +361,32 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
             {FOOD_BENEFIT_OFFERS.map((offer) => (
               <article
                 key={offer.id}
-                className="rounded-[22px] basit-royale-card p-3 shadow-xs flex items-center gap-3"
+                className="rounded-[18px] basit-royale-card p-0 overflow-hidden border border-[#F5B335]/55 shadow-xs flex items-stretch"
               >
-                <div className="relative w-24 h-20 rounded-xl overflow-hidden border border-[#F5B335]/60 shrink-0">
+                <div className="relative w-28 sm:w-32 min-h-[104px] overflow-hidden bg-[#260422] shrink-0">
                   <img
                     src={offer.primaryImage}
                     alt={isRtl ? offer.titleAr : offer.titleEn}
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute top-1 start-1 px-1.5 py-0.5 rounded-full bg-[#D000A8] border border-[#FFD966]/70 text-white text-[9px] font-black">
+                  <span className="absolute top-1.5 start-1.5 px-1.5 py-0.5 rounded-full bg-[#D000A8] border border-[#FFD966]/70 text-white text-[9px] font-black">
                     -{offer.discountPct}%
                   </span>
                 </div>
 
-                <div className="min-w-0 flex-1 space-y-1">
-                  <div className="text-[10px] font-black text-[#FFD966] truncate">
-                    {isRtl ? offer.partnerBrandAr : offer.partnerBrandEn}
+                <div className="min-w-0 flex-1 p-3 flex flex-col justify-between gap-1.5">
+                  <div className="space-y-0.5">
+                    <div className="text-[10px] font-black text-[#FFD966] truncate">
+                      {isRtl ? offer.partnerBrandAr : offer.partnerBrandEn}
+                    </div>
+                    <h3 className="text-xs font-black text-white leading-snug line-clamp-2">
+                      {isRtl ? offer.titleAr : offer.titleEn}
+                    </h3>
                   </div>
-                  <h3 className="text-xs font-black text-white leading-snug line-clamp-2">
-                    {isRtl ? offer.titleAr : offer.titleEn}
-                  </h3>
                   <button
                     type="button"
                     onClick={() => setSelectedOffer(offer)}
-                    className="min-h-[32px] px-3.5 py-1 rounded-full bg-[linear-gradient(135deg,#FF3BCF,#D000A8)] border border-[#FFD966]/75 text-white text-[10.5px] font-black inline-flex items-center gap-1 cursor-pointer"
+                    className="self-start min-h-[32px] px-3.5 py-1 rounded-full bg-[linear-gradient(135deg,#FF3BCF,#D000A8)] border border-[#FFD966]/75 text-white text-[10.5px] font-black inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>{isRtl ? 'مشاهدة العرض' : 'View Offer'}</span>
                     <CtaArrow className="w-3 h-3" />

@@ -625,12 +625,12 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
     return (
       <div
         dir={isRtl ? 'rtl' : 'ltr'}
-        className="min-h-dvh w-full basit-app-islamic-canvas pb-[calc(5.2rem+env(safe-area-inset-bottom,0px))]"
+        className="min-h-dvh w-full basit-app-islamic-canvas pb-[calc(64px+24px+env(safe-area-inset-bottom,0px))]"
       >
         {/* PHONE 4 HEADER: Back + "حسابي" + Settings Gear */}
         <header
           data-no-islamic
-          className="rounded-b-[28px] bg-[linear-gradient(135deg,#FF3BCF_0%,#D000A8_48%,#4A004F_100%)] border-b-2 border-[#FFD966] px-4 pt-4 pb-6 text-white shadow-[0_12px_30px_-8px_rgba(255,59,207,0.55)] flex items-center justify-between"
+          className="rounded-b-[28px] bg-[linear-gradient(135deg,#FF3BCF_0%,#D000A8_48%,#4A004F_100%)] border-b-2 border-[#FFD966] px-6 pt-6 pb-6 text-white shadow-[0_12px_30px_-8px_rgba(255,59,207,0.55)] flex items-center justify-between"
         >
           <button
             type="button"
@@ -655,7 +655,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
           </button>
         </header>
 
-        <div className="px-4 -mt-5 space-y-4">
+        <div className="px-6 -mt-5 space-y-4">
           {/* Avatar + Welcome Name */}
           <div className="flex flex-col items-center text-center space-y-1.5">
             <div className="w-22 h-22 rounded-full bg-[linear-gradient(145deg,#FFD966,#F5B335)] border-4 border-[#38003C] shadow-[0_12px_26px_-6px_rgba(255,59,207,0.45)] flex items-center justify-center">
@@ -991,7 +991,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
   return (
     <div
       dir="ltr"
-      className="min-h-dvh w-full basit-app-islamic-canvas flex flex-col justify-center px-4 py-8"
+      className="min-h-dvh w-full basit-app-islamic-canvas flex flex-col justify-center px-6 pt-6 pb-[calc(64px+24px+env(safe-area-inset-bottom,0px))]"
     >
       <div className="w-full max-w-[374px] mx-auto basit-royale-card basit-signature-gold-edge rounded-[26px] p-5 sm:p-6 space-y-5">
         {/* Clean Brand Logo + Welcome BASIT Header */}

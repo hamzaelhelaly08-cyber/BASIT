@@ -5495,6 +5495,317 @@ export async function createConfiguredApp() {
     }
   });
 
+  app.get('/api/ai/status', (_req: Request, res: Response) => {
+    res.json({
+      ok: true,
+      configured: Boolean(process.env.GEMINI_API_KEY?.trim()),
+      model: 'gemini-4-hydrogen',
+      transcribeModel: 'gemini-4-hydrogen',
+    });
+  });
+
+  function normalizeAudioMimeType(raw?: unknown): string {
+    const base = typeof raw === 'string' ? raw.split(';')[0].trim().toLowerCase() : '';
+    if (base === 'audio/x-wav' || base === 'audio/wave') return 'audio/wav';
+    if (base === 'audio/x-m4a' || base === 'audio/m4a') return 'audio/mp4';
+    if (base === 'video/webm') return 'audio/webm';
+    if (base === 'video/mp4') return 'audio/mp4';
+    if (base.startsWith('audio/')) return base;
+    return 'audio/webm';
+  }
+
+  async function generateContentWithRetry<T>(
+    invoke: () => Promise<T>,
+    maxAttempts = 3
+  ): Promise<T> {
+    let lastErr: unknown;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        return await invoke();
+      } catch (err: unknown) {
+        lastErr = err;
+        const status =
+          typeof err === 'object' &&
+          err !== null &&
+          'status' in err &&
+          typeof (err as { status?: unknown }).status === 'number'
+            ? (err as { status: number }).status
+            : 0;
+        const msg = err instanceof Error ? err.message : '';
+        const isTransient =
+          status === 503 ||
+          status === 429 ||
+          status === 500 ||
+          msg.includes('"code":503') ||
+          msg.includes('UNAVAILABLE');
+        if (!isTransient || attempt >= maxAttempts) {
+          throw err;
+        }
+        await new Promise((r) => setTimeout(r, 450 * attempt));
+      }
+    }
+    throw lastErr;
+  }
+
+  app.post('/api/ai/voice-assistant', async (req: Request, res: Response) => {
+    const apiKey = process.env.GEMINI_API_KEY?.trim();
+    if (!apiKey) {
+      res.status(503).json({
+        ok: false,
+        messageAr: 'خدمة Gemini غير متاحة حالياً لعدم ضبط GEMINI_API_KEY على الخادم.',
+        messageEn: 'GEMINI_API_KEY is not configured on the server.',
+      });
+      return;
+    }
+
+    const body = (req.body || {}) as {
+      message?: unknown;
+      audioBase64?: unknown;
+      mimeType?: unknown;
+      textTranscript?: unknown;
+      context?: unknown;
+      lang?: unknown;
+      history?: unknown;
+      activeDocumentSummary?: unknown;
+    };
+
+    const audioBase64 = typeof body.audioBase64 === 'string' ? body.audioBase64.trim() : '';
+    const mimeType = normalizeAudioMimeType(body.mimeType);
+    const rawText =
+      typeof body.message === 'string' && body.message.trim()
+        ? body.message.trim()
+        : typeof body.textTranscript === 'string'
+          ? body.textTranscript.trim()
+          : '';
+    const lang = body.lang === 'en' ? 'en' : 'ar';
+    const contextLabel = typeof body.context === 'string' ? body.context.trim().slice(0, 200) : 'general';
+    const docSummary =
+      typeof body.activeDocumentSummary === 'string' ? body.activeDocumentSummary.trim().slice(0, 1500) : '';
+
+    if (!audioBase64 && !rawText) {
+      res.status(400).json({
+        ok: false,
+        messageAr: 'يرجى التحدث في المايك أو كتابة طلبك للمساعد الذكي.',
+        messageEn: 'Please provide audio or a text prompt.',
+      });
+      return;
+    }
+    if (audioBase64.length > 7_000_000) {
+      res.status(413).json({
+        ok: false,
+        messageAr: 'حجم التسجيل الصوتي كبير جداً.',
+        messageEn: 'Audio payload exceeds limit.',
+      });
+      return;
+    }
+
+    try {
+      const genaiPkg = ['@google', 'genai'].join('/');
+      const { GoogleGenAI, Type } = (await import(genaiPkg)) as typeof import('@google/genai');
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+      });
+
+      let transcript = rawText.slice(0, 3000);
+      if (audioBase64) {
+        const cleanBase64 = audioBase64.includes(',') ? audioBase64.split(',').pop() || '' : audioBase64;
+        if (!cleanBase64) {
+          res.status(400).json({
+            ok: false,
+            messageAr: 'بيانات الصوت المرسلة فارغة.',
+          });
+          return;
+        }
+        const transcribeResp = await generateContentWithRetry(() =>
+          ai.models.generateContent({
+            model: 'gemini-4-hydrogen',
+            contents: {
+              parts: [
+                {
+                  inlineData: {
+                    mimeType,
+                    data: cleanBase64,
+                  },
+                },
+                {
+                  text: 'Transcribe the spoken audio verbatim in its original language (Arabic or English) without extra commentary. If there is no clear human speech or only silence/noise, respond with exactly: [SILENT]',
+                },
+              ],
+            },
+          })
+        );
+        const spoken = (transcribeResp.text || '').trim();
+        if (spoken && spoken.toUpperCase() !== '[SILENT]' && spoken.toUpperCase() !== 'SILENT') {
+          transcript = spoken;
+        }
+      }
+
+      if (!transcript) {
+        res.status(422).json({
+          ok: false,
+          messageAr: 'لم يتم التقاط كلام واضح في التسجيل. حاول التحدث بوضوح بالقرب من الميكروفون.',
+        });
+        return;
+      }
+
+      const rawHistory = Array.isArray(body.history) ? body.history.slice(-8) : [];
+      const historyLines = rawHistory
+        .map((h) => {
+          if (!h || typeof h !== 'object') return '';
+          const r = (h as { role?: unknown }).role === 'model' ? 'Assistant' : 'User';
+          const t = typeof (h as { text?: unknown }).text === 'string' ? (h as { text: string }).text.trim() : '';
+          return t ? `${r}: ${t.slice(0, 400)}` : '';
+        })
+        .filter(Boolean)
+        .join('\n');
+
+      const prompt = [
+        'You are the interactive Gemini Smart Assistant inside BASIT (باسط | للشركة الوطنية اللوجستية & Green Nile Harvest Export).',
+        `Respond warmly and concisely in ${lang === 'en' ? 'English' : 'Arabic'} in replyText.`,
+        `Screen context: ${contextLabel}.`,
+        docSummary ? `Current open document summary:\n${docSummary}` : '',
+        historyLines ? `Recent conversation:\n${historyLines}` : '',
+        `User command / speech:\n"${transcript}"`,
+        'Return strict JSON matching the schema:',
+        '- intent: choose "create_commercial_invoice" if user asks to create/draft a commercial invoice/export bill of lading; "add_invoice_item" if adding a line item/goods row to a document/invoice; "update_invoice_fields" if changing consignee, exporter, port, BL no, freight, insurance, or dates; "open_document" if asking to open quotation/HACCP/test sample/menu catalog/operations order; "navigate" if asking to go to a section (menus, healthy, baset_meals, gnh_export, basit_zero, central_kitchens, business, card, orders); "finance_parse" if dictating an accounting entry; otherwise "chat".',
+        '- Fill invoiceAction fields ONLY when relevant to the user command.',
+      ]
+        .filter(Boolean)
+        .join('\n\n');
+
+      const aiResp = await generateContentWithRetry(() =>
+        ai.models.generateContent({
+          model: 'gemini-4-hydrogen',
+          contents: prompt,
+        config: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              replyText: { type: Type.STRING },
+              intent: { type: Type.STRING },
+              route: { type: Type.STRING },
+              docType: { type: Type.STRING },
+              parsedFinance: {
+                type: Type.OBJECT,
+                properties: {
+                  amountEGP: { type: Type.NUMBER },
+                  partyName: { type: Type.STRING },
+                  purpose: { type: Type.STRING },
+                  originLabel: { type: Type.STRING },
+                  direction: { type: Type.STRING },
+                  category: { type: Type.STRING },
+                  urgency: { type: Type.STRING },
+                },
+              },
+              invoiceAction: {
+                type: Type.OBJECT,
+                properties: {
+                  consigneeName: { type: Type.STRING },
+                  consigneeAddress: { type: Type.STRING },
+                  consigneeVat: { type: Type.STRING },
+                  notifyPartyName: { type: Type.STRING },
+                  blNumber: { type: Type.STRING },
+                  bookingRef: { type: Type.STRING },
+                  acidNumber: { type: Type.STRING },
+                  vesselVoyage: { type: Type.STRING },
+                  portOfLoading: { type: Type.STRING },
+                  portOfDischarge: { type: Type.STRING },
+                  incoterms: { type: Type.STRING },
+                  paymentTerms: { type: Type.STRING },
+                  currency: { type: Type.STRING },
+                  seaFreight: { type: Type.NUMBER },
+                  marineInsurance: { type: Type.NUMBER },
+                  itemDescription: { type: Type.STRING },
+                  itemMarks: { type: Type.STRING },
+                  itemHsCode: { type: Type.STRING },
+                  itemSpec: { type: Type.STRING },
+                  itemQty: { type: Type.NUMBER },
+                  itemUnitPrice: { type: Type.NUMBER },
+                },
+              },
+            },
+          },
+        },
+        })
+      );
+
+      let parsedJson: Record<string, unknown> = {};
+      try {
+        parsedJson = JSON.parse((aiResp.text || '{}').trim()) as Record<string, unknown>;
+      } catch {
+        parsedJson = { replyText: aiResp.text || transcript, intent: 'chat' };
+      }
+
+      const parsedFinRaw =
+        parsedJson.parsedFinance && typeof parsedJson.parsedFinance === 'object'
+          ? (parsedJson.parsedFinance as Record<string, unknown>)
+          : {};
+      const invRaw =
+        parsedJson.invoiceAction && typeof parsedJson.invoiceAction === 'object'
+          ? (parsedJson.invoiceAction as Record<string, unknown>)
+          : {};
+
+      res.json({
+        ok: true,
+        transcript,
+        replyText: String(parsedJson.replyText || 'تم استلام طلبك وتنفيذه عبر مساعد باسط الذكي.').trim(),
+        intent: String(parsedJson.intent || 'chat'),
+        route: String(parsedJson.route || ''),
+        docType: String(parsedJson.docType || ''),
+        parsed: {
+          transcript,
+          amountEGP: Number(parsedFinRaw.amountEGP || invRaw.itemUnitPrice || 0) || 0,
+          partyName: String(parsedFinRaw.partyName || invRaw.consigneeName || '').trim(),
+          purpose: String(parsedFinRaw.purpose || invRaw.itemDescription || transcript).trim(),
+          originLabel: String(parsedFinRaw.originLabel || parsedFinRaw.purpose || transcript).trim(),
+          direction: parsedFinRaw.direction === 'outflow' ? 'outflow' : 'inflow',
+          category: String(parsedFinRaw.category || 'other'),
+          urgency:
+            parsedFinRaw.urgency === 'emergency' || parsedFinRaw.urgency === 'urgent'
+              ? parsedFinRaw.urgency
+              : 'normal',
+        },
+        invoiceAction: {
+          consigneeName: String(invRaw.consigneeName || '').trim(),
+          consigneeAddress: String(invRaw.consigneeAddress || '').trim(),
+          consigneeVat: String(invRaw.consigneeVat || '').trim(),
+          notifyPartyName: String(invRaw.notifyPartyName || '').trim(),
+          blNumber: String(invRaw.blNumber || '').trim(),
+          bookingRef: String(invRaw.bookingRef || '').trim(),
+          acidNumber: String(invRaw.acidNumber || '').trim(),
+          vesselVoyage: String(invRaw.vesselVoyage || '').trim(),
+          portOfLoading: String(invRaw.portOfLoading || '').trim(),
+          portOfDischarge: String(invRaw.portOfDischarge || '').trim(),
+          incoterms: String(invRaw.incoterms || '').trim(),
+          paymentTerms: String(invRaw.paymentTerms || '').trim(),
+          currency: String(invRaw.currency || '').trim(),
+          seaFreight: Number(invRaw.seaFreight || 0) || 0,
+          marineInsurance: Number(invRaw.marineInsurance || 0) || 0,
+          itemDescription: String(invRaw.itemDescription || '').trim(),
+          itemMarks: String(invRaw.itemMarks || '').trim(),
+          itemHsCode: String(invRaw.itemHsCode || '').trim(),
+          itemSpec: String(invRaw.itemSpec || '').trim(),
+          itemQty: Number(invRaw.itemQty || 0) || 0,
+          itemUnitPrice: Number(invRaw.itemUnitPrice || 0) || 0,
+        },
+      });
+    } catch (err: unknown) {
+      const status =
+        typeof err === 'object' && err !== null && 'status' in err && typeof (err as { status?: unknown }).status === 'number'
+          ? (err as { status: number }).status
+          : 502;
+      const errMsg = err instanceof Error ? err.message : 'Gemini voice assistant failed';
+      console.error('[api/ai/voice-assistant] error:', status, errMsg);
+      res.status(status >= 400 && status < 600 ? status : 502).json({
+        ok: false,
+        messageAr: `تعذر تشغيل مساعد Gemini الصوتي: ${errMsg}`,
+        messageEn: errMsg,
+      });
+    }
+  });
+
   // =========================================================================
   // STRICT APP-OWNER-ONLY EXECUTIVE FINANCIAL DASHBOARD (/api/owner-finance/*)
   // Isolated strictly to hamzaelhelaly08@gmail.com (NEVER finance_admin/basit_admin)
@@ -8360,9 +8671,7 @@ export async function createConfiguredApp() {
     };
 
     const audioBase64 = typeof body.audioBase64 === 'string' ? body.audioBase64.trim() : '';
-    const mimeType = typeof body.mimeType === 'string' && body.mimeType.startsWith('audio/')
-      ? body.mimeType.split(';')[0].trim()
-      : 'audio/webm';
+    const mimeType = normalizeAudioMimeType(body.mimeType);
     let transcript = typeof body.textTranscript === 'string' ? body.textTranscript.trim().slice(0, 2000) : '';
 
     if (!audioBase64 && !transcript) {
@@ -8384,23 +8693,32 @@ export async function createConfiguredApp() {
 
       if (audioBase64) {
         const cleanBase64 = audioBase64.includes(',') ? audioBase64.split(',').pop() || '' : audioBase64;
-        const transcribeResp = await ai.models.generateContent({
-          model: 'gemini-3.5-transcribe',
-          contents: {
-            parts: [
-              {
-                inlineData: {
-                  mimeType,
-                  data: cleanBase64,
+        if (!cleanBase64) {
+          res.status(400).json({ ok: false, messageAr: 'بيانات الصوت المرسلة فارغة.' });
+          return;
+        }
+        const transcribeResp = await generateContentWithRetry(() =>
+          ai.models.generateContent({
+            model: 'gemini-4-hydrogen',
+            contents: {
+              parts: [
+                {
+                  inlineData: {
+                    mimeType,
+                    data: cleanBase64,
+                  },
                 },
-              },
-              {
-                text: 'حوّل الكلام الصوتي بدقة تامة إلى نص عربي واضح كما نطقه المتحدث دون إضافة تعليقات.',
-              },
-            ],
-          },
-        });
-        transcript = (transcribeResp.text || '').trim();
+                {
+                  text: 'حوّل الكلام الصوتي بدقة تامة إلى نص واضح كما نطقه المتحدث دون إضافة تعليقات. إذا كان التسجيل صامتاً أو بدون كلام واضح أجب فقط بـ: [SILENT]',
+                },
+              ],
+            },
+          })
+        );
+        const spoken = (transcribeResp.text || '').trim();
+        if (spoken && spoken.toUpperCase() !== '[SILENT]' && spoken.toUpperCase() !== 'SILENT') {
+          transcript = spoken;
+        }
       }
 
       if (!transcript) {
@@ -8408,9 +8726,10 @@ export async function createConfiguredApp() {
         return;
       }
 
-      const parseResp = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
-        contents: `استخرج الحقول المالية من الجملة التالية في نظام باسط المحاسبي (سياق الشاشة: ${String(body.context || 'عام')}):\n"${transcript}"`,
+      const parseResp = await generateContentWithRetry(() =>
+        ai.models.generateContent({
+          model: 'gemini-4-hydrogen',
+          contents: `استخرج الحقول المالية من الجملة التالية في نظام باسط المحاسبي (سياق الشاشة: ${String(body.context || 'عام')}):\n"${transcript}"`,
         config: {
           responseMimeType: 'application/json',
           responseSchema: {
@@ -8427,7 +8746,8 @@ export async function createConfiguredApp() {
             },
           },
         },
-      });
+        })
+      );
 
       let extracted: Record<string, unknown> = { transcript };
       try {
@@ -8462,9 +8782,13 @@ export async function createConfiguredApp() {
         },
       });
     } catch (err: unknown) {
+      const status =
+        typeof err === 'object' && err !== null && 'status' in err && typeof (err as { status?: unknown }).status === 'number'
+          ? (err as { status: number }).status
+          : 502;
       const errMsg = err instanceof Error ? err.message : 'Voice transcription failed';
-      console.error('[api/finance/voice-transcribe] error:', errMsg);
-      res.status(502).json({
+      console.error('[api/finance/voice-transcribe] error:', status, errMsg);
+      res.status(status >= 400 && status < 600 ? status : 502).json({
         ok: false,
         messageAr: `تعذر معالجة الصوت بالذكاء الاصطناعي: ${errMsg}`,
       });

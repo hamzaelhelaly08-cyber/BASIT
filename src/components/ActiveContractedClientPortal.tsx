@@ -659,13 +659,13 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                     key={offer.id}
                     className="rounded-2xl border border-[#F5B335]/55 bg-[#38003C] overflow-hidden"
                   >
-                    <div className="flex gap-3 p-3">
+                    <div className="flex items-stretch">
                       <img
                         src={offer.primaryImage}
                         alt={isRtl ? offer.titleAr : offer.titleEn}
-                        className="w-20 h-20 rounded-xl object-cover shrink-0 border border-[#F5B335]/60"
+                        className="w-24 sm:w-28 min-h-[100px] object-cover shrink-0"
                       />
-                      <div className="min-w-0 flex-1 space-y-1">
+                      <div className="min-w-0 flex-1 p-3 space-y-1">
                         <div className="flex items-start justify-between gap-1.5">
                           <h4 className="text-xs font-black text-white leading-snug">
                             {isRtl ? offer.titleAr : offer.titleEn}
@@ -688,7 +688,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                       </div>
                     </div>
 
-                    <div className="px-3 pb-3">
+                    <div className="p-3 pt-2.5">
                       {!isExpanded ? (
                         <button
                           type="button"

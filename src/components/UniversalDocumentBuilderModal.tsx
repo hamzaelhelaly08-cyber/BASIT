@@ -14,9 +14,16 @@ import {
   X,
   Smartphone,
   LayoutGrid,
+  Maximize2,
+  Minimize2,
+  Sparkles,
 } from 'lucide-react';
-import { BasitBrandMark } from './BasitBrandMark';
+import { BASIT_OFFICIAL_LOGO_PNG } from './BasitBrandMark';
 import { RealQrCode } from './RealQrCode';
+import { ResponsiveA4SheetScaler } from './ResponsiveA4SheetScaler';
+import { SmartVoiceMicButton } from './SmartVoiceMicButton';
+import { GeminiAssistantModal } from './GeminiAssistantModal';
+import type { GeminiAssistantResponse } from '../services/aiAssistantService';
 import {
   buildOfficialPdfFilename,
   exportElementsToA4Pdf,
@@ -83,7 +90,9 @@ export const UniversalDocumentBuilderModal: React.FC<
 }) => {
   const [docType, setDocType] = useState<UniversalDocType>(initialType);
   const [mobileSheetMode, setMobileSheetMode] = useState<'cards' | 'a4_pan'>('cards');
+  const [fitToScreen, setFitToScreen] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
+  const [geminiModalOpen, setGeminiModalOpen] = useState(false);
   const [isExportingPdf, setIsExportingPdf] = useState(false);
   const [pdfFeedback, setPdfFeedback] = useState<{
     type: 'success' | 'error';
@@ -245,6 +254,52 @@ export const UniversalDocumentBuilderModal: React.FC<
     );
   };
 
+  const applyGeminiActionToBuilder = (res: GeminiAssistantResponse) => {
+    const action = res.invoiceAction;
+    if (action?.bookingRef || action?.blNumber) {
+      setDocNumber(action.bookingRef || action.blNumber || docNumber);
+    }
+    if (action?.consigneeName || res.parsed?.partyName) {
+      setRecipientOrg(action?.consigneeName || res.parsed?.partyName || recipientOrg);
+    }
+    if (action?.consigneeAddress) setRecipientAddress(action.consigneeAddress);
+    if (action?.consigneeVat) setRecipientTaxId(action.consigneeVat);
+    if (action?.paymentTerms || res.parsed?.purpose) {
+      setNotes(
+        [action?.incoterms, action?.paymentTerms, res.parsed?.purpose]
+          .filter(Boolean)
+          .join(' · ')
+      );
+    }
+
+    const itemDesc = action?.itemDescription || res.parsed?.purpose;
+    if (itemDesc && (action?.itemUnitPrice || res.parsed?.amountEGP || action?.itemQty)) {
+      const qty = Number(action?.itemQty) || 1;
+      const unitPrice = Number(action?.itemUnitPrice) || Number(res.parsed?.amountEGP) || 0;
+      const newItem: DocItem = {
+        id: `gemini-${Date.now()}`,
+        description: itemDesc,
+        portionSpec:
+          action?.itemSpec ||
+          (action?.itemHsCode ? `بند جمركي ${action.itemHsCode}` : 'حصة / توريد قياسي'),
+        quantity: qty,
+        unitPrice,
+      };
+      setItems((prev) =>
+        res.intent === 'add_invoice_item' ? [...prev, newItem] : [newItem]
+      );
+    }
+
+    if (res.docType === 'quotation') setDocType('quotation');
+    else if (res.docType === 'commercial_invoice') setDocType('commercial_invoice');
+    else if (res.docType === 'delivery_order') setDocType('delivery_statement');
+
+    setPdfFeedback({
+      type: 'success',
+      text: res.replyText || 'تم تحديث بنود المستند بالصوت عبر Gemini.',
+    });
+  };
+
   const subtotal = items.reduce(
     (sum, item) => sum + Number(item.quantity) * Number(item.unitPrice),
     0
@@ -400,28 +455,51 @@ export const UniversalDocumentBuilderModal: React.FC<
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setGeminiModalOpen(true)}
+              className="px-3 py-2 rounded-xl text-xs font-black bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422] flex items-center gap-1.5 cursor-pointer shadow-xs"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>مساعد Gemini الصوتي</span>
+            </button>
+
             {!isLandscapeMenu && (
-              <button
-                type="button"
-                onClick={() => setIsEditing((p) => !p)}
-                className={`px-3 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer ${
-                  isEditing
-                    ? 'bg-[#D41872] text-white text-slate-950'
-                    : 'bg-slate-800 text-white hover:bg-slate-700'
-                }`}
-              >
-                {isEditing ? (
-                  <>
-                    <Eye className="w-3.5 h-3.5" />
-                    <span>معاينة عرض السعر</span>
-                  </>
-                ) : (
-                  <>
-                    <Edit3 className="w-3.5 h-3.5" />
-                    <span>تعديل البنود والبيانات</span>
-                  </>
-                )}
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={() => setFitToScreen((p) => !p)}
+                  className="px-3 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-amber-300 hover:bg-slate-700 transition-all flex items-center gap-1.5 cursor-pointer"
+                >
+                  {fitToScreen ? (
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  ) : (
+                    <Minimize2 className="w-3.5 h-3.5" />
+                  )}
+                  <span>{fitToScreen ? 'حجم 100%' : 'ملائمة الشاشة'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsEditing((p) => !p)}
+                  className={`px-3 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer ${
+                    isEditing
+                      ? 'bg-[#D41872] text-white'
+                      : 'bg-slate-800 text-white hover:bg-slate-700'
+                  }`}
+                >
+                  {isEditing ? (
+                    <>
+                      <Eye className="w-3.5 h-3.5" />
+                      <span>معاينة عرض السعر</span>
+                    </>
+                  ) : (
+                    <>
+                      <Edit3 className="w-3.5 h-3.5" />
+                      <span>تعديل البنود والبيانات</span>
+                    </>
+                  )}
+                </button>
+              </>
             )}
 
             <button
@@ -507,14 +585,26 @@ export const UniversalDocumentBuilderModal: React.FC<
           </div>
 
           {!isLandscapeMenu && isEditing && (
-            <button
-              type="button"
-              onClick={handleAddItem}
-              className="px-3 py-1.5 rounded-xl bg-[#D41872]/15 text-[#D41872] font-extrabold flex items-center gap-1 cursor-pointer"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>إضافة بند للاختبار ({items.length})</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="w-56">
+                <SmartVoiceMicButton
+                  context={`doc_builder_${docType}`}
+                  mode="assistant"
+                  labelAr="إملاء فاتورة أو بند بالمايك"
+                  onParsed={() => {}}
+                  onAssistantResponse={applyGeminiActionToBuilder}
+                  onError={(msg) => setPdfFeedback({ type: 'error', text: msg })}
+                />
+              </div>
+              <button
+                type="button"
+                onClick={handleAddItem}
+                className="px-3 py-1.5 rounded-xl bg-[#D41872]/15 text-[#D41872] font-extrabold flex items-center gap-1 cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>إضافة بند للاختبار ({items.length})</span>
+              </button>
+            </div>
           )}
         </div>
 
@@ -958,54 +1048,71 @@ export const UniversalDocumentBuilderModal: React.FC<
             const rowOffset = pageIndex === 0 ? 1 : 8 + (pageIndex - 1) * 12;
 
             return (
-              <div
-                key={`ub-a4-${pageIndex}`}
-                ref={(el) => {
-                  pageRefs.current[pageIndex] = el;
-                }}
-                dir="rtl"
-                className="ce-a4-page mx-auto w-full max-w-[210mm] bg-white text-slate-900 rounded-2xl p-6 sm:p-9 shadow-2xl border border-slate-300 flex flex-col justify-between space-y-5"
-                style={{ minHeight: '296mm', fontFamily: 'Cairo, sans-serif' }}
+              <ResponsiveA4SheetScaler
+                key={`ub-a4-scale-${pageIndex}`}
+                targetWidthPx={794}
+                fitToScreen={fitToScreen}
               >
-                <div className="space-y-5">
-                  {/* Letterhead Header */}
-                  <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b-2 border-[#D41872] pb-4">
-                    <div className="text-right">
-                      <h2 className="font-black text-lg sm:text-xl text-[#1F1F24] leading-tight">
-                        BASIT | باسط — الشركة الوطنية اللوجستية
-                      </h2>
-                      <p className="text-xs font-bold text-[#D41872] mt-0.5">
+                <div
+                  ref={(el) => {
+                    pageRefs.current[pageIndex] = el;
+                  }}
+                  dir="rtl"
+                  className="ce-a4-page w-[794px] bg-white text-slate-900 px-8 py-7 shadow-2xl border border-slate-300 flex flex-col justify-between space-y-4"
+                  style={{ minHeight: '1120px', fontFamily: 'Cairo, sans-serif' }}
+                >
+                  <div className="space-y-4">
+                    {/* Official Image-1 Letterhead Title + Gold Bar */}
+                    <div className="text-center pb-1">
+                      <div className="text-[20px] font-black tracking-wide text-[#16365C] uppercase">
+                        {titles[docType].en}
+                      </div>
+                      <div className="text-[16px] font-black text-[#16365C] mt-0.5">
                         {titles[docType].ar}
-                      </p>
-                      <div className="text-[11px] text-slate-600 space-y-0.5 mt-1 font-medium">
-                        <p>
-                          سجل تجاري: <strong className="font-mono">19132</strong> ·
-                          البطاقة الضريبية:{' '}
-                          <strong className="font-mono">725-995-758</strong>
-                        </p>
                       </div>
+                      <div className="h-[3px] w-full bg-[#D4A438] mt-2 rounded-full" />
                     </div>
 
-                    <div className="flex items-center gap-3">
-                      <BasitBrandMark size="md" isRtl />
-                      <div className="text-left flex flex-col items-end">
-                        <div className="w-12 h-12 rounded-xl bg-slate-100 p-1 border border-slate-300 mb-1">
-                          <QrCode className="w-full h-full text-slate-800" />
+                    {/* Unified BASIT Brand & Metadata Band */}
+                    <div className="bg-[#F4F7FA] border border-[#CBD5E1] rounded-lg px-4 py-3 flex items-center justify-between gap-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-12 h-12 rounded-xl border-2 border-[#16365C] bg-white p-1 flex items-center justify-center shrink-0">
+                          <img
+                            src={BASIT_OFFICIAL_LOGO_PNG}
+                            alt="BASIT"
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-contain"
+                          />
                         </div>
-                        <span className="text-[10px] font-mono font-bold text-slate-700">
-                          {docNumber}
-                        </span>
-                        <span className="text-[10px] font-bold text-slate-500">
-                          صفحة {pageIndex + 1} / {itemPages.length}
-                        </span>
+                        <div className="text-right">
+                          <h2 className="font-black text-base text-[#16365C] leading-tight">
+                            BASIT | باسط — الشركة الوطنية اللوجستية
+                          </h2>
+                          <div className="text-[11px] text-slate-600 font-bold mt-0.5">
+                            سجل تجاري: <strong className="font-mono">19132</strong> · البطاقة الضريبية:{' '}
+                            <strong className="font-mono">725-995-758</strong>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-3 shrink-0">
+                        <div className="w-11 h-11 rounded-lg bg-white p-1 border border-[#CBD5E1]">
+                          <QrCode className="w-full h-full text-[#16365C]" />
+                        </div>
+                        <div className="text-left text-[11px] leading-relaxed">
+                          <div className="font-mono font-black text-[#16365C]">{docNumber}</div>
+                          <div className="font-mono font-bold text-slate-700">{docDate}</div>
+                          <div className="text-[10px] font-bold text-slate-500">
+                            صفحة {pageIndex + 1} / {itemPages.length}
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Metadata & Recipient only on Page 1 */}
-                  {isFirstPage && (
-                    <>
-                      <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    {/* Metadata & Recipient only on Page 1 */}
+                    {isFirstPage && (
+                      <>
+                        <div className="p-3 rounded-lg bg-[#F4F7FA] border border-[#CBD5E1] grid grid-cols-3 gap-3 text-xs">
                         <div>
                           <span className="text-[10px] text-slate-500 font-bold block">
                             رقم المستند:
@@ -1114,11 +1221,11 @@ export const UniversalDocumentBuilderModal: React.FC<
                     </>
                   )}
 
-                  {/* Line Items Table (Horizontally scrollable on narrow mobile screens so columns never crush) */}
-                  <div className="border border-slate-300 rounded-xl overflow-x-auto">
-                    <table className="w-full min-w-[600px] text-xs text-right border-collapse table-fixed">
+                  {/* Line Items Table (Fixed crisp desktop layout inside ResponsiveA4SheetScaler) */}
+                  <div className="border border-[#94A3B8] rounded-md overflow-hidden">
+                    <table className="w-full text-xs text-right border-collapse table-fixed">
                       <thead>
-                        <tr className="bg-slate-900 text-white font-bold">
+                        <tr className="bg-[#16365C] text-white font-bold">
                           <th className="p-2.5 w-9 text-center">م</th>
                           <th className="p-2.5 w-[38%]">بيان الصنف / الخدمة</th>
                           <th className="p-2.5 w-[20%]">المواصفة</th>
@@ -1292,16 +1399,16 @@ export const UniversalDocumentBuilderModal: React.FC<
                               <span>+ {vatAmount.toLocaleString()} ج.م</span>
                             </div>
                           )}
-                          <div className="flex justify-between font-black text-sm text-slate-950 pt-2 border-t border-slate-300">
-                            <span>الإجمالي المستحق:</span>
-                            <span className="text-[#D41872]">
+                          <div className="flex justify-between font-black text-sm text-[#16365C] p-2 bg-[#FFF3BF] border border-[#D4A438] rounded-md mt-2">
+                            <span>الإجمالي المستحق (TOTAL):</span>
+                            <span>
                               {grandTotal.toLocaleString()} ج.م
                             </span>
                           </div>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-6 pt-4 border-t-2 border-slate-900 text-center text-xs">
+                      <div className="grid grid-cols-2 gap-6 pt-4 border-t-2 border-[#16365C] text-center text-xs">
                         <div>
                           <span className="font-bold text-slate-500 block">
                             إعداد ومراجعة الحسابات
@@ -1314,7 +1421,7 @@ export const UniversalDocumentBuilderModal: React.FC<
                           <span className="font-bold text-slate-500 block">
                             اعتماد الإدارة المركزية والتشغيل
                           </span>
-                          <span className="font-black text-slate-900 block mt-2">
+                          <span className="font-black text-[#16365C] block mt-2">
                             م/ مصطفى شعبان عبد العليم
                           </span>
                         </div>
@@ -1333,11 +1440,20 @@ export const UniversalDocumentBuilderModal: React.FC<
                   </span>
                 </div>
               </div>
+              </ResponsiveA4SheetScaler>
             );
           })
           )}
         </div>
       </div>
+
+      <GeminiAssistantModal
+        isOpen={geminiModalOpen}
+        onClose={() => setGeminiModalOpen(false)}
+        lang={isRtl ? 'ar' : 'en'}
+        contextLabel={`doc_builder_${docType}`}
+        onExecuteAction={applyGeminiActionToBuilder}
+      />
     </div>
   );
 };

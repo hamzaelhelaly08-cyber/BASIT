@@ -4,7 +4,6 @@ import {
   Printer,
   Download,
   CheckCircle2,
-  Eye,
   AlertCircle,
   Loader2,
   Layers,
@@ -15,10 +14,17 @@ import {
   RotateCcw,
   ArrowUp,
   ArrowDown,
+  Maximize2,
+  Minimize2,
+  Sparkles,
+  Eye,
 } from 'lucide-react';
 import { PrintableDocData, PrintableDocType } from '../types/dashboard';
-import { BasitBrandMark } from './BasitBrandMark';
+import { BASIT_OFFICIAL_LOGO_PNG } from './BasitBrandMark';
 import { SmartVoiceMicButton } from './SmartVoiceMicButton';
+import { ResponsiveA4SheetScaler } from './ResponsiveA4SheetScaler';
+import { GeminiAssistantModal } from './GeminiAssistantModal';
+import type { GeminiAssistantResponse } from '../services/aiAssistantService';
 import {
   buildOfficialPdfFilename,
   exportElementsToA4Pdf,
@@ -39,6 +45,8 @@ interface AccountingConfig {
   discountPct: number;
   taxPct: number;
   extraFees: number;
+  seaFreight: number;
+  marineInsurance: number;
 }
 
 interface EditableDocState {
@@ -87,7 +95,6 @@ function parseMonetaryLineTotal(
   const totalRaw = String(item.totalPrice ?? '').trim();
   const normTotal = normalizeDigits(totalRaw);
 
-  // Exclude stage/label markers or percentages like "المرحلة 01", "البند 03", "100%"
   if (
     totalRaw.includes('المرحلة') ||
     totalRaw.includes('البند') ||
@@ -101,9 +108,8 @@ function parseMonetaryLineTotal(
     return null;
   }
 
-  // If totalPrice is a pure number or includes a currency unit, trust its numeric value
   const isPureNumeric = /^-?\d+(?:\.\d+)?$/.test(normTotal);
-  const hasCurrencyHint = /(ج\.م|EGP|SAR|AED|QAR|OMR|USD|ر\.س|د\.إ|ر\.ق|ر\.ع|\$)/i.test(
+  const hasCurrencyHint = /(ج\.م|EGP|SAR|AED|QAR|OMR|USD|EUR|ر\.س|د\.إ|ر\.ق|ر\.ع|\$|€)/i.test(
     totalRaw
   );
   if (isPureNumeric || hasCurrencyHint) {
@@ -111,7 +117,6 @@ function parseMonetaryLineTotal(
     if (parsed !== null) return parsed;
   }
 
-  // Otherwise fallback to qty * unitPrice when both are numeric
   if (qty !== null && price !== null) {
     return qty * price;
   }
@@ -122,10 +127,108 @@ function parseMonetaryLineTotal(
 function formatMoney(amount: number, currency: string): string {
   const safe = Number.isFinite(amount) ? amount : 0;
   const formatted = safe.toLocaleString('en-US', {
-    minimumFractionDigits: Number.isInteger(safe) ? 0 : 2,
+    minimumFractionDigits: Number.isInteger(safe) && currency !== '$' ? 0 : 2,
     maximumFractionDigits: 2,
   });
+  if (currency === '$') return `$${formatted}`;
+  if (currency === '€') return `€${formatted}`;
   return `${formatted} ${currency}`;
+}
+
+function numberToEnglishWords(num: number): string {
+  const whole = Math.floor(Math.max(0, num));
+  if (whole === 0) return 'ZERO';
+  const ones = [
+    '',
+    'ONE',
+    'TWO',
+    'THREE',
+    'FOUR',
+    'FIVE',
+    'SIX',
+    'SEVEN',
+    'EIGHT',
+    'NINE',
+    'TEN',
+    'ELEVEN',
+    'TWELVE',
+    'THIRTEEN',
+    'FOURTEEN',
+    'FIFTEEN',
+    'SIXTEEN',
+    'SEVENTEEN',
+    'EIGHTEEN',
+    'NINETEEN',
+  ];
+  const tens = ['', '', 'TWENTY', 'THIRTY', 'FORTY', 'FIFTY', 'SIXTY', 'SEVENTY', 'EIGHTY', 'NINETY'];
+  const scales = ['', 'THOUSAND', 'MILLION', 'BILLION'];
+
+  const chunkToWords = (n: number): string => {
+    const parts: string[] = [];
+    if (n >= 100) {
+      parts.push(`${ones[Math.floor(n / 100)]} HUNDRED`);
+      n %= 100;
+    }
+    if (n >= 20) {
+      parts.push(tens[Math.floor(n / 10)] + (n % 10 ? ` ${ones[n % 10]}` : ''));
+    } else if (n > 0) {
+      parts.push(ones[n]);
+    }
+    return parts.join(' ');
+  };
+
+  let remaining = whole;
+  let scaleIdx = 0;
+  const chunks: string[] = [];
+  while (remaining > 0 && scaleIdx < scales.length) {
+    const chunk = remaining % 1000;
+    if (chunk > 0) {
+      const w = chunkToWords(chunk);
+      chunks.unshift(scales[scaleIdx] ? `${w} ${scales[scaleIdx]}` : w);
+    }
+    remaining = Math.floor(remaining / 1000);
+    scaleIdx += 1;
+  }
+  return chunks.join(' ').trim();
+}
+
+function currencyWordsLabel(currency: string): string {
+  switch (currency) {
+    case '$':
+      return 'US DOLLARS';
+    case '€':
+      return 'EUROS';
+    case 'ر.س':
+      return 'SAUDI RIYALS';
+    case 'د.إ':
+      return 'UAE DIRHAMS';
+    case 'ر.ق':
+      return 'QATARI RIYALS';
+    case 'ر.ع':
+      return 'OMANI RIALS';
+    default:
+      return 'EGYPTIAN POUNDS';
+  }
+}
+
+function getEnglishHeadline(docType: PrintableDocType): string {
+  switch (docType) {
+    case 'commercial_invoice':
+      return 'COMMERCIAL INVOICE';
+    case 'quotation':
+      return 'OFFICIAL COMMERCIAL QUOTATION';
+    case 'haccp_certificate':
+      return 'HACCP & FOOD SAFETY REPORT';
+    case 'test_sample':
+      return 'TECHNICAL TEST SAMPLE DISPATCH';
+    case 'menu_catalog':
+      return 'CORPORATE MENU CATALOG';
+    case 'charity_delegation':
+      return 'CHARITY DELEGATION CERTIFICATE';
+    case 'operations_order':
+    default:
+      return 'OPERATIONS & DISPATCH ORDER';
+  }
 }
 
 function buildDefaultDoc(
@@ -135,72 +238,205 @@ function buildDefaultDoc(
   const todayStr = new Date().toISOString().slice(0, 10);
   const dateSeqCode = todayStr.replace(/-/g, '');
 
+  const baseExporter = {
+    exporterName: customData?.exporterName || 'BASIT | باسط — WATANIYA LOGISTICS CO.',
+    exporterAddress: customData?.exporterAddress || 'Badr Industrial Zone & Cairo Export Hub, Egypt',
+    exporterTaxId: customData?.exporterTaxId || 'Tax ID: 725-995-758 · CR: 19132',
+    exporterTel: customData?.exporterTel || '+20 100 000 0000',
+    exporterEmail: customData?.exporterEmail || 'export@basit-logistics.com',
+  };
+
+  const baseBanking = {
+    beneficiary: customData?.bankingDetails?.beneficiary || 'BASIT — WATANIYA LOGISTICS CO.',
+    bankName: customData?.bankingDetails?.bankName || 'National Bank of Egypt, Main Branch Cairo',
+    iban: customData?.bankingDetails?.iban || 'EG420002001000000123456789012',
+    swiftCode: customData?.bankingDetails?.swiftCode || 'NBEGEGXX',
+  };
+
   switch (docType) {
+    case 'commercial_invoice':
+      return {
+        type: 'commercial_invoice',
+        titleAr: 'فاتورة تجارية معتمدة',
+        documentNumber: customData?.documentNumber || `BASIT-INV-${dateSeqCode}-01`,
+        issueDate: customData?.issueDate || todayStr,
+        blNumber: customData?.blNumber || 'OOCL-98273410',
+        bookingRef: customData?.bookingRef || 'BK-99420',
+        acidNumber: customData?.acidNumber || '9847120394',
+        ...baseExporter,
+        recipientName: customData?.recipientName || 'HAMBURG GLOBAL TRADING GMBH',
+        recipientOrg:
+          customData?.recipientOrg || 'Speicherstadt, Brooktorkai 18, 20457 Hamburg, Germany',
+        recipientLocation:
+          customData?.recipientLocation || 'Port Said East Port, Egypt — Port of Hamburg, Germany',
+        consigneeVat: customData?.consigneeVat || 'VAT / Tax ID: DE-812345678',
+        consigneeTel: customData?.consigneeTel || '+49 40 334455',
+        consigneeEmail: customData?.consigneeEmail || 'import@hamburg-trade.de',
+        notifyPartyName: customData?.notifyPartyName || 'EUROPE LOGISTICS FORWARDING GMBH',
+        notifyPartyAddress: customData?.notifyPartyAddress || 'Altenwerder Damm 1, Hamburg Port, Germany',
+        notifyPartyTel: customData?.notifyPartyTel || '+49 40 9876543',
+        shippingDetails: {
+          modeOfTransport: customData?.shippingDetails?.modeOfTransport || 'SEA FREIGHT (شحن بحري)',
+          vesselVoyage: customData?.shippingDetails?.vesselVoyage || 'MV OCEAN VOYAGER / V-042W',
+          portOfLoading: customData?.shippingDetails?.portOfLoading || 'Port Said East Port, Egypt',
+          portOfDischarge: customData?.shippingDetails?.portOfDischarge || 'Port of Hamburg, Germany',
+          countryOfOrigin: customData?.shippingDetails?.countryOfOrigin || 'EGYPT (جمهورية مصر العربية)',
+          incoterms: customData?.shippingDetails?.incoterms || 'CIF Hamburg (Incoterms 2020)',
+          paymentTerms: customData?.shippingDetails?.paymentTerms || 'Letter of Credit (L/C) at sight',
+        },
+        cargoSummary: {
+          totalPackages: customData?.cargoSummary?.totalPackages || '700 Cartons / 10 Pallets',
+          grossWeight: customData?.cargoSummary?.grossWeight || '6,450.00 KGS',
+          netWeight: customData?.cargoSummary?.netWeight || '5,980.00 KGS',
+          measurement: customData?.cargoSummary?.measurement || '36.50 CBM',
+          containerNo: customData?.cargoSummary?.containerNo || "OOCU-482910-3 / 1x40' HC",
+          sealNo: customData?.cargoSummary?.sealNo || 'EMCS-094125',
+        },
+        bankingDetails: baseBanking,
+        seaFreightAmount: customData?.seaFreightAmount ?? 1450,
+        marineInsuranceAmount: customData?.marineInsuranceAmount ?? 150,
+        declarationTextEn:
+          customData?.declarationTextEn ||
+          'We hereby certify that this invoice is true and correct, and that the goods are of Egyptian origin.',
+        declarationTextAr:
+          customData?.declarationTextAr ||
+          'نقر بأن هذه الفاتورة صحيحة وأن البضاعة ذات منشأ مصري صادر عن منظومة باسط الوطنية.',
+        items: customData?.items || [
+          {
+            marksAndNos: 'M/E-HMB-01/500 CTNS 1-500',
+            hsCode: '3923.30.00',
+            description:
+              'Premium Export Food Containers 500ml (عبوات غذائية تصديرية سعة 500 مل - معتمدة HACCP) — Packaged in heavy-duty export seaworthy cartons',
+            portionSpec: '500 CTNS (50,000 Pcs)',
+            quantity: '500',
+            unitPrice: '$10.00',
+            totalPrice: '$5,000.00',
+          },
+          {
+            marksAndNos: 'M/E-HMB-02/700 CTNS 501-700',
+            hsCode: '3923.50.10',
+            description:
+              'Tamper-Evident Export Closures 28mm (أغطية محكمة الإغلاق 28 مم - كرتونة تصدير) — Palletized and stretch-wrapped on ISPM-15 wooden pallets',
+            portionSpec: '200 CTNS (100,000 Pcs)',
+            quantity: '200',
+            unitPrice: '$8.50',
+            totalPrice: '$1,700.00',
+          },
+        ],
+        notes: customData?.notes || [
+          'تمت المراجعة وفق المعايير الدولية للتصدير البحري وتتبع الحاويات المبردة (Green Nile Harvest · BASIT).',
+        ],
+        preparedBy: customData?.preparedBy || 'أ/ عبد المجيد الرخاوي — الإدارة المالية',
+        approvedBy: customData?.approvedBy || 'م/ مصطفى شعبان — المدير التنفيذي للعمليات',
+      };
+
     case 'quotation':
       return {
         type: 'quotation',
-        titleAr: 'عرض سعر توريد وجبات إعاشة رسمية ومعتمدة (بوالص الشحن البحري والتصدير)',
-        documentNumber: `BASIT-EXP-${dateSeqCode}-01`,
-        issueDate: todayStr,
-        recipientName: 'السادة / لجنة إدارة الخدمات والمشتريات والتصدير البحري',
+        titleAr: 'عرض سعر توريد وجبات إعاشة رسمية ومعتمدة',
+        documentNumber: customData?.documentNumber || `BASIT-EXP-${dateSeqCode}-01`,
+        issueDate: customData?.issueDate || todayStr,
+        blNumber: 'N/A (توريد محلي معتمد)',
+        bookingRef: `QT-${dateSeqCode.slice(-4)}`,
+        acidNumber: 'HACCP-ISO-22000',
+        ...baseExporter,
+        recipientName: customData?.recipientName || 'السادة / لجنة إدارة الخدمات والمشتريات',
         recipientOrg:
-          customData?.recipientOrg || 'منشأة عملاء تجريبية — مستشفى / شركة صناعية / موانئ التصدير',
-        recipientLocation: 'القاهرة الكبرى — موانئ الإسكندرية والعين السخنة (بوالص الشحن البحري)',
-        items: [
+          customData?.recipientOrg || 'منشأة عملاء تجريبية — مستشفى / شركة صناعية',
+        recipientLocation: customData?.recipientLocation || 'القاهرة الكبرى — مدينة بدر / العاشر / الشروق',
+        consigneeVat: 'س.ت / ب.ض معتمد',
+        notifyPartyName: 'إدارة التغذية والخدمات المساندة',
+        notifyPartyAddress: 'نطاق التسليم المركزي للمنشأة',
+        notifyPartyTel: '+20 100 000 0000',
+        shippingDetails: {
+          modeOfTransport: 'نقل مبرد حراري (+1° إلى +4° / +68° ساخن)',
+          vesselVoyage: 'أسطول باسط المبرد (GPS Live)',
+          portOfLoading: 'المطبخ المركزي — مدينة بدر / هنجر ستيشن',
+          portOfDischarge: 'موقع العميل المعتمد',
+          countryOfOrigin: 'جمهورية مصر العربية',
+          incoterms: 'تسليم موقع العميل (DDP)',
+          paymentTerms: 'توريد شهري / تحويل بنكي معتمد',
+        },
+        bankingDetails: baseBanking,
+        items: customData?.items || [
           {
+            marksAndNos: 'QT-01',
+            hsCode: '2106.90',
             description:
-              'وجبة غداء مطبوخة ساخنة معقمة للتصدير البحري (بروتين 180 جم + أرز بسمتي + خضار + سلطة + خبز)',
-            portionSpec: 'عبوة تصديرية محكمة 450 جم',
-            quantity: '1,200 وجبة/يوم',
+              'وجبة غداء مطبوخة ساخنة (بروتين 180 جم + أرز بسمتي + خضار + سلطة + خبز)',
+            portionSpec: 'عبوة محكمة 450 جم',
+            quantity: '1200',
             unitPrice: '145.00 ج.م',
-            totalPrice: '174,000 ج.م/يوم',
+            totalPrice: '174,000 ج.م',
           },
           {
+            marksAndNos: 'QT-02',
+            hsCode: '2106.90',
             description:
-              'وجبة علاجية مقيدة للمرضى (قليلة الصوديوم والدهون مع بطاقة تتبع حراري للتصدير)',
+              'وجبة علاجية مقيدة للمرضى (قليلة الصوديوم والدهون مع بطاقة تتبع حراري)',
             portionSpec: '400 جم موزونة بالجرام',
-            quantity: '600 وجبة/يوم',
+            quantity: '600',
             unitPrice: '135.00 ج.م',
-            totalPrice: '81,000 ج.م/يوم',
+            totalPrice: '81,000 ج.م',
           },
           {
+            marksAndNos: 'QT-03',
+            hsCode: '1905.90',
             description:
               'وجبة إفطار صباحي متكامل (جبن معقم، بيض، عسل، زبادي، عيش بلدي ساخن)',
             portionSpec: 'عبوة معقمة مفرغة',
-            quantity: '800 وجبة/يوم',
+            quantity: '800',
             unitPrice: '65.00 ج.م',
-            totalPrice: '52,000 ج.م/يوم',
+            totalPrice: '52,000 ج.م',
           },
         ],
         notes: [
-          'بوليصة الشحن البحري وتصدير الإعاشة خاضعة للمعايير الدولية وتتبع الحاويات المبردة (+1° إلى +4° م).',
           'التوريد خاضع لرقابة صارمة وفق معايير سلامة الغذاء ومراقبة الهايجين اليومية HACCP.',
           'فترة سريان العرض: 30 يوماً من تاريخ الإصدار المعتمد.',
         ],
-        preparedBy: 'مستر / أحمد ديب (مدير التشغيل والمحتوى والتصدير البحري)',
-        approvedBy: 'م/ مصطفى شعبان (مدير العمليات المركزية)',
+        preparedBy: 'م/ أحمد ديب — مدير التشغيل',
+        approvedBy: 'م/ مصطفى شعبان — مدير العمليات المركزية',
       };
 
     case 'test_sample':
       return {
         type: 'test_sample',
-        titleAr: 'إذن صرف وتوريد عينة تذوق فنية وبوليصة شحن بحري (TEST SAMPLE)',
+        titleAr: 'إذن صرف وتوريد عينة تذوق فنية معتمدة (TEST SAMPLE)',
         documentNumber: `BASIT-EXP-${dateSeqCode}-02`,
         issueDate: todayStr,
-        recipientName: 'م/ إبراهيم حلمي (مسؤول الخدمات الإدارية والتصدير)',
+        blNumber: 'SAMPLE-DISPATCH',
+        bookingRef: `TS-${dateSeqCode.slice(-4)}`,
+        acidNumber: 'QA-HACCP-02',
+        ...baseExporter,
+        recipientName: 'م/ إبراهيم حلمي — مسؤول الخدمات الإدارية',
         recipientOrg:
-          customData?.recipientOrg || 'شركة عملاء صناعية — موانئ التصدير والخدمات اللوجستية',
-        recipientLocation: 'المنطقة الصناعية الثالثة — بوالص الشحن البحري',
+          customData?.recipientOrg || 'شركة عملاء صناعية — خدمات لوجستية',
+        recipientLocation: 'المنطقة الصناعية الثالثة',
+        notifyPartyName: 'فريق تذوق وتقييم الجودة',
+        notifyPartyAddress: 'مقر العميل — قاعة الضيافة',
+        shippingDetails: {
+          modeOfTransport: 'حافظات حرارية مختومة (+68° م)',
+          portOfLoading: 'مطبخ هنجر ستيشن المركزي',
+          portOfDischarge: 'موقع التذوق الفني',
+          countryOfOrigin: 'جمهورية مصر العربية',
+          incoterms: 'مجاني للتذوق الفني',
+          paymentTerms: 'بدون مقابل — عينة اختبار',
+        },
+        bankingDetails: baseBanking,
         items: [
           {
+            marksAndNos: 'SMP-01',
+            hsCode: 'TEST-A',
             description:
-              'عينة وجبة دجاج جريل مشوي مع أرز بسمتي بالخلطة وخضار سوتيه (مخصصة للتصدير البحري)',
+              'عينة وجبة دجاج جريل مشوي مع أرز بسمتي بالخلطة وخضار سوتيه',
             portionSpec: 'عبوة فحص معقمة',
             quantity: '5 عينات',
             unitPrice: 'مجاني للتذوق',
             totalPrice: '0.00 ج.م',
           },
           {
+            marksAndNos: 'SMP-02',
+            hsCode: 'TEST-B',
             description:
               'عينة وجبة كفتة بلدي مشوية على الفحم مع طحينة وسلطة خضراء',
             portionSpec: 'عبوة حرارية ساخنة',
@@ -210,37 +446,54 @@ function buildDefaultDoc(
           },
         ],
         notes: [
-          'هذه العينة مخصصة لأغراض التذوق والتقييم الفني الداخلي لبوالص الشحن البحري.',
+          'هذه العينة مخصصة لأغراض التذوق والتقييم الفني الداخلي فقط.',
           'تسلم الوجبات بدرجة حرارة لا تقل عن +68° م في حافظات طعام حرارية مختومة.',
         ],
-        preparedBy: 'شيف / عصام الدسوقي (رئيس مطبخ هنجر استيشن)',
-        approvedBy: 'م/ مصطفى شعبان (مدير العمليات المركزية)',
+        preparedBy: 'شيف / عصام الدسوقي — رئيس المطبخ المركزي',
+        approvedBy: 'م/ مصطفى شعبان — مدير العمليات المركزية',
       };
 
     case 'haccp_certificate':
       return {
         type: 'haccp_certificate',
-        titleAr: 'تقرير التفتيش ومطابقة سلامة الغذاء وبوالص الشحن البحري HACCP',
+        titleAr: 'تقرير التفتيش ومطابقة سلامة الغذاء HACCP',
         documentNumber: `BASIT-EXP-${dateSeqCode}-03`,
         issueDate: todayStr,
-        recipientName: 'إدارة مراقبة الجودة والمنشآت الصحية والتصدير',
+        blNumber: 'ISO-22000-CERT',
+        bookingRef: `QC-${dateSeqCode.slice(-4)}`,
+        acidNumber: 'NFSA-EGY-HACCP',
+        ...baseExporter,
+        recipientName: 'إدارة مراقبة الجودة والمنشآت الصحية',
         recipientOrg:
-          customData?.recipientOrg ||
-          'الشركة الوطنية اللوجستية — المطابخ المركزية ومحطات الشحن البحري',
-        recipientLocation:
-          'المطابخ المركزية وخطوط الشحن البحري والتصدير الدولي',
+          customData?.recipientOrg || 'الشركة الوطنية اللوجستية — المطابخ المركزية',
+        recipientLocation: 'المطابخ المركزية وخطوط النقل المبرد',
+        notifyPartyName: 'هيئة سلامة الغذاء والجودة',
+        notifyPartyAddress: 'إدارة التفتيش المركزي — باسط',
+        shippingDetails: {
+          modeOfTransport: 'مراقبة حرارية رقمية مستمرة',
+          portOfLoading: 'كافة المطابخ المركزية المعتمدة',
+          portOfDischarge: 'منافذ التسليم والتصدير',
+          countryOfOrigin: 'جمهورية مصر العربية',
+          incoterms: 'معيار ISO 22000 / HACCP',
+          paymentTerms: 'فحص دوري معتمد',
+        },
+        bankingDetails: baseBanking,
         items: [
           {
+            marksAndNos: 'QC-01',
+            hsCode: 'TEMP-LOG',
             description:
-              'معايرة ثلاجات الحفظ وسيارات النقل المبرد وبحري الحاويات (+1° إلى +4° م)',
+              'معايرة ثلاجات الحفظ وسيارات النقل المبرد والحاويات (+1° إلى +4° م)',
             portionSpec: 'تتبع حراري رقمي',
             quantity: '18 جهاز فحص',
             unitPrice: 'مطابق للمعايير',
             totalPrice: 'نسبة الالتزام 100%',
           },
           {
+            marksAndNos: 'QC-02',
+            hsCode: 'CORE-TEMP',
             description:
-              'فحص درجات الطهي المركزي بالمسابر الإلكترونية وبوالص الشحن الدولي',
+              'فحص درجات الطهي المركزي بالمسابر الإلكترونية وخطوط التغليف',
             portionSpec: 'فحص لكل دفعة طهي',
             quantity: '42 وجبة مفحوصة',
             unitPrice: 'مطابق للمعايير',
@@ -249,61 +502,90 @@ function buildDefaultDoc(
         ],
         notes: [
           'تمت مراجعة الاشتراطات الصحية لجميع العاملين وثبوت سريان الشهادات الصحية.',
-          'التخزين والتبريد والتعبئة تمت وفق متطلبات سلامة الغذاء والشحن البحري المعتمدة.',
+          'التخزين والتبريد والتعبئة تمت وفق متطلبات سلامة الغذاء المعتمدة.',
         ],
-        preparedBy: 'د/ ريهام السعدني (مسؤول الهايجين وسلامة الغذاء)',
-        approvedBy: 'م/ مصطفى شعبان (مدير العمليات المركزية)',
+        preparedBy: 'د/ ريهام السعدني — مسؤول الهايجين وسلامة الغذاء',
+        approvedBy: 'م/ مصطفى شعبان — مدير العمليات المركزية',
       };
 
     case 'menu_catalog':
       return {
         type: 'menu_catalog',
-        titleAr: 'كتالوج قائمة الوجبات والمنيوهات المؤسسية وبوالص الشحن البحري',
+        titleAr: 'كتالوج قائمة الوجبات والمنيوهات المؤسسية المعتمدة',
         documentNumber: `BASIT-EXP-${dateSeqCode}-04`,
         issueDate: todayStr,
-        recipientName: 'السادة / مسؤولو المشتريات والتصدير البحري',
-        recipientOrg:
-          customData?.recipientOrg || 'كافة المنشآت والشركات المتعاقدة في التصدير البحري',
-        recipientLocation: 'القاهرة الكبرى · أرض المعارض · موانئ التصدير البحري',
+        blNumber: 'MENU-CAT-2026',
+        bookingRef: `MN-${dateSeqCode.slice(-4)}`,
+        acidNumber: 'BASIT-CAT',
+        ...baseExporter,
+        recipientName: 'السادة / مسؤولو المشتريات والتعاقدات',
+        recipientOrg: customData?.recipientOrg || 'كافة المنشآت والشركات المتعاقدة',
+        recipientLocation: 'القاهرة الكبرى · أرض المعارض · مدينة بدر',
+        notifyPartyName: 'إدارة المنيوهات المؤسسية — باسط',
+        shippingDetails: {
+          modeOfTransport: 'توريد يومي طازج ومعقم',
+          portOfLoading: 'المطبخ المركزي — باسط',
+          portOfDischarge: 'كافة مواقع العملاء',
+          countryOfOrigin: 'جمهورية مصر العربية',
+          incoterms: 'توصيل يومي مجدول',
+          paymentTerms: 'تعاقد شهري / سنوي',
+        },
+        bankingDetails: baseBanking,
         items: [
           {
-            description:
-              'وجبة دجاج شواية متبل (220 جم) + أرز بسمتي + خضار + سلطة + خبز',
+            marksAndNos: 'MN-01',
+            hsCode: '2106.90',
+            description: 'وجبة دجاج شواية متبل (220 جم) + أرز بسمتي + خضار + سلطة + خبز',
             portionSpec: '480 جم صافي معقمة',
-            quantity: 'توريد يومي',
+            quantity: '100',
             unitPrice: '135.00 ج.م',
-            totalPrice: 'سعر اختبار',
+            totalPrice: '13,500 ج.م',
           },
           {
-            description:
-              'وجبة كفتة مشوية على الفحم (180 جم) + مكرونة + طحينة + خبز',
+            marksAndNos: 'MN-02',
+            hsCode: '2106.90',
+            description: 'وجبة كفتة مشوية على الفحم (180 جم) + مكرونة + طحينة + خبز',
             portionSpec: '450 جم حرارية',
-            quantity: 'توريد يومي',
+            quantity: '100',
             unitPrice: '140.00 ج.م',
-            totalPrice: 'سعر اختبار',
+            totalPrice: '14,000 ج.م',
           },
         ],
         notes: [
-          'الأسعار المعروضة هي أسعار تجريبية لاختبار نظام PDF وبوالص الشحن البحري.',
-          'التعبئة بنظام الإغلاق الحراري السريع لضمان الجودة وسلامة التوصيل البحري والتصدير.',
+          'التعبئة بنظام الإغلاق الحراري السريع لضمان الجودة وسلامة التوصيل.',
         ],
-        preparedBy: 'شيف / عصام الدسوقي (رئيس المطبخ المركزي)',
-        approvedBy: 'م/ مصطفى شعبان (مدير العمليات المركزية)',
+        preparedBy: 'شيف / عصام الدسوقي — رئيس المطبخ المركزي',
+        approvedBy: 'م/ مصطفى شعبان — مدير العمليات المركزية',
       };
 
     case 'charity_delegation':
       return {
         type: 'charity_delegation',
-        titleAr: 'شهادة توكيل إطعام شرعي وتوزيع وجبات إغاثة وبوالص التصدير',
+        titleAr: 'شهادة توكيل إطعام وتوزيع وجبات إغاثة معتمدة',
         documentNumber: `BASIT-EXP-${dateSeqCode}-05`,
         issueDate: todayStr,
-        recipientName: 'المتبرع الكريم',
+        blNumber: 'RELIEF-CERT-05',
+        bookingRef: `CH-${dateSeqCode.slice(-4)}`,
+        acidNumber: 'CHARITY-OPS',
+        ...baseExporter,
+        recipientName: 'المتبرع / الجهة الخيرية الكريمة',
         recipientOrg:
-          customData?.recipientOrg ||
-          'قطاع الإطعام الخيري والإغاثة — الوطنية اللوجستية',
+          customData?.recipientOrg || 'قطاع الإطعام الخيري والإغاثة — الوطنية اللوجستية',
         recipientLocation: 'نطاق التوزيع الميداني المعتمد',
+        notifyPartyName: 'لجنة الإطعام والإغاثة السريعة',
+        shippingDetails: {
+          modeOfTransport: 'أسطول باسط للإغاثة والطوارئ 24/7',
+          portOfLoading: 'المطابخ المركزية — باسط',
+          portOfDischarge: 'نقاط التوزيع الميداني',
+          countryOfOrigin: 'جمهورية مصر العربية',
+          incoterms: 'إشراف ميداني موثق',
+          paymentTerms: 'مسدد / توكيل خيري',
+        },
+        bankingDetails: baseBanking,
         items: [
           {
+            marksAndNos: 'CH-01',
+            hsCode: 'RELIEF',
             description:
               'وجبات إطعام ساخنة متكاملة (أرز بسمتي + ربع دجاجة + خضار + خبز + فاكهة)',
             portionSpec: 'وجبة طعام مشبعة',
@@ -316,56 +598,38 @@ function buildDefaultDoc(
           'تم إعداد وطبخ الوجبات في المطابخ المركزية المعتمدة بمنصة BASIT | باسط وفق اشتراطات سلامة الغذاء.',
         ],
         preparedBy: 'لجنة الإطعام الخيري والإغاثة',
-        approvedBy: 'م/ مصطفى شعبان (المسؤول الأعلى للعمليات)',
-      };
-
-    case 'commercial_invoice':
-      return {
-        type: 'commercial_invoice',
-        titleAr: 'COMMERCIAL INVOICE — فاتورة تجارية رسمية (الشحن البحري والتصدير)',
-        documentNumber: `INV-${dateSeqCode}-8842`,
-        issueDate: todayStr,
-        recipientName: 'HAMBURG GLOBAL TRADING GMBH',
-        recipientOrg: customData?.recipientOrg || 'Speicherstadt, Brooktorkai 18, 20457 Hamburg, Germany',
-        recipientLocation: 'Port Said East Port, Egypt — Port of Hamburg, Germany',
-        items: [
-          {
-            description: 'Premium PET Plastic Bottles 500ml (عبوات بلاستيكية سعة 500 مل - للاستخدام الغذائي)',
-            portionSpec: '3923.30.00 | 500 CTNS (50,000 Pcs)',
-            quantity: '500 CTNS',
-            unitPrice: '$10.00',
-            totalPrice: '$5,000.00',
-          },
-          {
-            description: 'Screw Caps & Tamper-Evident Closures 28mm (أغطية بلاستيكية مقلوبة 28 مم - كرتونة تصدير)',
-            portionSpec: '3923.50.10 | 200 CTNS (100,000 Pcs)',
-            quantity: '200 CTNS',
-            unitPrice: '$8.50',
-            totalPrice: '$1,700.00',
-          },
-        ],
-        notes: [
-          'TOTAL PACKAGES: 700 Cartons / 10 Pallets · GROSS WEIGHT: 6,450.00 KGS · NET WEIGHT: 5,980.00 KGS',
-          'MEASUREMENT: 36.50 CBM · CONTAINER NO.: OOCU-482910-3 / 1x40\' HC · SEAL NO.: EMCS-094125',
-          'BANKING DETAILS: Beneficiary: BASIT INTERNATIONAL EXPORT CO. · Bank: National Bank of Egypt, Main Branch Cairo · IBAN: EG420002001000000123456789012 · SWIFT: NBEGEGXX',
-          'We hereby certify that this invoice is true and correct, and that the goods are of Egyptian origin.'
-        ],
-        preparedBy: 'Authorized Export Officer — BASIT | باسط',
-        approvedBy: 'م/ مصطفى شعبان (مدير العمليات المركزية)',
+        approvedBy: 'م/ مصطفى شعبان — المسؤول الأعلى للعمليات',
       };
 
     case 'operations_order':
     default:
       return {
         type: 'operations_order',
-        titleAr: 'أمر التشغيل النهائي وبوليصة الشحن البحري والتصدير اللوجستي',
-        documentNumber: `BASIT-EXP-${dateSeqCode}-06`,
-        issueDate: todayStr,
-        recipientName: 'عناية: مستر / أحمد شوقي',
-        recipientOrg: customData?.recipientOrg || 'إدارة التشغيل والتوريد والتصدير البحري',
-        recipientLocation: 'تسليم مباشر — بوالص الشحن البحري وحاويات التصدير',
-        items: [
+        titleAr: 'أمر التشغيل النهائي المعتمد للتنفيذ الفوري',
+        documentNumber: customData?.documentNumber || `BASIT-EXP-${dateSeqCode}-06`,
+        issueDate: customData?.issueDate || todayStr,
+        blNumber: customData?.blNumber || 'OPS-DISPATCH-06',
+        bookingRef: customData?.bookingRef || `OP-${dateSeqCode.slice(-4)}`,
+        acidNumber: customData?.acidNumber || 'ISO-HACCP-OPS',
+        ...baseExporter,
+        recipientName: customData?.recipientName || 'عناية: مستر / أحمد شوقي',
+        recipientOrg: customData?.recipientOrg || 'إدارة التشغيل والتوريد والتصدير',
+        recipientLocation: customData?.recipientLocation || 'تسليم مباشر — نطاق التشغيل المركزي',
+        notifyPartyName: 'غرفة العمليات المركزية — باسط',
+        shippingDetails: {
+          modeOfTransport: 'نقل مبرد وحراري مباشر 24/7',
+          vesselVoyage: 'وردية التشغيل الصباحية والمسائية',
+          portOfLoading: 'المطبخ المركزي المعتمد',
+          portOfDischarge: 'بوابة التسليم المحددة',
+          countryOfOrigin: 'جمهورية مصر العربية',
+          incoterms: 'تنفيذ فوري معتمد',
+          paymentTerms: 'أمر تشغيل داخلي / تعاقدي',
+        },
+        bankingDetails: baseBanking,
+        items: customData?.items || [
           {
+            marksAndNos: 'OP-01',
+            hsCode: 'BREAKFAST',
             description:
               'وجبات الإفطار الصباحية القياسية (فول بالزيت والطحينة + بيض مسلوق + خبز بلدي طازج)',
             portionSpec: 'عبوة صباحية محكمة',
@@ -374,6 +638,8 @@ function buildDefaultDoc(
             totalPrice: 'المرحلة 01',
           },
           {
+            marksAndNos: 'OP-02',
+            hsCode: 'LUNCH-HOT',
             description:
               'وجبات الغداء الحرارية الساخنة (بروتين مطهو + أرز بسمتي + خضار سوتيه + سلطة)',
             portionSpec: 'عبوة حرارية +68° م',
@@ -382,6 +648,8 @@ function buildDefaultDoc(
             totalPrice: 'المرحلة 02',
           },
           {
+            marksAndNos: 'OP-03',
+            hsCode: 'PACKED-STD',
             description:
               'جبنة نستون — مرفق المواصفات: علبة جبنة نستون معتمدة مغلفة صحياً ومؤمّنة بالكامل ضمن البند (تغليف محكم الغلق وحفظ مبرد ضمن البند 3 فقط دون تكرار)',
             portionSpec: 'علبة جبنة نستون قياسية مبردة',
@@ -390,8 +658,10 @@ function buildDefaultDoc(
             totalPrice: 'البند 03',
           },
           {
+            marksAndNos: 'OP-04',
+            hsCode: 'COLD-CHAIN',
             description:
-              'التعبئة النهائية وسلسلة التبريد والنقل المبرد وبوالص الشحن البحري حتى بوابة التسليم',
+              'التعبئة النهائية وسلسلة التبريد والنقل المبرد حتى بوابة التسليم',
             portionSpec: '+1° إلى +4° م',
             quantity: 'تشغيل يومي',
             unitPrice: 'جاهز للتنفيذ',
@@ -399,11 +669,10 @@ function buildDefaultDoc(
           },
         ],
         notes: [
-          'يُنفّذ أمر التشغيل النهائي وبوليصة الشحن البحري فوراً بالبنود الأربعة المعتمدة فقط، مع دمج شرح ومواصفات علبة جبنة نستون داخل البند (3) وإلغاء البند (5) نهائياً.',
-          'الالتزام التام بمعايير السلامة الغذائية وحفظ الشحن البحري أثناء التعبئة والتسليم.',
+          'يُنفّذ أمر التشغيل النهائي فوراً بالبنود المعتمدة مع الالتزام الكامل بسلسلة التبريد والسلامة الغذائية.',
         ],
-        preparedBy: '',
-        approvedBy: '',
+        preparedBy: 'م/ أحمد ديب — مدير التشغيل',
+        approvedBy: 'م/ مصطفى شعبان — مدير العمليات المركزية',
       };
   }
 }
@@ -413,15 +682,18 @@ function buildInitialEditableState(
   customData?: Partial<PrintableDocData>
 ): EditableDocState {
   const doc = buildDefaultDoc(docType, customData);
+  const isExportInvoice = docType === 'commercial_invoice';
   return {
     doc,
-    deliveryStatusLabel: 'جاهز للتشغيل الفوري',
+    deliveryStatusLabel: isExportInvoice ? 'APPROVED FOR SHIPMENT' : 'جاهز للتشغيل الفوري',
     accounting: {
-      showSummary: docType === 'quotation',
-      currency: 'ج.م',
+      showSummary: docType === 'quotation' || docType === 'commercial_invoice' || docType === 'menu_catalog',
+      currency: isExportInvoice ? '$' : 'ج.م',
       discountPct: 0,
       taxPct: 0,
       extraFees: 0,
+      seaFreight: isExportInvoice ? (doc.seaFreightAmount ?? 1450) : 0,
+      marineInsurance: isExportInvoice ? (doc.marineInsuranceAmount ?? 150) : 0,
     },
   };
 }
@@ -429,14 +701,16 @@ function buildInitialEditableState(
 export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
   isOpen,
   onClose,
-  initialType = 'quotation',
+  initialType = 'commercial_invoice',
   customData,
 }) => {
   const [docType, setDocType] = useState<PrintableDocType>(initialType);
   const [isPreviewExpanded, setIsPreviewExpanded] = useState(true);
   const [isEditMode, setIsEditMode] = useState(false);
+  const [fitToScreen, setFitToScreen] = useState(true);
   const [includeExtendedTestRows, setIncludeExtendedTestRows] = useState(false);
   const [isExportingPdf, setIsExportingPdf] = useState(false);
+  const [geminiModalOpen, setGeminiModalOpen] = useState(false);
   const [pdfFeedback, setPdfFeedback] = useState<{
     type: 'success' | 'error';
     text: string;
@@ -452,8 +726,14 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
     if (isOpen) {
       setDocType(initialType);
       setPdfFeedback(null);
+      if (customData && Object.keys(customData).length > 0) {
+        setDraftsByType((prev) => ({
+          ...prev,
+          [initialType]: buildInitialEditableState(initialType, customData),
+        }));
+      }
     }
-  }, [isOpen, initialType]);
+  }, [isOpen, initialType, customData]);
 
   const activeState: EditableDocState = useMemo(() => {
     const saved = draftsByType[docType];
@@ -463,18 +743,20 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
 
   const doc: PrintableDocData = useMemo(() => {
     if (!includeExtendedTestRows) return activeState.doc;
-    const extraRows = Array.from({ length: 12 }, (_, idx) => ({
-      description: `بند اختبار إضافي (${idx + 1}) للتحقق من تعدد صفحات A4 وعدم قص الجدول`,
-      portionSpec: 'حصة قياسية 420 جم',
-      quantity: `${(idx + 2) * 50} وحدة`,
-      unitPrice: `${95 + idx * 5}.00 ج.م`,
-      totalPrice: `${((idx + 2) * 50 * (95 + idx * 5)).toLocaleString()} ج.م`,
+    const extraRows = Array.from({ length: 10 }, (_, idx) => ({
+      marksAndNos: `M/E-EXT-${idx + 1}`,
+      hsCode: `3923.${30 + idx}.00`,
+      description: `بند تصدير/تشغيل اختباري رقم (${idx + 1}) للتحقق من تعدد صفحات A4 وعدم قص الجدول`,
+      portionSpec: 'عبوة تصدير 450 جم',
+      quantity: String((idx + 2) * 50),
+      unitPrice: formatMoney(10 + idx * 2, activeState.accounting.currency),
+      totalPrice: formatMoney((idx + 2) * 50 * (10 + idx * 2), activeState.accounting.currency),
     }));
     return {
       ...activeState.doc,
       items: [...activeState.doc.items, ...extraRows],
     };
-  }, [activeState.doc, includeExtendedTestRows]);
+  }, [activeState.doc, activeState.accounting.currency, includeExtendedTestRows]);
 
   const accountingTotals = useMemo(() => {
     let subtotal = 0;
@@ -486,23 +768,28 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
         numericRowsCount += 1;
       }
     }
-    const { discountPct, taxPct, extraFees } = activeState.accounting;
+    const { discountPct, taxPct, extraFees, seaFreight, marineInsurance } = activeState.accounting;
     const discountAmount = subtotal * (Math.max(0, discountPct) / 100);
     const afterDiscount = Math.max(0, subtotal - discountAmount);
     const taxAmount = afterDiscount * (Math.max(0, taxPct) / 100);
-    const grandTotal = afterDiscount + taxAmount + Math.max(0, extraFees);
+    const freight = Math.max(0, seaFreight || 0);
+    const insurance = Math.max(0, marineInsurance || 0);
+    const fees = Math.max(0, extraFees || 0);
+    const grandTotal = afterDiscount + taxAmount + freight + insurance + fees;
     return {
       numericRowsCount,
       subtotal,
       discountAmount,
       taxAmount,
-      extraFees: Math.max(0, extraFees),
+      seaFreight: freight,
+      marineInsurance: insurance,
+      extraFees: fees,
       grandTotal,
     };
   }, [doc.items, activeState.accounting]);
 
   const itemPages = useMemo(
-    () => paginateRowsForA4(doc.items, 7, 11),
+    () => paginateRowsForA4(doc.items, 6, 11),
     [doc.items]
   );
 
@@ -537,9 +824,57 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
     }));
   };
 
+  const handleUpdateShipping = (
+    field: keyof NonNullable<PrintableDocData['shippingDetails']>,
+    value: string
+  ) => {
+    updateActiveState((prev) => ({
+      ...prev,
+      doc: {
+        ...prev.doc,
+        shippingDetails: {
+          ...(prev.doc.shippingDetails || {}),
+          [field]: value,
+        },
+      },
+    }));
+  };
+
+  const handleUpdateCargo = (
+    field: keyof NonNullable<PrintableDocData['cargoSummary']>,
+    value: string
+  ) => {
+    updateActiveState((prev) => ({
+      ...prev,
+      doc: {
+        ...prev.doc,
+        cargoSummary: {
+          ...(prev.doc.cargoSummary || {}),
+          [field]: value,
+        },
+      },
+    }));
+  };
+
+  const handleUpdateBanking = (
+    field: keyof NonNullable<PrintableDocData['bankingDetails']>,
+    value: string
+  ) => {
+    updateActiveState((prev) => ({
+      ...prev,
+      doc: {
+        ...prev.doc,
+        bankingDetails: {
+          ...(prev.doc.bankingDetails || {}),
+          [field]: value,
+        },
+      },
+    }));
+  };
+
   const handleUpdateItem = (
     idx: number,
-    field: 'description' | 'portionSpec' | 'quantity' | 'unitPrice' | 'totalPrice',
+    field: 'marksAndNos' | 'hsCode' | 'description' | 'portionSpec' | 'quantity' | 'unitPrice' | 'totalPrice',
     value: string,
     autoCompute = true
   ) => {
@@ -606,11 +941,13 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
         items: [
           ...prev.doc.items,
           {
-            description: 'بند جديد — وجبة / خدمة توريد إضافية',
-            portionSpec: '450 جم قياسي',
+            marksAndNos: `M/E-0${prev.doc.items.length + 1}`,
+            hsCode: '0810.10.00',
+            description: 'بند تصدير / توريد جديد — حاصلات زراعية أو وجبات معقمة',
+            portionSpec: '100 CTNS',
             quantity: '100',
-            unitPrice: '0',
-            totalPrice: `0 ${prev.accounting.currency}`,
+            unitPrice: prev.accounting.currency === '$' ? '$10.00' : '100',
+            totalPrice: formatMoney(100 * (prev.accounting.currency === '$' ? 10 : 100), prev.accounting.currency),
           },
         ],
       },
@@ -663,7 +1000,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
       ...prev,
       doc: {
         ...prev.doc,
-        notes: [...prev.doc.notes, 'ملاحظة فنية أو مالية إضافية...'],
+        notes: [...prev.doc.notes, 'ملاحظة فنية أو اشتراط شحن إضافي...'],
       },
     }));
   };
@@ -689,6 +1026,107 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
       text: 'تمت استعادة البيانات الافتراضية لهذا المستند بنجاح.',
     });
   };
+
+  const applyGeminiActionToDocument = useCallback(
+    (resp: GeminiAssistantResponse) => {
+      const targetType =
+        resp.docType &&
+        [
+          'commercial_invoice',
+          'quotation',
+          'haccp_certificate',
+          'test_sample',
+          'menu_catalog',
+          'charity_delegation',
+          'operations_order',
+        ].includes(resp.docType)
+          ? (resp.docType as PrintableDocType)
+          : resp.intent === 'create_commercial_invoice'
+            ? 'commercial_invoice'
+            : docType;
+
+      if (targetType !== docType) {
+        setDocType(targetType);
+      }
+
+      const act = resp.invoiceAction;
+      if (!act && !resp.parsed) return;
+
+      setDraftsByType((prev) => {
+        const current = prev[targetType] || buildInitialEditableState(targetType, customData);
+        const curr = act?.currency || current.accounting.currency;
+        const nextDoc: PrintableDocData = {
+          ...current.doc,
+          recipientName: act?.consigneeName || resp.parsed?.partyName || current.doc.recipientName,
+          recipientOrg: act?.consigneeAddress || current.doc.recipientOrg,
+          consigneeVat: act?.consigneeVat || current.doc.consigneeVat,
+          notifyPartyName: act?.notifyPartyName || current.doc.notifyPartyName,
+          blNumber: act?.blNumber || current.doc.blNumber,
+          bookingRef: act?.bookingRef || current.doc.bookingRef,
+          acidNumber: act?.acidNumber || current.doc.acidNumber,
+          shippingDetails: {
+            ...(current.doc.shippingDetails || {}),
+            vesselVoyage: act?.vesselVoyage || current.doc.shippingDetails?.vesselVoyage,
+            portOfLoading: act?.portOfLoading || current.doc.shippingDetails?.portOfLoading,
+            portOfDischarge: act?.portOfDischarge || current.doc.shippingDetails?.portOfDischarge,
+            incoterms: act?.incoterms || current.doc.shippingDetails?.incoterms,
+            paymentTerms: act?.paymentTerms || current.doc.shippingDetails?.paymentTerms,
+          },
+        };
+
+        const itemDesc = act?.itemDescription || (resp.intent === 'add_invoice_item' ? resp.parsed?.purpose : '');
+        if (itemDesc) {
+          const qty = act?.itemQty && act.itemQty > 0 ? act.itemQty : 100;
+          const unitPriceNum =
+            act?.itemUnitPrice && act.itemUnitPrice > 0
+              ? act.itemUnitPrice
+              : resp.parsed?.amountEGP > 0
+                ? resp.parsed.amountEGP
+                : 15;
+          const newItem = {
+            marksAndNos: act?.itemMarks || `M/E-0${nextDoc.items.length + 1}`,
+            hsCode: act?.itemHsCode || '0810.10.00',
+            description: itemDesc,
+            portionSpec: act?.itemSpec || `${qty} CTNS`,
+            quantity: String(qty),
+            unitPrice: formatMoney(unitPriceNum, curr),
+            totalPrice: formatMoney(qty * unitPriceNum, curr),
+          };
+          nextDoc.items =
+            resp.intent === 'create_commercial_invoice'
+              ? [newItem]
+              : [...nextDoc.items, newItem];
+        }
+
+        return {
+          ...prev,
+          [targetType]: {
+            ...current,
+            doc: nextDoc,
+            accounting: {
+              ...current.accounting,
+              currency: curr,
+              showSummary: true,
+              seaFreight:
+                act?.seaFreight && act.seaFreight > 0
+                  ? act.seaFreight
+                  : current.accounting.seaFreight,
+              marineInsurance:
+                act?.marineInsurance && act.marineInsurance > 0
+                  ? act.marineInsurance
+                  : current.accounting.marineInsurance,
+            },
+          },
+        };
+      });
+
+      setPdfFeedback({
+        type: 'success',
+        text: `تم تحديث المستند عبر Gemini AI: ${resp.replyText}`,
+      });
+    },
+    [customData, docType]
+  );
 
   if (!isOpen) return null;
 
@@ -748,38 +1186,41 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
     }
   };
 
-  const isFinancialCols =
-    activeState.accounting.showSummary ||
-    doc.type === 'quotation' ||
-    doc.type === 'menu_catalog';
-
   const hasCustomEdits = Boolean(draftsByType[docType]);
+  const isCommercialInvoice = doc.type === 'commercial_invoice';
+  const currencyCodeLabel =
+    activeState.accounting.currency === '$'
+      ? 'USD'
+      : activeState.accounting.currency === '€'
+        ? 'EUR'
+        : activeState.accounting.currency;
+  const amountWords = `${numberToEnglishWords(accountingTotals.grandTotal)} ${currencyWordsLabel(activeState.accounting.currency)} ONLY.`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-[#250027]/85 backdrop-blur-md overflow-y-auto">
-      <div className="w-full max-w-6xl rounded-2xl basit-royale-card border border-[#F5B335] shadow-2xl flex flex-col max-h-[95vh] text-white overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-1.5 sm:p-4 bg-[#250027]/85 backdrop-blur-md overflow-y-auto">
+      <div className="w-full max-w-6xl rounded-2xl basit-royale-card border border-[#F5B335] shadow-2xl flex flex-col max-h-[96vh] text-white overflow-hidden">
         {/* Controls Toolbar */}
-        <div className="p-3 sm:p-4 border-b border-[#F5B335]/35 flex flex-wrap items-center justify-between gap-2.5 bg-[#38003C] print:hidden">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold text-[#FFD966]">
+        <div className="p-2.5 sm:p-4 border-b border-[#F5B335]/35 flex flex-wrap items-center justify-between gap-2 bg-[#38003C] print:hidden">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-[11px] font-mono font-bold text-[#FFD966] truncate">
               {doc.documentNumber}
             </span>
-            <span className="text-sm font-black text-white">
-              معاينة وتعديل وحسابات المستند (A4 RTL)
+            <span className="text-xs sm:text-sm font-black text-white truncate">
+              معاينة وتعديل وحسابات المستند (A4)
             </span>
           </div>
 
           {/* Template Switcher */}
-          <div className="flex items-center gap-1 bg-[#250027] border border-[#F5B335]/40 p-1 rounded-xl text-xs font-bold overflow-x-auto max-w-full">
+          <div className="flex items-center gap-1 bg-[#250027] border border-[#F5B335]/40 p-1 rounded-xl text-[11px] font-bold overflow-x-auto max-w-full">
             {(
               [
-                ['quotation', 'عرض سعر رسمي'],
                 ['commercial_invoice', 'فاتورة تجارية (Invoice)'],
+                ['quotation', 'عرض سعر رسمي'],
+                ['operations_order', 'أمر تشغيل'],
                 ['haccp_certificate', 'تقرير HACCP'],
                 ['test_sample', 'إذن عينة TEST'],
                 ['menu_catalog', 'كتالوج المنيوهات'],
                 ['charity_delegation', 'شهادة إطعام'],
-                ['operations_order', 'أمر تشغيل'],
               ] as [PrintableDocType, string][]
             ).map(([key, label]) => (
               <button
@@ -800,77 +1241,86 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setGeminiModalOpen(true)}
+              className="px-3 py-1.5 rounded-xl bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422] font-black text-[11px] flex items-center gap-1.5 cursor-pointer shadow-md"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>مساعد Gemini الصوتي</span>
+            </button>
+
             <button
               type="button"
               onClick={() => setIsEditMode((p) => !p)}
-              className={`px-3.5 py-2 rounded-xl font-black text-xs flex items-center gap-1.5 cursor-pointer border transition-all ${
+              className={`px-3 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1.5 cursor-pointer border transition-all ${
                 isEditMode
                   ? 'basit-glass-btn-primary text-white shadow-md'
                   : 'bg-[#4A004F] border-[#F5B335]/70 text-[#FFD966] hover:bg-[#750068]'
               }`}
             >
               <Pencil className="w-3.5 h-3.5" />
-              <span>{isEditMode ? 'إغلاق أداة التعديل ✓' : 'تعديل وإنشاء الحسابات'}</span>
+              <span>{isEditMode ? 'إغلاق التعديل ✓' : 'تعديل وإنشاء الحسابات'}</span>
             </button>
 
             <button
               type="button"
-              onClick={() => setIsPreviewExpanded((p) => !p)}
-              className="px-3 py-2 rounded-xl bg-[#4A004F] border border-[#F5B335]/50 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer hover:bg-[#750068]"
+              onClick={() => setFitToScreen((p) => !p)}
+              className="px-2.5 py-1.5 rounded-xl bg-[#4A004F] border border-[#F5B335]/50 text-[#FFD966] font-bold text-[11px] flex items-center gap-1 cursor-pointer hover:bg-[#750068]"
+              title="تبديل ملاءمة الورقة مع شاشة الموبايل"
             >
-              <Eye className="w-3.5 h-3.5 text-[#FFD966]" />
-              <span>{isPreviewExpanded ? 'المعاينة مفعّلة' : 'إظهار المعاينة'}</span>
+              {fitToScreen ? <Maximize2 className="w-3.5 h-3.5" /> : <Minimize2 className="w-3.5 h-3.5" />}
+              <span>{fitToScreen ? 'حجم 100%' : 'ملائمة الشاشة'}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setIncludeExtendedTestRows((p) => !p)}
-              className={`px-3 py-2 rounded-xl font-bold text-xs flex items-center gap-1.5 cursor-pointer border ${
+              className={`px-2.5 py-1.5 rounded-xl font-bold text-[11px] flex items-center gap-1 cursor-pointer border ${
                 includeExtendedTestRows
                   ? 'basit-glass-btn-yellow text-[#250027] border-[#FFE89E]'
                   : 'bg-[#4A004F] border-[#F5B335]/50 text-white hover:bg-[#750068]'
               }`}
-              title="تفعيل صفوف اختبارية متعددة لاختبار تعدد صفحات A4"
             >
               <Layers className={`w-3.5 h-3.5 ${includeExtendedTestRows ? 'text-[#250027]' : 'text-[#FFD966]'}`} />
-              <span>
-                {includeExtendedTestRows
-                  ? `متعدد الصفحات (${itemPages.length} صفحة)`
-                  : 'اختبار تعدد الصفحات'}
-              </span>
+              <span>{includeExtendedTestRows ? `${itemPages.length} صفحة` : 'تعدد الصفحات'}</span>
             </button>
 
             <button
               type="button"
               onClick={handleDownloadPdf}
               disabled={isExportingPdf}
-              className="px-4 py-2 rounded-xl basit-green-pill disabled:opacity-60 text-white font-black text-xs flex items-center gap-1.5 shadow-md transition-all cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl basit-green-pill disabled:opacity-60 text-white font-black text-[11px] flex items-center gap-1.5 shadow-md cursor-pointer"
             >
-              {isExportingPdf ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <Download className="w-4 h-4" />
-              )}
-              <span>{isExportingPdf ? 'جاري التجهيز...' : 'تنزيل PDF'}</span>
+              {isExportingPdf ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+              <span>{isExportingPdf ? 'جاري التجهيز...' : 'PDF'}</span>
             </button>
 
             <button
               type="button"
               onClick={handlePrint}
-              className="px-4 py-2 rounded-xl basit-glass-btn-primary text-white font-black text-xs flex items-center gap-1.5 shadow-md transition-all cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl basit-glass-btn-primary text-white font-black text-[11px] flex items-center gap-1.5 shadow-md cursor-pointer"
             >
-              <Printer className="w-4 h-4 text-[#FFD966]" />
+              <Printer className="w-3.5 h-3.5 text-[#FFD966]" />
               <span>طباعة A4</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsPreviewExpanded((p) => !p)}
+              className="px-2.5 py-1.5 rounded-xl bg-[#4A004F] border border-[#F5B335]/40 text-white font-bold text-[11px] flex items-center gap-1 cursor-pointer"
+            >
+              <Eye className="w-3.5 h-3.5 text-[#FFD966]" />
             </button>
 
             <button
               type="button"
               onClick={onClose}
               aria-label="إغلاق"
-              className="p-2 rounded-xl bg-[#4A004F] text-[#FFD966] hover:text-white hover:bg-[#750068] border border-[#F5B335]/50 transition-colors cursor-pointer"
+              className="p-1.5 rounded-xl bg-[#4A004F] text-[#FFD966] hover:text-white hover:bg-[#750068] border border-[#F5B335]/50 cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4.5 h-4.5" />
             </button>
           </div>
         </div>
@@ -878,7 +1328,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
         {/* Status / Error Banner */}
         {pdfFeedback && (
           <div
-            className={`px-4 py-2.5 text-xs font-bold flex items-center justify-between gap-3 border-b print:hidden ${
+            className={`px-4 py-2 text-xs font-bold flex items-center justify-between gap-3 border-b print:hidden ${
               pdfFeedback.type === 'success'
                 ? 'bg-emerald-950/85 text-emerald-200 border-[#52B714]'
                 : 'bg-rose-950/85 text-rose-200 border-rose-500'
@@ -902,14 +1352,13 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
           </div>
         )}
 
-        {/* Main Scrollable Content: Interactive Edit & Accounting Panel + Live A4 Pages */}
-        <div className="flex-1 overflow-y-auto bg-[#250027]">
+        {/* Main Scrollable Content: Interactive Edit Panel + Scaled A4 Sheets */}
+        <div className="flex-1 overflow-y-auto bg-[#1D041B]">
           {isEditMode && (
             <div
               dir="rtl"
-              className="p-3 sm:p-5 bg-[#2D0030] border-b-2 border-[#F5B335]/50 space-y-5 print:hidden text-white"
+              className="p-3 sm:p-5 bg-[#2D0030] border-b-2 border-[#F5B335]/50 space-y-4 print:hidden text-white"
             >
-              {/* Editor Header + Quick Accounting Actions */}
               <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-[#F5B335]/30">
                 <div className="flex items-center gap-2">
                   <div className="w-9 h-9 rounded-xl basit-islamic-royal-surface text-white flex items-center justify-center shrink-0">
@@ -917,44 +1366,22 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                   </div>
                   <div>
                     <h3 className="text-sm font-black text-white">
-                      أداة تعديل المستند وإنشاء الحسابات المباشرة
+                      محرر الفاتورة التجارية وبوالص الشحن والمستندات
                     </h3>
                     <p className="text-[11px] font-medium text-[#F8D7EA]">
-                      عدّل أي بيان أو أضف بنوداً وكميات وأسعاراً وسيتم تحديث المعاينة وملف PDF فوراً.
+                      استخدم المايك الصوتي أو عدّل البيانات وسيتم تحديث المعاينة وملف PDF فوراً.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className="w-44">
+                  <div className="w-60">
                     <SmartVoiceMicButton
-                      context="printable_report_dictation"
-                      labelAr="المايك الذكي للأمر الصوتي"
-                      onParsed={(parsed) => {
-                        const desc = parsed.purpose || parsed.partyName || 'بند تم إملاؤه صوتياً (بوليصة شحن بحري)';
-                        const amt = parsed.amountEGP || 150;
-                        updateActiveState((prev) => ({
-                          ...prev,
-                          doc: {
-                            ...prev.doc,
-                            items: [
-                              ...prev.doc.items,
-                              {
-                                description: desc,
-                                portionSpec: 'تصدير بحري قياسي',
-                                quantity: '100',
-                                unitPrice: `${amt} ج.م`,
-                                totalPrice: `${amt * 100} ج.م`,
-                              },
-                            ],
-                          },
-                          accounting: { ...prev.accounting, showSummary: true },
-                        }));
-                        setPdfFeedback({
-                          type: 'success',
-                          text: `تمت إضافة بند بوليصة الشحن البحري صوتياً: «${desc}»`,
-                        });
-                      }}
+                      context={`printable_report_${docType}`}
+                      mode="assistant"
+                      labelAr="إملاء بند أو تعديل بالمايك"
+                      onParsed={() => {}}
+                      onAssistantResponse={applyGeminiActionToDocument}
                       onError={(msg) => setPdfFeedback({ type: 'error', text: msg })}
                     />
                   </div>
@@ -964,7 +1391,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                     className="min-h-[38px] px-3 py-1.5 rounded-xl basit-green-pill text-white text-xs font-black flex items-center gap-1.5 cursor-pointer"
                   >
                     <Calculator className="w-3.5 h-3.5" />
-                    <span>احتساب كل الصفوف والإجمالي</span>
+                    <span>احتساب الإجمالي</span>
                   </button>
                   <button
                     type="button"
@@ -972,7 +1399,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                     className="min-h-[38px] px-3 py-1.5 rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5 text-[#FFD966]" />
-                    <span>إضافة بند جديد</span>
+                    <span>إضافة صنف</span>
                   </button>
                   {hasCustomEdits && (
                     <button
@@ -981,209 +1408,225 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                       className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-[#FFD966] text-xs font-bold flex items-center gap-1.5 cursor-pointer hover:bg-[#4A004F]"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
-                      <span>استعادة الافتراضي</span>
+                      <span>الافتراضي</span>
                     </button>
                   )}
                 </div>
               </div>
 
-              {/* Section 1: Document Header & Recipient Metadata */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                <div className="sm:col-span-2">
-                  <label className="block font-black text-[#FFD966] mb-1">
-                    عنوان المستند الرئيسي
-                  </label>
-                  <input
-                    type="text"
-                    value={activeState.doc.titleAr}
-                    onChange={(e) => handleUpdateDocField('titleAr', e.target.value)}
-                    className="w-full min-h-[40px] px-3 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
-                  />
-                </div>
+              {/* Header & Maritime Refs */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
                 <div>
-                  <label className="block font-black text-[#FFD966] mb-1">
-                    رقم المستند
-                  </label>
+                  <label className="block font-black text-[#FFD966] mb-1">رقم الفاتورة / المستند</label>
                   <input
                     type="text"
                     dir="ltr"
                     value={activeState.doc.documentNumber}
                     onChange={(e) => handleUpdateDocField('documentNumber', e.target.value)}
-                    className="w-full min-h-[40px] px-3 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-[#FFD966] mb-1">
-                    تاريخ الإصدار
-                  </label>
+                  <label className="block font-black text-[#FFD966] mb-1">تاريخ الإصدار (DATE)</label>
                   <input
                     type="date"
                     dir="ltr"
                     value={activeState.doc.issueDate}
                     onChange={(e) => handleUpdateDocField('issueDate', e.target.value)}
-                    className="w-full min-h-[40px] px-3 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
                   />
                 </div>
-
                 <div>
-                  <label className="block font-black text-[#FFD966] mb-1">
-                    الموجه إليه / عناية
-                  </label>
+                  <label className="block font-black text-[#FFD966] mb-1">بوليصة الشحن (BL NO.)</label>
+                  <input
+                    type="text"
+                    dir="ltr"
+                    value={activeState.doc.blNumber || ''}
+                    onChange={(e) => handleUpdateDocField('blNumber', e.target.value)}
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                  />
+                </div>
+                <div>
+                  <label className="block font-black text-[#FFD966] mb-1">ACID NO. / الحجز (BOOKING)</label>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <input
+                      type="text"
+                      dir="ltr"
+                      placeholder="ACID"
+                      value={activeState.doc.acidNumber || ''}
+                      onChange={(e) => handleUpdateDocField('acidNumber', e.target.value)}
+                      className="w-full min-h-[36px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                    />
+                    <input
+                      type="text"
+                      dir="ltr"
+                      placeholder="Booking"
+                      value={activeState.doc.bookingRef || ''}
+                      onChange={(e) => handleUpdateDocField('bookingRef', e.target.value)}
+                      className="w-full min-h-[36px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                    />
+                  </div>
+                </div>
+
+                {/* Exporter & Consignee */}
+                <div>
+                  <label className="block font-black text-[#FFD966] mb-1">1. المُصدّر / الشاحن (Exporter)</label>
+                  <input
+                    type="text"
+                    value={activeState.doc.exporterName || ''}
+                    onChange={(e) => handleUpdateDocField('exporterName', e.target.value)}
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
+                  />
+                </div>
+                <div>
+                  <label className="block font-black text-[#FFD966] mb-1">4. المستورد / العميل (Consignee)</label>
                   <input
                     type="text"
                     value={activeState.doc.recipientName}
                     onChange={(e) => handleUpdateDocField('recipientName', e.target.value)}
-                    className="w-full min-h-[40px] px-3 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-[#FFD966] mb-1">
-                    الجهة / الإدارة
-                  </label>
+                  <label className="block font-black text-[#FFD966] mb-1">عنوان المستورد / الجهة</label>
                   <input
                     type="text"
                     value={activeState.doc.recipientOrg}
                     onChange={(e) => handleUpdateDocField('recipientOrg', e.target.value)}
-                    className="w-full min-h-[40px] px-3 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-[#FFD966] mb-1">
-                    نطاق التشغيل والتسليم
-                  </label>
+                  <label className="block font-black text-[#FFD966] mb-1">2. طرف الإخطار (Notify Party)</label>
                   <input
                     type="text"
-                    value={activeState.doc.recipientLocation}
-                    onChange={(e) => handleUpdateDocField('recipientLocation', e.target.value)}
-                    className="w-full min-h-[40px] px-3 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
-                  />
-                </div>
-                <div>
-                  <label className="block font-black text-[#FFD966] mb-1">
-                    حالة التنفيذ / الاعتماد
-                  </label>
-                  <input
-                    type="text"
-                    value={activeState.deliveryStatusLabel}
-                    onChange={(e) =>
-                      updateActiveState((prev) => ({
-                        ...prev,
-                        deliveryStatusLabel: e.target.value,
-                      }))
-                    }
-                    className="w-full min-h-[40px] px-3 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
+                    value={activeState.doc.notifyPartyName || ''}
+                    onChange={(e) => handleUpdateDocField('notifyPartyName', e.target.value)}
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
                   />
                 </div>
 
-                <div className="sm:col-span-2">
-                  <label className="block font-black text-[#FFD966] mb-1">
-                    إعداد ومراجعة (اختياري)
-                  </label>
+                {/* Shipping Details */}
+                <div>
+                  <label className="block font-black text-[#FFD966] mb-1">ميناء الشحن (POL)</label>
                   <input
                     type="text"
-                    value={activeState.doc.preparedBy}
-                    onChange={(e) => handleUpdateDocField('preparedBy', e.target.value)}
-                    placeholder="مثال: م/ أحمد ديب — مدير التشغيل"
-                    className="w-full min-h-[40px] px-3 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
+                    value={activeState.doc.shippingDetails?.portOfLoading || ''}
+                    onChange={(e) => handleUpdateShipping('portOfLoading', e.target.value)}
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
                   />
                 </div>
-                <div className="sm:col-span-2">
-                  <label className="block font-black text-[#FFD966] mb-1">
-                    اعتماد الإدارة (اختياري)
-                  </label>
+                <div>
+                  <label className="block font-black text-[#FFD966] mb-1">ميناء الوصول (POD)</label>
                   <input
                     type="text"
-                    value={activeState.doc.approvedBy}
-                    onChange={(e) => handleUpdateDocField('approvedBy', e.target.value)}
-                    placeholder="مثال: م/ مصطفى شعبان — مدير العمليات المركزية"
-                    className="w-full min-h-[40px] px-3 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
+                    value={activeState.doc.shippingDetails?.portOfDischarge || ''}
+                    onChange={(e) => handleUpdateShipping('portOfDischarge', e.target.value)}
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
                   />
+                </div>
+                <div>
+                  <label className="block font-black text-[#FFD966] mb-1">السفينة / شروط الشحن (Incoterms)</label>
+                  <input
+                    type="text"
+                    value={activeState.doc.shippingDetails?.incoterms || ''}
+                    onChange={(e) => handleUpdateShipping('incoterms', e.target.value)}
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
+                  />
+                </div>
+                <div>
+                  <label className="block font-black text-[#FFD966] mb-1">رقم الحاوية / الوزن القائم</label>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <input
+                      type="text"
+                      placeholder="Container"
+                      value={activeState.doc.cargoSummary?.containerNo || ''}
+                      onChange={(e) => handleUpdateCargo('containerNo', e.target.value)}
+                      className="w-full min-h-[36px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Gross Weight"
+                      value={activeState.doc.cargoSummary?.grossWeight || ''}
+                      onChange={(e) => handleUpdateCargo('grossWeight', e.target.value)}
+                      className="w-full min-h-[36px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                    />
+                  </div>
                 </div>
               </div>
 
-              {/* Section 2: Editable Line Items + Auto Calculation */}
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-black text-[#FFD966]">
-                    جدول البنود والحسابات ({activeState.doc.items.length} بند — أدخل رقماً في الكمية والسعر ليتم الحساب تلقائياً)
-                  </h4>
-                </div>
-
-                <div className="space-y-2 max-h-[300px] overflow-y-auto pe-1">
+              {/* Editable Goods / Line Items */}
+              <div className="space-y-2">
+                <h4 className="text-xs font-black text-[#FFD966]">
+                  بنود البضائع والخدمات ({activeState.doc.items.length} بند)
+                </h4>
+                <div className="space-y-2 max-h-[260px] overflow-y-auto pe-1">
                   {activeState.doc.items.map((item, idx) => (
                     <div
                       key={`edit-row-${idx}`}
                       className="p-2.5 rounded-xl basit-glass-tile border border-[#F5B335]/45 grid grid-cols-1 md:grid-cols-12 gap-2 items-center text-xs"
                     >
+                      <div className="md:col-span-2 space-y-1">
+                        <span className="text-[10px] font-bold text-[#FFD966]">العلامات / HS Code</span>
+                        <div className="grid grid-cols-2 gap-1">
+                          <input
+                            type="text"
+                            placeholder="Marks"
+                            value={item.marksAndNos || ''}
+                            onChange={(e) => handleUpdateItem(idx, 'marksAndNos', e.target.value)}
+                            className="w-full min-h-[34px] px-1.5 rounded-lg bg-[#38003C] text-white border border-[#F5B335]/50 font-mono text-[11px]"
+                          />
+                          <input
+                            type="text"
+                            placeholder="HS"
+                            value={item.hsCode || ''}
+                            onChange={(e) => handleUpdateItem(idx, 'hsCode', e.target.value)}
+                            className="w-full min-h-[34px] px-1.5 rounded-lg bg-[#38003C] text-white border border-[#F5B335]/50 font-mono text-[11px]"
+                          />
+                        </div>
+                      </div>
                       <div className="md:col-span-4 space-y-1">
-                        <span className="text-[10px] font-bold text-[#FFD966]">
-                          #{idx + 1} بيان الصنف / البند
-                        </span>
+                        <span className="text-[10px] font-bold text-[#FFD966]">#{idx + 1} وصف البضاعة / الصنف</span>
                         <input
                           type="text"
                           value={item.description}
                           onChange={(e) => handleUpdateItem(idx, 'description', e.target.value)}
-                          className="w-full min-h-[36px] px-2.5 rounded-lg bg-[#38003C] text-white border border-[#F5B335]/50 font-bold"
+                          className="w-full min-h-[34px] px-2 rounded-lg bg-[#38003C] text-white border border-[#F5B335]/50 font-bold"
                         />
                       </div>
-
                       <div className="md:col-span-2 space-y-1">
-                        <span className="text-[10px] font-bold text-[#FFD966]">
-                          المعيار / الوزن
-                        </span>
-                        <input
-                          type="text"
-                          value={item.portionSpec || ''}
-                          onChange={(e) => handleUpdateItem(idx, 'portionSpec', e.target.value)}
-                          className="w-full min-h-[36px] px-2.5 rounded-lg bg-[#38003C] text-white border border-[#F5B335]/50 font-medium"
-                        />
-                      </div>
-
-                      <div className="md:col-span-2 space-y-1">
-                        <span className="text-[10px] font-bold text-[#FFD966]">
-                          الكمية
-                        </span>
+                        <span className="text-[10px] font-bold text-[#FFD966]">الكمية (Qty)</span>
                         <input
                           type="text"
                           value={String(item.quantity ?? '')}
                           onChange={(e) => handleUpdateItem(idx, 'quantity', e.target.value)}
-                          className="w-full min-h-[36px] px-2.5 rounded-lg bg-[#38003C] text-white border border-[#F5B335]/50 font-bold tabular-nums"
+                          className="w-full min-h-[34px] px-2 rounded-lg bg-[#38003C] text-white border border-[#F5B335]/50 font-bold tabular-nums"
                         />
                       </div>
-
                       <div className="md:col-span-1 space-y-1">
-                        <span className="text-[10px] font-bold text-[#FFD966]">
-                          السعر/الحالة
-                        </span>
+                        <span className="text-[10px] font-bold text-[#FFD966]">السعر</span>
                         <input
                           type="text"
                           value={String(item.unitPrice ?? '')}
                           onChange={(e) => handleUpdateItem(idx, 'unitPrice', e.target.value)}
-                          className="w-full min-h-[36px] px-2 rounded-lg bg-[#38003C] text-white border border-[#F5B335]/50 font-bold tabular-nums"
+                          className="w-full min-h-[34px] px-2 rounded-lg bg-[#38003C] text-white border border-[#F5B335]/50 font-bold tabular-nums"
                         />
                       </div>
-
                       <div className="md:col-span-2 space-y-1">
-                        <span className="text-[10px] font-bold text-[#FFD966]">
-                          الإجمالي/المرجع
-                        </span>
+                        <span className="text-[10px] font-bold text-[#FFD966]">الإجمالي</span>
                         <input
                           type="text"
                           value={String(item.totalPrice ?? '')}
-                          onChange={(e) =>
-                            handleUpdateItem(idx, 'totalPrice', e.target.value, false)
-                          }
-                          className="w-full min-h-[36px] px-2.5 rounded-lg bg-[#38003C] border border-[#FFD966]/70 font-black text-[#FFD966] tabular-nums"
+                          onChange={(e) => handleUpdateItem(idx, 'totalPrice', e.target.value, false)}
+                          className="w-full min-h-[34px] px-2 rounded-lg bg-[#38003C] border border-[#FFD966]/70 font-black text-[#FFD966] tabular-nums"
                         />
                       </div>
-
                       <div className="md:col-span-1 flex items-center justify-end gap-1 pt-3 md:pt-4">
                         <button
                           type="button"
                           onClick={() => handleMoveItemRow(idx, -1)}
                           disabled={idx === 0}
-                          aria-label="تحريك لأعلى"
-                          className="p-1.5 rounded-lg bg-[#38003C] border border-[#F5B335]/50 text-[#FFD966] disabled:opacity-35 cursor-pointer"
+                          className="p-1 rounded-lg bg-[#38003C] border border-[#F5B335]/50 text-[#FFD966] disabled:opacity-35 cursor-pointer"
                         >
                           <ArrowUp className="w-3.5 h-3.5" />
                         </button>
@@ -1191,8 +1634,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                           type="button"
                           onClick={() => handleMoveItemRow(idx, 1)}
                           disabled={idx === activeState.doc.items.length - 1}
-                          aria-label="تحريك لأسفل"
-                          className="p-1.5 rounded-lg bg-[#38003C] border border-[#F5B335]/50 text-[#FFD966] disabled:opacity-35 cursor-pointer"
+                          className="p-1 rounded-lg bg-[#38003C] border border-[#F5B335]/50 text-[#FFD966] disabled:opacity-35 cursor-pointer"
                         >
                           <ArrowDown className="w-3.5 h-3.5" />
                         </button>
@@ -1200,8 +1642,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                           type="button"
                           onClick={() => handleRemoveItemRow(idx)}
                           disabled={activeState.doc.items.length <= 1}
-                          aria-label="حذف البند"
-                          className="p-1.5 rounded-lg bg-rose-950/80 border border-rose-500/70 text-rose-300 disabled:opacity-35 cursor-pointer"
+                          className="p-1 rounded-lg bg-rose-950/80 border border-rose-500/70 text-rose-300 disabled:opacity-35 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1211,8 +1652,8 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                 </div>
               </div>
 
-              {/* Section 3: Financial Calculator Summary & Tax/Discount Controls */}
-              <div className="p-3.5 rounded-2xl basit-glass-tile border border-[#F5B335]/60 space-y-3 text-xs">
+              {/* Financial & Banking Controls */}
+              <div className="p-3 rounded-2xl basit-glass-tile border border-[#F5B335]/60 space-y-2.5 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label className="inline-flex items-center gap-2 font-black text-white cursor-pointer">
                     <input
@@ -1221,27 +1662,21 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                       onChange={(e) =>
                         updateActiveState((prev) => ({
                           ...prev,
-                          accounting: {
-                            ...prev.accounting,
-                            showSummary: e.target.checked,
-                          },
+                          accounting: { ...prev.accounting, showSummary: e.target.checked },
                         }))
                       }
                       className="w-4 h-4 accent-[#FF3BCF] rounded"
                     />
-                    <span>إدراج ملخص الحسابات المالية داخل المستند المطبوع وPDF</span>
+                    <span>إدراج ملخص الحسابات (Subtotal + Freight + Insurance + Total)</span>
                   </label>
-
                   <div className="font-black text-[#FFD966] tabular-nums">
-                    الإجمالي الصافي المحسوب: {formatMoney(accountingTotals.grandTotal, activeState.accounting.currency)}
+                    الإجمالي المستحق: {formatMoney(accountingTotals.grandTotal, activeState.accounting.currency)}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="grid grid-cols-2 sm:grid-cols-6 gap-2">
                   <div>
-                    <label className="block text-[11px] font-bold text-[#FFD966] mb-1">
-                      العملة
-                    </label>
+                    <label className="block text-[10px] font-bold text-[#FFD966] mb-1">العملة</label>
                     <select
                       value={activeState.accounting.currency}
                       onChange={(e) =>
@@ -1250,435 +1685,577 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                           accounting: { ...prev.accounting, currency: e.target.value },
                         }))
                       }
-                      className="w-full min-h-[38px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
+                      className="w-full min-h-[34px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
                     >
-                      <option value="ج.م">جنيه مصري (ج.م)</option>
-                      <option value="ر.س">ريال سعودي (ر.س)</option>
-                      <option value="د.إ">درهم إماراتي (د.إ)</option>
-                      <option value="ر.ق">ريال قطري (ر.ق)</option>
-                      <option value="ر.ع">ريال عماني (ر.ع)</option>
-                      <option value="$">دولار ($)</option>
+                      <option value="$">USD ($)</option>
+                      <option value="€">EUR (€)</option>
+                      <option value="ج.م">EGP (ج.م)</option>
+                      <option value="ر.س">SAR (ر.س)</option>
+                      <option value="د.إ">AED (د.إ)</option>
                     </select>
                   </div>
-
                   <div>
-                    <label className="block text-[11px] font-bold text-[#FFD966] mb-1">
-                      نسبة الخصم (%)
-                    </label>
+                    <label className="block text-[10px] font-bold text-[#FFD966] mb-1">نولون الشحن البحري</label>
+                    <input
+                      type="number"
+                      min={0}
+                      dir="ltr"
+                      value={activeState.accounting.seaFreight}
+                      onChange={(e) =>
+                        updateActiveState((prev) => ({
+                          ...prev,
+                          accounting: { ...prev.accounting, seaFreight: Number(e.target.value) || 0 },
+                        }))
+                      }
+                      className="w-full min-h-[34px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold text-[#FFD966] mb-1">التأمين البحري</label>
+                    <input
+                      type="number"
+                      min={0}
+                      dir="ltr"
+                      value={activeState.accounting.marineInsurance}
+                      onChange={(e) =>
+                        updateActiveState((prev) => ({
+                          ...prev,
+                          accounting: { ...prev.accounting, marineInsurance: Number(e.target.value) || 0 },
+                        }))
+                      }
+                      className="w-full min-h-[34px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold text-[#FFD966] mb-1">الخصم (%)</label>
                     <input
                       type="number"
                       min={0}
                       max={100}
-                      step="0.5"
                       dir="ltr"
                       value={activeState.accounting.discountPct}
                       onChange={(e) =>
                         updateActiveState((prev) => ({
                           ...prev,
-                          accounting: {
-                            ...prev.accounting,
-                            discountPct: Number(e.target.value) || 0,
-                          },
+                          accounting: { ...prev.accounting, discountPct: Number(e.target.value) || 0 },
                         }))
                       }
-                      className="w-full min-h-[38px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                      className="w-full min-h-[34px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
                     />
                   </div>
-
                   <div>
-                    <label className="block text-[11px] font-bold text-[#FFD966] mb-1">
-                      ضريبة القيمة المضافة (%)
-                    </label>
+                    <label className="block text-[10px] font-bold text-[#FFD966] mb-1">الضريبة (%)</label>
                     <input
                       type="number"
                       min={0}
                       max={100}
-                      step="0.5"
                       dir="ltr"
                       value={activeState.accounting.taxPct}
                       onChange={(e) =>
                         updateActiveState((prev) => ({
                           ...prev,
-                          accounting: {
-                            ...prev.accounting,
-                            taxPct: Number(e.target.value) || 0,
-                          },
+                          accounting: { ...prev.accounting, taxPct: Number(e.target.value) || 0 },
                         }))
                       }
-                      className="w-full min-h-[38px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                      className="w-full min-h-[34px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
                     />
                   </div>
-
                   <div>
-                    <label className="block text-[11px] font-bold text-[#FFD966] mb-1">
-                      رسوم / نقل إضافي
-                    </label>
+                    <label className="block text-[10px] font-bold text-[#FFD966] mb-1">حساب IBAN البنكي</label>
                     <input
-                      type="number"
-                      min={0}
-                      step="1"
+                      type="text"
                       dir="ltr"
-                      value={activeState.accounting.extraFees}
-                      onChange={(e) =>
-                        updateActiveState((prev) => ({
-                          ...prev,
-                          accounting: {
-                            ...prev.accounting,
-                            extraFees: Number(e.target.value) || 0,
-                          },
-                        }))
-                      }
-                      className="w-full min-h-[38px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                      value={activeState.doc.bankingDetails?.iban || ''}
+                      onChange={(e) => handleUpdateBanking('iban', e.target.value)}
+                      className="w-full min-h-[34px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono text-[10px]"
                     />
                   </div>
                 </div>
               </div>
 
-              {/* Section 4: Editable Notes */}
-              <div className="space-y-2 text-xs">
+              {/* Notes */}
+              <div className="space-y-1.5 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-black text-[#FFD966]">
-                    الملاحظات والاشتراطات الفنية
-                  </span>
+                  <span className="font-black text-[#FFD966]">الملاحظات والاشتراطات</span>
                   <button
                     type="button"
                     onClick={handleAddNote}
-                    className="px-2.5 py-1 rounded-lg bg-emerald-950/75 border border-[#52B714] text-emerald-200 font-bold flex items-center gap-1 cursor-pointer"
+                    className="px-2 py-1 rounded-lg bg-emerald-950/75 border border-[#52B714] text-emerald-200 font-bold flex items-center gap-1 cursor-pointer"
                   >
-                    <Plus className="w-3.5 h-3.5" />
-                    <span>إضافة ملاحظة</span>
+                    <Plus className="w-3 h-3" />
+                    <span>إضافة</span>
                   </button>
                 </div>
-                <div className="space-y-1.5">
-                  {activeState.doc.notes.map((note, idx) => (
-                    <div key={`edit-note-${idx}`} className="flex items-center gap-2">
-                      <input
-                        type="text"
-                        value={note}
-                        onChange={(e) => handleUpdateNote(idx, e.target.value)}
-                        className="flex-1 min-h-[36px] px-3 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-medium"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveNote(idx)}
-                        aria-label="حذف الملاحظة"
-                        className="p-2 rounded-xl bg-rose-950/80 border border-rose-500/70 text-rose-300 cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
+                {activeState.doc.notes.map((note, idx) => (
+                  <div key={`edit-note-${idx}`} className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={note}
+                      onChange={(e) => handleUpdateNote(idx, e.target.value)}
+                      className="flex-1 min-h-[34px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-medium"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveNote(idx)}
+                      className="p-1.5 rounded-xl bg-rose-950/80 border border-rose-500/70 text-rose-300 cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ))}
               </div>
             </div>
           )}
 
-          {/* Paginated A4 Canvas Area (Protected via data-no-islamic so PDF/Print remains crisp black-on-white) */}
-          <div data-no-islamic="true" className={`p-3 sm:p-6 space-y-6 ${!isPreviewExpanded ? 'hidden' : ''}`}>
+          {/* Paginated A4 Canvas Area — Responsive Auto-Scaled on Mobile so Columns NEVER Crush or Overlap */}
+          <div
+            data-no-islamic="true"
+            className={`p-2 sm:p-6 space-y-5 ${!isPreviewExpanded ? 'hidden' : ''}`}
+          >
             {itemPages.map((pageRows, pageIndex) => {
               const isFirstPage = pageIndex === 0;
               const isLastPage = pageIndex === itemPages.length - 1;
-              const startingRowNumber =
-                pageIndex === 0 ? 1 : 8 + (pageIndex - 1) * 11;
+              const startingRowNumber = pageIndex === 0 ? 1 : 7 + (pageIndex - 1) * 11;
 
               return (
-                <div
-                  key={`a4-page-${pageIndex}`}
-                  ref={(el) => {
-                    pageRefs.current[pageIndex] = el;
-                  }}
-                  dir="rtl"
-                  className="ce-a4-page mx-auto w-full max-w-[210mm] bg-white text-slate-900 p-7 sm:p-10 shadow-xl border border-slate-300 rounded-lg relative flex flex-col justify-between"
-                  style={{ minHeight: '296mm', fontFamily: 'Cairo, sans-serif' }}
+                <ResponsiveA4SheetScaler
+                  key={`a4-page-scale-${pageIndex}`}
+                  targetWidthPx={794}
+                  fitToScreen={fitToScreen}
                 >
-                  <div>
-                    {/* Repeating Official Header on Every A4 Page */}
-                    <div
-                      className={`flex items-center justify-between pb-4 mb-5 ${
-                        doc.type === 'operations_order'
-                          ? 'rounded-2xl bg-[linear-gradient(135deg,#D000A8,#750068,#4A004F)] text-white p-4 border-b-4 border-[#F5B335]'
-                          : 'border-b-2 border-[#D000A8]'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3.5">
-                        <BasitBrandMark size="md" isRtl />
-                        <div>
-                          <div
-                            className={`text-lg sm:text-xl font-black leading-tight ${
-                              doc.type === 'operations_order' ? 'text-[#FFD966]' : 'text-[#250027]'
-                            }`}
-                          >
-                            BASIT | باسط
-                          </div>
-                          {doc.type !== 'operations_order' ? (
-                            <>
-                              <div className="text-xs font-extrabold text-[#D000A8]">
-                                الشركة الوطنية اللوجستية — منظومة الإعاشة والمطابخ المركزية
-                              </div>
-                              <div className="text-[10px] text-slate-500 font-mono mt-0.5">
-                                س.ت: 19132 · ب.ض: 725-995-758 · ISO 22000 & HACCP
-                              </div>
-                            </>
-                          ) : (
-                            <div className="text-xs font-extrabold text-white/90 mt-0.5">
-                              أمر التشغيل النهائي المعتمد للتنفيذ الفوري
-                            </div>
-                          )}
+                  <div
+                    ref={(el) => {
+                      pageRefs.current[pageIndex] = el;
+                    }}
+                    dir="ltr"
+                    className="ce-a4-page w-[794px] bg-white text-slate-900 px-8 py-7 shadow-2xl border border-slate-300 relative flex flex-col justify-between"
+                    style={{ minHeight: '1120px', fontFamily: 'Cairo, sans-serif' }}
+                  >
+                    <div>
+                      {/* 1. OFFICIAL TOP DOCUMENT TITLE (IMAGE 1 STYLE WITH BASIT IDENTITY) */}
+                      <div className="text-center pb-2.5">
+                        <div className="text-[24px] font-black tracking-wide text-[#16365C] leading-tight uppercase">
+                          {getEnglishHeadline(doc.type)}
+                        </div>
+                        <div className="text-[19px] font-black text-[#16365C] leading-snug mt-0.5">
+                          {doc.titleAr}
                         </div>
                       </div>
 
-                      <div
-                        className={`text-end text-xs space-y-1 ${
-                          doc.type === 'operations_order' ? 'text-white' : ''
-                        }`}
-                      >
-                        <div className="font-bold">
-                          رقم المستند:{' '}
-                          <span
-                            className={`font-mono ${
-                              doc.type === 'operations_order' ? 'text-[#FFD966]' : 'text-[#D000A8]'
-                            }`}
-                          >
-                            {doc.documentNumber}
+                      {/* Gold Accent Bar */}
+                      <div className="h-[3px] w-full bg-[#D4A438] mb-3 rounded-full" />
+
+                      {/* 2. BRAND IDENTITY & DOCUMENT METADATA BAND (BASIT LOGO — NEVER EXTERNAL BRAND) */}
+                      <div className="bg-[#F4F7FA] border border-[#CBD5E1] rounded-lg px-4 py-3 mb-3.5 flex items-center justify-between gap-4">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-14 h-14 rounded-xl border-2 border-[#16365C] bg-white p-1 flex items-center justify-center shrink-0 shadow-xs">
+                            <img
+                              src={BASIT_OFFICIAL_LOGO_PNG}
+                              alt="BASIT Official Logo"
+                              referrerPolicy="no-referrer"
+                              className="w-full h-full object-contain"
+                            />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-[15px] font-black text-[#16365C] tracking-tight leading-tight">
+                              BASIT INTERNATIONAL LOGISTICS &amp; EXPORT CO.
+                            </div>
+                            <div className="text-[12px] font-extrabold text-[#750068] mt-0.5">
+                              باسط | الشركة الوطنية اللوجستية — الشحن البحري والإعاشة وحصاد النيل الأخضر
+                            </div>
+                            <div className="text-[10px] font-mono text-slate-600 mt-0.5">
+                              {doc.exporterTaxId || 'Tax ID: 725-995-758 · CR: 19132'} · ISO 22000 &amp; HACCP
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="text-[11px] leading-[1.55] text-slate-900 shrink-0 min-w-[235px] border-l border-[#CBD5E1] pl-3.5">
+                          <div>
+                            <span className="font-black text-[#16365C]">
+                              {isCommercialInvoice ? 'INVOICE NO.:' : 'DOC NO.:'}
+                            </span>{' '}
+                            <span className="font-mono font-bold">{doc.documentNumber}</span>
+                          </div>
+                          <div>
+                            <span className="font-black text-[#16365C]">DATE:</span>{' '}
+                            <span className="font-mono font-bold">{doc.issueDate}</span>
+                          </div>
+                          <div>
+                            <span className="font-black text-[#16365C]">BL NO. (بوليصة الشحن البحري):</span>{' '}
+                            <span className="font-mono font-bold">{doc.blNumber || 'N/A'}</span>
+                          </div>
+                          <div>
+                            <span className="font-black text-[#16365C]">BOOKING REF:</span>{' '}
+                            <span className="font-mono font-bold">{doc.bookingRef || '—'}</span>
+                          </div>
+                          <div>
+                            <span className="font-black text-[#16365C]">ACID NO. (رقم التسجيل المسبق):</span>{' '}
+                            <span className="font-mono font-bold">{doc.acidNumber || '—'}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* 3. 2x2 PARTIES & SHIPPING METADATA GRID (PAGE 1) */}
+                      {isFirstPage ? (
+                        <div className="grid grid-cols-2 gap-3 mb-3.5 text-[11px]">
+                          {/* Box 1: Exporter / Shipper */}
+                          <div className="border border-[#16365C]/40 rounded-md overflow-hidden bg-white">
+                            <div className="bg-[#16365C] text-white px-3 py-1.5 font-black text-[11px] flex items-center justify-between">
+                              <span>1. EXPORTER / SHIPPER</span>
+                              <span>(المُصدّر / الشاحن)</span>
+                            </div>
+                            <div className="p-2.5 leading-[1.5] text-slate-800 space-y-0.5">
+                              <div className="font-black text-[#0F172A]">
+                                {doc.exporterName || 'BASIT | باسط — WATANIYA LOGISTICS CO.'}
+                              </div>
+                              <div>{doc.exporterAddress || 'Badr Industrial Zone & Cairo Export Hub, Egypt'}</div>
+                              <div>{doc.exporterTaxId || 'Tax ID: 725-995-758 · CR: 19132'}</div>
+                              <div>Tel: {doc.exporterTel || '+20 100 000 0000'}</div>
+                              <div>Email: {doc.exporterEmail || 'export@basit-logistics.com'}</div>
+                            </div>
+                          </div>
+
+                          {/* Box 4: Consignee / Importer */}
+                          <div className="border border-[#16365C]/40 rounded-md overflow-hidden bg-white">
+                            <div className="bg-[#16365C] text-white px-3 py-1.5 font-black text-[11px] flex items-center justify-between">
+                              <span>4. CONSIGNEE / IMPORTER</span>
+                              <span>(المستورد / المرسل إليه)</span>
+                            </div>
+                            <div className="p-2.5 leading-[1.5] text-slate-800 space-y-0.5">
+                              <div className="font-black text-[#0F172A]">{doc.recipientName}</div>
+                              <div>{doc.recipientOrg}</div>
+                              <div>{doc.consigneeVat || doc.recipientLocation}</div>
+                              {doc.consigneeTel && <div>Tel: {doc.consigneeTel}</div>}
+                              {doc.consigneeEmail && <div>Email: {doc.consigneeEmail}</div>}
+                            </div>
+                          </div>
+
+                          {/* Box 2: Notify Party */}
+                          <div className="border border-[#94A3B8] rounded-md overflow-hidden bg-white">
+                            <div className="bg-[#E6EEF5] text-[#16365C] px-3 py-1.5 font-black text-[11px] border-b border-[#CBD5E1] flex items-center justify-between">
+                              <span>2. NOTIFY PARTY</span>
+                              <span>(طرف الإخطار)</span>
+                            </div>
+                            <div className="p-2.5 leading-[1.5] text-slate-800 space-y-0.5">
+                              <div className="font-black text-[#0F172A]">
+                                {doc.notifyPartyName || doc.recipientName}
+                              </div>
+                              <div>{doc.notifyPartyAddress || doc.recipientLocation}</div>
+                              <div>Tel: {doc.notifyPartyTel || doc.consigneeTel || '+20 100 000 0000'}</div>
+                              <div className="text-emerald-700 font-bold pt-0.5">
+                                Status: {activeState.deliveryStatusLabel}
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Box 5: Shipping & Transport Details */}
+                          <div className="border border-[#94A3B8] rounded-md overflow-hidden bg-white">
+                            <div className="bg-[#E6EEF5] text-[#16365C] px-3 py-1.5 font-black text-[11px] border-b border-[#CBD5E1] flex items-center justify-between">
+                              <span>5. SHIPPING &amp; TRANSPORT DETAILS</span>
+                              <span>(تفاصيل الشحن والنقل)</span>
+                            </div>
+                            <div className="p-2.5 leading-[1.45] text-slate-800 space-y-0.5">
+                              <div>
+                                <span className="font-black">Mode of Transport:</span>{' '}
+                                {doc.shippingDetails?.modeOfTransport || 'SEA FREIGHT (شحن بحري)'}
+                              </div>
+                              <div>
+                                <span className="font-black">Vessel / Voyage:</span>{' '}
+                                {doc.shippingDetails?.vesselVoyage || 'BASIT LOGISTICS FLEET'}
+                              </div>
+                              <div>
+                                <span className="font-black">Port of Loading (POL):</span>{' '}
+                                {doc.shippingDetails?.portOfLoading || 'Cairo / Badr Hub, Egypt'}
+                              </div>
+                              <div>
+                                <span className="font-black">Port of Discharge (POD):</span>{' '}
+                                {doc.shippingDetails?.portOfDischarge || doc.recipientLocation}
+                              </div>
+                              <div>
+                                <span className="font-black">Country of Origin:</span>{' '}
+                                {doc.shippingDetails?.countryOfOrigin || 'EGYPT (جمهورية مصر العربية)'}
+                              </div>
+                              <div>
+                                <span className="font-black">Incoterms:</span>{' '}
+                                {doc.shippingDetails?.incoterms || 'CIF / DDP'}
+                              </div>
+                              <div>
+                                <span className="font-black">Payment Terms:</span>{' '}
+                                {doc.shippingDetails?.paymentTerms || 'Letter of Credit (L/C) / Wire'}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="bg-[#F4F7FA] border border-[#CBD5E1] rounded-md px-3.5 py-2 text-[11px] font-bold text-[#16365C] mb-3.5 flex items-center justify-between">
+                          <span>CONTINUATION SHEET — {doc.titleAr}</span>
+                          <span className="font-mono">
+                            {doc.documentNumber} · Page {pageIndex + 1} / {itemPages.length}
                           </span>
                         </div>
-                        <div
-                          className={`font-mono ${
-                            doc.type === 'operations_order' ? 'text-white/85' : 'text-slate-600'
-                          }`}
-                        >
-                          التاريخ: {doc.issueDate}
-                        </div>
-                        <div
-                          className={`text-[11px] font-bold ${
-                            doc.type === 'operations_order' ? 'text-[#FFD966]/90' : 'text-slate-500'
-                          }`}
-                        >
-                          صفحة {pageIndex + 1} من {itemPages.length}
-                        </div>
-                      </div>
-                    </div>
+                      )}
 
-                    {/* Document Title & Recipient on Page 1 (or Continuation Banner on Page 2+) */}
-                    {isFirstPage ? (
-                      <>
-                        <div
-                          className={`rounded-xl p-3.5 text-center mb-5 border ${
-                            doc.type === 'operations_order'
-                              ? 'bg-[linear-gradient(135deg,#FFFDF5,#FFEFA8)] border-[#F5B335] text-[#250027]'
-                              : 'bg-[#FAF5FC] border-[#D000A8]/25 text-slate-900'
-                          }`}
-                        >
-                          <h2 className="text-base sm:text-lg font-black">
-                            {doc.titleAr}
-                          </h2>
-                        </div>
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs mb-5 bg-[#FAF5FC] p-3.5 rounded-xl border border-[#D000A8]/20">
-                          <div>
-                            <span className="text-[#D000A8] font-bold block">
-                              {doc.type === 'operations_order' ? 'الموجه إليه:' : 'الجهة الموجه إليها:'}
-                            </span>
-                            <div className="font-black text-[#250027] text-sm mt-0.5">
-                              {doc.recipientName}
-                            </div>
-                            <div className="text-slate-700 font-bold mt-0.5">
-                              {doc.recipientOrg}
-                            </div>
-                          </div>
-                          <div className="sm:text-end">
-                            <span className="text-[#D000A8] font-bold block">
-                              نطاق التشغيل والتسليم:
-                            </span>
-                            <div className="font-bold text-slate-900 mt-0.5">
-                              {doc.recipientLocation}
-                            </div>
-                            <div className="text-emerald-700 font-bold mt-0.5">
-                              {activeState.deliveryStatusLabel}
-                            </div>
-                          </div>
-                        </div>
-                      </>
-                    ) : (
-                      <div className="bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-xs font-bold text-slate-700 mb-4 flex items-center justify-between">
-                        <span>تابع: {doc.titleAr}</span>
-                        <span className="font-mono text-[#D000A8]">
-                          {doc.documentNumber}
-                        </span>
-                      </div>
-                    )}
-
-                    {/* Line Items Table (Zero horizontal overflow / never clipped) */}
-                    <div className="border border-slate-300 rounded-xl overflow-hidden mb-5">
-                      <table className="w-full text-start text-xs border-collapse table-fixed">
-                        <thead
-                          className={`text-white font-bold ${
-                            doc.type === 'operations_order'
-                              ? 'bg-[linear-gradient(135deg,#250027,#750068,#D000A8)]'
-                              : 'bg-[#4A004F]'
-                          }`}
-                        >
-                          <tr>
-                            <th className="p-2.5 w-10 text-center">م</th>
-                            <th className="p-2.5 w-[38%] text-start">
-                              بيان الصنف والمواصفات الفنية
-                            </th>
-                            <th className="p-2.5 w-[18%] text-start">
-                              المعيار / الوزن
-                            </th>
-                            <th className="p-2.5 w-[14%] text-center">الكمية</th>
-                            <th className="p-2.5 w-[14%] text-end">
-                              {isFinancialCols ? 'السعر / الحالة' : 'الحالة'}
-                            </th>
-                            <th className="p-2.5 w-[16%] text-end">
-                              {isFinancialCols ? 'الإجمالي / المرجع' : 'المرجع'}
-                            </th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-200">
-                          {pageRows.map((item, idx) => (
-                            <tr
-                              key={`row-${pageIndex}-${idx}`}
-                              className="even:bg-[#FAF5FC]/70"
-                            >
-                              <td className="p-2.5 text-center font-mono font-bold text-[#D000A8] tabular-nums">
-                                {startingRowNumber + idx}
-                              </td>
-                              <td className="p-2.5 font-bold text-slate-900 leading-relaxed break-words">
-                                {item.description}
-                              </td>
-                              <td className="p-2.5 text-slate-700 font-medium break-words">
-                                {item.portionSpec || 'معياري'}
-                              </td>
-                              <td className="p-2.5 text-center font-bold text-slate-900 tabular-nums">
-                                {item.quantity}
-                              </td>
-                              <td className="p-2.5 text-end font-bold text-emerald-700 tabular-nums">
-                                {item.unitPrice || '—'}
-                              </td>
-                              <td className="p-2.5 text-end font-extrabold text-[#D000A8] tabular-nums">
-                                {item.totalPrice || '—'}
-                              </td>
+                      {/* 4. COMMERCIAL GOODS / LINE ITEMS TABLE */}
+                      <div className="border border-[#94A3B8] rounded-md overflow-hidden mb-3.5">
+                        <table className="w-full text-[11px] border-collapse table-fixed">
+                          <thead className="bg-[#16365C] text-white font-black">
+                            <tr>
+                              <th className="py-2 px-2 w-[14%] text-center border-r border-white/20 leading-tight">
+                                <div>MARKS &amp; NOS.</div>
+                                <div className="text-[10px] font-bold text-[#FFE89E]">العلامات والأرقام</div>
+                              </th>
+                              <th className="py-2 px-2 w-[11%] text-center border-r border-white/20 leading-tight">
+                                <div>HS CODE</div>
+                                <div className="text-[10px] font-bold text-[#FFE89E]">البند الجمركي</div>
+                              </th>
+                              <th className="py-2 px-2.5 w-[38%] text-left border-r border-white/20 leading-tight">
+                                <div>DESCRIPTION OF GOODS</div>
+                                <div className="text-[10px] font-bold text-[#FFE89E]">بيان ووصف البضائع</div>
+                              </th>
+                              <th className="py-2 px-2 w-[13%] text-center border-r border-white/20 leading-tight">
+                                <div>QUANTITY</div>
+                                <div className="text-[10px] font-bold text-[#FFE89E]">الكمية</div>
+                              </th>
+                              <th className="py-2 px-2 w-[11%] text-center border-r border-white/20 leading-tight">
+                                <div>UNIT PRICE</div>
+                                <div className="text-[10px] font-bold text-[#FFE89E]">سعر الوحدة</div>
+                              </th>
+                              <th className="py-2 px-2 w-[13%] text-center leading-tight">
+                                <div>TOTAL AMOUNT ({currencyCodeLabel})</div>
+                                <div className="text-[10px] font-bold text-[#FFE89E]">الإجمالي</div>
+                              </th>
                             </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                          </thead>
+                          <tbody className="divide-y divide-[#CBD5E1]">
+                            {pageRows.map((item, idx) => (
+                              <tr key={`row-${pageIndex}-${idx}`} className="even:bg-[#F4F7FA]">
+                                <td className="p-2 text-center font-mono font-bold text-slate-800 border-r border-[#CBD5E1] break-words">
+                                  {item.marksAndNos || `#${String(startingRowNumber + idx).padStart(2, '0')}`}
+                                </td>
+                                <td className="p-2 text-center font-mono font-bold text-[#16365C] border-r border-[#CBD5E1] break-words">
+                                  {item.hsCode || item.portionSpec || 'STD'}
+                                </td>
+                                <td className="p-2.5 text-left text-slate-900 border-r border-[#CBD5E1] leading-snug break-words" dir="auto">
+                                  <div className="font-bold">{item.description}</div>
+                                  {item.portionSpec && (
+                                    <div className="text-[10px] text-slate-600 mt-0.5">{item.portionSpec}</div>
+                                  )}
+                                </td>
+                                <td className="p-2 text-center font-bold text-slate-900 border-r border-[#CBD5E1] tabular-nums break-words">
+                                  {item.quantity}
+                                </td>
+                                <td className="p-2 text-center font-bold text-slate-900 border-r border-[#CBD5E1] tabular-nums">
+                                  {item.unitPrice || '—'}
+                                </td>
+                                <td className="p-2 text-center font-black text-[#16365C] tabular-nums">
+                                  {item.totalPrice || '—'}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      {/* 5. CARGO SUMMARY & FINANCIAL TOTALS + BANKING & DECLARATION (LAST PAGE) */}
+                      {isLastPage && (
+                        <div className="ce-keep-together space-y-3">
+                          <div className="grid grid-cols-2 gap-3 items-stretch text-[11px]">
+                            {/* Cargo Packages & Weights Box */}
+                            <div className="bg-[#F4F7FA] border border-[#94A3B8] rounded-md p-3 leading-[1.6] text-slate-800">
+                              <div>
+                                <span className="font-black text-[#16365C]">TOTAL PACKAGES:</span>{' '}
+                                {doc.cargoSummary?.totalPackages || `${doc.items.length} Line Items / Verified`}
+                              </div>
+                              <div>
+                                <span className="font-black text-[#16365C]">GROSS WEIGHT (الوزن القائم):</span>{' '}
+                                {doc.cargoSummary?.grossWeight || 'Verified at Dispatch Gate'}
+                              </div>
+                              <div>
+                                <span className="font-black text-[#16365C]">NET WEIGHT (الوزن الصافي):</span>{' '}
+                                {doc.cargoSummary?.netWeight || 'Standard Weight Spec'}
+                              </div>
+                              <div>
+                                <span className="font-black text-[#16365C]">MEASUREMENT (الحجم):</span>{' '}
+                                {doc.cargoSummary?.measurement || 'Standard CBM'}
+                              </div>
+                              <div>
+                                <span className="font-black text-[#16365C]">CONTAINER NO.:</span>{' '}
+                                <span className="font-mono">{doc.cargoSummary?.containerNo || 'BASIT-REEFER-FLEET'}</span>
+                              </div>
+                              <div>
+                                <span className="font-black text-[#16365C]">SEAL NO.:</span>{' '}
+                                <span className="font-mono">{doc.cargoSummary?.sealNo || 'HACCP-SEALED'}</span>
+                              </div>
+                            </div>
+
+                            {/* Totals Box with Signature Yellow Total Highlight */}
+                            <div className="border border-[#94A3B8] rounded-md overflow-hidden bg-white flex flex-col justify-between">
+                              <div className="divide-y divide-[#CBD5E1]">
+                                <div className="px-3 py-1.5 flex items-center justify-between">
+                                  <span className="font-black text-[#16365C]">SUBTOTAL:</span>
+                                  <span className="font-mono font-bold text-slate-900 tabular-nums">
+                                    {formatMoney(accountingTotals.subtotal, activeState.accounting.currency)}
+                                  </span>
+                                </div>
+                                {accountingTotals.discountAmount > 0 && (
+                                  <div className="px-3 py-1.5 flex items-center justify-between text-emerald-700">
+                                    <span className="font-black">DISCOUNT ({activeState.accounting.discountPct}%):</span>
+                                    <span className="font-mono font-bold tabular-nums">
+                                      -{formatMoney(accountingTotals.discountAmount, activeState.accounting.currency)}
+                                    </span>
+                                  </div>
+                                )}
+                                <div className="px-3 py-1.5 flex items-center justify-between">
+                                  <span className="font-black text-[#16365C]">SEA FREIGHT (نولون الشحن البحري):</span>
+                                  <span className="font-mono font-bold text-slate-900 tabular-nums">
+                                    {formatMoney(accountingTotals.seaFreight, activeState.accounting.currency)}
+                                  </span>
+                                </div>
+                                <div className="px-3 py-1.5 flex items-center justify-between">
+                                  <span className="font-black text-[#16365C]">
+                                    {accountingTotals.taxAmount > 0
+                                      ? `TAX (${activeState.accounting.taxPct}%) & INSURANCE:`
+                                      : 'MARINE INSURANCE (التأمين البحري):'}
+                                  </span>
+                                  <span className="font-mono font-bold text-slate-900 tabular-nums">
+                                    {formatMoney(
+                                      accountingTotals.marineInsurance + accountingTotals.taxAmount + accountingTotals.extraFees,
+                                      activeState.accounting.currency
+                                    )}
+                                  </span>
+                                </div>
+                                <div className="px-3 py-2 flex items-center justify-between bg-[#FFF3BF] border-t-2 border-[#D4A438]">
+                                  <span className="font-black text-[#16365C] text-[12px]">
+                                    TOTAL INVOICE VALUE:
+                                  </span>
+                                  <span className="font-mono font-black text-[#0F172A] text-[13px] tabular-nums">
+                                    {formatMoney(accountingTotals.grandTotal, activeState.accounting.currency)}
+                                  </span>
+                                </div>
+                              </div>
+                              <div className="px-3 py-1.5 bg-[#FAFAFA] border-t border-[#CBD5E1] text-[10px] font-bold text-slate-800">
+                                <span className="font-black text-[#16365C]">SAY:</span> {amountWords}
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Bottom 2-Col: Banking Details & Declaration + BASIT Official Stamp */}
+                          <div className="grid grid-cols-2 gap-3 items-stretch text-[11px]">
+                            <div className="bg-[#F4F7FA] border border-[#94A3B8] rounded-md p-3 leading-[1.6] text-slate-800">
+                              <div className="font-black text-[#16365C] mb-1">
+                                BANKING DETAILS FOR WIRE TRANSFER (بيانات الحساب البنكي):
+                              </div>
+                              <div>
+                                <span className="font-bold">Beneficiary:</span>{' '}
+                                {doc.bankingDetails?.beneficiary || 'BASIT — WATANIYA LOGISTICS CO.'}
+                              </div>
+                              <div>
+                                <span className="font-bold">Bank:</span>{' '}
+                                {doc.bankingDetails?.bankName || 'National Bank of Egypt, Main Branch Cairo'}
+                              </div>
+                              <div>
+                                <span className="font-bold">IBAN:</span>{' '}
+                                <span className="font-mono">{doc.bankingDetails?.iban || 'EG420002001000000123456789012'}</span>
+                              </div>
+                              <div>
+                                <span className="font-bold">SWIFT Code:</span>{' '}
+                                <span className="font-mono">{doc.bankingDetails?.swiftCode || 'NBEGEGXX'}</span>
+                              </div>
+                              {doc.notes.length > 0 && (
+                                <div className="mt-1.5 pt-1.5 border-t border-[#CBD5E1] text-[10px] text-slate-600" dir="auto">
+                                  {doc.notes[0]}
+                                </div>
+                              )}
+                            </div>
+
+                            <div className="bg-[#F4F7FA] border border-[#94A3B8] rounded-md p-3 flex flex-col justify-between text-slate-800">
+                              <div>
+                                <div className="font-black text-[#16365C] mb-1">
+                                  DECLARATION &amp; SIGNATURE (الإقرار والتوقيع):
+                                </div>
+                                <div className="text-[10.5px] leading-snug">
+                                  {doc.declarationTextEn ||
+                                    'We hereby certify that this document is true and correct, and that the goods/services comply with BASIT standards.'}
+                                </div>
+                                <div className="text-[10.5px] font-bold text-[#16365C] text-right mt-1" dir="rtl">
+                                  {doc.declarationTextAr ||
+                                    'نقر بأن هذه الفاتورة صحيحة ومعتمدة من منظومة باسط الوطنية.'}
+                                </div>
+                              </div>
+
+                              <div className="flex items-end justify-between gap-2 pt-2">
+                                {/* Official BASIT Circular Stamp SVG */}
+                                <svg
+                                  viewBox="0 0 110 110"
+                                  className="w-16 h-16 shrink-0 text-[#16365C]"
+                                  aria-label="BASIT Official Stamp"
+                                >
+                                  <circle cx="55" cy="55" r="48" fill="none" stroke="currentColor" strokeWidth="2.5" />
+                                  <circle cx="55" cy="55" r="40" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3 2" />
+                                  <text x="55" y="34" textAnchor="middle" fontSize="8" fontWeight="900" fill="currentColor">
+                                    BASIT LOGISTICS
+                                  </text>
+                                  <text x="55" y="57" textAnchor="middle" fontSize="12" fontWeight="900" fill="#750068">
+                                    باسط
+                                  </text>
+                                  <text x="55" y="72" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="currentColor">
+                                    EXPORT &amp; OPS DEPT
+                                  </text>
+                                  <text x="55" y="84" textAnchor="middle" fontSize="6.5" fontWeight="700" fill="currentColor">
+                                    CAIRO · EGYPT
+                                  </text>
+                                </svg>
+
+                                <div className="flex-1 text-center">
+                                  <svg viewBox="0 0 140 38" className="w-28 h-8 mx-auto text-[#16365C]">
+                                    <path
+                                      d="M10 28 C 22 6, 36 30, 48 16 C 58 5, 65 29, 78 21 C 92 14, 110 17, 130 12"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeWidth="2"
+                                      strokeLinecap="round"
+                                    />
+                                  </svg>
+                                  <div className="border-t border-slate-500 pt-1 text-[10px] font-black text-[#16365C]">
+                                    Authorized Signature
+                                  </div>
+                                  <div className="text-[9.5px] font-bold text-slate-600 truncate" dir="auto">
+                                    {doc.approvedBy || 'م/ مصطفى شعبان — المدير التنفيذي'}
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      )}
                     </div>
 
-                    {/* Financial Accounting Summary + Notes & Signatures on Last Page */}
-                    {isLastPage && (
-                      <div className="ce-keep-together space-y-5">
-                        {activeState.accounting.showSummary && (
-                          <div className="rounded-xl border border-[#D000A8]/35 bg-[#FDF5FC] p-4 text-xs space-y-2">
-                            <div className="flex items-center justify-between border-b border-[#D000A8]/20 pb-1.5">
-                              <span className="font-black text-[#750068]">
-                                ملخص الحسابات والتكلفة الإجمالية
-                              </span>
-                              <span className="font-mono text-[11px] font-bold text-slate-500">
-                                {accountingTotals.numericRowsCount} بنود محسوبة
-                              </span>
-                            </div>
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-                              <div>
-                                <div className="text-slate-500 font-bold">المجموع الفرعي</div>
-                                <div className="font-black text-slate-900 tabular-nums mt-0.5">
-                                  {formatMoney(accountingTotals.subtotal, activeState.accounting.currency)}
-                                </div>
-                              </div>
-                              <div>
-                                <div className="text-slate-500 font-bold">
-                                  الخصم ({activeState.accounting.discountPct}%)
-                                </div>
-                                <div className="font-black text-emerald-700 tabular-nums mt-0.5">
-                                  - {formatMoney(accountingTotals.discountAmount, activeState.accounting.currency)}
-                                </div>
-                              </div>
-                              <div>
-                                <div className="text-slate-500 font-bold">
-                                  الضريبة ({activeState.accounting.taxPct}%)
-                                  {accountingTotals.extraFees > 0 ? ' + إضافي' : ''}
-                                </div>
-                                <div className="font-black text-slate-900 tabular-nums mt-0.5">
-                                  + {formatMoney(accountingTotals.taxAmount + accountingTotals.extraFees, activeState.accounting.currency)}
-                                </div>
-                              </div>
-                              <div className="rounded-lg bg-[linear-gradient(135deg,#D000A8,#750068,#4A004F)] text-white p-2 text-center border border-[#F5B335]">
-                                <div className="text-[10px] font-bold text-[#FFD966]">
-                                  الصافي الإجمالي المستحق
-                                </div>
-                                <div className="text-sm font-black tabular-nums mt-0.5">
-                                  {formatMoney(accountingTotals.grandTotal, activeState.accounting.currency)}
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-
-                        {doc.notes.length > 0 && (
-                          <div className="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3.5">
-                            <h4 className="text-xs font-black text-emerald-950 mb-1.5">
-                              الملاحظات والاشتراطات الفنية:
-                            </h4>
-                            <ul className="space-y-1 text-xs text-emerald-900 list-disc list-inside">
-                              {doc.notes.map((note, idx) => (
-                                <li key={idx} className="leading-relaxed">
-                                  {note}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-
-                        {(doc.type !== 'operations_order' ||
-                          Boolean(doc.preparedBy.trim() || doc.approvedBy.trim())) && (
-                          <div className="border-t-2 border-slate-200 pt-4 grid grid-cols-2 gap-8 text-xs text-center">
-                            <div className="space-y-2">
-                              <div className="font-bold text-slate-600">
-                                إعداد ومراجعة:
-                              </div>
-                              <div className="text-slate-900 font-black">
-                                {doc.preparedBy || '—'}
-                              </div>
-                              <div className="text-[10px] text-slate-500">
-                                توقيع تشغيلي معتمد
-                              </div>
-                            </div>
-
-                            <div className="space-y-2">
-                              <div className="font-bold text-slate-600">
-                                اعتماد إدارة العمليات المركزية:
-                              </div>
-                              <div className="text-[#D000A8] font-black">
-                                {doc.approvedBy || '—'}
-                              </div>
-                              <div className="text-[10px] text-slate-500">
-                                BASIT | باسط — الشركة الوطنية اللوجستية
-                              </div>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    )}
+                    {/* Official A4 Footer */}
+                    <div className="mt-4 pt-2 border-t border-[#CBD5E1] flex items-center justify-between text-[10px] text-slate-600 font-bold">
+                      <span>BASIT | باسط — الشحن البحري والإعاشة والتصدير الدولي | {doc.documentNumber}</span>
+                      <span>
+                        Issue Date: {doc.issueDate} · Page {pageIndex + 1} of {itemPages.length}
+                      </span>
+                    </div>
                   </div>
-
-                  {/* Official Footer on Every Page */}
-                  <div className="mt-6 pt-3 border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-500 font-medium">
-                    <span>
-                      {doc.type === 'operations_order'
-                        ? `BASIT | باسط — أمر التشغيل النهائي | ${doc.documentNumber}`
-                        : `BASIT | باسط — الشركة الوطنية اللوجستية | ${doc.documentNumber}`}
-                    </span>
-                    <span>
-                      تاريخ الإصدار: {doc.issueDate} · صفحة {pageIndex + 1} من{' '}
-                      {itemPages.length}
-                    </span>
-                  </div>
-                </div>
+                </ResponsiveA4SheetScaler>
               );
             })}
           </div>
         </div>
       </div>
+
+      {/* Interactive Gemini Copilot inside Document Studio */}
+      <GeminiAssistantModal
+        isOpen={geminiModalOpen}
+        onClose={() => setGeminiModalOpen(false)}
+        lang="ar"
+        contextLabel={`document_studio_${doc.type}`}
+        activeDocumentSummary={`DocType: ${doc.type}, Number: ${doc.documentNumber}, Consignee: ${doc.recipientName}, Items: ${doc.items.length}, Total: ${formatMoney(accountingTotals.grandTotal, activeState.accounting.currency)}`}
+        onExecuteAction={(resp) => {
+          applyGeminiActionToDocument(resp);
+        }}
+      />
     </div>
   );
 };

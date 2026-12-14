@@ -71,9 +71,18 @@ import { GreenNileHarvestExportView } from './components/GreenNileHarvestExportV
 import { BasitZeroHub } from './components/basitZero/BasitZeroHub';
 import type { BzCartItem } from './components/basitZero/BasitZeroCustomerView';
 import { ExclusivePromoModule } from './components/promo/ExclusivePromoModule';
+import { OrdersHubView } from './components/OrdersHubView';
+import { GeminiAssistantModal } from './components/GeminiAssistantModal';
+import type { PrintableDocData, PrintableDocType } from './types/dashboard';
+import type { GeminiAssistantResponse } from './services/aiAssistantService';
 const PrintableReportModal = React.lazy(() =>
   import('./components/PrintableReportModal').then((m) => ({
     default: m.PrintableReportModal,
+  }))
+);
+const UniversalDocumentBuilderModal = React.lazy(() =>
+  import('./components/UniversalDocumentBuilderModal').then((m) => ({
+    default: m.UniversalDocumentBuilderModal,
   }))
 );
 
@@ -81,34 +90,36 @@ const STRICT_OWNER_EMAIL = 'hamzaelhelaly08@gmail.com';
 
 const ROUTE_TITLES_AR: Record<ExtendedAppRoute, string> = {
   home: 'BASIT | باسط',
-  sectors: 'تصفح القطاعات',
+  sectors: 'الخدمات والقطاعات',
   central_kitchens: 'المطابخ المركزية',
   menus: 'المنيوهات',
   baset_meals: 'وجبات باسط',
   business: 'تعاقد العملاء',
-  card: 'كارت باسط',
-  healthy: 'باسط هيلثي',
+  card: 'كارت المزايا',
+  orders: 'طلباتي',
+  healthy: 'البرامج الغذائية',
   factory: 'نظام المصانع',
   owner_finance: 'إدارة المالك',
   al_ain: 'عالم الزوار',
-  auth_gate: 'بوابة الدخول',
+  auth_gate: 'حسابي',
   gnh_export: 'حصاد النيل الأخضر',
   basit_zero: 'BASIT ZERO',
 };
 
 const ROUTE_TITLES_EN: Record<ExtendedAppRoute, string> = {
   home: 'BASIT | باسط',
-  sectors: 'Browse Sectors',
+  sectors: 'Services & Sectors',
   central_kitchens: 'Central Kitchens',
   menus: 'Catering Menus',
   baset_meals: 'BASIT Meals',
   business: 'Client Contracting',
-  card: 'BASIT Card',
-  healthy: 'BASIT Healthy',
+  card: 'BASIT Benefits',
+  orders: 'My Orders',
+  healthy: 'Healthy Programs',
   factory: 'Factory System',
   owner_finance: 'Owner Control',
   al_ain: 'Al Ain World',
-  auth_gate: 'Access Gate',
+  auth_gate: 'My Account',
   gnh_export: 'Green Nile Harvest',
   basit_zero: 'BASIT ZERO',
 };
@@ -160,6 +171,10 @@ export default function App() {
   const [preselectedKitchenName, setPreselectedKitchenName] = useState<string | undefined>(undefined);
   const [rfqSubmissions, setRfqSubmissions] = useState<Phase1RfqSubmission[]>([]);
   const [operationsOrderModalOpen, setOperationsOrderModalOpen] = useState(false);
+  const [docBuilderModalOpen, setDocBuilderModalOpen] = useState(false);
+  const [reportModalType, setReportModalType] = useState<PrintableDocType>('commercial_invoice');
+  const [reportModalCustomData, setReportModalCustomData] = useState<Partial<PrintableDocData> | undefined>(undefined);
+  const [geminiModalOpen, setGeminiModalOpen] = useState(false);
   const [paymentHubModalOpen, setPaymentHubModalOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
@@ -449,6 +464,80 @@ export default function App() {
     [navigateTo]
   );
 
+  const handleGeminiGlobalAction = useCallback(
+    (resp: GeminiAssistantResponse) => {
+      if (resp.intent === 'navigate' && resp.route) {
+        setGeminiModalOpen(false);
+        handleLegacySectionNavigate(resp.route);
+        return;
+      }
+
+      if (
+        resp.intent === 'create_commercial_invoice' ||
+        resp.intent === 'open_document' ||
+        resp.intent === 'add_invoice_item' ||
+        resp.intent === 'update_invoice_fields'
+      ) {
+        const docType: PrintableDocType =
+          resp.docType &&
+          [
+            'commercial_invoice',
+            'quotation',
+            'haccp_certificate',
+            'test_sample',
+            'menu_catalog',
+            'charity_delegation',
+            'operations_order',
+          ].includes(resp.docType)
+            ? (resp.docType as PrintableDocType)
+            : 'commercial_invoice';
+
+        const act = resp.invoiceAction;
+        const curr = act?.currency || (docType === 'commercial_invoice' ? '$' : 'ج.م');
+        const customPayload: Partial<PrintableDocData> = {
+          recipientName: act?.consigneeName || resp.parsed?.partyName || undefined,
+          recipientOrg: act?.consigneeAddress || undefined,
+          consigneeVat: act?.consigneeVat || undefined,
+          notifyPartyName: act?.notifyPartyName || undefined,
+          blNumber: act?.blNumber || undefined,
+          bookingRef: act?.bookingRef || undefined,
+          acidNumber: act?.acidNumber || undefined,
+          seaFreightAmount: act?.seaFreight || undefined,
+          marineInsuranceAmount: act?.marineInsurance || undefined,
+          shippingDetails:
+            act?.portOfLoading || act?.portOfDischarge || act?.vesselVoyage || act?.incoterms
+              ? {
+                  portOfLoading: act.portOfLoading || undefined,
+                  portOfDischarge: act.portOfDischarge || undefined,
+                  vesselVoyage: act.vesselVoyage || undefined,
+                  incoterms: act.incoterms || undefined,
+                  paymentTerms: act.paymentTerms || undefined,
+                }
+              : undefined,
+          items: act?.itemDescription
+            ? [
+                {
+                  marksAndNos: act.itemMarks || 'M/E-01',
+                  hsCode: act.itemHsCode || '0810.10.00',
+                  description: act.itemDescription,
+                  portionSpec: act.itemSpec || `${act.itemQty || 100} Units`,
+                  quantity: String(act.itemQty || 100),
+                  unitPrice: `${curr === '$' ? '$' : ''}${act.itemUnitPrice || 15}${curr !== '$' ? ` ${curr}` : ''}`,
+                  totalPrice: `${curr === '$' ? '$' : ''}${(act.itemQty || 100) * (act.itemUnitPrice || 15)}${curr !== '$' ? ` ${curr}` : ''}`,
+                },
+              ]
+            : undefined,
+        };
+
+        setReportModalType(docType);
+        setReportModalCustomData(customPayload);
+        setGeminiModalOpen(false);
+        setOperationsOrderModalOpen(true);
+      }
+    },
+    [handleLegacySectionNavigate]
+  );
+
   const handleAddToCart = useCallback(
     (item: Omit<Phase1CartItem, 'quantity'>) => {
       setCartItems((prev) => {
@@ -502,10 +591,12 @@ export default function App() {
     <OwnerCmsProvider>
       <div
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
-        className="basit-islamic-theme min-h-dvh w-full basit-outer-stage flex justify-center"
+        className="basit-islamic-theme w-full basit-outer-stage flex justify-center min-h-dvh"
       >
-        <div className="relative w-full max-w-[430px] mx-auto min-h-dvh basit-app-islamic-canvas text-[#FFFFFF] flex flex-col shadow-[0_24px_64px_-12px_rgba(208,0,168,0.52)] sm:border-x-[2px] sm:border-[#F5B335]/80 overflow-x-clip">
-          {activeRoute !== 'auth_gate' && activeRoute !== 'healthy' && (
+        <div
+          className="relative w-full max-w-[430px] mx-auto basit-app-islamic-canvas text-[#FFFFFF] flex flex-col shadow-[0_24px_64px_-12px_rgba(0,0,0,0.75)] sm:border-x sm:border-[#F5B335]/65 overflow-x-clip min-h-dvh"
+        >
+          {activeRoute !== 'home' && activeRoute !== 'auth_gate' && (
             <MobileHeader
               activeRoute={activeRoute}
               titleAr={ROUTE_TITLES_AR[activeRoute]}
@@ -517,7 +608,7 @@ export default function App() {
               onToggleDarkMode={() => setDarkMode((prev) => !prev)}
               onOpenCart={() => setCartOpen(true)}
               onOpenAbout={() => setAboutModalOpen(true)}
-              onBack={activeRoute !== 'home' ? navigateBack : undefined}
+              onBack={navigateBack}
               onNavigate={navigateTo}
               isOwnerAdmin={isOwnerAdmin}
               isAuthenticated={Boolean(firebaseUser || otpSession)}
@@ -529,26 +620,24 @@ export default function App() {
 
           <main
             className={`flex-1 w-full ${
-              activeRoute === 'auth_gate'
+              activeRoute === 'auth_gate' || activeRoute === 'home'
                 ? 'px-0 pt-0 pb-0'
-                : activeRoute === 'healthy'
-                  ? 'px-0 pt-0 pb-[calc(62px+env(safe-area-inset-bottom,0px))]'
-                  : activeRoute === 'home'
-                    ? 'px-0 pt-0 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]'
-                    : 'px-3.5 pt-3 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]'
+                : 'px-6 pt-6 pb-6'
             }`}
           >
-            {/* HOME SCREEN: Clean Reference Mockup Layout */}
+            {/* HOME SCREEN: Clean Single-Screen Mobile App Layout */}
             {activeRoute === 'home' && (
               <Phase1HomeView
                 lang={lang}
                 isOwnerAdmin={isOwnerAdmin}
                 isAuthenticated={Boolean(firebaseUser || otpSession)}
                 userDisplayName={otpSession?.fullName || firebaseUser?.displayName || undefined}
+                cartCount={totalCartCount}
                 onToggleLanguage={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
                 onNavigateSection={handleLegacySectionNavigate}
                 onOpenAuthGate={openAuthGate}
                 onOpenOwnerPortal={() => navigateTo('owner_finance')}
+                onOpenCart={() => setCartOpen(true)}
                 onOpenCateringModal={(modal, kitchenName) => {
                   setPreselectedKitchenName(kitchenName);
                   setActiveCateringModal(modal);
@@ -606,6 +695,28 @@ export default function App() {
                 onOpenOwnerFinance={() => navigateTo('owner_finance')}
                 onBackHome={() => navigateTo('home')}
                 onToast={showToast}
+              />
+            )}
+
+            {/* MY ORDERS HUB */}
+            {activeRoute === 'orders' && (
+              <OrdersHubView
+                lang={lang}
+                currencyLabel={currencyLabel}
+                cartItems={cartItems}
+                rfqSubmissions={rfqSubmissions}
+                redemptions={cardRedemptions}
+                bzCartCount={bzCart.items.reduce((sum, i) => sum + i.quantity, 0)}
+                onUpdateCartQty={handleUpdateQty}
+                onRemoveCartItem={(id) =>
+                  setCartItems((prev) => prev.filter((item) => item.id !== id))
+                }
+                onConvertCartToQuote={() => {
+                  navigateTo('business');
+                  showToast('تم تحويل الأصناف لطلب عرض السعر الرسمي.');
+                }}
+                onNavigate={navigateTo}
+                onOpenCateringModal={(modal) => setActiveCateringModal(modal)}
               />
             )}
 
@@ -835,7 +946,14 @@ export default function App() {
               onOpenAuthGate={openAuthGate}
               onBackHome={() => navigateTo('home')}
               onShowToast={showToast}
-              onOpenPrintableReport={() => setOperationsOrderModalOpen(true)}
+              onOpenPrintableReport={() => {
+                setReportModalType('commercial_invoice');
+                setReportModalCustomData(undefined);
+                setOperationsOrderModalOpen(true);
+              }}
+              onOpenDocBuilder={() => setDocBuilderModalOpen(true)}
+              onOpenGeminiAssistant={() => setGeminiModalOpen(true)}
+              onGeminiAction={handleGeminiGlobalAction}
             />
           )}
 
@@ -1024,9 +1142,7 @@ export default function App() {
           />
 
           <OfflineIndicator isRtl={lang === 'ar'} />
-          {(activeRoute !== 'auth_gate' || authViewMode === 'profile' || Boolean(firebaseUser || otpSession)) && (
-            <BottomNavBar activeRoute={activeRoute} lang={lang} onNavigate={navigateTo} />
-          )}
+          <BottomNavBar activeRoute={activeRoute} lang={lang} onNavigate={navigateTo} />
 
           <AboutBasitModal
             isOpen={aboutModalOpen}
@@ -1047,9 +1163,33 @@ export default function App() {
               <PrintableReportModal
                 isOpen={operationsOrderModalOpen}
                 onClose={() => setOperationsOrderModalOpen(false)}
-                initialType="operations_order"
+                initialType={reportModalType}
+                customData={reportModalCustomData}
               />
             </React.Suspense>
+          )}
+
+          {docBuilderModalOpen && isOwnerAdmin && (
+            <React.Suspense fallback={null}>
+              <UniversalDocumentBuilderModal
+                isOpen={docBuilderModalOpen}
+                onClose={() => setDocBuilderModalOpen(false)}
+                initialType="commercial_invoice"
+                isRtl={lang === 'ar'}
+                onShowToast={showToast}
+                onAddAuditLog={() => {}}
+              />
+            </React.Suspense>
+          )}
+
+          {isOwnerAdmin && (
+            <GeminiAssistantModal
+              isOpen={geminiModalOpen}
+              onClose={() => setGeminiModalOpen(false)}
+              lang={lang}
+              contextLabel={`basit_route_${activeRoute}`}
+              onExecuteAction={handleGeminiGlobalAction}
+            />
           )}
         </div>
       </div>

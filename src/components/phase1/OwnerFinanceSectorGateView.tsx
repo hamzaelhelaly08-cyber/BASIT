@@ -17,10 +17,14 @@ import {
   FileText,
   Download,
   RefreshCw,
+  Sparkles,
+  Receipt,
 } from 'lucide-react';
 import ownerFinanceHeroImg from '../../assets/images/sector_owner_finance_1795835811089.jpg';
 import type { LanguageCode } from '../../data/phase1Data';
 import { getAccessToken } from '../../lib/firebase';
+import { SmartVoiceMicButton } from '../SmartVoiceMicButton';
+import type { GeminiAssistantResponse } from '../../services/aiAssistantService';
 import { safeFetchJson } from '../../lib/safeFetch';
 import {
   deleteActivationCodeInFirestore,
@@ -60,6 +64,9 @@ interface OwnerFinanceSectorGateViewProps {
   onBackHome: () => void;
   onShowToast?: (msg: string) => void;
   onOpenPrintableReport?: () => void;
+  onOpenDocBuilder?: () => void;
+  onOpenGeminiAssistant?: () => void;
+  onGeminiAction?: (res: GeminiAssistantResponse) => void;
 }
 
 export const OwnerFinanceSectorGateView: React.FC<
@@ -72,6 +79,9 @@ export const OwnerFinanceSectorGateView: React.FC<
   onBackHome,
   onShowToast,
   onOpenPrintableReport,
+  onOpenDocBuilder,
+  onOpenGeminiAssistant,
+  onGeminiAction,
 }) => {
   const isRtl = lang === 'ar';
 
@@ -684,8 +694,18 @@ export const OwnerFinanceSectorGateView: React.FC<
                 className="min-h-[44px] px-4 py-2.5 rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
               >
                 <FileText className="w-4 h-4 text-white" />
-                <span>{isRtl ? 'تصدير التقارير المالية والتشغيلية PDF' : 'Export PDF Report'}</span>
+                <span>{isRtl ? 'الترويسة والفاتورة التجارية PDF' : 'Commercial Invoice & Letterhead PDF'}</span>
               </button>
+              {onOpenDocBuilder && (
+                <button
+                  type="button"
+                  onClick={onOpenDocBuilder}
+                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#38003C] hover:bg-[#4A004F] border border-[#FFD966]/70 text-[#FFD966] text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
+                >
+                  <Receipt className="w-4 h-4 text-[#FFD966]" />
+                  <span>{isRtl ? 'منشئ الدفاتر والفواتير الضريبية' : 'Ledgers & Tax Invoices'}</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onBackHome}
@@ -693,6 +713,54 @@ export const OwnerFinanceSectorGateView: React.FC<
               >
                 {isRtl ? 'العودة للرئيسية' : 'Back Home'}
               </button>
+            </div>
+          </section>
+
+          {/* 0. OWNER EXCLUSIVE VOICE MIC & GEMINI SMART STUDIO FOR DOCUMENTS, LEDGERS & INVOICES */}
+          <section className="rounded-3xl basit-royale-card border-2 border-[#FFD966]/75 p-4 space-y-3 shadow-md">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FFD966,#F5B335)] text-[#260422] flex items-center justify-center shrink-0 shadow-sm">
+                  <Sparkles className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-black text-[#FFD966]">
+                    {isRtl
+                      ? 'استوديو المالك الذكي — إنشاء الدفاتر والفواتير والترويسة بالصوت (Gemini)'
+                      : 'Owner Smart Studio — Voice Invoices & Ledgers (Gemini)'}
+                  </h3>
+                  <p className="text-[11px] font-medium text-white/85 leading-snug">
+                    {isRtl
+                      ? 'حصري لحساب المالك: تحدث بالمايك لإملاء الفاتورة التجارية، ترويسة التصدير، أو قيود الدفاتر مباشرة.'
+                      : 'Owner exclusive: speak to dictate commercial invoices, letterheads, and ledger items.'}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+              <SmartVoiceMicButton
+                context="owner_finance_studio"
+                mode="assistant"
+                labelAr="تحدث بالمايك لإنشاء فاتورة أو مستند"
+                onParsed={() => {}}
+                onAssistantResponse={(res) => {
+                  onGeminiAction?.(res);
+                  if (res.replyText) onShowToast?.(res.replyText);
+                }}
+                onError={(msg) => onShowToast?.(msg)}
+              />
+
+              {onOpenGeminiAssistant && (
+                <button
+                  type="button"
+                  onClick={onOpenGeminiAssistant}
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422] text-xs font-black flex items-center justify-center gap-2 shadow-sm cursor-pointer hover:brightness-105"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  <span>{isRtl ? 'فتح مساعد Gemini التفاعلي للمالك' : 'Open Owner Gemini Copilot'}</span>
+                </button>
+              )}
             </div>
           </section>
 
