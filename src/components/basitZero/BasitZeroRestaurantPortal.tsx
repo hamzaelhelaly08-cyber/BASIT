@@ -198,7 +198,7 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                 </div>
                 <div className="basit-royale-card rounded-2xl p-3">
                   <div className="text-[11px] font-bold text-white/80">مكتملة (تم التسليم)</div>
-                  <div className="text-2xl font-black text-[#7CE83A] tabular-nums">
+                  <div className="text-2xl font-black text-[#FFD966] tabular-nums">
                     {orderStats.deliveredCount}
                   </div>
                 </div>
@@ -262,7 +262,7 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                     </div>
 
                     <div className="flex items-center justify-between text-xs font-black">
-                      <span className="text-[#7CE83A] tabular-nums">
+                      <span className="text-[#FFD966] tabular-nums">
                         صافي المطعم: {ord.restaurantNetEGP} ج.م (عمولة 0 ج.م)
                       </span>
                       <span className="text-[10.5px] text-white/75">
@@ -282,14 +282,18 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                           <button
                             type="button"
                             onClick={async () => {
-                              await updateBzOrderStatus(ord.orderId, {
-                                status: 'accepted',
-                                prepEtaMinutes: 30,
-                              });
-                              await loadPortal();
-                              onToast('تم قبول الطلب.');
+                              try {
+                                await updateBzOrderStatus(ord.orderId, {
+                                  status: 'accepted',
+                                  prepEtaMinutes: 30,
+                                });
+                                await loadPortal();
+                                onToast('تم قبول الطلب.');
+                              } catch (err) {
+                                onToast(err instanceof Error ? err.message : 'تعذر قبول الطلب.');
+                              }
                             }}
-                            className="min-h-[40px] px-3 rounded-xl bg-emerald-600 text-white text-xs font-black inline-flex items-center gap-1 cursor-pointer"
+                            className="min-h-[40px] px-3 rounded-xl basit-glass-btn-primary text-white border border-[#FFD966]/70 text-xs font-black inline-flex items-center gap-1 cursor-pointer"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>قبول الطلب (30 د)</span>
@@ -302,12 +306,16 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                                 onToast('يرجى كتابة سبب الرفض أولاً.');
                                 return;
                               }
-                              await updateBzOrderStatus(ord.orderId, {
-                                status: 'rejected',
-                                reason,
-                              });
-                              await loadPortal();
-                              onToast('تم رفض الطلب مع توثيق السبب.');
+                              try {
+                                await updateBzOrderStatus(ord.orderId, {
+                                  status: 'rejected',
+                                  reason,
+                                });
+                                await loadPortal();
+                                onToast('تم رفض الطلب مع توثيق السبب.');
+                              } catch (err) {
+                                onToast(err instanceof Error ? err.message : 'تعذر رفض الطلب.');
+                              }
                             }}
                             className="min-h-[40px] px-3 rounded-xl bg-rose-600 text-white text-xs font-black inline-flex items-center gap-1 cursor-pointer"
                           >
@@ -331,9 +339,13 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                       <button
                         type="button"
                         onClick={async () => {
-                          await updateBzOrderStatus(ord.orderId, { status: 'preparing' });
-                          await loadPortal();
-                          onToast('حالة الطلب: قيد التحضير.');
+                          try {
+                            await updateBzOrderStatus(ord.orderId, { status: 'preparing' });
+                            await loadPortal();
+                            onToast('حالة الطلب: قيد التحضير.');
+                          } catch (err) {
+                            onToast(err instanceof Error ? err.message : 'تعذر تحديث حالة الطلب.');
+                          }
                         }}
                         className="min-h-[40px] px-3.5 rounded-xl bg-amber-500 text-white text-xs font-black cursor-pointer"
                       >
@@ -345,9 +357,13 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                       <button
                         type="button"
                         onClick={async () => {
-                          await updateBzOrderStatus(ord.orderId, { status: 'out_for_delivery' });
-                          await loadPortal();
-                          onToast('خرج الطلب للتوصيل مع مندوب المطعم.');
+                          try {
+                            await updateBzOrderStatus(ord.orderId, { status: 'out_for_delivery' });
+                            await loadPortal();
+                            onToast('خرج الطلب للتوصيل مع مندوب المطعم.');
+                          } catch (err) {
+                            onToast(err instanceof Error ? err.message : 'تعذر تحديث حالة الطلب.');
+                          }
                         }}
                         className="min-h-[40px] px-3.5 rounded-xl basit-glass-btn-primary text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
                       >
@@ -371,15 +387,19 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                           <button
                             type="button"
                             onClick={async () => {
-                              await updateBzOrderStatus(ord.orderId, {
-                                status: 'delivered',
-                                recordedPaymentMethod: 'cash',
-                                collectionStatus: 'collected_cash',
-                              });
-                              await loadPortal();
-                              onToast('تم تأكيد التسليم وتحصيل الكاش.');
+                              try {
+                                await updateBzOrderStatus(ord.orderId, {
+                                  status: 'delivered',
+                                  recordedPaymentMethod: 'cash',
+                                  collectionStatus: 'collected_cash',
+                                });
+                                await loadPortal();
+                                onToast('تم تأكيد التسليم وتحصيل الكاش.');
+                              } catch (err) {
+                                onToast(err instanceof Error ? err.message : 'تعذر تأكيد التسليم.');
+                              }
                             }}
-                            className="min-h-[40px] px-3 rounded-xl bg-[#52B714] text-white text-xs font-black inline-flex items-center gap-1 cursor-pointer"
+                            className="min-h-[40px] px-3 rounded-xl bg-[#D000A8] text-white border border-[#FFD966]/70 text-xs font-black inline-flex items-center gap-1 cursor-pointer"
                           >
                             <Banknote className="w-4 h-4" />
                             <span>تم التسليم — كاش</span>
@@ -387,14 +407,18 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                           <button
                             type="button"
                             onClick={async () => {
-                              await updateBzOrderStatus(ord.orderId, {
-                                status: 'delivered',
-                                recordedPaymentMethod: 'electronic',
-                                collectionStatus: 'collected_electronic',
-                                externalProofRef: proofRefs[ord.orderId] || '',
-                              });
-                              await loadPortal();
-                              onToast('تم تأكيد التسليم والتحصيل الإلكتروني للمطعم.');
+                              try {
+                                await updateBzOrderStatus(ord.orderId, {
+                                  status: 'delivered',
+                                  recordedPaymentMethod: 'electronic',
+                                  collectionStatus: 'collected_electronic',
+                                  externalProofRef: proofRefs[ord.orderId] || '',
+                                });
+                                await loadPortal();
+                                onToast('تم تأكيد التسليم والتحصيل الإلكتروني للمطعم.');
+                              } catch (err) {
+                                onToast(err instanceof Error ? err.message : 'تعذر تأكيد التسليم.');
+                              }
                             }}
                             className="min-h-[40px] px-3 rounded-xl basit-glass-btn-primary text-white text-xs font-black inline-flex items-center gap-1 cursor-pointer"
                           >
@@ -490,16 +514,20 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                   <button
                     type="button"
                     onClick={async () => {
-                      await upsertBzMenuProduct(portal.restaurant.restaurantId, {
-                        productId: p.productId,
-                        branchId: p.branchId,
-                        categoryNameAr: p.categoryNameAr,
-                        nameAr: p.nameAr,
-                        priceEGP: p.priceEGP,
-                        isAvailable: !p.isAvailable,
-                      });
-                      await loadPortal();
-                      onToast(p.isAvailable ? 'تم إيقاف الصنف مؤقتاً.' : 'تم تفعيل الصنف.');
+                      try {
+                        await upsertBzMenuProduct(portal.restaurant.restaurantId, {
+                          productId: p.productId,
+                          branchId: p.branchId,
+                          categoryNameAr: p.categoryNameAr,
+                          nameAr: p.nameAr,
+                          priceEGP: p.priceEGP,
+                          isAvailable: !p.isAvailable,
+                        });
+                        await loadPortal();
+                        onToast(p.isAvailable ? 'تم إيقاف الصنف مؤقتاً.' : 'تم تفعيل الصنف.');
+                      } catch (err) {
+                        onToast(err instanceof Error ? err.message : 'تعذر تحديث حالة الصنف.');
+                      }
                     }}
                     className={`min-h-[38px] px-3 rounded-xl text-[11px] font-black cursor-pointer ${
                       p.isAvailable ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'
@@ -527,9 +555,13 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                     <button
                       type="button"
                       onClick={async () => {
-                        await toggleBzBranchOpen(br.branchId, !br.isOpen);
-                        await loadPortal();
-                        onToast(br.isOpen ? 'تم إغلاق الفرع مؤقتاً.' : 'تم فتح الفرع للطلبات.');
+                        try {
+                          await toggleBzBranchOpen(br.branchId, !br.isOpen);
+                          await loadPortal();
+                          onToast(br.isOpen ? 'تم إغلاق الفرع مؤقتاً.' : 'تم فتح الفرع للطلبات.');
+                        } catch (err) {
+                          onToast(err instanceof Error ? err.message : 'تعذر تغيير حالة الفرع.');
+                        }
                       }}
                       className={`min-h-[38px] px-3 rounded-xl text-[11px] font-black cursor-pointer ${
                         br.isOpen ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'
@@ -545,25 +577,29 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
               <form
                 onSubmit={async (e) => {
                   e.preventDefault();
-                  await addBzBranch(portal.restaurant.restaurantId, {
-                    nameAr: branchName,
-                    city: branchCity,
-                    addressAr: branchAddress,
-                    phone: portal.restaurant.contactPhone,
-                    hoursText: portal.restaurant.hoursText,
-                    deliveryFeeEGP: branchFee,
-                    minOrderEGP: 100,
-                    etaMinutes: 35,
-                    zones: branchZones
-                      .split(',')
-                      .map((s) => s.trim())
-                      .filter(Boolean),
-                  });
-                  setBranchName('');
-                  setBranchAddress('');
-                  setBranchZones('');
-                  await loadPortal();
-                  onToast('تمت إضافة الفرع الجديد بنجاح.');
+                  try {
+                    await addBzBranch(portal.restaurant.restaurantId, {
+                      nameAr: branchName,
+                      city: branchCity,
+                      addressAr: branchAddress,
+                      phone: portal.restaurant.contactPhone,
+                      hoursText: portal.restaurant.hoursText,
+                      deliveryFeeEGP: branchFee,
+                      minOrderEGP: 100,
+                      etaMinutes: 35,
+                      zones: branchZones
+                        .split(',')
+                        .map((s) => s.trim())
+                        .filter(Boolean),
+                    });
+                    setBranchName('');
+                    setBranchAddress('');
+                    setBranchZones('');
+                    await loadPortal();
+                    onToast('تمت إضافة الفرع الجديد بنجاح.');
+                  } catch (err) {
+                    onToast(err instanceof Error ? err.message : 'تعذر إضافة الفرع.');
+                  }
                 }}
                 className="basit-royale-card rounded-2xl p-3.5 space-y-2"
               >

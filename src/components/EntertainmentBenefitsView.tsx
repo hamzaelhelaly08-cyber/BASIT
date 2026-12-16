@@ -563,7 +563,7 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
                     </div>
                     <div className="text-[11px] font-semibold text-white/80 flex items-center gap-1">
                       <MapPin className="w-3.5 h-3.5 text-[#FFD966] shrink-0" />
-                      <span className="truncate">{isRtl ? venue.locationAr : venue.locationEn}</span>
+                      <span className="leading-snug">{isRtl ? venue.locationAr : venue.locationEn}</span>
                     </div>
                   </div>
                 </div>

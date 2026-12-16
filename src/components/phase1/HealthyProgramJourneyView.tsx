@@ -68,6 +68,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
 
   return (
     <div
+      dir={isRtl ? 'rtl' : 'ltr'}
       data-no-islamic
       className="space-y-3.5 pb-6 text-[#FFFFFF]"
     >
@@ -252,7 +253,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
         <div className="w-full h-2.5 rounded-full bg-[#43003D] border border-[#FF85EA]/60 overflow-hidden p-0.5">
           <div
             className="h-full rounded-full bg-[linear-gradient(90deg,#FF3BCF_0%,#F5B335_100%)] transition-all duration-500 ease-out"
-            style={{ width: `${Math.max(commitmentPercent, 8)}%` }}
+            style={{ width: `${commitmentPercent === 0 ? 0 : Math.max(commitmentPercent, 8)}%` }}
           />
         </div>
 

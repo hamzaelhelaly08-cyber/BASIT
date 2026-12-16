@@ -182,6 +182,31 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
       ) : (
         /* ROUTE B: RESPONSIVE MOBILE HEALTHY NUTRITION HUB (Matches BASIT Reference Design) */
         <>
+          {/* 0. Official BASIT HEALTHY Identity Header */}
+          <div className="w-full rounded-[20px] bg-[linear-gradient(135deg,#2C0630_0%,#4A004F_100%)] border border-[#F5B335]/65 p-3 flex items-center gap-3 shadow-md">
+            <div className="w-14 h-14 rounded-2xl overflow-hidden border border-[#FFD966]/75 bg-[#260422] shrink-0">
+              <img
+                src="/assets/aistudio/basit_healthy_icon.png"
+                alt={isRtl ? 'شعار باسط هيلثي' : 'BASIT Healthy Emblem'}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center scale-[1.06]"
+              />
+            </div>
+            <div className="min-w-0 space-y-0.5">
+              <div className="font-latin text-[10px] font-black tracking-wider text-[#A3E635]">
+                BASIT HEALTHY · NUTRITION PROGRAMS
+              </div>
+              <h2 className="text-sm font-black text-white truncate">
+                {isRtl ? 'باسط هيلثي — البرامج الغذائية الصحية' : 'BASIT Healthy — Daily Meal Programs'}
+              </h2>
+              <p className="text-[11px] font-medium text-white/80 truncate">
+                {isRtl
+                  ? 'وجبات محسوبة السعرات للياقة والصحة اليومية'
+                  : 'Calorie-counted meal subscriptions for fitness & daily health'}
+              </p>
+            </div>
+          </div>
+
           {/* 1. BASIT Card Benefits Banner */}
           <button
             type="button"
@@ -216,7 +241,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
           <section className="space-y-2.5">
             <div className="flex items-center justify-between gap-2 px-0.5">
               <h2 className="text-sm font-black text-white flex items-center gap-1.5">
-                <HeartPulse className="w-4 h-4 text-[#65C41C]" />
+                <HeartPulse className="w-4 h-4 text-[#FFD966]" />
                 <span>{isRtl ? 'الباقات الرئيسية' : 'Main Packages'}</span>
               </h2>
               <button
@@ -251,7 +276,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
                     {prog.dailyCaloriesOverview} {isRtl ? 'سعر' : 'kcal'}
                   </span>
                   <div className="absolute inset-x-2.5 bottom-2 space-y-0.5">
-                    <div className="text-[11px] font-black text-white truncate">
+                    <div className="text-[11px] font-black text-white leading-tight line-clamp-2">
                       {isRtl ? prog.nameAr : prog.nameEn}
                     </div>
                     <div className="text-[10px] font-black text-[#FFD966] tabular-nums">
@@ -272,7 +297,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
               <button
                 type="button"
                 onClick={() => setReadyMealsModalOpen(true)}
-                className="text-xs font-black text-[#65C41C] inline-flex items-center gap-1 cursor-pointer hover:underline"
+                className="text-xs font-black text-[#FF3BCF] inline-flex items-center gap-1 cursor-pointer hover:underline"
               >
                 <UtensilsCrossed className="w-3.5 h-3.5" />
                 <span>{isRtl ? 'وجبات جاهزة' : 'Ready Meals'}</span>
@@ -304,16 +329,16 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
                       </span>
                     )}
                     {completedCount > 0 && (
-                      <span className="absolute top-2 end-2 px-1.5 py-0.5 rounded-full bg-[#2E9E44] text-white text-[9px] font-black tabular-nums">
+                      <span className="absolute top-2 end-2 px-1.5 py-0.5 rounded-full bg-[#D000A8] border border-[#FFD966]/70 text-white text-[9px] font-black tabular-nums">
                         {completedCount}/6
                       </span>
                     )}
                     <div className="absolute inset-x-2.5 bottom-2 space-y-0.5">
-                      <h3 className="text-xs font-black text-white truncate">
+                      <h3 className="text-xs font-black text-white leading-tight line-clamp-2">
                         {isRtl ? prog.nameAr : prog.nameEn}
                       </h3>
                       <div className="flex items-center justify-between gap-1 text-[10px]">
-                        <span className="text-white/85 truncate flex items-center gap-0.5 tabular-nums">
+                        <span className="text-white/85 flex items-center gap-0.5 tabular-nums">
                           <Flame className="w-3 h-3 text-[#FFD966] shrink-0" />
                           <span>{prog.dailyCaloriesOverview} {isRtl ? 'سعر' : 'kcal'}</span>
                         </span>
@@ -332,17 +357,17 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
           <button
             type="button"
             onClick={onRequestHealthyQuote}
-            className="w-full rounded-[20px] bg-[linear-gradient(135deg,#132E16_0%,#1B4322_60%,#250027_100%)] border border-[#52B714]/70 p-3.5 flex items-center justify-between gap-3 text-start cursor-pointer shadow-md active:scale-[0.99] transition-all"
+            className="w-full rounded-[20px] bg-[linear-gradient(135deg,#4A004F_0%,#750068_60%,#250027_100%)] border border-[#FFD966]/70 p-3.5 flex items-center justify-between gap-3 text-start cursor-pointer shadow-md active:scale-[0.99] transition-all"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-11 h-11 rounded-2xl bg-[#1B4322] border border-[#52B714] text-[#A3E635] flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-2xl bg-[#38003C] border border-[#FFD966]/70 text-[#FFD966] flex items-center justify-center shrink-0">
                 <Building2 className="w-5 h-5" />
               </div>
               <div className="min-w-0 space-y-0.5">
-                <div className="text-[10.5px] font-black text-[#A3E635]">
+                <div className="text-[10.5px] font-black text-[#FFD966]">
                   {isRtl ? 'شركات · المكتب الصحي' : 'Corporate Wellness'}
                 </div>
-                <div className="text-xs font-black text-white truncate">
+                <div className="text-xs font-black text-white leading-snug">
                   {isRtl ? 'تغذية طبية ومؤسسية للشركات والفنادق' : 'Hospitality & Corporate Meal Plans'}
                 </div>
               </div>
@@ -417,7 +442,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
                       {isRtl ? program.shortDescAr : program.shortDescEn}
                     </div>
                     <div className="text-sm font-black text-[#F5B335] tabular-nums">
-                      {program.weeklyPriceEgp} {isRtl ? 'جنيه' : currencyLabel}
+                      {program.weeklyPriceEgp} {currencyLabel}
                     </div>
                     <button
                       type="button"

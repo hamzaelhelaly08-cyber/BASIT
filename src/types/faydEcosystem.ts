@@ -453,7 +453,6 @@ export interface PlatformSettingsDoc {
   cmsMenuOverridesJson?: string;
   cmsIconOverridesJson?: string;
   designatedBasitAdminEmailsCsv?: string;
-  designatedHabeApproverEmailsCsv?: string;
   rolePermissionsMatrixJson?: string;
   updatedByUid: string;
   updatedAt?: Timestamp;

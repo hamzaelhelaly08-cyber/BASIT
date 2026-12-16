@@ -12,10 +12,11 @@ import {
   HeartPulse,
   Globe,
   Factory,
-  ShoppingBag,
   Sparkles,
   Siren,
   Menu,
+  Rocket,
+  Box,
 } from 'lucide-react';
 import type { LanguageCode, CentralKitchenId } from '../data/phase1Data';
 import { BASIT_OFFICIAL_LOGO_PNG } from './BasitBrandMark';
@@ -26,7 +27,6 @@ import sevenStarBuffetImg from '../assets/images/basit_catering_buffet_179584133
 import healthyProgramImg from '../assets/images/program_fit_life_1797153734494.jpg';
 import microwaveMealBoxesImg from '../assets/images/basit_microwave_meal_boxes_1795562708424.jpg';
 
-import basitZeroGymIcon from '../assets/images/basit_zero_gym_icon_1797267470844.jpg';
 import basitMicrowaveIcon from '../assets/images/basit_microwave_box_icon_1797267471279.jpg';
 import chefToqueFactoryImg from '../assets/images/chef_toque_factory_card_1797267472429.jpg';
 import freshSealImg from '../assets/images/fresh_daily_seal_1797267472379.jpg';
@@ -35,6 +35,8 @@ const BASIT_CARD_IMG = '/assets/aistudio/image_34dded3f.png';
 const EMERGENCY_24_7_IMG = '/assets/aistudio/image_bf06c009.png';
 const HACCP_OFFICIAL_IMG = '/assets/aistudio/image_51eee4e8.png';
 const GNH_OFFICIAL_BANNER_IMG = '/assets/aistudio/Gemini_Generated_Image_nqu3ubnqu3ubnqu3_49b644c0.jpeg';
+const BASIT_HEALTHY_EMBLEM_IMG = '/assets/aistudio/basit_healthy_icon.png';
+const BASIT_ZERO_EMBLEM_IMG = '/assets/aistudio/basit_zero_icon.png';
 
 interface Phase1HomeViewProps {
   lang: LanguageCode;
@@ -54,6 +56,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
   lang,
   isOwnerAdmin = false,
   cartCount = 0,
+  onToggleLanguage,
   onNavigateSection,
   onOpenAuthGate,
   onOpenOwnerPortal,
@@ -115,14 +118,14 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
       },
       {
         id: 'export',
-        kickerAr: 'مشروع تصدير مستقل',
-        kickerEn: 'Global Export Project',
-        titleAr: 'حصاد النيل الأخضر',
-        titleEn: 'Green Nile Harvest',
-        subAr: 'حاصلات زراعية مصرية فاخرة إلى الأسواق العالمية',
-        subEn: 'Export-grade produce packed for global markets',
-        ctaAr: 'استكشف الآن',
-        ctaEn: 'Explore Now',
+        kickerAr: 'قطاع استراتيجي · عينك وفريقك داخل مصر',
+        kickerEn: 'Strategic Sector · Your Eyes & Team in Egypt',
+        titleAr: '🌍 حصاد النيل الأخضر',
+        titleEn: '🌍 Green Nile Harvest',
+        subAr: 'عينك وفريقك داخل مصر · إشراف وتصدير زراعي مباشر',
+        subEn: 'Your Eyes & Export Team in Egypt from farm to vessel',
+        ctaAr: 'افتح القطاع',
+        ctaEn: 'Open Sector',
         image: GNH_OFFICIAL_BANNER_IMG,
         onClick: () => onNavigateSection('gnh_export'),
       },
@@ -182,14 +185,14 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
         onClick: () => onNavigateSection('baset_card'),
       },
       {
-        id: 'basit_zero',
-        titleAr: 'باسط زيرو',
-        titleEn: 'BASIT ZERO',
-        image: basitZeroGymIcon,
+        id: 'healthy',
+        titleAr: 'باسط هيلثي',
+        titleEn: 'BASIT Healthy',
+        image: BASIT_HEALTHY_EMBLEM_IMG,
         imgClassName:
-          'w-full h-full object-cover object-[51%_48%] origin-[51%_48%] scale-[1.65]',
-        cardBgClass: 'bg-[#20031C]',
-        onClick: () => onNavigateSection('basit_zero'),
+          'w-full h-full object-cover object-center scale-[1.06]',
+        cardBgClass: 'bg-[#2C0630]',
+        onClick: () => onNavigateSection('healthy'),
       },
       {
         id: 'baset_meals',
@@ -265,11 +268,19 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
       },
       {
         id: 'basit_zero',
-        titleAr: 'باسط زيرو للمطاعم والطلب المباشر',
-        titleEn: 'BASIT ZERO (0% Commission)',
-        keywords: 'زيرو مطعم مطاعم توصيل عمولة جيم خصم',
-        icon: ShoppingBag,
+        titleAr: 'باسط زيرو — برنامج نمو المطاعم الناشئة',
+        titleEn: 'BASIT ZERO — Restaurant Growth (0% Commission)',
+        keywords: 'زيرو مطعم مطاعم ناشئة مطابخ منزلية براند نمو عمولة صفر تسجيل',
+        icon: Rocket,
         onClick: () => onNavigateSection('basit_zero'),
+      },
+      {
+        id: 'ai_studio',
+        titleAr: 'استوديو باسط الذكي والعرض ثلاثي الأبعاد',
+        titleEn: 'BASIT Smart AI & 3D Studio',
+        keywords: 'ذكاء شات صوت مباشر تفريغ بحث دلالي فرز تقييم 3D مجسم chatbot live voice transcribe',
+        icon: Sparkles,
+        onClick: () => onNavigateSection('ai_studio'),
       },
       {
         id: 'emergency',
@@ -314,16 +325,26 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
             />
           </div>
           <div className="min-w-0 leading-tight">
-            <h1 className="text-[14px] font-black text-[#FFD966] tracking-tight truncate">
+            <h1 className="text-[14px] font-black text-[#FFD966] tracking-tight leading-snug">
               {isRtl ? 'باسط | BASIT' : 'BASIT | باسط'}
             </h1>
-            <p className="text-[10px] font-bold text-[#F5B335]/85 truncate">
+            <p className="text-[10px] font-bold text-[#F5B335]/85 leading-snug">
               {isRtl ? 'للضيافة والتموين' : 'Hospitality & Catering'}
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
+          {onToggleLanguage && (
+            <button
+              type="button"
+              onClick={onToggleLanguage}
+              aria-label={isRtl ? 'تبديل اللغة إلى الإنجليزية' : 'Switch language to Arabic'}
+              className="h-10 px-2.5 rounded-xl bg-[#380A34] border border-[#F5B335]/45 hover:border-[#FFD966] text-[#FFD966] text-[11px] font-black flex items-center justify-center shadow-sm active:scale-95 transition-all cursor-pointer"
+            >
+              {isRtl ? 'EN' : 'عربي'}
+            </button>
+          )}
           <button
             type="button"
             onClick={() => onOpenCart?.()}
@@ -415,7 +436,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                         <span className="w-8 h-8 rounded-lg bg-[#260422] border border-[#F5B335]/45 text-[#FFD966] flex items-center justify-center shrink-0">
                           <Icon className="w-4 h-4" />
                         </span>
-                        <span className="text-xs font-black text-white truncate">
+                        <span className="text-xs font-black text-white leading-snug">
                           {isRtl ? res.titleAr : res.titleEn}
                         </span>
                       </div>
@@ -497,7 +518,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                   <h2 className="text-[16px] font-black text-white leading-snug drop-shadow-md">
                     {isRtl ? slide.titleAr : slide.titleEn}
                   </h2>
-                  <p className="text-[10.5px] font-semibold text-white/95 truncate max-w-full drop-shadow-xs">
+                  <p className="text-[10.5px] font-semibold text-white/95 leading-snug max-w-full drop-shadow-xs">
                     {isRtl ? slide.subAr : slide.subEn}
                   </p>
                   <span className="mt-1 min-h-[30px] px-3 py-1 rounded-xl bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422] text-[11px] font-black shadow-sm inline-flex items-center gap-1">
@@ -548,7 +569,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                     className={`${item.imgClassName} group-hover:brightness-110 transition-all duration-300`}
                   />
                 </div>
-                <span className="mt-1.5 w-full text-center text-[11px] font-black text-white/95 group-hover:text-[#FFD966] truncate leading-tight">
+                <span className="mt-1.5 w-full text-center text-[11px] font-black text-white/95 group-hover:text-[#FFD966] leading-tight">
                   {isRtl ? item.titleAr : item.titleEn}
                 </span>
               </button>
@@ -556,61 +577,109 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
           </div>
         </section>
 
-        {/* 5. GREEN NILE HARVEST PROMINENT SPOTLIGHT WITH SUBTITLE */}
-        <section data-no-islamic className="space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <div>
+        {/* 5. STRATEGIC SECTOR CARD: GREEN NILE HARVEST (PERMANENT MAIN SECTOR — +15% HEIGHT, EMERALD & GOLD) */}
+        <section
+          data-no-islamic
+          aria-label={isRtl ? 'قطاع حصاد النيل الأخضر الاستراتيجي' : 'Green Nile Harvest Strategic Sector'}
+          className="space-y-2"
+        >
+          <div className="flex items-center justify-between gap-2 px-0.5">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <Globe className="w-4 h-4 text-[#86EFAC] shrink-0" />
               <h3 className="text-[14px] font-black text-white leading-tight">
                 {isRtl ? 'حصاد النيل الأخضر' : 'Green Nile Harvest'}
               </h3>
-              <p className="text-[11px] font-bold text-[#A3E635]">
-                {isRtl ? 'منصة التصدير الزراعي · تصدير دولي' : 'Agricultural Export Platform · Global Export'}
-              </p>
             </div>
             <button
               type="button"
               onClick={() => onNavigateSection('gnh_export')}
-              className="min-h-[32px] px-2 text-xs font-black text-[#FFD966] inline-flex items-center gap-1 cursor-pointer hover:underline"
+              className="min-h-[30px] px-2 text-xs font-black text-[#86EFAC] inline-flex items-center gap-1 cursor-pointer hover:underline shrink-0"
             >
-              <span>{isRtl ? 'التفاصيل' : 'Details'}</span>
+              <span>{isRtl ? 'دخول القطاع' : 'Open Sector'}</span>
               <NavArrow className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          <div
+          <button
+            type="button"
             data-no-islamic
             onClick={() => onNavigateSection('gnh_export')}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') onNavigateSection('gnh_export');
-            }}
-            className="rounded-2xl overflow-hidden border border-[#F5B335]/60 hover:border-[#FFD966] bg-[#360831] cursor-pointer group shadow-[0_14px_30px_-10px_rgba(0,0,0,0.72)] transition-colors"
+            className="w-full rounded-[22px] overflow-hidden border-2 border-[#D4AF37]/80 hover:border-[#F5D061] bg-[#042112] text-start cursor-pointer group active:scale-[0.988] transition-all shadow-[0_18px_36px_-10px_rgba(0,0,0,0.8)]"
           >
-            <div className="h-[160px] sm:h-[176px] w-full relative overflow-hidden bg-[#F5EFE6]">
+            {/* Real Green Nile Harvest Emerald & Gold Banner (+15%+ taller than before, larger than upper 4 shortcuts) */}
+            <div className="relative h-[196px] sm:h-[214px] w-full overflow-hidden bg-[radial-gradient(circle_at_top,#0E633A_0%,#062E1B_55%,#02160C_100%)]">
+              {/* Background real GNH export produce visual blended cleanly into deep emerald */}
               <img
                 src={GNH_OFFICIAL_BANNER_IMG}
-                alt={isRtl ? 'حصاد النيل الأخضر للتصدير - منصة التصدير الزراعي' : 'Green Nile Harvest Agricultural Export Platform'}
+                alt={isRtl ? 'حصاد النيل الأخضر — عينك وفريقك داخل مصر' : 'Green Nile Harvest — Your Eyes & Team in Egypt'}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-[center_72%] group-hover:scale-[1.03] transition-transform duration-500"
+                className="absolute inset-0 w-full h-full object-cover object-[center_78%] opacity-38 mix-blend-luminosity group-hover:scale-[1.04] transition-transform duration-500"
               />
+              {/* Deep Emerald Vignette + Architectural Lattice */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,34,19,0.72)_0%,rgba(6,46,27,0.58)_45%,rgba(2,22,12,0.94)_100%)]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(245,208,97,0.18)_0%,transparent_68%)]"
+              />
+
+              {/* Strategic Banner Inner Content: Official GNH Logo + Green Identity + "عينك وفريقك داخل مصر" */}
+              <div className="relative z-10 h-full w-full p-4 flex flex-col justify-between items-center text-center">
+                {/* Top Pill */}
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[linear-gradient(90deg,#C89B2B,#F5D061,#C89B2B)] text-[#031A0F] text-[10.5px] font-black shadow-md">
+                  <span>🌍</span>
+                  <span>{isRtl ? 'عينك وفريقك داخل مصر' : 'Your Eyes & Team in Egypt'}</span>
+                </div>
+
+                {/* Official GNH Emblem + Headline */}
+                <div className="flex flex-col items-center gap-1">
+                  <div className="w-16 h-12 flex items-center justify-center">
+                    <img
+                      src="/assets/aistudio/Gemini_Generated_Image_ef6bz4ef6bz4ef6b_bd9c7b43.png"
+                      alt="GNH — Green Nile Harvest"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-contain drop-shadow-[0_4px_14px_rgba(245,208,97,0.55)] group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <h4 className="text-[19px] sm:text-[20px] font-black text-transparent bg-clip-text bg-gradient-to-b from-[#FFF2B2] via-[#F5D061] to-[#C89B2B] leading-tight drop-shadow-md">
+                    {isRtl ? 'حصاد النيل الأخضر' : 'Green Nile Harvest'}
+                  </h4>
+                  <p className="text-[11px] font-bold text-[#E6F4EC] leading-snug max-w-[310px]">
+                    {isRtl
+                      ? 'مهندسون زراعيون وخبراء تصدير يتابعون المنتج نيابة عنك من المزرعة حتى الشحن'
+                      : 'Agronomists & export experts supervising your shipments from farm to vessel'}
+                  </p>
+                </div>
+
+                {/* Bottom Trust Strip */}
+                <div className="flex items-center justify-center gap-2 text-[9.5px] font-black text-[#86EFAC]">
+                  <span>✓ {isRtl ? 'ممثل تصدير خاص' : 'Dedicated Rep'}</span>
+                  <span className="text-[#D4AF37]">•</span>
+                  <span>✓ {isRtl ? 'تحاليل MRL' : 'MRL Lab'}</span>
+                  <span className="text-[#D4AF37]">•</span>
+                  <span>✓ {isRtl ? 'شحن دولي' : 'Global Freight'}</span>
+                </div>
+              </div>
             </div>
 
-            <div className="px-4 py-3 flex items-center justify-between gap-3 bg-[#360831] border-t border-[#F5B335]/35">
+            {/* Strategic Footer Bar */}
+            <div className="px-4 py-3 flex items-center justify-between gap-3 bg-[linear-gradient(90deg,#031A0F_0%,#083B22_100%)] border-t border-[#D4AF37]/45">
               <div className="min-w-0">
-                <h4 className="text-[13px] font-black text-white truncate">
-                  {isRtl ? 'حصاد النيل الأخضر للتصدير' : 'Green Nile Harvest Export'}
-                </h4>
-                <p className="text-[11px] font-medium text-[#A3E635] truncate mt-0.5">
-                  {isRtl ? 'منصة التصدير الزراعي' : 'Agricultural Export Platform'}
+                <div className="text-[13.5px] font-black text-[#F5D061] leading-snug">
+                  {isRtl ? '🌍 حصاد النيل الأخضر' : '🌍 Green Nile Harvest'}
+                </div>
+                <p className="text-[11.5px] font-bold text-[#E6F4EC] leading-snug mt-0.5">
+                  {isRtl ? 'عينك وفريقك داخل مصر' : 'Your Eyes & Team in Egypt'}
                 </p>
               </div>
-              <span className="min-h-[36px] px-3 rounded-xl bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422] text-xs font-black inline-flex items-center gap-1 shadow-sm shrink-0">
-                <span>{isRtl ? 'استكشف الآن' : 'Explore'}</span>
+              <span className="min-h-[36px] px-3.5 rounded-xl bg-[linear-gradient(90deg,#C89B2B,#F5D061)] text-[#031A0F] text-xs font-black inline-flex items-center gap-1 shadow-sm shrink-0">
+                <span>{isRtl ? 'افتح القسم' : 'Explore'}</span>
                 <NavArrow className="w-3.5 h-3.5" />
               </span>
             </div>
-          </div>
+          </button>
         </section>
 
         {/* 6. EXPLORE BASIT WORLD: ASYMMETRIC HIERARCHY (2 LARGE CARDS + 2 COMPACT CARDS) */}
@@ -651,10 +720,10 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                 <span className="text-[9px] font-black text-[#FFD966] bg-black/40 px-1.5 py-0.5 rounded-md backdrop-blur-xs">
                   {isRtl ? 'رئيسي كبرى' : 'Featured'}
                 </span>
-                <h4 className="text-[12.5px] font-black text-white leading-snug truncate mt-1 drop-shadow-sm">
+                <h4 className="text-[12.5px] font-black text-white leading-snug mt-1 drop-shadow-sm">
                   {isRtl ? 'الضيافة والمؤتمرات' : 'Hospitality & Conferences'}
                 </h4>
-                <p className="text-[10px] font-medium text-white/85 truncate">
+                <p className="text-[10px] font-medium text-white/85 leading-snug">
                   {isRtl ? 'بوفيهات وقاعات 5 نجوم' : '5-star event catering'}
                 </p>
               </div>
@@ -681,10 +750,10 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                 <span className="text-[9px] font-black text-[#FFD966] bg-black/40 px-1.5 py-0.5 rounded-md backdrop-blur-xs">
                   {isRtl ? 'فاخر متميز' : 'Signature'}
                 </span>
-                <h4 className="text-[12.5px] font-black text-white leading-snug truncate mt-1 drop-shadow-sm">
+                <h4 className="text-[12.5px] font-black text-white leading-snug mt-1 drop-shadow-sm">
                   {isRtl ? 'وجبات باسط الفاخرة' : 'Luxury BASIT Buffets'}
                 </h4>
-                <p className="text-[10px] font-medium text-white/85 truncate">
+                <p className="text-[10px] font-medium text-white/85 leading-snug">
                   {isRtl ? 'منيو الولائم والمناسبات' : 'Signature banquets'}
                 </p>
               </div>
@@ -708,10 +777,10 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                 className="absolute inset-0 bg-[linear-gradient(180deg,transparent_25%,rgba(22,2,19,0.92)_100%)]"
               />
               <div className="relative z-10">
-                <h4 className="text-[11px] font-black text-white leading-tight truncate">
+                <h4 className="text-[11px] font-black text-white leading-tight">
                   {isRtl ? 'المصنع المركزي' : 'Central Factory'}
                 </h4>
-                <p className="text-[9.5px] font-medium text-white/80 truncate">
+                <p className="text-[9.5px] font-medium text-white/80 leading-snug">
                   {isRtl ? 'توريد شركات ومصانع' : 'Industrial B2B'}
                 </p>
               </div>
@@ -735,15 +804,84 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                 className="absolute inset-0 bg-[linear-gradient(180deg,transparent_25%,rgba(22,2,19,0.92)_100%)]"
               />
               <div className="relative z-10">
-                <h4 className="text-[11px] font-black text-white leading-tight truncate">
+                <h4 className="text-[11px] font-black text-white leading-tight">
                   {isRtl ? 'البرامج الغذائية' : 'Healthy Programs'}
                 </h4>
-                <p className="text-[9.5px] font-medium text-white/80 truncate">
+                <p className="text-[9.5px] font-medium text-white/80 leading-snug">
                   {isRtl ? 'خطط دايت ولياقة' : 'Calorie-counted'}
                 </p>
               </div>
             </button>
           </div>
+        </section>
+
+        {/* 6B. BASIT ZERO STARTUP RESTAURANT GROWTH SPOTLIGHT (SEPARATE FROM HEALTHY) */}
+        <section data-no-islamic aria-label={isRtl ? 'برنامج نمو المطاعم الناشئة باسط زيرو' : 'BASIT ZERO Restaurant Growth'}>
+          <button
+            type="button"
+            onClick={() => onNavigateSection('basit_zero')}
+            data-no-islamic
+            className="w-full rounded-2xl bg-[linear-gradient(135deg,#3A0736_0%,#250027_100%)] border border-[#F5B335]/60 hover:border-[#FFD966] p-3 flex items-center justify-between gap-3 text-start cursor-pointer active:scale-[0.99] transition-all shadow-[0_10px_24px_-10px_rgba(0,0,0,0.7)]"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-14 h-14 rounded-2xl overflow-hidden border border-[#FFD966]/70 bg-[#2C0630] shrink-0">
+                <img
+                  src={BASIT_ZERO_EMBLEM_IMG}
+                  alt={isRtl ? 'شعار باسط زيرو لنمو المطاعم الناشئة' : 'BASIT ZERO Restaurant Growth Emblem'}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-center scale-[1.06]"
+                />
+              </div>
+              <div className="min-w-0 space-y-0.5">
+                <div className="text-[10px] font-black text-[#FFD966] tracking-wide">
+                  {isRtl ? 'BASIT ZERO · برنامج نمو المطاعم الناشئة' : 'BASIT ZERO · Startup Restaurant Growth'}
+                </div>
+                <h4 className="text-[13px] font-black text-white leading-snug">
+                  {isRtl ? 'من مطعم ناشئ إلى براند ناجح' : 'Grow Your Food Brand at 0% Commission'}
+                </h4>
+                <p className="text-[10.5px] font-bold text-[#FFD966] leading-snug">
+                  {isRtl ? '0% عمولة على الطلبات · انضمام مجاني' : '0% Order Commission · Free Onboarding'}
+                </p>
+              </div>
+            </div>
+            <span className="min-h-[34px] px-3 rounded-xl bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422] text-[11px] font-black inline-flex items-center gap-1 shrink-0 shadow-sm">
+              <span>{isRtl ? 'سجّل مطعمك' : 'Join'}</span>
+              <NavArrow className="w-3.5 h-3.5" />
+            </span>
+          </button>
+        </section>
+
+        {/* 6C. BASIT SMART AI & 3D STUDIO LAUNCH CARD */}
+        <section data-no-islamic aria-label={isRtl ? 'استوديو باسط الذكي والـ 3D' : 'BASIT Smart AI & 3D Studio'}>
+          <button
+            type="button"
+            onClick={() => onNavigateSection('ai_studio')}
+            data-no-islamic
+            className="w-full rounded-2xl bg-[linear-gradient(135deg,#4A004F_0%,#260422_100%)] border border-[#FFD966]/55 hover:border-[#FFD966] p-3 flex items-center justify-between gap-3 text-start cursor-pointer active:scale-[0.99] transition-all shadow-[0_10px_24px_-10px_rgba(0,0,0,0.7)]"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-12 h-12 rounded-2xl bg-[linear-gradient(135deg,#FFD966,#F5B335)] text-[#260422] flex items-center justify-center shrink-0 shadow-sm">
+                <Box className="w-6 h-6" />
+              </div>
+              <div className="min-w-0 space-y-0.5">
+                <div className="text-[10px] font-black text-[#FFD966] tracking-wide">
+                  {isRtl ? 'SMART AI & 3D STUDIO' : 'SMART AI & 3D STUDIO'}
+                </div>
+                <h4 className="text-[13px] font-black text-white leading-snug">
+                  {isRtl ? 'استوديو الذكاء، الصوت الحي، والـ 3D' : 'AI Chat, Live Voice, Search & 3D'}
+                </h4>
+                <p className="text-[10px] font-bold text-white/80 leading-snug">
+                  {isRtl
+                    ? 'محادثة متصلة · صوت حي · تفريغ · بحث دلالي · فرز · مجسمات 3D'
+                    : 'Chatbot · Live Voice · Transcribe · Semantic Match · Scoring · 3D'}
+                </p>
+              </div>
+            </div>
+            <span className="min-h-[34px] px-3 rounded-xl bg-[#380A34] border border-[#FFD966]/60 text-[#FFD966] text-[11px] font-black inline-flex items-center gap-1 shrink-0">
+              <span>{isRtl ? 'افتح' : 'Open'}</span>
+              <NavArrow className="w-3.5 h-3.5" />
+            </span>
+          </button>
         </section>
 
         {/* 7. WHY CHOOSE BASIT (TRUST SECTION WITH 20% LARGER ICONS) */}
@@ -761,7 +899,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                   className="w-full h-full object-contain"
                 />
               </div>
-              <span className="text-[10px] font-black text-white truncate max-w-full">
+              <span className="text-[10px] font-black text-white leading-tight text-center">
                 {isRtl ? 'HACCP معتمد' : 'HACCP'}
               </span>
             </div>
@@ -775,7 +913,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                   className="w-full h-full object-cover scale-[1.3]"
                 />
               </div>
-              <span className="text-[10px] font-black text-white truncate max-w-full">
+              <span className="text-[10px] font-black text-white leading-tight text-center">
                 {isRtl ? 'إنتاج يومي طازج' : 'Fresh Daily'}
               </span>
             </div>
@@ -786,7 +924,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                   <path d="M12 4a1.5 1.5 0 0 1 1.5 1.5c0 .31-.09.59-.25.83A7.5 7.5 0 0 1 19.5 13.5H4.5a7.5 7.5 0 0 1 6.25-7.17A1.5 1.5 0 0 1 12 4ZM3 15.5h18a1 1 0 0 1 0 2H3a1 1 0 0 1 0-2Z" />
                 </svg>
               </span>
-              <span className="text-[10px] font-black text-white truncate max-w-full">
+              <span className="text-[10px] font-black text-white leading-tight text-center">
                 {isRtl ? 'ضيافة احترافية' : 'Pro Catering'}
               </span>
             </div>
@@ -847,7 +985,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                       <span className="w-9 h-9 rounded-xl bg-[#260422] border border-[#F5B335]/50 text-[#FFD966] flex items-center justify-center shrink-0">
                         <Icon className="w-4 h-4" />
                       </span>
-                      <span className="text-xs font-black text-white truncate">
+                      <span className="text-xs font-black text-white leading-snug">
                         {isRtl ? item.titleAr : item.titleEn}
                       </span>
                     </div>
@@ -868,7 +1006,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                   <span className="w-9 h-9 rounded-xl bg-[#260422] border border-[#F5B335]/50 text-[#FFD966] flex items-center justify-center shrink-0">
                     <UtensilsCrossed className="w-4 h-4" />
                   </span>
-                  <span className="text-xs font-black text-white truncate">
+                  <span className="text-xs font-black text-white leading-snug">
                     {isRtl ? 'عالم الزوار ومطاعم العين' : 'Al Ain Visitors World'}
                   </span>
                 </div>
@@ -888,7 +1026,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                     <span className="w-9 h-9 rounded-xl bg-[#FFD966] text-[#260422] flex items-center justify-center shrink-0">
                       <ShieldCheck className="w-4 h-4" />
                     </span>
-                    <span className="text-xs font-black text-[#FFD966] truncate">
+                    <span className="text-xs font-black text-[#FFD966] leading-snug">
                       {isRtl ? 'بوابة وإدارة المالك (الدفاتر والفواتير)' : 'Owner Control & Invoices'}
                     </span>
                   </div>

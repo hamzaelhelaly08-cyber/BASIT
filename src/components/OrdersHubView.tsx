@@ -76,7 +76,7 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
             <div className="text-[11px] font-bold text-[#FFD966]">
               {isRtl ? 'متابعة فورية موحدة' : 'Unified Live Tracking'}
             </div>
-            <h2 className="text-base font-black text-white truncate">
+            <h2 className="text-base font-black text-white leading-snug">
               {isRtl ? 'طلباتي وسلة التسعير' : 'My Orders & Requests'}
             </h2>
           </div>
@@ -88,15 +88,15 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
         <div className="grid grid-cols-3 gap-2 text-center">
           <div className="rounded-xl bg-[#250027]/80 border border-[#F5B335]/40 p-2">
             <div className="text-base font-black text-[#FFD966] tabular-nums">{cartQty}</div>
-            <div className="text-[10px] font-bold text-white/85 truncate">
-              {isRtl ? 'أصناف السلة' : 'Cart Items'}
+            <div className="text-[10px] font-bold text-white/85 leading-snug">
+              {isRtl ? 'وجبات السلة' : 'Cart Meals'}
             </div>
           </div>
           <div className="rounded-xl bg-[#250027]/80 border border-[#F5B335]/40 p-2">
             <div className="text-base font-black text-[#FFD966] tabular-nums">
               {rfqSubmissions.length}
             </div>
-            <div className="text-[10px] font-bold text-white/85 truncate">
+            <div className="text-[10px] font-bold text-white/85 leading-snug">
               {isRtl ? 'طلبات التعاقد' : 'Contracts'}
             </div>
           </div>
@@ -104,7 +104,7 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
             <div className="text-base font-black text-[#FFD966] tabular-nums">
               {redemptions.length}
             </div>
-            <div className="text-[10px] font-bold text-white/85 truncate">
+            <div className="text-[10px] font-bold text-white/85 leading-snug">
               {isRtl ? 'حجوزات المزايا' : 'Benefits'}
             </div>
           </div>
@@ -118,7 +118,7 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
             className="min-h-[42px] px-3 rounded-xl bg-[linear-gradient(135deg,#FFD966,#F5B335)] text-[#250027] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-[0.98]"
           >
             <FileText className="w-4 h-4 shrink-0" />
-            <span className="truncate">{isRtl ? 'طلب تسعير جديد' : 'New Quote'}</span>
+            <span className="leading-snug text-center">{isRtl ? 'طلب تسعير جديد' : 'New Quote'}</span>
           </button>
           <button
             type="button"
@@ -126,7 +126,7 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
             className="min-h-[42px] px-3 rounded-xl bg-[#DC2626]/90 border border-[#FFD966]/55 text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-[0.98]"
           >
             <Siren className="w-4 h-4 shrink-0" />
-            <span className="truncate">{isRtl ? 'طوارئ 24/7' : 'Emergency 24/7'}</span>
+            <span className="leading-snug text-center">{isRtl ? 'طوارئ 24/7' : 'Emergency 24/7'}</span>
           </button>
         </div>
       </section>
@@ -213,12 +213,14 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
                     />
                   )}
                   <div className="min-w-0 flex-1 space-y-0.5">
-                    <div className="text-xs font-black text-white truncate">
+                    <div className="text-xs font-black text-white leading-snug">
                       {isRtl ? item.nameAr : item.nameEn}
                     </div>
-                    <div className="text-[10px] font-bold text-[#FFD966] truncate">
+                    <div className="text-[10px] font-bold text-[#FFD966] leading-snug tabular-nums">
                       {item.approvedPrice !== null
-                        ? `${item.approvedPrice} ${currencyLabel}`
+                        ? `${(item.approvedPrice * item.quantity).toLocaleString()} ${currencyLabel}${
+                            item.quantity > 1 ? ` (${item.approvedPrice} × ${item.quantity})` : ''
+                          }`
                         : isRtl
                           ? 'تسعير تعاقدي'
                           : 'Contract Price'}
@@ -271,7 +273,7 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('basit_zero')}
-              className="w-full min-h-[42px] px-3 rounded-xl bg-[#250027] border border-[#65C41C]/60 text-emerald-300 text-xs font-black flex items-center justify-between cursor-pointer"
+              className="w-full min-h-[42px] px-3 rounded-xl bg-[#250027] border border-[#FFD966]/70 text-[#FFD966] text-xs font-black flex items-center justify-between cursor-pointer"
             >
               <span>
                 {isRtl
@@ -324,7 +326,7 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
                   className="rounded-2xl bg-[#250027]/85 border border-[#F5B335]/40 p-3 space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-black text-white truncate">
+                    <span className="text-xs font-black text-white leading-snug">
                       {rfq.organizationOrKitchenName || rfq.serviceCategory}
                     </span>
                     <span className="px-2 py-0.5 rounded-full bg-[#4A004F] border border-[#FFD966]/55 text-[#FFD966] text-[10px] font-black shrink-0 inline-flex items-center gap-1">
@@ -392,12 +394,12 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
                   className="rounded-2xl bg-[#250027]/85 border border-[#F5B335]/40 p-2.5 flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
-                    <div className="text-xs font-black text-white truncate">{r.offerTitle}</div>
-                    <div className="text-[10px] font-semibold text-[#FFD966] truncate">
+                    <div className="text-xs font-black text-white leading-snug">{r.offerTitle}</div>
+                    <div className="text-[10px] font-semibold text-[#FFD966] leading-snug">
                       {r.partnerName} · {r.redemptionId}
                     </div>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-[#2E9E44] text-white text-[10px] font-black shrink-0 inline-flex items-center gap-1">
+                  <span className="px-2 py-0.5 rounded-full bg-[#D000A8] border border-[#FFD966]/70 text-white text-[10px] font-black shrink-0 inline-flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3" />
                     <span>-{r.discountAppliedPct}%</span>
                   </span>

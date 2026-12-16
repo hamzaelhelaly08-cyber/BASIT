@@ -57,7 +57,7 @@ export const BasitBrandMark: React.FC<BasitBrandMarkProps> = ({
               | باسط
             </span>
           </div>
-          <span className="block text-[10px] font-bold text-[#F8D7EA] truncate">
+          <span className="block text-[10px] font-bold text-[#F8D7EA] leading-snug">
             {isRtl ? 'الهوية الرسمية المعتمدة' : 'Official Brand Identity'}
           </span>
         </div>

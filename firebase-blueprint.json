@@ -445,7 +445,6 @@
         "cmsMenuOverridesJson": { "type": "string", "maxLength": 24000 },
         "cmsIconOverridesJson": { "type": "string", "maxLength": 8000 },
         "designatedBasitAdminEmailsCsv": { "type": "string", "maxLength": 2000 },
-        "designatedHabeApproverEmailsCsv": { "type": "string", "maxLength": 2000 },
         "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },

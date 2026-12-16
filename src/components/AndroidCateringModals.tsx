@@ -50,47 +50,59 @@ interface AndroidCateringModalsProps {
 }
 
 const COVERAGE_ZONES = [
-  'العاصمة الإدارية',
-  'مدينة بدر',
-  'مصانع مدينة بدر',
-  'الشروق',
-  'مدينتي',
-  'أخرى (داخل مصر)',
+  { ar: 'العاصمة الإدارية', en: 'New Administrative Capital' },
+  { ar: 'مدينة بدر', en: 'Badr City' },
+  { ar: 'مصانع مدينة بدر', en: 'Badr Industrial Zone' },
+  { ar: 'الشروق', en: 'El Shorouk' },
+  { ar: 'مدينتي', en: 'Madinaty' },
+  { ar: 'أخرى (داخل مصر)', en: 'Other (Within Egypt)' },
 ];
 
-const EVENT_TYPES_AR = [
-  'مؤتمر / منتدى مؤسسي',
-  'حفل زفاف / فرح',
-  'عيد ميلاد / احتفال عائلي',
-  'مناسبة خاصة / عزومة كبرى',
-  'افتتاح شركة / خط إنتاج',
+const EVENT_TYPES = [
+  { ar: 'مؤتمر / منتدى مؤسسي', en: 'Corporate Conference / Forum' },
+  { ar: 'حفل زفاف / فرح', en: 'Wedding Reception' },
+  { ar: 'عيد ميلاد / احتفال عائلي', en: 'Birthday / Family Celebration' },
+  { ar: 'مناسبة خاصة / عزومة كبرى', en: 'Private Banquet / Grand Gathering' },
+  { ar: 'افتتاح شركة / خط إنتاج', en: 'Company / Production Line Launch' },
 ];
 
-const EMERGENCY_REASONS_AR = [
-  'عطل أو توقف مفاجئ بمطبخ مركزي',
-  'اعتذار المورد الأساسي / عدم التوريد اليوم',
-  'وردية عمل إضافية عاجلة بالمصنع أو الموقع',
-  'حالة طوارئ أو التزام فوري للشركة / المستشفى',
+const EMERGENCY_REASONS = [
+  { ar: 'عطل أو توقف مفاجئ بمطبخ مركزي', en: 'Sudden Central Kitchen Outage' },
+  { ar: 'اعتذار المورد الأساسي / عدم التوريد اليوم', en: 'Primary Supplier Cancellation Today' },
+  { ar: 'وردية عمل إضافية عاجلة بالمصنع أو الموقع', en: 'Urgent Extra Factory / Site Shift' },
+  { ar: 'حالة طوارئ أو التزام فوري للشركة / المستشفى', en: 'Immediate Corporate / Hospital Emergency' },
 ];
 
-const NATIONWIDE_GOVERNORATES_AR = [
-  'القاهرة الكبرى والعاصمة الإدارية',
-  'الجيزة والسادس من أكتوبر والشيخ زايد',
-  'العاشر من رمضان والشرقية',
-  'مدينة بدر والشروق والعبور',
-  'الإسكندرية وبرج العرب',
-  'السويس والعين السخنة والبحر الأحمر',
-  'الدلتا (المنصورة / طنطا / المنوفية / كفر الشيخ)',
-  'مدن القناة (الإسماعيلية / بورسعيد / دمياط)',
-  'الصعيد (المنيا / أسيوط / سوهاج / قنا / أسوان)',
-  'موقع آخر داخل جمهورية مصر العربية',
+const NATIONWIDE_GOVERNORATES = [
+  { ar: 'القاهرة الكبرى والعاصمة الإدارية', en: 'Greater Cairo & New Capital' },
+  { ar: 'الجيزة والسادس من أكتوبر والشيخ زايد', en: 'Giza, 6th of October & Sheikh Zayed' },
+  { ar: 'العاشر من رمضان والشرقية', en: '10th of Ramadan & Sharqia' },
+  { ar: 'مدينة بدر والشروق والعبور', en: 'Badr City, Shorouk & Obour' },
+  { ar: 'الإسكندرية وبرج العرب', en: 'Alexandria & Borg El Arab' },
+  { ar: 'السويس والعين السخنة والبحر الأحمر', en: 'Suez, Ain Sokhna & Red Sea' },
+  { ar: 'الدلتا (المنصورة / طنطا / المنوفية / كفر الشيخ)', en: 'Delta (Mansoura, Tanta, Monufia)' },
+  { ar: 'مدن القناة (الإسماعيلية / بورسعيد / دمياط)', en: 'Canal Cities (Ismailia, Port Said, Damietta)' },
+  { ar: 'الصعيد (المنيا / أسيوط / سوهاج / قنا / أسوان)', en: 'Upper Egypt (Minya, Asyut, Sohag, Aswan)' },
+  { ar: 'موقع آخر داخل جمهورية مصر العربية', en: 'Other Location in Egypt' },
 ];
 
-const EMERGENCY_DISPATCH_WINDOWS_AR = [
-  'طوارئ قصوى — خلال ساعتين',
-  'عاجل جداً — خلال 4 ساعات اليوم',
-  'تغطية الوردية المسائية اليوم',
-  'توريد بديل مبكر غداً صباحاً',
+const EMERGENCY_DISPATCH_WINDOWS = [
+  { ar: 'طوارئ قصوى — خلال ساعتين', en: 'Critical Emergency — Within 2 Hours' },
+  { ar: 'عاجل جداً — خلال 4 ساعات اليوم', en: 'High Priority — Within 4 Hours Today' },
+  { ar: 'تغطية الوردية المسائية اليوم', en: 'Evening Shift Coverage Today' },
+  { ar: 'توريد بديل مبكر غداً صباحاً', en: 'Early Replacement Supply Tomorrow AM' },
+];
+
+const COURIER_VEHICLES = [
+  { ar: 'دراجة نارية / سكوتر حراري', en: 'Thermal Motorcycle / Scooter' },
+  { ar: 'سيارة ربع نقل / فان مبرد', en: 'Refrigerated Pickup / Van' },
+  { ar: 'سيارة ملاكي لنقل بوكسات الشركات', en: 'Sedan for Corporate Meal Boxes' },
+];
+
+const PARTNER_CAPACITIES = [
+  { ar: '500 - 1,500 وجبة يومياً', en: '500 - 1,500 meals / day' },
+  { ar: '1,500 - 3,000 وجبة يومياً', en: '1,500 - 3,000 meals / day' },
+  { ar: 'أكثر من 5,000 وجبة يومياً', en: '5,000+ meals / day' },
 ];
 
 export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
@@ -113,12 +125,12 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
   const [contactName, setContactName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [area, setArea] = useState(COVERAGE_ZONES[2]);
+  const [area, setArea] = useState(COVERAGE_ZONES[2].ar);
   const [targetKitchen, setTargetKitchen] = useState(
     preselectedKitchenName || THREE_CENTRAL_KITCHENS[0].nameAr
   );
   const [selectedMenuTitle, setSelectedMenuTitle] = useState(EIGHT_CATERING_MENUS[0].titleAr);
-  const [eventType, setEventType] = useState(EVENT_TYPES_AR[0]);
+  const [eventType, setEventType] = useState(EVENT_TYPES[0].ar);
   const [mealsOrGuests, setMealsOrGuests] = useState('100');
   const [preferredDate, setPreferredDate] = useState(() => {
     const d = new Date();
@@ -126,13 +138,13 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
     return d.toISOString().slice(0, 10);
   });
   const [includeTasting, setIncludeTasting] = useState(true);
-  const [courierVehicle, setCourierVehicle] = useState('دراجة نارية / سكوتر حراري');
-  const [partnerCapacity, setPartnerCapacity] = useState('1,500 - 3,000 وجبة يومياً');
+  const [courierVehicle, setCourierVehicle] = useState(COURIER_VEHICLES[0].ar);
+  const [partnerCapacity, setPartnerCapacity] = useState(PARTNER_CAPACITIES[1].ar);
   const [hasHaccpCert, setHasHaccpCert] = useState(true);
-  const [emergencyReason, setEmergencyReason] = useState(EMERGENCY_REASONS_AR[1]);
-  const [emergencyGovernorate, setEmergencyGovernorate] = useState(NATIONWIDE_GOVERNORATES_AR[0]);
+  const [emergencyReason, setEmergencyReason] = useState(EMERGENCY_REASONS[1].ar);
+  const [emergencyGovernorate, setEmergencyGovernorate] = useState(NATIONWIDE_GOVERNORATES[0].ar);
   const [emergencyDispatchWindow, setEmergencyDispatchWindow] = useState(
-    EMERGENCY_DISPATCH_WINDOWS_AR[0]
+    EMERGENCY_DISPATCH_WINDOWS[0].ar
   );
   const [notes, setNotes] = useState('');
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
@@ -239,7 +251,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
       estimatedMealsPerDay: mealsOrGuests || '100',
       notes: extraNotesParts.join(' · '),
       status: 'جديد',
-      createdAt: new Date().toLocaleTimeString('en-GB', { hour12: false }),
+      createdAt: new Date().toISOString().replace('T', ' ').slice(0, 16),
     });
 
     setSubmittedRef(refId);
@@ -249,7 +261,10 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
     <>
       {/* 1) Operational Action Sheet Modal */}
       {activeModal && (
-        <div className="fixed inset-0 z-50 bg-[#250027]/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-2.5">
+        <div
+          dir={isRtl ? 'rtl' : 'ltr'}
+          className="fixed inset-0 z-50 bg-[#250027]/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-2.5"
+        >
           <div className="w-full max-w-[406px] max-h-[90vh] overflow-y-auto rounded-[28px] basit-royale-card border border-[#F5B335]/75 shadow-2xl">
             {/* Header */}
             <div
@@ -379,9 +394,9 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                             onChange={(e) => setEmergencyReason(e.target.value)}
                             className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-red-400/55 text-xs font-bold text-white"
                           >
-                            {EMERGENCY_REASONS_AR.map((r) => (
-                              <option key={r} value={r}>
-                                {r}
+                            {EMERGENCY_REASONS.map((r) => (
+                              <option key={r.ar} value={r.ar}>
+                                {isRtl ? r.ar : r.en}
                               </option>
                             ))}
                           </select>
@@ -397,9 +412,9 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                               onChange={(e) => setEmergencyGovernorate(e.target.value)}
                               className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-red-400/55 text-xs font-bold text-white"
                             >
-                              {NATIONWIDE_GOVERNORATES_AR.map((gov) => (
-                                <option key={gov} value={gov}>
-                                  {gov}
+                              {NATIONWIDE_GOVERNORATES.map((gov) => (
+                                <option key={gov.ar} value={gov.ar}>
+                                  {isRtl ? gov.ar : gov.en}
                                 </option>
                               ))}
                             </select>
@@ -414,9 +429,9 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                               onChange={(e) => setEmergencyDispatchWindow(e.target.value)}
                               className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-red-400/55 text-xs font-bold text-white"
                             >
-                              {EMERGENCY_DISPATCH_WINDOWS_AR.map((win) => (
-                                <option key={win} value={win}>
-                                  {win}
+                              {EMERGENCY_DISPATCH_WINDOWS.map((win) => (
+                                <option key={win.ar} value={win.ar}>
+                                  {isRtl ? win.ar : win.en}
                                 </option>
                               ))}
                             </select>
@@ -528,8 +543,8 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                           className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white focus:border-[#FFD966] focus:outline-none"
                         >
                           {COVERAGE_ZONES.map((z) => (
-                            <option key={z} value={z}>
-                              {z}
+                            <option key={z.ar} value={z.ar}>
+                              {isRtl ? z.ar : z.en}
                             </option>
                           ))}
                         </select>
@@ -548,9 +563,9 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                           onChange={(e) => setEventType(e.target.value)}
                           className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white"
                         >
-                          {EVENT_TYPES_AR.map((ev) => (
-                            <option key={ev} value={ev}>
-                              {ev}
+                          {EVENT_TYPES.map((ev) => (
+                            <option key={ev.ar} value={ev.ar}>
+                              {isRtl ? ev.ar : ev.en}
                             </option>
                           ))}
                         </select>
@@ -656,9 +671,11 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                         onChange={(e) => setCourierVehicle(e.target.value)}
                         className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white"
                       >
-                        <option value="دراجة نارية / سكوتر حراري">دراجة نارية / سكوتر حراري</option>
-                        <option value="سيارة ربع نقل / فان مبرد">سيارة ربع نقل / فان مبرد</option>
-                        <option value="سيارة ملاكي لنقل بوكسات الشركات">سيارة ملاكي لنقل بوكسات الشركات</option>
+                        {COURIER_VEHICLES.map((v) => (
+                          <option key={v.ar} value={v.ar}>
+                            {isRtl ? v.ar : v.en}
+                          </option>
+                        ))}
                       </select>
                     </div>
                   )}
@@ -674,9 +691,11 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                           onChange={(e) => setPartnerCapacity(e.target.value)}
                           className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white"
                         >
-                          <option value="500 - 1,500 وجبة يومياً">500 - 1,500 وجبة يومياً</option>
-                          <option value="1,500 - 3,000 وجبة يومياً">1,500 - 3,000 وجبة يومياً</option>
-                          <option value="أكثر من 5,000 وجبة يومياً">أكثر من 5,000 وجبة يومياً</option>
+                          {PARTNER_CAPACITIES.map((cap) => (
+                            <option key={cap.ar} value={cap.ar}>
+                              {isRtl ? cap.ar : cap.en}
+                            </option>
+                          ))}
                         </select>
                       </div>
                       <div className="flex items-end">
@@ -757,7 +776,10 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
 
       {/* 2) Menu Detail Sheet (Strictly hides meal prices when isGuestMode === true) */}
       {selectedMenu && (
-        <div className="fixed inset-0 z-50 bg-[#250027]/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-2.5">
+        <div
+          dir={isRtl ? 'rtl' : 'ltr'}
+          className="fixed inset-0 z-50 bg-[#250027]/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-2.5"
+        >
           <div className="w-full max-w-[406px] max-h-[90vh] overflow-y-auto rounded-[28px] basit-royale-card border border-[#F5B335]/75 shadow-2xl">
             <div className="relative h-44 w-full overflow-hidden bg-[#38003C]">
               <img

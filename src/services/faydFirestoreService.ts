@@ -124,7 +124,6 @@ export const DEFAULT_PLATFORM_SETTINGS: Omit<PlatformSettingsDoc, 'updatedByUid'
   defaultCountryCode: 'EG',
   enabledCountriesCsv: 'EG',
   designatedBasitAdminEmailsCsv: '',
-  designatedHabeApproverEmailsCsv: '',
 };
 
 export const DEFAULT_GATEWAY_CONFIGS: Omit<PaymentGatewayConfigDoc, 'updatedByUid' | 'updatedAt'>[] = [
@@ -1670,9 +1669,6 @@ export async function adminSavePlatformSettings(
       ...(settings.designatedBasitAdminEmailsCsv !== undefined
         ? { designatedBasitAdminEmailsCsv: clampText(settings.designatedBasitAdminEmailsCsv, 2000) }
         : {}),
-      ...(settings.designatedHabeApproverEmailsCsv !== undefined
-        ? { designatedHabeApproverEmailsCsv: clampText(settings.designatedHabeApproverEmailsCsv, 2000) }
-        : {}),
       updatedByUid: adminUser.uid,
       updatedAt: serverTimestamp(),
     });
@@ -1715,7 +1711,6 @@ export async function adminSavePlatformCms(
     cmsMenuOverridesJson: cmsPatch.cmsMenuOverridesJson ?? currentSettings.cmsMenuOverridesJson ?? '',
     cmsIconOverridesJson: cmsPatch.cmsIconOverridesJson ?? currentSettings.cmsIconOverridesJson ?? '',
     designatedBasitAdminEmailsCsv: currentSettings.designatedBasitAdminEmailsCsv ?? '',
-    designatedHabeApproverEmailsCsv: currentSettings.designatedHabeApproverEmailsCsv ?? '',
   });
 }
 
@@ -1724,14 +1719,12 @@ export async function adminSaveRbacDesignations(
   currentSettings: PlatformSettingsDoc,
   patch: {
     designatedBasitAdminEmailsCsv: string;
-    designatedHabeApproverEmailsCsv: string;
   }
 ): Promise<void> {
   if (!isUserBootstrappedAdmin(ownerUser)) {
-    throw new Error('تعيين المديرين والمعتمدين مقصور حصرياً على مالك المنصة الموثق.');
+    throw new Error('تعيين المديرين مقصور حصرياً على مالك المنصة الموثق.');
   }
   const cleanBasitCsv = parseEmailCsv(patch.designatedBasitAdminEmailsCsv).join(',');
-  const cleanHabeCsv = parseEmailCsv(patch.designatedHabeApproverEmailsCsv).join(',');
   await adminSavePlatformSettings(ownerUser, {
     autoActivateCustomers: currentSettings.autoActivateCustomers ?? true,
     requireAdminApprovalForPartners: currentSettings.requireAdminApprovalForPartners ?? true,
@@ -1746,12 +1739,11 @@ export async function adminSaveRbacDesignations(
     cmsMenuOverridesJson: currentSettings.cmsMenuOverridesJson ?? '',
     cmsIconOverridesJson: currentSettings.cmsIconOverridesJson ?? '',
     designatedBasitAdminEmailsCsv: cleanBasitCsv,
-    designatedHabeApproverEmailsCsv: cleanHabeCsv,
   });
   await appendSecurityAudit(
     ownerUser.uid,
-    `تحديث قائمة مديري باسط ومعتمدي مشتريات Ha-Be`,
-    `Updated RBAC designated BASIT admins & Ha-Be payroll approvers`,
+    `تحديث قائمة مديري باسط المعتمدين`,
+    `Updated RBAC designated BASIT admins`,
     'platform_settings',
     'global'
   );

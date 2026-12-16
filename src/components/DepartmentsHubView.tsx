@@ -21,7 +21,7 @@ import {
   Thermometer,
   Boxes
 } from 'lucide-react';
-import { SIX_CORPORATE_DEPARTMENTS, CorporateDepartment } from '../data/habeAndBuffetData';
+import { SIX_CORPORATE_DEPARTMENTS, CorporateDepartment } from '../data/cateringBuffetData';
 import { ClientTenant } from '../types/dashboard';
 import { INITIAL_CLIENT_TENANTS } from '../data/mockOperationalData';
 import { BaitAlEilaBrandLogo } from './BaitAlEilaBrandLogo';
@@ -371,9 +371,9 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
 
               <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
                 <span className="font-bold text-[#D41872] block">فصل حسابات العملاء</span>
-                <h5 className="font-black text-white text-xs">متابعة مستقلة لشركة H.A.B.E والمواقع الصناعية</h5>
+                <h5 className="font-black text-white text-xs">متابعة مستقلة للمواقع الصناعية ومنظومة التصدير</h5>
                 <p className="text-[11px] text-slate-300 leading-relaxed">
-                  يتم عزل طلبات ومبالغ كل عميل (شاملاً Ha-Be) في دفتر مستقل دون تداخل بيانات.
+                  يتم عزل طلبات ومبالغ كل عميل (شاملاً المصانع وحصاد النيل الأخضر) في دفتر مستقل دون تداخل بيانات.
                 </p>
               </div>
 

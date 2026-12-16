@@ -45,9 +45,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
     if (!isGreen) return null;
     return (
       <span
-        className={`inline-flex items-center justify-center gap-1.5 min-h-[42px] rounded-full bg-emerald-950/75 border border-[#52B714] px-3.5 py-2 text-[11px] font-black text-emerald-200 whitespace-nowrap ${className}`}
+        className={`inline-flex items-center justify-center gap-1.5 min-h-[42px] rounded-full bg-[#4A004F] border border-[#FFD966] px-3.5 py-2 text-[11px] font-black text-[#FFD966] whitespace-nowrap ${className}`}
       >
-        <CheckCircle2 className="w-4 h-4 shrink-0 text-[#65C41C]" />
+        <CheckCircle2 className="w-4 h-4 shrink-0 text-[#FFD966]" />
         <span>{isRtl ? 'التطبيق مثبّت' : 'Installed'}</span>
       </span>
     );
@@ -57,7 +57,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
     typeof window !== 'undefined' ? window.location.origin + '/' : '/';
 
   const buttonClasses = isGreen
-    ? `flex items-center justify-center gap-1.5 min-h-[42px] rounded-full basit-green-pill hover:brightness-105 px-4 py-2 text-xs font-black text-white transition-all cursor-pointer whitespace-nowrap ${className}`
+    ? `flex items-center justify-center gap-1.5 min-h-[42px] rounded-full basit-glass-btn-primary border border-[#FFD966]/75 hover:brightness-105 px-4 py-2 text-xs font-black text-white transition-all cursor-pointer whitespace-nowrap ${className}`
     : `flex items-center justify-center gap-2 min-h-[44px] rounded-xl basit-glass-btn-primary hover:brightness-105 px-3.5 py-2 text-xs font-black text-white shadow-md transition-all cursor-pointer whitespace-nowrap ${className}`;
 
   const defaultLabel = labelOverride
@@ -126,7 +126,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                   />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-sm font-black text-white truncate">
+                  <h3 className="text-sm font-black text-white leading-snug">
                     {isRtl ? 'تثبيت BASIT كتطبيق مستقل' : 'Install BASIT Standalone App'}
                   </h3>
                   <p className="text-[11px] font-bold text-[#FFD966]">
@@ -148,7 +148,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
               <button
                 type="button"
                 onClick={() => void handlePrimaryClick()}
-                className="w-full min-h-[48px] px-4 rounded-2xl basit-green-pill text-white text-xs font-black flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                className="w-full min-h-[48px] px-4 rounded-2xl basit-glass-btn-primary border border-[#FFD966]/75 text-white text-xs font-black flex items-center justify-center gap-2 shadow-md cursor-pointer"
               >
                 <Download className="w-4 h-4 shrink-0 text-white" />
                 <span>
@@ -212,7 +212,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                   </p>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <span className="w-6 h-6 rounded-full bg-[#52B714] text-white flex items-center justify-center font-black shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[#D000A8] border border-[#FFD966] text-white flex items-center justify-center font-black shrink-0">
                     <Check className="w-3.5 h-3.5" />
                   </span>
                   <p className="flex-1">
@@ -257,8 +257,8 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                       : 'Installing from an auth-gated preview URL (e.g. ais-dev or protected Vercel preview) or choosing "Create Shortcut" creates a browser shortcut. Open the public production URL directly in Chrome, remove any old shortcut, and choose "Install App".'}
                   </p>
                 </div>
-                <div className="p-2.5 rounded-xl bg-emerald-950/55 border border-[#52B714]/65 flex items-center gap-2 text-[11px] font-bold text-emerald-200">
-                  <ShieldCheck className="w-4 h-4 shrink-0 text-[#65C41C]" />
+                <div className="p-2.5 rounded-xl bg-[#38003C] border border-[#FFD966]/65 flex items-center gap-2 text-[11px] font-bold text-[#FFD966]">
+                  <ShieldCheck className="w-4 h-4 shrink-0 text-[#FFD966]" />
                   <span>
                     {isRtl
                       ? 'ملف التطبيق (Manifest + Service Worker + أيقونات 192/512/Maskable) جاهز ومفعّل.'

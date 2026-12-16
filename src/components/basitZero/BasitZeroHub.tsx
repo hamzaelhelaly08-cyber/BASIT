@@ -119,72 +119,41 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
       {/* BASIT ZERO Integrated Header Card — Royal BASIT Purple & Gold Frame */}
       <section
         data-no-islamic
-        className="relative overflow-hidden rounded-3xl border border-[#F5B335]/75 p-4 shadow-md bg-[#38003C]"
+        className="relative overflow-hidden rounded-3xl border border-[#F5B335]/75 p-3 sm:p-4 shadow-xl bg-[#38003C] space-y-3"
       >
-        <img
-          src="/assets/aistudio/__________________________________751980c6.png"
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          decoding="async"
-          referrerPolicy="no-referrer"
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-55"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#250027]/85 via-[#4A004F]/65 to-[#250027]/40 backdrop-blur-[1.5px]"
-        />
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={onBackHome}
+            className="min-h-[38px] px-3 rounded-xl bg-[#260422]/90 border border-[#F5B335]/65 text-white text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[#FFD966] transition-colors"
+          >
+            <ArrowRight className="w-3.5 h-3.5 text-[#FFD966]" />
+            <span>الرئيسية (باسط)</span>
+          </button>
 
-        <div className="relative z-10 space-y-3">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-xs font-bold bg-[#260422]/90 px-2.5 py-1 rounded-xl border border-[#F5B335]/65">
+            <span className="text-[#FFD966] font-black">0% عمولة على الطلبات</span>
+            <span aria-hidden="true" className="text-[#F5B335]/40">·</span>
             <button
               type="button"
-              onClick={onBackHome}
-              className="min-h-[40px] px-3 rounded-xl bg-[#38003C]/90 backdrop-blur-sm border border-[#F5B335]/65 text-white text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[#FFD966] transition-colors"
+              onClick={() => void reloadDiscovery()}
+              aria-label="تحديث البيانات"
+              className="min-h-[30px] min-w-[30px] rounded-lg text-[#FFD966] flex items-center justify-center cursor-pointer hover:bg-[#4A004F] transition-colors"
             >
-              <ArrowRight className="w-3.5 h-3.5 text-[#FFD966]" />
-              <span>الرئيسية (باسط)</span>
+              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
             </button>
-
-            <div className="flex items-center gap-2 text-xs font-bold bg-[#38003C]/90 backdrop-blur-sm px-2.5 py-1 rounded-xl border border-[#F5B335]/65">
-              <span className="text-[#7CE83A] font-black">عمولة 0%</span>
-              <span aria-hidden="true" className="text-[#F5B335]/40">·</span>
-              <button
-                type="button"
-                onClick={() => void reloadDiscovery()}
-                aria-label="تحديث البيانات"
-                className="min-h-[32px] min-w-[32px] rounded-lg text-[#FFD966] flex items-center justify-center cursor-pointer hover:bg-[#4A004F] transition-colors"
-              >
-                <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-              </button>
-            </div>
           </div>
+        </div>
 
-          <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0 flex-1 space-y-1 rounded-2xl bg-[#38003C]/85 backdrop-blur-sm px-3 py-2 border border-[#F5B335]/55">
-              <div className="font-latin text-[11px] font-black tracking-wider text-[#FFD966]">
-                BASIT ZERO
-              </div>
-              <h2 className="text-[14px] font-black leading-snug text-white">
-                خدمات المطاعم والنمو
-              </h2>
-              <p className="text-[11px] font-bold text-white/85">
-                0% عمولة · تقارير يومية · نمو مباشر
-              </p>
-            </div>
-
-            {/* Floating 3D BASIT ZERO Glossy Emblem */}
-            <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
-              <img
-                src="/assets/aistudio/image_04f37501.png"
-                alt="BASIT ZERO — خدمات المطاعم والنمو"
-                loading="eager"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-contain rounded-[22px] drop-shadow-[0_10px_18px_rgba(255,59,207,0.4)]"
-              />
-            </div>
-          </div>
+        <div className="w-full aspect-[1000/630] rounded-[20px] overflow-hidden border border-[#FFD966]/75 shadow-2xl relative bg-[#250027]">
+          <img
+            src="/assets/aistudio/basit_zero_card_straight.png"
+            alt="بطاقة عضوية نمو الأعمال BASIT ZERO — من مطعم ناشئ إلى براند ناجح بعمولة صفر"
+            loading="eager"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-center"
+          />
         </div>
       </section>
 
@@ -205,7 +174,7 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
               }`}
             >
               <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#FFD966]'}`} />
-              <span className="leading-tight whitespace-nowrap truncate max-w-full">{t.label}</span>
+              <span className="leading-tight text-center">{t.label}</span>
             </button>
           );
         })}

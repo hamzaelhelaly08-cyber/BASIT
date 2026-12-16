@@ -20,7 +20,7 @@
   --color-bronze-gold: #C88C16;    /* ذهبي ملكي عميق للتدرج */
   --color-light-gold: #FFD966;     /* ذهبي ملكي ساطع للنقش والحواف */
   --color-blush-bg: #38003C;
-  --color-cta-green: #2E9E44;
+  --color-cta-green: #D000A8;
   --color-emergency-red: #D32F2F;
 
   --color-background: #250027;
@@ -171,12 +171,12 @@ svg {
 }
 
 .basit-green-pill {
-  background: linear-gradient(180deg, #74D824 0%, #52B714 100%);
-  border: 1px solid #459D0E;
+  background: linear-gradient(135deg, #FF3BCF 0%, #D000A8 55%, #750068 100%);
+  border: 1px solid #FFD966;
   color: #FFFFFF;
   box-shadow:
-    0 8px 18px -6px rgba(82, 183, 20, 0.48),
-    inset 0 1px 2px rgba(255, 255, 255, 0.45);
+    0 8px 18px -6px rgba(208, 0, 168, 0.48),
+    inset 0 1px 2px rgba(255, 217, 102, 0.45);
 }
 
 .basit-pink-wave {
@@ -458,7 +458,7 @@ svg {
    GLOBAL PROPAGATION: APPLY BASIT ROYAL PURPLE, MAGENTA &
    ELEVATED GOLD ISLAMIC GEOMETRY ACROSS ALL SCREENS & DIALOGS
    ========================================================= */
-.basit-islamic-theme :is(section, article, [role="dialog"] > div):is(.rounded-2xl, .rounded-3xl, .rounded-\[18px\], .rounded-\[20px\], .rounded-\[22px\], .rounded-\[24px\], .rounded-\[26px\], .rounded-\[28px\], .rounded-\[32px\]):not([class*="bg-[linear-gradient"]):not([class*="bg-gradient-"]):not([class*="bg-[#1F1F24]"]):not([class*="bg-[#DC2626]"]):not([class*="bg-[#52B714]"]):not([class*="bg-[#65C41C]"]):not(.basit-islamic-royal-surface):not([data-no-islamic]):not([data-no-islamic] *),
+.basit-islamic-theme :is(section, article, [role="dialog"] > div):is(.rounded-2xl, .rounded-3xl, .rounded-\[18px\], .rounded-\[20px\], .rounded-\[22px\], .rounded-\[24px\], .rounded-\[26px\], .rounded-\[28px\], .rounded-\[32px\]):not([class*="bg-[linear-gradient"]):not([class*="bg-gradient-"]):not([class*="bg-[#1F1F24]"]):not([class*="bg-[#DC2626]"]):not(.basit-islamic-royal-surface):not([data-no-islamic]):not([data-no-islamic] *),
 .basit-islamic-theme :is(div, button):is(.rounded-2xl, .rounded-3xl, .rounded-\[18px\], .rounded-\[20px\], .rounded-\[22px\], .rounded-\[24px\], .rounded-\[26px\], .rounded-\[28px\], .rounded-\[32px\]):is(.bg-white, [class*="bg-white/9"], [class*="bg-[#FFFFFF]"], [class*="bg-[#FAF8F5]"], [class*="bg-[#FDF4F9]"], [class*="bg-[#FFF5F8]"], [class*="bg-[#F9F9FB]"], [class*="bg-[rgba(255,255,255"]):not([class*="bg-[linear-gradient"]):not([class*="bg-gradient-"]):not(.basit-islamic-royal-surface):not(.w-10):not(.w-11):not(.w-12):not(.w-13):not(.w-14):not(.w-16):not(.w-20):not(.w-24):not(.w-28):not([data-no-islamic]):not([data-no-islamic] *) {
   background-color: #360831;
   background-image:

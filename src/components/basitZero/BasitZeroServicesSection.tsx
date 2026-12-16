@@ -84,7 +84,7 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
               </div>
 
               <div className="p-2.5 pb-2 space-y-1 text-start">
-                <div className="font-latin text-[9.5px] font-black tracking-wider text-[#FFD966] truncate">
+                <div className="font-latin text-[9.5px] font-black tracking-wider text-[#FFD966] leading-snug">
                   {svc.code}
                 </div>
                 <h4 className="text-xs font-black text-white leading-snug line-clamp-1">
@@ -168,12 +168,12 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
             </div>
 
             {/* What the Restaurant Gains */}
-            <div className="rounded-2xl bg-emerald-950/55 border border-emerald-400/50 p-3 space-y-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-black text-emerald-300">
+            <div className="rounded-2xl bg-[#4A004F] border border-[#FFD966]/60 p-3 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-xs font-black text-[#FFD966]">
                 <Gift className="w-4 h-4 shrink-0" />
                 <span>ما الذي سيستفيده المطعم؟</span>
               </div>
-              <ul className="space-y-1 text-[11px] font-bold text-emerald-100 list-disc ps-4 leading-relaxed">
+              <ul className="space-y-1 text-[11px] font-bold text-white/95 list-disc ps-4 leading-relaxed">
                 {selectedService.restaurantBenefitsAr.map((item, idx) => (
                   <li key={idx}>{item}</li>
                 ))}
@@ -293,7 +293,7 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
                   key={idx}
                   className="rounded-2xl bg-[#38003C] border border-[#F5B335]/45 p-3 flex items-start gap-2.5 text-xs font-bold text-white leading-relaxed"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-[#7CE83A] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#FFD966] shrink-0 mt-0.5" />
                   <span>{rule}</span>
                 </li>
               ))}

@@ -48,6 +48,7 @@ const NAV_TABS: NavTabItem[] = [
       'al_ain',
       'gnh_export',
       'basit_zero',
+      'ai_studio',
     ],
   },
   {
@@ -109,7 +110,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
                 strokeWidth={isActive ? 2.3 : 1.85}
               />
               <span
-                className={`text-[10px] leading-none whitespace-nowrap truncate max-w-full ${
+                className={`text-[10px] leading-none whitespace-nowrap ${
                   isActive ? 'font-black text-[#FFD966]' : 'font-bold text-white/80'
                 }`}
               >

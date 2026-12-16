@@ -227,7 +227,7 @@ export const SmartVoiceMicButton: React.FC<SmartVoiceMicButtonProps> = ({
         setRecording(false);
         setShowTextFallback(true);
         const hint =
-          'تعذر الوصول للميكروفون من المتصفح. يمكنك استخدام زر المايك في لوحة المفاتيح أو كتابة الأمر هنا مباشرة لـ Gemini.';
+          'تعذر الوصول للميكروفون من المتصفح. يمكنك استخدام زر المايك في لوحة المفاتيح أو كتابة الأمر هنا مباشرة للمساعد الذكي.';
         setStatusHint(hint);
         onError?.(hint);
       };
@@ -240,7 +240,7 @@ export const SmartVoiceMicButton: React.FC<SmartVoiceMicButtonProps> = ({
     } catch {
       setRecording(false);
       setShowTextFallback(true);
-      setStatusHint('اكتب أمرك الصوتي هنا أو استخدم إملاء لوحة المفاتيح ليقوم Gemini بتنفيذه فوراً.');
+      setStatusHint('اكتب أمرك الصوتي هنا أو استخدم إملاء لوحة المفاتيح ليقوم المساعد الذكي بتنفيذه فوراً.');
     }
   };
 
@@ -319,7 +319,7 @@ export const SmartVoiceMicButton: React.FC<SmartVoiceMicButtonProps> = ({
 
       recorder.start(250);
       setRecording(true);
-      setStatusHint('جاري التسجيل... تحدث الآن ثم اضغط لإيقاف وإرسال الصوت لـ Gemini.');
+      setStatusHint('جاري التسجيل... تحدث الآن ثم اضغط لإيقاف وإرسال الصوت للمساعد الذكي.');
     } catch {
       stopTracks();
       handleSpeechRecognitionFallback(
@@ -359,9 +359,9 @@ export const SmartVoiceMicButton: React.FC<SmartVoiceMicButtonProps> = ({
           ) : (
             <Mic className="w-4 h-4 shrink-0" />
           )}
-          <span className="truncate">
+          <span className="leading-snug text-center">
             {processing
-              ? 'جاري التحليل عبر Gemini...'
+              ? 'جاري التحليل الذكي...'
               : recording
                 ? `إيقاف وإرسال (${mm}:${ss})`
                 : labelAr}
@@ -372,8 +372,8 @@ export const SmartVoiceMicButton: React.FC<SmartVoiceMicButtonProps> = ({
           <button
             type="button"
             onClick={() => setShowTextFallback((v) => !v)}
-            title="إملاء / أمر كتابي سريع لـ Gemini"
-            aria-label="إملاء أو أمر كتابي سريع لـ Gemini"
+            title="إملاء / أمر كتابي سريع للمساعد الذكي"
+            aria-label="إملاء أو أمر كتابي سريع للمساعد الذكي"
             className="min-h-[38px] min-w-[38px] rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-[#FFD966] flex items-center justify-center cursor-pointer hover:bg-[#4A004F] shrink-0"
           >
             <Keyboard className="w-4 h-4" />

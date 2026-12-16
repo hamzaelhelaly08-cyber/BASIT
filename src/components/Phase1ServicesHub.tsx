@@ -571,10 +571,16 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
             {trackedEntities.map((ent) => {
               const statusText =
                 ent.approvalStatus === 'approved'
-                  ? 'معتمد — يمكنك الدخول لبوابة العميل المتعاقد النشط'
+                  ? isRtl
+                    ? 'معتمد — يمكنك الدخول لبوابة العميل المتعاقد النشط'
+                    : 'Approved — Active Client Portal Ready'
                   : ent.approvalStatus === 'rejected'
-                    ? 'مرفوض'
-                    : 'قيد المراجعة لدى إدارة المنصة';
+                    ? isRtl
+                      ? 'مرفوض'
+                      : 'Rejected'
+                    : isRtl
+                      ? 'قيد المراجعة لدى إدارة المنصة'
+                      : 'Under Platform Review';
               return (
                 <div
                   key={ent.applicationId}
@@ -587,8 +593,12 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                       </div>
                       <div className="text-[11px] font-bold text-[#FFD966]">
                         {ent.requestedKind === 'central_kitchen'
-                          ? 'طلب اعتماد مطبخ مركزي'
-                          : 'طلب تسجيل شركة متعاقدة'}
+                          ? isRtl
+                            ? 'طلب اعتماد مطبخ مركزي'
+                            : 'Central Kitchen Accreditation Request'
+                          : isRtl
+                            ? 'طلب تسجيل شركة متعاقدة'
+                            : 'Corporate Client Registration'}
                       </div>
                     </div>
                     <span
@@ -624,12 +634,19 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
               <div className="space-y-3">
                 {trackedRequests.map((reqItem) => {
                   const stepIdx = getReviewStepIndex(reqItem.status);
-                  const stepLabels = [
-                    'تم الاستلام',
-                    'قيد المراجعة',
-                    'اعتماد التسعير',
-                    reqItem.status === 'مرفوض' ? 'مرفوض' : 'معتمد ونشط',
-                  ];
+                  const stepLabels = isRtl
+                    ? [
+                        'تم الاستلام',
+                        'قيد المراجعة',
+                        'اعتماد التسعير',
+                        reqItem.status === 'مرفوض' ? 'مرفوض' : 'معتمد ونشط',
+                      ]
+                    : [
+                        'Received',
+                        'Under Review',
+                        'Pricing Approval',
+                        reqItem.status === 'مرفوض' ? 'Rejected' : 'Approved & Active',
+                      ];
                   return (
                     <div
                       key={reqItem.id}

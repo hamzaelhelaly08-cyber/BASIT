@@ -127,7 +127,7 @@ export const MenusHubView: React.FC<MenusHubViewProps> = ({
                     key={idx}
                     className="flex items-start gap-2 text-xs font-semibold text-white/95"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#74D824] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#FFD966] shrink-0 mt-0.5" />
                     <span>{dish}</span>
                   </li>
                 ))}
@@ -145,7 +145,7 @@ export const MenusHubView: React.FC<MenusHubViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onRequestQuote(isRtl ? menu.titleAr : menu.titleEn)}
-                  className="min-h-[44px] px-3 rounded-xl bg-[linear-gradient(135deg,#65C41C,#52B714)] border border-[#FFD966]/45 text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                  className="min-h-[44px] px-3 rounded-xl basit-glass-btn-primary border border-[#FFD966]/65 text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <FileText className="w-4 h-4 text-white" />
                   <span>{isRtl ? 'تعاقد / تسعير' : 'Get Quote'}</span>

@@ -1323,13 +1323,13 @@ export const BEST_STORES_STRIP: SuperAppStoreItem[] = [
     targetSection: 'al_ain_restaurant:coffee_nuts',
   },
   {
-    id: 'store_habe_point',
-    nameAr: 'Ha-Be نقطة الموظفين',
-    nameEn: 'Ha-Be Food Point',
-    categoryAr: 'طلبات ودفع',
-    iconKey: 'market',
-    imageUrl: canteenHotMealsImg,
-    targetSection: 'al_ain_habe',
+    id: 'store_gnh_export',
+    nameAr: 'حصاد النيل الأخضر',
+    nameEn: 'Green Nile Harvest',
+    categoryAr: 'عينك وفريقك داخل مصر',
+    iconKey: 'dates_harvest',
+    imageUrl: '/assets/aistudio/Gemini_Generated_Image_nqu3ubnqu3ubnqu3_49b644c0.jpeg',
+    targetSection: 'gnh_export',
   },
 ];
 

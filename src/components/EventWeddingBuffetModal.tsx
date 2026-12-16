@@ -20,7 +20,7 @@ import {
   Award,
   X
 } from 'lucide-react';
-import { TWELVE_BUFFET_THEMES, BuffetTheme } from '../data/habeAndBuffetData';
+import { TWELVE_BUFFET_THEMES, BuffetTheme } from '../data/cateringBuffetData';
 
 interface EventWeddingBuffetModalProps {
   isOpen: boolean;

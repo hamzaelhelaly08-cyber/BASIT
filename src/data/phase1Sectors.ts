@@ -92,7 +92,7 @@ export const EGYPT_CATERING_SECTORS: EgyptCateringSectorItem[] = [
     subtitleEn: 'Safe, HACCP-certified student meal programs',
     badgeAr: 'إعاشة المدارس',
     badgeEn: 'Schools',
-    accentBg: 'from-[#65C41C] to-[#52B714]',
+    accentBg: 'from-[#D000A8] to-[#750068]',
     targetRoute: 'menus',
   },
   {
@@ -110,8 +110,8 @@ export const EGYPT_CATERING_SECTORS: EgyptCateringSectorItem[] = [
     id: 'factories',
     titleAr: 'المصانع وخطوط الإنتاج',
     titleEn: 'Factories & Shifts',
-    subtitleAr: 'إعاشة الورديات الثلاث، التغليف الحراري، وبوابة Ha-Be الألمانية',
-    subtitleEn: '3-shift industrial catering, thermal boxes & Ha-Be portal',
+    subtitleAr: 'إعاشة الورديات الثلاث، التغليف الحراري، وبوابات المصانع المتعاقدة',
+    subtitleEn: '3-shift industrial catering, thermal boxes & plant portals',
     badgeAr: 'المصانع',
     badgeEn: 'Factories',
     accentBg: 'from-[#F97316] to-[#EA580C]',
@@ -259,7 +259,7 @@ export const PHASE1_SECTORS: BasitSectorDefinition[] = [
       },
       {
         titleAr: 'بوابات المصانع المتعاقدة',
-        descAr: 'تشغيل فعلي لبوابات المصانع الكبرى مثل بوابة مصنع Ha-Be الألمانية.',
+        descAr: 'تشغيل فعلي لبوابات المصانع الكبرى وخطوط الإنتاج الصناعية.',
       },
     ],
     operationalScope: [
@@ -273,7 +273,7 @@ export const PHASE1_SECTORS: BasitSectorDefinition[] = [
       },
     ],
     nextPhaseNotes: [
-      'إدارة ورديات المصانع وبوابة موظفي Ha-Be الألمانية متاحة ومفعلة.',
+      'إدارة ورديات المصانع وبوابات الموظفين متاحة ومفعلة بالكامل.',
       'تتبع مباشر لمراحل تجهيز وتسليم شحنات الإعاشة اليومية.',
     ],
   },

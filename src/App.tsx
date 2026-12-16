@@ -85,6 +85,11 @@ const UniversalDocumentBuilderModal = React.lazy(() =>
     default: m.UniversalDocumentBuilderModal,
   }))
 );
+const BasitAiWorkspaceView = React.lazy(() =>
+  import('./components/ai/BasitAiWorkspaceView').then((m) => ({
+    default: m.BasitAiWorkspaceView,
+  }))
+);
 
 const STRICT_OWNER_EMAIL = 'hamzaelhelaly08@gmail.com';
 
@@ -104,6 +109,7 @@ const ROUTE_TITLES_AR: Record<ExtendedAppRoute, string> = {
   auth_gate: 'حسابي',
   gnh_export: 'حصاد النيل الأخضر',
   basit_zero: 'BASIT ZERO',
+  ai_studio: 'الاستوديو الذكي والـ 3D',
 };
 
 const ROUTE_TITLES_EN: Record<ExtendedAppRoute, string> = {
@@ -122,6 +128,7 @@ const ROUTE_TITLES_EN: Record<ExtendedAppRoute, string> = {
   auth_gate: 'My Account',
   gnh_export: 'Green Nile Harvest',
   basit_zero: 'BASIT ZERO',
+  ai_studio: 'Smart AI & 3D Studio',
 };
 
 export default function App() {
@@ -184,11 +191,10 @@ export default function App() {
   const [cardRecord, setCardRecord] = useState<BasetCardRecord | null>(null);
   const [cardRedemptions, setCardRedemptions] = useState<BasetRedemptionRecord[]>([]);
 
-  const currencyLabel = useMemo(
-    () =>
-      SUPPORTED_COUNTRIES.find((c) => c.code === country)?.currencyAr || 'ج.م',
-    [country]
-  );
+  const currencyLabel = useMemo(() => {
+    const matched = SUPPORTED_COUNTRIES.find((c) => c.code === country);
+    return lang === 'en' ? matched?.currencyEn || 'EGP' : matched?.currencyAr || 'ج.م';
+  }, [country, lang]);
 
   const isOwnerAdmin = useMemo(() => {
     const fbEmail = firebaseUser?.email?.toLowerCase() || '';
@@ -238,7 +244,6 @@ export default function App() {
         uid: u.uid ? String(u.uid) : undefined,
         username: u.username ? String(u.username) : undefined,
         employeeCode: u.employeeCode ? String(u.employeeCode) : undefined,
-        canApproveHabe: Boolean(u.canApproveHabe),
         fullName: String(u.fullName || ''),
         verifiedAt: new Date().toLocaleTimeString('ar-EG'),
         role: u.role as OtpCustomerSession['role'],
@@ -283,7 +288,6 @@ export default function App() {
               uid: u.uid ? String(u.uid) : prev?.uid,
               username: u.username ? String(u.username) : prev?.username,
               employeeCode: u.employeeCode ? String(u.employeeCode) : prev?.employeeCode,
-              canApproveHabe: Boolean(u.canApproveHabe),
               fullName: String(u.fullName || prev?.fullName || ''),
               verifiedAt: prev?.verifiedAt || new Date().toLocaleTimeString('ar-EG'),
               role: (u.role as OtpCustomerSession['role']) || prev?.role,
@@ -436,6 +440,8 @@ export default function App() {
         navigateTo('gnh_export');
       } else if (section === 'basit_zero') {
         navigateTo('basit_zero');
+      } else if (section === 'ai_studio') {
+        navigateTo('ai_studio');
       } else if (section === 'join_kitchen') {
         navigateTo('central_kitchens');
         setActiveCateringModal('kitchen_partner_apply');
@@ -591,12 +597,20 @@ export default function App() {
     <OwnerCmsProvider>
       <div
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
-        className="basit-islamic-theme w-full basit-outer-stage flex justify-center min-h-dvh"
+        className={
+          activeRoute === 'gnh_export'
+            ? 'w-full bg-[#02160C] flex justify-center min-h-dvh'
+            : 'basit-islamic-theme w-full basit-outer-stage flex justify-center min-h-dvh'
+        }
       >
         <div
-          className="relative w-full max-w-[430px] mx-auto basit-app-islamic-canvas text-[#FFFFFF] flex flex-col shadow-[0_24px_64px_-12px_rgba(0,0,0,0.75)] sm:border-x sm:border-[#F5B335]/65 overflow-x-clip min-h-dvh"
+          className={
+            activeRoute === 'gnh_export'
+              ? 'relative w-full max-w-[430px] mx-auto bg-[radial-gradient(circle_at_top,#0C5733_0%,#062E1B_45%,#031A0F_100%)] text-[#FFFFFF] flex flex-col shadow-[0_24px_64px_-12px_rgba(0,0,0,0.85)] sm:border-x sm:border-[#D4AF37]/50 overflow-x-clip min-h-dvh'
+              : 'relative w-full max-w-[430px] mx-auto basit-app-islamic-canvas text-[#FFFFFF] flex flex-col shadow-[0_24px_64px_-12px_rgba(0,0,0,0.75)] sm:border-x sm:border-[#F5B335]/65 overflow-x-clip min-h-dvh'
+          }
         >
-          {activeRoute !== 'home' && activeRoute !== 'auth_gate' && (
+          {activeRoute !== 'home' && activeRoute !== 'auth_gate' && activeRoute !== 'gnh_export' && (
             <MobileHeader
               activeRoute={activeRoute}
               titleAr={ROUTE_TITLES_AR[activeRoute]}
@@ -620,7 +634,7 @@ export default function App() {
 
           <main
             className={`flex-1 w-full ${
-              activeRoute === 'auth_gate' || activeRoute === 'home'
+              activeRoute === 'auth_gate' || activeRoute === 'home' || activeRoute === 'gnh_export'
                 ? 'px-0 pt-0 pb-0'
                 : 'px-6 pt-6 pb-6'
             }`}
@@ -678,6 +692,10 @@ export default function App() {
                 isRtl={lang === 'ar'}
                 onShowToast={showToast}
                 onBackHome={() => navigateTo('home')}
+                onOpenAccount={openAuthGate}
+                onSubmittedRfq={(req) => setRfqSubmissions((prev) => [req, ...prev])}
+                userDisplayName={otpSession?.fullName || firebaseUser?.displayName || undefined}
+                userEmail={otpSession?.email || firebaseUser?.email || undefined}
               />
             )}
 
@@ -696,6 +714,23 @@ export default function App() {
                 onBackHome={() => navigateTo('home')}
                 onToast={showToast}
               />
+            )}
+
+            {/* BASIT SMART AI & 3D STUDIO */}
+            {activeRoute === 'ai_studio' && (
+              <React.Suspense
+                fallback={
+                  <div className="p-6 text-center text-xs font-bold text-[#FFD966]">
+                    {lang === 'ar' ? 'جارٍ تحميل الاستوديو الذكي...' : 'Loading Smart Studio...'}
+                  </div>
+                }
+              >
+                <BasitAiWorkspaceView
+                  lang={lang}
+                  onNavigateSection={handleLegacySectionNavigate}
+                  onShowToast={showToast}
+                />
+              </React.Suspense>
             )}
 
             {/* MY ORDERS HUB */}
@@ -758,8 +793,8 @@ export default function App() {
                     }}
                     className="min-h-[64px] p-3 rounded-2xl basit-royale-card border border-[#F5B335]/75 hover:border-[#FFD966] text-white flex items-center justify-center gap-2.5 cursor-pointer shadow-md active:scale-[0.98] transition-all"
                   >
-                    <span className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#65C41C,#2E9E44)] border border-[#FFD966]/60 text-white flex items-center justify-center shrink-0 shadow-xs">
-                      <UtensilsCrossed className="w-5 h-5 text-white" />
+                    <span className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FFD966,#F5B335)] border border-white/60 text-[#250027] flex items-center justify-center shrink-0 shadow-xs">
+                      <UtensilsCrossed className="w-5 h-5 text-[#250027]" />
                     </span>
                     <span className="text-xs font-black leading-tight text-start text-white">
                       {lang === 'ar' ? 'طلب تسعير مطبخ' : 'Kitchen Quote'}
@@ -888,43 +923,6 @@ export default function App() {
               currencyLabel={currencyLabel}
               activeTab={factoryTab}
               onTabChange={setFactoryTab}
-              isOwnerAdmin={isOwnerAdmin}
-              canApproveHabePurchases={isOwnerAdmin || Boolean(otpSession?.canApproveHabe)}
-              isAuthVerified={Boolean(firebaseUser || otpSession)}
-              currentAuthUserEmail={firebaseUser?.email || otpSession?.email}
-              currentUsername={otpSession?.username}
-              currentEmployeeCode={otpSession?.employeeCode}
-              onSessionAuthenticated={(u) => {
-                if (u && typeof u === 'object') {
-                  const rec = u as Record<string, unknown>;
-                  setOtpSession((prev) => ({
-                    ...prev,
-                    email: String(rec.email || prev?.email || ''),
-                    uid: rec.uid ? String(rec.uid) : prev?.uid,
-                    username: rec.username ? String(rec.username) : prev?.username,
-                    employeeCode: rec.employeeCode ? String(rec.employeeCode) : prev?.employeeCode,
-                    canApproveHabe: Boolean(rec.canApproveHabe),
-                    fullName: String(rec.fullName || prev?.fullName || ''),
-                    verifiedAt: new Date().toLocaleTimeString('ar-EG'),
-                    role: rec.role as OtpCustomerSession['role'],
-                    canonicalRole: rec.canonicalRole as OtpCustomerSession['canonicalRole'],
-                  }));
-                }
-              }}
-              onGoogleSignIn={async () => {
-                const user = await ecosystemGoogleSignIn();
-                if (user) {
-                  completeFirebaseSignIn(user);
-                } else {
-                  const errMsg = getLastSocialAuthErrorMessage(lang);
-                  showToast(errMsg || 'تعذر تسجيل الدخول بجوجل');
-                }
-              }}
-              onSignOut={() => {
-                void fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
-                void logout();
-                setOtpSession(null);
-              }}
               onSelectKitchen={(id) => {
                 setSelectedKitchenId(id);
                 navigateTo('central_kitchens');
@@ -933,7 +931,6 @@ export default function App() {
               onRequestFactoryQuote={() => setActiveCateringModal('quote_tasting')}
               onOpenOperationsOrder={() => setOperationsOrderModalOpen(true)}
               onAddToCart={handleAddToCart}
-              onShowToast={showToast}
             />
           )}
 
@@ -984,6 +981,7 @@ export default function App() {
               isGoogleAuthenticated={Boolean(firebaseUser)}
               googleDisplayName={firebaseUser?.displayName || undefined}
               googleEmail={firebaseUser?.email || undefined}
+              googlePhotoUrl={firebaseUser?.photoURL || undefined}
               isOwnerAdmin={isOwnerAdmin}
               otpSession={otpSession}
               redemptionsCount={cardRedemptions.length}
@@ -1083,6 +1081,10 @@ export default function App() {
             setCartItems((prev) => prev.filter((item) => item.id !== id))
           }
           onClearCart={() => setCartItems([])}
+          onBrowseMenus={() => {
+            setCartOpen(false);
+            navigateTo('menus');
+          }}
           onConvertToQuote={() => {
             setCartOpen(false);
             navigateTo('business');
@@ -1121,8 +1123,18 @@ export default function App() {
           {/* Toast Notification (Positioned safely below header inside 430px shell) */}
           {toastMsg && (
             <div className="fixed top-[calc(4rem+env(safe-area-inset-top,0px))] inset-x-0 mx-auto max-w-[406px] px-3 z-50 pointer-events-none">
-              <div className="pointer-events-auto rounded-2xl basit-islamic-royal-surface text-white px-4 py-3 shadow-2xl border border-[#FFD966] flex items-center gap-2.5 text-xs font-bold">
-                <CheckCircle2 className="w-4 h-4 text-[#FFD966] shrink-0" />
+              <div
+                className={`pointer-events-auto rounded-2xl text-white px-4 py-3 shadow-2xl border flex items-center gap-2.5 text-xs font-bold ${
+                  activeRoute === 'gnh_export'
+                    ? 'bg-[linear-gradient(135deg,#083B22,#042112)] border-[#F5D061]'
+                    : 'basit-islamic-royal-surface border-[#FFD966]'
+                }`}
+              >
+                <CheckCircle2
+                  className={`w-4 h-4 shrink-0 ${
+                    activeRoute === 'gnh_export' ? 'text-[#F5D061]' : 'text-[#FFD966]'
+                  }`}
+                />
                 <span>{toastMsg}</span>
               </div>
             </div>
@@ -1130,7 +1142,7 @@ export default function App() {
 
           <ExclusivePromoModule
             lang={lang}
-            isActiveShell={!showSplash && !replayingWelcome}
+            isActiveShell={!showSplash && !replayingWelcome && activeRoute !== 'gnh_export'}
             isAuthGateActive={activeRoute === 'auth_gate'}
             firebaseUser={firebaseUser}
             otpSession={otpSession}
@@ -1142,10 +1154,13 @@ export default function App() {
           />
 
           <OfflineIndicator isRtl={lang === 'ar'} />
-          <BottomNavBar activeRoute={activeRoute} lang={lang} onNavigate={navigateTo} />
+          {activeRoute !== 'gnh_export' && (
+            <BottomNavBar activeRoute={activeRoute} lang={lang} onNavigate={navigateTo} />
+          )}
 
           <AboutBasitModal
             isOpen={aboutModalOpen}
+            lang={lang}
             onClose={() => setAboutModalOpen(false)}
             onReplayWelcomeVideo={() => setReplayingWelcome(true)}
           />
@@ -1189,6 +1204,7 @@ export default function App() {
               lang={lang}
               contextLabel={`basit_route_${activeRoute}`}
               onExecuteAction={handleGeminiGlobalAction}
+              onOpenAiStudio={() => navigateTo('ai_studio')}
             />
           )}
         </div>

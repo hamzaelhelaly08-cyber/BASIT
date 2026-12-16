@@ -32,6 +32,7 @@ interface GeminiAssistantModalProps {
   contextLabel?: string;
   activeDocumentSummary?: string;
   onExecuteAction?: (resp: GeminiAssistantResponse) => void;
+  onOpenAiStudio?: () => void;
 }
 
 const QUICK_PROMPTS_AR = [
@@ -55,6 +56,7 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
   contextLabel = 'basit_main_assistant',
   activeDocumentSummary,
   onExecuteAction,
+  onOpenAiStudio,
 }) => {
   const isRtl = lang === 'ar';
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -62,8 +64,8 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
       id: 'welcome',
       role: 'model',
       text: isRtl
-        ? 'أهلاً بك في مساعد باسط الذكي (Gemini AI). اضغط على المايك وتحدث صوتياً أو اكتب طلبك لإنشاء الفواتير التجارية وبوالص الشحن، تعديل البنود، أو التوجيه الفوري لأقسام باسط.'
-        : 'Welcome to the BASIT Gemini Smart Assistant. Tap the mic to speak or type to draft Commercial Invoices, update items, or navigate across BASIT services.',
+        ? 'أهلاً بك في مساعد باسط الذكي. اضغط على المايك وتحدث صوتياً أو اكتب طلبك لإنشاء الفواتير التجارية وبوالص الشحن، تعديل البنود، أو التوجيه الفوري لأقسام باسط.'
+        : 'Welcome to the BASIT Smart Assistant. Tap the mic to speak or type to draft Commercial Invoices, update items, or navigate across BASIT services.',
     },
   ]);
   const [input, setInput] = useState('');
@@ -156,8 +158,8 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
             err instanceof Error
               ? err.message
               : isRtl
-                ? 'تعذر الاتصال بـ Gemini حالياً.'
-                : 'Unable to reach Gemini right now.',
+                ? 'تعذر الاتصال بالمساعد الذكي حالياً.'
+                : 'Unable to reach the smart assistant right now.',
         },
       ]);
     } finally {
@@ -182,16 +184,28 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
               <Sparkles className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-sm font-black text-[#FFD966] truncate">
-                {isRtl ? 'مساعد باسط الذكي (Gemini AI)' : 'BASIT Gemini AI Copilot'}
+              <h3 className="text-sm font-black text-[#FFD966] leading-snug">
+                {isRtl ? 'مساعد باسط الذكي' : 'BASIT Smart Assistant'}
               </h3>
-              <p className="text-[10.5px] font-bold text-white/80 truncate">
+              <p className="text-[10.5px] font-bold text-white/80 leading-snug">
                 {isRtl ? 'تفاعل صوتي ونصي مباشر · فواتير · خدمات' : 'Interactive Voice & Text · Invoices · Services'}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
+            {onOpenAiStudio && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onOpenAiStudio();
+                }}
+                className="h-8 px-2.5 rounded-xl bg-[#FFD966] text-[#260422] text-[10.5px] font-black cursor-pointer hover:brightness-105"
+              >
+                {isRtl ? 'استوديو 3D والصوت' : '3D & Live Studio'}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {
@@ -238,7 +252,7 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
                 {msg.role === 'model' && (
                   <div className="flex items-center gap-1.5 text-[10px] font-black text-[#FFD966] mb-1">
                     <Bot className="w-3.5 h-3.5" />
-                    <span>Gemini · باسط</span>
+                    <span>{isRtl ? 'مساعد باسط الذكي' : 'BASIT Smart Assistant'}</span>
                   </div>
                 )}
                 <div className="whitespace-pre-line">{msg.text}</div>
@@ -270,7 +284,7 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
           {loading && (
             <div className="flex items-center gap-2 text-xs font-bold text-[#FFD966] px-2">
               <Loader2 className="w-4 h-4 animate-spin" />
-              <span>{isRtl ? 'Gemini يفكر ويجهز الرد...' : 'Gemini is processing...'}</span>
+              <span>{isRtl ? 'المساعد الذكي يجهز الرد...' : 'Assistant is preparing response...'}</span>
             </div>
           )}
         </div>
@@ -295,7 +309,7 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
             context={contextLabel}
             mode="assistant"
             lang={lang}
-            labelAr={isRtl ? 'تحدث الآن بالمايك مع Gemini' : 'Speak with Gemini Mic'}
+            labelAr={isRtl ? 'تحدث الآن بالمايك مع المساعد الذكي' : 'Speak with Smart Mic'}
             onParsed={() => {}}
             onAssistantResponse={(resp) => {
               handleAssistantSuccess(resp.transcript || 'أمر صوتي', resp);
@@ -315,8 +329,8 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
               onChange={(e) => setInput(e.target.value)}
               placeholder={
                 isRtl
-                  ? 'اكتب أمرك هنا لـ Gemini (فاتورة، عرض سعر، استفسار)...'
-                  : 'Ask Gemini anything or request an invoice...'
+                  ? 'اكتب أمرك هنا للمساعد الذكي (فاتورة، عرض سعر، استفسار)...'
+                  : 'Ask the smart assistant or request an invoice...'
               }
               className="flex-1 min-w-0 min-h-[40px] px-3 rounded-xl bg-[#380A34] text-white border border-[#F5B335]/50 text-xs font-bold placeholder:text-white/55 focus:outline-none focus:border-[#FFD966]"
             />

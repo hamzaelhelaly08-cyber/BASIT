@@ -467,7 +467,6 @@ service cloud.firestore {
           'cmsMenuOverridesJson',
           'cmsIconOverridesJson',
           'designatedBasitAdminEmailsCsv',
-          'designatedHabeApproverEmailsCsv',
           'rolePermissionsMatrixJson',
           'updatedByUid',
           'updatedAt'
@@ -486,7 +485,6 @@ service cloud.firestore {
         && (!('cmsMenuOverridesJson' in data) || isValidString(data.cmsMenuOverridesJson, 0, 24000))
         && (!('cmsIconOverridesJson' in data) || isValidString(data.cmsIconOverridesJson, 0, 8000))
         && (!('designatedBasitAdminEmailsCsv' in data) || isValidString(data.designatedBasitAdminEmailsCsv, 0, 2000))
-        && (!('designatedHabeApproverEmailsCsv' in data) || isValidString(data.designatedHabeApproverEmailsCsv, 0, 2000))
         && (!('rolePermissionsMatrixJson' in data) || isValidString(data.rolePermissionsMatrixJson, 0, 12000))
         && isValidId(data.updatedByUid)
         && data.updatedAt is timestamp;
@@ -1672,7 +1670,7 @@ service cloud.firestore {
         && incoming().updatedAt == request.time
         && (
           isBootstrappedAdmin() ||
-          (!('designatedBasitAdminEmailsCsv' in incoming()) && !('designatedHabeApproverEmailsCsv' in incoming()) && !('rolePermissionsMatrixJson' in incoming()))
+          (!('designatedBasitAdminEmailsCsv' in incoming()) && !('rolePermissionsMatrixJson' in incoming()))
         );
       allow update: if settingId == 'global'
         && isAdmin()
@@ -1681,7 +1679,7 @@ service cloud.firestore {
         && incoming().updatedAt == request.time
         && (
           isBootstrappedAdmin() ||
-          !incoming().diff(existing()).affectedKeys().hasAny(['designatedBasitAdminEmailsCsv', 'designatedHabeApproverEmailsCsv', 'rolePermissionsMatrixJson'])
+          !incoming().diff(existing()).affectedKeys().hasAny(['designatedBasitAdminEmailsCsv', 'rolePermissionsMatrixJson'])
         );
       allow delete: if false;
     }

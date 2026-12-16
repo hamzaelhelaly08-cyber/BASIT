@@ -25,7 +25,7 @@ import { USER_ROLES } from '../data/mockOperationalData';
 import { BrandLogo } from './BrandLogo';
 import { PWAInstallButton } from './PWAInstallButton';
 
-export type AppView = 'public' | 'admin' | 'financial' | 'clients' | 'haccp' | 'vault' | 'habe_german' | 'departments';
+export type AppView = 'public' | 'admin' | 'financial' | 'clients' | 'haccp' | 'vault' | 'departments';
 
 interface AdminHeaderProps {
   currentRole: RoleProfile;
@@ -136,20 +136,6 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           >
             <Globe className="w-3.5 h-3.5" />
             <span>{isRtl ? 'الواجهة العامة' : 'Public Home'}</span>
-          </button>
-
-          {/* New Button: وجهة الألمانية Ha-Be */}
-          <button
-            onClick={() => onChangeView('habe_german')}
-            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
-              currentView === 'habe_german'
-                ? 'bg-red-600 text-white shadow-xs'
-                : 'text-red-400 hover:text-white hover:bg-slate-700/60'
-            }`}
-            title="وجهة الشركة الألمانية للأسمنت و Ha-Be Market (81 موظف)"
-          >
-            <span className="w-2 h-2 rounded-full bg-red-500" />
-            <span>{isRtl ? 'وجهة الألمانية (Ha-Be)' : 'German Cement (Ha-Be)'}</span>
           </button>
 
           {/* New Button: الإدارات الستة 01-06 */}

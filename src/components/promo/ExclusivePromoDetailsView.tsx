@@ -199,7 +199,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
             <BackIcon className="w-5 h-5 text-white" />
           </button>
 
-          <h1 className="text-sm font-black tracking-tight text-white truncate">
+          <h1 className="text-[13px] font-black tracking-tight text-white text-center leading-tight">
             {isRtl ? 'العرض الحصري للعاملين والمتعاقدين' : 'Exclusive Staff & Contractors Offer'}
           </h1>
 
@@ -293,7 +293,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
               <span
                 className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                   eligibility.isEligible
-                    ? 'bg-[#52B714] text-white'
+                    ? 'bg-[linear-gradient(135deg,#FFD966,#F5B335)] text-[#250027]'
                     : 'bg-[linear-gradient(135deg,#FF3BCF,#D000A8)] text-[#FFD966] border border-[#FFD966]/60'
                 }`}
               >
@@ -381,13 +381,13 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
 
           {/* CONFIRMATION SCREEN AFTER SUCCESSFUL ORDER */}
           {confirmedOrder ? (
-            <section className="rounded-[26px] p-5 basit-royale-card border-2 border-emerald-400 shadow-xl space-y-4">
+            <section className="rounded-[26px] p-5 basit-royale-card border-2 border-[#FFD966] shadow-xl space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#52B714] text-white flex items-center justify-center shrink-0 shadow-md">
+                <div className="w-12 h-12 rounded-2xl bg-[linear-gradient(135deg,#FFD966,#F5B335)] text-[#250027] flex items-center justify-center shrink-0 shadow-md">
                   <PackageCheck className="w-6 h-6" />
                 </div>
                 <div>
-                  <h2 className="text-base font-black text-emerald-300">
+                  <h2 className="text-base font-black text-[#FFD966]">
                     {isRtl ? 'تم تأكيد حجز عرضك بنجاح!' : 'Your Offer Booking is Confirmed!'}
                   </h2>
                   <p className="text-xs font-bold text-[#FFD966]" dir="ltr">
@@ -497,7 +497,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                           <div className="text-base font-black text-[#FFD966] tabular-nums">
                             {netPrice} {currency}
                           </div>
-                          <div className="text-[10px] font-bold text-[#74D824]">
+                          <div className="text-[10px] font-bold text-[#FF8BE6]">
                             {isRtl ? 'بعد خصم 10%' : 'After 10% OFF'}
                           </div>
                         </div>
@@ -569,7 +569,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                       <ReceiptText className="w-4.5 h-4.5" />
                       <span>{isRtl ? 'ملخص الطلب وإتمام الحجز' : 'Order Summary & Checkout'}</span>
                     </h2>
-                    <span className="text-[11px] font-black text-[#74D824]">
+                    <span className="text-[11px] font-black text-[#FFD966]">
                       {isRtl ? 'بدون حد أدنى' : 'No Minimum'}
                     </span>
                   </div>
@@ -590,7 +590,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                         {totals.subtotalOriginal} {currency}
                       </span>
                     </div>
-                    <div className="flex justify-between text-[#74D824] font-black">
+                    <div className="flex justify-between text-[#FF8BE6] font-black">
                       <span>{isRtl ? 'خصم العاملين والمتعاقدين (10%):' : 'Staff Discount (10%):'}</span>
                       <span className="tabular-nums">
                         -{totals.discountSaved} {currency}
@@ -713,7 +713,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
           {pastOrders.length > 0 && (
             <section className="rounded-[22px] p-3.5 basit-royale-card border border-[#F5B335]/65 space-y-2">
               <div className="text-xs font-black text-[#FFD966] flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#74D824]" />
+                <CheckCircle2 className="w-4 h-4 text-[#FFD966]" />
                 <span>{isRtl ? 'حجوزاتي المسجلة من هذا العرض' : 'My Promo Reservations'}</span>
               </div>
               <div className="space-y-1.5">

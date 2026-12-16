@@ -272,13 +272,13 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
         {activeTab === 'services' && (
           <div className="p-5 sm:p-6 space-y-6">
             
-            {/* If Tenant is HABE MARKET (Market service type) */}
+            {/* If Tenant is Contract Market (Market service type) */}
             {selectedTenant.serviceType === 'market' ? (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
                     <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                      منتجات وكتالوج هابي ماركت — HABE MARKET
+                      منتجات وكتالوج نقطة التموين التعاقدية — CONTRACT MARKET
                     </h4>
                     <p className="text-xs text-slate-500">
                       أسعار بيع التجزئة المعتمدة وعروض التوريد للكنتين والماركت

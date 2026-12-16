@@ -94,18 +94,8 @@ export function usePWAInstall() {
     return false;
   };
 
-  // True when booting on isolated /habe entrypoint or legacy ?view=al_ain_habe with manifest-habe.webmanifest
-  const pathname = typeof window !== 'undefined' ? window.location.pathname || '/' : '/';
-  const isPromptForHabeManifest =
-    typeof window !== 'undefined' &&
-    (pathname === '/habe' ||
-      pathname.startsWith('/habe/') ||
-      new URLSearchParams(window.__basitPromptBootPath || window.location.search).get('view') ===
-        'al_ain_habe');
-
   return {
     isInstallable: !!(deferredPrompt || (typeof window !== 'undefined' && window.__basitDeferredInstallPrompt)),
-    isPromptForHabeManifest,
     isInstalled,
     isIOS,
     isInIframe,

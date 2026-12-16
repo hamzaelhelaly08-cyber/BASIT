@@ -12,8 +12,6 @@ import {
   AlertCircle,
   Loader2,
   X,
-  Smartphone,
-  LayoutGrid,
   Maximize2,
   Minimize2,
   Sparkles,
@@ -30,22 +28,12 @@ import {
   paginateRowsForA4,
   triggerCleanA4Print,
 } from '../lib/pdfExport';
-import {
-  HABE_CONTACTS,
-  HABE_FULL_MENU,
-  HABE_MENU_CATEGORIES,
-  HABE_SUPPLY_TERMS,
-} from '../data/habeAndBuffetData';
-import canteenHotMealsImg from '../assets/images/canteen_hot_meals_platter_1794852898424.jpg';
-import alAinFeastImg from '../assets/images/al_ain_restaurants_feast_1794529871083.jpg';
-import sweetsPatisserieImg from '../assets/images/sweets_patisserie_offer_1794836175470.jpg';
 
 export type UniversalDocType =
   | 'quotation'
   | 'delivery_statement'
   | 'commercial_invoice'
-  | 'e_invoice'
-  | 'wide_habe_menu';
+  | 'e_invoice';
 
 export interface DocItem {
   id: string;
@@ -89,7 +77,6 @@ export const UniversalDocumentBuilderModal: React.FC<
   onAddAuditLog,
 }) => {
   const [docType, setDocType] = useState<UniversalDocType>(initialType);
-  const [mobileSheetMode, setMobileSheetMode] = useState<'cards' | 'a4_pan'>('cards');
   const [fitToScreen, setFitToScreen] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
   const [geminiModalOpen, setGeminiModalOpen] = useState(false);
@@ -166,47 +153,23 @@ export const UniversalDocumentBuilderModal: React.FC<
               ? 'QUOT'
               : initialType === 'e_invoice'
               ? 'ETA'
-              : initialType === 'wide_habe_menu'
-              ? 'BAHE-MENU'
               : 'DOC'
           }-2026-${Math.floor(100 + Math.random() * 899)}`
     );
     if (recipientCompany) {
       setRecipientOrg(recipientCompany);
-    } else if (initialType === 'wide_habe_menu') {
-      setRecipientOrg('شركة ها-بي المصرية للخرسانة والكيماويات (Ha-Be / Ba_He)');
     }
     if (initialItems && initialItems.length > 0) {
       setItems(initialItems);
-    } else if (initialType === 'wide_habe_menu') {
-      setItems(
-        HABE_FULL_MENU.map((m) => ({
-          id: m.id,
-          description: `${m.code} — ${m.nameAr}`,
-          portionSpec: m.descAr,
-          quantity: 1,
-          unitPrice: m.priceEGP,
-        }))
-      );
     } else {
       setItems(defaultFallbackItems);
     }
-    setContractReference(
-      initialOrderRef ||
-        (initialType === 'wide_habe_menu'
-          ? 'قائمة الأسعار الرسمية المحدثة — Ba_He Corporate Menu'
-          : 'طلب عرض سعر / فاتورة — 2026')
-    );
-    setRecipientContact(
-      initialContact ||
-        (initialType === 'wide_habe_menu' ? 'نقطة الضيافة والوجبات المباشرة — Ha-Be' : 'عميل منصة BASIT | باسط')
-    );
+    setContractReference(initialOrderRef || 'طلب عرض سعر / فاتورة — 2026');
+    setRecipientContact(initialContact || 'عميل منصة BASIT | باسط');
     setRecipientAddress(initialAddress || 'مدينة بدر — المنشية الصناعية / قطاع التشغيل');
     setNotes(
       initialNotes ||
-        (initialType === 'wide_habe_menu'
-          ? `${HABE_SUPPLY_TERMS.preOrderAr} ${HABE_SUPPLY_TERMS.priceNoteAr}`
-          : 'وثيقة صادرة مباشرة من منصة BASIT | باسط وفق البنود المختارة فعلياً.')
+        'وثيقة صادرة مباشرة من منصة BASIT | باسط وفق البنود المختارة فعلياً.'
     );
     setDiscountRate(initialDiscountRate || 0);
   }, [
@@ -312,7 +275,7 @@ export const UniversalDocumentBuilderModal: React.FC<
       : 0;
   const grandTotal = afterDiscount + vatAmount;
 
-  const isLandscapeMenu = docType === 'wide_habe_menu';
+  const isLandscapeMenu = false;
 
   const getValidPages = (): HTMLElement[] =>
     pageRefs.current.filter((el): el is HTMLDivElement => el !== null);
@@ -407,49 +370,23 @@ export const UniversalDocumentBuilderModal: React.FC<
       en: 'ETA Tax E-Invoice',
       badge: 'فاتورة إلكترونية ETA',
     },
-    wide_habe_menu: {
-      ar: 'قائمة أسعار Ha-Be (Ba_He) الرسمية المحدثة — المنيو العريض PDF',
-      en: 'Official Ha-Be (Ba_He) Wide Corporate Menu Brochure',
-      badge: 'منيو Ba_He العريض PDF',
-    },
   };
-
-  const wideMenuUrl =
-    typeof window !== 'undefined' ? `${window.location.origin}/habe` : 'https://basit.app/habe';
-  const vodafoneUssd = `tel:*9*7*${HABE_CONTACTS.vodafoneCash}%23`;
-
-  const landscapeSections = HABE_MENU_CATEGORIES.map((cat) => ({
-    cat,
-    entries: HABE_FULL_MENU.filter((m) => m.category === cat.key),
-  }));
 
   return (
     <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-      <div
-        className={`w-full ${
-          isLandscapeMenu ? 'max-w-7xl' : 'max-w-5xl'
-        } bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col max-h-[94vh] overflow-hidden my-auto`}
-      >
+      <div className="w-full max-w-5xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col max-h-[94vh] overflow-hidden my-auto">
         {/* Top Control Bar */}
         <div className="p-3 sm:p-4 bg-slate-900 text-white border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 print:hidden">
           <div className="flex items-center gap-3">
-            <div
-              className={`w-10 h-10 rounded-2xl ${
-                isLandscapeMenu ? 'bg-red-600' : 'bg-[#D41872]'
-              } text-white flex items-center justify-center shadow-md`}
-            >
+            <div className="w-10 h-10 rounded-2xl bg-[#D41872] text-white flex items-center justify-center shadow-md">
               <Receipt className="w-5 h-5" />
             </div>
             <div>
               <h3 className="font-black text-sm sm:text-base text-white">
-                {isLandscapeMenu
-                  ? 'منيو Ha-Be / Ba_He العريض الرسمي (A4 أفقي للطباعة والتنزيل PDF)'
-                  : 'منظومة إنشاء وتنزيل عروض الأسعار والفواتير PDF'}
+                منظومة إنشاء وتنزيل عروض الأسعار والفواتير PDF
               </h3>
               <p className="text-[11px] text-slate-300">
-                {isLandscapeMenu
-                  ? 'عرض أفقي عريض A4 Landscape · رمز QR حقيقي لفودافون كاش وإنستاباي · كامل الأصناف بالأسعار المعتمدة'
-                  : 'معاينة A4 RTL · تصدير ملف PDF حقيقي · طباعة متعددة الصفحات'}
+                معاينة A4 RTL · تصدير ملف PDF حقيقي · طباعة متعددة الصفحات
               </p>
             </div>
           </div>
@@ -519,14 +456,10 @@ export const UniversalDocumentBuilderModal: React.FC<
             <button
               type="button"
               onClick={handlePrint}
-              className={`px-4 py-2 rounded-xl ${
-                isLandscapeMenu
-                  ? 'bg-red-600 hover:bg-red-700'
-                  : 'bg-[#D41872] hover:bg-[#8F0E54]'
-              } text-white text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer`}
+              className="px-4 py-2 rounded-xl bg-[#D41872] hover:bg-[#8F0E54] text-white text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>{isLandscapeMenu ? 'طباعة A4 عريض' : 'طباعة A4'}</span>
+              <span>طباعة A4</span>
             </button>
 
             <button
@@ -549,7 +482,6 @@ export const UniversalDocumentBuilderModal: React.FC<
                 'delivery_statement',
                 'commercial_invoice',
                 'e_invoice',
-                'wide_habe_menu',
               ] as UniversalDocType[]
             ).map((type) => (
               <button
@@ -565,17 +497,13 @@ export const UniversalDocumentBuilderModal: React.FC<
                         ? 'QUOT'
                         : type === 'e_invoice'
                         ? 'ETA'
-                        : type === 'wide_habe_menu'
-                        ? 'BAHE-MENU'
                         : 'DOC'
                     }-2026-${Math.floor(100 + Math.random() * 899)}`
                   );
                 }}
                 className={`px-3.5 py-1.5 rounded-xl transition-all cursor-pointer whitespace-nowrap ${
                   docType === type
-                    ? type === 'wide_habe_menu'
-                      ? 'bg-red-600 text-white shadow-xs'
-                      : 'bg-[#D41872] text-white shadow-xs'
+                    ? 'bg-[#D41872] text-white shadow-xs'
                     : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
                 }`}
               >
@@ -584,7 +512,7 @@ export const UniversalDocumentBuilderModal: React.FC<
             ))}
           </div>
 
-          {!isLandscapeMenu && isEditing && (
+          {isEditing && (
             <div className="flex flex-wrap items-center gap-2">
               <div className="w-56">
                 <SmartVoiceMicButton
@@ -639,410 +567,7 @@ export const UniversalDocumentBuilderModal: React.FC<
           dir={isRtl ? 'rtl' : 'ltr'}
           className="flex-1 overflow-y-auto p-3 sm:p-6 bg-slate-200/70 dark:bg-slate-950/80 space-y-5"
         >
-          {isLandscapeMenu ? (
-            <>
-              {/* MOBILE VIEW SWITCHER RIBBON (< 1024px) */}
-              <div className="lg:hidden flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl bg-white border border-red-200 shadow-xs print:hidden">
-                <span className="text-[11px] font-black text-slate-900">
-                  {mobileSheetMode === 'cards'
-                    ? 'عرض الموبايل المرتب (اضغط تنزيل PDF للنسخة العريضة A4)'
-                    : 'معاينة ورقة الطباعة A4 العرضية — اسحب أفقياً'}
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setMobileSheetMode('cards')}
-                    className={`px-2.5 py-1.5 rounded-xl text-[11px] font-black flex items-center gap-1 cursor-pointer ${
-                      mobileSheetMode === 'cards'
-                        ? 'bg-red-600 text-white'
-                        : 'bg-slate-100 text-slate-800'
-                    }`}
-                  >
-                    <Smartphone className="w-3.5 h-3.5" />
-                    <span>عرض الموبايل</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMobileSheetMode('a4_pan')}
-                    className={`px-2.5 py-1.5 rounded-xl text-[11px] font-black flex items-center gap-1 cursor-pointer ${
-                      mobileSheetMode === 'a4_pan'
-                        ? 'bg-slate-950 text-white'
-                        : 'bg-slate-100 text-slate-800'
-                    }`}
-                  >
-                    <LayoutGrid className="w-3.5 h-3.5" />
-                    <span>ورقة A4 العريضة</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* CLEAN RESPONSIVE MOBILE READER (Zero Squished Columns, Zero QR Overlap) */}
-              {mobileSheetMode === 'cards' && (
-                <div dir="rtl" className="lg:hidden space-y-4 print:hidden">
-                  {/* Mobile Header Card */}
-                  <div className="p-4 rounded-2xl bg-white border-2 border-red-600 shadow-sm space-y-3 text-slate-950">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2.5">
-                        <span className="px-3 py-1.5 rounded-xl bg-red-600 text-white font-black text-base">
-                          Ha-Be
-                        </span>
-                        <div>
-                          <div className="text-sm font-black text-slate-950 leading-snug">
-                            منيو Ha-Be / Ba_He الرسمي 2026
-                          </div>
-                          <div className="text-[11px] font-bold text-red-700">
-                            تشغيل وضيافة BASIT | باسط · فودافون كاش وإنستاباي
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-2">
-                      <img
-                        src={canteenHotMealsImg}
-                        alt="وجبات Ha-Be"
-                        className="w-full h-16 rounded-xl object-cover border border-red-200"
-                      />
-                      <img
-                        src={alAinFeastImg}
-                        alt="ضيافة Ba_He"
-                        className="w-full h-16 rounded-xl object-cover border border-red-200"
-                      />
-                      <img
-                        src={sweetsPatisserieImg}
-                        alt="مخبوزات وحلويات"
-                        className="w-full h-16 rounded-xl object-cover border border-red-200"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Mobile Stacked Category Cards */}
-                  {landscapeSections.map(({ cat, entries }) => (
-                    <div
-                      key={`mob-${cat.key}`}
-                      className="rounded-2xl border border-slate-300 bg-white overflow-hidden shadow-xs"
-                    >
-                      <div className="px-3.5 py-2.5 bg-red-600 text-white flex items-center justify-between gap-2 text-xs font-black">
-                        <span>{cat.ar}</span>
-                        <span className="text-[10px] bg-black/25 px-2 py-0.5 rounded shrink-0">
-                          {entries.length} صنف
-                        </span>
-                      </div>
-                      <div className="divide-y divide-slate-200">
-                        {entries.map((item) => (
-                          <div
-                            key={`mob-item-${item.id}`}
-                            className="px-3.5 py-2.5 flex items-start justify-between gap-3"
-                          >
-                            <div className="min-w-0 flex-1 space-y-0.5">
-                              <div className="text-xs font-black text-slate-950 leading-snug">
-                                <span className="font-mono text-red-700 me-1.5">[{item.code}]</span>
-                                <span>{item.nameAr}</span>
-                              </div>
-                              <div className="text-[11px] text-slate-600 leading-relaxed">
-                                {item.descAr}
-                              </div>
-                            </div>
-                            <span className="font-mono font-black text-xs text-red-700 bg-red-50 border border-red-200 px-2.5 py-1 rounded-lg shrink-0 whitespace-nowrap">
-                              {item.priceEGP} ج.م
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-
-                  {/* Mobile Stacked Scannable QRs + Direct Downloads */}
-                  <div className="p-4 rounded-2xl border-2 border-red-600 bg-white space-y-4">
-                    <div className="text-xs font-black text-slate-950 text-center">
-                      الدفع الفوري وتحميل تطبيق Ha-Be عبر QR
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                      <div className="p-3 rounded-xl bg-red-50/40 border border-red-200 flex flex-col items-center text-center gap-2">
-                        <div className="text-xs font-black text-red-700">1. فودافون كاش QR</div>
-                        <RealQrCode
-                          value={vodafoneUssd}
-                          size={130}
-                          darkColor="#dc2626"
-                          lightColor="#ffffff"
-                          downloadFilename="habe-vodafone-qr.png"
-                          downloadLabel="تحميل QR فودافون"
-                        />
-                        <a
-                          href={vodafoneUssd}
-                          dir="ltr"
-                          className="font-mono font-black text-xs text-slate-950 underline"
-                        >
-                          {HABE_CONTACTS.vodafoneCash}
-                        </a>
-                      </div>
-
-                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center text-center gap-2">
-                        <div className="text-xs font-black text-slate-950">2. إنستاباي InstaPay</div>
-                        <RealQrCode
-                          value={`https://ipn.eg/S/${HABE_CONTACTS.instapay}/instapay`}
-                          size={130}
-                          darkColor="#111827"
-                          lightColor="#ffffff"
-                          downloadFilename="habe-instapay-qr.png"
-                          downloadLabel="تحميل QR إنستاباي"
-                        />
-                        <div className="font-mono font-black text-xs text-slate-950" dir="ltr">
-                          {HABE_CONTACTS.instapay}
-                        </div>
-                      </div>
-
-                      <div className="p-3 rounded-xl bg-red-50/40 border border-red-200 flex flex-col items-center text-center gap-2">
-                        <div className="text-xs font-black text-red-700">3. تطبيق Ha-Be المباشر</div>
-                        <RealQrCode
-                          value={`${wideMenuUrl}&install=1`}
-                          size={130}
-                          darkColor="#1F1F24"
-                          lightColor="#ffffff"
-                          downloadFilename="habe-install-app-qr.png"
-                          downloadLabel="تحميل QR التطبيق"
-                        />
-                        <a
-                          href={`${wideMenuUrl}&install=1`}
-                          className="px-3 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-black"
-                        >
-                          فتح وتثبيت تطبيق Ha-Be
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* FIXED 1123PX LANDSCAPE A4 SHEETS FOR DESKTOP / PAN MODE / PDF & PRINT EXPORT */}
-              <div
-                dir="ltr"
-                className={
-                  mobileSheetMode === 'a4_pan'
-                    ? 'block overflow-x-auto pb-4 space-y-6'
-                    : 'fixed -left-[14000px] top-0 w-[1123px] pointer-events-none lg:static lg:w-auto lg:pointer-events-auto lg:overflow-x-auto lg:pb-4 space-y-6'
-                }
-              >
-                {/* WIDE LANDSCAPE PAGE 1 */}
-                <div
-                  ref={(el) => {
-                    pageRefs.current[0] = el;
-                  }}
-                  dir="rtl"
-                  className="ce-a4-page ce-a4-landscape mx-auto w-[1123px] min-w-[1123px] bg-white text-slate-900 rounded-2xl p-6 shadow-2xl border-2 border-red-600 flex flex-col justify-between space-y-4"
-                  style={{ minHeight: '780px', fontFamily: 'Cairo, sans-serif' }}
-                >
-                  {/* Wide Brochure Header */}
-                  <div className="flex items-center justify-between gap-4 border-b-2 border-red-600 pb-3">
-                    <div className="flex items-center gap-4">
-                      <div className="px-4 py-2 rounded-2xl bg-red-600 text-white font-black text-2xl tracking-wider shadow-xs shrink-0">
-                        Ha-Be
-                      </div>
-                      <div>
-                        <h2 className="text-xl font-black text-slate-950">
-                          منيو Ha-Be / Ba_He العريض الرسمي — قائمة الأسعار المعتمدة 2026
-                        </h2>
-                        <p className="text-xs font-bold text-red-700 mt-0.5">
-                          تشغيل وضيافة شركة BASIT | باسط · وجبات إفطار وغداء وسحر طازجة يومياً · فوتشر دعم الشركة بدون أسماء متاح
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3 shrink-0">
-                      <img
-                        src={canteenHotMealsImg}
-                        alt="وجبات Ha-Be الساخنة"
-                        className="w-24 h-16 rounded-xl object-cover border border-red-200"
-                      />
-                      <img
-                        src={alAinFeastImg}
-                        alt="ضيافة Ba_He"
-                        className="w-24 h-16 rounded-xl object-cover border border-red-200"
-                      />
-                      <RealQrCode
-                        value={vodafoneUssd}
-                        size={64}
-                        darkColor="#111827"
-                        lightColor="#ffffff"
-                      />
-                      <div className="text-[10px] font-mono text-left leading-tight">
-                        <div className="font-black text-red-700">VF CASH QR</div>
-                        <div className="font-bold text-slate-900">{HABE_CONTACTS.vodafoneCash}</div>
-                        <div className="text-slate-600">IP: {HABE_CONTACTS.instapay}</div>
-                        <div className="text-red-700 font-bold">{docNumber}</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Multi-Column Menu Grid Part 1 */}
-                  <div className="grid grid-cols-3 gap-3.5 items-start">
-                    {landscapeSections.slice(0, 3).map(({ cat, entries }) => (
-                      <div
-                        key={cat.key}
-                        className="rounded-2xl border border-slate-300 bg-white overflow-hidden"
-                      >
-                        <div className="px-3 py-2 bg-red-600 text-white flex items-center justify-between text-xs font-black">
-                          <span>{cat.ar}</span>
-                          <span className="text-[10px] bg-black/25 px-2 py-0.5 rounded">{entries.length} أصناف</span>
-                        </div>
-                        <div className="divide-y divide-slate-200">
-                          {entries.map((item) => (
-                            <div key={item.id} className="px-3 py-2 flex items-start justify-between gap-2 text-[11px]">
-                              <div className="min-w-0">
-                                <div className="font-black text-slate-900 leading-snug">
-                                  <span className="font-mono text-red-700 me-1">[{item.code}]</span>
-                                  {item.nameAr}
-                                </div>
-                                <div className="text-[10px] text-slate-600 leading-tight mt-0.5">
-                                  {item.descAr}
-                                </div>
-                              </div>
-                              <span className="font-mono font-black text-xs text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded-lg shrink-0 whitespace-nowrap">
-                                {item.priceEGP} ج.م
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3.5 items-start">
-                    {landscapeSections.slice(3, 5).map(({ cat, entries }) => (
-                      <div
-                        key={cat.key}
-                        className="rounded-2xl border border-slate-300 bg-white overflow-hidden"
-                      >
-                        <div className="px-3 py-2 bg-slate-900 text-white flex items-center justify-between text-xs font-black">
-                          <span>{cat.ar}</span>
-                          <span className="text-[10px] bg-red-600 px-2 py-0.5 rounded">{cat.en}</span>
-                        </div>
-                        <div className="grid grid-cols-2 divide-x divide-x-reverse divide-slate-200">
-                          {entries.map((item) => (
-                            <div key={item.id} className="px-2.5 py-1.5 border-b border-slate-100 flex items-center justify-between gap-1.5 text-[11px]">
-                              <div className="truncate font-bold text-slate-900">
-                                <span className="font-mono text-red-700 me-1">{item.code}</span>
-                                {item.nameAr}
-                              </div>
-                              <span className="font-mono font-black text-red-700 shrink-0 whitespace-nowrap">
-                                {item.priceEGP} ج.م
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Landscape Page 1 Footer */}
-                  <div className="pt-2 border-t border-slate-300 flex items-center justify-between text-[10px] font-bold text-slate-700">
-                    <span>{HABE_SUPPLY_TERMS.preOrderAr}</span>
-                    <span className="font-mono text-red-700">
-                      فودافون كاش: {HABE_CONTACTS.vodafoneCash} · إنستاباي: {HABE_CONTACTS.instapay} · الشكاوى: {HABE_CONTACTS.complaints} · صفحة 1 / 2
-                    </span>
-                  </div>
-                </div>
-
-                {/* WIDE LANDSCAPE PAGE 2 */}
-                <div
-                  ref={(el) => {
-                    pageRefs.current[1] = el;
-                  }}
-                  dir="rtl"
-                  className="ce-a4-page ce-a4-landscape mx-auto w-[1123px] min-w-[1123px] bg-white text-slate-900 rounded-2xl p-6 shadow-2xl border-2 border-red-600 flex flex-col justify-between space-y-4"
-                  style={{ minHeight: '780px', fontFamily: 'Cairo, sans-serif' }}
-                >
-                  <div className="flex items-center justify-between border-b-2 border-slate-900 pb-2.5">
-                    <div className="flex items-center gap-3">
-                      <span className="px-3 py-1 rounded-xl bg-red-600 text-white font-black text-base">Ha-Be</span>
-                      <h3 className="text-base font-black text-slate-950">
-                        تابع قائمة الأسعار العريضة — السندوتشات الفردية، المشروبات المنفصلة، الشيبسي والحلويات
-                      </h3>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <img
-                        src={sweetsPatisserieImg}
-                        alt="المخبوزات والحلويات"
-                        className="w-16 h-11 rounded-lg object-cover border border-slate-200"
-                      />
-                      <span className="text-[11px] font-mono font-bold text-slate-700">{docDate} · {docNumber}</span>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4 items-start">
-                    {landscapeSections.slice(5, 7).map(({ cat, entries }) => (
-                      <div
-                        key={cat.key}
-                        className="rounded-2xl border border-slate-300 bg-white overflow-hidden"
-                      >
-                        <div className="px-3 py-2 bg-red-600 text-white flex items-center justify-between text-xs font-black">
-                          <span>{cat.ar}</span>
-                          <span className="text-[10px] bg-black/25 px-2 py-0.5 rounded">{entries.length} صنف منفصل</span>
-                        </div>
-                        <div className="grid grid-cols-2 divide-x divide-x-reverse divide-slate-200">
-                          {entries.map((item) => (
-                            <div
-                              key={item.id}
-                              className="px-2.5 py-1.5 border-b border-slate-100 flex items-center justify-between gap-1 text-[10.5px]"
-                            >
-                              <span className="font-bold text-slate-900 truncate">
-                                <span className="font-mono text-red-700 me-1">{item.code}</span>
-                                {item.nameAr}
-                              </span>
-                              <span className="font-mono font-black text-red-700 shrink-0 whitespace-nowrap">
-                                {item.priceEGP} ج.م
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Scannable Payment & Live Portal Poster Strip at bottom of Page 2 */}
-                  <div className="p-3.5 rounded-2xl border-2 border-red-600 bg-red-50/40 grid grid-cols-3 gap-4 items-center">
-                    <div className="flex items-center gap-3">
-                      <RealQrCode value={vodafoneUssd} size={76} darkColor="#dc2626" lightColor="#ffffff" />
-                      <div className="text-xs space-y-0.5">
-                        <div className="font-black text-red-700">دفع فودافون كاش (QR مباشر)</div>
-                        <div className="font-mono font-black text-sm text-slate-950">{HABE_CONTACTS.vodafoneCash}</div>
-                        <div className="text-[10px] text-slate-600">امسح للطلب والسداد الفوري</div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                      <RealQrCode
-                        value={`https://ipn.eg/S/${HABE_CONTACTS.instapay}/instapay`}
-                        size={76}
-                        darkColor="#111827"
-                        lightColor="#ffffff"
-                      />
-                      <div className="text-xs space-y-0.5">
-                        <div className="font-black text-slate-950">تحويل إنستاباي (InstaPay)</div>
-                        <div className="font-mono font-black text-sm text-slate-950">{HABE_CONTACTS.instapay}</div>
-                        <div className="text-[10px] text-slate-600">والخصم الشهري عبر كود HR</div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                      <RealQrCode value={`${wideMenuUrl}&install=1`} size={76} darkColor="#111827" lightColor="#ffffff" />
-                      <div className="text-xs space-y-0.5">
-                        <div className="font-black text-slate-950">تطبيق Ha-Be / الشكاوى</div>
-                        <div className="font-mono font-black text-sm text-red-700">{HABE_CONTACTS.complaints}</div>
-                        <div className="text-[10px] text-slate-600">امسح لتثبيت تطبيق Ha-Be</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-2 border-t border-slate-300 flex items-center justify-between text-[10px] font-bold text-slate-700">
-                    <span>الشركة الوطنية اللوجستية — BASIT | باسط · قطاع تغذية الشركات والمصانع (Ha-Be)</span>
-                    <span className="font-mono text-red-700">صفحة 2 / 2 · {docNumber}</span>
-                  </div>
-                </div>
-              </div>
-            </>
-          ) : (
-            itemPages.map((pageRows, pageIndex) => {
+          {itemPages.map((pageRows, pageIndex) => {
             const isFirstPage = pageIndex === 0;
             const isLastPage = pageIndex === itemPages.length - 1;
             const rowOffset = pageIndex === 0 ? 1 : 8 + (pageIndex - 1) * 12;
@@ -1442,8 +967,7 @@ export const UniversalDocumentBuilderModal: React.FC<
               </div>
               </ResponsiveA4SheetScaler>
             );
-          })
-          )}
+          })}
         </div>
       </div>
 

@@ -437,7 +437,6 @@ export interface ExecutiveAccountSpec {
   canonicalRole: CanonicalRole;
   employeeCode?: string;
   tenantId: string;
-  canApproveHabe: boolean;
   envInitialPasswordKey: string;
 }
 
@@ -452,40 +451,7 @@ export const EXECUTIVE_ACCOUNTS: ExecutiveAccountSpec[] = [
     fullNameEn: 'Hamza Elhelaly',
     canonicalRole: 'super_admin',
     tenantId: '',
-    canApproveHabe: true,
     envInitialPasswordKey: 'ADMIN_HAMZA_INITIAL_PASSWORD',
   },
-  {
-    uid: 'exec_ahmed_adly',
-    username: 'ahmed.adly',
-    usernameAliases: ['@ahmed.adly', 'ahmed_adly', 'hb-024'],
-    email: 'ahmed.adly@basit-catering.local',
-    phone: '+201274799290',
-    fullNameAr: 'معتمد رواتب وإدارة H-A-B-E',
-    fullNameEn: 'H-A-B-E HR & Payroll Approver',
-    canonicalRole: 'client_owner',
-    employeeCode: 'HB-024',
-    tenantId: 'tenant_client_habe',
-    canApproveHabe: true,
-    envInitialPasswordKey: 'ADMIN_ADLY_INITIAL_PASSWORD',
-  },
-  {
-    uid: 'exec_ahmed_wahid',
-    username: 'ahmed.wahid',
-    usernameAliases: ['@ahmed.wahid', 'ahmed.wahed', '@ahmed.wahed', 'ahmed_wahid', 'hb-025'],
-    email: 'ahmed.wahid@basit-catering.local',
-    phone: '+201103611414',
-    fullNameAr: 'معتمد رواتب وإدارة H-A-B-E',
-    fullNameEn: 'H-A-B-E HR & Payroll Approver',
-    canonicalRole: 'client_owner',
-    employeeCode: 'HB-025',
-    tenantId: 'tenant_client_habe',
-    canApproveHabe: true,
-    envInitialPasswordKey: 'ADMIN_WAHID_INITIAL_PASSWORD',
-  },
 ];
-
-export const EXECUTIVE_HABE_APPROVER_EMAILS = EXECUTIVE_ACCOUNTS.filter((e) => e.canApproveHabe).map(
-  (e) => e.email.toLowerCase()
-);
 

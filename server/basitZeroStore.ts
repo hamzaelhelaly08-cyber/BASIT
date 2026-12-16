@@ -82,6 +82,16 @@ function genBzId(prefix: string): string {
   return `${prefix}_${Date.now().toString(36)}_${crypto.randomBytes(3).toString('hex')}`;
 }
 
+function sanitizeBzImageRef(raw: unknown): string {
+  const val = String(raw || '').trim();
+  if (!val) return '';
+  if (/^https?:\/\//i.test(val)) return val.slice(0, 800);
+  if (/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(val) && val.length <= 180_000) {
+    return val;
+  }
+  return '';
+}
+
 export class BasitZeroError extends Error {
   status: number;
   code: string;
@@ -320,7 +330,7 @@ export class BasitZeroEngine {
       addressAr: addressAr.slice(0, 240),
       hoursText: String(input.hoursText || '10:00 ص - 12:00 ص').trim().slice(0, 120),
       licenseRef: licenseRef.slice(0, 120),
-      coverImageUrl: String(input.coverImageUrl || '').trim().slice(0, 400),
+      coverImageUrl: sanitizeBzImageRef(input.coverImageUrl),
       verificationStatus: 'pending_review',
       reviewNote: 'تم استلام طلب الانضمام بنجاح وهو قيد المراجعة الإدارية قبل النشر للعملاء.',
       isAcceptingOrders: true,
@@ -396,7 +406,7 @@ export class BasitZeroEngine {
         categoryNameAr: String(p.categoryNameAr || 'أطباق رئيسية').trim().slice(0, 80),
         nameAr: String(p.nameAr).trim().slice(0, 140),
         descriptionAr: String(p.descriptionAr || '').trim().slice(0, 400),
-        imageUrl: String(p.imageUrl || '').trim().slice(0, 400),
+        imageUrl: sanitizeBzImageRef(p.imageUrl),
         priceEGP: Math.round(Number(p.priceEGP) * 100) / 100,
         stockQty: 100,
         isAvailable: true,
@@ -453,7 +463,7 @@ export class BasitZeroEngine {
     const updated: BzRestaurant = {
       ...this.state.restaurants[idx],
       verificationStatus: status,
-      reviewNote: reviewNote.trim().slice(0, 400) || this.state.restaurants[idx].reviewNote,
+      reviewNote: String(reviewNote || '').trim().slice(0, 400) || this.state.restaurants[idx].reviewNote,
       commissionRatePct: 0,
       updatedAt: nowIso,
     };
@@ -643,7 +653,7 @@ export class BasitZeroEngine {
             : this.state.products[idx].descriptionAr,
         imageUrl:
           input.imageUrl !== undefined
-            ? String(input.imageUrl).trim().slice(0, 400)
+            ? sanitizeBzImageRef(input.imageUrl)
             : this.state.products[idx].imageUrl,
         priceEGP: Math.max(1, Number(input.priceEGP || this.state.products[idx].priceEGP)),
         stockQty:
@@ -672,7 +682,7 @@ export class BasitZeroEngine {
       categoryNameAr: String(input.categoryNameAr || 'أطباق رئيسية').trim().slice(0, 80),
       nameAr: String(input.nameAr || '').trim().slice(0, 140),
       descriptionAr: String(input.descriptionAr || '').trim().slice(0, 400),
-      imageUrl: String(input.imageUrl || '').trim().slice(0, 400),
+      imageUrl: sanitizeBzImageRef(input.imageUrl),
       priceEGP: Math.max(1, Number(input.priceEGP || 0)),
       stockQty: Math.max(0, Number(input.stockQty ?? 100)),
       isAvailable: input.isAvailable !== false,

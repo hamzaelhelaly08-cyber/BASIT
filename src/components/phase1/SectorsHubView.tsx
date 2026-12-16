@@ -15,6 +15,7 @@ import {
   Info,
   Siren,
   Crown,
+  Sparkles,
 } from 'lucide-react';
 import {
   EGYPT_CATERING_SECTORS,
@@ -27,11 +28,11 @@ import type { ExtendedAppRoute } from './MobileHeader';
 import cateringVipImg from '../../assets/images/catering_vip_spread_1794513442775.jpg';
 import sevenStarBuffetImg from '../../assets/images/basit_catering_buffet_1795841338773.jpg';
 import chefToqueFactoryImg from '../../assets/images/chef_toque_factory_card_1797267472429.jpg';
-import healthyProgramImg from '../../assets/images/program_fit_life_1797153734494.jpg';
 import factorySystemImg from '../../assets/images/sector_factory_system_1795835811281.jpg';
 import businessSectorImg from '../../assets/images/sector_basit_business_1795835809972.jpg';
-import basitZeroGymIcon from '../../assets/images/basit_zero_gym_icon_1797267470844.jpg';
 
+const BASIT_HEALTHY_EMBLEM_IMG = '/assets/aistudio/basit_healthy_icon.png';
+const BASIT_ZERO_EMBLEM_IMG = '/assets/aistudio/basit_zero_icon.png';
 const GNH_OFFICIAL_BANNER_IMG = '/assets/aistudio/Gemini_Generated_Image_nqu3ubnqu3ubnqu3_49b644c0.jpeg';
 
 interface SectorsHubViewProps {
@@ -113,11 +114,11 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
     {
       id: 'healthy',
       route: 'healthy',
-      titleAr: 'البرامج الغذائية',
-      titleEn: 'Healthy Programs',
-      subAr: 'تغذية لياقة وصحية',
-      subEn: 'Macro Nutrition',
-      image: healthyProgramImg,
+      titleAr: 'باسط هيلثي',
+      titleEn: 'BASIT Healthy',
+      subAr: 'برامج تغذية ووجبات صحية',
+      subEn: 'Balanced Meal Plans',
+      image: BASIT_HEALTHY_EMBLEM_IMG,
     },
     {
       id: 'factory',
@@ -140,10 +141,10 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
     {
       id: 'gnh_export',
       route: 'gnh_export',
-      titleAr: 'حصاد النيل الأخضر',
-      titleEn: 'Green Nile Harvest',
-      subAr: 'تصدير زراعي دولي',
-      subEn: 'Global Export Hub',
+      titleAr: '🌍 حصاد النيل الأخضر',
+      titleEn: '🌍 Green Nile Harvest',
+      subAr: 'عينك وفريقك داخل مصر',
+      subEn: 'Your Eyes & Team in Egypt',
       image: GNH_OFFICIAL_BANNER_IMG,
     },
     {
@@ -151,9 +152,9 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
       route: 'basit_zero',
       titleAr: 'باسط زيرو',
       titleEn: 'BASIT ZERO',
-      subAr: '0% عمولة للمطاعم',
-      subEn: '0% Commission',
-      image: basitZeroGymIcon,
+      subAr: 'نمو المطاعم الناشئة · 0% عمولة',
+      subEn: 'Startup Growth · 0% Commission',
+      image: BASIT_ZERO_EMBLEM_IMG,
     },
   ];
 
@@ -179,34 +180,51 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          {coreServices.map((svc) => (
-            <button
-              key={svc.id}
-              type="button"
-              onClick={() => onNavigate(svc.route)}
-              data-no-islamic
-              className="relative h-[114px] rounded-[18px] overflow-hidden border border-[#F5B335]/50 hover:border-[#FFD966] bg-[#350930] text-start cursor-pointer group active:scale-[0.98] transition-all shadow-[0_10px_24px_-8px_rgba(0,0,0,0.65)]"
-            >
-              <img
-                src={svc.image}
-                alt={isRtl ? svc.titleAr : svc.titleEn}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[linear-gradient(180deg,transparent_15%,rgba(22,2,19,0.94)_100%)]"
-              />
-              <div className="absolute inset-x-3 bottom-2.5 space-y-0.5">
-                <h3 className="text-xs font-black text-white truncate drop-shadow-sm">
-                  {isRtl ? svc.titleAr : svc.titleEn}
-                </h3>
-                <p className="text-[10px] font-semibold text-[#FFD966]/90 truncate">
-                  {isRtl ? svc.subAr : svc.subEn}
-                </p>
-              </div>
-            </button>
-          ))}
+          {coreServices.map((svc) => {
+            const isGnh = svc.id === 'gnh_export';
+            return (
+              <button
+                key={svc.id}
+                type="button"
+                onClick={() => onNavigate(svc.route)}
+                data-no-islamic
+                className={`relative h-[114px] rounded-[18px] overflow-hidden border ${
+                  isGnh
+                    ? 'border-[#D4AF37]/80 hover:border-[#F5D061] bg-[#042112]'
+                    : 'border-[#F5B335]/50 hover:border-[#FFD966] bg-[#350930]'
+                } text-start cursor-pointer group active:scale-[0.98] transition-all shadow-[0_10px_24px_-8px_rgba(0,0,0,0.65)]`}
+              >
+                <img
+                  src={svc.image}
+                  alt={isRtl ? svc.titleAr : svc.titleEn}
+                  referrerPolicy="no-referrer"
+                  className={`w-full h-full object-cover ${
+                    svc.id === 'healthy'
+                      ? 'object-[center_26%] scale-[1.05]'
+                      : svc.id === 'basit_zero'
+                        ? 'object-[center_42%] scale-[1.05]'
+                        : 'object-center'
+                  } group-hover:scale-105 transition-transform duration-500`}
+                />
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-0 ${
+                    isGnh
+                      ? 'bg-[linear-gradient(180deg,transparent_15%,rgba(3,26,15,0.94)_100%)]'
+                      : 'bg-[linear-gradient(180deg,transparent_15%,rgba(22,2,19,0.94)_100%)]'
+                  }`}
+                />
+                <div className="absolute inset-x-3 bottom-2.5 space-y-0.5">
+                  <h3 className="text-xs font-black text-white leading-snug drop-shadow-sm">
+                    {isRtl ? svc.titleAr : svc.titleEn}
+                  </h3>
+                  <p className={`text-[10px] font-semibold leading-snug ${isGnh ? 'text-[#86EFAC]' : 'text-[#FFD966]/90'}`}>
+                    {isRtl ? svc.subAr : svc.subEn}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -257,6 +275,22 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
         <div className="grid grid-cols-1 gap-2">
           <button
             type="button"
+            onClick={() => onNavigate('ai_studio')}
+            className="rounded-2xl bg-[linear-gradient(135deg,#4A004F,#38003C)] border border-[#FFD966]/70 min-h-[52px] px-3.5 py-2 text-start flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] shadow-sm"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-[linear-gradient(135deg,#FFD966,#F5B335)] text-[#260422] flex items-center justify-center shrink-0">
+                <Sparkles className="w-4.5 h-4.5" />
+              </div>
+              <span className="text-xs font-black text-[#FFD966] leading-snug">
+                {isRtl ? 'استوديو باسط الذكي والـ 3D' : 'BASIT Smart AI & 3D Studio'}
+              </span>
+            </div>
+            <NavArrow className="w-4 h-4 text-[#FFD966] shrink-0" />
+          </button>
+
+          <button
+            type="button"
             onClick={() => onNavigate('card')}
             className="rounded-2xl bg-[#38003C] border border-[#F5B335]/50 min-h-[52px] px-3.5 py-2 text-start flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99]"
           >
@@ -264,7 +298,7 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
               <div className="w-9 h-9 rounded-xl bg-[#250027] border border-[#F5B335]/65 text-[#FFD966] flex items-center justify-center shrink-0">
                 <Crown className="w-4.5 h-4.5" />
               </div>
-              <span className="text-xs font-black text-white truncate">
+              <span className="text-xs font-black text-white leading-snug">
                 {isRtl ? 'كارت باسط والمزايا' : 'BASIT Card & Benefits'}
               </span>
             </div>
@@ -274,17 +308,17 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
           <button
             type="button"
             onClick={onOpenPaymentMethods}
-            className="w-full min-h-[52px] px-3.5 py-2 rounded-2xl bg-[linear-gradient(135deg,#65C41C,#52B714)] border border-[#FFD966]/65 text-white text-start flex items-center justify-between gap-3 shadow-sm cursor-pointer active:scale-[0.99]"
+            className="w-full min-h-[52px] px-3.5 py-2 rounded-2xl basit-glass-btn-primary border border-[#FFD966]/70 text-white text-start flex items-center justify-between gap-3 shadow-sm cursor-pointer active:scale-[0.99]"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-white/20 text-white flex items-center justify-center shrink-0">
-                <CreditCard className="w-4.5 h-4.5 text-white" />
+              <div className="w-9 h-9 rounded-xl bg-[#38003C]/65 border border-[#FFD966]/55 text-[#FFD966] flex items-center justify-center shrink-0">
+                <CreditCard className="w-4.5 h-4.5 text-[#FFD966]" />
               </div>
-              <span className="text-xs font-black text-white truncate">
+              <span className="text-xs font-black text-white leading-snug">
                 {isRtl ? 'طرق الدفع المعتمدة' : 'Payment Methods'}
               </span>
             </div>
-            <NavArrow className="w-4 h-4 text-white shrink-0" />
+            <NavArrow className="w-4 h-4 text-[#FFD966] shrink-0" />
           </button>
 
           <button
@@ -296,7 +330,7 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
               <div className="w-9 h-9 rounded-xl bg-[#250027] border border-[#F5B335]/65 text-[#FFD966] flex items-center justify-center shrink-0">
                 <UtensilsCrossed className="w-4.5 h-4.5" />
               </div>
-              <span className="text-xs font-black text-white truncate">
+              <span className="text-xs font-black text-white leading-snug">
                 {isRtl ? 'عالم الزوار ومطاعم العين' : 'Al Ain Visitor World'}
               </span>
             </div>
@@ -312,7 +346,7 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
               <div className="w-9 h-9 rounded-xl bg-[#250027] border border-[#F5B335]/65 text-[#FFD966] flex items-center justify-center shrink-0">
                 <Info className="w-4.5 h-4.5" />
               </div>
-              <span className="text-xs font-black text-white truncate">
+              <span className="text-xs font-black text-white leading-snug">
                 {isRtl ? 'عن مجموعة باسط' : 'About BASIT Group'}
               </span>
             </div>
@@ -328,7 +362,7 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
               <div className="w-9 h-9 rounded-xl bg-[#250027] border border-[#F5B335]/65 text-[#FFD966] flex items-center justify-center shrink-0">
                 <Landmark className="w-4.5 h-4.5" />
               </div>
-              <span className="text-xs font-black text-white truncate">
+              <span className="text-xs font-black text-white leading-snug">
                 {isRtl ? 'بوابة المالك والتحكم' : 'Owner Control Portal'}
               </span>
             </div>

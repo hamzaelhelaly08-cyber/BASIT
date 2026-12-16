@@ -391,7 +391,7 @@ async function signInWithOAuthProvider(provider: AuthProvider, providerLabel: st
           code || (isInIframe ? 'POPUP_BLOCKED_IFRAME' : msg || `${providerLabel.toLowerCase()}_signin_failed`);
       }
 
-      console.warn(`BASIT ${providerLabel} Sign-in handled gracefully:`, error);
+      console.warn(`BASIT ${providerLabel} Sign-in network/popup error handled gracefully:`, error);
       if (auth.currentUser) return auth.currentUser;
       return null;
     } finally {

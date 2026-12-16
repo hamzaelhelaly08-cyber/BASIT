@@ -857,7 +857,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                           <div data-no-islamic className="w-8 h-5 shrink-0 bg-white rounded p-0.5 flex items-center justify-center">
                             <b.Logo />
                           </div>
-                          <span className="text-xs truncate">{b.name}</span>
+                          <span className="text-xs leading-snug text-start">{b.name}</span>
                         </button>
                       ))}
                     </div>

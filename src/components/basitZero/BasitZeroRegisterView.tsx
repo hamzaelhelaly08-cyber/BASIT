@@ -91,19 +91,19 @@ function buildInitialDraft(defaultOwnerName: string, defaultEmail: string): Regi
     ownerName: defaultOwnerName,
     email: defaultEmail,
     contactPhone: '',
-    city: 'القاهرة',
+    city: '',
     addressAr: '',
-    cuisineCategory: 'مشويات ووجبات مصرية',
+    cuisineCategory: '',
     licenseRef: '',
-    branchNameAr: 'الفرع الرئيسي',
-    branchCity: 'القاهرة',
+    branchNameAr: '',
+    branchCity: '',
     branchAddress: '',
     branchPhone: '',
     coverImageUrl: '',
-    hoursText: '11:00 ص - 01:00 ص',
-    zones: [{ zoneNameAr: 'مدينة نصر', feeEGP: 25, minOrderEGP: 120, etaMinutes: 35 }],
+    hoursText: '',
+    zones: [{ zoneNameAr: '', feeEGP: 25, minOrderEGP: 100, etaMinutes: 35 }],
     menuDrafts: [
-      { categoryNameAr: 'وجبات رئيسية', nameAr: '', descriptionAr: '', imageUrl: '', priceEGP: 150 },
+      { categoryNameAr: 'أطباق رئيسية', nameAr: '', descriptionAr: '', imageUrl: '', priceEGP: 120 },
     ],
   };
   try {
@@ -220,10 +220,24 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
         if (draft.branchNameAr.trim().length < 2) return 'يرجى إدخال اسم الفرع.';
         return null;
       case 8:
+        if (draft.hoursText.trim().length < 2) {
+          return 'يرجى تحديد ساعات العمل اليومية للمطعم.';
+        }
         if (draft.zones.every((z) => z.zoneNameAr.trim().length === 0)) {
           return 'يرجى إضافة منطقة توصيل واحدة على الأقل.';
         }
         return null;
+      case 9: {
+        const invalidDish = draft.menuDrafts.find(
+          (m) =>
+            m.nameAr.trim().length > 0 &&
+            (m.nameAr.trim().length < 2 || !Number.isFinite(m.priceEGP) || m.priceEGP < 1)
+        );
+        if (invalidDish) {
+          return 'يرجى إدخال اسم صحيح وسعر لا يقل عن 1 ج.م لكل صنف مضاف في المنيو.';
+        }
+        return null;
+      }
       default:
         return null;
     }
@@ -247,7 +261,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
       onRequireAuth();
       return;
     }
-    for (let s = 1; s <= 8; s++) {
+    for (let s = 1; s <= 9; s++) {
       const err = validateCurrentStep(s);
       if (err) {
         updateDraft('step', s);
@@ -354,7 +368,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
           </div>
 
           {myRestaurants.map((rest) => {
-            const st = VERIFICATION_LABELS[rest.verificationStatus];
+            const st = VERIFICATION_LABELS[rest.verificationStatus] || VERIFICATION_LABELS.pending_review;
             const isSuspended = rest.verificationStatus === 'suspended';
             return (
               <div key={rest.restaurantId} className="basit-royale-card rounded-2xl p-3.5 space-y-2.5">
@@ -441,7 +455,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
               <Store className="w-4 h-4 shrink-0" />
               <span>تسجيل مطعم جديد في BASIT ZERO</span>
             </div>
-            <span className="text-[11px] font-black text-[#7CE83A] tabular-nums">
+            <span className="text-[11px] font-black text-[#FFD966] tabular-nums">
               الخطوة {draft.step} / 10
             </span>
           </div>
@@ -458,7 +472,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
               <span>{draft.step}. {STEP_TITLES[draft.step - 1]}</span>
               <span className="text-[#FFD966] tabular-nums">{progressPct}%</span>
             </div>
-            <div className="grid grid-cols-10 gap-1">
+            <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
               {STEP_TITLES.map((title, i) => {
                 const n = i + 1;
                 const active = n === draft.step;
@@ -469,11 +483,11 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                     type="button"
                     title={title}
                     onClick={() => goStep(n)}
-                    className={`h-6 rounded-lg text-[10px] font-black cursor-pointer transition-colors ${
+                    className={`h-9 sm:h-7 rounded-lg text-[11px] sm:text-[10px] font-black cursor-pointer transition-colors ${
                       active
                         ? 'basit-glass-btn-primary text-white border border-[#FFD966]'
                         : completed
-                          ? 'bg-[#52B714] text-white'
+                          ? 'bg-[#D000A8] text-white border border-[#FFD966]/70'
                           : 'bg-[#38003C] text-white/75 border border-[#F5B335]/45'
                     }`}
                   >
@@ -681,6 +695,62 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                 placeholder="https://... (اختياري)"
                 className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
               />
+              <div className="flex items-center gap-2">
+                <label className="flex-1 min-h-[42px] px-3 rounded-xl bg-[#38003C] border border-dashed border-[#FFD966]/70 text-[#FFD966] text-xs font-black flex items-center justify-center gap-2 cursor-pointer hover:bg-[#4A004F] transition-colors">
+                  <ImageIcon className="w-4 h-4" />
+                  <span>رفع صورة من الجهاز (يتم ضغطها تلقائياً)</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="sr-only"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      e.target.value = '';
+                      if (!file) return;
+                      if (!file.type.startsWith('image/')) {
+                        onToast('يرجى اختيار ملف صورة صالح.');
+                        return;
+                      }
+                      const reader = new FileReader();
+                      reader.onload = () => {
+                        const img = new Image();
+                        img.onload = () => {
+                          const maxDim = 640;
+                          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+                          const canvas = document.createElement('canvas');
+                          canvas.width = Math.max(1, Math.round(img.width * scale));
+                          canvas.height = Math.max(1, Math.round(img.height * scale));
+                          const ctx = canvas.getContext('2d');
+                          if (!ctx) {
+                            onToast('تعذر معالجة الصورة.');
+                            return;
+                          }
+                          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                          const compressed = canvas.toDataURL('image/jpeg', 0.72);
+                          if (compressed.length > 175_000) {
+                            onToast('حجم الصورة كبير جداً بعد الضغط، اختر صورة أصغر.');
+                            return;
+                          }
+                          updateDraft('coverImageUrl', compressed);
+                          onToast('تم رفع وضغط صورة المطعم بنجاح.');
+                        };
+                        img.onerror = () => onToast('تعذر قراءة ملف الصورة.');
+                        img.src = String(reader.result || '');
+                      };
+                      reader.readAsDataURL(file);
+                    }}
+                  />
+                </label>
+                {draft.coverImageUrl && (
+                  <button
+                    type="button"
+                    onClick={() => updateDraft('coverImageUrl', '')}
+                    className="min-h-[42px] px-3 rounded-xl bg-rose-950/70 border border-rose-400/50 text-rose-200 text-xs font-black cursor-pointer"
+                  >
+                    حذف
+                  </button>
+                )}
+              </div>
               {draft.coverImageUrl && (
                 <img
                   src={draft.coverImageUrl}
@@ -837,31 +907,53 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                     />
                     <button
                       type="button"
-                      onClick={() =>
+                      onClick={() => {
+                        if (draft.menuDrafts.length <= 1) {
+                          updateDraft('menuDrafts', [
+                            { categoryNameAr: 'أطباق رئيسية', nameAr: '', descriptionAr: '', imageUrl: '', priceEGP: 120 },
+                          ]);
+                          return;
+                        }
                         updateDraft(
                           'menuDrafts',
                           draft.menuDrafts.filter((_, i) => i !== idx)
-                        )
-                      }
+                        );
+                      }}
                       className="h-9 rounded-xl bg-rose-950/70 border border-rose-400/50 text-rose-300 flex items-center justify-center cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                  <input
-                    type="text"
-                    value={m.descriptionAr}
-                    onChange={(e) =>
-                      updateDraft(
-                        'menuDrafts',
-                        draft.menuDrafts.map((row, i) =>
-                          i === idx ? { ...row, descriptionAr: e.target.value } : row
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    <input
+                      type="text"
+                      value={m.categoryNameAr}
+                      onChange={(e) =>
+                        updateDraft(
+                          'menuDrafts',
+                          draft.menuDrafts.map((row, i) =>
+                            i === idx ? { ...row, categoryNameAr: e.target.value } : row
+                          )
                         )
-                      )
-                    }
-                    placeholder="وصف مختصر للصنف (اختياري)"
-                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#250027] border border-[#F5B335]/55 text-white placeholder:text-white/55 text-[11px] focus:outline-none focus:border-[#FFD966]"
-                  />
+                      }
+                      placeholder="القسم (مثال: مشويات، مقبلات، حلويات)"
+                      className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#250027] border border-[#F5B335]/55 text-white placeholder:text-white/55 text-[11px] font-bold focus:outline-none focus:border-[#FFD966]"
+                    />
+                    <input
+                      type="text"
+                      value={m.descriptionAr}
+                      onChange={(e) =>
+                        updateDraft(
+                          'menuDrafts',
+                          draft.menuDrafts.map((row, i) =>
+                            i === idx ? { ...row, descriptionAr: e.target.value } : row
+                          )
+                        )
+                      }
+                      placeholder="وصف مختصر للصنف (اختياري)"
+                      className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#250027] border border-[#F5B335]/55 text-white placeholder:text-white/55 text-[11px] focus:outline-none focus:border-[#FFD966]"
+                    />
+                  </div>
                 </div>
               ))}
             </div>
@@ -889,7 +981,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-white/75">المناطق / الأصناف</span>
-                <span className="font-black text-[#7CE83A]">
+                <span className="font-black text-[#FFD966]">
                   {draft.zones.filter((z) => z.zoneNameAr.trim()).length} مناطق ·{' '}
                   {draft.menuDrafts.filter((m) => m.nameAr.trim()).length} أصناف
                 </span>

@@ -15,7 +15,6 @@ import {
   Sparkles,
   Activity,
   BarChart3,
-  Thermometer,
   Clock,
   TrendingUp,
 } from 'lucide-react';
@@ -142,7 +141,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
       id: `B2B-${Date.now().toString().slice(-6)}`,
       companyName: companyName.trim(),
       contactName: contactName.trim() || (isRtl ? 'مسؤول التعاقد' : 'Contract Lead'),
-      phone: phone.trim() || '01010430347',
+      phone: phone.trim(),
       address: address.trim(),
       mapPinLabel: isRtl ? selectedPin.labelAr : selectedPin.labelEn,
       floor: floor.trim() || (isRtl ? 'الأرضي' : 'Ground'),
@@ -408,22 +407,42 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
 
           {/* Summary Card */}
           <aside className="rounded-[24px] bg-white dark:bg-[#1D0518] border border-[#D41872]/15 dark:border-[#E5B869]/20 p-4 shadow-xs space-y-3">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-black text-[#4F0C36] dark:text-white">
-                {isRtl ? 'ملخص أمر التوريد' : 'Order Summary'}
-              </h2>
+            <div className="flex items-center justify-between gap-2">
+              <div className="space-y-0.5">
+                <h2 className="text-sm font-black text-[#4F0C36] dark:text-white">
+                  {isRtl ? 'ملخص أمر التوريد' : 'Order Summary'}
+                </h2>
+                {cartItems.length > 0 && (
+                  <p className="text-[11px] font-bold text-[#74365C] dark:text-[#F3D29B] tabular-nums">
+                    {isRtl
+                      ? `${cartItems.length} أصناف · ${cartItems.reduce((s, i) => s + i.quantity, 0)} وجبة`
+                      : `${cartItems.length} items · ${cartItems.reduce((s, i) => s + i.quantity, 0)} meals`}
+                  </p>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={onBrowseFreshWorld}
                 className="text-xs font-black text-[#D41872] dark:text-[#F3D29B] cursor-pointer hover:underline"
               >
-                {isRtl ? '+ إضافة منتجات' : '+ Add Items'}
+                {isRtl ? '+ إضافة وجبات' : '+ Add Items'}
               </button>
             </div>
 
             {cartItems.length === 0 ? (
-              <div className="p-3.5 rounded-2xl bg-[#FAF8F5] dark:bg-[#1D0518] text-xs font-bold text-[#74365C] dark:text-[#F3D29B] text-center">
-                <p>{isRtl ? 'قائمة التوريد فارغة — يمكنك استكمال التعاقد أو إضافة وجبات من المطابخ المركزية.' : 'Supply list is empty — add meals from Central Kitchens or submit a facility contract.'}</p>
+              <div className="p-4 rounded-2xl bg-[#FAF8F5] dark:bg-[#1D0518] border border-[#D41872]/15 text-xs font-bold text-[#74365C] dark:text-[#F3D29B] text-center space-y-3">
+                <p>
+                  {isRtl
+                    ? 'قائمة التوريد فارغة — أضف وجبات من المنيوهات أو استكمل نموذج التعاقد المباشر للمنشأة.'
+                    : 'Supply list is empty — add meals from menus or submit a facility contract.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={onBrowseFreshWorld}
+                  className="min-h-[42px] px-4 rounded-xl bg-[#8F0E54] hover:bg-[#4F0C36] text-white text-xs font-black inline-flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                >
+                  <span>{isRtl ? 'استعراض المنيوهات وإضافة وجبات' : 'Browse Menus & Add Meals'}</span>
+                </button>
               </div>
             ) : (
               <div className="space-y-2 max-h-56 overflow-y-auto">
@@ -433,7 +452,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                     className="p-2.5 rounded-xl bg-[#FAF8F5] dark:bg-[#1D0518] border border-[#D41872]/10 flex items-center justify-between gap-2 text-xs"
                   >
                     <div className="min-w-0">
-                      <div className="font-black text-[#4F0C36] dark:text-white truncate">
+                      <div className="font-black text-[#4F0C36] dark:text-white leading-snug">
                         {isRtl ? item.nameAr : item.nameEn}
                       </div>
                       <div className="text-[11px] font-bold text-[#74365C] dark:text-[#F3D29B]">
@@ -665,38 +684,61 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                       })}
                     </div>
 
-                    {/* Real-Time Telemetry Cards Grid */}
+                    {/* Order-Derived Operational Summary Grid */}
                     <div className="grid grid-cols-2 gap-2.5">
                       <div className="p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#1D0518] border border-[#D41872]/15 space-y-1">
                         <div className="flex items-center gap-1.5 text-[#D41872] text-[11px] font-bold">
-                          <Thermometer className="w-3.5 h-3.5" />
-                          <span>{isRtl ? 'حرارة سلسلة التبريد' : 'Cold-Chain Temp'}</span>
+                          <Truck className="w-3.5 h-3.5" />
+                          <span>{isRtl ? 'المرحلة الحالية' : 'Current Stage'}</span>
                         </div>
-                        <div className="text-sm font-black text-[#4F0C36] dark:text-white" dir="ltr">4.2°C (Optimal)</div>
+                        <div className="text-xs sm:text-sm font-black text-[#4F0C36] dark:text-white leading-snug">
+                          {isRtl
+                            ? TRACKING_STAGES[activeOrder.stageIndex]?.labelAr
+                            : TRACKING_STAGES[activeOrder.stageIndex]?.labelEn}
+                        </div>
                       </div>
 
                       <div className="p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#1D0518] border border-[#D41872]/15 space-y-1">
                         <div className="flex items-center gap-1.5 text-[#D41872] text-[11px] font-bold">
-                          <Clock className="w-3.5 h-3.5" />
-                          <span>{isRtl ? 'الوقت المقدر للوصول' : 'Estimated ETA'}</span>
+                          <MapPin className="w-3.5 h-3.5" />
+                          <span>{isRtl ? 'نوع الموقع والمنطقة' : 'Facility & Zone'}</span>
                         </div>
-                        <div className="text-sm font-black text-[#4F0C36] dark:text-white">15 {isRtl ? 'دقيقة' : 'mins'}</div>
+                        <div className="text-xs font-black text-[#4F0C36] dark:text-white leading-snug">
+                          {(() => {
+                            const lt = B2B_LOCATION_TYPES.find(
+                              (t) => t.id === activeOrder.locationType
+                            );
+                            const locLabel = lt ? (isRtl ? lt.labelAr : lt.labelEn) : activeOrder.locationType;
+                            return `${locLabel} · ${activeOrder.mapPinLabel}`;
+                          })()}
+                        </div>
                       </div>
 
                       <div className="p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#1D0518] border border-[#D41872]/15 space-y-1">
                         <div className="flex items-center gap-1.5 text-[#D41872] text-[11px] font-bold">
                           <TrendingUp className="w-3.5 h-3.5" />
-                          <span>{isRtl ? 'كفاءة التسليم' : 'On-Time Index'}</span>
+                          <span>{isRtl ? 'كمية الوجبات والأصناف' : 'Meals & Line Items'}</span>
                         </div>
-                        <div className="text-sm font-black text-[#4F0C36] dark:text-white" dir="ltr">99.4%</div>
+                        <div className="text-sm font-black text-[#4F0C36] dark:text-white tabular-nums">
+                          {isRtl
+                            ? `${activeOrder.items.reduce((s, i) => s + i.qty, 0)} وجبة (${activeOrder.items.length} أصناف)`
+                            : `${activeOrder.items.reduce((s, i) => s + i.qty, 0)} meals (${activeOrder.items.length} items)`}
+                        </div>
                       </div>
 
                       <div className="p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#1D0518] border border-[#D41872]/15 space-y-1">
                         <div className="flex items-center gap-1.5 text-[#D41872] text-[11px] font-bold">
-                          <Activity className="w-3.5 h-3.5" />
-                          <span>{isRtl ? 'سرعة الأسطول المبرد' : 'Fleet Speed'}</span>
+                          <Clock className="w-3.5 h-3.5" />
+                          <span>{isRtl ? 'قيمة الأمر وتوقيت التسجيل' : 'Order Value & Time'}</span>
                         </div>
-                        <div className="text-sm font-black text-[#4F0C36] dark:text-white" dir="ltr">48 km/h GPS</div>
+                        <div className="text-xs font-black text-[#4F0C36] dark:text-white tabular-nums leading-snug">
+                          {activeOrder.totalEgp > 0
+                            ? `${activeOrder.totalEgp.toLocaleString()} ${currencyLabel}`
+                            : isRtl
+                              ? 'تعاقد قيد التسعير'
+                              : 'Contract Quote'}{' '}
+                          · {activeOrder.createdAt}
+                        </div>
                       </div>
                     </div>
                   </div>

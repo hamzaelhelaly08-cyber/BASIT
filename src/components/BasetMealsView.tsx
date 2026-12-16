@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   HeartHandshake,
   ShieldAlert,
@@ -9,8 +9,11 @@ import {
   PackageCheck,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
+import { collection, onSnapshot, query, where } from 'firebase/firestore';
 import { VODAFONE_CASH_NUMBER, type LanguageCode } from '../data/phase1Data';
 import { CHARITY_CARAVAN_CARTONS_IMG } from '../data/visitorWorldData';
+import { db } from '../lib/firebase';
+import type { CharityContributionDoc, CharityInitiativeDoc } from '../types/faydEcosystem';
 import { CharityGoodDeedsView } from './CharityGoodDeedsView';
 
 type BasetMealCategory = 'charity' | 'relief' | 'emergency';
@@ -36,6 +39,41 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
 }) => {
   const isRtl = lang === 'ar';
   const [activeCategory, setActiveCategory] = useState<BasetMealCategory>('charity');
+  const [initiatives, setInitiatives] = useState<CharityInitiativeDoc[]>([]);
+  const [myContributions, setMyContributions] = useState<CharityContributionDoc[]>([]);
+
+  useEffect(() => {
+    const qInit = query(
+      collection(db, 'charity_initiatives'),
+      where('isApproved', '==', true),
+      where('isActive', '==', true)
+    );
+    const unsubInit = onSnapshot(
+      qInit,
+      (snap) => setInitiatives(snap.docs.map((d) => d.data() as CharityInitiativeDoc)),
+      () => setInitiatives([])
+    );
+
+    let unsubContrib: (() => void) | null = null;
+    if (user?.uid) {
+      const qContrib = query(
+        collection(db, 'charity_contributions'),
+        where('contributorUid', '==', user.uid)
+      );
+      unsubContrib = onSnapshot(
+        qContrib,
+        (snap) => setMyContributions(snap.docs.map((d) => d.data() as CharityContributionDoc)),
+        () => setMyContributions([])
+      );
+    } else {
+      setMyContributions([]);
+    }
+
+    return () => {
+      unsubInit();
+      if (unsubContrib) unsubContrib();
+    };
+  }, [user?.uid]);
 
   const categories: {
     id: BasetMealCategory;
@@ -64,7 +102,7 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
   ];
 
   return (
-    <div className="space-y-4 pb-3">
+    <div dir={isRtl ? 'rtl' : 'ltr'} className="space-y-4 pb-3">
       {/* Strictly 3 Categories Switcher */}
       <div
         role="tablist"
@@ -105,8 +143,8 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
         <CharityGoodDeedsView
           lang={lang}
           user={user}
-          initiatives={[]}
-          myContributions={[]}
+          initiatives={initiatives}
+          myContributions={myContributions}
           onRequireSignIn={onRequireSignIn}
           onBackHome={onBackHome}
           onToast={onToast}
@@ -126,7 +164,7 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
           <div className="p-3.5 space-y-3">
             <div className="grid grid-cols-2 gap-2 text-[11px] font-black text-white">
               <div className="p-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/45 flex items-center gap-2">
-                <PackageCheck className="w-4 h-4 text-[#74D824] shrink-0" />
+                <PackageCheck className="w-4 h-4 text-[#FFD966] shrink-0" />
                 <span>{isRtl ? 'عبوات إغاثة معقمة' : 'Sealed Packs'}</span>
               </div>
               <div className="p-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/45 flex items-center gap-2">
@@ -135,7 +173,7 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
               </div>
               <div className="p-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/45 flex items-center gap-2">
                 <Building2 className="w-4 h-4 text-[#FFD966] shrink-0" />
-                <span className="truncate tabular-nums">ADIB: 200000584581</span>
+                <span className="tabular-nums">ADIB: 200000584581</span>
               </div>
               <div className="p-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/45 flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#FFD966] shrink-0" />
@@ -164,7 +202,7 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
               <span>{isRtl ? 'استجابة 24/7' : '24/7 Dispatch'}</span>
             </div>
             <div className="p-2.5 rounded-2xl bg-[#38003C] border border-[#F5B335]/45 flex flex-col items-center gap-1.5">
-              <PackageCheck className="w-5 h-5 text-[#74D824]" />
+              <PackageCheck className="w-5 h-5 text-[#FFD966]" />
               <span>{isRtl ? '50–5,000+ وجبة' : '50–5,000+ Meals'}</span>
             </div>
             <div className="p-2.5 rounded-2xl bg-[#38003C] border border-[#F5B335]/45 flex flex-col items-center gap-1.5">

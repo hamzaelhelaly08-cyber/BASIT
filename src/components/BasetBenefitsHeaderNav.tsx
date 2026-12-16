@@ -135,7 +135,7 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
               }`}
             >
               <Icon className="w-4 h-4 shrink-0 text-[#FFD966]" />
-              <span className="leading-tight truncate max-w-full">{isRtl ? tab.labelAr : tab.labelEn}</span>
+              <span className="leading-tight max-w-full">{isRtl ? tab.labelAr : tab.labelEn}</span>
             </button>
           );
         })}
@@ -147,7 +147,7 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
             className="min-h-[46px] px-1 py-1.5 rounded-xl text-[10.5px] font-black flex flex-col items-center justify-center gap-1 cursor-pointer transition-all min-w-0 leading-tight text-center text-[#FFD966] hover:bg-[#38003C]/80"
           >
             <UserRound className="w-4 h-4 shrink-0 text-[#FFD966]" />
-            <span className="leading-tight truncate max-w-full">{isRtl ? 'حسابي' : 'Account'}</span>
+            <span className="leading-tight max-w-full">{isRtl ? 'حسابي' : 'Account'}</span>
           </button>
         )}
       </div>

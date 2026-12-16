@@ -421,12 +421,12 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
 
               <div className="absolute bottom-2.5 inset-x-3 flex items-end justify-between gap-2 text-white">
                 <div className="min-w-0">
-                  <h3 className="text-base font-black text-white leading-snug truncate">
+                  <h3 className="text-base font-black text-white leading-snug">
                     {isRtl ? kitchen.nameAr : kitchen.nameEn}
                   </h3>
                   <div className="flex items-center gap-1 text-[11px] font-bold text-[#FFD966]">
                     <MapPin className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
-                    <span className="truncate">{isRtl ? kitchen.locationAr : kitchen.locationEn}</span>
+                    <span className="leading-snug">{isRtl ? kitchen.locationAr : kitchen.locationEn}</span>
                   </div>
                 </div>
               </div>

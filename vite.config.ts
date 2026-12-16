@@ -121,10 +121,8 @@ export default defineConfig(() => {
           maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
           globPatterns: [
             'index.html',
-            'habe.html',
-            'manifest-habe.webmanifest',
+            'manifest.webmanifest',
             'assets/main-*.js',
-            'assets/habe-*.js',
             'assets/vendor-react-*.js',
             'assets/rolldown-runtime-*.js',
             'assets/*.css',
@@ -150,7 +148,7 @@ export default defineConfig(() => {
             '**/vendor-firebase*',
             '**/vendor-qr*',
           ],
-          navigateFallbackDenylist: [/^\/habe/, /^\/api\//, /^\/__\//],
+          navigateFallbackDenylist: [/^\/api\//, /^\/__\//],
           runtimeCaching: [
             {
               urlPattern: /\/assets\/.*\.js$/i,
@@ -241,7 +239,6 @@ export default defineConfig(() => {
         },
         input: {
           main: path.resolve(import.meta.dirname, 'index.html'),
-          habe: path.resolve(import.meta.dirname, 'habe.html'),
         },
         output: {
           manualChunks(id) {

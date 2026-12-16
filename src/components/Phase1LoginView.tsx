@@ -50,7 +50,6 @@ export interface OtpCustomerSession {
   uid?: string;
   username?: string;
   employeeCode?: string;
-  canApproveHabe?: boolean;
   fullName: string;
   verifiedAt: string;
   role?: 'customer' | 'basit_admin' | 'finance_admin' | 'owner';
@@ -71,9 +70,9 @@ interface Phase1LoginViewProps {
   isGoogleAuthenticated: boolean;
   googleDisplayName?: string;
   googleEmail?: string;
+  googlePhotoUrl?: string;
   isOwnerAdmin?: boolean;
   canManageBasitOps?: boolean;
-  canApproveHabePurchases?: boolean;
   otpSession: OtpCustomerSession | null;
   isAuthGateMode?: boolean;
   initialViewMode?: 'profile' | 'login';
@@ -117,7 +116,6 @@ function buildSessionFromServerUser(
     uid: user.uid ? String(user.uid) : undefined,
     username: user.username ? String(user.username) : undefined,
     employeeCode: user.employeeCode ? String(user.employeeCode) : undefined,
-    canApproveHabe: Boolean(user.canApproveHabe),
     fullName: String(user.fullName || 'عضو باسط'),
     verifiedAt: String(
       user.verifiedAt || new Date().toLocaleTimeString(isRtl ? 'ar-EG' : 'en-US')
@@ -184,6 +182,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
   isGoogleAuthenticated,
   googleDisplayName,
   googleEmail,
+  googlePhotoUrl,
   isOwnerAdmin = false,
   otpSession,
   initialViewMode = 'login',
@@ -216,6 +215,11 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
   );
   const [mode, setMode] = useState<AuthScreenMode>('signin');
   const [activeSheet, setActiveSheet] = useState<AccountSheetType>(null);
+  const [avatarImgError, setAvatarImgError] = useState(false);
+
+  useEffect(() => {
+    setAvatarImgError(false);
+  }, [googlePhotoUrl]);
 
   // Saved addresses persisted locally
   const [addresses, setAddresses] = useState<string[]>(() => {
@@ -228,7 +232,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
     } catch {
       // ignore
     }
-    return ['مدينة بدر — المنطقة الصناعية، بجوار مول العين', 'العاشر من رمضان — المنطقة الثالثة'];
+    return [];
   });
   const [newAddressInput, setNewAddressInput] = useState('');
 
@@ -276,9 +280,10 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
     otpSession?.fullName ||
     googleDisplayName ||
     cardRecord?.holderName ||
-    (isRtl ? 'أحمد محمد' : 'BASIT Member');
+    (isRtl ? 'عضو باسط' : 'BASIT Member');
   const activeEmail = otpSession?.email || googleEmail || '';
-  const loyaltyPoints = 750 + redemptionsCount * 50 + rfqCount * 25;
+  const loyaltyPoints =
+    (cardRecord?.status === 'active' ? 100 : 0) + redemptionsCount * 50 + rfqCount * 25;
 
   useEffect(() => {
     const pendingErr = getLastSocialAuthErrorMessage(lang);
@@ -655,12 +660,22 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
           </button>
         </header>
 
-        <div className="px-6 -mt-5 space-y-4">
+        <div className="px-6 -mt-4 space-y-4">
           {/* Avatar + Welcome Name */}
           <div className="flex flex-col items-center text-center space-y-1.5">
-            <div className="w-22 h-22 rounded-full bg-[linear-gradient(145deg,#FFD966,#F5B335)] border-4 border-[#38003C] shadow-[0_12px_26px_-6px_rgba(255,59,207,0.45)] flex items-center justify-center">
-              <div className="w-16 h-16 rounded-full bg-[linear-gradient(145deg,#FF3BCF,#D000A8,#4A004F)] flex items-center justify-center text-white shadow-inner">
-                <UserRound className="w-9 h-9 text-white" strokeWidth={2.2} />
+            <div className="w-20 h-20 rounded-full bg-[linear-gradient(145deg,#FFD966,#F5B335)] border-4 border-[#38003C] shadow-[0_12px_26px_-6px_rgba(255,59,207,0.45)] flex items-center justify-center">
+              <div className="w-16 h-16 rounded-full overflow-hidden bg-[linear-gradient(145deg,#FF3BCF,#D000A8,#4A004F)] flex items-center justify-center text-white shadow-inner">
+                {googlePhotoUrl && !avatarImgError ? (
+                  <img
+                    src={googlePhotoUrl}
+                    alt={activeDisplayName}
+                    referrerPolicy="no-referrer"
+                    onError={() => setAvatarImgError(true)}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <UserRound className="w-8 h-8 text-white" strokeWidth={2.2} />
+                )}
               </div>
             </div>
             <div className="text-xs font-bold text-[#FFD966]">
@@ -676,7 +691,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
             )}
           </div>
 
-          {/* PHONE 4 POINTS BANNER: "رصيد نقاط المزايا — 750 نقطة" */}
+          {/* Dynamic Loyalty Points Banner */}
           <button
             type="button"
             onClick={() => (onOpenCardView ? onOpenCardView() : onBackHome())}
@@ -716,7 +731,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                     <span className="w-9 h-9 rounded-xl bg-[#38003C] border border-[#F5B335]/55 flex items-center justify-center shrink-0">
                       <Icon className="w-4.5 h-4.5 text-[#FFD966]" />
                     </span>
-                    <span className="text-sm font-black text-white truncate">
+                    <span className="text-sm font-black text-white leading-snug">
                       {isRtl ? row.labelAr : row.labelEn}
                     </span>
                   </div>
@@ -730,7 +745,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
             <button
               type="button"
               onClick={onOpenAdminHub}
-              className="w-full min-h-[46px] rounded-full bg-[linear-gradient(135deg,#65C41C,#2E9E44)] border border-[#FFD966]/70 text-white text-xs font-black flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+              className="w-full min-h-[46px] rounded-full basit-glass-btn-primary border border-[#FFD966]/70 text-white text-xs font-black flex items-center justify-center gap-2 shadow-sm cursor-pointer"
             >
               <ShieldCheck className="w-4 h-4" />
               <span>{isRtl ? 'الدخول إلى لوحة تحكم المالك' : 'Owner Control Portal'}</span>
@@ -766,14 +781,14 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
         {/* Interactive Account Drawers for the 6 Rows + Settings */}
         {activeSheet && (
           <div
-            className="fixed inset-0 z-50 bg-[#250027]/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3"
+            className="fixed inset-0 z-[130] bg-[#250027]/85 backdrop-blur-md flex items-center justify-center p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))]"
             onClick={() => setActiveSheet(null)}
           >
             <div
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-[400px] max-h-[82dvh] overflow-y-auto rounded-[26px] basit-royale-card border border-[#F5B335] p-4 space-y-3.5 text-white shadow-2xl"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#F5B335]/30">
                 <h3 className="text-sm font-black text-[#FFD966]">
                   {activeSheet === 'profile' && (isRtl ? 'بياناتي الشخصية' : 'Personal Details')}
                   {activeSheet === 'orders' && (isRtl ? 'طلباتي السابقة والاستفادة' : 'Past Orders & Benefits')}
@@ -785,7 +800,8 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveSheet(null)}
-                  className="w-8 h-8 rounded-full bg-[#38003C] border border-[#F5B335]/60 text-[#FFD966] flex items-center justify-center cursor-pointer"
+                  aria-label={isRtl ? 'إغلاق' : 'Close'}
+                  className="w-9 h-9 rounded-full bg-[#38003C] border border-[#F5B335]/60 text-[#FFD966] flex items-center justify-center cursor-pointer shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -855,7 +871,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                             {r.partnerName} · {r.redemptionId}
                           </div>
                         </div>
-                        <span className="px-2 py-0.5 rounded-full bg-[#2E9E44] text-white text-[10px] font-black">
+                        <span className="px-2 py-0.5 rounded-full bg-[#D000A8] border border-[#FFD966]/70 text-white text-[10px] font-black">
                           -{r.discountAppliedPct}%
                         </span>
                       </div>
@@ -990,7 +1006,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
 
   return (
     <div
-      dir="ltr"
+      dir={isRtl ? 'rtl' : 'ltr'}
       className="min-h-dvh w-full basit-app-islamic-canvas flex flex-col justify-center px-6 pt-6 pb-[calc(64px+24px+env(safe-area-inset-bottom,0px))]"
     >
       <div className="w-full max-w-[374px] mx-auto basit-royale-card basit-signature-gold-edge rounded-[26px] p-5 sm:p-6 space-y-5">
@@ -1008,14 +1024,40 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
           </div>
 
           <div className="space-y-1">
-            <h1 className="text-[26px] leading-tight font-extrabold text-white tracking-tight">
+            <h1 className="text-[24px] leading-tight font-extrabold text-white tracking-tight">
               {mode === 'signup' ? (
-                <>
-                  Join <span className="text-[#FFD966]">BASIT</span>
-                </>
+                isRtl ? (
+                  <>
+                    انضم إلى <span className="text-[#FFD966]">باسط · BASIT</span>
+                  </>
+                ) : (
+                  <>
+                    Join <span className="text-[#FFD966]">BASIT</span>
+                  </>
+                )
               ) : mode === 'forgot' ? (
+                isRtl ? (
+                  <>
+                    استعادة <span className="text-[#FFD966]">كلمة المرور</span>
+                  </>
+                ) : (
+                  <>
+                    Reset <span className="text-[#FFD966]">Password</span>
+                  </>
+                )
+              ) : mode === 'code' ? (
+                isRtl ? (
+                  <>
+                    تفعيل <span className="text-[#FFD966]">كارت باسط</span>
+                  </>
+                ) : (
+                  <>
+                    Activate <span className="text-[#FFD966]">BASIT Card</span>
+                  </>
+                )
+              ) : isRtl ? (
                 <>
-                  Reset <span className="text-[#FFD966]">Password</span>
+                  مرحباً في <span className="text-[#FFD966]">باسط · BASIT</span>
                 </>
               ) : (
                 <>
@@ -1023,8 +1065,10 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 </>
               )}
             </h1>
-            <p className="text-[12.5px] font-medium text-[#FFD966]">
-              National Logistics for Agricultural Crops Export
+            <p className="text-[12px] font-medium text-[#FFD966]">
+              {isRtl
+                ? 'منظومة التموين المؤسسي وبرامج الغذاء والتصدير الزراعي'
+                : 'Institutional Catering, Food Programs & Agricultural Export'}
             </p>
           </div>
         </div>
@@ -1042,7 +1086,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
         {successMessage && (
           <div
             dir={isRtl ? 'rtl' : 'ltr'}
-            className="px-3.5 py-2.5 rounded-xl bg-emerald-950/75 border border-emerald-400/60 text-emerald-200 text-xs font-semibold text-center leading-relaxed"
+            className="px-3.5 py-2.5 rounded-xl bg-[#4A004F]/90 border border-[#FFD966]/75 text-[#FFD966] text-xs font-semibold text-center leading-relaxed"
           >
             {successMessage}
           </div>
@@ -1055,11 +1099,12 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
               <div>
                 <input
                   type="text"
+                  dir="ltr"
                   autoComplete="email"
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
-                  placeholder="Email"
-                  aria-label="Email"
+                  placeholder={isRtl ? 'البريد الإلكتروني' : 'Email'}
+                  aria-label={isRtl ? 'البريد الإلكتروني' : 'Email'}
                   className="w-full h-12 px-4 rounded-xl bg-[#38003C] border border-[#F5B335]/55 focus:border-[#FFD966] focus:bg-[#250027] text-sm font-medium text-white placeholder:text-white/55 focus:outline-none transition-colors"
                 />
               </div>
@@ -1067,18 +1112,27 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
+                  dir="ltr"
                   autoComplete="current-password"
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
-                  placeholder="Password"
-                  aria-label="Password"
-                  className="w-full h-12 pl-4 pr-11 rounded-xl bg-[#38003C] border border-[#F5B335]/55 focus:border-[#FFD966] focus:bg-[#250027] text-sm font-medium text-white placeholder:text-white/55 focus:outline-none transition-colors"
+                  placeholder={isRtl ? 'كلمة المرور' : 'Password'}
+                  aria-label={isRtl ? 'كلمة المرور' : 'Password'}
+                  className="w-full h-12 ps-4 pe-11 rounded-xl bg-[#38003C] border border-[#F5B335]/55 focus:border-[#FFD966] focus:bg-[#250027] text-sm font-medium text-white placeholder:text-white/55 focus:outline-none transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg flex items-center justify-center text-[#FFD966] hover:text-white cursor-pointer"
+                  aria-label={
+                    showPassword
+                      ? isRtl
+                        ? 'إخفاء كلمة المرور'
+                        : 'Hide password'
+                      : isRtl
+                        ? 'إظهار كلمة المرور'
+                        : 'Show password'
+                  }
+                  className="absolute end-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg flex items-center justify-center text-[#FFD966] hover:text-white cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -1090,7 +1144,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                   onClick={() => switchMode('forgot')}
                   className="text-xs font-semibold text-[#FFD966] hover:text-white cursor-pointer"
                 >
-                  Forgot Your Password?
+                  {isRtl ? 'نسيت كلمة المرور؟' : 'Forgot Your Password?'}
                 </button>
               </div>
 
@@ -1099,7 +1153,13 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 disabled={busy}
                 className="w-full h-12 rounded-xl basit-glass-btn-primary text-white text-sm font-bold shadow-[0_10px_22px_-8px_rgba(255,59,207,0.55)] cursor-pointer active:scale-[0.99] transition-all disabled:opacity-60"
               >
-                {busy ? 'Signing in...' : 'Sign In'}
+                {busy
+                  ? isRtl
+                    ? 'جاري تسجيل الدخول...'
+                    : 'Signing in...'
+                  : isRtl
+                    ? 'تسجيل الدخول'
+                    : 'Sign In'}
               </button>
             </form>
 
@@ -1107,7 +1167,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
             <div className="relative flex items-center justify-center py-1">
               <div className="h-px w-full bg-[#F5B335]/35" />
               <span className="px-3 rounded-full bg-[#4A004F] text-xs font-medium text-[#FFD966] whitespace-nowrap">
-                Or login with
+                {isRtl ? 'أو سجّل الدخول عبر' : 'Or login with'}
               </span>
               <div className="h-px w-full bg-[#F5B335]/35" />
             </div>
@@ -1121,7 +1181,13 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 className="w-full h-12 px-4 rounded-xl bg-[#38003C] border border-[#F5B335]/55 hover:bg-[#750068] text-white text-sm font-semibold flex items-center justify-center gap-3 cursor-pointer active:scale-[0.99] transition-all disabled:opacity-60"
               >
                 <GoogleIcon />
-                <span>{socialBusy === 'google' ? 'Connecting...' : 'Google'}</span>
+                <span>
+                  {socialBusy === 'google'
+                    ? isRtl
+                      ? 'جاري الاتصال...'
+                      : 'Connecting...'
+                    : 'Google'}
+                </span>
               </button>
 
               <button
@@ -1131,7 +1197,13 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 className="w-full h-12 px-4 rounded-xl bg-[#38003C] border border-[#F5B335]/55 hover:bg-[#750068] text-white text-sm font-semibold flex items-center justify-center gap-3 cursor-pointer active:scale-[0.99] transition-all disabled:opacity-60"
               >
                 <FacebookIcon />
-                <span>{socialBusy === 'facebook' ? 'Connecting...' : 'Facebook'}</span>
+                <span>
+                  {socialBusy === 'facebook'
+                    ? isRtl
+                      ? 'جاري الاتصال...'
+                      : 'Connecting...'
+                    : 'Facebook'}
+                </span>
               </button>
 
               <button
@@ -1141,19 +1213,25 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 className="w-full h-12 px-4 rounded-xl bg-[#38003C] border border-[#F5B335]/55 hover:bg-[#750068] text-white text-sm font-semibold flex items-center justify-center gap-3 cursor-pointer active:scale-[0.99] transition-all disabled:opacity-60"
               >
                 <AppleIcon />
-                <span>{socialBusy === 'apple' ? 'Connecting...' : 'Apple'}</span>
+                <span>
+                  {socialBusy === 'apple'
+                    ? isRtl
+                      ? 'جاري الاتصال...'
+                      : 'Connecting...'
+                    : 'Apple'}
+                </span>
               </button>
             </div>
 
             {/* Bottom Sign Up Prompt */}
             <div className="pt-2 text-center text-xs font-medium text-white/80">
-              Don&apos;t have an account?{' '}
+              {isRtl ? 'ليس لديك حساب؟ ' : "Don't have an account? "}
               <button
                 type="button"
                 onClick={() => switchMode('signup')}
                 className="font-bold text-[#FFD966] hover:underline cursor-pointer"
               >
-                Sign Up
+                {isRtl ? 'إنشاء حساب' : 'Sign Up'}
               </button>
             </div>
 
@@ -1195,34 +1273,44 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 autoComplete="name"
                 value={regName}
                 onChange={(e) => setRegName(e.target.value)}
-                placeholder="Full Name"
-                aria-label="Full Name"
+                placeholder={isRtl ? 'الاسم الكامل' : 'Full Name'}
+                aria-label={isRtl ? 'الاسم الكامل' : 'Full Name'}
                 className="w-full h-12 px-4 rounded-xl bg-[#38003C] border border-[#F5B335]/55 focus:border-[#FFD966] focus:bg-[#250027] text-sm font-medium text-white placeholder:text-white/55 focus:outline-none"
               />
               <input
                 type="email"
+                dir="ltr"
                 autoComplete="email"
                 value={regEmail}
                 onChange={(e) => setRegEmail(e.target.value)}
-                placeholder="Email"
-                aria-label="Email"
+                placeholder={isRtl ? 'البريد الإلكتروني' : 'Email'}
+                aria-label={isRtl ? 'البريد الإلكتروني' : 'Email'}
                 className="w-full h-12 px-4 rounded-xl bg-[#38003C] border border-[#F5B335]/55 focus:border-[#FFD966] focus:bg-[#250027] text-sm font-medium text-white placeholder:text-white/55 focus:outline-none"
               />
               <div className="relative">
                 <input
                   type={showRegPassword ? 'text' : 'password'}
+                  dir="ltr"
                   autoComplete="new-password"
                   value={regPassword}
                   onChange={(e) => setRegPassword(e.target.value)}
-                  placeholder="Password (6+ characters)"
-                  aria-label="Password"
-                  className="w-full h-12 pl-4 pr-11 rounded-xl bg-[#38003C] border border-[#F5B335]/55 focus:border-[#FFD966] focus:bg-[#250027] text-sm font-medium text-white placeholder:text-white/55 focus:outline-none"
+                  placeholder={isRtl ? 'كلمة المرور (6 أحرف فأكثر)' : 'Password (6+ characters)'}
+                  aria-label={isRtl ? 'كلمة المرور' : 'Password'}
+                  className="w-full h-12 ps-4 pe-11 rounded-xl bg-[#38003C] border border-[#F5B335]/55 focus:border-[#FFD966] focus:bg-[#250027] text-sm font-medium text-white placeholder:text-white/55 focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowRegPassword((prev) => !prev)}
-                  aria-label={showRegPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg flex items-center justify-center text-[#FFD966] hover:text-white cursor-pointer"
+                  aria-label={
+                    showRegPassword
+                      ? isRtl
+                        ? 'إخفاء كلمة المرور'
+                        : 'Hide password'
+                      : isRtl
+                        ? 'إظهار كلمة المرور'
+                        : 'Show password'
+                  }
+                  className="absolute end-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg flex items-center justify-center text-[#FFD966] hover:text-white cursor-pointer"
                 >
                   {showRegPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -1231,20 +1319,26 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full h-12 rounded-xl bg-[linear-gradient(135deg,#65C41C,#2E9E44)] border border-[#FFD966]/70 hover:brightness-105 text-white text-sm font-bold shadow-[0_10px_22px_-8px_rgba(46,158,68,0.45)] cursor-pointer active:scale-[0.99] transition-all disabled:opacity-60"
+                className="w-full h-12 rounded-xl basit-glass-btn-primary border border-[#FFD966]/70 hover:brightness-105 text-white text-sm font-bold shadow-[0_10px_22px_-8px_rgba(255,59,207,0.5)] cursor-pointer active:scale-[0.99] transition-all disabled:opacity-60"
               >
-                {busy ? 'Creating Account...' : 'Sign Up'}
+                {busy
+                  ? isRtl
+                    ? 'جاري إنشاء الحساب...'
+                    : 'Creating Account...'
+                  : isRtl
+                    ? 'إنشاء حساب'
+                    : 'Sign Up'}
               </button>
             </form>
 
             <div className="text-center text-xs font-medium text-white/80">
-              Already have an account?{' '}
+              {isRtl ? 'لديك حساب بالفعل؟ ' : 'Already have an account? '}
               <button
                 type="button"
                 onClick={() => switchMode('signin')}
                 className="font-bold text-[#FFD966] hover:underline cursor-pointer"
               >
-                Sign In
+                {isRtl ? 'تسجيل الدخول' : 'Sign In'}
               </button>
             </div>
           </div>
@@ -1256,11 +1350,12 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
             <form onSubmit={handleForgotSubmit} className="space-y-3">
               <input
                 type="email"
+                dir="ltr"
                 autoComplete="email"
                 value={resetEmail}
                 onChange={(e) => setResetEmail(e.target.value)}
-                placeholder="Registered Email"
-                aria-label="Registered Email"
+                placeholder={isRtl ? 'البريد الإلكتروني المسجل' : 'Registered Email'}
+                aria-label={isRtl ? 'البريد الإلكتروني المسجل' : 'Registered Email'}
                 className="w-full h-12 px-4 rounded-xl bg-[#38003C] border border-[#F5B335]/55 focus:border-[#FFD966] focus:bg-[#250027] text-sm font-medium text-white placeholder:text-white/55 focus:outline-none"
               />
               <button
@@ -1268,7 +1363,13 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 disabled={busy}
                 className="w-full h-12 rounded-xl basit-glass-btn-primary text-white text-sm font-bold shadow-md cursor-pointer disabled:opacity-60"
               >
-                {busy ? 'Sending...' : 'Send Reset Link'}
+                {busy
+                  ? isRtl
+                    ? 'جاري الإرسال...'
+                    : 'Sending...'
+                  : isRtl
+                    ? 'إرسال رابط الاستعادة'
+                    : 'Send Reset Link'}
               </button>
             </form>
 
@@ -1278,7 +1379,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 onClick={() => switchMode('signin')}
                 className="text-xs font-bold text-[#FFD966] hover:underline cursor-pointer"
               >
-                Back to Sign In
+                {isRtl ? 'العودة لتسجيل الدخول' : 'Back to Sign In'}
               </button>
             </div>
           </div>
@@ -1297,36 +1398,44 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
             </div>
             <form onSubmit={handleActivationCodeSubmit} className="space-y-3">
               <div className="relative">
-                <Ticket className="w-4 h-4 text-[#FFD966] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Ticket className="w-4 h-4 text-[#FFD966] absolute start-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
+                  dir="ltr"
                   value={activationCode}
                   onChange={(e) => setActivationCode(e.target.value.toUpperCase())}
                   placeholder="BST-XXXX-XXXX"
-                  aria-label="Activation Code"
-                  className="w-full h-12 pl-10 pr-4 rounded-xl bg-[#38003C] border border-[#F5B335]/55 focus:border-[#FFD966] focus:bg-[#250027] text-sm font-mono font-bold tracking-wider text-white placeholder:font-sans placeholder:tracking-normal placeholder:font-medium placeholder:text-white/55 focus:outline-none"
+                  aria-label={isRtl ? 'رمز التفعيل' : 'Activation Code'}
+                  className="w-full h-12 ps-10 pe-4 rounded-xl bg-[#38003C] border border-[#F5B335]/55 focus:border-[#FFD966] focus:bg-[#250027] text-sm font-mono font-bold tracking-wider text-white placeholder:font-sans placeholder:tracking-normal placeholder:font-medium placeholder:text-white/55 focus:outline-none"
                 />
               </div>
               <input
                 type="text"
                 value={activationName}
                 onChange={(e) => setActivationName(e.target.value)}
-                placeholder="Full Name (optional)"
+                placeholder={isRtl ? 'الاسم الكامل (اختياري)' : 'Full Name (optional)'}
                 className="w-full h-12 px-4 rounded-xl bg-[#38003C] border border-[#F5B335]/55 focus:border-[#FFD966] focus:bg-[#250027] text-sm font-medium text-white placeholder:text-white/55 focus:outline-none"
               />
               <input
                 type="tel"
+                dir="ltr"
                 value={activationPhone}
                 onChange={(e) => setActivationPhone(e.target.value)}
-                placeholder="Phone Number (optional)"
+                placeholder={isRtl ? 'رقم الهاتف (اختياري)' : 'Phone Number (optional)'}
                 className="w-full h-12 px-4 rounded-xl bg-[#38003C] border border-[#F5B335]/55 focus:border-[#FFD966] focus:bg-[#250027] text-sm font-medium text-white placeholder:text-white/55 focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full h-12 rounded-xl bg-[linear-gradient(135deg,#65C41C,#2E9E44)] border border-[#FFD966]/70 text-white text-sm font-bold shadow-md cursor-pointer disabled:opacity-60"
+                className="w-full h-12 rounded-xl basit-glass-btn-primary border border-[#FFD966]/70 text-white text-sm font-bold shadow-md cursor-pointer disabled:opacity-60"
               >
-                {busy ? 'Activating...' : 'Activate Code'}
+                {busy
+                  ? isRtl
+                    ? 'جاري التفعيل...'
+                    : 'Activating...'
+                  : isRtl
+                    ? 'تفعيل الرمز'
+                    : 'Activate Code'}
               </button>
             </form>
 
@@ -1336,7 +1445,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 onClick={() => switchMode('signin')}
                 className="text-xs font-bold text-[#FFD966] hover:underline cursor-pointer"
               >
-                Back to Sign In
+                {isRtl ? 'العودة لتسجيل الدخول' : 'Back to Sign In'}
               </button>
             </div>
           </div>

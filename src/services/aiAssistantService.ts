@@ -60,7 +60,7 @@ export async function runGeminiVoiceAssistant(payload: {
 
   if (!res.ok || !data.ok) {
     throw new Error(
-      data.messageAr || data.messageEn || data.error || 'تعذر الاتصال بمساعد Gemini الذكي.'
+      data.messageAr || data.messageEn || data.error || 'تعذر الاتصال بمساعد باسط الذكي.'
     );
   }
 

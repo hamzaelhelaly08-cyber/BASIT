@@ -6,36 +6,86 @@
     <title>BASIT | باسط — الشركة الوطنية اللوجستية</title>
     <meta
       name="description"
-      content="منصة BASIT | باسط التابعة للشركة الوطنية اللوجستية — تجربة موبايل متكاملة للتجارة والأعمال والبطاقة والوجبات الصحية وأنظمة المصانع والإدارة المالية."
+      content="منصة BASIT | باسط التابعة للشركة الوطنية اللوجستية — منظومة الإعاشة المركزية، تعاقدات المصانع والشركات، المطابخ المركزية، المنيوهات، وكارت باسط للمزايا."
     />
     <meta property="og:title" content="BASIT | باسط — الشركة الوطنية اللوجستية" />
     <meta
       property="og:description"
-      content="منصة BASIT | باسط التابعة للشركة الوطنية اللوجستية — منظومة الأعمال والوجبات وبطاقة باسط وبوابة Ha-Be الألمانية."
+      content="منصة BASIT | باسط — تعاقدات الإعاشة، المطابخ المركزية، وجبات المصانع، كارت باسط للمزايا، وحصاد النيل الأخضر للتصدير الزراعي."
     />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" id="app-theme-color" content="#FF4D8D" />
+    <meta name="theme-color" id="app-theme-color" content="#8F0E54" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="BASIT | باسط" />
+
+    <!-- ربط ملف الـ Manifest الأساسي للتطبيق -->
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" href="/pwa-192x192.png" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <script type="module" crossorigin src="/assets/main-DyVUVshM.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png?v=4" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/pwa-512x512.png?v=4" />
+    <link rel="shortcut icon" href="/favicon.ico?v=4" />
+    <script>
+      window.__basitDeferredInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__basitDeferredInstallPrompt = e;
+        window.__basitPromptBootPath = window.location.search;
+        window.dispatchEvent(new CustomEvent('basit:install-ready'));
+      });
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          var removed = false;
+          var tasks = regs.map(function (reg) {
+            var url = (reg.active && reg.active.scriptURL) || (reg.waiting && reg.waiting.scriptURL) || (reg.installing && reg.installing.scriptURL) || '';
+            if (url.indexOf('dev-sw') !== -1 || url.indexOf('dev-dist') !== -1) {
+              return reg.unregister().then(function (ok) {
+                if (ok) removed = true;
+              });
+            }
+            return Promise.resolve();
+          });
+          Promise.all(tasks).then(function () {
+            if (removed && 'caches' in window) {
+              caches.keys().then(function (keys) {
+                return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+              }).finally(function () {
+                try {
+                  if (window.sessionStorage.getItem('basit_dev_sw_cleaned_v2') !== '1') {
+                    window.sessionStorage.setItem('basit_dev_sw_cleaned_v2', '1');
+                    window.location.reload();
+                  }
+                } catch (_) {}
+              });
+            }
+          });
+        }).catch(function () {});
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/main-CDKsaGYc.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-XKyaHtl9.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-charts-C1e0K1Yi.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-react-BXS2HfIm.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-canvas-DajsmMYH.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-pdf-DdHbJQfQ.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-mjNw7iar.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-ui-DiatXFMm.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-BIuw6VVY.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-canvas-D5_yi2DU.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-pdf-DYZwDEvq.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-BtCL4J7Z.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-ui-C-c15BHv.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-qr-J7lMOXco.js">
-    <link rel="modulepreload" crossorigin href="/assets/src-DJoIyJdH.js">
-    <link rel="stylesheet" crossorigin href="/assets/src-CESM9_7_.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-z6DEtBuR.css">
   <link rel="manifest" href="/manifest.webmanifest"></head>
-  <body class="bg-[#FFFFFF] dark:bg-[#1F1F24] text-[#1F1F24] dark:text-[#F9F9FB] antialiased selection:bg-[#FF4D8D] selection:text-white">
-    <div id="root"></div>
-  </body>
-</html>
+  <body class="bg-[#2D0720] dark:bg-[#1D0518] text-[#2D0720] dark:text-[#FDF6F8] antialiased selection:bg-[#D41872] selection:text-white">
+    <div id="root">
+      <div style="min-height:100dvh;width:100%;display:flex;justify-content:center;background:#2D0720;">
+        <div style="position:relative;width:100%;max-width:430px;height:100dvh;overflow:hidden;background:#2D0720;">
+          <img src="/assets/aistudio/basit_welcome_splash.png" alt="باسط BASIT — بطاقة المزايا وشريكك في التميز" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
+        </div>
+      </div>
+    </div>
+  </body></html>

@@ -1291,7 +1291,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
               type="button"
               onClick={handleDownloadPdf}
               disabled={isExportingPdf}
-              className="px-3.5 py-1.5 rounded-xl basit-green-pill disabled:opacity-60 text-white font-black text-[11px] flex items-center gap-1.5 shadow-md cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl basit-glass-btn-yellow disabled:opacity-60 font-black text-[11px] flex items-center gap-1.5 shadow-md cursor-pointer"
             >
               {isExportingPdf ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
               <span>{isExportingPdf ? 'جاري التجهيز...' : 'PDF'}</span>
@@ -1330,13 +1330,13 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
           <div
             className={`px-4 py-2 text-xs font-bold flex items-center justify-between gap-3 border-b print:hidden ${
               pdfFeedback.type === 'success'
-                ? 'bg-emerald-950/85 text-emerald-200 border-[#52B714]'
+                ? 'bg-[#4A004F] text-[#FFD966] border-[#FFD966]/70'
                 : 'bg-rose-950/85 text-rose-200 border-rose-500'
             }`}
           >
             <div className="flex items-center gap-2">
               {pdfFeedback.type === 'success' ? (
-                <CheckCircle2 className="w-4 h-4 text-[#65C41C] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#FFD966] shrink-0" />
               ) : (
                 <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
               )}
@@ -1388,7 +1388,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                   <button
                     type="button"
                     onClick={handleRecalculateAll}
-                    className="min-h-[38px] px-3 py-1.5 rounded-xl basit-green-pill text-white text-xs font-black flex items-center gap-1.5 cursor-pointer"
+                    className="min-h-[38px] px-3 py-1.5 rounded-xl basit-glass-btn-yellow text-xs font-black flex items-center gap-1.5 cursor-pointer"
                   >
                     <Calculator className="w-3.5 h-3.5" />
                     <span>احتساب الإجمالي</span>
@@ -1780,7 +1780,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                   <button
                     type="button"
                     onClick={handleAddNote}
-                    className="px-2 py-1 rounded-lg bg-emerald-950/75 border border-[#52B714] text-emerald-200 font-bold flex items-center gap-1 cursor-pointer"
+                    className="px-2 py-1 rounded-lg bg-[#4A004F] border border-[#FFD966]/70 text-[#FFD966] font-bold flex items-center gap-1 cursor-pointer"
                   >
                     <Plus className="w-3 h-3" />
                     <span>إضافة</span>

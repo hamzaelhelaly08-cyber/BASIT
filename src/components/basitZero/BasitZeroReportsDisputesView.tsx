@@ -183,7 +183,7 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="basit-royale-card rounded-2xl p-3">
                   <div className="text-[10.5px] font-bold text-white/80">مبيعات المسلمة فقط (100% للمطعم)</div>
-                  <div className="text-lg font-black text-[#7CE83A] tabular-nums">
+                  <div className="text-lg font-black text-[#FFD966] tabular-nums">
                     {portal.dailyReport.deliveredSalesEGP} ج.م
                   </div>
                   <div className="text-[10px] text-white/75">
@@ -249,7 +249,7 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
                       onToast(err instanceof Error ? err.message : 'تعذر التحديث.');
                     }
                   }}
-                  className="min-h-[42px] px-4 rounded-xl bg-[#52B714] text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[42px] px-4 rounded-xl basit-glass-btn-primary text-white border border-[#FFD966]/70 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>تأكيد مطابقة اليوم</span>
@@ -437,12 +437,12 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
                   </div>
                   <p className="text-[11px] text-white/80">{dsp.details}</p>
                   {dsp.evidenceRef && (
-                    <div className="text-[10.5px] font-bold text-[#7CE83A]">
+                    <div className="text-[10.5px] font-bold text-[#FFD966]">
                       الإثبات المرفق: {dsp.evidenceRef}
                     </div>
                   )}
                   {dsp.resolutionNote && (
-                    <div className="p-2 rounded-xl bg-emerald-950/60 border border-emerald-400/60 text-[11px] font-bold text-emerald-200">
+                    <div className="p-2 rounded-xl bg-[#4A004F] border border-[#FFD966]/70 text-[11px] font-bold text-[#FFD966]">
                       قرار الإدارة: {dsp.resolutionNote}
                     </div>
                   )}

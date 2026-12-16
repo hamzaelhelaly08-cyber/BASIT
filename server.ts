@@ -10,7 +10,6 @@ import {
   ALL_CANONICAL_ROLES,
   DEFAULT_ROLE_PERMISSION_MATRIX,
   EXECUTIVE_ACCOUNTS,
-  EXECUTIVE_HABE_APPROVER_EMAILS,
   hasEffectivePermission,
   sanitizeRoleMatrix,
   toCanonicalRole,
@@ -18,22 +17,11 @@ import {
   type PermissionKey,
   type RolePermissionMatrix,
 } from './src/types/rbac';
-import {
-  CORPORATE_HABE_EMPLOYEES,
-  findHabeCatalogItem,
-} from './src/data/habeDirectoryCore';
 import { mountBasitZeroRoutes } from './server/basitZeroStore';
-
-export interface ServerHabeEmployeeRecord {
-  id: string;
-  code: string;
-  name: string;
-  nameEn?: string;
-  department: string;
-  phone?: string;
-  email?: string;
-  monthlyPayrollCapEGP?: number;
-}
+import {
+  attachGeminiLiveWebSockets,
+  mountGeminiStudioRoutes,
+} from './server/geminiStudioRoutes';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -104,7 +92,6 @@ export interface ServerAccountRecord {
   username?: string;
   usernameAliases?: string[];
   employeeCode?: string;
-  canApproveHabe?: boolean;
   phone: string;
   fullName: string;
   passwordSalt: string;
@@ -158,40 +145,6 @@ export interface ServerTenantOrderRecord {
   updatedAt: string;
 }
 
-export interface ServerHabeOrderItem {
-  id: string;
-  code: string;
-  nameAr: string;
-  unitPriceEGP: number;
-  qty: number;
-  lineTotalEGP: number;
-}
-
-export interface ServerHabeOrderRecord {
-  orderId: string;
-  trxRef: string;
-  employeeId: string;
-  employeeName: string;
-  employeeCode: string;
-  department: string;
-  placedByUid: string;
-  placedByEmail: string;
-  placedByUsername?: string;
-  placedByName: string;
-  paymentMethod: 'vodafone_cash' | 'instapay' | 'payroll_deduction' | 'cash';
-  paymentAccountOrNote: string;
-  approvalStatus: 'confirmed_paid' | 'pending_approval' | 'approved' | 'rejected';
-  kitchenName: string;
-  items: ServerHabeOrderItem[];
-  totalEGP: number;
-  createdAt: string;
-  updatedAt: string;
-  decidedByName?: string;
-  decidedByEmail?: string;
-  decidedByUsername?: string;
-  decisionNote?: string;
-}
-
 export interface ServerFinancialLedgerEntry {
   entryId: string;
   entryType: 'supply_revenue' | 'recorded_expense' | 'receivable' | 'payable';
@@ -205,7 +158,7 @@ export interface ServerFinancialLedgerEntry {
   amountEGP: number;
   paidAmountEGP: number;
   entryDate: string;
-  sourceChannel: 'central_order' | 'habe' | 'manual_voucher';
+  sourceChannel: 'central_order' | 'manual_voucher';
   notes: string;
   createdByEmail: string;
   createdAt: string;
@@ -599,8 +552,6 @@ interface PersistedSecurityState {
   tenantsById: Record<string, ServerTenantRecord>;
   invitationsById: Record<string, ServerInvitationRecord>;
   tenantOrdersById: Record<string, ServerTenantOrderRecord>;
-  habeOrdersById: Record<string, ServerHabeOrderRecord>;
-  habeCustomEmployees: ServerHabeEmployeeRecord[];
   ledgerEntries: ServerFinancialLedgerEntry[];
   auditLogs: ServerAuditEntry[];
   ownerFinance: OwnerFinanceState;
@@ -690,14 +641,14 @@ function createInitialSecurityState(): PersistedSecurityState {
         createdAt: '2026-01-17T08:00:00.000Z',
         updatedAt: '2026-01-17T08:00:00.000Z',
       },
-      tenant_client_habe: {
-        tenantId: 'tenant_client_habe',
-        name: 'شركة ها-بي المصرية (H.A.B.E)',
+      tenant_client_gnh: {
+        tenantId: 'tenant_client_gnh',
+        name: 'حصاد النيل الأخضر للتصدير الزراعي',
         kind: 'client_company',
-        ownerUid: 'seed_client_habe',
-        ownerEmail: 'ops@habe-egypt.local',
-        commercialRegRef: 'CONTRACT-HABE-2026',
-        city: 'العاشر من رمضان / بدر',
+        ownerUid: 'seed_client_gnh',
+        ownerEmail: 'export@greennileharvest.com',
+        commercialRegRef: 'GNH-EXPORT-2026',
+        city: 'مدينة بدر / الموانئ المصرية',
         countryCode: 'EG',
         contractedKitchenIds: ['tenant_kitchen_alain', 'tenant_kitchen_hanger'],
         status: 'active',
@@ -707,8 +658,6 @@ function createInitialSecurityState(): PersistedSecurityState {
     },
     invitationsById: {},
     tenantOrdersById: {},
-    habeOrdersById: {},
-    habeCustomEmployees: [],
     ledgerEntries: [],
     auditLogs: [],
     ownerFinance: {
@@ -871,8 +820,13 @@ function loadSecurityState(): PersistedSecurityState {
       if (!mergedTenants.tenant_kitchen_catering_egypt) {
         mergedTenants.tenant_kitchen_catering_egypt = base.tenantsById.tenant_kitchen_catering_egypt;
       }
-      if (!mergedTenants.tenant_client_habe) {
-        mergedTenants.tenant_client_habe = base.tenantsById.tenant_client_habe;
+      if (!mergedTenants.tenant_client_gnh) {
+        mergedTenants.tenant_client_gnh = base.tenantsById.tenant_client_gnh;
+      }
+      for (const k of Object.keys(mergedTenants)) {
+        if (!(k in base.tenantsById)) {
+          delete (mergedTenants as Record<string, unknown>)[k];
+        }
       }
       return {
         ownerPin: parsed.ownerPin || null,
@@ -883,8 +837,6 @@ function loadSecurityState(): PersistedSecurityState {
         tenantsById: mergedTenants,
         invitationsById: parsed.invitationsById || {},
         tenantOrdersById: parsed.tenantOrdersById || {},
-        habeOrdersById: parsed.habeOrdersById || {},
-        habeCustomEmployees: Array.isArray(parsed.habeCustomEmployees) ? parsed.habeCustomEmployees : [],
         ledgerEntries: Array.isArray(parsed.ledgerEntries) ? parsed.ledgerEntries : [],
         auditLogs: Array.isArray(parsed.auditLogs) ? parsed.auditLogs : [],
         ownerFinance: {
@@ -1007,7 +959,6 @@ function seedExecutiveGovernanceAccounts(state: PersistedSecurityState): void {
       username: spec.username,
       usernameAliases: spec.usernameAliases || [],
       employeeCode: spec.employeeCode,
-      canApproveHabe: spec.canApproveHabe,
       phone: existing?.phone || spec.phone || '',
       fullName: existing?.fullName || spec.fullNameAr,
       passwordSalt,
@@ -1015,9 +966,9 @@ function seedExecutiveGovernanceAccounts(state: PersistedSecurityState): void {
       canonicalRole: spec.canonicalRole,
       requestedKind: 'client_company',
       approvalStatus: 'approved',
-      tenantId: existing?.tenantId || (spec.canonicalRole === 'super_admin' ? '' : 'tenant_client_habe'),
+      tenantId: existing?.tenantId || (spec.canonicalRole === 'super_admin' ? '' : 'tenant_client_gnh'),
       customPermissions: existing?.customPermissions || [],
-      businessName: existing?.businessName || 'BASIT | H-A-B-E Governance',
+      businessName: existing?.businessName || 'BASIT | باسط',
       commercialRegRef: existing?.commercialRegRef || spec.employeeCode || 'GOV-EXEC',
       city: existing?.city || 'القاهرة',
       countryCode: existing?.countryCode || 'EG',
@@ -1029,7 +980,6 @@ function seedExecutiveGovernanceAccounts(state: PersistedSecurityState): void {
     if (
       !existing ||
       existing.username !== nextAccount.username ||
-      existing.canApproveHabe !== nextAccount.canApproveHabe ||
       existing.canonicalRole !== nextAccount.canonicalRole ||
       existing.employeeCode !== nextAccount.employeeCode
     ) {
@@ -1073,7 +1023,6 @@ interface ServerSessionRecord {
   uid: string;
   username?: string;
   employeeCode?: string;
-  canApproveHabe: boolean;
   fullName: string;
   authKind: 'email_otp' | 'google_firebase' | 'password';
   role: ServerSessionRole;
@@ -1395,7 +1344,6 @@ function serializePublicSessionUser(session: ServerSessionRecord) {
     uid: session.uid,
     username: session.username,
     employeeCode: session.employeeCode,
-    canApproveHabe: session.canApproveHabe,
     fullName: session.fullName,
     authKind: session.authKind,
     role: session.role,
@@ -1409,27 +1357,6 @@ function serializePublicSessionUser(session: ServerSessionRecord) {
     ownerPinVerified: session.ownerPinVerified,
     expiresAt: new Date(session.expiresAtMs).toISOString(),
   };
-}
-
-function isHabeApproverAccount(email: string, acct?: ServerAccountRecord): boolean {
-  const cleanEmail = email.trim().toLowerCase();
-  return Boolean(
-    cleanEmail === BOOTSTRAPPED_OWNER_EMAIL ||
-      EXECUTIVE_HABE_APPROVER_EMAILS.includes(cleanEmail) ||
-      acct?.canApproveHabe ||
-      acct?.canonicalRole === 'super_admin' ||
-      acct?.canonicalRole === 'platform_admin' ||
-      securityState.designatedRoles[cleanEmail] === 'basit_admin'
-  );
-}
-
-function isHabeApproverSession(session: ServerSessionRecord): boolean {
-  return Boolean(
-    session.canonicalRole === 'super_admin' ||
-      session.canonicalRole === 'platform_admin' ||
-      session.canApproveHabe ||
-      EXECUTIVE_HABE_APPROVER_EMAILS.includes(session.email.toLowerCase())
-  );
 }
 
 function findAccountByIdentifier(rawIdentifier: string): ServerAccountRecord | undefined {
@@ -1469,42 +1396,6 @@ const WEAK_PASSWORDS_SET = new Set([
 
 function isStrongPassword(password: string): boolean {
   return password.length >= 8 && !WEAK_PASSWORDS_SET.has(password.toLowerCase());
-}
-
-function getMergedHabeEmployees(): ServerHabeEmployeeRecord[] {
-  const byCode = new Map<string, ServerHabeEmployeeRecord>();
-  for (const emp of CORPORATE_HABE_EMPLOYEES) {
-    byCode.set(emp.code.toUpperCase(), {
-      id: emp.id,
-      code: emp.code,
-      name: emp.nameAr || emp.nameEn,
-      nameEn: emp.nameEn,
-      department: emp.departmentAr || emp.department,
-      phone: emp.compNumber,
-    });
-  }
-  for (const custom of securityState.habeCustomEmployees) {
-    byCode.set(custom.code.toUpperCase(), custom);
-  }
-  return Array.from(byCode.values());
-}
-
-function resolveSessionHabeEmployee(sess: ServerSessionRecord): ServerHabeEmployeeRecord | null {
-  const all = getMergedHabeEmployees();
-  const acct = securityState.accountsByEmail[sess.email.toLowerCase()];
-  const codeCandidate = (sess.employeeCode || acct?.employeeCode || '').trim().toUpperCase();
-  if (codeCandidate) {
-    const byCode = all.find((e) => e.code.toUpperCase() === codeCandidate);
-    if (byCode) return byCode;
-  }
-  const phoneCandidate = normalizePhone(acct?.phone || '');
-  if (phoneCandidate) {
-    const byPhone = all.find((e) => e.phone && normalizePhone(e.phone) === phoneCandidate);
-    if (byPhone) return byPhone;
-  }
-  const emailLower = sess.email.toLowerCase();
-  const byEmail = all.find((e) => e.email && e.email.toLowerCase() === emailLower);
-  return byEmail || null;
 }
 
 function terminateUserSessions(email: string, uid?: string): number {
@@ -1942,7 +1833,6 @@ export async function createConfiguredApp() {
         uid,
         username: existingAccount?.username,
         employeeCode: existingAccount?.employeeCode,
-        canApproveHabe: isHabeApproverAccount(email, existingAccount),
         fullName: verifiedUser.displayName || existingAccount?.fullName || email.split('@')[0],
         authKind: 'google_firebase',
         role: assignedRole,
@@ -2243,7 +2133,6 @@ export async function createConfiguredApp() {
       uid: existingAcct?.uid || `otp_${crypto.createHash('sha256').update(record.email).digest('hex').slice(0, 24)}`,
       username: existingAcct?.username,
       employeeCode: existingAcct?.employeeCode,
-      canApproveHabe: isHabeApproverAccount(record.email, existingAcct),
       fullName: existingAcct?.fullName || record.fullName,
       authKind: 'email_otp',
       role: resolveCanonicalToLegacyServerRole(cRole),
@@ -2497,7 +2386,6 @@ export async function createConfiguredApp() {
       uid: account.uid,
       username: account.username,
       employeeCode: account.employeeCode,
-      canApproveHabe: isHabeApproverAccount(account.email, account),
       fullName: account.fullName,
       authKind: 'password',
       role: resolveCanonicalToLegacyServerRole(account.canonicalRole),
@@ -2534,7 +2422,7 @@ export async function createConfiguredApp() {
         roleLabelAr:
           spec.canonicalRole === 'super_admin'
             ? 'المالك ومدير النظام الأعلى'
-            : 'الإدارة التنفيذية المعتمدة (H-A-B-E)',
+            : 'الإدارة التنفيذية المعتمدة',
         canonicalRole: spec.canonicalRole,
         hasPassword: Boolean(acct?.passwordHash),
       };
@@ -2595,7 +2483,6 @@ export async function createConfiguredApp() {
       uid: acct.uid,
       username: acct.username,
       employeeCode: acct.employeeCode,
-      canApproveHabe: isHabeApproverAccount(acct.email, acct),
       fullName: acct.fullName,
       authKind: 'password',
       role: resolveCanonicalToLegacyServerRole(acct.canonicalRole),
@@ -2838,7 +2725,6 @@ export async function createConfiguredApp() {
       uid: account.uid,
       username: account.username,
       employeeCode: account.employeeCode,
-      canApproveHabe: isHabeApproverAccount(account.email, account),
       fullName: account.fullName,
       authKind: 'password',
       role: resolveCanonicalToLegacyServerRole(cRole),
@@ -3096,7 +2982,6 @@ export async function createConfiguredApp() {
           sessionId: sessionKey,
           uid: uid || email,
           email,
-          canApproveHabe: isOwner,
           fullName: verifiedUser.displayName || email,
           role: isOwner ? 'owner' : 'customer',
           canonicalRole: isOwner ? 'super_admin' : 'customer',
@@ -3585,11 +3470,6 @@ export async function createConfiguredApp() {
       }
     }
 
-    const canViewHabeSummary = isGovernanceFinance || sess.tenantId === 'tenant_client_habe';
-    const habeEntries = canViewHabeSummary
-      ? filteredEntries.filter((e) => e.sourceChannel === 'habe' || e.clientTenantId === 'tenant_client_habe')
-      : [];
-
     const incompleteNotices: string[] = [];
     if (supplyEntries.length === 0) {
       incompleteNotices.push('لا توجد طلبات توريد أو إيرادات مسجلة في النطاق المحدد — أضف قيد توريد فعلي أو زامن طلبات العقود.');
@@ -3633,13 +3513,6 @@ export async function createConfiguredApp() {
         hasRecordedPayables,
         payablesEGP,
       },
-      habeSummary: canViewHabeSummary
-        ? {
-            recordsCount: habeEntries.length,
-            totalValueEGP: round2(habeEntries.reduce((s, e) => s + (Number(e.amountEGP) || 0), 0)),
-            collectedEGP: round2(habeEntries.reduce((s, e) => s + (Number(e.paidAmountEGP) || 0), 0)),
-          }
-        : null,
       incompleteNotices,
       entries: filteredEntries,
       availableClients,
@@ -3753,568 +3626,6 @@ export async function createConfiguredApp() {
       entry,
       messageAr: `تم تسجيل القيد المالي [${entry.entryId}] بنجاح في الدفتر المركزي.`,
       messageEn: 'Financial ledger entry recorded.',
-    });
-  });
-
-  app.post('/api/habe/ledger-sync', requireAuthenticatedSession, (req: AuthenticatedRequest, res: Response) => {
-    const sess = req.authSession!;
-    const isAllowed =
-      isHabeApproverSession(sess) ||
-      sess.canonicalRole === 'finance_manager' ||
-      sess.role === 'finance_admin' ||
-      sess.tenantId === 'tenant_client_habe';
-
-    if (!isAllowed) {
-      appendAuditEntry({
-        actorUid: sess.uid,
-        actorEmail: sess.email,
-        actorUsername: sess.username,
-        actorRole: sess.canonicalRole,
-        action: 'رفض محاولة مزامنة مالية مع بوابة H.A.B.E بدون صلاحية',
-        targetType: 'habe_sync',
-        targetId: 'tenant_client_habe',
-        severity: 'security_alert',
-        details: `Blocked role ${sess.canonicalRole} (${sess.tenantId || 'none'}) from /api/habe/ledger-sync`,
-      });
-      res.status(403).json({
-        ok: false,
-        code: 'HABE_SYNC_FORBIDDEN',
-        messageAr: 'مزامنة سجلات H.A.B.E مع الحسابات مقصورة على الإدارة المخولة أو ممثل حساب H.A.B.E فقط.',
-        messageEn: 'Unauthorized H.A.B.E financial ledger sync.',
-      });
-      return;
-    }
-
-    const body = req.body as {
-      orders?: Array<{
-        orderId: string;
-        employeeName?: string;
-        employeeCode?: string;
-        paymentMethod?: string;
-        approvalStatus?: string;
-        totalEGP: number;
-        mealsCount?: number;
-        trxRef?: string;
-        isoDate?: string;
-      }>;
-    };
-
-    const incoming = Array.isArray(body.orders) ? body.orders : [];
-    if (incoming.length === 0) {
-      res.status(400).json({ ok: false, messageAr: 'لا توجد طلبات H.A.B.E معتمدة للمزامنة.', messageEn: 'No orders supplied.' });
-      return;
-    }
-
-    const kitchenTenant = securityState.tenantsById.tenant_kitchen_alain;
-    let addedCount = 0;
-
-    for (const item of incoming.slice(0, 200)) {
-      const orderId = String(item.orderId || '').trim();
-      const totalEGP = Number(item.totalEGP || 0);
-      const isApprovedOrPaid =
-        item.approvalStatus === 'confirmed_paid' || item.approvalStatus === 'approved';
-      if (!orderId || !isApprovedOrPaid || !Number.isFinite(totalEGP) || totalEGP <= 0) continue;
-
-      const entryId = `HABE-${orderId}`;
-      if (securityState.ledgerEntries.some((e) => e.entryId === entryId)) continue;
-
-      const mealsCount = Math.max(1, Math.round(Number(item.mealsCount || 1)));
-      const isImmediatePaid = item.paymentMethod !== 'payroll_deduction';
-      const entryDate = /^\d{4}-\d{2}-\d{2}$/.test(String(item.isoDate || ''))
-        ? String(item.isoDate)
-        : new Date().toISOString().slice(0, 10);
-
-      securityState.ledgerEntries.unshift({
-        entryId,
-        entryType: 'supply_revenue',
-        clientTenantId: 'tenant_client_habe',
-        clientName: 'شركة ها-بي المصرية (H.A.B.E)',
-        kitchenTenantId: kitchenTenant?.tenantId || 'tenant_kitchen_alain',
-        kitchenName: kitchenTenant?.name || 'مطبخ ومركز العين — مدينة بدر',
-        contractRef: 'HABE-PORTAL-2026',
-        mealsCount,
-        mealUnitPriceEGP: round2(totalEGP / mealsCount),
-        amountEGP: round2(totalEGP),
-        paidAmountEGP: isImmediatePaid ? round2(totalEGP) : 0,
-        entryDate,
-        sourceChannel: 'habe',
-        notes: `طلب H.A.B.E [${orderId}] — ${String(item.employeeName || 'موظف')} (${String(item.trxRef || orderId)})`,
-        createdByEmail: sess.email,
-        createdAt: new Date().toISOString(),
-      });
-      addedCount += 1;
-    }
-
-    if (addedCount > 0) {
-      saveSecurityState(securityState);
-      appendAuditEntry({
-        actorUid: sess.uid,
-        actorEmail: sess.email,
-        actorUsername: sess.username,
-        actorRole: sess.canonicalRole,
-        action: `مزامنة ${addedCount} سجل مالي معتمد من بوابة H.A.B.E`,
-        targetType: 'habe_sync',
-        targetId: 'tenant_client_habe',
-        severity: 'info',
-        details: `Synced ${addedCount} approved/paid H.A.B.E orders into isolated tenant ledger`,
-      });
-    }
-
-    res.json({
-      ok: true,
-      syncedCount: addedCount,
-      messageAr:
-        addedCount > 0
-          ? `تمت مزامنة ${addedCount} معاملة H.A.B.E معتمدة في الدفتر المالي المعزول بنجاح.`
-          : 'كافة معاملات H.A.B.E المعتمدة مزامنة بالفعل في الدفتر المالي.',
-    });
-  });
-
-  // ===========================================================================
-  // Server-Enforced H-A-B-E Portal Directory, Isolated Orders & Approvals
-  // ===========================================================================
-  app.get('/api/habe/employees', requireAuthenticatedSession, (req: AuthenticatedRequest, res: Response) => {
-    const sess = req.authSession!;
-    const approver = isHabeApproverSession(sess);
-    if (approver) {
-      res.json({ ok: true, isApprover: true, employees: getMergedHabeEmployees() });
-      return;
-    }
-    const selfEmp = resolveSessionHabeEmployee(sess);
-    res.json({ ok: true, isApprover: false, employees: selfEmp ? [selfEmp] : [] });
-  });
-
-  app.post('/api/habe/employees', requireAuthenticatedSession, (req: AuthenticatedRequest, res: Response) => {
-    const sess = req.authSession!;
-    if (!isHabeApproverSession(sess)) {
-      appendAuditEntry({
-        actorUid: sess.uid,
-        actorEmail: sess.email,
-        actorUsername: sess.username,
-        actorRole: sess.canonicalRole,
-        action: 'رفض محاولة إضافة موظف في كشف H-A-B-E بدون صلاحية اعتماد',
-        targetType: 'habe_isolation',
-        targetId: 'habe_employees',
-        severity: 'security_alert',
-        details: `Blocked non-approver ${sess.email} from POST /api/habe/employees`,
-      });
-      res.status(403).json({
-        ok: false,
-        code: 'HABE_APPROVER_ONLY',
-        messageAr: 'إضافة الموظفين وإدارة كشوف H-A-B-E مقتصرة على الإدارة التنفيذية المعتمدة فقط.',
-        messageEn: 'H-A-B-E employee management restricted to approved executives.',
-      });
-      return;
-    }
-
-    const body = req.body as Partial<ServerHabeEmployeeRecord>;
-    const name = String(body.name || '').trim().slice(0, 120);
-    const code = String(body.code || '').trim().toUpperCase().slice(0, 32);
-    const department = String(body.department || 'الإنتاج والتشغيل — H-A-B-E').trim().slice(0, 100);
-    const phone = body.phone ? normalizePhone(String(body.phone)) : '';
-    const email = body.email ? String(body.email).trim().toLowerCase() : '';
-    const monthlyPayrollCapEGP = Math.min(20000, Math.max(100, Number(body.monthlyPayrollCapEGP || 2500)));
-
-    if (name.length < 2 || code.length < 2) {
-      res.status(400).json({ ok: false, messageAr: 'يرجى إدخال الاسم وكود الموظف.', messageEn: 'Name and code required.' });
-      return;
-    }
-
-    if (getMergedHabeEmployees().some((e) => e.code.toUpperCase() === code)) {
-      res.status(409).json({ ok: false, code: 'EMP_CODE_EXISTS', messageAr: 'كود الموظف مسجل بالفعل.', messageEn: 'Employee code already exists.' });
-      return;
-    }
-
-    const rec: ServerHabeEmployeeRecord = {
-      id: `hb_emp_${crypto.randomBytes(4).toString('hex')}`,
-      name,
-      code,
-      department,
-      ...(phone ? { phone } : {}),
-      ...(email ? { email } : {}),
-      monthlyPayrollCapEGP,
-    };
-    securityState.habeCustomEmployees.push(rec);
-    saveSecurityState(securityState);
-
-    appendAuditEntry({
-      actorUid: sess.uid,
-      actorEmail: sess.email,
-      actorUsername: sess.username,
-      actorRole: sess.canonicalRole,
-      action: `إضافة موظف جديد لكشف H-A-B-E (${rec.name} - ${rec.code})`,
-      targetType: 'habe_employee',
-      targetId: rec.id,
-      severity: 'info',
-      details: `Department: ${rec.department}, Cap: ${rec.monthlyPayrollCapEGP}`,
-    });
-
-    res.status(201).json({ ok: true, employee: rec, messageAr: 'تم إضافة الموظف في قاعدة الخادم بنجاح.' });
-  });
-
-  app.get('/api/habe/orders', requireAuthenticatedSession, (req: AuthenticatedRequest, res: Response) => {
-    const sess = req.authSession!;
-    const approver = isHabeApproverSession(sess);
-    const allOrders = Object.values(securityState.habeOrdersById).sort((a, b) =>
-      b.createdAt.localeCompare(a.createdAt)
-    );
-    if (approver) {
-      res.json({ ok: true, scope: 'approver_all', orders: allOrders });
-      return;
-    }
-    const ownEmp = resolveSessionHabeEmployee(sess);
-    const ownOrders = allOrders.filter(
-      (o) =>
-        o.placedByUid === sess.uid ||
-        (sess.email && o.placedByEmail === sess.email.toLowerCase()) ||
-        (ownEmp && o.employeeCode.toUpperCase() === ownEmp.code.toUpperCase())
-    );
-    res.json({ ok: true, scope: 'personal_only', orders: ownOrders });
-  });
-
-  app.post('/api/habe/orders', requireAuthenticatedSession, (req: AuthenticatedRequest, res: Response) => {
-    const sess = req.authSession!;
-    const approver = isHabeApproverSession(sess);
-    const body = req.body as {
-      employeeId?: string;
-      employeeCode?: string;
-      paymentMethod?: 'vodafone_cash' | 'instapay' | 'payroll_deduction' | 'cash';
-      paymentAccountOrNote?: string;
-      kitchenName?: string;
-      items?: Array<{ id?: string; code?: string; qty?: number }>;
-    };
-
-    const allowedMethods = new Set(['vodafone_cash', 'instapay', 'payroll_deduction', 'cash']);
-    const paymentMethod = body.paymentMethod && allowedMethods.has(body.paymentMethod) ? body.paymentMethod : 'cash';
-    const rawItems = Array.isArray(body.items) ? body.items : [];
-    if (rawItems.length === 0 || rawItems.length > 60) {
-      res.status(400).json({ ok: false, messageAr: 'السلة فارغة أو تجاوزت الحد المسموح.', messageEn: 'Valid items required.' });
-      return;
-    }
-
-    // Recompute authoritative prices strictly on server from HABE_PRICE_CATALOG
-    const verifiedItems: ServerHabeOrderItem[] = [];
-    let totalEGP = 0;
-    for (const rawIt of rawItems) {
-      const qty = Math.floor(Number(rawIt.qty || 0));
-      if (!Number.isFinite(qty) || qty < 1 || qty > 100) {
-        res.status(400).json({ ok: false, messageAr: 'كمية غير صالحة في الطلب.', messageEn: 'Invalid item quantity.' });
-        return;
-      }
-      const catalogItem = findHabeCatalogItem(String(rawIt.id || rawIt.code || ''));
-      if (!catalogItem) {
-        res.status(400).json({
-          ok: false,
-          code: 'INVALID_CATALOG_ITEM',
-          messageAr: `الصنف (${String(rawIt.id || rawIt.code || '')}) غير معتمد في قائمة H-A-B-E.`,
-          messageEn: 'Catalog item not found or unauthorized.',
-        });
-        return;
-      }
-      const lineTotal = round2(catalogItem.priceEGP * qty);
-      verifiedItems.push({
-        id: catalogItem.id,
-        code: catalogItem.code,
-        nameAr: catalogItem.nameAr,
-        unitPriceEGP: catalogItem.priceEGP,
-        qty,
-        lineTotalEGP: lineTotal,
-      });
-      totalEGP = round2(totalEGP + lineTotal);
-    }
-
-    const ownEmp = resolveSessionHabeEmployee(sess);
-    const allEmps = getMergedHabeEmployees();
-    const requestedEmpRef = String(body.employeeId || body.employeeCode || '').trim();
-    const requestedEmp = requestedEmpRef
-      ? allEmps.find((e) => e.id === requestedEmpRef || e.code.toUpperCase() === requestedEmpRef.toUpperCase())
-      : null;
-
-    if (!approver && requestedEmp) {
-      const matchesOwn =
-        ownEmp &&
-        (requestedEmp.id === ownEmp.id || requestedEmp.code.toUpperCase() === ownEmp.code.toUpperCase());
-      if (!matchesOwn) {
-        appendAuditEntry({
-          actorUid: sess.uid,
-          actorEmail: sess.email,
-          actorUsername: sess.username,
-          actorRole: sess.canonicalRole,
-          action: 'محاولة الطلب أو انتحال بيانات موظف آخر في H-A-B-E',
-          targetType: 'habe_isolation',
-          targetId: requestedEmp.code,
-          severity: 'security_alert',
-          details: `Blocked ${sess.email} from ordering on behalf of ${requestedEmp.code}`,
-        });
-        res.status(403).json({
-          ok: false,
-          code: 'CROSS_EMPLOYEE_ORDER_BLOCKED',
-          messageAr: 'ممنوع: لا يمكنك تسجيل طلب باسم موظف آخر لحماية الخصوصية المالية.',
-          messageEn: 'Cross-employee ordering/impersonation blocked.',
-        });
-        return;
-      }
-    }
-
-    const targetEmp = approver ? requestedEmp || ownEmp : ownEmp;
-    if (paymentMethod === 'payroll_deduction' && !targetEmp) {
-      res.status(403).json({
-        ok: false,
-        code: 'PAYROLL_REQUIRES_EMPLOYEE_LINK',
-        messageAr: 'الخصم من الراتب متاح فقط للموظفين المسجلين والمرتبطين بكود H-A-B-E المعتمد.',
-        messageEn: 'Payroll deduction requires verified employee link.',
-      });
-      return;
-    }
-
-    const employeeId = targetEmp?.id || sess.uid;
-    const employeeName = targetEmp?.name || sess.fullName;
-    const employeeCode = targetEmp?.code || sess.employeeCode || 'SELF';
-    const department = targetEmp?.department || 'عميل / مستخدم مسجل';
-    const nowIso = new Date().toISOString();
-    const orderId = `HBE-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
-    const trxRef = `TRX-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
-    const approvalStatus: ServerHabeOrderRecord['approvalStatus'] =
-      paymentMethod === 'payroll_deduction' ? 'pending_approval' : 'confirmed_paid';
-
-    const order: ServerHabeOrderRecord = {
-      orderId,
-      trxRef,
-      employeeId,
-      employeeName,
-      employeeCode,
-      department,
-      placedByUid: sess.uid,
-      placedByEmail: sess.email.toLowerCase(),
-      placedByUsername: sess.username,
-      placedByName: sess.fullName,
-      paymentMethod,
-      paymentAccountOrNote: String(body.paymentAccountOrNote || '').trim().slice(0, 180),
-      approvalStatus,
-      kitchenName: String(body.kitchenName || 'نقطة ها-بي — مدينة بدر').trim().slice(0, 120),
-      items: verifiedItems,
-      totalEGP,
-      createdAt: nowIso,
-      updatedAt: nowIso,
-    };
-
-    securityState.habeOrdersById[orderId] = order;
-
-    if (approvalStatus === 'confirmed_paid') {
-      const kitchenTenant = securityState.tenantsById.tenant_kitchen_alain;
-      const mealsCount = verifiedItems.reduce((s, it) => s + it.qty, 0);
-      securityState.ledgerEntries.unshift({
-        entryId: `HABE-${orderId}`,
-        entryType: 'supply_revenue',
-        clientTenantId: 'tenant_client_habe',
-        clientName: 'شركة ها-بي المصرية (H.A.B.E)',
-        kitchenTenantId: kitchenTenant?.tenantId || 'tenant_kitchen_alain',
-        kitchenName: kitchenTenant?.name || 'مطبخ ومركز العين — مدينة بدر',
-        contractRef: 'HABE-PORTAL-2026',
-        mealsCount,
-        mealUnitPriceEGP: round2(totalEGP / Math.max(1, mealsCount)),
-        amountEGP: totalEGP,
-        paidAmountEGP: totalEGP,
-        entryDate: nowIso.slice(0, 10),
-        sourceChannel: 'habe',
-        notes: `طلب H.A.B.E [${orderId}] — ${employeeName} (${trxRef})`,
-        createdByEmail: sess.email,
-        createdAt: nowIso,
-      });
-
-      const ch: OwnerFinanceChannel =
-        paymentMethod === 'cash' ? 'treasury' : paymentMethod === 'vodafone_cash' || paymentMethod === 'instapay' ? 'e_wallet' : 'bank';
-      const pct = paymentMethod === 'vodafone_cash' ? 1.5 : 0;
-      recordOwnerFinancialInflow({
-        source: `بوابة H.A.B.E — ${employeeName}`,
-        purpose: `طلب موظف فوري رقم ${orderId}`,
-        grossEGP: totalEGP,
-        commissionPct: pct,
-        channel: ch,
-        orderRef: `HABE-${orderId}`,
-        actorEmail: sess.email,
-      });
-    }
-
-    saveSecurityState(securityState);
-    appendAuditEntry({
-      actorUid: sess.uid,
-      actorEmail: sess.email,
-      actorUsername: sess.username,
-      actorRole: sess.canonicalRole,
-      action: `تسجيل طلب H-A-B-E (${orderId}) بقيمة ${totalEGP} ج.م`,
-      targetType: 'habe_order',
-      targetId: orderId,
-      severity: 'info',
-      details: `${employeeName} (${employeeCode}) · ${paymentMethod} · ${approvalStatus}`,
-    });
-
-    res.status(201).json({
-      ok: true,
-      order,
-      messageAr:
-        approvalStatus === 'pending_approval'
-          ? `تم تسجيل طلب الخصم من الراتب [${orderId}] وهو بانتظار اعتماد الإدارة التنفيذية.`
-          : `تم تأكيد الطلب [${orderId}] وتسجيله في الحسابات.`,
-    });
-  });
-
-  app.post('/api/habe/orders/:orderId/decide', requireAuthenticatedSession, (req: AuthenticatedRequest, res: Response) => {
-    const sess = req.authSession!;
-    if (!isHabeApproverSession(sess)) {
-      appendAuditEntry({
-        actorUid: sess.uid,
-        actorEmail: sess.email,
-        actorUsername: sess.username,
-        actorRole: sess.canonicalRole,
-        action: 'رفض محاولة اعتماد أو رفض طلب H-A-B-E بدون صلاحية',
-        targetType: 'habe_approval',
-        targetId: String(req.params.orderId || ''),
-        severity: 'security_alert',
-        details: `Blocked ${sess.email} (${sess.canonicalRole}) from deciding H-A-B-E order`,
-      });
-      res.status(403).json({
-        ok: false,
-        code: 'HABE_APPROVER_ONLY',
-        messageAr: 'اعتماد ورفض طلبات الخصم مقتصر حصرياً على حمزة أو أحمد عدلي أو أحمد وحيد.',
-        messageEn: 'H-A-B-E approval restricted to designated governance executives.',
-      });
-      return;
-    }
-
-    const orderId = String(req.params.orderId || '').trim();
-    const order = securityState.habeOrdersById[orderId];
-    if (!order) {
-      res.status(404).json({ ok: false, messageAr: 'طلب H-A-B-E غير موجود.', messageEn: 'Order not found.' });
-      return;
-    }
-
-    const body = req.body as { decision?: 'approved' | 'rejected'; note?: string };
-    const decision = body.decision === 'rejected' ? 'rejected' : 'approved';
-    const nowIso = new Date().toISOString();
-
-    order.approvalStatus = decision;
-    order.decidedByName = sess.fullName;
-    order.decidedByEmail = sess.email;
-    order.decidedByUsername = sess.username;
-    order.decisionNote = String(body.note || '').trim().slice(0, 200);
-    order.updatedAt = nowIso;
-    securityState.habeOrdersById[orderId] = order;
-
-    if (decision === 'approved') {
-      const entryId = `HABE-${orderId}`;
-      if (!securityState.ledgerEntries.some((e) => e.entryId === entryId)) {
-        const kitchenTenant = securityState.tenantsById.tenant_kitchen_alain;
-        const mealsCount = order.items.reduce((s, it) => s + it.qty, 0);
-        securityState.ledgerEntries.unshift({
-          entryId,
-          entryType: 'supply_revenue',
-          clientTenantId: 'tenant_client_habe',
-          clientName: 'شركة ها-بي المصرية (H.A.B.E)',
-          kitchenTenantId: kitchenTenant?.tenantId || 'tenant_kitchen_alain',
-          kitchenName: kitchenTenant?.name || 'مطبخ ومركز العين — مدينة بدر',
-          contractRef: 'HABE-PORTAL-2026',
-          mealsCount: Math.max(1, mealsCount),
-          mealUnitPriceEGP: round2(order.totalEGP / Math.max(1, mealsCount)),
-          amountEGP: order.totalEGP,
-          paidAmountEGP: 0,
-          entryDate: order.createdAt.slice(0, 10),
-          sourceChannel: 'habe',
-          notes: `خصم راتب معتمد H.A.B.E [${orderId}] — ${order.employeeName} (بواسطة ${sess.fullName})`,
-          createdByEmail: sess.email,
-          createdAt: nowIso,
-        });
-      }
-    }
-
-    saveSecurityState(securityState);
-    appendAuditEntry({
-      actorUid: sess.uid,
-      actorEmail: sess.email,
-      actorUsername: sess.username,
-      actorRole: sess.canonicalRole,
-      action: `${decision === 'approved' ? 'اعتماد' : 'رفض'} طلب خصم H-A-B-E (${orderId})`,
-      targetType: 'habe_approval',
-      targetId: orderId,
-      severity: 'info',
-      details: `${order.employeeName} (${order.totalEGP} EGP) decided by ${sess.fullName} (${sess.username || sess.email})`,
-    });
-
-    res.json({
-      ok: true,
-      order,
-      messageAr: decision === 'approved' ? `تم اعتماد طلب [${orderId}] وترحيله للحسابات.` : `تم رفض طلب [${orderId}].`,
-    });
-  });
-
-  app.get('/api/habe/reports/monthly', requireAuthenticatedSession, (req: AuthenticatedRequest, res: Response) => {
-    const sess = req.authSession!;
-    const allowed =
-      isHabeApproverSession(sess) ||
-      sess.canonicalRole === 'finance_manager' ||
-      sess.role === 'finance_admin';
-
-    if (!allowed) {
-      appendAuditEntry({
-        actorUid: sess.uid,
-        actorEmail: sess.email,
-        actorUsername: sess.username,
-        actorRole: sess.canonicalRole,
-        action: 'رفض محاولة استخراج كشف الخصومات الشهري المجمع في H-A-B-E',
-        targetType: 'habe_payroll_report',
-        targetId: 'monthly_payroll',
-        severity: 'security_alert',
-        details: `Blocked ${sess.email} (${sess.canonicalRole}) from /api/habe/reports/monthly`,
-      });
-      res.status(403).json({
-        ok: false,
-        code: 'PAYROLL_REPORT_FORBIDDEN',
-        messageAr: 'التقارير المجمعة لخصومات الرواتب محجوبة تماماً عن الموظفين ومقتصرة على الإدارة والمالية المعتمدة.',
-        messageEn: 'Consolidated payroll reports restricted to approvers and finance managers.',
-      });
-      return;
-    }
-
-    const monthPrefix = /^\d{4}-\d{2}$/.test(String(req.query.month || ''))
-      ? String(req.query.month)
-      : new Date().toISOString().slice(0, 7);
-
-    const eligibleOrders = Object.values(securityState.habeOrdersById).filter(
-      (o) =>
-        o.createdAt.startsWith(monthPrefix) &&
-        o.paymentMethod === 'payroll_deduction' &&
-        o.approvalStatus === 'approved'
-    );
-
-    const byEmployeeMap = new Map<
-      string,
-      { employeeCode: string; employeeName: string; department: string; ordersCount: number; totalEGP: number }
-    >();
-
-    for (const o of eligibleOrders) {
-      const key = o.employeeCode.toUpperCase();
-      if (!byEmployeeMap.has(key)) {
-        byEmployeeMap.set(key, {
-          employeeCode: o.employeeCode,
-          employeeName: o.employeeName,
-          department: o.department,
-          ordersCount: 0,
-          totalEGP: 0,
-        });
-      }
-      const bucket = byEmployeeMap.get(key)!;
-      bucket.ordersCount += 1;
-      bucket.totalEGP = round2(bucket.totalEGP + o.totalEGP);
-    }
-
-    const rows = Array.from(byEmployeeMap.values()).sort((a, b) => b.totalEGP - a.totalEGP);
-    res.json({
-      ok: true,
-      month: monthPrefix,
-      totalEmployees: rows.length,
-      totalDeductionsEGP: round2(rows.reduce((s, r) => s + r.totalEGP, 0)),
-      rows,
-      orders: eligibleOrders,
     });
   });
 
@@ -5547,13 +4858,27 @@ export async function createConfiguredApp() {
     throw lastErr;
   }
 
+  function sanitizeAiRouteError(raw: string): string {
+    const lower = (raw || '').toLowerCase();
+    if (lower.includes('api_key') || lower.includes('not configured')) {
+      return 'خدمة المساعد الذكي غير مهيأة حالياً على الخادم.';
+    }
+    if (lower.includes('503') || lower.includes('high demand') || lower.includes('unavailable') || lower.includes('429')) {
+      return 'المساعد الذكي مشغول مؤقتاً نظراً لارتفاع الطلب، يرجى المحاولة مرة أخرى بعد لحظات.';
+    }
+    return (raw || 'تعذر تشغيل المساعد الصوتي حالياً.')
+      .replace(/gemini-[\w.-]+/gi, 'المساعد الذكي')
+      .replace(/GEMINI_API_KEY/gi, 'إعدادات الخادم')
+      .replace(/\bGemini\b/gi, 'المساعد الذكي');
+  }
+
   app.post('/api/ai/voice-assistant', async (req: Request, res: Response) => {
     const apiKey = process.env.GEMINI_API_KEY?.trim();
     if (!apiKey) {
       res.status(503).json({
         ok: false,
-        messageAr: 'خدمة Gemini غير متاحة حالياً لعدم ضبط GEMINI_API_KEY على الخادم.',
-        messageEn: 'GEMINI_API_KEY is not configured on the server.',
+        messageAr: 'خدمة المساعد الذكي غير مهيأة حالياً على الخادم.',
+        messageEn: 'Smart assistant service is currently unavailable.',
       });
       return;
     }
@@ -5617,9 +4942,9 @@ export async function createConfiguredApp() {
           });
           return;
         }
-        const transcribeResp = await generateContentWithRetry(() =>
+        const invokeTranscribe = (modelName: string) =>
           ai.models.generateContent({
-            model: 'gemini-4-hydrogen',
+            model: modelName,
             contents: {
               parts: [
                 {
@@ -5633,8 +4958,13 @@ export async function createConfiguredApp() {
                 },
               ],
             },
-          })
-        );
+          });
+        let transcribeResp;
+        try {
+          transcribeResp = await generateContentWithRetry(() => invokeTranscribe('gemini-4-hydrogen'), 2);
+        } catch {
+          transcribeResp = await generateContentWithRetry(() => invokeTranscribe('gemini-3.5-flash-lite'), 2);
+        }
         const spoken = (transcribeResp.text || '').trim();
         if (spoken && spoken.toUpperCase() !== '[SILENT]' && spoken.toUpperCase() !== 'SILENT') {
           transcript = spoken;
@@ -5674,62 +5004,67 @@ export async function createConfiguredApp() {
         .filter(Boolean)
         .join('\n\n');
 
-      const aiResp = await generateContentWithRetry(() =>
+      const invokeAssistantJson = (modelName: string) =>
         ai.models.generateContent({
-          model: 'gemini-4-hydrogen',
+          model: modelName,
           contents: prompt,
-        config: {
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              replyText: { type: Type.STRING },
-              intent: { type: Type.STRING },
-              route: { type: Type.STRING },
-              docType: { type: Type.STRING },
-              parsedFinance: {
-                type: Type.OBJECT,
-                properties: {
-                  amountEGP: { type: Type.NUMBER },
-                  partyName: { type: Type.STRING },
-                  purpose: { type: Type.STRING },
-                  originLabel: { type: Type.STRING },
-                  direction: { type: Type.STRING },
-                  category: { type: Type.STRING },
-                  urgency: { type: Type.STRING },
+          config: {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
+                replyText: { type: Type.STRING },
+                intent: { type: Type.STRING },
+                route: { type: Type.STRING },
+                docType: { type: Type.STRING },
+                parsedFinance: {
+                  type: Type.OBJECT,
+                  properties: {
+                    amountEGP: { type: Type.NUMBER },
+                    partyName: { type: Type.STRING },
+                    purpose: { type: Type.STRING },
+                    originLabel: { type: Type.STRING },
+                    direction: { type: Type.STRING },
+                    category: { type: Type.STRING },
+                    urgency: { type: Type.STRING },
+                  },
                 },
-              },
-              invoiceAction: {
-                type: Type.OBJECT,
-                properties: {
-                  consigneeName: { type: Type.STRING },
-                  consigneeAddress: { type: Type.STRING },
-                  consigneeVat: { type: Type.STRING },
-                  notifyPartyName: { type: Type.STRING },
-                  blNumber: { type: Type.STRING },
-                  bookingRef: { type: Type.STRING },
-                  acidNumber: { type: Type.STRING },
-                  vesselVoyage: { type: Type.STRING },
-                  portOfLoading: { type: Type.STRING },
-                  portOfDischarge: { type: Type.STRING },
-                  incoterms: { type: Type.STRING },
-                  paymentTerms: { type: Type.STRING },
-                  currency: { type: Type.STRING },
-                  seaFreight: { type: Type.NUMBER },
-                  marineInsurance: { type: Type.NUMBER },
-                  itemDescription: { type: Type.STRING },
-                  itemMarks: { type: Type.STRING },
-                  itemHsCode: { type: Type.STRING },
-                  itemSpec: { type: Type.STRING },
-                  itemQty: { type: Type.NUMBER },
-                  itemUnitPrice: { type: Type.NUMBER },
+                invoiceAction: {
+                  type: Type.OBJECT,
+                  properties: {
+                    consigneeName: { type: Type.STRING },
+                    consigneeAddress: { type: Type.STRING },
+                    consigneeVat: { type: Type.STRING },
+                    notifyPartyName: { type: Type.STRING },
+                    blNumber: { type: Type.STRING },
+                    bookingRef: { type: Type.STRING },
+                    acidNumber: { type: Type.STRING },
+                    vesselVoyage: { type: Type.STRING },
+                    portOfLoading: { type: Type.STRING },
+                    portOfDischarge: { type: Type.STRING },
+                    incoterms: { type: Type.STRING },
+                    paymentTerms: { type: Type.STRING },
+                    currency: { type: Type.STRING },
+                    seaFreight: { type: Type.NUMBER },
+                    marineInsurance: { type: Type.NUMBER },
+                    itemDescription: { type: Type.STRING },
+                    itemMarks: { type: Type.STRING },
+                    itemHsCode: { type: Type.STRING },
+                    itemSpec: { type: Type.STRING },
+                    itemQty: { type: Type.NUMBER },
+                    itemUnitPrice: { type: Type.NUMBER },
+                  },
                 },
               },
             },
           },
-        },
-        })
-      );
+        });
+      let aiResp;
+      try {
+        aiResp = await generateContentWithRetry(() => invokeAssistantJson('gemini-4-hydrogen'), 2);
+      } catch {
+        aiResp = await generateContentWithRetry(() => invokeAssistantJson('gemini-3.5-flash-lite'), 2);
+      }
 
       let parsedJson: Record<string, unknown> = {};
       try {
@@ -5796,15 +5131,18 @@ export async function createConfiguredApp() {
         typeof err === 'object' && err !== null && 'status' in err && typeof (err as { status?: unknown }).status === 'number'
           ? (err as { status: number }).status
           : 502;
-      const errMsg = err instanceof Error ? err.message : 'Gemini voice assistant failed';
+      const errMsg = err instanceof Error ? err.message : 'Smart voice assistant failed';
+      const safeMsg = sanitizeAiRouteError(errMsg);
       console.error('[api/ai/voice-assistant] error:', status, errMsg);
       res.status(status >= 400 && status < 600 ? status : 502).json({
         ok: false,
-        messageAr: `تعذر تشغيل مساعد Gemini الصوتي: ${errMsg}`,
-        messageEn: errMsg,
+        messageAr: `تعذر تشغيل المساعد الصوتي الذكي: ${safeMsg}`,
+        messageEn: 'Unable to run smart voice assistant right now. Please try again.',
       });
     }
   });
+
+  mountGeminiStudioRoutes(app);
 
   // =========================================================================
   // STRICT APP-OWNER-ONLY EXECUTIVE FINANCIAL DASHBOARD (/api/owner-finance/*)
@@ -6309,7 +5647,6 @@ export async function createConfiguredApp() {
       username: existing?.username || 'hamza',
       usernameAliases: existing?.usernameAliases || ['hamzaelhelaly08', 'owner', 'admin'],
       employeeCode: existing?.employeeCode || 'GOV-OWNER-01',
-      canApproveHabe: true,
       phone: existing?.phone || '+201010430347',
       fullName: existing?.fullName || 'حمزة الهلالي (المالك)',
       passwordSalt: salt,
@@ -6319,7 +5656,7 @@ export async function createConfiguredApp() {
       approvalStatus: 'approved',
       tenantId: existing?.tenantId || '',
       customPermissions: existing?.customPermissions || [],
-      businessName: existing?.businessName || 'BASIT | H-A-B-E Governance',
+      businessName: existing?.businessName || 'BASIT | Group Governance',
       commercialRegRef: existing?.commercialRegRef || 'GOV-OWNER-01',
       city: existing?.city || 'القاهرة',
       countryCode: existing?.countryCode || 'EG',
@@ -6650,7 +5987,6 @@ export async function createConfiguredApp() {
       username: existingAcct?.username || `basit_${uid.slice(4, 10)}`,
       usernameAliases: existingAcct?.usernameAliases || [],
       employeeCode: matched.code,
-      canApproveHabe: existingAcct?.canApproveHabe || false,
       phone: phoneInput || existingAcct?.phone || '',
       fullName: effectiveName,
       passwordSalt: existingAcct?.passwordSalt || '',
@@ -6682,7 +6018,6 @@ export async function createConfiguredApp() {
       uid: memberAcct.uid,
       username: memberAcct.username,
       employeeCode: matched.code,
-      canApproveHabe: isHabeApproverAccount(memberAcct.email, memberAcct),
       fullName: memberAcct.fullName,
       authKind: 'password',
       role: resolveCanonicalToLegacyServerRole(memberAcct.canonicalRole),
@@ -8658,7 +7993,7 @@ export async function createConfiguredApp() {
     if (!apiKey) {
       res.status(503).json({
         ok: false,
-        messageAr: 'خدمة التحويل الصوتي بالذكاء الاصطناعي غير متاحة لعدم ضبط GEMINI_API_KEY على الخادم.',
+        messageAr: 'خدمة التحويل الصوتي بالذكاء الاصطناعي غير مهيأة حالياً على الخادم.',
       });
       return;
     }
@@ -8790,7 +8125,7 @@ export async function createConfiguredApp() {
       console.error('[api/finance/voice-transcribe] error:', status, errMsg);
       res.status(status >= 400 && status < 600 ? status : 502).json({
         ok: false,
-        messageAr: `تعذر معالجة الصوت بالذكاء الاصطناعي: ${errMsg}`,
+        messageAr: `تعذر معالجة الصوت بالذكاء الاصطناعي: ${sanitizeAiRouteError(errMsg)}`,
       });
     }
   });
@@ -9720,31 +9055,6 @@ export async function createConfiguredApp() {
       });
     }
 
-    if (tenant.tenantId === 'tenant_client_habe') {
-      for (const emp of getMergedHabeEmployees()) {
-        const key = (emp.code || emp.id).toUpperCase();
-        if (rosterMap.has(key)) continue;
-        const card = findMatchedCard({
-          email: emp.email,
-          code: emp.code,
-          phone: emp.phone,
-        });
-        if (card) matchedCardIds.add(card.cardId);
-        rosterMap.set(key, {
-          rosterId: emp.id,
-          fullName: emp.name,
-          departmentOrRole: emp.department || 'موظف متعاقد',
-          employeeCode: emp.code,
-          phone: emp.phone || '',
-          email: emp.email || '',
-          cardStatus: card && card.status === 'active' ? 'active' : 'inactive',
-          cardNumber: card && card.status === 'active' ? card.cardNumber : null,
-          activatedAt: card && card.status === 'active' ? card.activatedAt : null,
-          source: 'corporate_roster',
-        });
-      }
-    }
-
     // Include any BASIT cards explicitly issued/activated with this tenant's name or activation code label
     for (const card of allCards) {
       if (matchedCardIds.has(card.cardId)) continue;
@@ -9752,7 +9062,6 @@ export async function createConfiguredApp() {
       const tenantNameLower = tenant.name.toLowerCase();
       const belongsToTenant =
         entityLower === tenantNameLower ||
-        (tenant.tenantId === 'tenant_client_habe' && (entityLower.includes('ha-be') || entityLower.includes('ها-بي'))) ||
         (caller.isGovernance && entityLower.includes(tenantNameLower.slice(0, 8)));
       if (!belongsToTenant) continue;
 
@@ -9863,7 +9172,7 @@ export async function createConfiguredApp() {
     }
 
     const targetTenantId = caller.isGovernance
-      ? requestedTenantId || caller.tenantId || 'tenant_client_habe'
+      ? requestedTenantId || caller.tenantId || 'tenant_client_gnh'
       : caller.tenantId;
     const tenant = targetTenantId ? securityState.tenantsById[targetTenantId] : undefined;
 
@@ -10116,17 +9425,6 @@ export class ErrorOverlay extends BaseHTMLElement {
         appType: 'spa',
       });
 
-      app.get(['/habe', '/habe/*'], async (req: Request, res: Response, next) => {
-        try {
-          const htmlPath = path.resolve(__dirname, 'habe.html');
-          const rawHtml = await fs.promises.readFile(htmlPath, 'utf-8');
-          const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
-          res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(transformed);
-        } catch (err) {
-          next(err);
-        }
-      });
-
       app.use(vite.middlewares);
       mountedViteDev = true;
     } catch (viteErr) {
@@ -10153,14 +9451,6 @@ export class ErrorOverlay extends BaseHTMLElement {
   if (!mountedViteDev) {
     if (hasBuiltDist) {
       app.use(express.static(distDir));
-      app.get(['/habe', '/habe/*'], (_req: Request, res: Response) => {
-        const habePath = path.join(distDir, 'habe.html');
-        if (fs.existsSync(habePath)) {
-          res.sendFile(habePath);
-          return;
-        }
-        res.sendFile(distIndexPath);
-      });
       app.use((req: Request, res: Response, next: NextFunction) => {
         if (req.method !== 'GET' && req.method !== 'HEAD') {
           next();
@@ -10188,6 +9478,7 @@ export class ErrorOverlay extends BaseHTMLElement {
   const server = app.listen(port, '0.0.0.0', () => {
     console.log(`الوطنية اللوجستية المالية | BASIT server running on http://0.0.0.0:${port}`);
   });
+  attachGeminiLiveWebSockets(server);
   server.on('error', (err) => {
     console.error('HTTP server listen error:', err);
     process.exit(1);

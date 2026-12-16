@@ -58,7 +58,7 @@ export const USER_ROLES: RoleProfile[] = [
   },
   {
     id: 'client_manager',
-    nameAr: 'مدير العميل (مستشفى رويال / الألمانية / هابي ماركت)',
+    nameAr: 'مدير العميل (مستشفى رويال / الألمانية / التصدير الزراعي)',
     nameEn: 'Client Institutional Manager',
     titleAr: 'مسؤول التعاقد وإدارة الموقع التابع للمؤسسة',
     titleEn: 'Client Facility Manager',
@@ -419,27 +419,27 @@ export const INITIAL_CLIENT_TENANTS: ClientTenant[] = [
     complianceScore: 99.1
   },
   {
-    id: 'site_habe_market',
-    code: 'HABE-MKT',
-    nameAr: 'هابي ماركت — HABE MARKET',
-    nameEn: 'Habe Market & Retail Canteen',
+    id: 'site_gnh_export',
+    code: 'GNH-EXP',
+    nameAr: 'حصاد النيل الأخضر للتصدير الزراعي',
+    nameEn: 'Green Nile Harvest Export Division',
     serviceType: 'market',
-    industry: 'ماركت وسلاسل توريد سريعة وكنتين تجزئة',
-    locationAr: 'مدينة بدر — مول العين التجاري',
+    industry: 'تصدير الحاصلات الزراعية والتمور والرقابة الميدانية',
+    locationAr: 'مدينة بدر — المقر اللوجستي والموانئ المصرية',
     contractStatus: 'active',
     contractStartDate: '2026-02-01',
     contractEndDate: '2027-02-01',
     hasActiveAnnualContract: true,
     contractDiscountRate: 10,
-    authorizedContact: 'أ/ هاني بهجت (مدير المشتريات والفرع)',
-    contactPhone: '01055566677',
-    contactEmail: 'manager@habemarket.com',
+    authorizedContact: 'إدارة التصدير الزراعي — حصاد النيل الأخضر',
+    contactPhone: '01041482940',
+    contactEmail: 'export@greennileharvest.com',
     menuTiers: [],
     marketCategories: [
-      'منتجات الألبان والأجبان الطازجة',
-      'مخبوزات وحلويات مطابخ كاترينج مصر المركزية',
-      'عصائر ومشروبات طبيعية',
-      'وجبات جاهزة للتسخين Ready-to-Heat'
+      'فراولة وموالح وبرتقال مصري نخب أول',
+      'عنـب وبطيخ وموز وذرة حلوة للتصدير',
+      'فحص معملي وشهادات صحة نباتية MRL / EUR.1',
+      'شحن مبرد 40ft Reefer وجوي دولي'
     ],
     marketItemsCount: 142,
     activeOrdersToday: 84,
@@ -669,8 +669,8 @@ export const ADMIN_MODULES: AdminModule[] = [
     category: 'clients_contracts',
     categoryNameAr: 'العملاء والتشغيل',
     categoryNameEn: 'Clients & Operations',
-    descriptionAr: 'بوابات المواقع النشطة: مستشفى رويال، الشركة الألمانية للأسمنت، مستشفى الشروق، وهابي ماركت.',
-    descriptionEn: 'Dedicated portals for Royal Hospital, German Cement Company, El Shorouk Hospital, and Habe Market.',
+    descriptionAr: 'بوابات المواقع النشطة: مستشفى رويال، الشركة الألمانية للأسمنت، مستشفى الشروق، وحصاد النيل الأخضر.',
+    descriptionEn: 'Dedicated portals for Royal Hospital, German Cement Company, El Shorouk Hospital, and Green Nile Harvest.',
     iconName: 'Building2',
     kpiPrimary: {
       value: '4 مواقع',
@@ -1374,7 +1374,7 @@ export const SEASONAL_OFFERS_DATA = [
     discount: 'سعر خاص للمواقع',
     price: 'عبوات 800 جم و 2 كجم',
     descriptionAr: 'تمر نخب أول منتقى بعناية ومغسول ومجفف بأحدث التقنيات للحفاظ على المذاق الغني والقيمة الغذائية.',
-    eligibleSites: 'بوابات العملاء وكنتين المواقع وهابي ماركت'
+    eligibleSites: 'بوابات العملاء وحصاد النيل الأخضر'
   },
   {
     id: 'c6',
@@ -1425,13 +1425,13 @@ export const SERRATED_COUPONS = [
   },
   {
     id: 'cp-104',
-    code: 'HABE-MARKET-5',
-    titleAr: 'قسيمة مشتريات هابي ماركت',
-    discountText: '5% رصيد مشتريات',
-    validUntil: 'مستمر طوال العقد',
+    code: 'GNH-EXPORT-VIP',
+    titleAr: 'امتياز معاينة وفحص التصدير — حصاد النيل الأخضر',
+    discountText: 'فحص ومعاينة مبدئية مجانية',
+    validUntil: 'مستمر طوال الموسم',
     usedCount: 310,
     maxUses: 1500,
-    siteRestriction: 'عملاء هابي ماركت — مدينة بدر',
-    color: 'from-[#D000A8] to-[#750068]'
+    siteRestriction: 'عملاء حصاد النيل الأخضر — عينك وفريقك داخل مصر',
+    color: 'from-emerald-700 to-[#064E3B]'
   }
 ];

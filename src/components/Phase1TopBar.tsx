@@ -328,12 +328,12 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
         section: 'b2b_tracking',
       },
       {
-        id: 'comp_habe',
-        titleAr: 'شركة Ha-Be المصرية للخرسانة والكيماويات',
-        titleEn: 'Ha-Be German Market & Corporate Portal',
-        subAr: 'بوابة موظفي Ha-Be والمنيو المعتمد وكارت باسط للمزايا',
-        subEn: 'Dedicated Ha-Be employee dining & Basit Card access',
-        section: 'al_ain_habe',
+        id: 'comp_gnh',
+        titleAr: 'حصاد النيل الأخضر للتصدير الزراعي',
+        titleEn: 'Green Nile Harvest Agricultural Export',
+        subAr: 'عينك وفريقك داخل مصر — إشراف وتصدير المحاصيل المصرية',
+        subEn: 'Your eyes & export team in Egypt',
+        section: 'gnh_export',
       },
     ];
     partnerCompanies.forEach((co) => {
@@ -577,7 +577,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
       sec === 'b2b_tracking' ||
       sec === 'al_ain_restaurants' ||
       sec === 'al_ain_coupons' ||
-      sec === 'al_ain_habe' ||
+      sec === 'gnh_export' ||
       sec === 'baset_food_benefits' ||
       sec === 'baset_family_entertainment' ||
       sec === 'baset_card' ||

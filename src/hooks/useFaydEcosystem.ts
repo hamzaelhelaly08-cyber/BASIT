@@ -153,11 +153,6 @@ export function useFaydEcosystem(countryCode: CountryCode) {
       verifiedEmail &&
       parseEmailCsv(platformSettings?.designatedBasitAdminEmailsCsv).includes(verifiedEmail)
   );
-  const isDesignatedHabeApprover = Boolean(
-    !isSuspendedProfile &&
-      verifiedEmail &&
-      parseEmailCsv(platformSettings?.designatedHabeApproverEmailsCsv).includes(verifiedEmail)
-  );
   const canManageBasitOps =
     isOwnerAdmin ||
     (!isSuspendedProfile &&
@@ -165,7 +160,6 @@ export function useFaydEcosystem(countryCode: CountryCode) {
         userProfile?.role === 'central_super_admin' ||
         userProfile?.role === 'central_admin'));
   const isFinanceAdmin = !isSuspendedProfile && userProfile?.role === 'finance_admin';
-  const canApproveHabePurchases = isOwnerAdmin || isDesignatedHabeApprover;
   const isAdmin = canManageBasitOps;
 
   const countryCodeRef = useRef(countryCode);
@@ -723,9 +717,7 @@ export function useFaydEcosystem(countryCode: CountryCode) {
     isOwnerAdmin,
     isFinanceAdmin,
     isDesignatedBasitAdmin,
-    isDesignatedHabeApprover,
     canManageBasitOps,
-    canApproveHabePurchases,
     userProfile,
     allUsers,
     publicStorefronts,

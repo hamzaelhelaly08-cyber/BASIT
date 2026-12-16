@@ -1,6 +1,6 @@
 export type TransactionDirection = 'inflow' | 'outflow' | 'personal' | 'receivable' | 'payable';
 
-export type AccountChannel = 'vodafone_cash' | 'bank' | 'cash' | 'in_app_habe';
+export type AccountChannel = 'vodafone_cash' | 'bank' | 'cash' | 'in_app_gnh';
 
 export interface FinancialTransaction {
   id: string;
@@ -8,7 +8,7 @@ export interface FinancialTransaction {
   direction: TransactionDirection;
   partyName: string; // داخل من عند مين / رايح لمين
   category: string; // التصنيف
-  channel: AccountChannel; // فودافون كاش / بنك / نقدي / تطبيق هابي
+  channel: AccountChannel; // فودافون كاش / بنك / نقدي / حصاد النيل الأخضر
   commissionPercentage: number;
   baseCost: number;
   netProfit: number; // صافي الربح المعزول

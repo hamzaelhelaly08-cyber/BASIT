@@ -214,10 +214,10 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
                     <div className="text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
                       {item.dayAr} · {item.mealsCount} {isRtl ? 'وجبة' : 'meals'}
                     </div>
-                    <div className="text-xs font-bold text-[#4F0C36] dark:text-white truncate">
+                    <div className="text-xs font-bold text-[#4F0C36] dark:text-white leading-snug">
                       {item.kitchenAr}
                     </div>
-                    <div className="text-[10px] text-[#74365C] dark:text-[#F3D29B] truncate">
+                    <div className="text-[10px] text-[#74365C] dark:text-[#F3D29B] leading-snug">
                       {item.shiftAr}
                     </div>
                   </div>
@@ -254,10 +254,10 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
                   className="p-3.5 rounded-2xl bg-white dark:bg-[#1D0518] border border-[#D41872]/12 dark:border-[#E5B869]/20 flex items-center justify-between gap-3 shadow-xs"
                 >
                   <div className="min-w-0 space-y-0.5">
-                    <div className="text-xs font-black text-[#4F0C36] dark:text-white truncate">
+                    <div className="text-xs font-black text-[#4F0C36] dark:text-white leading-snug">
                       {rfq.organizationOrKitchenName}
                     </div>
-                    <div className="text-[11px] font-bold text-[#74365C] dark:text-[#F3D29B] truncate">
+                    <div className="text-[11px] font-bold text-[#74365C] dark:text-[#F3D29B] leading-snug">
                       {rfq.targetKitchen} · {rfq.estimatedMealsPerDay}
                     </div>
                   </div>
@@ -364,10 +364,10 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
           <Settings className="w-6 h-6" />
         </div>
         <div className="min-w-0">
-          <h2 className="text-base font-black text-white truncate">
+          <h2 className="text-base font-black text-white leading-snug">
             {userDisplayName || (isRtl ? 'حساب وإعدادات المنشأة' : 'Account & Settings')}
           </h2>
-          <p className="text-[11px] font-bold text-[#D41872] truncate" dir="ltr">
+          <p className="text-[11px] font-bold text-[#FFD966] break-all" dir="ltr">
             {userEmail || 'BASIT Account'}
           </p>
         </div>

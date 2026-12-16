@@ -234,7 +234,7 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
       >
         <button
           type="button"
-          onClick={() => onNavigateTab('baset_family_entertainment')}
+          onClick={onBackHome}
           aria-label={isRtl ? 'الرجوع' : 'Back'}
           className="w-9 h-9 rounded-full bg-[#38003C]/65 hover:bg-[#38003C] border border-[#F5B335]/60 flex items-center justify-center cursor-pointer"
         >
@@ -401,6 +401,7 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
       {/* Modal for Featured Offer Booking */}
       {selectedFeatured && (
         <div
+          dir={isRtl ? 'rtl' : 'ltr'}
           className="fixed inset-0 z-50 bg-[#250027]/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3"
           onClick={() => setSelectedFeatured(null)}
         >
@@ -487,6 +488,7 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
       {/* Modal for Pantry / Food Offers */}
       {selectedOffer && (
         <div
+          dir={isRtl ? 'rtl' : 'ltr'}
           className="fixed inset-0 z-50 bg-[#250027]/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3"
           onClick={() => setSelectedOffer(null)}
         >

@@ -220,7 +220,7 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
       </div>
 
       {lastInvoice && (
-        <div className="rounded-2xl bg-emerald-950/60 border border-emerald-400/60 p-3 text-xs font-black text-emerald-200 flex items-center gap-2">
+        <div className="rounded-2xl bg-[#4A004F] border border-[#FFD966]/70 p-3 text-xs font-black text-[#FFD966] flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>تم تسجيل طلب الخدمة وإصدار الفاتورة رقم {lastInvoice} بنجاح.</span>
         </div>
@@ -271,7 +271,7 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
                     </h4>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-[#38003C] border border-[#F5B335]/60 text-[10.5px] font-black text-[#7CE83A] tabular-nums shrink-0">
+                <span className="px-2.5 py-1 rounded-full bg-[#38003C] border border-[#F5B335]/60 text-[10.5px] font-black text-[#FFD966] tabular-nums shrink-0">
                   {prog.priceEGP} ج.م / {prog.durationDays} يوم
                 </span>
               </div>

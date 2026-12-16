@@ -10,6 +10,7 @@ export type ExtendedAppRoute =
   | 'auth_gate'
   | 'gnh_export'
   | 'basit_zero'
+  | 'ai_studio'
   | 'orders';
 
 interface MobileHeaderProps {
@@ -115,7 +116,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
               >
                 <Bell className="w-4 h-4 text-[#FFD966]" />
                 {cartCount > 0 && (
-                  <span className="absolute -top-0.5 -end-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#52B714] border border-white text-white text-[9px] font-black flex items-center justify-center tabular-nums">
+                  <span className="absolute -top-0.5 -end-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#D000A8] border border-[#FFD966] text-white text-[9px] font-black flex items-center justify-center tabular-nums">
                     {cartCount}
                   </span>
                 )}
@@ -157,7 +158,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
             </div>
 
             <div className="min-w-0 flex-1 flex items-center justify-center px-1">
-              <h1 className="text-xs min-[360px]:text-sm font-black text-white text-center leading-tight truncate max-w-full">
+              <h1 className="text-xs min-[360px]:text-[13px] font-black text-white text-center leading-tight line-clamp-2 max-w-full">
                 {displayTitle}
               </h1>
             </div>
@@ -180,7 +181,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
               >
                 <Bell className="w-4 h-4 text-[#FFD966]" />
                 {cartCount > 0 && (
-                  <span className="absolute -top-0.5 -end-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#52B714] border border-white text-white text-[9px] font-black flex items-center justify-center tabular-nums">
+                  <span className="absolute -top-0.5 -end-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#D000A8] border border-[#FFD966] text-white text-[9px] font-black flex items-center justify-center tabular-nums">
                     {cartCount}
                   </span>
                 )}

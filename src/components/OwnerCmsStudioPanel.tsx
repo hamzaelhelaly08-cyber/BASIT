@@ -222,23 +222,18 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
   const [roleSelectInput, setRoleSelectInput] = useState<'basit_admin' | 'finance_admin' | 'none'>('finance_admin');
   const [revokeReasonInput, setRevokeReasonInput] = useState('');
   const [executiveStatuses, setExecutiveStatuses] = useState<ExecutiveSetupStatusItem[]>([]);
-  const [execTargetUsername, setExecTargetUsername] = useState('ahmed.adly');
+  const [execTargetUsername, setExecTargetUsername] = useState('hamza');
   const [execNewPassword, setExecNewPassword] = useState('');
 
   // RBAC Designations state
   const [basitAdminEmails, setBasitAdminEmails] = useState<string[]>(() =>
     parseEmailCsv(platformSettings.designatedBasitAdminEmailsCsv)
   );
-  const [habeApproverEmails, setHabeApproverEmails] = useState<string[]>(() =>
-    parseEmailCsv(platformSettings.designatedHabeApproverEmailsCsv)
-  );
   const [newBasitAdminEmail, setNewBasitAdminEmail] = useState('');
-  const [newHabeApproverEmail, setNewHabeApproverEmail] = useState('');
 
   useEffect(() => {
     setBasitAdminEmails(parseEmailCsv(platformSettings.designatedBasitAdminEmailsCsv));
-    setHabeApproverEmails(parseEmailCsv(platformSettings.designatedHabeApproverEmailsCsv));
-  }, [platformSettings.designatedBasitAdminEmailsCsv, platformSettings.designatedHabeApproverEmailsCsv]);
+  }, [platformSettings.designatedBasitAdminEmailsCsv]);
 
   // Colors state
   const [purple, setPurple] = useState(cms.primaryPurple);
@@ -411,23 +406,16 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
     return null;
   }
 
-  const handleAddDesignatedEmail = (target: 'basit' | 'habe') => {
-    const raw = (target === 'basit' ? newBasitAdminEmail : newHabeApproverEmail).trim().toLowerCase();
+  const handleAddDesignatedEmail = () => {
+    const raw = newBasitAdminEmail.trim().toLowerCase();
     if (!raw || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) {
       onShowToast('أدخل بريداً إلكترونياً صحيحاً مرتبطاً بحساب Google.');
       return;
     }
-    if (target === 'basit') {
-      if (!basitAdminEmails.includes(raw)) {
-        setBasitAdminEmails((prev) => [...prev, raw]);
-      }
-      setNewBasitAdminEmail('');
-    } else {
-      if (!habeApproverEmails.includes(raw)) {
-        setHabeApproverEmails((prev) => [...prev, raw]);
-      }
-      setNewHabeApproverEmail('');
+    if (!basitAdminEmails.includes(raw)) {
+      setBasitAdminEmails((prev) => [...prev, raw]);
     }
+    setNewBasitAdminEmail('');
   };
 
   const handleSaveRbac = async () => {
@@ -436,9 +424,8 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
     try {
       await adminSaveRbacDesignations(firebaseUser, platformSettings, {
         designatedBasitAdminEmailsCsv: basitAdminEmails.join(','),
-        designatedHabeApproverEmailsCsv: habeApproverEmails.join(','),
       });
-      onShowToast('تم حفظ وتفعيل صلاحيات المديرين والمعتمدين عبر السحابة فوراً!');
+      onShowToast('تم حفظ وتفعيل صلاحيات المديرين عبر السحابة فوراً!');
     } catch (err) {
       onShowToast(err instanceof Error ? err.message : 'تعذر حفظ صلاحيات RBAC');
     } finally {
@@ -610,7 +597,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
             },
             {
               id: 'rbac' as const,
-              label: `تعيين المديرين (${basitAdminEmails.length + habeApproverEmails.length})`,
+              label: `تعيين المديرين (${basitAdminEmails.length})`,
               icon: ShieldCheck,
               visible: canSuperAdmin,
             },
@@ -1240,7 +1227,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   />
                   <button
                     type="button"
-                    onClick={() => handleAddDesignatedEmail('basit')}
+                    onClick={handleAddDesignatedEmail}
                     className="px-3.5 py-2 rounded-xl bg-[#D41872] hover:bg-[#8F0E54] text-white text-xs font-black flex items-center gap-1 cursor-pointer shrink-0"
                   >
                     <UserPlus className="w-3.5 h-3.5 text-[#7B2B82]" />
@@ -1275,71 +1262,6 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   )}
                 </div>
               </div>
-
-              {/* Ha-Be Payroll Approvers */}
-              <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30 space-y-3">
-                <div>
-                  <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
-                    2. معتمدو مشتريات Ha-Be والخصم على الراتب
-                  </h3>
-                  <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
-                    يملكون حصرياً حق تأكيد/رفض طلبات الخصم على الراتب وإضافة موظفين جدد في تطبيق Ha-Be المعزول.
-                  </p>
-                </div>
-
-                {habeApproverEmails.length > 2 && (
-                  <div className="p-2.5 rounded-xl bg-[#F9F9FB] dark:bg-amber-950/40 border border-[#ECECF2] text-[11px] font-bold text-amber-800 dark:text-[#E5B869] flex items-center gap-1.5">
-                    <AlertTriangle className="w-4 h-4 shrink-0" />
-                    <span>تنبيه حوكمة: يُفضل حصر معتمدي Ha-Be في مستخدم واحد أو اثنين فقط لضبط الرقابة المالية.</span>
-                  </div>
-                )}
-
-                <div className="flex gap-2">
-                  <input
-                    type="email"
-                    dir="ltr"
-                    value={newHabeApproverEmail}
-                    onChange={(e) => setNewHabeApproverEmail(e.target.value)}
-                    placeholder="habe.approver@company.com"
-                    className="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/40 text-xs font-mono"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => handleAddDesignatedEmail('habe')}
-                    className="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-slate-950 text-white text-xs font-black flex items-center gap-1 cursor-pointer shrink-0"
-                  >
-                    <UserPlus className="w-3.5 h-3.5" />
-                    <span>إضافة</span>
-                  </button>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {habeApproverEmails.length === 0 ? (
-                    <span className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
-                      لا يوجد معتمدون معينون حالياً (المالك فقط يعتمد مشتريات Ha-Be).
-                    </span>
-                  ) : (
-                    habeApproverEmails.map((em) => (
-                      <span
-                        key={em}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#33092A] border border-red-600/30 text-xs font-mono font-bold text-[#1F1F24] dark:text-white"
-                      >
-                        <span>{em}</span>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setHabeApproverEmails((prev) => prev.filter((item) => item !== em))
-                          }
-                          className="text-rose-600 hover:text-rose-700 cursor-pointer"
-                          aria-label={`Remove ${em}`}
-                        >
-                          <X className="w-3.5 h-3.5" />
-                        </button>
-                      </span>
-                    ))
-                  )}
-                </div>
-              </div>
             </div>
 
             <button
@@ -1349,7 +1271,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
               className="px-6 py-3 rounded-2xl bg-[#D41872] hover:bg-[#8F0E54] text-white text-xs font-black flex items-center gap-2 shadow-lg cursor-pointer"
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4 text-[#7B2B82]" />}
-              <span>حفظ صلاحيات المديرين والمعتمدين (RBAC)</span>
+              <span>حفظ صلاحيات المديرين (RBAC)</span>
             </button>
           </div>
         )}
@@ -1375,15 +1297,15 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
               </button>
             </div>
 
-            {/* Executive Password Provisioning (حمزة المالك · معتمدو رواتب H-A-B-E) */}
+            {/* Executive Password Provisioning */}
             <div className="p-4 rounded-2xl bg-[#FFFDF0] dark:bg-[#1E293B] border-2 border-[#D41872] space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h4 className="text-xs sm:text-sm font-black text-[#1F1F24] dark:text-white">
-                    تعيين / تدوير كلمات المرور (حمزة الهلالي المالك · معتمدو رواتب وفواتشر H-A-B-E)
+                    تعيين / تدوير كلمة مرور المالك (حمزة الهلالي — BASIT Super Admin)
                   </h4>
                   <p className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
-                    تطبيق باسط له مالك واحد فقط (حمزة الهلالي). صلاحيات اعتماد رواتب وفواتشر شركة H-A-B-E مقصورة على معتمدي الشركة (ahmed.adly و ahmed.wahid) فقط دون عرض أسمائهم على واجهات باسط العامة.
+                    تطبيق باسط له مالك واحد فقط (حمزة الهلالي).
                   </p>
                 </div>
               </div>
@@ -1397,9 +1319,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span className="font-black text-[#1F1F24] dark:text-white">
-                          {ex.username === 'hamza'
-                            ? 'حمزة الهلالي (مالك المنصة)'
-                            : ex.fullNameAr || 'معتمد رواتب H-A-B-E'}
+                          {ex.fullNameAr || 'حمزة الهلالي (مالك المنصة)'}
                         </span>
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
@@ -1429,8 +1349,6 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   className="px-3 py-2.5 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] font-bold text-[#1F1F24] dark:text-white"
                 >
                   <option value="hamza">حمزة الهلالي (المالك والمشرف العام — BASIT Super Admin)</option>
-                  <option value="ahmed.adly">معتمد رواتب وفواتشر H-A-B-E (@ahmed.adly · HB-024)</option>
-                  <option value="ahmed.wahid">معتمد رواتب وفواتشر H-A-B-E (@ahmed.wahid · HB-025)</option>
                 </select>
                 <input
                   type="password"

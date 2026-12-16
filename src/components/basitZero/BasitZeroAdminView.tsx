@@ -83,7 +83,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
             <div className="grid grid-cols-1 gap-2 text-xs">
               <div className="rounded-xl bg-[#38003C] border border-[#F5B335]/45 p-2.5 flex items-center justify-between">
                 <div>
-                  <div className="font-black text-emerald-300">
+                  <div className="font-black text-[#FFD966]">
                     1. مبيعات الطلبات المباشرة للمطاعم (Direct GMV)
                   </div>
                   <div className="text-[10.5px] text-white/80">
@@ -202,7 +202,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
                     <div className="flex flex-wrap gap-1.5">
                       {(
                         [
-                          { status: 'approved', label: 'اعتماد ونشر', cls: 'bg-[#52B714] text-white', icon: CheckCircle2 },
+                          { status: 'approved', label: 'اعتماد ونشر', cls: 'basit-glass-btn-primary text-white border border-[#FFD966]/70', icon: CheckCircle2 },
                           { status: 'needs_info', label: 'طلب استكمال', cls: 'bg-amber-100 text-amber-900', icon: AlertTriangle },
                           { status: 'suspended', label: 'إيقاف مؤقت', cls: 'bg-slate-200 text-slate-900', icon: PauseCircle },
                           { status: 'rejected', label: 'رفض', cls: 'bg-rose-600 text-white', icon: XCircle },
@@ -316,15 +316,19 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
               <form
                 onSubmit={async (e) => {
                   e.preventDefault();
-                  await decideBzAdminGrow('expense', `exp_${Date.now()}`, 'recorded', {
-                    restaurantId: 'platform_global',
-                    descriptionAr: expDesc,
-                    amountEGP: expAmount,
-                  });
-                  setExpDesc('');
-                  setExpAmount(0);
-                  await loadOverview();
-                  onToast('تم تسجيل مصروف تشغيل BASIT ZERO في السجل المستقل.');
+                  try {
+                    await decideBzAdminGrow('expense', `exp_${Date.now()}`, 'recorded', {
+                      restaurantId: 'platform_global',
+                      descriptionAr: expDesc,
+                      amountEGP: expAmount,
+                    });
+                    setExpDesc('');
+                    setExpAmount(0);
+                    await loadOverview();
+                    onToast('تم تسجيل مصروف تشغيل BASIT ZERO في السجل المستقل.');
+                  } catch (err) {
+                    onToast(err instanceof Error ? err.message : 'تعذر تسجيل المصروف.');
+                  }
                 }}
                 className="basit-royale-card rounded-2xl p-3.5 space-y-2"
               >
@@ -377,20 +381,28 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
                     <button
                       type="button"
                       onClick={async () => {
-                        await decideBzAdminGrow('campaign', c.campaignId, 'active');
-                        await Promise.all([loadOverview(), onReloadDiscovery()]);
-                        onToast('تم تفعيل الحملة.');
+                        try {
+                          await decideBzAdminGrow('campaign', c.campaignId, 'active');
+                          await Promise.all([loadOverview(), onReloadDiscovery()]);
+                          onToast('تم تفعيل الحملة.');
+                        } catch (err) {
+                          onToast(err instanceof Error ? err.message : 'تعذر تفعيل الحملة.');
+                        }
                       }}
-                      className="min-h-[34px] px-3 rounded-lg bg-[#52B714] text-white text-[11px] font-black cursor-pointer"
+                      className="min-h-[34px] px-3 rounded-lg basit-glass-btn-primary text-white border border-[#FFD966]/70 text-[11px] font-black cursor-pointer"
                     >
                       تفعيل
                     </button>
                     <button
                       type="button"
                       onClick={async () => {
-                        await decideBzAdminGrow('campaign', c.campaignId, 'paused');
-                        await loadOverview();
-                        onToast('تم إيقاف الحملة مؤقتاً.');
+                        try {
+                          await decideBzAdminGrow('campaign', c.campaignId, 'paused');
+                          await loadOverview();
+                          onToast('تم إيقاف الحملة مؤقتاً.');
+                        } catch (err) {
+                          onToast(err instanceof Error ? err.message : 'تعذر إيقاف الحملة.');
+                        }
                       }}
                       className="min-h-[34px] px-3 rounded-lg bg-[#38003C] border border-[#F5B335]/60 text-white text-[11px] font-black cursor-pointer"
                     >
@@ -417,9 +429,13 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
                   <button
                     type="button"
                     onClick={async () => {
-                      await decideBzAdminGrow('business_contract', bc.contractId, 'active');
-                      await loadOverview();
-                      onToast('تم اعتماد ربط العقد في BASIT BUSINESS.');
+                      try {
+                        await decideBzAdminGrow('business_contract', bc.contractId, 'active');
+                        await loadOverview();
+                        onToast('تم اعتماد ربط العقد في BASIT BUSINESS.');
+                      } catch (err) {
+                        onToast(err instanceof Error ? err.message : 'تعذر اعتماد العقد.');
+                      }
                     }}
                     className="min-h-[34px] px-3 rounded-lg basit-glass-btn-primary text-white text-[11px] font-black cursor-pointer"
                   >

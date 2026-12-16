@@ -41,6 +41,7 @@ interface Phase1CartDrawerProps {
   onConvertToQuote: () => void;
   onCheckoutAndInvoice?: () => void;
   onProceedToB2BContract?: () => void;
+  onBrowseMenus?: () => void;
 }
 
 export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
@@ -55,6 +56,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
   onConvertToQuote,
   onCheckoutAndInvoice,
   onProceedToB2BContract,
+  onBrowseMenus,
 }) => {
   const [couponOpen, setCouponOpen] = useState(false);
   const [couponCode, setCouponCode] = useState('');
@@ -77,9 +79,11 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
   }, 0);
 
   const hasUnapprovedItems = items.some((i) => i.approvedPrice === null);
+  const totalQty = items.reduce((sum, i) => sum + i.quantity, 0);
 
   return (
     <div
+      dir={isRtl ? 'rtl' : 'ltr'}
       className="fixed inset-0 z-50 bg-[#250027]/85 backdrop-blur-xs flex justify-center"
       onClick={onClose}
     >
@@ -97,9 +101,10 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
               <h3 className="text-base font-black text-white">
                 {t.cartTitle}
               </h3>
-              <p className="text-xs font-bold text-[#FFD966] tabular-nums" dir="ltr">
-                {items.reduce((sum, i) => sum + i.quantity, 0)}{' '}
-                {isRtl ? 'عنصر محفوظ' : 'saved items'}
+              <p className="text-xs font-bold text-[#FFD966] tabular-nums">
+                {isRtl
+                  ? `${items.length} أصناف · ${totalQty} وجبة`
+                  : `${items.length} items · ${totalQty} units`}
               </p>
             </div>
           </div>
@@ -117,16 +122,29 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
         {/* Cart Items */}
         <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#250027]">
           {items.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-center p-8 space-y-3">
+            <div className="h-full flex flex-col items-center justify-center text-center p-8 space-y-4">
               <div className="w-20 h-20 rounded-[22px] bg-[#38003C] border border-[#F5B335]/65 text-[#FFD966] flex items-center justify-center shadow-sm">
                 <ClipboardList className="w-9 h-9" strokeWidth={1.85} />
               </div>
-              <p className="text-sm font-black text-white">{t.cartEmpty}</p>
-              <p className="text-xs font-medium text-white/80 max-w-xs leading-relaxed">
-                {isRtl
-                  ? 'أضف وجبات من مطاعم العين أو المطابخ المركزية لتعديل الكميات وإتمام الطلب.'
-                  : 'Add items from Al Ain Dining or Central Kitchens to adjust quantities and checkout.'}
-              </p>
+              <div className="space-y-1.5">
+                <p className="text-sm font-black text-white">{t.cartEmpty}</p>
+                <p className="text-xs font-medium text-white/80 max-w-xs leading-relaxed">
+                  {isRtl
+                    ? 'أضف وجبات من المنيوهات المعتمدة أو المطابخ المركزية لتعديل الكميات وإتمام التعاقد.'
+                    : 'Add meals from approved menus or central kitchens to adjust quantities and proceed.'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  if (onBrowseMenus) onBrowseMenus();
+                  else onClose();
+                }}
+                className="min-h-[46px] px-5 rounded-2xl basit-glass-btn-primary text-xs font-black text-white flex items-center justify-center gap-2 cursor-pointer shadow-md"
+              >
+                <UtensilsCrossed className="w-4 h-4 text-[#FFD966] shrink-0" />
+                <span>{isRtl ? 'استعراض المنيوهات وإضافة وجبات' : 'Browse Menus & Add Meals'}</span>
+              </button>
             </div>
           ) : (
             items.map((item) => (
@@ -151,7 +169,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                       <h4 className="text-xs sm:text-sm font-black text-white leading-snug">
                         {isRtl ? item.nameAr : item.nameEn}
                       </h4>
-                      <p className="text-[11px] font-semibold text-[#FFD966] mt-0.5 truncate">
+                      <p className="text-[11px] font-semibold text-[#FFD966] mt-0.5 leading-snug">
                         {isRtl ? item.kitchenNameAr : item.kitchenNameEn}
                       </p>
                     </div>
@@ -265,7 +283,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                 }`}
               >
                 <Ticket className="w-4 h-4 shrink-0" />
-                <span className="truncate">{isRtl ? 'استخدام قسيمة خصم' : 'Use Coupon'}</span>
+                <span className="leading-snug text-center">{isRtl ? 'استخدام قسيمة خصم' : 'Use Coupon'}</span>
               </button>
 
               <button
@@ -278,7 +296,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                 }`}
               >
                 <Wallet className="w-4 h-4 shrink-0" />
-                <span className="truncate">{isRtl ? 'استخدام رصيد' : 'Use Credit'}</span>
+                <span className="leading-snug text-center">{isRtl ? 'استخدام رصيد' : 'Use Credit'}</span>
               </button>
             </div>
 
@@ -306,7 +324,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
             )}
 
             {(appliedCoupon || useWalletCredit) && (
-              <div className="px-3 py-2 rounded-xl bg-emerald-950/60 border border-emerald-400/50 text-[11px] font-bold text-emerald-200 flex items-center gap-1.5">
+              <div className="px-3 py-2 rounded-xl bg-[#4A004F] border border-[#FFD966]/70 text-[11px] font-bold text-[#FFD966] flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                 <span>
                   {appliedCoupon
@@ -418,7 +436,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
         isRtl={isRtl}
         totalAmount={pricedSubtotal}
         currencyLabel={currencyLabel}
-        appliedCoupon={appliedCoupon}
+        appliedCoupon={appliedCoupon || (useWalletCredit ? 'CONTRACT_CREDIT' : null)}
         initialMethod={selectedMethod}
       />
     </div>

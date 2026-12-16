@@ -7,8 +7,6 @@ import {
   CalendarClock,
   FileText,
   ShoppingCart,
-  ExternalLink,
-  Smartphone,
 } from 'lucide-react';
 import {
   EIGHT_CATERING_MENUS,
@@ -19,30 +17,19 @@ import {
 import { CATERING_MEAL_PACKAGES } from '../../data/freshWorldData';
 import factoryHeroImg from '../../assets/images/sector_factory_system_1795835811281.jpg';
 import type { Phase1CartItem } from '../Phase1CartDrawer';
-import { HabeGermanMarketPortal } from '../HabeGermanMarketPortal';
 
-export type FactoryTab = 'lines' | 'shifts' | 'habe_portal';
+export type FactoryTab = 'lines' | 'shifts';
 
 interface FactorySystemSectorViewProps {
   lang: LanguageCode;
   currencyLabel: string;
   activeTab?: FactoryTab;
   onTabChange?: (tab: FactoryTab) => void;
-  isOwnerAdmin?: boolean;
-  canApproveHabePurchases?: boolean;
-  isAuthVerified?: boolean;
-  currentAuthUserEmail?: string;
-  currentUsername?: string;
-  currentEmployeeCode?: string;
-  onSessionAuthenticated?: (user: unknown) => void;
-  onGoogleSignIn?: () => void;
-  onSignOut?: () => void;
   onSelectKitchen: (id: CentralKitchenId) => void;
   onSelectMenu: (menu: OrganizedCateringMenu) => void;
   onRequestFactoryQuote: () => void;
   onOpenOperationsOrder?: () => void;
   onAddToCart: (item: Omit<Phase1CartItem, 'quantity'>) => void;
-  onShowToast: (msg: string) => void;
 }
 
 const KITCHEN_PREP_VIDEO_SRC =
@@ -74,21 +61,10 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
   currencyLabel,
   activeTab: controlledTab,
   onTabChange,
-  isOwnerAdmin = false,
-  canApproveHabePurchases = false,
-  isAuthVerified = false,
-  currentAuthUserEmail,
-  currentUsername,
-  currentEmployeeCode,
-  onSessionAuthenticated,
-  onGoogleSignIn,
-  onSignOut,
-  onSelectKitchen,
   onSelectMenu,
   onRequestFactoryQuote,
   onOpenOperationsOrder,
   onAddToCart,
-  onShowToast,
 }) => {
   const isRtl = lang === 'ar';
   const [internalTab, setInternalTab] = useState<FactoryTab>('lines');
@@ -186,12 +162,11 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
       </section>
 
       {/* Sub-navigation Tabs (Zero Duplicate Kitchens Tab) */}
-      <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl basit-royale-card shadow-xs">
+      <div className="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl basit-royale-card shadow-xs">
         {(
           [
             { id: 'lines', label: isRtl ? 'الوجبات' : 'Meal Packs' },
             { id: 'shifts', label: isRtl ? 'الورديات' : 'Shift Grid' },
-            { id: 'habe_portal', label: isRtl ? 'بوابة Ha-Be' : 'Ha-Be' },
           ] as { id: FactoryTab; label: string }[]
         ).map((tab) => (
           <button
@@ -324,48 +299,6 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
         </div>
       )}
 
-      {/* Tab 4: Live Ha-Be Germany Factory Portal & Direct Standalone App */}
-      {activeTab === 'habe_portal' && (
-        <div className="rounded-2xl basit-royale-card p-3 space-y-3">
-          <div className="rounded-xl basit-islamic-royal-surface text-white p-3 flex flex-wrap items-center justify-between gap-2.5 border border-[#FFD966]">
-            <div className="min-w-0 space-y-0.5">
-              <div className="text-xs font-black text-[#FFD966] flex items-center gap-1.5">
-                <Smartphone className="w-4 h-4 shrink-0" />
-                <span>{isRtl ? 'تطبيق Ha-Be الألمانية المستقل' : 'Ha-Be Germany Standalone App'}</span>
-              </div>
-              <div className="text-[11px] text-[#FFFFFF]/90">
-                {isRtl
-                  ? 'فتح وتثبيت تطبيق موظفي Ha-Be بشكل مستقل تماماً'
-                  : 'Launch & install Ha-Be employee app standalone'}
-              </div>
-            </div>
-            <a
-              href="/habe"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[40px] px-3.5 rounded-xl bg-[#38003C] hover:bg-[#4A004F] border border-[#FFD966] text-[#FFD966] text-[11px] font-black inline-flex items-center gap-1.5 shadow-sm shrink-0"
-            >
-              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-              <span>{isRtl ? 'فتح / تثبيت Ha-Be المستقل' : 'Open Standalone Ha-Be'}</span>
-            </a>
-          </div>
-
-          <HabeGermanMarketPortal
-            isRtl={isRtl}
-            onAddAuditLog={() => {}}
-            isAuthVerified={isAuthVerified}
-            isOwnerAdmin={isOwnerAdmin}
-            canApproveHabePurchases={canApproveHabePurchases}
-            currentAuthUserEmail={currentAuthUserEmail}
-            currentUsername={currentUsername}
-            currentEmployeeCode={currentEmployeeCode}
-            onSessionAuthenticated={onSessionAuthenticated}
-            onGoogleSignIn={onGoogleSignIn}
-            onSignOut={onSignOut}
-            onShowToast={onShowToast}
-          />
-        </div>
-      )}
     </div>
   );
 };

@@ -53,7 +53,6 @@ import {
 import { Service3DIcon } from './Service3DIcon';
 import { VoucherCouponCard } from './VoucherCouponCard';
 import { BasitBrandMark } from './BasitBrandMark';
-import { HabeGermanMarketPortal } from './HabeGermanMarketPortal';
 import { submitEmployeeCouponRequest } from '../services/faydFirestoreService';
 import kidsCircusImg from '../assets/images/al_ain_kids_circus_fun_1794529872787.jpg';
 import oudNightImg from '../assets/images/al_ain_oud_oriental_night_1794529872267.jpg';
@@ -71,7 +70,6 @@ interface AlAinVisitorWorldViewProps {
   onOpenCamelLiverModal?: () => void;
   onAddAuditLog?: (actionAr: string, actionEn: string, details: string) => void;
   onOpenWideMenuPdf?: () => void;
-  canApproveHabePurchases?: boolean;
   isOwnerAdmin?: boolean;
   isAuthVerified?: boolean;
   isGuestMode?: boolean;
@@ -94,7 +92,6 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
   onOpenCamelLiverModal,
   onAddAuditLog,
   onOpenWideMenuPdf,
-  canApproveHabePurchases = false,
   isOwnerAdmin = false,
   isAuthVerified,
   isGuestMode = false,
@@ -309,7 +306,6 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
     { id: 'al_ain_oriental_nights', ar: 'ليالي الطرب الشرقي', en: 'Oriental Nights' },
     { id: 'al_ain_coupons', ar: 'قسائم الشراء والكاش باك', en: 'Shopping & Cashback Vouchers' },
     { id: 'al_ain_occasions', ar: 'المناسبات والاحتفالات', en: 'Occasions' },
-    { id: 'al_ain_habe', ar: 'منصة Ha-Be المباشرة', en: 'Ha-Be Point' },
   ].filter((tab) =>
     isGuestMode
       ? tab.id === 'al_ain_restaurants' || tab.id === 'seasonal_provisions' || tab.id === 'al_ain_coupons'
@@ -356,25 +352,6 @@ export const AlAinVisitorWorldView: React.FC<AlAinVisitorWorldViewProps> = ({
           );
         })}
       </div>
-
-      {/* 0) STANDALONE HA-BE (BA_HE) DIRECT EMPLOYEE PLATFORM */}
-      {activeSection === 'al_ain_habe' && (
-        <HabeGermanMarketPortal
-          isRtl={isRtl}
-          onClose={() => onNavigateSection('al_ain_restaurants')}
-          onAddAuditLog={onAddAuditLog || (() => {})}
-          onShowToast={onShowToast || (() => {})}
-          onOpenWideMenuPdf={onOpenWideMenuPdf}
-          canApproveHabePurchases={canApproveHabePurchases}
-          isOwnerAdmin={isOwnerAdmin}
-          currentAuthUserEmail={currentAuthUserEmail || firebaseUser?.email || ''}
-          currentUsername={currentUsername}
-          currentEmployeeCode={currentEmployeeCode}
-          isAuthVerified={typeof isAuthVerified === 'boolean' ? isAuthVerified : Boolean(firebaseUser?.emailVerified)}
-          onGoogleSignIn={onRequireSignIn}
-          onSignOut={onSignOut}
-        />
-      )}
 
       {/* 1) SINGLE RESTAURANT DETAIL PAGE (Poster 1 Phone #4: Stars, Time, Order Now, Tabs, Add to Cart) */}
       {activeRestaurant && (() => {

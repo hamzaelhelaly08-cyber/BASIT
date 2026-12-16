@@ -181,11 +181,11 @@ function render3DCategoryIcon(kind: EntertainmentIconKind) {
     case 'honeymoon':
       return <Plane className="w-4 h-4 text-[#D000A8]" strokeWidth={2.2} />;
     case 'hajj_umrah':
-      return <MoonStar className="w-4 h-4 text-[#52B714]" strokeWidth={2.2} />;
+      return <MoonStar className="w-4 h-4 text-[#FFD966]" strokeWidth={2.2} />;
     case 'talent':
       return <Trophy className="w-4 h-4 text-[#D000A8]" strokeWidth={2.2} />;
     case 'resort':
-      return <Palmtree className="w-4 h-4 text-[#52B714]" strokeWidth={2.2} />;
+      return <Palmtree className="w-4 h-4 text-[#D000A8]" strokeWidth={2.2} />;
     case 'spa':
       return <Sparkles className="w-4 h-4 text-[#0EA5E9]" strokeWidth={2.2} />;
     case 'salt':
@@ -332,7 +332,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
           <button
             type="button"
             onClick={() => onNavigateTab('baset_food_benefits')}
-            className="absolute bottom-2 start-2 px-2.5 py-1 rounded-full bg-[linear-gradient(135deg,#65C41C,#459D0E)] border border-white/85 text-white shadow-lg flex flex-col items-center leading-tight cursor-pointer active:scale-95 transition-transform"
+            className="absolute bottom-2 start-2 px-2.5 py-1 rounded-full bg-[linear-gradient(135deg,#FFD966,#F5B335)] border border-white/90 text-[#250027] shadow-lg flex flex-col items-center leading-tight cursor-pointer active:scale-95 transition-transform"
           >
             <span className="text-[9px] font-bold">{isRtl ? 'علينا تمور' : 'Free Dates'}</span>
             <span className="text-[11px] font-black">{isRtl ? '700 جرام' : '700g'}</span>
@@ -471,7 +471,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
                     alt={isRtl ? cat.titleAr : cat.titleEn}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute bottom-1.5 start-1.5 w-6 h-6 rounded-lg bg-[#350930]/90 border border-[#F5B335]/70 shadow-xs flex items-center justify-center">
                     {render3DCategoryIcon(cat.iconKind)}
@@ -499,6 +499,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
       {/* Category Detail & Reservation Modal */}
       {selectedCategory && (
         <div
+          dir={isRtl ? 'rtl' : 'ltr'}
           className="fixed inset-0 z-50 bg-[#250027]/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3"
           onClick={() => setSelectedCategory(null)}
         >
