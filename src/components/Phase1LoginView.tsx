@@ -22,9 +22,11 @@ import {
   Trash2,
   UserRound,
   X,
+  Gift,
 } from 'lucide-react';
 import type { LanguageCode } from '../data/phase1Data';
 import type { CanonicalRole } from '../types/rbac';
+import type { RewardNotificationItem } from '../types/dailyRewards';
 import { BASIT_OFFICIAL_LOGO_PNG } from './BasitBrandMark';
 import {
   clearLastSocialAuthError,
@@ -80,6 +82,10 @@ interface Phase1LoginViewProps {
   redemptions?: BasetRedemptionRecord[];
   rfqCount?: number;
   cardRecord?: BasetCardRecord | null;
+  rewardPoints?: number;
+  rewardCashbackEgp?: number;
+  rewardNotifications?: RewardNotificationItem[];
+  onOpenDailyRewards?: () => void;
   onOtpVerified: (session: OtpCustomerSession) => void;
   onFirebaseAuthSuccess?: (user: User) => void;
   onActivationCodeRedeemed?: (card: BasetCardRecord | null) => void;
@@ -190,6 +196,10 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
   redemptions = [],
   rfqCount = 0,
   cardRecord = null,
+  rewardPoints = 0,
+  rewardCashbackEgp = 0,
+  rewardNotifications = [],
+  onOpenDailyRewards,
   onOtpVerified,
   onFirebaseAuthSuccess,
   onActivationCodeRedeemed,
@@ -283,7 +293,10 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
     (isRtl ? 'عضو باسط' : 'BASIT Member');
   const activeEmail = otpSession?.email || googleEmail || '';
   const loyaltyPoints =
-    (cardRecord?.status === 'active' ? 100 : 0) + redemptionsCount * 50 + rfqCount * 25;
+    (cardRecord?.status === 'active' ? 100 : 0) +
+    redemptionsCount * 50 +
+    rfqCount * 25 +
+    rewardPoints;
 
   useEffect(() => {
     const pendingErr = getLastSocialAuthErrorMessage(lang);
@@ -716,6 +729,35 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
             </div>
           </button>
 
+          {onOpenDailyRewards && (
+            <button
+              type="button"
+              onClick={onOpenDailyRewards}
+              className="w-full rounded-[20px] bg-[#38003C] border border-[#FFD966]/70 hover:border-[#FFD966] px-4 py-2.5 text-white flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition-all shadow-sm"
+            >
+              <div className="flex items-center gap-2.5 text-start min-w-0">
+                <span className="w-9 h-9 rounded-xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8)] border border-[#FFD966]/70 text-[#FFD966] flex items-center justify-center shrink-0">
+                  <Gift className="w-4.5 h-4.5" />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-xs font-black text-[#FFD966]">
+                    {isRtl ? 'عجلة جوائز باسط اليومية' : 'BASIT Daily Rewards Wheel'}
+                  </div>
+                  <div className="text-[10.5px] font-bold text-white/80">
+                    {rewardCashbackEgp > 0
+                      ? isRtl
+                        ? `كاش باك متاح: ${rewardCashbackEgp} ج.م · لف لربح المزيد`
+                        : `Available Cashback: ${rewardCashbackEgp} EGP · Spin now`
+                      : isRtl
+                        ? 'احصل على نقاط، كاش باك، وقسائم يومية'
+                        : 'Win daily points, cashback & vouchers'}
+                  </div>
+                </div>
+              </div>
+              <RowChevron className="w-4 h-4 text-[#FFD966] shrink-0" />
+            </button>
+          )}
+
           {/* PHONE 4 6 MENU LIST ROWS */}
           <section className="rounded-[24px] basit-royale-card border border-[#F5B335]/75 overflow-hidden divide-y divide-[#F5B335]/25 shadow-md">
             {accountMenuRows.map((row) => {
@@ -929,6 +971,30 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
 
               {activeSheet === 'notifications' && (
                 <div className="space-y-2 text-xs">
+                  {rewardNotifications.slice(0, 8).map((notif) => (
+                    <div
+                      key={notif.notifId}
+                      className={`p-3 rounded-xl border space-y-1 ${
+                        notif.read
+                          ? 'bg-[#38003C]/80 border-[#F5B335]/35'
+                          : 'bg-[#4A004F] border-[#FFD966]'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-black text-[#FFD966]">
+                          {isRtl ? notif.titleAr : notif.titleEn}
+                        </span>
+                        {!notif.read && (
+                          <span className="px-1.5 py-0.5 rounded-md bg-[#FFD966] text-[#250027] text-[9px] font-black">
+                            {isRtl ? 'جديد' : 'New'}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[11px] text-white/90">
+                        {isRtl ? notif.bodyAr : notif.bodyEn}
+                      </p>
+                    </div>
+                  ))}
                   <div className="p-3 rounded-xl bg-[#38003C] border border-[#F5B335]/45 space-y-1">
                     <div className="font-black text-[#FFD966]">
                       {isRtl ? 'عرض التمور والمزايا مفعل الآن' : 'Seasonal Dates & Card Perks Live'}

@@ -11,7 +11,8 @@ export type ExtendedAppRoute =
   | 'gnh_export'
   | 'basit_zero'
   | 'ai_studio'
-  | 'orders';
+  | 'orders'
+  | 'daily_rewards';
 
 interface MobileHeaderProps {
   activeRoute: ExtendedAppRoute;

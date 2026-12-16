@@ -56,7 +56,7 @@ const NAV_TABS: NavTabItem[] = [
     labelAr: 'المزايا',
     labelEn: 'Benefits',
     icon: Crown,
-    matchRoutes: ['card'],
+    matchRoutes: ['card', 'daily_rewards'],
   },
   {
     id: 'orders',

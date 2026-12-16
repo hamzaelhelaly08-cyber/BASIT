@@ -14,6 +14,7 @@ import {
   ArrowLeft,
   ArrowRight,
   X,
+  Sparkles,
 } from 'lucide-react';
 import type { LanguageCode } from '../data/phase1Data';
 import {
@@ -37,6 +38,9 @@ interface BasetCardShowcaseViewProps {
   defaultName?: string;
   isOwnerAdmin?: boolean;
   defaultActivationCode?: string;
+  rewardPoints?: number;
+  rewardCashbackEgp?: number;
+  onOpenDailyRewards?: () => void;
   onNavigateTab: (tab: BasetProgramTab) => void;
   onBackHome: () => void;
   onOpenAccount?: () => void;
@@ -128,6 +132,9 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
   defaultName = '',
   isOwnerAdmin = false,
   defaultActivationCode = '',
+  rewardPoints = 0,
+  rewardCashbackEgp = 0,
+  onOpenDailyRewards,
   onNavigateTab,
   onBackHome,
   onOpenAccount,
@@ -439,6 +446,57 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
           <Gift className="w-4.5 h-4.5 text-[#FFD966]" />
           <span>{isRtl ? 'تفاصيل المزايا' : 'Explore Benefit Details'}</span>
         </button>
+      </section>
+
+      {/* SYNCED BASIT DAILY REWARDS LINKED TO CARD */}
+      <section className="rounded-[22px] basit-royale-card border border-[#FFD966]/70 p-4 space-y-3 shadow-xs">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="w-8 h-8 rounded-xl bg-[#38003C] border border-[#FFD966]/70 text-[#FFD966] flex items-center justify-center shrink-0">
+              <Sparkles className="w-4 h-4" />
+            </span>
+            <div>
+              <h3 className="text-xs font-black text-[#FFD966]">
+                {isRtl ? 'رصيد عجلة الجوائز المرتبط بالكارت' : 'Linked Daily Rewards Balance'}
+              </h3>
+              <p className="text-[10px] font-bold text-white/80">
+                {isRtl
+                  ? 'نقاط باسط والكاش باك الترويجي تضاف تلقائياً لحسابك'
+                  : 'BASIT points and promo cashback sync directly with your card'}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
+          <div className="p-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/50 text-center">
+            <div className="text-[10px] font-bold text-white/75">
+              {isRtl ? 'نقاط المكافآت' : 'Reward Points'}
+            </div>
+            <div className="text-base font-black text-[#FFD966] tabular-nums">
+              {rewardPoints} {isRtl ? 'نقطة' : 'pts'}
+            </div>
+          </div>
+          <div className="p-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/50 text-center">
+            <div className="text-[10px] font-bold text-white/75">
+              {isRtl ? 'كاش باك ترويجي' : 'Promo Cashback'}
+            </div>
+            <div className="text-base font-black text-[#FFD966] tabular-nums">
+              {rewardCashbackEgp} {isRtl ? 'ج.م' : 'EGP'}
+            </div>
+          </div>
+        </div>
+
+        {onOpenDailyRewards && (
+          <button
+            type="button"
+            onClick={onOpenDailyRewards}
+            className="w-full min-h-[44px] rounded-full bg-[linear-gradient(135deg,#FFD966,#F5B335)] text-[#250027] text-xs font-black flex items-center justify-center gap-2 shadow-md hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer"
+          >
+            <Gift className="w-4 h-4" />
+            <span>{isRtl ? 'لف عجلة جوائز باسط اليومية' : 'Open BASIT Daily Rewards Wheel'}</span>
+          </button>
+        )}
       </section>
 
       {/* REAL OWNER-AUTHORIZED ACTIVATION FORM / ACTIVE CONTROLS */}

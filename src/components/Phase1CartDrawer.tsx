@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ClipboardList,
   X,
@@ -14,9 +14,15 @@ import {
   UtensilsCrossed,
   CreditCard,
   Building,
+  Gift,
 } from 'lucide-react';
 import { LanguageCode, PHASE1_I18N } from '../data/phase1Data';
 import { InteractivePaymentModal, PaymentMethodTab } from './InteractivePaymentModal';
+import {
+  consumeCartRewardBenefit,
+  validateCartRewardBenefit,
+} from '../services/dailyRewardsService';
+import type { ValidateBenefitResponse } from '../types/dailyRewards';
 
 export interface Phase1CartItem {
   id: string;
@@ -42,6 +48,9 @@ interface Phase1CartDrawerProps {
   onCheckoutAndInvoice?: () => void;
   onProceedToB2BContract?: () => void;
   onBrowseMenus?: () => void;
+  prefilledCouponCode?: string | null;
+  onRewardBenefitChanged?: () => void;
+  onShowToast?: (msg: string) => void;
 }
 
 export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
@@ -57,6 +66,9 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
   onCheckoutAndInvoice,
   onProceedToB2BContract,
   onBrowseMenus,
+  prefilledCouponCode = null,
+  onRewardBenefitChanged,
+  onShowToast,
 }) => {
   const [couponOpen, setCouponOpen] = useState(false);
   const [couponCode, setCouponCode] = useState('');
@@ -65,11 +77,9 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
   const [selectedMethod, setSelectedMethod] = useState<PaymentMethodTab>('instapay');
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
-
-  if (!isOpen) return null;
-
-  const isRtl = lang === 'ar';
-  const t = PHASE1_I18N[lang];
+  const [validatedBenefit, setValidatedBenefit] = useState<ValidateBenefitResponse | null>(null);
+  const [benefitError, setBenefitError] = useState<string | null>(null);
+  const [validatingBenefit, setValidatingBenefit] = useState(false);
 
   const pricedSubtotal = items.reduce((acc, item) => {
     if (typeof item.approvedPrice === 'number') {
@@ -77,6 +87,59 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
     }
     return acc;
   }, 0);
+
+  useEffect(() => {
+    if (isOpen && prefilledCouponCode && prefilledCouponCode.trim()) {
+      const normalized = prefilledCouponCode.trim().toUpperCase();
+      setCouponCode(normalized);
+      setAppliedCoupon(normalized);
+      setCouponOpen(true);
+    }
+  }, [isOpen, prefilledCouponCode]);
+
+  useEffect(() => {
+    if (!isOpen || items.length === 0 || (!appliedCoupon && !useWalletCredit)) {
+      setValidatedBenefit(null);
+      setBenefitError(null);
+      return;
+    }
+    let active = true;
+    setValidatingBenefit(true);
+    setBenefitError(null);
+    void validateCartRewardBenefit({
+      subtotalEgp: pricedSubtotal,
+      couponCode: appliedCoupon || undefined,
+      applyCashback: useWalletCredit,
+    })
+      .then((res) => {
+        if (!active) return;
+        setValidatedBenefit(res);
+        const errs = [res.couponErrorAr, res.cashbackErrorAr].filter(Boolean);
+        setBenefitError(errs.length > 0 ? errs.join(' · ') : null);
+      })
+      .catch((err) => {
+        if (!active) return;
+        setValidatedBenefit(null);
+        setBenefitError(
+          err instanceof Error
+            ? err.message
+            : 'يرجى تسجيل الدخول لتطبيق قسائم أو رصيد مكافآت باسط.'
+        );
+      })
+      .finally(() => {
+        if (active) setValidatingBenefit(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [isOpen, items.length, pricedSubtotal, appliedCoupon, useWalletCredit]);
+
+  if (!isOpen) return null;
+
+  const isRtl = lang === 'ar';
+  const t = PHASE1_I18N[lang];
+  const effectiveDiscount = validatedBenefit ? validatedBenefit.totalDiscountEgp : 0;
+  const effectiveTotal = validatedBenefit ? validatedBenefit.finalTotalEgp : pricedSubtotal;
 
   const hasUnapprovedItems = items.some((i) => i.approvedPrice === null);
   const totalQty = items.reduce((sum, i) => sum + i.quantity, 0);
@@ -240,11 +303,27 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
             )}
 
             {/* Total Pill */}
-            <div className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-[#4A004F] border border-[#F5B335]/55 text-xs">
-              <span className="font-bold text-white/90">{t.cartSubtotal}</span>
-              <span className="text-base font-black text-[#FFD966] tabular-nums" dir="ltr">
-                {pricedSubtotal.toLocaleString()} {currencyLabel}
-              </span>
+            <div className="px-3.5 py-2.5 rounded-2xl bg-[#4A004F] border border-[#F5B335]/55 text-xs space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-white/90">{t.cartSubtotal}</span>
+                <span className="text-sm font-black text-[#FFD966] tabular-nums" dir="ltr">
+                  {pricedSubtotal.toLocaleString()} {currencyLabel}
+                </span>
+              </div>
+              {effectiveDiscount > 0 && (
+                <>
+                  <div className="flex items-center justify-between text-[11px] text-emerald-300 font-black">
+                    <span>{isRtl ? 'خصم ومكافآت باسط' : 'BASIT Rewards Discount'}</span>
+                    <span dir="ltr">-{effectiveDiscount.toLocaleString()} {currencyLabel}</span>
+                  </div>
+                  <div className="flex items-center justify-between pt-1 border-t border-[#F5B335]/30">
+                    <span className="font-black text-white">{isRtl ? 'الصافي بعد الخصم' : 'Net Total'}</span>
+                    <span className="text-base font-black text-[#FFD966] tabular-nums" dir="ltr">
+                      {effectiveTotal.toLocaleString()} {currencyLabel}
+                    </span>
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Primary Royal Purple Proceed to B2B Contract CTA */}
@@ -306,9 +385,21 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                   type="text"
                   value={couponCode}
                   onChange={(e) => setCouponCode(e.target.value)}
-                  placeholder={isRtl ? 'أدخل كود القسيمة (مثل CE-DEMO-DINE)' : 'Enter voucher code'}
+                  placeholder={isRtl ? 'أدخل كود القسيمة (مثل BASIT-RW-...)' : 'Enter voucher code'}
                   className="flex-1 px-3 py-2 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white placeholder:text-white/55 focus:outline-none focus:border-[#FFD966]"
                 />
+                {appliedCoupon && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAppliedCoupon(null);
+                      setCouponCode('');
+                    }}
+                    className="min-h-[40px] px-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/50 text-[11px] font-black text-white/80 cursor-pointer shrink-0"
+                  >
+                    {isRtl ? 'إلغاء' : 'Clear'}
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => {
@@ -318,23 +409,46 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                   }}
                   className="min-h-[44px] px-4 rounded-xl basit-glass-btn-primary text-xs font-black cursor-pointer shrink-0"
                 >
-                  {isRtl ? 'تطبيق' : 'Apply'}
+                  {validatingBenefit ? '...' : isRtl ? 'تطبيق' : 'Apply'}
                 </button>
               </div>
             )}
 
-            {(appliedCoupon || useWalletCredit) && (
-              <div className="px-3 py-2 rounded-xl bg-[#4A004F] border border-[#FFD966]/70 text-[11px] font-bold text-[#FFD966] flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                <span>
-                  {appliedCoupon
-                    ? isRtl
-                      ? `تم إرفاق القسيمة (${appliedCoupon}) للمراجعة مع الطلب.`
-                      : `Coupon (${appliedCoupon}) attached to order review.`
-                    : isRtl
-                      ? 'تم تفعيل طلب الخصم من رصيد الحساب / التعاقد.'
-                      : 'Account/Contract credit request attached.'}
-                </span>
+            {benefitError && (
+              <div className="px-3 py-2 rounded-xl bg-rose-950/70 border border-rose-400/55 text-[11px] font-bold text-rose-200 flex items-start gap-1.5">
+                <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                <span>{benefitError}</span>
+              </div>
+            )}
+
+            {(appliedCoupon || useWalletCredit) && !benefitError && validatedBenefit && (
+              <div className="px-3 py-2 rounded-xl bg-[#4A004F] border border-[#FFD966]/70 text-[11px] font-bold text-[#FFD966] space-y-1">
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>
+                    {validatedBenefit.couponValid && validatedBenefit.couponCodeApplied
+                      ? isRtl
+                        ? `تم تطبيق القسيمة (${validatedBenefit.couponCodeApplied}) بخصم ${validatedBenefit.couponDiscountEgp} ج.م`
+                        : `Voucher (${validatedBenefit.couponCodeApplied}) applied: -${validatedBenefit.couponDiscountEgp} EGP`
+                      : validatedBenefit.cashbackAppliedEgp > 0
+                        ? isRtl
+                          ? `تم تطبيق ${validatedBenefit.cashbackAppliedEgp} ج.م من الكاش باك الترويجي`
+                          : `${validatedBenefit.cashbackAppliedEgp} EGP promo cashback applied`
+                        : isRtl
+                          ? 'تم التحقق من المكافأة بنجاح'
+                          : 'Reward benefit verified'}
+                  </span>
+                </div>
+                {validatedBenefit.giftItemLabelAr && (
+                  <div className="flex items-center gap-1.5 text-emerald-300">
+                    <Gift className="w-3.5 h-3.5 shrink-0" />
+                    <span>
+                      {isRtl
+                        ? `هدية إضافية مرفقة بالطلب: ${validatedBenefit.giftItemLabelAr}`
+                        : `Bonus gift attached: ${validatedBenefit.giftItemLabelAr}`}
+                    </span>
+                  </div>
+                )}
               </div>
             )}
 
@@ -434,10 +548,37 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
         isOpen={paymentModalOpen}
         onClose={() => setPaymentModalOpen(false)}
         isRtl={isRtl}
-        totalAmount={pricedSubtotal}
+        totalAmount={effectiveTotal}
         currencyLabel={currencyLabel}
-        appliedCoupon={appliedCoupon || (useWalletCredit ? 'CONTRACT_CREDIT' : null)}
+        appliedCoupon={null}
         initialMethod={selectedMethod}
+        onPaymentSuccess={(_method, refId) => {
+          if (validatedBenefit && (validatedBenefit.couponValid || validatedBenefit.cashbackAppliedEgp > 0)) {
+            void consumeCartRewardBenefit({
+              orderRef: refId,
+              subtotalEgp: pricedSubtotal,
+              couponCode: validatedBenefit.couponCodeApplied || undefined,
+              applyCashback: validatedBenefit.cashbackAppliedEgp > 0,
+            })
+              .then(() => {
+                setAppliedCoupon(null);
+                setCouponCode('');
+                setUseWalletCredit(false);
+                setValidatedBenefit(null);
+                onRewardBenefitChanged?.();
+                onShowToast?.(
+                  isRtl
+                    ? `تم إتمام الطلب (${refId}) وتطبيق مكافأة باسط بنجاح.`
+                    : `Order (${refId}) completed with BASIT reward applied.`
+                );
+              })
+              .catch((err) => {
+                onShowToast?.(
+                  err instanceof Error ? err.message : 'تعذر تسجيل استهلاك المكافأة على الطلب.'
+                );
+              });
+          }
+        }}
       />
     </div>
   );

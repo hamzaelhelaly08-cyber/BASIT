@@ -66,6 +66,7 @@ interface OwnerFinanceSectorGateViewProps {
   onOpenPrintableReport?: () => void;
   onOpenDocBuilder?: () => void;
   onOpenGeminiAssistant?: () => void;
+  onOpenRewardsAdmin?: () => void;
   onGeminiAction?: (res: GeminiAssistantResponse) => void;
 }
 
@@ -81,6 +82,7 @@ export const OwnerFinanceSectorGateView: React.FC<
   onOpenPrintableReport,
   onOpenDocBuilder,
   onOpenGeminiAssistant,
+  onOpenRewardsAdmin,
   onGeminiAction,
 }) => {
   const isRtl = lang === 'ar';
@@ -704,6 +706,16 @@ export const OwnerFinanceSectorGateView: React.FC<
                 >
                   <Receipt className="w-4 h-4 text-[#FFD966]" />
                   <span>{isRtl ? 'منشئ الدفاتر والفواتير الضريبية' : 'Ledgers & Tax Invoices'}</span>
+                </button>
+              )}
+              {onOpenRewardsAdmin && (
+                <button
+                  type="button"
+                  onClick={onOpenRewardsAdmin}
+                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8)] border border-[#FFD966] text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
+                >
+                  <Gift className="w-4 h-4 text-[#FFD966]" />
+                  <span>{isRtl ? 'إدارة عجلة الجوائز والميزانية' : 'Daily Rewards Admin'}</span>
                 </button>
               )}
               <button

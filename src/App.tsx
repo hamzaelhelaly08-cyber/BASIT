@@ -73,6 +73,9 @@ import type { BzCartItem } from './components/basitZero/BasitZeroCustomerView';
 import { ExclusivePromoModule } from './components/promo/ExclusivePromoModule';
 import { OrdersHubView } from './components/OrdersHubView';
 import { GeminiAssistantModal } from './components/GeminiAssistantModal';
+import { BasitDailyRewardsView } from './components/rewards/BasitDailyRewardsView';
+import { fetchDailyRewardsState } from './services/dailyRewardsService';
+import type { PublicDailyRewardsStateResponse } from './types/dailyRewards';
 import type { PrintableDocData, PrintableDocType } from './types/dashboard';
 import type { GeminiAssistantResponse } from './services/aiAssistantService';
 const PrintableReportModal = React.lazy(() =>
@@ -110,6 +113,7 @@ const ROUTE_TITLES_AR: Record<ExtendedAppRoute, string> = {
   gnh_export: 'حصاد النيل الأخضر',
   basit_zero: 'BASIT ZERO',
   ai_studio: 'الاستوديو الذكي والـ 3D',
+  daily_rewards: 'عجلة الجوائز اليومية',
 };
 
 const ROUTE_TITLES_EN: Record<ExtendedAppRoute, string> = {
@@ -129,6 +133,7 @@ const ROUTE_TITLES_EN: Record<ExtendedAppRoute, string> = {
   gnh_export: 'Green Nile Harvest',
   basit_zero: 'BASIT ZERO',
   ai_studio: 'Smart AI & 3D Studio',
+  daily_rewards: 'BASIT Daily Rewards',
 };
 
 export default function App() {
@@ -190,6 +195,13 @@ export default function App() {
   const [cardLoading, setCardLoading] = useState(false);
   const [cardRecord, setCardRecord] = useState<BasetCardRecord | null>(null);
   const [cardRedemptions, setCardRedemptions] = useState<BasetRedemptionRecord[]>([]);
+
+  // BASIT Daily Rewards state
+  const [rewardsState, setRewardsState] = useState<PublicDailyRewardsStateResponse | null>(null);
+  const [dailyRewardsInitialTab, setDailyRewardsInitialTab] = useState<
+    'wheel' | 'wallet' | 'notifications' | 'admin'
+  >('wheel');
+  const [cartPrefilledCoupon, setCartPrefilledCoupon] = useState<string | null>(null);
 
   const currencyLabel = useMemo(() => {
     const matched = SUPPORTED_COUNTRIES.find((c) => c.code === country);
@@ -334,6 +346,19 @@ export default function App() {
     }
   }, [activeRoute, refreshBasetCard]);
 
+  const refreshRewardsState = useCallback(async () => {
+    try {
+      const data = await fetchDailyRewardsState();
+      setRewardsState(data);
+    } catch {
+      // ignore if temporarily offline
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshRewardsState();
+  }, [refreshRewardsState, otpSession?.uid, firebaseUser?.uid]);
+
   useEffect(() => {
     let active = true;
     void safeFetchJson<{ ok?: boolean; requests?: Phase1RfqSubmission[] }>(
@@ -442,6 +467,9 @@ export default function App() {
         navigateTo('basit_zero');
       } else if (section === 'ai_studio') {
         navigateTo('ai_studio');
+      } else if (section === 'daily_rewards') {
+        setDailyRewardsInitialTab('wheel');
+        navigateTo('daily_rewards');
       } else if (section === 'join_kitchen') {
         navigateTo('central_kitchens');
         setActiveCateringModal('kitchen_partner_apply');
@@ -647,6 +675,8 @@ export default function App() {
                 isAuthenticated={Boolean(firebaseUser || otpSession)}
                 userDisplayName={otpSession?.fullName || firebaseUser?.displayName || undefined}
                 cartCount={totalCartCount}
+                rewardUnreadCount={rewardsState?.userSummary.unreadNotificationsCount || 0}
+                rewardPointsBalance={rewardsState?.userSummary.pointsBalance || 0}
                 onToggleLanguage={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
                 onNavigateSection={handleLegacySectionNavigate}
                 onOpenAuthGate={openAuthGate}
@@ -731,6 +761,31 @@ export default function App() {
                   onShowToast={showToast}
                 />
               </React.Suspense>
+            )}
+
+            {/* BASIT DAILY REWARDS WHEEL & WALLET */}
+            {activeRoute === 'daily_rewards' && (
+              <BasitDailyRewardsView
+                lang={lang}
+                isAuthenticated={Boolean(firebaseUser || otpSession)}
+                isOwnerAdmin={isOwnerAdmin}
+                initialTab={dailyRewardsInitialTab}
+                onRequireAuth={openAuthGate}
+                onOpenCartWithCoupon={(code) => {
+                  if (code) setCartPrefilledCoupon(code);
+                  setCartOpen(true);
+                }}
+                onOpenCardView={() => {
+                  setBasetTab('baset_card');
+                  navigateTo('card');
+                }}
+                onRewardSettled={() => {
+                  void refreshRewardsState();
+                  void refreshBasetCard();
+                }}
+                onBackHome={() => navigateTo('home')}
+                onToast={showToast}
+              />
             )}
 
             {/* MY ORDERS HUB */}
@@ -854,6 +909,12 @@ export default function App() {
                   defaultName={firebaseUser?.displayName || otpSession?.fullName || ''}
                   isOwnerAdmin={isOwnerAdmin}
                   defaultActivationCode={otpSession?.employeeCode || ''}
+                  rewardPoints={rewardsState?.userSummary.pointsBalance || 0}
+                  rewardCashbackEgp={rewardsState?.userSummary.activeCashbackEgp || 0}
+                  onOpenDailyRewards={() => {
+                    setDailyRewardsInitialTab('wheel');
+                    navigateTo('daily_rewards');
+                  }}
                   onNavigateTab={setBasetTab}
                   onBackHome={() => navigateTo('home')}
                   onOpenAccount={openAccountHub}
@@ -951,6 +1012,10 @@ export default function App() {
               onOpenDocBuilder={() => setDocBuilderModalOpen(true)}
               onOpenGeminiAssistant={() => setGeminiModalOpen(true)}
               onGeminiAction={handleGeminiGlobalAction}
+              onOpenRewardsAdmin={() => {
+                setDailyRewardsInitialTab('admin');
+                navigateTo('daily_rewards');
+              }}
             />
           )}
 
@@ -988,6 +1053,13 @@ export default function App() {
               redemptions={cardRedemptions}
               rfqCount={rfqSubmissions.length}
               cardRecord={cardRecord}
+              rewardPoints={rewardsState?.userSummary.pointsBalance || 0}
+              rewardCashbackEgp={rewardsState?.userSummary.activeCashbackEgp || 0}
+              rewardNotifications={rewardsState?.userSummary.notifications || []}
+              onOpenDailyRewards={() => {
+                setDailyRewardsInitialTab('wheel');
+                navigateTo('daily_rewards');
+              }}
               onOtpVerified={(session) => {
                 setOtpSession(session);
                 showToast(`مرحباً ${session.fullName}`);
@@ -1085,6 +1157,12 @@ export default function App() {
             setCartOpen(false);
             navigateTo('menus');
           }}
+          prefilledCouponCode={cartPrefilledCoupon}
+          onRewardBenefitChanged={() => {
+            setCartPrefilledCoupon(null);
+            void refreshRewardsState();
+          }}
+          onShowToast={showToast}
           onConvertToQuote={() => {
             setCartOpen(false);
             navigateTo('business');

@@ -17,6 +17,7 @@ import {
   Menu,
   Rocket,
   Box,
+  Gift,
 } from 'lucide-react';
 import type { LanguageCode, CentralKitchenId } from '../data/phase1Data';
 import { BASIT_OFFICIAL_LOGO_PNG } from './BasitBrandMark';
@@ -44,6 +45,8 @@ interface Phase1HomeViewProps {
   isAuthenticated?: boolean;
   userDisplayName?: string;
   cartCount?: number;
+  rewardUnreadCount?: number;
+  rewardPointsBalance?: number;
   onToggleLanguage?: () => void;
   onNavigateSection: (section: string, kitchenId?: CentralKitchenId) => void;
   onOpenAuthGate: () => void;
@@ -56,6 +59,8 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
   lang,
   isOwnerAdmin = false,
   cartCount = 0,
+  rewardUnreadCount = 0,
+  rewardPointsBalance = 0,
   onToggleLanguage,
   onNavigateSection,
   onOpenAuthGate,
@@ -281,6 +286,14 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
         keywords: 'ذكاء شات صوت مباشر تفريغ بحث دلالي فرز تقييم 3D مجسم chatbot live voice transcribe',
         icon: Sparkles,
         onClick: () => onNavigateSection('ai_studio'),
+      },
+      {
+        id: 'daily_rewards',
+        titleAr: 'عجلة جوائز باسط اليومية',
+        titleEn: 'BASIT Daily Rewards Wheel',
+        keywords: 'عجلة جوائز هدايا نقاط كاش باك قسيمة يومية خصم كارت باسط daily rewards wheel',
+        icon: Gift,
+        onClick: () => onNavigateSection('daily_rewards'),
       },
       {
         id: 'emergency',
@@ -879,6 +892,51 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
             </div>
             <span className="min-h-[34px] px-3 rounded-xl bg-[#380A34] border border-[#FFD966]/60 text-[#FFD966] text-[11px] font-black inline-flex items-center gap-1 shrink-0">
               <span>{isRtl ? 'افتح' : 'Open'}</span>
+              <NavArrow className="w-3.5 h-3.5" />
+            </span>
+          </button>
+        </section>
+
+        {/* 6D. BASIT DAILY REWARDS WHEEL LAUNCH CARD */}
+        <section data-no-islamic aria-label={isRtl ? 'عجلة جوائز باسط اليومية' : 'BASIT Daily Rewards'}>
+          <button
+            type="button"
+            onClick={() => onNavigateSection('daily_rewards')}
+            data-no-islamic
+            className="w-full rounded-2xl bg-[linear-gradient(135deg,#5A005E_0%,#2E0034_55%,#1E0022_100%)] border-2 border-[#FFD966]/75 hover:border-[#FFD966] p-3 flex items-center justify-between gap-3 text-start cursor-pointer active:scale-[0.99] transition-all shadow-[0_12px_28px_-10px_rgba(255,59,207,0.45)]"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="relative w-12 h-12 rounded-2xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966] text-[#FFD966] flex items-center justify-center shrink-0 shadow-md">
+                <Gift className="w-6 h-6" />
+                {rewardUnreadCount > 0 && (
+                  <span className="absolute -top-1.5 -end-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#FFD966] text-[#250027] text-[9px] font-black flex items-center justify-center shadow-sm tabular-nums">
+                    {rewardUnreadCount}
+                  </span>
+                )}
+              </div>
+              <div className="min-w-0 space-y-0.5">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-[10px] font-black text-[#FFD966] tracking-wide">
+                    {isRtl ? 'BASIT DAILY REWARDS' : 'BASIT DAILY REWARDS'}
+                  </span>
+                  {rewardPointsBalance > 0 && (
+                    <span className="px-1.5 py-0.5 rounded-md bg-[#38003C] border border-[#FFD966]/50 text-[9px] font-black text-[#FFD966] tabular-nums">
+                      {rewardPointsBalance} {isRtl ? 'نقطة' : 'pts'}
+                    </span>
+                  )}
+                </div>
+                <h4 className="text-[13px] font-black text-white leading-snug">
+                  {isRtl ? 'عجلة جوائز باسط اليومية' : 'BASIT Daily Rewards Wheel'}
+                </h4>
+                <p className="text-[10px] font-bold text-white/85 leading-snug">
+                  {isRtl
+                    ? 'لفة يومية مضمونة · نقاط كارت باسط · كاش باك · قسائم وهدايا'
+                    : 'Daily guaranteed spin · BASIT points · Cashback · Vouchers & gifts'}
+                </p>
+              </div>
+            </div>
+            <span className="min-h-[34px] px-3 rounded-xl bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422] text-[11px] font-black inline-flex items-center gap-1 shrink-0 shadow-sm">
+              <span>{isRtl ? 'لف العجلة' : 'Spin'}</span>
               <NavArrow className="w-3.5 h-3.5" />
             </span>
           </button>

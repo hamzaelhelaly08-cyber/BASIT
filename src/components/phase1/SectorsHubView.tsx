@@ -16,6 +16,7 @@ import {
   Siren,
   Crown,
   Sparkles,
+  Gift,
 } from 'lucide-react';
 import {
   EGYPT_CATERING_SECTORS,
@@ -284,6 +285,22 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
               </div>
               <span className="text-xs font-black text-[#FFD966] leading-snug">
                 {isRtl ? 'استوديو باسط الذكي والـ 3D' : 'BASIT Smart AI & 3D Studio'}
+              </span>
+            </div>
+            <NavArrow className="w-4 h-4 text-[#FFD966] shrink-0" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('daily_rewards')}
+            className="rounded-2xl bg-[linear-gradient(135deg,#D000A8,#4A004F)] border border-[#FFD966]/75 min-h-[52px] px-3.5 py-2 text-start flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] shadow-sm"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-[linear-gradient(135deg,#FFD966,#F5B335)] text-[#250027] flex items-center justify-center shrink-0">
+                <Gift className="w-4.5 h-4.5" />
+              </div>
+              <span className="text-xs font-black text-white leading-snug">
+                {isRtl ? 'عجلة جوائز باسط اليومية' : 'BASIT Daily Rewards Wheel'}
               </span>
             </div>
             <NavArrow className="w-4 h-4 text-[#FFD966] shrink-0" />

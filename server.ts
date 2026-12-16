@@ -22,6 +22,12 @@ import {
   attachGeminiLiveWebSockets,
   mountGeminiStudioRoutes,
 } from './server/geminiStudioRoutes';
+import {
+  createInitialDailyRewardsState,
+  hydrateDailyRewardsState,
+  mountDailyRewardsRoutes,
+} from './server/dailyRewardsRoutes';
+import type { DailyRewardsPersistedState } from './src/types/dailyRewards';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -561,6 +567,7 @@ interface PersistedSecurityState {
   clientRequests: ServerClientRequestRecord[];
   clientOfferClaims: ServerClientOfferClaimRecord[];
   clientAnnouncements: ServerClientAnnouncementRecord[];
+  dailyRewards: DailyRewardsPersistedState;
 }
 
 function createInitialSecurityState(): PersistedSecurityState {
@@ -783,6 +790,7 @@ function createInitialSecurityState(): PersistedSecurityState {
         createdAt: '2026-11-25T10:30:00.000Z',
       },
     ],
+    dailyRewards: createInitialDailyRewardsState(),
   };
 }
 
@@ -915,6 +923,7 @@ function loadSecurityState(): PersistedSecurityState {
           Array.isArray(parsed.clientAnnouncements) && parsed.clientAnnouncements.length > 0
             ? parsed.clientAnnouncements
             : base.clientAnnouncements,
+        dailyRewards: hydrateDailyRewardsState(parsed.dailyRewards),
       };
     }
   } catch {
@@ -9243,6 +9252,24 @@ export async function createConfiguredApp() {
     baseDir: __dirname,
     resolveSessionOrFirebaseBearer,
     resolveEffectiveCallerAccount,
+  });
+
+  // ============================================================================
+  // BASIT DAILY REWARDS | عجلة جوائز باسط اليومية
+  // ============================================================================
+  mountDailyRewardsRoutes(app, {
+    getState: () => securityState.dailyRewards,
+    saveState: () => saveSecurityState(securityState),
+    resolveSessionOrFirebaseBearer,
+    isStrictOwnerOrAdmin: (session) =>
+      Boolean(
+        session &&
+          (session.email.toLowerCase() === BOOTSTRAPPED_OWNER_EMAIL ||
+            session.canonicalRole === 'super_admin' ||
+            session.role === 'owner')
+      ),
+    getBasetCardBySubject: (subjectKey) =>
+      securityState.basetCards[subjectKey] || null,
   });
 
   return app;
