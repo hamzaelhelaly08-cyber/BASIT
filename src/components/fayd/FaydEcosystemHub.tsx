@@ -122,20 +122,20 @@ export const FaydEcosystemHub: React.FC<FaydEcosystemHubProps> = ({
         <button
           type="button"
           onClick={onBackHome}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700 hover:border-[#D41872] text-xs font-extrabold text-[#1F1F24] dark:text-white shadow-xs cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-[#D000A8]/25 hover:border-[#68005F] text-xs font-extrabold text-[#111111] shadow-xs cursor-pointer"
         >
-          <BackIcon className="w-4 h-4 text-[#D41872]" />
+          <BackIcon className="w-4 h-4 text-[#68005F]" />
           <span>{isRtl ? 'العودة للرئيسية' : 'Back Home'}</span>
         </button>
 
         <div className="flex flex-wrap items-center gap-2">
           {eco.firebaseUser ? (
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700 text-xs">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-[#D000A8]/25 text-xs shadow-xs">
               <div className="min-w-0">
-                <span className="font-black text-[#1F1F24] dark:text-white block truncate max-w-[180px]">
+                <span className="font-black text-[#111111] block truncate max-w-[180px]">
                   {eco.firebaseUser.displayName || eco.firebaseUser.email}
                 </span>
-                <span className="text-[10px] font-bold text-[#D41872] dark:text-[#F3D29B]">
+                <span className="text-[10px] font-bold text-[#68005F]">
                   {eco.isAdmin
                     ? isRtl ? 'مدير المنصة المركزي' : 'Central Super Admin'
                     : eco.userProfile?.role || 'customer'}
@@ -144,7 +144,7 @@ export const FaydEcosystemHub: React.FC<FaydEcosystemHubProps> = ({
               <button
                 type="button"
                 onClick={() => eco.signOutAccount()}
-                className="p-1.5 rounded-lg bg-[#F8FAFC] dark:bg-slate-800 hover:text-red-600 cursor-pointer"
+                className="p-1.5 rounded-lg bg-[#FAF9FB] border border-[#D000A8]/15 text-[#111111] hover:text-rose-600 cursor-pointer"
                 title={isRtl ? 'تسجيل الخروج' : 'Sign Out'}
               >
                 <LogOut className="w-3.5 h-3.5" />
@@ -155,9 +155,9 @@ export const FaydEcosystemHub: React.FC<FaydEcosystemHubProps> = ({
               type="button"
               disabled={eco.authLoading}
               onClick={handleRequireSignIn}
-              className="px-4 py-2 rounded-xl bg-[#D41872] hover:bg-[#8F0E54] text-white text-xs font-black flex items-center gap-1.5 shadow-sm cursor-pointer"
+              className="px-4 py-2 rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center gap-1.5 shadow-sm cursor-pointer"
             >
-              <LogIn className="w-4 h-4 text-[#BAE6FD]" />
+              <LogIn className="w-4 h-4 text-white" />
               <span>
                 {eco.authLoading
                   ? isRtl ? 'جاري الاتصال...' : 'Signing in...'
@@ -169,7 +169,7 @@ export const FaydEcosystemHub: React.FC<FaydEcosystemHubProps> = ({
       </div>
 
       {/* Dedicated Isolated Workspace Selector */}
-      <div className="p-2 rounded-2xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 shadow-xs overflow-x-auto">
+      <div className="p-2 rounded-2xl bg-white border border-[#D000A8]/20 shadow-xs overflow-x-auto">
         <div className="flex items-center gap-1.5 min-w-max">
           {portalTabs.map((tab) => {
             const active = activePortal === tab.id;
@@ -180,11 +180,11 @@ export const FaydEcosystemHub: React.FC<FaydEcosystemHubProps> = ({
                 onClick={() => onSelectPortal(tab.id)}
                 className={`px-3.5 py-2.5 rounded-xl text-xs font-black flex items-center gap-2 transition-all whitespace-nowrap cursor-pointer ${
                   active
-                    ? 'bg-[#D41872] text-white shadow-sm'
-                    : 'text-[#1F1F24] dark:text-slate-200 hover:bg-[#F8FAFC] dark:hover:bg-slate-800 hover:text-[#D41872]'
+                    ? 'basit-glass-btn-primary text-white shadow-sm'
+                    : 'text-[#111111] hover:bg-[#FAF9FB] hover:text-[#68005F]'
                 }`}
               >
-                <span className={active ? 'text-[#BAE6FD]' : 'text-[#D41872]'}>{tab.icon}</span>
+                <span className={active ? 'text-white' : 'text-[#68005F]'}>{tab.icon}</span>
                 <span>{isRtl ? tab.labelAr : tab.labelEn}</span>
               </button>
             );

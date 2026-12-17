@@ -21,6 +21,7 @@ import {
   Receipt,
 } from 'lucide-react';
 import ownerFinanceHeroImg from '../../assets/images/sector_owner_finance_1795835811089.jpg';
+import { REAL_ICON_IMAGES } from '../../data/realisticIcons';
 import type { LanguageCode } from '../../data/phase1Data';
 import { getAccessToken } from '../../lib/firebase';
 import { SmartVoiceMicButton } from '../SmartVoiceMicButton';
@@ -629,32 +630,30 @@ export const OwnerFinanceSectorGateView: React.FC<
 
   return (
     <div className="space-y-5 pb-8">
-      {/* Executive Security Header */}
-      <section className="relative rounded-[24px] overflow-hidden bg-[#4A004F] border border-[#F5B335]/70 shadow-md min-h-[210px] flex flex-col justify-end">
-        <img
-          src={ownerFinanceHeroImg}
-          alt={isRtl ? 'إدارة المالك والتحكم' : 'Owner Control Portal'}
-          loading="eager"
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_top,rgba(37,0,39,0.95),rgba(208,0,168,0.28),rgba(37,0,39,0.48))]"
-        />
-        <div className="relative z-10 p-4 text-[#FFFFFF] space-y-2">
-          <div className="flex items-center gap-2 text-xs font-extrabold text-[#FFD966]">
-            <Lock className="w-4 h-4 text-[#FFD966] shrink-0" />
+      {/* Executive Security Header (Untinted photo above milky white caption) */}
+      <section className="rounded-[24px] overflow-hidden bg-white border border-[#D000A8]/22 shadow-sm">
+        <div className="h-44 sm:h-52 w-full overflow-hidden bg-[#FAF9F6]">
+          <img
+            src={ownerFinanceHeroImg}
+            alt={isRtl ? 'إدارة المالك والتحكم' : 'Owner Control Portal'}
+            loading="eager"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="p-4 sm:p-5 space-y-1.5">
+          <div className="flex items-center gap-2 text-xs font-extrabold text-[#68005F]">
+            <Lock className="w-4 h-4 text-[#68005F] shrink-0" />
             <span className="font-latin tracking-wide">
               OWNER PORTAL & ACCESS CONTROL
             </span>
           </div>
-          <h2 className="text-xl font-black leading-tight text-[#FFFFFF]">
+          <h2 className="text-lg sm:text-xl font-black leading-tight text-[#68005F]">
             {isRtl
               ? 'إدارة المالك والتحكم — وصول مقيد بالصلاحيات'
               : 'Owner Control Portal — Restricted Access'}
           </h2>
-          <p className="text-xs text-white/90 leading-relaxed">
+          <p className="text-xs text-[#111111] leading-relaxed">
             {isRtl
               ? 'مساحة حصرية لحساب المالك حمزة لإصدار رموز التفعيل للمستخدمين ومراجعة طلبات التعاقد وإدارة الدخول المباشر.'
               : 'Exclusive Owner RBAC control center for issuing activation codes, approving client contracts, and managing access.'}
@@ -665,27 +664,27 @@ export const OwnerFinanceSectorGateView: React.FC<
       {/* Authorization Status Box */}
       {isOwnerAdmin ? (
         <>
-          <section className="rounded-3xl basit-royale-card border border-emerald-400/55 p-4 space-y-4 shadow-xs">
+          <section className="rounded-3xl bg-white border border-[#D000A8]/22 p-4 space-y-4 shadow-sm">
             <div className="flex items-start gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-emerald-950/65 border border-emerald-400/50 text-emerald-200 flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-700 flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div className="space-y-1 min-w-0">
-                <h3 className="text-base font-black text-white">
+                <h3 className="text-base font-black text-[#68005F]">
                   {isRtl ? 'تم التحقق من صلاحية المالك (حمزة)' : 'Owner Authorization Verified'}
                 </h3>
-                <p className="text-xs text-white/85 leading-relaxed break-all">
+                <p className="text-xs text-[#111111] leading-relaxed break-all">
                   {isRtl
                     ? `الحساب المعتمد: ${ownerEmail || 'حساب المالك المعتمد'}. يمكنك الآن إصدار رموز التفعيل واعتماد طلبات التعاقد.`
                     : `Verified account: ${ownerEmail || 'Owner Account'}.`}
                 </p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2.5 pt-3 border-t border-emerald-400/30">
+            <div className="flex flex-wrap gap-2.5 pt-3 border-t border-[#D000A8]/15">
               <button
                 type="button"
                 onClick={handleExportExcel}
-                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 border border-emerald-300/60 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
+                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
               >
                 <FileSpreadsheet className="w-4 h-4 text-white" />
                 <span>{isRtl ? 'تصدير التقارير المالية والتشغيلية Excel (CSV)' : 'Export Excel Report'}</span>
@@ -702,9 +701,9 @@ export const OwnerFinanceSectorGateView: React.FC<
                 <button
                   type="button"
                   onClick={onOpenDocBuilder}
-                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#38003C] hover:bg-[#4A004F] border border-[#FFD966]/70 text-[#FFD966] text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FAF9F6] hover:border-[#68005F] border border-[#D000A8]/25 text-[#68005F] text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
-                  <Receipt className="w-4 h-4 text-[#FFD966]" />
+                  <Receipt className="w-4 h-4 text-[#68005F]" />
                   <span>{isRtl ? 'منشئ الدفاتر والفواتير الضريبية' : 'Ledgers & Tax Invoices'}</span>
                 </button>
               )}
@@ -712,7 +711,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                 <button
                   type="button"
                   onClick={onOpenRewardsAdmin}
-                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8)] border border-[#FFD966] text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  className="min-h-[44px] px-4 py-2.5 rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
                 >
                   <Gift className="w-4 h-4 text-[#FFD966]" />
                   <span>{isRtl ? 'إدارة عجلة الجوائز والميزانية' : 'Daily Rewards Admin'}</span>
@@ -721,7 +720,7 @@ export const OwnerFinanceSectorGateView: React.FC<
               <button
                 type="button"
                 onClick={onBackHome}
-                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#38003C] hover:bg-[#4A004F] border border-[#F5B335]/60 text-xs font-bold text-white cursor-pointer"
+                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white hover:border-[#68005F] border border-[#D000A8]/25 text-xs font-bold text-[#111111] cursor-pointer"
               >
                 {isRtl ? 'العودة للرئيسية' : 'Back Home'}
               </button>
@@ -729,19 +728,21 @@ export const OwnerFinanceSectorGateView: React.FC<
           </section>
 
           {/* 0. OWNER EXCLUSIVE VOICE MIC & GEMINI SMART STUDIO FOR DOCUMENTS, LEDGERS & INVOICES */}
-          <section className="rounded-3xl basit-royale-card border-2 border-[#FFD966]/75 p-4 space-y-3 shadow-md">
+          <section className="rounded-3xl bg-white border border-[#D000A8]/25 p-4 space-y-3 shadow-sm">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FFD966,#F5B335)] text-[#260422] flex items-center justify-center shrink-0 shadow-sm">
-                  <Sparkles className="w-5 h-5" />
-                </div>
+                <img
+                  src={REAL_ICON_IMAGES.aiStudio}
+                  alt="Owner Smart Studio"
+                  className="w-11 h-11 object-contain shrink-0"
+                />
                 <div className="min-w-0">
-                  <h3 className="text-sm font-black text-[#FFD966]">
+                  <h3 className="text-sm font-black text-[#68005F]">
                     {isRtl
                       ? 'استوديو المالك الذكي — إنشاء الدفاتر والفواتير والترويسة بالصوت (Gemini)'
                       : 'Owner Smart Studio — Voice Invoices & Ledgers (Gemini)'}
                   </h3>
-                  <p className="text-[11px] font-medium text-white/85 leading-snug">
+                  <p className="text-[11px] font-medium text-[#111111] leading-snug">
                     {isRtl
                       ? 'حصري لحساب المالك: تحدث بالمايك لإملاء الفاتورة التجارية، ترويسة التصدير، أو قيود الدفاتر مباشرة.'
                       : 'Owner exclusive: speak to dictate commercial invoices, letterheads, and ledger items.'}
@@ -767,9 +768,9 @@ export const OwnerFinanceSectorGateView: React.FC<
                 <button
                   type="button"
                   onClick={onOpenGeminiAssistant}
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422] text-xs font-black flex items-center justify-center gap-2 shadow-sm cursor-pointer hover:brightness-105"
+                  className="min-h-[44px] px-4 py-2 rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center justify-center gap-2 shadow-sm cursor-pointer hover:brightness-105"
                 >
-                  <Sparkles className="w-4 h-4" />
+                  <Sparkles className="w-4 h-4 text-[#FFD966]" />
                   <span>{isRtl ? 'فتح مساعد Gemini التفاعلي للمالك' : 'Open Owner Gemini Copilot'}</span>
                 </button>
               )}
@@ -777,24 +778,26 @@ export const OwnerFinanceSectorGateView: React.FC<
           </section>
 
           {/* 1. OWNER ACTIVATION CODES MANAGER */}
-          <section className="rounded-3xl basit-royale-card border border-[#F5B335]/65 p-4 space-y-4 shadow-md">
+          <section className="rounded-3xl bg-white border border-[#D000A8]/22 p-4 space-y-4 shadow-sm">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966]/70 text-white flex items-center justify-center shrink-0 shadow-xs">
-                  <Ticket className="w-5 h-5" />
-                </div>
+                <img
+                  src={REAL_ICON_IMAGES.rewardsGift}
+                  alt="Activation Codes"
+                  className="w-11 h-11 object-contain shrink-0"
+                />
                 <div className="min-w-0">
-                  <h3 className="text-sm font-black text-[#FFD966]">
+                  <h3 className="text-sm font-black text-[#68005F]">
                     {isRtl ? 'منشئ رموز التفعيل الموحدة (للدخول + كارت باسط)' : 'Unified Activation Codes Generator'}
                   </h3>
-                  <p className="text-[11px] font-medium text-white/80">
+                  <p className="text-[11px] font-medium text-[#111111]">
                     {isRtl
                       ? 'كل رمز يتم إنشاؤه هنا موحّد ويعمل في الجهتين: تسجيل الدخول للمنصة وتفعيل كارت باسط (خصم 10%)'
                       : 'Unified codes work for both platform sign-in and BASIT Card activation (10% OFF)'}
                   </p>
                 </div>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-[#38003C] border border-[#F5B335]/60 text-[#FFD966] text-[10px] font-black shrink-0 tabular-nums">
+              <span className="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black shrink-0 tabular-nums">
                 {codes.length}
               </span>
             </div>
@@ -809,7 +812,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                     ? 'اسم المستلم أو الجهة (مثال: أحمد علي - عميل VIP)'
                     : 'Recipient or group label'
                 }
-                className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white placeholder:text-white/55 focus:border-[#FFD966] focus:outline-none"
+                className="w-full min-h-[44px] px-3.5 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] focus:outline-none"
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -819,13 +822,13 @@ export const OwnerFinanceSectorGateView: React.FC<
                   value={newCustomCode}
                   onChange={(e) => setNewCustomCode(e.target.value.toUpperCase())}
                   placeholder={isRtl ? 'رمز مخصص (أو اتركه تلقائياً)' : 'Custom code (optional)'}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 font-mono text-xs font-bold text-white placeholder:text-white/55 focus:border-[#FFD966] focus:outline-none"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 font-mono text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] focus:outline-none"
                 />
                 <select
                   value={newMaxUses}
                   onChange={(e) => setNewMaxUses(Number(e.target.value))}
                   aria-label={isRtl ? 'عدد مرات الاستخدام' : 'Max uses'}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white focus:border-[#FFD966] focus:outline-none"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] focus:border-[#68005F] focus:outline-none"
                 >
                   <option value={1}>{isRtl ? 'استخدام واحد (شخص واحد)' : '1 use'}</option>
                   <option value={5}>{isRtl ? 'حتى 5 أشخاص' : '5 uses'}</option>
@@ -836,7 +839,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                   value={newExpiryDays}
                   onChange={(e) => setNewExpiryDays(Number(e.target.value))}
                   aria-label={isRtl ? 'مدة الصلاحية' : 'Validity'}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white focus:border-[#FFD966] focus:outline-none"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] focus:border-[#68005F] focus:outline-none"
                 >
                   <option value={0}>{isRtl ? 'صلاحية دائمة' : 'Permanent'}</option>
                   <option value={7}>{isRtl ? 'صالح 7 أيام' : '7 days'}</option>
@@ -848,8 +851,8 @@ export const OwnerFinanceSectorGateView: React.FC<
                 <div
                   className={`p-2.5 rounded-xl text-xs font-bold border ${
                     codeMessage.kind === 'ok'
-                      ? 'bg-emerald-950/65 text-emerald-200 border-emerald-400/50'
-                      : 'bg-rose-950/65 text-rose-200 border-rose-400/55'
+                      ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                      : 'bg-rose-50 text-rose-800 border-rose-300'
                   }`}
                 >
                   {codeMessage.text}
@@ -877,11 +880,11 @@ export const OwnerFinanceSectorGateView: React.FC<
             {/* Generated Codes List */}
             <div className="space-y-2.5 pt-1">
               {codesLoading ? (
-                <div className="text-xs font-bold text-center py-4 text-[#FFD966]">
+                <div className="text-xs font-bold text-center py-4 text-[#68005F]">
                   {isRtl ? 'جاري تحميل رموز التفعيل...' : 'Loading activation codes...'}
                 </div>
               ) : codes.length === 0 ? (
-                <div className="p-3.5 rounded-2xl bg-[#38003C] border border-dashed border-[#F5B335]/55 text-center text-xs font-bold text-white/75">
+                <div className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-dashed border-[#D000A8]/25 text-center text-xs font-bold text-[#111111]">
                   {isRtl
                     ? 'لم تُصدر رموز تفعيل بعد. اضغط "إصدار رمز تفعيل جديد" أعلاه لإنشاء أول رمز.'
                     : 'No activation codes yet.'}
@@ -892,24 +895,24 @@ export const OwnerFinanceSectorGateView: React.FC<
                     key={item.codeId}
                     className={`rounded-2xl p-3.5 border space-y-2.5 ${
                       item.active
-                        ? 'bg-[#38003C] border-[#F5B335]/55'
-                        : 'bg-[#250027]/85 border-[#F5B335]/30 opacity-75'
+                        ? 'bg-[#FAF9F6] border-[#D000A8]/22'
+                        : 'bg-[#FAF9F6] border-[#D000A8]/15 opacity-75'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="space-y-0.5 min-w-0">
-                        <div className="font-mono text-sm font-black tracking-wider text-[#FFD966]" dir="ltr">
+                        <div className="font-mono text-sm font-black tracking-wider text-[#68005F]" dir="ltr">
                           {item.code}
                         </div>
-                        <div className="text-xs font-bold text-white truncate">
+                        <div className="text-xs font-bold text-[#111111] truncate">
                           {item.label}
                         </div>
                       </div>
                       <span
                         className={`px-2.5 py-1 rounded-full text-[10px] font-black border ${
                           item.active
-                            ? 'bg-emerald-950/65 text-emerald-200 border-emerald-400/50'
-                            : 'bg-rose-950/65 text-rose-200 border-rose-400/50'
+                            ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                            : 'bg-rose-50 text-rose-800 border-rose-300'
                         }`}
                       >
                         {item.active
@@ -927,7 +930,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                     </div>
 
                     {item.redeemedByLabels.length > 0 && (
-                      <div className="text-[10.5px] font-medium text-white/75">
+                      <div className="text-[10.5px] font-medium text-[#4A4A4A]">
                         {isRtl ? 'المستفيدون: ' : 'Redeemed by: '}
                         {item.redeemedByLabels.slice(0, 3).join('، ')}
                       </div>
@@ -946,7 +949,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                       <button
                         type="button"
                         onClick={() => void handleCopyCode(item, true)}
-                        className="min-h-[44px] px-3 rounded-xl bg-[#4A004F] hover:bg-[#5E0064] border border-[#F5B335]/60 text-[#FFD966] text-[11px] font-black cursor-pointer"
+                        className="min-h-[44px] px-3 rounded-xl bg-white hover:border-[#68005F] border border-[#D000A8]/25 text-[#68005F] text-[11px] font-black cursor-pointer"
                       >
                         {isRtl ? 'نسخ رسالة الدعوة' : 'Copy Invite'}
                       </button>
@@ -955,7 +958,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                         type="button"
                         onClick={() => void handleToggleCode(item)}
                         aria-label={item.active ? 'تعطيل الرمز' : 'تفعيل الرمز'}
-                        className="min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-[#4A004F] hover:bg-[#5E0064] border border-[#F5B335]/60 text-[#FFD966] flex items-center justify-center cursor-pointer"
+                        className="min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-white hover:border-[#68005F] border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer"
                       >
                         <Power className="w-4 h-4" />
                       </button>
@@ -964,7 +967,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                         type="button"
                         onClick={() => void handleDeleteCode(item)}
                         aria-label="حذف الرمز"
-                        className="min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-rose-950/65 hover:bg-rose-900/75 border border-rose-400/55 text-rose-200 flex items-center justify-center cursor-pointer"
+                        className="min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 flex items-center justify-center cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -976,18 +979,20 @@ export const OwnerFinanceSectorGateView: React.FC<
           </section>
 
           {/* 2. OWNER DIRECT LOGIN PASSWORD SETUP */}
-          <section className="rounded-3xl basit-royale-card border border-[#F5B335]/65 p-4 space-y-3 shadow-xs">
+          <section className="rounded-3xl bg-white border border-[#D000A8]/22 p-4 space-y-3 shadow-sm">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#38003C] border border-[#F5B335]/65 flex items-center justify-center shrink-0">
-                <Crown className="w-4 h-4 text-[#FFD966]" />
-              </div>
+              <img
+                src={REAL_ICON_IMAGES.ownerFinance}
+                alt="Owner Direct Login"
+                className="w-10 h-10 rounded-lg object-cover shrink-0"
+              />
               <div>
-                <h3 className="text-xs font-black text-[#FFD966]">
+                <h3 className="text-xs font-black text-[#68005F]">
                   {isRtl
                     ? 'كلمة مرور الدخول المباشر للمالك (حمزة)'
                     : 'Owner Direct Login Password'}
                 </h3>
-                <p className="text-[11px] font-medium text-white/75" dir="ltr">
+                <p className="text-[11px] font-medium text-[#4A4A4A]" dir="ltr">
                   {ownerEmail || 'Owner Account'}
                 </p>
               </div>
@@ -1004,7 +1009,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                   value={directPw}
                   onChange={(e) => setDirectPw(e.target.value)}
                   placeholder={isRtl ? 'كلمة مرور جديدة (8+ أحرف)' : 'New password (8+ chars)'}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 font-mono text-xs font-bold text-white placeholder:text-white/55 focus:border-[#FFD966] focus:outline-none"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 font-mono text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] focus:outline-none"
                 />
                 <input
                   type="password"
@@ -1015,15 +1020,15 @@ export const OwnerFinanceSectorGateView: React.FC<
                   value={directPwConfirm}
                   onChange={(e) => setDirectPwConfirm(e.target.value)}
                   placeholder={isRtl ? 'تأكيد كلمة المرور' : 'Confirm password'}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 font-mono text-xs font-bold text-white placeholder:text-white/55 focus:border-[#FFD966] focus:outline-none"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 font-mono text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] focus:outline-none"
                 />
               </div>
               {directPwFeedback && (
                 <div
                   className={`p-2.5 rounded-xl text-[11px] font-bold border ${
                     directPwFeedback.kind === 'ok'
-                      ? 'bg-emerald-950/65 text-emerald-200 border-emerald-400/50'
-                      : 'bg-rose-950/65 text-rose-200 border-rose-400/55'
+                      ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                      : 'bg-rose-50 text-rose-800 border-rose-300'
                   }`}
                 >
                   {directPwFeedback.text}
@@ -1046,18 +1051,18 @@ export const OwnerFinanceSectorGateView: React.FC<
           </section>
 
           {/* 3. PENDING CLIENT REQUESTS & CONTRACTING REVIEW QUEUE */}
-          <section className="rounded-3xl basit-royale-card border border-[#F5B335]/65 p-4 space-y-3 shadow-xs">
+          <section className="rounded-3xl bg-white border border-[#D000A8]/22 p-4 space-y-3 shadow-sm">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
-                <ClipboardCheck className="w-4 h-4 text-[#FFD966] shrink-0" />
-                <h3 className="text-xs font-black text-[#FFD966] truncate">
+                <ClipboardCheck className="w-4 h-4 text-[#68005F] shrink-0" />
+                <h3 className="text-xs font-black text-[#68005F] truncate">
                   {isRtl
                     ? 'طلبات التعاقد والانضمام الواردة (تعاقد قيد المراجعة)'
                     : 'Incoming Client Requests & Contracting Queue'}
                 </h3>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#38003C] border border-[#F5B335]/60 text-[#FFD966] text-[10px] font-black tabular-nums">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black tabular-nums">
                   {clientRequests.length}
                 </span>
                 <button
@@ -1065,7 +1070,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                   onClick={() => void loadCodes()}
                   disabled={codesLoading}
                   aria-label={isRtl ? 'تحديث الطلبات الواردة' : 'Refresh incoming requests'}
-                  className="min-h-[34px] min-w-[34px] rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-[#FFD966] flex items-center justify-center cursor-pointer disabled:opacity-50"
+                  className="min-h-[34px] min-w-[34px] rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${codesLoading ? 'animate-spin' : ''}`} />
                 </button>
@@ -1073,7 +1078,7 @@ export const OwnerFinanceSectorGateView: React.FC<
             </div>
 
             {clientRequests.length === 0 ? (
-              <p className="text-xs font-medium text-white/75">
+              <p className="text-xs font-medium text-[#111111]">
                 {codesLoading
                   ? isRtl
                     ? 'جاري تحميل الطلبات الواردة...'
@@ -1087,31 +1092,31 @@ export const OwnerFinanceSectorGateView: React.FC<
                 {clientRequests.map((reqItem) => (
                   <div
                     key={reqItem.id}
-                    className="p-3 rounded-2xl bg-[#38003C] border border-[#F5B335]/55 space-y-2 text-xs"
+                    className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 space-y-2 text-xs"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 space-y-0.5">
-                        <div className="font-mono text-[11px] font-black text-[#FFD966]" dir="ltr">
+                        <div className="font-mono text-[11px] font-black text-[#68005F]" dir="ltr">
                           {reqItem.id}
                         </div>
-                        <div className="font-black text-white truncate">
+                        <div className="font-black text-[#111111] truncate">
                           {reqItem.organizationOrKitchenName}
                         </div>
-                        <div className="text-[11px] text-white/75">
+                        <div className="text-[11px] text-[#4A4A4A]">
                           {reqItem.contactName} · <span dir="ltr">{reqItem.dialCode} {reqItem.phone}</span>
                           {reqItem.email ? ` · ${reqItem.email}` : ''}
                         </div>
-                        <div className="text-[10.5px] font-bold text-[#FFD966]/90">
+                        <div className="text-[10.5px] font-bold text-[#68005F]">
                           {reqItem.serviceCategory}
                           {reqItem.estimatedMealsPerDay ? ` · ${reqItem.estimatedMealsPerDay}` : ''}
                         </div>
                         {reqItem.notes && (
-                          <div className="text-[10.5px] text-white/75 line-clamp-2">
+                          <div className="text-[10.5px] text-[#111111] line-clamp-2">
                             {reqItem.notes}
                           </div>
                         )}
                       </div>
-                      <span className="px-2 py-0.5 rounded-full bg-[#4A004F] border border-[#F5B335]/55 text-[#FFD966] text-[10px] font-black shrink-0">
+                      <span className="px-2 py-0.5 rounded-full bg-white border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black shrink-0">
                         {reqItem.status}
                       </span>
                     </div>
@@ -1126,7 +1131,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                             'جارٍ مراجعة البيانات وتجهيز عرض السعر التعاقدي من الإدارة.'
                           )
                         }
-                        className="min-h-[38px] px-2.5 rounded-lg bg-[#4A004F] border border-[#FF3BCF]/55 text-[#FFD966] text-[11px] font-black cursor-pointer"
+                        className="min-h-[38px] px-2.5 rounded-lg bg-white border border-[#D000A8]/25 text-[#68005F] text-[11px] font-black cursor-pointer"
                       >
                         قيد المراجعة
                       </button>
@@ -1139,7 +1144,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                             'تم إعداد التسعير وجارٍ الاعتماد النهائي للتشغيل.'
                           )
                         }
-                        className="min-h-[38px] px-2.5 rounded-lg bg-[#F5B335]/20 border border-[#FFD966]/60 text-[#FFD966] text-[11px] font-black cursor-pointer"
+                        className="min-h-[38px] px-2.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 text-[11px] font-black cursor-pointer"
                       >
                         اعتماد السعر
                       </button>
@@ -1152,7 +1157,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                             'تم اعتماد التعاقد وتفعيل المنشأة في منصة باسط.'
                           )
                         }
-                        className="min-h-[38px] px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 border border-emerald-300/60 text-white text-[11px] font-black cursor-pointer"
+                        className="min-h-[38px] px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-black cursor-pointer"
                       >
                         اعتماد التعاقد ✓
                       </button>
@@ -1164,15 +1169,15 @@ export const OwnerFinanceSectorGateView: React.FC<
           </section>
 
           {/* 4. CORPORATE OFFER CLAIMS + PUBLISH NEW UPDATES TO ACTIVE CLIENTS */}
-          <section className="rounded-3xl basit-royale-card border border-[#F5B335]/65 p-4 space-y-3 shadow-xs">
+          <section className="rounded-3xl bg-white border border-[#D000A8]/22 p-4 space-y-3 shadow-sm">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Gift className="w-4 h-4 text-[#FFD966]" />
-                <h3 className="text-xs font-black text-[#FFD966]">
+                <Gift className="w-4 h-4 text-[#68005F]" />
+                <h3 className="text-xs font-black text-[#68005F]">
                   {isRtl ? 'طلبات العروض من العملاء النشطين + نشر تحديث جديد' : 'Active Client Offer Claims & Bulletins'}
                 </h3>
               </div>
-              <span className="text-[11px] font-black text-[#FFD966] tabular-nums">
+              <span className="text-[11px] font-black text-[#68005F] tabular-nums">
                 {offerClaims.length}
               </span>
             </div>
@@ -1182,17 +1187,17 @@ export const OwnerFinanceSectorGateView: React.FC<
                 {offerClaims.map((cl) => (
                   <div
                     key={cl.claimId}
-                    className="p-3 rounded-2xl bg-[#38003C] border border-[#F5B335]/55 space-y-1.5 text-xs"
+                    className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 space-y-1.5 text-xs"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-black text-white">
+                      <span className="font-black text-[#111111]">
                         {cl.offerTitle}
                       </span>
-                      <span className="text-[10px] font-black text-[#FFD966]">
+                      <span className="text-[10px] font-black text-[#68005F]">
                         {cl.status}
                       </span>
                     </div>
-                    <div className="text-[11px] text-white/80">
+                    <div className="text-[11px] text-[#4A4A4A]">
                       {cl.requestedQtyOrScope}
                     </div>
                     {cl.status === 'pending_review' && (
@@ -1200,14 +1205,14 @@ export const OwnerFinanceSectorGateView: React.FC<
                         <button
                           type="button"
                           onClick={() => void handleDecideOfferClaim(cl.claimId, 'approved')}
-                          className="min-h-[36px] px-3 rounded-lg bg-emerald-600 border border-emerald-300/60 text-white text-[11px] font-black cursor-pointer"
+                          className="min-h-[36px] px-3 rounded-lg bg-emerald-600 text-white text-[11px] font-black cursor-pointer"
                         >
                           اعتماد العرض
                         </button>
                         <button
                           type="button"
                           onClick={() => void handleDecideOfferClaim(cl.claimId, 'rejected')}
-                          className="min-h-[36px] px-3 rounded-lg bg-rose-950/65 border border-rose-400/55 text-rose-200 text-[11px] font-black cursor-pointer"
+                          className="min-h-[36px] px-3 rounded-lg bg-rose-50 border border-rose-300 text-rose-700 text-[11px] font-black cursor-pointer"
                         >
                           رفض
                         </button>
@@ -1218,8 +1223,8 @@ export const OwnerFinanceSectorGateView: React.FC<
               </div>
             )}
 
-            <form onSubmit={handlePublishAnnouncement} className="space-y-2 pt-2 border-t border-[#F5B335]/35">
-              <div className="flex items-center gap-1.5 text-[11px] font-black text-[#FFD966]">
+            <form onSubmit={handlePublishAnnouncement} className="space-y-2 pt-2 border-t border-[#D000A8]/15">
+              <div className="flex items-center gap-1.5 text-[11px] font-black text-[#68005F]">
                 <Bell className="w-3.5 h-3.5" />
                 <span>{isRtl ? 'نشر تحديث أو عرض جديد في تبويب (كل جديد) للعملاء:' : 'Publish Bulletin to Active Clients:'}</span>
               </div>
@@ -1228,14 +1233,14 @@ export const OwnerFinanceSectorGateView: React.FC<
                 value={annTitle}
                 onChange={(e) => setAnnTitle(e.target.value)}
                 placeholder={isRtl ? 'عنوان العرض أو التحديث الجديد' : 'Announcement title'}
-                className="w-full min-h-[42px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white placeholder:text-white/55 focus:border-[#FFD966] focus:outline-none"
+                className="w-full min-h-[42px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] focus:outline-none"
               />
               <input
                 type="text"
                 value={annBody}
                 onChange={(e) => setAnnBody(e.target.value)}
                 placeholder={isRtl ? 'تفاصيل العرض أو التحديث للشركات المتعاقدة' : 'Details'}
-                className="w-full min-h-[42px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white placeholder:text-white/55 focus:border-[#FFD966] focus:outline-none"
+                className="w-full min-h-[42px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] focus:outline-none"
               />
               <button
                 type="submit"
@@ -1248,18 +1253,18 @@ export const OwnerFinanceSectorGateView: React.FC<
           </section>
         </>
       ) : (
-        <section className="rounded-3xl basit-royale-card border border-[#F5B335]/65 p-4 space-y-4 shadow-xs">
+        <section className="rounded-3xl bg-white border border-[#D000A8]/22 p-4 space-y-4 shadow-sm">
           <div className="flex items-start gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#38003C] border border-[#F5B335]/65 text-[#FFD966] flex items-center justify-center shrink-0">
-              <ShieldAlert className="w-6 h-6 text-[#FFD966]" />
+            <div className="w-11 h-11 rounded-2xl basit-icon-frame-3d text-[#68005F] flex items-center justify-center shrink-0">
+              <ShieldAlert className="w-6 h-6 text-[#68005F]" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-base font-black text-white">
+              <h3 className="text-base font-black text-[#68005F]">
                 {isRtl
                   ? 'بوابة محمية — يتطلب الدخول بصلاحية المالك'
                   : 'Protected Portal — Owner Sign-In Required'}
               </h3>
-              <p className="text-xs text-white/85 leading-relaxed">
+              <p className="text-xs text-[#111111] leading-relaxed">
                 {isRtl
                   ? 'لأمان النظام وإصدار رموز التفعيل واعتماد العقود، يرجى الدخول بحساب المالك المعتمد عبر بوابة الدخول.'
                   : 'Issuing activation codes and approving contracts require verified Owner authentication.'}
@@ -1279,7 +1284,7 @@ export const OwnerFinanceSectorGateView: React.FC<
             <button
               type="button"
               onClick={onBackHome}
-              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#38003C] hover:bg-[#4A004F] border border-[#F5B335]/60 text-xs font-bold text-white cursor-pointer"
+              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white hover:border-[#68005F] border border-[#D000A8]/25 text-xs font-bold text-[#111111] cursor-pointer"
             >
               {isRtl ? 'العودة للرئيسية' : 'Back Home'}
             </button>

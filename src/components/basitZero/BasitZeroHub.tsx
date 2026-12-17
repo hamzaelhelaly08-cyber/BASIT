@@ -1,16 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  ArrowRight,
-  Store,
-  PlusCircle,
-  ChefHat,
-  FileSpreadsheet,
-  Sparkles,
-  ShieldCheck,
-  HelpCircle,
-  RefreshCw,
-} from 'lucide-react';
+import { ArrowRight, RefreshCw } from 'lucide-react';
 import { fetchBzDiscovery, type BzDiscoveryPayload } from '../../services/basitZeroService';
+import { BASIT_ZERO_OFFICIAL_EMBLEM, REAL_ICON_IMAGES } from '../../data/realisticIcons';
 import { BasitZeroCustomerView, type BzCartItem } from './BasitZeroCustomerView';
 import { BasitZeroRegisterView } from './BasitZeroRegisterView';
 import { BasitZeroRestaurantPortal } from './BasitZeroRestaurantPortal';
@@ -104,76 +95,86 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
     void reloadDiscovery();
   }, [reloadDiscovery, isAuthenticated, launchTrigger]);
 
-  const navTabs: Array<{ id: BasitZeroTab; label: string; icon: React.FC<{ className?: string }> }> = [
-    { id: 'customer', label: 'المطاعم والطلب', icon: Store },
-    { id: 'register', label: 'سجّل مطعمك', icon: PlusCircle },
-    { id: 'portal', label: 'بوابة المطعم', icon: ChefHat },
-    { id: 'reports', label: 'التقارير والنزاعات', icon: FileSpreadsheet },
-    { id: 'grow', label: 'BASIT GROW', icon: Sparkles },
-    ...(isOwnerAdmin ? [{ id: 'admin' as const, label: 'إدارة ZERO', icon: ShieldCheck }] : []),
-    { id: 'help', label: 'السياسات', icon: HelpCircle },
+  const navTabs: Array<{ id: BasitZeroTab; label: string; image: string; contain?: boolean }> = [
+    { id: 'customer', label: 'المطاعم والطلب', image: REAL_ICON_IMAGES.alAin },
+    { id: 'register', label: 'سجّل مطعمك', image: REAL_ICON_IMAGES.marketplace },
+    { id: 'portal', label: 'بوابة المطعم', image: REAL_ICON_IMAGES.chefKitchen },
+    { id: 'reports', label: 'التقارير والنزاعات', image: REAL_ICON_IMAGES.corporateContract, contain: true },
+    { id: 'grow', label: 'BASIT GROW', image: BASIT_ZERO_OFFICIAL_EMBLEM, contain: true },
+    ...(isOwnerAdmin ? [{ id: 'admin' as const, label: 'إدارة ZERO', image: REAL_ICON_IMAGES.ownerFinance }] : []),
+    { id: 'help', label: 'السياسات', image: REAL_ICON_IMAGES.haccp, contain: true },
   ];
 
   return (
     <div className="space-y-4 pb-8">
-      {/* BASIT ZERO Integrated Header Card — Royal BASIT Purple & Gold Frame */}
+      {/* BASIT ZERO Integrated Header Section (Official Emblem Shown Cleanly As-Is Without Frame) */}
       <section
         data-no-islamic
-        className="relative overflow-hidden rounded-3xl border border-[#F5B335]/75 p-3 sm:p-4 shadow-xl bg-[#38003C] space-y-3"
+        className="relative overflow-hidden rounded-3xl border border-[#D000A8]/22 p-3 sm:p-4 shadow-sm bg-white space-y-2.5"
       >
         <div className="flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={onBackHome}
-            className="min-h-[38px] px-3 rounded-xl bg-[#260422]/90 border border-[#F5B335]/65 text-white text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[#FFD966] transition-colors"
+            className="min-h-[38px] px-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#111111] text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[#68005F] transition-colors"
           >
-            <ArrowRight className="w-3.5 h-3.5 text-[#FFD966]" />
+            <ArrowRight className="w-3.5 h-3.5 text-[#68005F]" />
             <span>الرئيسية (باسط)</span>
           </button>
 
-          <div className="flex items-center gap-2 text-xs font-bold bg-[#260422]/90 px-2.5 py-1 rounded-xl border border-[#F5B335]/65">
-            <span className="text-[#FFD966] font-black">0% عمولة على الطلبات</span>
-            <span aria-hidden="true" className="text-[#F5B335]/40">·</span>
+          <div className="flex items-center gap-2 text-xs font-bold bg-[#FAF9F6] px-2.5 py-1 rounded-xl border border-[#D000A8]/25">
+            <span className="text-[#68005F] font-black">0% عمولة على الطلبات</span>
+            <span aria-hidden="true" className="text-[#D000A8]/35">·</span>
             <button
               type="button"
               onClick={() => void reloadDiscovery()}
               aria-label="تحديث البيانات"
-              className="min-h-[30px] min-w-[30px] rounded-lg text-[#FFD966] flex items-center justify-center cursor-pointer hover:bg-[#4A004F] transition-colors"
+              className="min-h-[30px] min-w-[30px] rounded-lg text-[#68005F] flex items-center justify-center cursor-pointer hover:bg-white transition-colors"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
             </button>
           </div>
         </div>
 
-        <div className="w-full aspect-[1000/630] rounded-[20px] overflow-hidden border border-[#FFD966]/75 shadow-2xl relative bg-[#250027]">
+        <div className="flex flex-col items-center text-center space-y-1.5 py-1">
           <img
-            src="/assets/aistudio/basit_zero_card_straight.png"
-            alt="بطاقة عضوية نمو الأعمال BASIT ZERO — من مطعم ناشئ إلى براند ناجح بعمولة صفر"
+            src={BASIT_ZERO_OFFICIAL_EMBLEM}
+            alt="شعار BASIT ZERO — نمو المطاعم الناشئة بعمولة صفر"
             loading="eager"
             decoding="async"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center"
+            className="w-40 h-40 object-contain"
           />
+          <h2 className="text-sm font-black text-[#68005F]">
+            BASIT ZERO · منصة نمو المطاعم والمطابخ الناشئة
+          </h2>
+          <p className="text-[11px] font-bold text-[#111111]">
+            من مطعم ناشئ إلى براند ناجح بعمولة 0% على الطلبات
+          </p>
         </div>
       </section>
 
-      {/* Section Navigation — Full Visible Responsive Grid (Zero Horizontal Clipping on Mobile) */}
+      {/* Section Navigation (Frameless Realistic Photos) */}
       <div className="grid grid-cols-3 gap-2 w-full">
         {navTabs.map((t) => {
-          const Icon = t.icon;
           const active = activeTab === t.id;
           return (
             <button
               key={t.id}
               type="button"
               onClick={() => setActiveTab(t.id)}
-              className={`min-h-[54px] w-full px-1.5 py-2 rounded-2xl text-[11px] font-bold flex flex-col items-center justify-center gap-1 text-center cursor-pointer border transition-all ${
+              className={`min-h-[58px] w-full px-1.5 py-2 rounded-2xl text-[11px] font-bold flex flex-col items-center justify-center gap-1.5 text-center cursor-pointer border transition-all ${
                 active
-                  ? 'bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] text-white border-[#FFD966] shadow-md'
-                  : 'bg-[#4A004F] text-white border-[#F5B335]/55 hover:border-[#FFD966]'
+                  ? 'basit-glass-btn-primary text-white border-[#D000A8]/50 shadow-sm'
+                  : 'bg-white text-[#111111] border-[#D000A8]/22 hover:border-[#68005F]'
               }`}
             >
-              <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#FFD966]'}`} />
+              <img
+                src={t.image}
+                alt={t.label}
+                referrerPolicy="no-referrer"
+                className={`w-7 h-7 shrink-0 ${t.contain ? 'object-contain' : 'object-cover rounded-lg'}`}
+              />
               <span className="leading-tight text-center">{t.label}</span>
             </button>
           );
@@ -272,11 +273,11 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
 
       {activeTab === 'help' && (
         <div className="space-y-3">
-          <div className="basit-royale-card rounded-2xl p-4 space-y-2.5 text-xs">
-            <h3 className="text-sm font-black text-[#FFD966]">
+          <div className="bg-white border border-[#D000A8]/22 shadow-sm rounded-2xl p-4 space-y-2.5 text-xs">
+            <h3 className="text-sm font-black text-[#68005F]">
               سياسات وقواعد BASIT ZERO الشفافة
             </h3>
-            <ul className="space-y-2 text-white/90 leading-relaxed list-disc ps-4">
+            <ul className="space-y-2 text-[#111111] leading-relaxed list-disc ps-4">
               <li>
                 <strong>عمولة 0% على طلبات المطاعم:</strong> يحصل المطعم على 100% من قيمة الطلب والتوصيل، والعميل يدفع للمطعم مباشرة (كاش أو عبر قنوات المطعم الإلكترونية).
               </li>

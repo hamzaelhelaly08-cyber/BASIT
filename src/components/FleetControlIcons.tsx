@@ -56,10 +56,10 @@ export const FleetControlIcons: React.FC<FleetControlIconsProps> = ({
     >
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h2 className="text-base sm:text-lg font-black text-[#1F1F24] dark:text-[#F9F9FB]">
+          <h2 className="text-base sm:text-lg font-black text-[#68005F]">
             {isRtl ? 'منظومة إدارة الأسطول والتحكم التشغيلي' : 'Fleet & Operational Control'}
           </h2>
-          <p className="text-xs font-medium text-[#74365C] dark:text-[#C8BBE0]">
+          <p className="text-xs font-medium text-[#111111]">
             {isRtl
               ? 'إدارة حركة الإمداد، التوصيل اللوجستي، والالتزام بالمعايير المعتمدة'
               : 'Unified dispatch oversight, corporate operations & safety governance'}
@@ -75,26 +75,25 @@ export const FleetControlIcons: React.FC<FleetControlIconsProps> = ({
               key={item.id}
               type="button"
               onClick={() => onNavigateSection?.(item.targetSection)}
-              className="group text-start rounded-[22px] bg-white dark:bg-[#1D0518] border border-[#D41872]/15 dark:border-[#E5B869]/25 p-5 shadow-[0_8px_22px_-14px_rgba(98,51,154,0.18)] hover:border-[#D41872]/45 dark:hover:border-[#D41872]/60 transition-all cursor-pointer flex flex-col justify-between gap-4"
+              className="group text-start rounded-[22px] bg-white border border-[#D000A8]/20 p-5 shadow-[0_8px_22px_-14px_rgba(104,0,95,0.18)] hover:border-[#D000A8]/50 transition-all cursor-pointer flex flex-col justify-between gap-4"
             >
               <div className="flex items-center justify-between gap-3">
-                <Icon
-                  className="w-9 h-9 text-[#D41872] dark:text-[#F3D29B] shrink-0 transition-transform duration-200 group-hover:scale-105"
-                  strokeWidth={1.85}
-                />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#D41872] shrink-0" />
+                <div className="basit-icon-frame-3d w-12 h-12 rounded-2xl bg-white flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                  <Icon className="w-6 h-6 text-[#68005F]" strokeWidth={1.85} />
+                </div>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#68005F] shrink-0" />
               </div>
 
               <div className="space-y-1.5">
-                <h3 className="text-sm font-black text-[#1F1F24] dark:text-[#F9F9FB] group-hover:text-[#D41872] dark:group-hover:text-[#D41872] transition-colors">
+                <h3 className="text-sm font-black text-[#68005F] group-hover:text-[#9B0087] transition-colors">
                   {isRtl ? item.titleAr : item.titleEn}
                 </h3>
-                <p className="text-xs font-medium text-[#74365C] dark:text-[#C8BBE0] leading-relaxed">
+                <p className="text-xs font-medium text-[#111111] leading-relaxed">
                   {isRtl ? item.descAr : item.descEn}
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-[#D41872]/10 dark:border-[#E5B869]/15 flex items-center justify-between text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
+              <div className="pt-2 border-t border-[#D000A8]/15 flex items-center justify-between text-xs font-black text-[#68005F]">
                 <span>{isRtl ? item.actionAr : item.actionEn}</span>
                 <span aria-hidden="true">{isRtl ? '←' : '→'}</span>
               </div>

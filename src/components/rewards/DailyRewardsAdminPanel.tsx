@@ -144,7 +144,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
 
   if (loading && !overview) {
     return (
-      <div className="p-6 rounded-3xl basit-royale-card border border-[#F5B335]/60 text-center text-xs font-black text-[#FFD966]">
+      <div className="p-6 rounded-3xl bg-white border border-[#D000A8]/20 text-center text-xs font-black text-[#68005F]">
         {isRtl ? 'جاري تحميل لوحة إدارة عجلة الجوائز...' : 'Loading rewards admin console...'}
       </div>
     );
@@ -152,12 +152,12 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
 
   if (errorMsg || !overview || !draftConfig) {
     return (
-      <div className="p-5 rounded-3xl bg-rose-950/70 border border-rose-400/60 text-center space-y-2.5">
-        <p className="text-xs font-black text-rose-100">{errorMsg || 'خطأ في التحميل'}</p>
+      <div className="p-5 rounded-3xl bg-rose-50 border border-rose-300 text-center space-y-2.5">
+        <p className="text-xs font-black text-rose-700">{errorMsg || 'خطأ في التحميل'}</p>
         <button
           type="button"
           onClick={() => void loadOverview()}
-          className="px-4 py-2 rounded-xl bg-[#38003C] border border-[#FFD966]/70 text-[#FFD966] text-xs font-black cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-white border border-rose-300 text-[#111111] text-xs font-black cursor-pointer"
         >
           {isRtl ? 'إعادة المحاولة' : 'Retry'}
         </button>
@@ -174,19 +174,19 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
       : 0;
 
   return (
-    <div className="space-y-4" dir={isRtl ? 'rtl' : 'ltr'}>
+    <div className="space-y-4 text-[#111111]" dir={isRtl ? 'rtl' : 'ltr'}>
       {/* Executive Header & Global Toggle */}
-      <section className="rounded-3xl basit-royale-card border border-[#FFD966]/75 p-4 space-y-3">
+      <section className="rounded-3xl bg-white border border-[#D000A8]/20 p-4 space-y-3 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FFD966,#F5B335)] text-[#250027] flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5" />
+            <div className="basit-icon-frame-3d w-10 h-10 flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-5 h-5 text-[#68005F]" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-sm font-black text-[#FFD966]">
+              <h3 className="text-sm font-black text-[#68005F]">
                 {isRtl ? 'إدارة عجلة جوائز باسط اليومية' : 'Daily Rewards Admin Console'}
               </h3>
-              <p className="text-[11px] text-white/80">
+              <p className="text-[11px] text-[#111111]">
                 {isRtl
                   ? 'التحكم الكامل بالنسب، الميزانية، الصلاحية، وإبطال المكافآت'
                   : 'Full control over odds, budgets, expiry & reversals'}
@@ -198,7 +198,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
             <button
               type="button"
               onClick={() => void handleExportCsv()}
-              className="min-h-[38px] px-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 border border-emerald-300/60 text-white text-[11px] font-black flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[38px] px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-black flex items-center gap-1.5 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>{isRtl ? 'تصدير CSV' : 'Export'}</span>
@@ -207,7 +207,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
               type="button"
               onClick={() => void loadOverview()}
               aria-label={isRtl ? 'تحديث' : 'Refresh'}
-              className="min-h-[38px] min-w-[38px] rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-[#FFD966] flex items-center justify-center cursor-pointer"
+              className="basit-icon-frame-3d min-h-[38px] min-w-[38px] text-[#68005F] flex items-center justify-center cursor-pointer"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
             </button>
@@ -216,35 +216,35 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
 
         {/* KPI Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-          <div className="p-2.5 rounded-2xl bg-[#250027]/85 border border-[#F5B335]/40">
-            <div className="text-base font-black text-[#FFD966] tabular-nums">
+          <div className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15">
+            <div className="text-base font-black text-[#68005F] tabular-nums">
               {m.todaySpinsCount} / {m.totalSpinsAllTime}
             </div>
-            <div className="text-[10px] font-bold text-white/75">
+            <div className="text-[10px] font-bold text-[#111111]">
               {isRtl ? 'لفات اليوم / الإجمالي' : 'Today / Total Spins'}
             </div>
           </div>
-          <div className="p-2.5 rounded-2xl bg-[#250027]/85 border border-[#F5B335]/40">
-            <div className="text-base font-black text-emerald-300 tabular-nums">
+          <div className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15">
+            <div className="text-base font-black text-emerald-700 tabular-nums">
               {m.activeVouchersCount} / {m.usedVouchersCount}
             </div>
-            <div className="text-[10px] font-bold text-white/75">
+            <div className="text-[10px] font-bold text-[#111111]">
               {isRtl ? 'قسائم نشطة / مستخدمة' : 'Active / Used Vouchers'}
             </div>
           </div>
-          <div className="p-2.5 rounded-2xl bg-[#250027]/85 border border-[#F5B335]/40">
-            <div className="text-base font-black text-white tabular-nums">
+          <div className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15">
+            <div className="text-base font-black text-[#111111] tabular-nums">
               {m.totalPointsIssued.toLocaleString()}
             </div>
-            <div className="text-[10px] font-bold text-white/75">
+            <div className="text-[10px] font-bold text-[#111111]">
               {isRtl ? 'إجمالي النقاط الممنوحة' : 'Points Issued'}
             </div>
           </div>
-          <div className="p-2.5 rounded-2xl bg-[#250027]/85 border border-[#F5B335]/40">
-            <div className="text-base font-black text-rose-300 tabular-nums">
+          <div className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15">
+            <div className="text-base font-black text-rose-700 tabular-nums">
               {m.expiredVouchersCount} / {m.reversedCount}
             </div>
-            <div className="text-[10px] font-bold text-white/75">
+            <div className="text-[10px] font-bold text-[#111111]">
               {isRtl ? 'منتهية / ملغاة' : 'Expired / Reversed'}
             </div>
           </div>
@@ -252,34 +252,34 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
 
         {/* Budget Utilization Bars */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div className="p-2.5 rounded-2xl bg-[#250027]/85 border border-[#F5B335]/40 space-y-1.5">
+          <div className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 space-y-1.5">
             <div className="flex items-center justify-between text-[11px] font-black">
-              <span className="text-white/90">{isRtl ? 'الميزانية اليومية' : 'Daily Budget'}</span>
-              <span className="text-[#FFD966] tabular-nums">
+              <span className="text-[#111111]">{isRtl ? 'الميزانية اليومية' : 'Daily Budget'}</span>
+              <span className="text-[#68005F] tabular-nums">
                 {m.dailyCostEgp} / {m.dailyBudgetEgp} {isRtl ? 'ج.م' : 'EGP'} ({dailyPct}%)
               </span>
             </div>
-            <div className="h-2 rounded-full bg-[#38003C] overflow-hidden">
+            <div className="h-2 rounded-full bg-gray-200 overflow-hidden">
               <div
                 className={`h-full rounded-full transition-all ${
-                  dailyPct >= 90 ? 'bg-rose-500' : 'bg-[linear-gradient(90deg,#FF3BCF,#FFD966)]'
+                  dailyPct >= 90 ? 'bg-rose-500' : 'bg-[linear-gradient(90deg,#D000A8,#F5B335)]'
                 }`}
                 style={{ width: `${dailyPct}%` }}
               />
             </div>
           </div>
 
-          <div className="p-2.5 rounded-2xl bg-[#250027]/85 border border-[#F5B335]/40 space-y-1.5">
+          <div className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 space-y-1.5">
             <div className="flex items-center justify-between text-[11px] font-black">
-              <span className="text-white/90">{isRtl ? 'الميزانية الشهرية' : 'Monthly Budget'}</span>
-              <span className="text-[#FFD966] tabular-nums">
+              <span className="text-[#111111]">{isRtl ? 'الميزانية الشهرية' : 'Monthly Budget'}</span>
+              <span className="text-[#68005F] tabular-nums">
                 {m.monthlyCostEgp} / {m.monthlyBudgetEgp} {isRtl ? 'ج.م' : 'EGP'} ({monthlyPct}%)
               </span>
             </div>
-            <div className="h-2 rounded-full bg-[#38003C] overflow-hidden">
+            <div className="h-2 rounded-full bg-gray-200 overflow-hidden">
               <div
                 className={`h-full rounded-full transition-all ${
-                  monthlyPct >= 90 ? 'bg-rose-500' : 'bg-[linear-gradient(90deg,#D000A8,#F5B335)]'
+                  monthlyPct >= 90 ? 'bg-rose-500' : 'bg-[linear-gradient(90deg,#68005F,#D000A8)]'
                 }`}
                 style={{ width: `${monthlyPct}%` }}
               />
@@ -305,11 +305,11 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
               onClick={() => setSectionTab(t.id)}
               className={`min-h-[38px] px-3 rounded-full text-[11px] font-black whitespace-nowrap flex items-center gap-1.5 cursor-pointer transition-all ${
                 active
-                  ? 'bg-[#D000A8] border border-[#FFD966] text-white'
-                  : 'bg-[#38003C] border border-[#F5B335]/40 text-[#FFD966]'
+                  ? 'basit-glass-btn-primary text-white'
+                  : 'bg-white border border-[#D000A8]/25 text-[#111111]'
               }`}
             >
-              <Icon className="w-3.5 h-3.5" />
+              <Icon className={`w-3.5 h-3.5 ${active ? 'text-white' : 'text-[#68005F]'}`} />
               <span>{t.labelAr}</span>
             </button>
           );
@@ -319,9 +319,9 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
       {/* TAB 1: CONFIG & PROBABILITIES */}
       {sectionTab === 'controls' && (
         <div className="space-y-3">
-          <section className="rounded-3xl basit-royale-card border border-[#F5B335]/60 p-4 space-y-3">
+          <section className="rounded-3xl bg-white border border-[#D000A8]/20 p-4 space-y-3 shadow-xs">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-black text-white">
+              <span className="text-xs font-black text-[#68005F]">
                 {isRtl ? 'حالة تشغيل عجلة الجوائز بالكامل' : 'Global Wheel Status'}
               </span>
               <button
@@ -333,8 +333,8 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                 }
                 className={`min-h-[38px] px-3.5 rounded-xl border text-xs font-black flex items-center gap-1.5 cursor-pointer ${
                   draftConfig.enabled
-                    ? 'bg-emerald-700 border-emerald-300 text-white'
-                    : 'bg-rose-900 border-rose-400 text-rose-100'
+                    ? 'bg-emerald-600 border-emerald-500 text-white'
+                    : 'bg-rose-600 border-rose-500 text-white'
                 }`}
               >
                 <Power className="w-3.5 h-3.5" />
@@ -352,7 +352,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
 
             <div className="grid grid-cols-2 gap-2.5 text-xs">
               <label className="space-y-1">
-                <span className="text-[10.5px] font-bold text-[#FFD966] block">
+                <span className="text-[10.5px] font-bold text-[#68005F] block">
                   {isRtl ? 'حد الميزانية اليومي (ج.م)' : 'Daily Budget (EGP)'}
                 </span>
                 <input
@@ -365,12 +365,12 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                       dailyBudgetEgp: Math.max(0, Number(e.target.value) || 0),
                     })
                   }
-                  className="w-full min-h-[40px] px-3 rounded-xl bg-[#250027] border border-[#F5B335]/55 text-white font-bold tabular-nums"
+                  className="w-full min-h-[40px] px-3 rounded-xl bg-white border border-[#D000A8]/30 text-[#111111] font-bold tabular-nums"
                 />
               </label>
 
               <label className="space-y-1">
-                <span className="text-[10.5px] font-bold text-[#FFD966] block">
+                <span className="text-[10.5px] font-bold text-[#68005F] block">
                   {isRtl ? 'حد الميزانية الشهري (ج.م)' : 'Monthly Budget (EGP)'}
                 </span>
                 <input
@@ -383,12 +383,12 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                       monthlyBudgetEgp: Math.max(0, Number(e.target.value) || 0),
                     })
                   }
-                  className="w-full min-h-[40px] px-3 rounded-xl bg-[#250027] border border-[#F5B335]/55 text-white font-bold tabular-nums"
+                  className="w-full min-h-[40px] px-3 rounded-xl bg-white border border-[#D000A8]/30 text-[#111111] font-bold tabular-nums"
                 />
               </label>
 
               <label className="space-y-1">
-                <span className="text-[10.5px] font-bold text-[#FFD966] block">
+                <span className="text-[10.5px] font-bold text-[#68005F] block">
                   {isRtl ? 'سقف تكلفة الجائزة الواحدة' : 'Max Single Prize Cost'}
                 </span>
                 <input
@@ -401,12 +401,12 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                       maxSinglePrizeCostEgp: Math.max(1, Number(e.target.value) || 1),
                     })
                   }
-                  className="w-full min-h-[40px] px-3 rounded-xl bg-[#250027] border border-[#F5B335]/55 text-white font-bold tabular-nums"
+                  className="w-full min-h-[40px] px-3 rounded-xl bg-white border border-[#D000A8]/30 text-[#111111] font-bold tabular-nums"
                 />
               </label>
 
               <label className="space-y-1">
-                <span className="text-[10.5px] font-bold text-[#FFD966] block">
+                <span className="text-[10.5px] font-bold text-[#68005F] block">
                   {isRtl ? 'أدنى طلب للكاش باك (ج.م)' : 'Cashback Min Order'}
                 </span>
                 <input
@@ -419,7 +419,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                       cashbackMinOrderEgp: Math.max(0, Number(e.target.value) || 0),
                     })
                   }
-                  className="w-full min-h-[40px] px-3 rounded-xl bg-[#250027] border border-[#F5B335]/55 text-white font-bold tabular-nums"
+                  className="w-full min-h-[40px] px-3 rounded-xl bg-white border border-[#D000A8]/30 text-[#111111] font-bold tabular-nums"
                 />
               </label>
             </div>
@@ -436,7 +436,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                 }
                 className="w-4 h-4 accent-[#D000A8]"
               />
-              <span className="text-[11px] font-bold text-white/90">
+              <span className="text-[11px] font-bold text-[#111111]">
                 {isRtl
                   ? 'إيقاف الجوائز عالية التكلفة تلقائياً عند اقتراب نفاد الميزانية'
                   : 'Auto-pause high-cost tiers when remaining budget is tight'}
@@ -445,16 +445,16 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
           </section>
 
           {/* Prize Tiers Editor */}
-          <section className="rounded-3xl basit-royale-card border border-[#F5B335]/60 p-4 space-y-3">
+          <section className="rounded-3xl bg-white border border-[#D000A8]/20 p-4 space-y-3 shadow-xs">
             <div className="flex items-center justify-between gap-2">
-              <h4 className="text-xs font-black text-[#FFD966]">
+              <h4 className="text-xs font-black text-[#68005F]">
                 {isRtl ? 'تعديل نسب وقيم الجوائز السبع' : 'Prize Tiers & Odds'}
               </h4>
               <span
                 className={`px-2.5 py-1 rounded-full text-[10.5px] font-black border flex items-center gap-1 tabular-nums ${
                   Math.abs(activeProbSum - 100) <= 0.05
-                    ? 'bg-emerald-950/75 border-emerald-400/60 text-emerald-200'
-                    : 'bg-rose-950/80 border-rose-400/70 text-rose-200'
+                    ? 'bg-emerald-50 border-emerald-400 text-emerald-700'
+                    : 'bg-rose-50 border-rose-400 text-rose-700'
                 }`}
               >
                 {Math.abs(activeProbSum - 100) <= 0.05 ? (
@@ -474,19 +474,19 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                   key={tier.tierId}
                   className={`p-3 rounded-2xl border space-y-2 ${
                     tier.enabled
-                      ? 'bg-[#250027]/90 border-[#F5B335]/50'
-                      : 'bg-[#250027]/45 border-white/15 opacity-70'
+                      ? 'bg-[#FAF9F6] border-[#D000A8]/20'
+                      : 'bg-gray-50 border-gray-200 opacity-70'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-black text-white">{tier.titleAr}</span>
+                    <span className="text-xs font-black text-[#68005F]">{tier.titleAr}</span>
                     <button
                       type="button"
                       onClick={() => handlePrizeField(tier.tierId, 'enabled', !tier.enabled)}
                       className={`px-2.5 py-1 rounded-full text-[10px] font-black border cursor-pointer ${
                         tier.enabled
-                          ? 'bg-emerald-950/70 border-emerald-400/60 text-emerald-200'
-                          : 'bg-rose-950/70 border-rose-400/60 text-rose-200'
+                          ? 'bg-emerald-50 border-emerald-400 text-emerald-700'
+                          : 'bg-rose-50 border-rose-400 text-rose-700'
                       }`}
                     >
                       {tier.enabled ? (isRtl ? 'مفعّل' : 'Active') : isRtl ? 'معطّل' : 'Disabled'}
@@ -495,7 +495,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
 
                   <div className="grid grid-cols-3 gap-2 text-[11px]">
                     <label className="space-y-0.5">
-                      <span className="text-[10px] font-bold text-[#FFD966] block">
+                      <span className="text-[10px] font-bold text-[#111111] block">
                         {isRtl ? 'الاحتمال (%)' : 'Prob %'}
                       </span>
                       <input
@@ -511,13 +511,13 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                             Math.max(0, Number(e.target.value) || 0)
                           )
                         }
-                        className="w-full h-9 px-2 rounded-lg bg-[#38003C] border border-[#F5B335]/45 text-white font-bold tabular-nums"
+                        className="w-full h-9 px-2 rounded-lg bg-white border border-[#D000A8]/25 text-[#111111] font-bold tabular-nums"
                       />
                     </label>
 
                     {(tier.category === 'points' || tier.category === 'card_perk') && (
                       <label className="space-y-0.5">
-                        <span className="text-[10px] font-bold text-[#FFD966] block">
+                        <span className="text-[10px] font-bold text-[#111111] block">
                           {isRtl ? 'النقاط' : 'Points'}
                         </span>
                         <input
@@ -531,14 +531,14 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                               Math.max(0, Number(e.target.value) || 0)
                             )
                           }
-                          className="w-full h-9 px-2 rounded-lg bg-[#38003C] border border-[#F5B335]/45 text-white font-bold tabular-nums"
+                          className="w-full h-9 px-2 rounded-lg bg-white border border-[#D000A8]/25 text-[#111111] font-bold tabular-nums"
                         />
                       </label>
                     )}
 
                     {tier.category === 'cashback' && (
                       <label className="space-y-0.5">
-                        <span className="text-[10px] font-bold text-[#FFD966] block">
+                        <span className="text-[10px] font-bold text-[#111111] block">
                           {isRtl ? 'الكاش باك (ج.م)' : 'Cashback'}
                         </span>
                         <input
@@ -552,7 +552,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                               Math.max(0, Number(e.target.value) || 0)
                             )
                           }
-                          className="w-full h-9 px-2 rounded-lg bg-[#38003C] border border-[#F5B335]/45 text-white font-bold tabular-nums"
+                          className="w-full h-9 px-2 rounded-lg bg-white border border-[#D000A8]/25 text-[#111111] font-bold tabular-nums"
                         />
                       </label>
                     )}
@@ -560,7 +560,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                     {(tier.category === 'coupon' || tier.category === 'card_perk') && (
                       <>
                         <label className="space-y-0.5">
-                          <span className="text-[10px] font-bold text-[#FFD966] block">
+                          <span className="text-[10px] font-bold text-[#111111] block">
                             {isRtl ? 'الخصم %' : 'Disc %'}
                           </span>
                           <input
@@ -575,11 +575,11 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                                 Math.min(60, Math.max(0, Number(e.target.value) || 0))
                               )
                             }
-                            className="w-full h-9 px-2 rounded-lg bg-[#38003C] border border-[#F5B335]/45 text-white font-bold tabular-nums"
+                            className="w-full h-9 px-2 rounded-lg bg-white border border-[#D000A8]/25 text-[#111111] font-bold tabular-nums"
                           />
                         </label>
                         <label className="space-y-0.5">
-                          <span className="text-[10px] font-bold text-[#FFD966] block">
+                          <span className="text-[10px] font-bold text-[#111111] block">
                             {isRtl ? 'أقصى خصم (ج.م)' : 'Max Disc'}
                           </span>
                           <input
@@ -593,7 +593,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                                 Math.max(0, Number(e.target.value) || 0)
                               )
                             }
-                            className="w-full h-9 px-2 rounded-lg bg-[#38003C] border border-[#F5B335]/45 text-white font-bold tabular-nums"
+                            className="w-full h-9 px-2 rounded-lg bg-white border border-[#D000A8]/25 text-[#111111] font-bold tabular-nums"
                           />
                         </label>
                       </>
@@ -601,7 +601,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
 
                     {tier.category !== 'points' && (
                       <label className="space-y-0.5">
-                        <span className="text-[10px] font-bold text-[#FFD966] block">
+                        <span className="text-[10px] font-bold text-[#111111] block">
                           {isRtl ? 'أدنى طلب (ج.م)' : 'Min Order'}
                         </span>
                         <input
@@ -615,13 +615,13 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                               Math.max(0, Number(e.target.value) || 0)
                             )
                           }
-                          className="w-full h-9 px-2 rounded-lg bg-[#38003C] border border-[#F5B335]/45 text-white font-bold tabular-nums"
+                          className="w-full h-9 px-2 rounded-lg bg-white border border-[#D000A8]/25 text-[#111111] font-bold tabular-nums"
                         />
                       </label>
                     )}
 
                     <label className="space-y-0.5">
-                      <span className="text-[10px] font-bold text-[#FFD966] block">
+                      <span className="text-[10px] font-bold text-[#111111] block">
                         {isRtl ? 'الصلاحية (أيام)' : 'Valid Days'}
                       </span>
                       <input
@@ -635,12 +635,12 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                             Math.max(1, Number(e.target.value) || 1)
                           )
                         }
-                        className="w-full h-9 px-2 rounded-lg bg-[#38003C] border border-[#F5B335]/45 text-white font-bold tabular-nums"
+                        className="w-full h-9 px-2 rounded-lg bg-white border border-[#D000A8]/25 text-[#111111] font-bold tabular-nums"
                       />
                     </label>
 
                     <label className="space-y-0.5">
-                      <span className="text-[10px] font-bold text-[#FFD966] block">
+                      <span className="text-[10px] font-bold text-[#111111] block">
                         {isRtl ? 'التكلفة التقديرية' : 'Est Cost'}
                       </span>
                       <input
@@ -654,7 +654,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                             Math.max(0, Number(e.target.value) || 0)
                           )
                         }
-                        className="w-full h-9 px-2 rounded-lg bg-[#38003C] border border-[#F5B335]/45 text-white font-bold tabular-nums"
+                        className="w-full h-9 px-2 rounded-lg bg-white border border-[#D000A8]/25 text-[#111111] font-bold tabular-nums"
                       />
                     </label>
                   </div>
@@ -668,7 +668,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
               onClick={() => void handleSaveConfig()}
               className="w-full min-h-[46px] rounded-2xl basit-glass-btn-primary text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
-              <Save className="w-4 h-4 text-[#FFD966]" />
+              <Save className="w-4 h-4" />
               <span>
                 {saving
                   ? isRtl
@@ -685,25 +685,25 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
 
       {/* TAB 2: VOUCHERS */}
       {sectionTab === 'vouchers' && (
-        <section className="rounded-3xl basit-royale-card border border-[#F5B335]/60 p-4 space-y-2.5">
+        <section className="rounded-3xl bg-white border border-[#D000A8]/20 p-4 space-y-2.5 shadow-xs">
           {overview.vouchers.length === 0 ? (
-            <p className="text-xs font-bold text-center text-white/75 py-4">
+            <p className="text-xs font-bold text-center text-[#111111] py-4">
               {isRtl ? 'لا توجد قسائم صادرة بعد.' : 'No vouchers issued yet.'}
             </p>
           ) : (
             overview.vouchers.map((v) => (
               <div
                 key={v.voucherId}
-                className="p-3 rounded-2xl bg-[#250027]/90 border border-[#F5B335]/45 flex items-center justify-between gap-2 text-xs"
+                className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 flex items-center justify-between gap-2 text-xs"
               >
                 <div className="min-w-0 space-y-0.5">
-                  <div className="font-mono font-black text-[#FFD966]" dir="ltr">
+                  <div className="font-mono font-black text-[#68005F]" dir="ltr">
                     {v.code}
                   </div>
-                  <div className="font-bold text-white truncate">
+                  <div className="font-bold text-[#111111] truncate">
                     {v.titleAr} · {v.holderEmail}
                   </div>
-                  <div className="text-[10px] text-white/70">
+                  <div className="text-[10px] text-[#4A4A4A]">
                     {isRtl ? `الحالة: ${v.status}` : `Status: ${v.status}`}
                   </div>
                 </div>
@@ -711,7 +711,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                   <button
                     type="button"
                     onClick={() => void handleCancelVoucher(v.voucherId)}
-                    className="min-h-[34px] px-2.5 rounded-xl bg-rose-950/75 border border-rose-400/60 text-rose-200 text-[10.5px] font-black flex items-center gap-1 cursor-pointer shrink-0"
+                    className="min-h-[34px] px-2.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 text-[10.5px] font-black flex items-center gap-1 cursor-pointer shrink-0"
                   >
                     <Ban className="w-3.5 h-3.5" />
                     <span>{isRtl ? 'إلغاء' : 'Cancel'}</span>
@@ -725,21 +725,21 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
 
       {/* TAB 3: SPINS & REVERSAL */}
       {sectionTab === 'spins' && (
-        <section className="rounded-3xl basit-royale-card border border-[#F5B335]/60 p-4 space-y-2.5">
+        <section className="rounded-3xl bg-white border border-[#D000A8]/20 p-4 space-y-2.5 shadow-xs">
           {overview.recentSpins.length === 0 ? (
-            <p className="text-xs font-bold text-center text-white/75 py-4">
+            <p className="text-xs font-bold text-center text-[#111111] py-4">
               {isRtl ? 'لا توجد لفات مسجلة بعد.' : 'No spins recorded yet.'}
             </p>
           ) : (
             overview.recentSpins.map((s) => (
               <div
                 key={s.spinId}
-                className="p-3 rounded-2xl bg-[#250027]/90 border border-[#F5B335]/45 flex items-center justify-between gap-2 text-xs"
+                className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 flex items-center justify-between gap-2 text-xs"
               >
                 <div className="min-w-0 space-y-0.5">
-                  <div className="font-black text-white truncate">{s.titleAr}</div>
-                  <div className="text-[10.5px] text-[#FFD966] truncate">{s.userEmail}</div>
-                  <div className="text-[10px] text-white/70">
+                  <div className="font-black text-[#68005F] truncate">{s.titleAr}</div>
+                  <div className="text-[10.5px] text-[#111111] truncate">{s.userEmail}</div>
+                  <div className="text-[10px] text-[#4A4A4A]">
                     {s.dayKey} · {s.status} · {s.estimatedCostEgp} {isRtl ? 'ج.م' : 'EGP'}
                   </div>
                 </div>
@@ -747,7 +747,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                   <button
                     type="button"
                     onClick={() => void handleReverseSpin(s.spinId)}
-                    className="min-h-[34px] px-2.5 rounded-xl bg-rose-950/75 border border-rose-400/60 text-rose-200 text-[10.5px] font-black flex items-center gap-1 cursor-pointer shrink-0"
+                    className="min-h-[34px] px-2.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 text-[10.5px] font-black flex items-center gap-1 cursor-pointer shrink-0"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>{isRtl ? 'عكس' : 'Reverse'}</span>
@@ -761,20 +761,20 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
 
       {/* TAB 4: AUDIT LOG */}
       {sectionTab === 'audit' && (
-        <section className="rounded-3xl basit-royale-card border border-[#F5B335]/60 p-4 space-y-2.5">
+        <section className="rounded-3xl bg-white border border-[#D000A8]/20 p-4 space-y-2.5 shadow-xs">
           {overview.auditLogs.length === 0 ? (
-            <p className="text-xs font-bold text-center text-white/75 py-4">
+            <p className="text-xs font-bold text-center text-[#111111] py-4">
               {isRtl ? 'سجل التدقيق نظيف — لم تُسجل تغييرات بعد.' : 'No audit entries yet.'}
             </p>
           ) : (
             overview.auditLogs.map((log) => (
               <div
                 key={log.auditId}
-                className="p-3 rounded-2xl bg-[#250027]/90 border border-[#F5B335]/40 space-y-1 text-xs"
+                className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 space-y-1 text-xs"
               >
-                <div className="font-black text-[#FFD966]">{log.actionAr}</div>
-                <div className="text-[11px] text-white/85">{log.detailsAr}</div>
-                <div className="text-[10px] text-white/60">
+                <div className="font-black text-[#68005F]">{log.actionAr}</div>
+                <div className="text-[11px] text-[#111111]">{log.detailsAr}</div>
+                <div className="text-[10px] text-[#4A4A4A]">
                   {log.actorEmail} · {new Date(log.createdAt).toLocaleString('ar-EG')}
                 </div>
               </div>

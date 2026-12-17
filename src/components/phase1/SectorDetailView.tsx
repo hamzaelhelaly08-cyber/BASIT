@@ -42,8 +42,8 @@ export const SectorDetailView: React.FC<SectorDetailViewProps> = ({
     <div className="space-y-5 pb-8">
       {/* Standalone Sector Hero Banner */}
       <section aria-label={sector.titleAr}>
-        <div className="relative rounded-[24px] overflow-hidden bg-[#4A004F] border border-[#F5B335]/75 shadow-md min-h-[228px] flex flex-col justify-end">
-          <div className="absolute inset-0">
+        <div className="rounded-[24px] overflow-hidden bg-white border border-[#D000A8]/25 shadow-sm">
+          <div className="w-full h-52 sm:h-64 bg-[#FAF9F6]">
             <SectorMediaImage
               src={sector.imageUrl}
               alt={sector.imageAltAr}
@@ -54,21 +54,19 @@ export const SectorDetailView: React.FC<SectorDetailViewProps> = ({
               eager
             />
           </div>
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(to_top,rgba(37,0,39,0.96),rgba(74,0,79,0.35),rgba(37,0,39,0.2))]"
-          />
-          <div className="relative z-10 p-4 text-white space-y-2">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#FFD966]">
-              <SectorIcon name={sector.iconName} className="w-4 h-4 text-[#FFD966] shrink-0" />
+          <div className="p-4 sm:p-5 bg-white space-y-2">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold text-[#68005F]">
+              <div className="basit-icon-frame-3d w-7 h-7 flex items-center justify-center shrink-0">
+                <SectorIcon name={sector.iconName} className="w-3.5 h-3.5 text-[#68005F]" />
+              </div>
               <span className="font-latin tracking-wide">{sector.codeEn}</span>
               <span aria-hidden="true">·</span>
               <span>{sector.categoryLabelAr}</span>
             </div>
-            <h2 className="text-xl font-black leading-tight text-white">
+            <h2 className="text-xl font-black leading-tight text-[#68005F]">
               {sector.titleAr}
             </h2>
-            <p className="text-xs text-[#F8D7EA] leading-relaxed">
+            <p className="text-xs text-[#111111] leading-relaxed">
               {sector.summaryAr}
             </p>
           </div>
@@ -79,7 +77,7 @@ export const SectorDetailView: React.FC<SectorDetailViewProps> = ({
       <div
         role="tablist"
         aria-label="أقسام صفحة القطاع"
-        className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl basit-royale-card border border-[#F5B335]/70"
+        className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-white border border-[#D000A8]/22 shadow-sm"
       >
         <button
           type="button"
@@ -89,10 +87,13 @@ export const SectorDetailView: React.FC<SectorDetailViewProps> = ({
           className={`min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer leading-tight text-center ${
             activeTab === 'overview'
               ? 'basit-glass-btn-primary text-white shadow-xs'
-              : 'text-[#F8D7EA] hover:text-[#FFD966]'
+              : 'text-[#111111] hover:text-[#68005F]'
           }`}
         >
-          <Compass className="w-3.5 h-3.5 shrink-0 text-[#FFD966]" strokeWidth={1.85} />
+          <Compass
+            className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'overview' ? 'text-white' : 'text-[#68005F]'}`}
+            strokeWidth={1.85}
+          />
           <span>نظرة عامة</span>
         </button>
 
@@ -104,10 +105,13 @@ export const SectorDetailView: React.FC<SectorDetailViewProps> = ({
           className={`min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer leading-tight text-center ${
             activeTab === 'scope'
               ? 'basit-glass-btn-primary text-white shadow-xs'
-              : 'text-[#F8D7EA] hover:text-[#FFD966]'
+              : 'text-[#111111] hover:text-[#68005F]'
           }`}
         >
-          <Layers className="w-3.5 h-3.5 shrink-0 text-[#FFD966]" strokeWidth={1.85} />
+          <Layers
+            className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'scope' ? 'text-white' : 'text-[#68005F]'}`}
+            strokeWidth={1.85}
+          />
           <span>نطاق الخدمة</span>
         </button>
 
@@ -119,34 +123,37 @@ export const SectorDetailView: React.FC<SectorDetailViewProps> = ({
           className={`min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer leading-tight text-center ${
             activeTab === 'roadmap'
               ? 'basit-glass-btn-primary text-white shadow-xs'
-              : 'text-[#F8D7EA] hover:text-[#FFD966]'
+              : 'text-[#111111] hover:text-[#68005F]'
           }`}
         >
-          <CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-[#FFD966]" strokeWidth={1.85} />
+          <CheckCircle2
+            className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'roadmap' ? 'text-white' : 'text-[#68005F]'}`}
+            strokeWidth={1.85}
+          />
           <span>المزايا والتشغيل</span>
         </button>
       </div>
 
       {/* Tab Content Panel */}
-      <section className="rounded-3xl basit-royale-card border border-[#F5B335]/70 p-4 shadow-xs text-white">
+      <section className="rounded-3xl bg-white border border-[#D000A8]/22 p-4 shadow-sm text-[#111111]">
         {activeTab === 'overview' && (
-          <div className="divide-y divide-[#F5B335]/25">
+          <div className="divide-y divide-[#D000A8]/15">
             {sector.overviewPoints.map((point, idx) => (
               <div
                 key={point.titleAr}
                 className={`${idx === 0 ? 'pb-4' : idx === sector.overviewPoints.length - 1 ? 'pt-4' : 'py-4'} space-y-1.5`}
               >
-                <div className="flex items-center gap-2 text-xs font-bold text-[#FFD966]">
+                <div className="flex items-center gap-2 text-xs font-extrabold text-[#68005F]">
                   <span className="tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <span aria-hidden="true">·</span>
                   <span>{sector.subtitleAr}</span>
                 </div>
-                <h3 className="text-sm font-extrabold text-white">
+                <h3 className="text-sm font-extrabold text-[#68005F]">
                   {point.titleAr}
                 </h3>
-                <p className="text-xs text-[#F8D7EA] leading-relaxed">
+                <p className="text-xs text-[#111111] leading-relaxed">
                   {point.descAr}
                 </p>
               </div>
@@ -155,16 +162,16 @@ export const SectorDetailView: React.FC<SectorDetailViewProps> = ({
         )}
 
         {activeTab === 'scope' && (
-          <div className="divide-y divide-[#F5B335]/25">
+          <div className="divide-y divide-[#D000A8]/15">
             {sector.operationalScope.map((item, idx) => (
               <div
                 key={item.titleAr}
                 className={`${idx === 0 ? 'pb-4' : 'pt-4'} space-y-1.5`}
               >
-                <h3 className="text-sm font-extrabold text-white">
+                <h3 className="text-sm font-extrabold text-[#68005F]">
                   {item.titleAr}
                 </h3>
-                <p className="text-xs text-[#F8D7EA] leading-relaxed">
+                <p className="text-xs text-[#111111] leading-relaxed">
                   {item.descAr}
                 </p>
               </div>
@@ -175,21 +182,21 @@ export const SectorDetailView: React.FC<SectorDetailViewProps> = ({
         {activeTab === 'roadmap' && (
           <div className="space-y-4">
             <div className="space-y-1">
-              <h3 className="text-sm font-extrabold text-white">
+              <h3 className="text-sm font-extrabold text-[#68005F]">
                 مزايا التشغيل والربط الفعلي لهذا القطاع
               </h3>
-              <p className="text-xs text-[#F8D7EA]">
+              <p className="text-xs text-[#4A4A4A]">
                 وحدات التشغيل والاعتمادات المفعّلة لهذا القطاع عبر منصة باسط.
               </p>
             </div>
-            <ul className="space-y-3 pt-2 border-t border-[#F5B335]/25">
+            <ul className="space-y-3 pt-2 border-t border-[#D000A8]/15">
               {sector.nextPhaseNotes.map((note) => (
                 <li
                   key={note}
-                  className="flex items-start gap-2.5 text-xs text-white leading-relaxed"
+                  className="flex items-start gap-2.5 text-xs text-[#111111] leading-relaxed"
                 >
                   <CheckCircle2
-                    className="w-4 h-4 text-[#FFD966] shrink-0 mt-0.5"
+                    className="w-4 h-4 text-[#68005F] shrink-0 mt-0.5"
                     strokeWidth={1.85}
                   />
                   <span>{note}</span>
@@ -211,18 +218,18 @@ export const SectorDetailView: React.FC<SectorDetailViewProps> = ({
             setActiveTab('overview');
             onNavigate(prevSector.id);
           }}
-          className="min-h-[48px] px-4 py-3 rounded-2xl basit-glass-tile border border-[#F5B335]/60 text-start flex items-center justify-between gap-2 hover:border-[#FFD966] transition-colors cursor-pointer"
+          className="min-h-[48px] px-4 py-3 rounded-2xl bg-white border border-[#D000A8]/25 text-start flex items-center justify-between gap-2 hover:border-[#68005F] transition-colors cursor-pointer shadow-sm"
         >
           <div className="flex items-center gap-2 min-w-0">
             <ArrowRight
-              className="w-4 h-4 text-[#FFD966] shrink-0"
+              className="w-4 h-4 text-[#68005F] shrink-0"
               strokeWidth={2}
             />
             <div className="min-w-0">
-              <span className="block text-[10px] font-bold text-[#FFD966]">
+              <span className="block text-[10px] font-bold text-[#68005F]">
                 القطاع السابق
               </span>
-              <span className="block text-xs font-extrabold text-white truncate">
+              <span className="block text-xs font-extrabold text-[#111111] truncate">
                 {prevSector.titleAr}
               </span>
             </div>
@@ -232,7 +239,7 @@ export const SectorDetailView: React.FC<SectorDetailViewProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('sectors')}
-          className="min-h-[48px] px-4 py-3 rounded-2xl basit-glass-tile border border-[#F5B335]/60 text-[#FFD966] text-xs font-extrabold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          className="min-h-[48px] px-4 py-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-xs font-extrabold flex items-center justify-center gap-2 transition-colors cursor-pointer"
         >
           <LayoutGrid className="w-4 h-4 shrink-0" strokeWidth={1.85} />
           <span>جميع القطاعات</span>
@@ -244,17 +251,17 @@ export const SectorDetailView: React.FC<SectorDetailViewProps> = ({
             setActiveTab('overview');
             onNavigate(nextSector.id);
           }}
-          className="min-h-[48px] px-4 py-3 rounded-2xl basit-islamic-royal-surface text-white text-start flex items-center justify-between gap-2 transition-colors cursor-pointer"
+          className="min-h-[48px] px-4 py-3 rounded-2xl bg-white border border-[#D000A8]/25 text-start flex items-center justify-between gap-2 hover:border-[#68005F] transition-colors cursor-pointer shadow-sm"
         >
           <div className="min-w-0">
-            <span className="block text-[10px] font-bold text-[#FFD966]">
+            <span className="block text-[10px] font-bold text-[#68005F]">
               القطاع التالي
             </span>
-            <span className="block text-xs font-extrabold text-white truncate">
+            <span className="block text-xs font-extrabold text-[#111111] truncate">
               {nextSector.titleAr}
             </span>
           </div>
-          <ArrowLeft className="w-4 h-4 text-[#FFD966] shrink-0" strokeWidth={2} />
+          <ArrowLeft className="w-4 h-4 text-[#68005F] shrink-0" strokeWidth={2} />
         </button>
       </nav>
     </div>

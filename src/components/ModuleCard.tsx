@@ -79,14 +79,14 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
   const getStatusBadgeStyle = (variant: string) => {
     switch (variant) {
       case 'success':
-        return 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60';
+        return 'text-emerald-800 bg-emerald-50 border-emerald-300';
       case 'warning':
-        return 'text-amber-700 bg-[#F9F9FB] dark:bg-amber-950/60 dark:text-[#F3D29B] border-[#ECECF2] dark:border-amber-800/60';
+        return 'text-amber-900 bg-amber-50 border-amber-300';
       case 'info':
-        return 'text-blue-700 bg-blue-50 dark:bg-blue-950/60 dark:text-blue-300 border-blue-200 dark:border-blue-800/60';
+        return 'text-[#68005F] bg-[#FAF9FB] border-[#D000A8]/25';
       case 'neutral':
       default:
-        return 'text-slate-700 bg-slate-100 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+        return 'text-[#111111] bg-[#FAF9FB] border-[#D000A8]/20';
     }
   };
 
@@ -102,28 +102,28 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
       }}
       className={`group relative flex flex-col justify-between rounded-2xl p-5 transition-all duration-200 text-start cursor-pointer border select-none ${
         isAuthorized
-          ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-[#D41872]/35 hover:shadow-xl hover:shadow-[#D41872]/25 hover:-translate-y-1'
-          : 'bg-slate-50/70 dark:bg-slate-900/40 border-slate-200/80 dark:border-slate-800/60 opacity-80 hover:opacity-100 hover:border-slate-400 dark:hover:border-slate-700'
+          ? 'bg-white border-[#D000A8]/20 shadow-xs hover:border-[#68005F] hover:shadow-lg hover:shadow-[#D000A8]/15 hover:-translate-y-1'
+          : 'bg-[#FAF9FB] border-[#D000A8]/15 opacity-85 hover:opacity-100 hover:border-[#68005F]/50'
       }`}
     >
       {/* Top Header Row of Card */}
       <div>
         <div className="flex items-start justify-between gap-3 mb-4">
           
-          {/* Icon Container with subtle orange ambient glow */}
+          {/* 3D White Icon Frame */}
           <div className="relative">
             <div
-              className={`w-13 h-13 rounded-xl flex items-center justify-center transition-all duration-200 ${
+              className={`w-13 h-13 rounded-2xl flex items-center justify-center transition-all duration-200 ${
                 isAuthorized
-                  ? 'bg-gradient-to-br from-[#D41872] to-[#4F0C36] text-white shadow-md shadow-[#D41872]/25 group-hover:scale-105 group-hover:shadow-[#D41872]/25'
-                  : 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                  ? 'basit-icon-frame-3d bg-white text-[#68005F] group-hover:scale-105'
+                  : 'basit-icon-frame-3d bg-[#FAF9FB] text-[#4A4A4A]'
               }`}
             >
               <IconComponent className="w-6 h-6" />
             </div>
             {!isAuthorized && (
               <div 
-                className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-slate-900 text-[#F3D29B] border border-slate-700 flex items-center justify-center shadow-xs"
+                className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-white text-[#68005F] border border-[#D000A8]/35 flex items-center justify-center shadow-xs"
                 title={isRtl ? 'محمي بصلاحيات الوصول' : 'Access Restricted'}
               >
                 <Lock className="w-2.5 h-2.5" />
@@ -133,7 +133,7 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
 
           {/* Module Index & Status indicator */}
           <div className="flex flex-col items-end gap-1.5">
-            <div className="flex items-center gap-1.5 text-xs text-slate-500 font-mono tabular-nums">
+            <div className="flex items-center gap-1.5 text-xs text-[#4A4A4A] font-mono tabular-nums">
               <span>#{String(module.number).padStart(2, '0')}</span>
             </div>
             <span
@@ -148,38 +148,38 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
 
         {/* Card Titles and Categorization */}
         <div className="space-y-1 mb-3">
-          <div className="text-[11px] font-semibold text-[#D41872] dark:text-[#F3D29B] uppercase tracking-wide">
+          <div className="text-[11px] font-bold text-[#9B0087] uppercase tracking-wide">
             {isRtl ? module.categoryNameAr : module.categoryNameEn}
           </div>
-          <h2 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-[#D41872] transition-colors line-clamp-1">
+          <h2 className="text-base font-bold text-[#68005F] group-hover:text-[#9B0087] transition-colors line-clamp-1">
             {isRtl ? module.titleAr : module.titleEn}
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+          <p className="text-xs text-[#111111] line-clamp-2 leading-relaxed">
             {isRtl ? module.descriptionAr : module.descriptionEn}
           </p>
         </div>
       </div>
 
       {/* Card Bottom Area: Primary KPIs & Action trigger */}
-      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+      <div className="mt-4 pt-3 border-t border-[#D000A8]/12">
         
         {/* KPI metrics row */}
         <div className="flex items-center justify-between mb-3 text-xs">
           <div>
-            <div className="text-sm font-extrabold text-slate-900 dark:text-white tabular-nums">
+            <div className="text-sm font-extrabold text-[#68005F] tabular-nums">
               {module.kpiPrimary.value}
             </div>
-            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
+            <div className="text-[10px] text-[#111111] font-medium">
               {isRtl ? module.kpiPrimary.labelAr : module.kpiPrimary.labelEn}
             </div>
           </div>
 
           {module.kpiSecondary && (
             <div className="text-end">
-              <div className="text-sm font-extrabold text-slate-700 dark:text-slate-300 tabular-nums">
+              <div className="text-sm font-extrabold text-[#111111] tabular-nums">
                 {module.kpiSecondary.value}
               </div>
-              <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
+              <div className="text-[10px] text-[#4A4A4A] font-medium">
                 {isRtl ? module.kpiSecondary.labelAr : module.kpiSecondary.labelEn}
               </div>
             </div>
@@ -189,18 +189,18 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
         {/* Action Button Strip */}
         <div className="flex items-center justify-between text-xs font-semibold">
           {isAuthorized ? (
-            <span className="text-[#D41872] dark:text-[#F3D29B] group-hover:text-[#D41872] flex items-center gap-1 transition-colors">
+            <span className="text-[#68005F] group-hover:text-[#9B0087] flex items-center gap-1 transition-colors">
               <span>{isRtl ? module.quickActionAr : module.quickActionEn}</span>
               <ArrowUpRight className={`w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${isRtl ? 'rotate-[-90deg]' : ''}`} />
             </span>
           ) : (
-            <span className="text-slate-500 dark:text-slate-500 flex items-center gap-1 text-[11px]">
-              <Lock className="w-3 h-3 text-amber-500" />
+            <span className="text-[#4A4A4A] flex items-center gap-1 text-[11px]">
+              <Lock className="w-3 h-3 text-[#68005F]" />
               <span>{isRtl ? 'يتطلب تصريح إداري' : 'Role restricted'}</span>
             </span>
           )}
 
-          <span className="text-[10px] font-mono text-slate-400">
+          <span className="text-[10px] font-mono text-[#4A4A4A]">
             {isAuthorized ? (isRtl ? 'مصرح به' : 'Authorized') : (isRtl ? 'مقيد' : 'Locked')}
           </span>
         </div>

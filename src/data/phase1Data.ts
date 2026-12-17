@@ -340,6 +340,38 @@ export type CentralKitchenId =
   | 'zadi_sheikh_zayed'
   | 'catering_egypt_10th_ramadan';
 
+export type KitchenGovernorateId = 'cairo' | 'giza' | 'sharqia' | 'qalyubia';
+
+export type KitchenMealTypeId =
+  | 'factory_shifts'
+  | 'corporate_vip'
+  | 'grills_banquets'
+  | 'home_style'
+  | 'schools_hospitals'
+  | 'emergency_thermal';
+
+export interface KitchenFilterOption<T extends string> {
+  id: T;
+  labelAr: string;
+  labelEn: string;
+}
+
+export const KITCHEN_GOVERNORATES: KitchenFilterOption<KitchenGovernorateId>[] = [
+  { id: 'cairo', labelAr: 'القاهرة', labelEn: 'Cairo' },
+  { id: 'giza', labelAr: 'الجيزة', labelEn: 'Giza' },
+  { id: 'sharqia', labelAr: 'الشرقية', labelEn: 'Sharqia' },
+  { id: 'qalyubia', labelAr: 'القليوبية', labelEn: 'Qalyubia' },
+];
+
+export const KITCHEN_MEAL_TYPES: KitchenFilterOption<KitchenMealTypeId>[] = [
+  { id: 'factory_shifts', labelAr: 'وجبات المصانع والورديات', labelEn: 'Factory & Shift Meals' },
+  { id: 'corporate_vip', labelAr: 'وجبات الشركات والاجتماعات', labelEn: 'Corporate & VIP' },
+  { id: 'grills_banquets', labelAr: 'المشويات والولائم والأفراح', labelEn: 'Grills, Feasts & Events' },
+  { id: 'home_style', labelAr: 'الطهي البيتي والمحاشي', labelEn: 'Home-Style & Trays' },
+  { id: 'schools_hospitals', labelAr: 'المدارس والمستشفيات', labelEn: 'Schools & Hospitals' },
+  { id: 'emergency_thermal', labelAr: 'الطوارئ والعبوات الحرارية', labelEn: 'Emergency & Thermal' },
+];
+
 export interface CentralKitchenProfile {
   id: CentralKitchenId;
   codeNameEn: string;
@@ -348,6 +380,11 @@ export interface CentralKitchenProfile {
   imageUrl: string;
   officialLogoUrl?: string;
   hasOfficialLogo?: boolean;
+  governorateIds: KitchenGovernorateId[];
+  primaryGovernorateAr: string;
+  primaryGovernorateEn: string;
+  mealTypeIds: KitchenMealTypeId[];
+  dailyCapacityMeals: number;
   locationAr: string;
   locationEn: string;
   coverageAr: string;
@@ -380,6 +417,11 @@ export const THREE_CENTRAL_KITCHENS: CentralKitchenProfile[] = [
     imageUrl: mallAlAinImg,
     officialLogoUrl: alAinLogoHd,
     hasOfficialLogo: true,
+    governorateIds: ['cairo'],
+    primaryGovernorateAr: 'القاهرة',
+    primaryGovernorateEn: 'Cairo',
+    mealTypeIds: ['factory_shifts', 'grills_banquets', 'emergency_thermal'],
+    dailyCapacityMeals: 6500,
     locationAr: 'مدينة بدر — المقر الرئيسي للتشغيل',
     locationEn: 'Badr City — Operations Headquarters',
     coverageAr: 'العاصمة الإدارية، مدينة بدر، مصانع مدينة بدر، الشروق، مدينتي',
@@ -428,6 +470,11 @@ export const THREE_CENTRAL_KITCHENS: CentralKitchenProfile[] = [
     imageUrl: hangerStationImg,
     officialLogoUrl: hungerStationLogoHd,
     hasOfficialLogo: true,
+    governorateIds: ['cairo'],
+    primaryGovernorateAr: 'القاهرة',
+    primaryGovernorateEn: 'Cairo',
+    mealTypeIds: ['corporate_vip', 'schools_hospitals'],
+    dailyCapacityMeals: 4000,
     locationAr: 'أرض المعارض بمدينة نصر',
     locationEn: 'Fairgrounds — Nasr City',
     coverageAr: 'مدينة نصر، القاهرة الجديدة، العاصمة الإدارية، الشروق، مدينتي',
@@ -475,6 +522,11 @@ export const THREE_CENTRAL_KITCHENS: CentralKitchenProfile[] = [
     imageUrl: baitAlEilaImg,
     officialLogoUrl: baitAlEilaImg,
     hasOfficialLogo: true,
+    governorateIds: ['cairo', 'giza'],
+    primaryGovernorateAr: 'القاهرة الكبرى',
+    primaryGovernorateEn: 'Greater Cairo',
+    mealTypeIds: ['home_style', 'grills_banquets'],
+    dailyCapacityMeals: 2500,
     locationAr: 'القاهرة الكبرى — مطبخ الطهي البيتي والولائم',
     locationEn: 'Greater Cairo — Authentic Home-Style Kitchen',
     coverageAr: 'مدينة بدر، الشروق، مدينتي، العاصمة الإدارية، والقاهرة الجديدة',
@@ -614,6 +666,11 @@ export const THREE_CENTRAL_KITCHENS: CentralKitchenProfile[] = [
     imageUrl: cateringVipSpreadImg,
     officialLogoUrl: '',
     hasOfficialLogo: false,
+    governorateIds: ['giza'],
+    primaryGovernorateAr: 'الجيزة',
+    primaryGovernorateEn: 'Giza',
+    mealTypeIds: ['corporate_vip', 'schools_hospitals', 'grills_banquets'],
+    dailyCapacityMeals: 3000,
     locationAr: 'الشيخ زايد — محور 26 يوليو وغرب القاهرة',
     locationEn: 'Sheikh Zayed — West Cairo Hub',
     coverageAr: 'الشيخ زايد، السادس من أكتوبر، القرية الذكية، المنطقة الصناعية بأكتوبر',
@@ -661,6 +718,11 @@ export const THREE_CENTRAL_KITCHENS: CentralKitchenProfile[] = [
     imageUrl: factoryStripImg,
     officialLogoUrl: basitOfficialBLogoImg,
     hasOfficialLogo: true,
+    governorateIds: ['sharqia', 'qalyubia', 'cairo'],
+    primaryGovernorateAr: 'الشرقية',
+    primaryGovernorateEn: 'Sharqia',
+    mealTypeIds: ['factory_shifts', 'corporate_vip', 'emergency_thermal'],
+    dailyCapacityMeals: 5500,
     locationAr: 'العاشر من رمضان — المنطقة الصناعية الكبرى',
     locationEn: '10th of Ramadan City — Major Industrial Zone',
     coverageAr: 'العاشر من رمضان، العبور، بلبيس، بدر، الروبيكي، ومواقع البترول الشرقية',

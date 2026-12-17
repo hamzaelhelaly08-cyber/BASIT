@@ -21,7 +21,7 @@ export const OfficialCountryFlag: React.FC<OfficialCountryFlagProps> = ({
     return (
       <svg
         viewBox="0 0 36 24"
-        className={`${className} rounded-[4px] border border-[#ECE7F6] dark:border-white/15 shadow-xs shrink-0`}
+        className={`${className} rounded-[4px] border border-[#ECE7F6] shadow-xs shrink-0`}
         aria-label="Egypt Flag"
       >
         <rect width="36" height="8" y="0" fill="#CE1126" />
@@ -47,7 +47,7 @@ export const OfficialCountryFlag: React.FC<OfficialCountryFlagProps> = ({
     return (
       <svg
         viewBox="0 0 36 24"
-        className={`${className} rounded-[4px] border border-[#ECE7F6] dark:border-white/15 shadow-xs shrink-0`}
+        className={`${className} rounded-[4px] border border-[#ECE7F6] shadow-xs shrink-0`}
         aria-label="Qatar Flag"
       >
         <rect width="36" height="24" fill="#8D1B3D" />
@@ -63,7 +63,7 @@ export const OfficialCountryFlag: React.FC<OfficialCountryFlagProps> = ({
     return (
       <svg
         viewBox="0 0 36 24"
-        className={`${className} rounded-[4px] border border-[#ECE7F6] dark:border-white/15 shadow-xs shrink-0`}
+        className={`${className} rounded-[4px] border border-[#ECE7F6] shadow-xs shrink-0`}
         aria-label="Oman Flag"
       >
         <rect width="36" height="8" y="0" fill="#FFFFFF" />
@@ -84,7 +84,7 @@ export const OfficialCountryFlag: React.FC<OfficialCountryFlagProps> = ({
   return (
     <svg
       viewBox="0 0 36 24"
-      className={`${className} rounded-[4px] border border-[#ECE7F6] dark:border-white/15 shadow-xs shrink-0`}
+      className={`${className} rounded-[4px] border border-[#ECE7F6] shadow-xs shrink-0`}
       aria-label="United Kingdom Union Jack Flag"
     >
       <defs>

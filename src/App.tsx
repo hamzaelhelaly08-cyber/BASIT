@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { onAuthStateChanged } from 'firebase/auth';
-import { CheckCircle2, ChefHat, UtensilsCrossed } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
+import { REAL_ICON_IMAGES } from './data/realisticIcons';
 import {
   auth,
   ecosystemGoogleSignIn,
@@ -74,8 +75,37 @@ import { ExclusivePromoModule } from './components/promo/ExclusivePromoModule';
 import { OrdersHubView } from './components/OrdersHubView';
 import { GeminiAssistantModal } from './components/GeminiAssistantModal';
 import { BasitDailyRewardsView } from './components/rewards/BasitDailyRewardsView';
+import { SmartNotificationsCenterView } from './components/SmartNotificationsCenterView';
 import { fetchDailyRewardsState } from './services/dailyRewardsService';
+import {
+  addMinutesToHHMM,
+  buildSmartAlertsFeed,
+  computeDailyMealSlots,
+  computeMinutesUntilReminder,
+  createSmartReminder,
+  DEFAULT_MEAL_REMINDER_SETTINGS,
+  deleteSmartReminder,
+  dispatchBrowserNotification,
+  getBrowserPushPermissionState,
+  getTodayDateStr,
+  hasFiredAlertKey,
+  loadMealReminderSettings,
+  loadSmartReminders,
+  loadUserFirestoreNotifications,
+  markAlertKeyFired,
+  markFirestoreNotificationStatus,
+  readDismissedSmartAlertIds,
+  readLocalReminderSettings,
+  readLocalSmartReminders,
+  requestBrowserPushPermission,
+  saveMealReminderSettings,
+  updateSmartReminderStatus,
+  writeDismissedSmartAlertIds,
+  type MealReminderSettings,
+  type SmartCateringReminder,
+} from './services/smartNotificationsService';
 import type { PublicDailyRewardsStateResponse } from './types/dailyRewards';
+import type { NotificationDoc, NotificationStatus } from './types/faydEcosystem';
 import type { PrintableDocData, PrintableDocType } from './types/dashboard';
 import type { GeminiAssistantResponse } from './services/aiAssistantService';
 const PrintableReportModal = React.lazy(() =>
@@ -114,6 +144,7 @@ const ROUTE_TITLES_AR: Record<ExtendedAppRoute, string> = {
   basit_zero: 'BASIT ZERO',
   ai_studio: 'الاستوديو الذكي والـ 3D',
   daily_rewards: 'عجلة الجوائز اليومية',
+  notifications: 'الإشعارات والتذكيرات الذكية',
 };
 
 const ROUTE_TITLES_EN: Record<ExtendedAppRoute, string> = {
@@ -134,6 +165,7 @@ const ROUTE_TITLES_EN: Record<ExtendedAppRoute, string> = {
   basit_zero: 'BASIT ZERO',
   ai_studio: 'Smart AI & 3D Studio',
   daily_rewards: 'BASIT Daily Rewards',
+  notifications: 'Smart Alerts & Reminders',
 };
 
 export default function App() {
@@ -142,7 +174,7 @@ export default function App() {
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const [lang, setLang] = useState<LanguageCode>('ar');
   const [country] = useState<CountryCode>('EG');
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(false);
 
   const [routeHistory, setRouteHistory] = useState<ExtendedAppRoute[]>(['home']);
   const activeRoute = routeHistory[routeHistory.length - 1] || 'home';
@@ -202,6 +234,22 @@ export default function App() {
     'wheel' | 'wallet' | 'notifications' | 'admin'
   >('wheel');
   const [cartPrefilledCoupon, setCartPrefilledCoupon] = useState<string | null>(null);
+
+  // Smart Notifications & Daily Meal / Catering Reminders State
+  const [reminderSettings, setReminderSettings] = useState<MealReminderSettings>(() =>
+    readLocalReminderSettings() || DEFAULT_MEAL_REMINDER_SETTINGS
+  );
+  const [customReminders, setCustomReminders] = useState<SmartCateringReminder[]>(() =>
+    readLocalSmartReminders()
+  );
+  const [firestoreNotifications, setFirestoreNotifications] = useState<NotificationDoc[]>([]);
+  const [dismissedAlertIds, setDismissedAlertIds] = useState<string[]>(() =>
+    readDismissedSmartAlertIds()
+  );
+  const [browserPushState, setBrowserPushState] = useState<
+    NotificationPermission | 'unsupported'
+  >(() => getBrowserPushPermissionState());
+  const [reminderTickNow, setReminderTickNow] = useState<number>(() => Date.now());
 
   const currencyLabel = useMemo(() => {
     const matched = SUPPORTED_COUNTRIES.find((c) => c.code === country);
@@ -374,6 +422,110 @@ export default function App() {
     };
   }, [otpSession?.uid, firebaseUser?.uid]);
 
+  // Sync Smart Notification Settings, Custom Reminders & Firestore Notifications
+  useEffect(() => {
+    let active = true;
+    void Promise.all([
+      loadMealReminderSettings(),
+      loadSmartReminders(),
+      loadUserFirestoreNotifications(),
+    ]).then(([loadedSettings, loadedReminders, loadedNotifs]) => {
+      if (!active) return;
+      setReminderSettings(loadedSettings);
+      setCustomReminders(loadedReminders);
+      setFirestoreNotifications(loadedNotifs);
+    });
+    return () => {
+      active = false;
+    };
+  }, [firebaseUser?.uid, firebaseUser?.emailVerified, otpSession?.uid]);
+
+  const smartAlerts = useMemo(
+    () =>
+      buildSmartAlertsFeed({
+        settings: reminderSettings,
+        customReminders,
+        rfqSubmissions,
+        cartItems,
+        bzCartCount: bzCart.items.reduce((sum, i) => sum + i.quantity, 0),
+        firestoreNotifications,
+        dismissedIds: dismissedAlertIds,
+        now: new Date(reminderTickNow),
+      }),
+    [
+      reminderSettings,
+      customReminders,
+      rfqSubmissions,
+      cartItems,
+      bzCart.items,
+      firestoreNotifications,
+      dismissedAlertIds,
+      reminderTickNow,
+    ]
+  );
+
+  const unreadSmartAlertsCount = useMemo(
+    () =>
+      smartAlerts.filter((a) => a.isUnread || a.urgency === 'urgent').length +
+      (rewardsState?.userSummary.unreadNotificationsCount || 0),
+    [smartAlerts, rewardsState?.userSummary.unreadNotificationsCount]
+  );
+
+  // Live 30s ticker for due meal slots and upcoming scheduled catering reminders
+  useEffect(() => {
+    const checkDueReminders = () => {
+      const now = new Date();
+      setReminderTickNow(now.getTime());
+      const todayKey = getTodayDateStr(now);
+
+      const slots = computeDailyMealSlots(reminderSettings, now);
+      for (const slot of slots) {
+        if (!slot.isDueNow) continue;
+        const alertId = `meal_${slot.slotId}_${todayKey}`;
+        if (dismissedAlertIds.includes(alertId)) continue;
+        const fireKey = `meal_${slot.slotId}_${todayKey}_${slot.time}`;
+        if (hasFiredAlertKey(fireKey)) continue;
+        markAlertKeyFired(fireKey);
+        const title = lang === 'ar' ? slot.labelAr : slot.labelEn;
+        const body =
+          lang === 'ar'
+            ? `اقترب موعد الوجبة (${slot.time}) — يمكنك الطلب الآن من باسط.`
+            : `Meal window (${slot.time}) is coming up — order now on BASIT.`;
+        showToast(`${title} (${slot.time})`);
+        if (reminderSettings.browserPushEnabled) {
+          dispatchBrowserNotification(title, body);
+        }
+      }
+
+      for (const rem of customReminders) {
+        if (rem.status !== 'active') continue;
+        const mins = computeMinutesUntilReminder(rem, now);
+        const leadWindow =
+          rem.kind === 'catering_order' || rem.kind === 'factory_shift'
+            ? reminderSettings.cateringLeadHours * 60
+            : reminderSettings.leadMinutesBefore;
+        if (mins > leadWindow || mins < -60) continue;
+        const fireKey = `custom_${rem.reminderId}_${rem.repeatDaily ? todayKey : rem.scheduledDate}_${rem.scheduledTime}`;
+        if (hasFiredAlertKey(fireKey)) continue;
+        markAlertKeyFired(fireKey);
+        const title = lang === 'ar' ? rem.titleAr : rem.titleEn;
+        const body =
+          rem.notes ||
+          (lang === 'ar'
+            ? `موعد مجدول الساعة ${rem.scheduledTime}`
+            : `Scheduled at ${rem.scheduledTime}`);
+        showToast(`${title} · ${rem.scheduledTime}`);
+        if (reminderSettings.browserPushEnabled) {
+          dispatchBrowserNotification(title, body);
+        }
+      }
+    };
+
+    checkDueReminders();
+    const timer = window.setInterval(checkDueReminders, 30000);
+    return () => window.clearInterval(timer);
+  }, [reminderSettings, customReminders, dismissedAlertIds, lang, showToast]);
+
   useEffect(() => {
     const handleOpenCateringModal = (ev: Event) => {
       const customEv = ev as CustomEvent<AndroidModalType>;
@@ -470,6 +622,8 @@ export default function App() {
       } else if (section === 'daily_rewards') {
         setDailyRewardsInitialTab('wheel');
         navigateTo('daily_rewards');
+      } else if (section === 'notifications') {
+        navigateTo('notifications');
       } else if (section === 'join_kitchen') {
         navigateTo('central_kitchens');
         setActiveCateringModal('kitchen_partner_apply');
@@ -608,35 +762,24 @@ export default function App() {
     setReplayingWelcome(false);
   }, []);
 
-  if (showSplash || replayingWelcome) {
-    return (
-      <SplashScreenView
-        isReplayMode={replayingWelcome}
-        onContinue={handleFinishWelcome}
-        onEnterAuthGate={() => {
-          handleFinishWelcome();
-          openAuthGate();
-        }}
-      />
-    );
-  }
-
   return (
     <OwnerCmsProvider>
+      {(showSplash || replayingWelcome) && (
+        <SplashScreenView
+          isReplayMode={replayingWelcome}
+          onContinue={handleFinishWelcome}
+          onEnterAuthGate={() => {
+            handleFinishWelcome();
+            openAuthGate();
+          }}
+        />
+      )}
       <div
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
-        className={
-          activeRoute === 'gnh_export'
-            ? 'w-full bg-[#02160C] flex justify-center min-h-dvh'
-            : 'basit-islamic-theme w-full basit-outer-stage flex justify-center min-h-dvh'
-        }
+        className="basit-islamic-theme w-full bg-[#FAF9F6] flex justify-center min-h-dvh"
       >
         <div
-          className={
-            activeRoute === 'gnh_export'
-              ? 'relative w-full max-w-[430px] mx-auto bg-[radial-gradient(circle_at_top,#0C5733_0%,#062E1B_45%,#031A0F_100%)] text-[#FFFFFF] flex flex-col shadow-[0_24px_64px_-12px_rgba(0,0,0,0.85)] sm:border-x sm:border-[#D4AF37]/50 overflow-x-clip min-h-dvh'
-              : 'relative w-full max-w-[430px] mx-auto basit-app-islamic-canvas text-[#FFFFFF] flex flex-col shadow-[0_24px_64px_-12px_rgba(0,0,0,0.75)] sm:border-x sm:border-[#F5B335]/65 overflow-x-clip min-h-dvh'
-          }
+          className="relative w-full max-w-[430px] mx-auto bg-[#FAF9F6] text-[#111111] flex flex-col shadow-[0_14px_42px_-14px_rgba(74,0,79,0.12)] sm:border-x sm:border-[#D000A8]/20 overflow-x-clip min-h-dvh"
         >
           {activeRoute !== 'home' && activeRoute !== 'auth_gate' && activeRoute !== 'gnh_export' && (
             <MobileHeader
@@ -645,10 +788,12 @@ export default function App() {
               titleEn={ROUTE_TITLES_EN[activeRoute]}
               lang={lang}
               cartCount={totalCartCount}
+              unreadAlertsCount={unreadSmartAlertsCount}
               darkMode={darkMode}
               onToggleLanguage={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
               onToggleDarkMode={() => setDarkMode((prev) => !prev)}
               onOpenCart={() => setCartOpen(true)}
+              onOpenNotifications={() => navigateTo('notifications')}
               onOpenAbout={() => setAboutModalOpen(true)}
               onBack={navigateBack}
               onNavigate={navigateTo}
@@ -664,7 +809,7 @@ export default function App() {
             className={`flex-1 w-full ${
               activeRoute === 'auth_gate' || activeRoute === 'home' || activeRoute === 'gnh_export'
                 ? 'px-0 pt-0 pb-0'
-                : 'px-6 pt-6 pb-6'
+                : 'px-4 pt-4 pb-6'
             }`}
           >
             {/* HOME SCREEN: Clean Single-Screen Mobile App Layout */}
@@ -675,6 +820,8 @@ export default function App() {
                 isAuthenticated={Boolean(firebaseUser || otpSession)}
                 userDisplayName={otpSession?.fullName || firebaseUser?.displayName || undefined}
                 cartCount={totalCartCount}
+                unreadNotifCount={unreadSmartAlertsCount}
+                nextSmartAlert={smartAlerts[0] || null}
                 rewardUnreadCount={rewardsState?.userSummary.unreadNotificationsCount || 0}
                 rewardPointsBalance={rewardsState?.userSummary.pointsBalance || 0}
                 onToggleLanguage={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
@@ -682,10 +829,126 @@ export default function App() {
                 onOpenAuthGate={openAuthGate}
                 onOpenOwnerPortal={() => navigateTo('owner_finance')}
                 onOpenCart={() => setCartOpen(true)}
+                onOpenNotifications={() => navigateTo('notifications')}
                 onOpenCateringModal={(modal, kitchenName) => {
                   setPreselectedKitchenName(kitchenName);
                   setActiveCateringModal(modal);
                 }}
+              />
+            )}
+
+            {/* SMART NOTIFICATIONS & DAILY MEAL / CATERING REMINDERS CENTER */}
+            {activeRoute === 'notifications' && (
+              <SmartNotificationsCenterView
+                lang={lang}
+                isAuthenticated={Boolean(firebaseUser?.emailVerified)}
+                settings={reminderSettings}
+                customReminders={customReminders}
+                alerts={smartAlerts}
+                browserPushState={browserPushState}
+                onSaveSettings={async (next) => {
+                  const res = await saveMealReminderSettings(next);
+                  setReminderSettings(res.settings);
+                  showToast(
+                    lang === 'ar'
+                      ? res.syncedToCloud
+                        ? 'تم حفظ ومزامنة جدول التذكيرات اليومية سحابياً.'
+                        : 'تم حفظ جدول التذكيرات اليومية على جهازك.'
+                      : 'Daily meal reminder schedule saved.'
+                  );
+                }}
+                onCreateReminder={async (input) => {
+                  const res = await createSmartReminder(input);
+                  setCustomReminders((prev) => [res.reminder, ...prev]);
+                  showToast(
+                    lang === 'ar'
+                      ? 'تمت جدولة تذكير الإعاشة القادم بنجاح.'
+                      : 'Upcoming catering reminder scheduled.'
+                  );
+                }}
+                onSnoozeReminder={async (reminderId, minutes = 30) => {
+                  const target = customReminders.find((r) => r.reminderId === reminderId);
+                  const nextTime = target
+                    ? addMinutesToHHMM(target.scheduledTime, minutes)
+                    : undefined;
+                  const updated = await updateSmartReminderStatus(
+                    reminderId,
+                    'snoozed',
+                    nextTime
+                  );
+                  setCustomReminders(updated);
+                  showToast(
+                    lang === 'ar'
+                      ? `تم تأجيل التذكير ${minutes} دقيقة (${nextTime || ''}).`
+                      : `Reminder snoozed by ${minutes} minutes.`
+                  );
+                }}
+                onCompleteReminder={async (reminderId) => {
+                  const updated = await updateSmartReminderStatus(reminderId, 'completed');
+                  setCustomReminders(updated);
+                  showToast(lang === 'ar' ? 'تم إتمام التذكير بنجاح.' : 'Reminder marked complete.');
+                }}
+                onDeleteReminder={async (reminderId) => {
+                  const updated = await deleteSmartReminder(reminderId);
+                  setCustomReminders(updated);
+                  showToast(lang === 'ar' ? 'تم حذف التذكير.' : 'Reminder deleted.');
+                }}
+                onDismissAlert={(alertId) => {
+                  const nextDismissed = Array.from(new Set([...dismissedAlertIds, alertId]));
+                  setDismissedAlertIds(nextDismissed);
+                  writeDismissedSmartAlertIds(nextDismissed);
+                }}
+                onMarkFirestoreNotifStatus={async (notifId: string, status: NotificationStatus) => {
+                  await markFirestoreNotificationStatus(notifId, status);
+                  setFirestoreNotifications((prev) =>
+                    prev.map((n) => (n.notifId === notifId ? { ...n, status } : n))
+                  );
+                }}
+                onEnableBrowserPush={async () => {
+                  const perm = await requestBrowserPushPermission();
+                  setBrowserPushState(perm);
+                  if (perm === 'granted') {
+                    const res = await saveMealReminderSettings({
+                      ...reminderSettings,
+                      browserPushEnabled: true,
+                    });
+                    setReminderSettings(res.settings);
+                    dispatchBrowserNotification(
+                      lang === 'ar' ? 'إشعارات باسط الذكية مفعّلة' : 'BASIT Smart Alerts Enabled',
+                      lang === 'ar'
+                        ? 'سيصلك تنبيه تلقائي قبل مواعيد وجباتك وطلبات الإعاشة القادمة.'
+                        : 'You will receive alerts before daily meals and catering deliveries.'
+                    );
+                    showToast(
+                      lang === 'ar'
+                        ? 'تم تفعيل إشعارات المتصفح الفورية.'
+                        : 'Browser notifications enabled.'
+                    );
+                  } else {
+                    showToast(
+                      lang === 'ar'
+                        ? 'التنبيهات داخل التطبيق نشطة حتى بدون إذن المتصفح.'
+                        : 'In-app smart alerts remain active.'
+                    );
+                  }
+                }}
+                onTestSmartAlert={() => {
+                  const title =
+                    lang === 'ar'
+                      ? 'تنبيه باسط الذكي: موعد وجبتك القادم'
+                      : 'BASIT Smart Alert: Next Meal Reminder';
+                  const body =
+                    lang === 'ar'
+                      ? 'نظام الإشعارات اليومية يعمل بنجاح — تذكير بمواعيد الوجبات وطلبات الإعاشة.'
+                      : 'Daily smart reminders are active for your meals and catering orders.';
+                  showToast(title);
+                  if (browserPushState === 'granted') {
+                    dispatchBrowserNotification(title, body);
+                  }
+                }}
+                onNavigate={navigateTo}
+                onOpenAuthGate={openAuthGate}
+                onBackHome={() => navigateTo('home')}
               />
             )}
 
@@ -750,7 +1013,7 @@ export default function App() {
             {activeRoute === 'ai_studio' && (
               <React.Suspense
                 fallback={
-                  <div className="p-6 text-center text-xs font-bold text-[#FFD966]">
+                  <div className="p-6 text-center text-xs font-bold text-[#68005F]">
                     {lang === 'ar' ? 'جارٍ تحميل الاستوديو الذكي...' : 'Loading Smart Studio...'}
                   </div>
                 }
@@ -830,12 +1093,14 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setActiveCateringModal('kitchen_partner_apply')}
-                    className="min-h-[64px] p-3 rounded-2xl basit-royale-card border border-[#F5B335]/75 hover:border-[#FFD966] text-white flex items-center justify-center gap-2.5 cursor-pointer shadow-md active:scale-[0.98] transition-all"
+                    className="min-h-[58px] p-2.5 rounded-2xl bg-white border border-[#D000A8]/25 hover:border-[#D000A8]/60 text-[#111111] flex items-center justify-center gap-2.5 cursor-pointer shadow-xs active:scale-[0.98] transition-all"
                   >
-                    <span className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966]/75 text-white flex items-center justify-center shrink-0 shadow-xs">
-                      <ChefHat className="w-5 h-5 text-[#FFD966]" />
-                    </span>
-                    <span className="text-xs font-black leading-tight text-start text-white">
+                    <img
+                      src={REAL_ICON_IMAGES.chefKitchen}
+                      alt={lang === 'ar' ? 'انضم كمطبخ مركزي' : 'Join Kitchen'}
+                      className="w-9 h-9 rounded-xl object-cover shrink-0"
+                    />
+                    <span className="text-xs font-black leading-tight text-start text-[#111111]">
                       {lang === 'ar' ? 'انضم كمطبخ مركزي' : 'Join Kitchen'}
                     </span>
                   </button>
@@ -846,12 +1111,14 @@ export default function App() {
                       setPreselectedKitchenName(undefined);
                       setActiveCateringModal('quote_tasting');
                     }}
-                    className="min-h-[64px] p-3 rounded-2xl basit-royale-card border border-[#F5B335]/75 hover:border-[#FFD966] text-white flex items-center justify-center gap-2.5 cursor-pointer shadow-md active:scale-[0.98] transition-all"
+                    className="min-h-[58px] p-2.5 rounded-2xl bg-white border border-[#D000A8]/25 hover:border-[#D000A8]/60 text-[#111111] flex items-center justify-center gap-2.5 cursor-pointer shadow-xs active:scale-[0.98] transition-all"
                   >
-                    <span className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FFD966,#F5B335)] border border-white/60 text-[#250027] flex items-center justify-center shrink-0 shadow-xs">
-                      <UtensilsCrossed className="w-5 h-5 text-[#250027]" />
-                    </span>
-                    <span className="text-xs font-black leading-tight text-start text-white">
+                    <img
+                      src={REAL_ICON_IMAGES.basitMeals}
+                      alt={lang === 'ar' ? 'طلب تسعير مطبخ' : 'Kitchen Quote'}
+                      className="w-9 h-9 object-contain shrink-0"
+                    />
+                    <span className="text-xs font-black leading-tight text-start text-[#111111]">
                       {lang === 'ar' ? 'طلب تسعير مطبخ' : 'Kitchen Quote'}
                     </span>
                   </button>
@@ -1201,18 +1468,8 @@ export default function App() {
           {/* Toast Notification (Positioned safely below header inside 430px shell) */}
           {toastMsg && (
             <div className="fixed top-[calc(4rem+env(safe-area-inset-top,0px))] inset-x-0 mx-auto max-w-[406px] px-3 z-50 pointer-events-none">
-              <div
-                className={`pointer-events-auto rounded-2xl text-white px-4 py-3 shadow-2xl border flex items-center gap-2.5 text-xs font-bold ${
-                  activeRoute === 'gnh_export'
-                    ? 'bg-[linear-gradient(135deg,#083B22,#042112)] border-[#F5D061]'
-                    : 'basit-islamic-royal-surface border-[#FFD966]'
-                }`}
-              >
-                <CheckCircle2
-                  className={`w-4 h-4 shrink-0 ${
-                    activeRoute === 'gnh_export' ? 'text-[#F5D061]' : 'text-[#FFD966]'
-                  }`}
-                />
+              <div className="pointer-events-auto rounded-2xl bg-white text-[#111111] px-4 py-3 shadow-[0_12px_28px_-8px_rgba(208,0,168,0.28)] border border-[#D000A8]/45 flex items-center gap-2.5 text-xs font-bold">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#D000A8]" />
                 <span>{toastMsg}</span>
               </div>
             </div>

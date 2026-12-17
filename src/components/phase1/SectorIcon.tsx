@@ -1,13 +1,6 @@
 import React from 'react';
-import {
-  ChefHat,
-  Handshake,
-  CreditCard,
-  HeartPulse,
-  Factory,
-  Landmark,
-} from 'lucide-react';
 import type { SectorIconName } from '../../data/phase1Sectors';
+import { resolveRealisticIcon } from '../../data/realisticIcons';
 
 interface SectorIconProps {
   name: SectorIconName;
@@ -16,22 +9,18 @@ interface SectorIconProps {
 
 export const SectorIcon: React.FC<SectorIconProps> = ({
   name,
-  className = 'w-5 h-5',
+  className = 'w-8 h-8',
 }) => {
-  const props = { className, strokeWidth: 1.85 };
+  const { src, contain } = resolveRealisticIcon(name);
 
-  switch (name) {
-    case 'chef-hat':
-      return <ChefHat {...props} />;
-    case 'handshake':
-      return <Handshake {...props} />;
-    case 'credit-card':
-      return <CreditCard {...props} />;
-    case 'heart-pulse':
-      return <HeartPulse {...props} />;
-    case 'factory':
-      return <Factory {...props} />;
-    case 'landmark':
-      return <Landmark {...props} />;
-  }
+  return (
+    <img
+      src={src}
+      alt={name}
+      loading="lazy"
+      decoding="async"
+      referrerPolicy="no-referrer"
+      className={`${className} shrink-0 ${contain ? 'object-contain' : 'object-cover rounded-lg'}`}
+    />
+  );
 };

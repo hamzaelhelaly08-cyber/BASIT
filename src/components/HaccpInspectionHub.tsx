@@ -1,18 +1,16 @@
 import React, { useState } from 'react';
-import { 
-  ShieldCheck, 
-  Sparkles, 
-  Thermometer, 
-  CheckCircle2, 
-  AlertTriangle, 
-  Clock, 
-  FileText, 
-  Printer, 
-  Plus, 
-  Camera, 
-  Calendar, 
-  UserCheck 
+import {
+  CheckCircle2,
+  AlertTriangle,
+  Clock,
+  FileText,
+  Printer,
+  Plus,
+  Camera,
+  Calendar,
+  UserCheck,
 } from 'lucide-react';
+import { REAL_ICON_IMAGES } from '../data/realisticIcons';
 
 interface HaccpInspectionHubProps {
   isRtl: boolean;
@@ -65,49 +63,47 @@ export const HaccpInspectionHub: React.FC<HaccpInspectionHubProps> = ({
     <div className="space-y-6">
       
       {/* Prominent Large HACCP Banner - Section 13 */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-900 via-slate-900 to-emerald-950 p-6 sm:p-8 text-white border-2 border-emerald-500/40 shadow-xl">
-        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none" />
-        
+      <div className="relative overflow-hidden rounded-3xl bg-white p-6 sm:p-8 border border-[#D000A8]/22 shadow-xs">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             
-            {/* Massive Bold HACCP Emblem */}
-            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 flex flex-col items-center justify-center font-black text-white shadow-xl shadow-emerald-900/50 border border-emerald-300/40 shrink-0">
-              <span className="text-xl tracking-tighter">HACCP</span>
-              <span className="text-[9px] font-bold uppercase tracking-widest text-emerald-100">SAFETY</span>
-            </div>
+            <img
+              src={REAL_ICON_IMAGES.haccp}
+              alt="HACCP Safety Certified"
+              className="w-20 h-20 object-contain shrink-0"
+            />
 
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-widest px-2.5 py-0.5 rounded bg-emerald-500/30 text-emerald-300 border border-emerald-400/30">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold uppercase tracking-widest px-2.5 py-0.5 rounded bg-[#FAF9FB] text-[#68005F] border border-[#D000A8]/25">
                   منظومة سلامة الغذاء ومراقبة الجودة
                 </span>
-                <span className="text-xs bg-white/10 text-slate-200 px-2 py-0.5 rounded font-mono">
+                <span className="text-xs bg-white text-[#111111] border border-[#D000A8]/20 px-2 py-0.5 rounded font-mono">
                   ISO 22000 SYSTEM ALIGNED
                 </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-white mt-1">
-                الجودة والهايجين — QUALITY & HYGIENE
+              <h2 className="text-xl sm:text-2xl font-black text-[#68005F] mt-1">
+                الجودة والهايجين — QUALITY &amp; HYGIENE
               </h2>
-              <p className="text-xs text-emerald-100 max-w-xl font-medium mt-0.5">
+              <p className="text-xs text-[#111111] max-w-xl font-medium mt-0.5">
                 مراقبة نقاط التحكم الحرجة (CCPs) لسلسلة التبريد، درجات الطهي، والمسحات البكتيرية على مدار الـ 24 ساعة بمطابخنا المركزية الثلاثة.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               onClick={handleAddNewAuditRecord}
-              className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-lg shadow-emerald-700/30 transition-all flex items-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl basit-glass-btn-primary text-white font-extrabold text-xs transition-all flex items-center gap-1.5 cursor-pointer"
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-4 h-4 text-white" />
               <span>+ تسجيل فحص حراري</span>
             </button>
             <button
               onClick={onOpenPrintReport}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs transition-all flex items-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-white hover:border-[#68005F] text-[#68005F] border border-[#D000A8]/25 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer"
             >
-              <Printer className="w-4 h-4" />
+              <Printer className="w-4 h-4 text-[#68005F]" />
               <span>طباعة تقرير HACCP</span>
             </button>
           </div>
@@ -115,60 +111,66 @@ export const HaccpInspectionHub: React.FC<HaccpInspectionHubProps> = ({
       </div>
 
       {newLogSuccess && (
-        <div className="p-3 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4" />
+        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold text-xs flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-emerald-700" />
           <span>تم تسجيل وتوثيق الفحص الصحي بسجل التدقيق الإلكتروني بنجاح.</span>
         </div>
       )}
 
       {/* 3 Telemetry Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div className="p-4 rounded-2xl bg-white border border-[#D000A8]/20 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs text-slate-500 font-bold">سلسلة التبريد المركزية والسيارات</span>
-            <div className="text-2xl font-black text-emerald-600 tabular-nums mt-0.5">+2.8° م</div>
-            <span className="text-[11px] text-emerald-600 font-semibold">مطابق للحد الآمن (+1° : +4° م)</span>
+            <span className="text-xs text-[#111111] font-bold">سلسلة التبريد المركزية والسيارات</span>
+            <div className="text-2xl font-black text-[#68005F] tabular-nums mt-0.5">+2.8° م</div>
+            <span className="text-[11px] text-emerald-800 font-semibold">مطابق للحد الآمن (+1° : +4° م)</span>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold">
-            <Thermometer className="w-6 h-6" />
-          </div>
+          <img
+            src={REAL_ICON_IMAGES.deliveryVan}
+            alt="Refrigerated Cold Chain"
+            className="w-12 h-12 object-contain shrink-0"
+          />
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div className="p-4 rounded-2xl bg-white border border-[#D000A8]/20 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs text-slate-500 font-bold">حرارة الطهي الداخلي (Core Probe)</span>
-            <div className="text-2xl font-black text-[#D41872] tabular-nums mt-0.5">+78.5° م</div>
-            <span className="text-[11px] text-emerald-600 font-semibold">أعلى من الحد الأدنى (+74° م)</span>
+            <span className="text-xs text-[#111111] font-bold">حرارة الطهي الداخلي (Core Probe)</span>
+            <div className="text-2xl font-black text-[#68005F] tabular-nums mt-0.5">+78.5° م</div>
+            <span className="text-[11px] text-emerald-800 font-semibold">أعلى من الحد الأدنى (+74° م)</span>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-[#D41872]/10 text-[#D41872] flex items-center justify-center font-bold">
-            <ShieldCheck className="w-6 h-6" />
-          </div>
+          <img
+            src={REAL_ICON_IMAGES.freshSeal}
+            alt="Core Probe Safety"
+            className="w-12 h-12 object-contain shrink-0"
+          />
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div className="p-4 rounded-2xl bg-white border border-[#D000A8]/20 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs text-slate-500 font-bold">المسحات البيولوجية للأسطح</span>
-            <div className="text-2xl font-black text-blue-600 tabular-nums mt-0.5">0 بكتيريا</div>
-            <span className="text-[11px] text-emerald-600 font-semibold">مسحات سلبية نظيفة 100%</span>
+            <span className="text-xs text-[#111111] font-bold">المسحات البيولوجية للأسطح</span>
+            <div className="text-2xl font-black text-[#68005F] tabular-nums mt-0.5">0 بكتيريا</div>
+            <span className="text-[11px] text-emerald-800 font-semibold">مسحات سلبية نظيفة 100%</span>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center font-bold">
-            <Sparkles className="w-6 h-6" />
-          </div>
+          <img
+            src={REAL_ICON_IMAGES.haccp}
+            alt="Biological Hygiene Swabs"
+            className="w-12 h-12 object-contain shrink-0"
+          />
         </div>
       </div>
 
       {/* Interactive HACCP Inspection Checklist */}
-      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
-        <div className="flex items-center justify-between">
+      <div className="rounded-2xl bg-white border border-[#D000A8]/20 p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+            <h3 className="text-sm font-extrabold text-[#68005F]">
               قائمة التفتيش اليومية الصباحية المعتمدة (HACCP Checklist)
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#111111]">
               اضغط على أي بند لتغيير الحالة أو تسجيل إجراء تصحيحي
             </p>
           </div>
-          <span className="text-xs font-bold text-slate-400">
+          <span className="text-xs font-bold text-[#4A4A4A]">
             مسؤول الفحص: د/ ريهام السعدني · اليوم 08:30 ص
           </span>
         </div>
@@ -178,24 +180,24 @@ export const HaccpInspectionHub: React.FC<HaccpInspectionHubProps> = ({
             <div
               key={item.id}
               onClick={() => handleToggleCheck(item.id)}
-              className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 bg-slate-50/50 dark:bg-slate-950/30 flex items-center justify-between gap-3 cursor-pointer transition-all"
+              className="p-3 rounded-xl border border-[#D000A8]/18 hover:border-[#68005F] bg-[#FAF9FB] flex items-center justify-between gap-3 cursor-pointer transition-all"
             >
               <div className="flex items-center gap-3">
-                <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${
-                  item.status === 'passed' ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white'
+                <div className={`w-6 h-6 rounded-lg flex items-center justify-center bg-white border ${
+                  item.status === 'passed' ? 'border-emerald-400 text-emerald-700' : 'border-amber-400 text-amber-800'
                 }`}>
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">{item.title}</div>
-                  <div className="text-[11px] text-slate-500">{item.note}</div>
+                  <div className="text-xs font-bold text-[#111111]">{item.title}</div>
+                  <div className="text-[11px] text-[#4A4A4A]">{item.note}</div>
                 </div>
               </div>
 
-              <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${
+              <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0 ${
                 item.status === 'passed' 
-                  ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300' 
-                  : 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-[#F3D29B]'
+                  ? 'bg-emerald-50 border border-emerald-300 text-emerald-800' 
+                  : 'bg-amber-50 border border-amber-300 text-amber-900'
               }`}>
                 {item.status === 'passed' ? 'معتمد ومطابق' : 'يحتاج إعادة ضبط'}
               </span>

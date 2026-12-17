@@ -61,25 +61,25 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
   const pendingCount = requests.filter(r => r.status === 'بانتظار المراجعة').length;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200">
-      <div className="w-full max-w-5xl rounded-3xl bg-slate-900 border border-slate-700 shadow-2xl flex flex-col max-h-[92vh] text-white overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200">
+      <div className="w-full max-w-5xl rounded-3xl bg-white border border-[#D000A8]/25 shadow-2xl flex flex-col max-h-[92vh] text-[#111111] overflow-hidden">
         
         {/* Header */}
-        <div className="p-6 bg-gradient-to-r from-slate-950 via-slate-900 to-[#4F0C36]/70 border-b border-[#D41872]/35 flex items-center justify-between">
+        <div className="p-6 bg-[#FAF9FB] border-b border-[#D000A8]/20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-[#D41872]/10 border border-[#D41872]/35 flex items-center justify-center text-[#D41872]">
-              <UserPlus className="w-6 h-6" />
+            <div className="basit-icon-frame-3d w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-[#68005F] shrink-0">
+              <UserPlus className="w-6 h-6 text-[#68005F]" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs uppercase font-extrabold px-2.5 py-0.5 rounded bg-[#D41872]/20 text-[#D41872] border border-[#D41872]/30">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs uppercase font-extrabold px-2.5 py-0.5 rounded bg-white text-[#68005F] border border-[#D000A8]/25">
                   لوحة مراجعة الحسابات الجديدة
                 </span>
-                <span className="text-xs px-2 py-0.5 rounded bg-[#F9F9FB]0/20 text-[#D41872] border border-amber-500/30 font-bold">
+                <span className="text-xs px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-bold">
                   {pendingCount} بانتظار المراجعة
                 </span>
               </div>
-              <h2 className="text-lg sm:text-xl font-black text-white mt-0.5">
+              <h2 className="text-lg sm:text-xl font-black text-[#68005F] mt-0.5">
                 طلبات تسجيل الحسابات التعاقدية للشركات والمصانع
               </h2>
             </div>
@@ -87,7 +87,7 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-2 rounded-xl text-[#4A4A4A] hover:text-[#68005F] hover:bg-white border border-transparent hover:border-[#D000A8]/20 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -97,8 +97,8 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
         <div className="grid grid-cols-1 md:grid-cols-12 flex-1 overflow-hidden min-h-[460px]">
           
           {/* Requests List (4 cols) */}
-          <div className="md:col-span-4 bg-slate-950/80 border-b md:border-b-0 md:border-l border-slate-800 p-4 overflow-y-auto space-y-2">
-            <h3 className="text-xs font-bold text-slate-400 mb-2">قائمة الطلبات الواردة</h3>
+          <div className="md:col-span-4 bg-[#FAF9FB] border-b md:border-b-0 md:border-l border-[#D000A8]/15 p-4 overflow-y-auto space-y-2">
+            <h3 className="text-xs font-bold text-[#68005F] mb-2">قائمة الطلبات الواردة</h3>
             {requests.map((req) => {
               const isSelected = selectedRequest?.id === req.id;
               return (
@@ -107,25 +107,25 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
                   onClick={() => { setSelectedRequest(req); setIsRejecting(false); setIsRequestingInfo(false); }}
                   className={`p-3.5 rounded-2xl border transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[#D41872]/20 border-[#D41872] shadow-md shadow-[#D41872]/25'
-                      : 'bg-slate-900 hover:bg-slate-800/80 border-slate-800'
+                      ? 'bg-white border-[#68005F] shadow-md shadow-[#68005F]/10 ring-1 ring-[#D000A8]/25'
+                      : 'bg-white hover:border-[#D000A8]/40 border-[#D000A8]/15'
                   }`}
                 >
                   <div className="flex items-center justify-between text-[10px]">
-                    <span className="font-mono text-slate-400">{req.id}</span>
+                    <span className="font-mono text-[#4A4A4A]">{req.id}</span>
                     <span className={`px-2 py-0.5 rounded font-bold ${
                       req.status === 'بانتظار المراجعة' 
-                        ? 'bg-[#F9F9FB]0/20 text-[#D41872]' 
+                        ? 'bg-amber-50 text-amber-800 border border-amber-200' 
                         : req.status === 'تمت الموافقة والتفعيل'
-                        ? 'bg-emerald-500/20 text-emerald-400'
-                        : 'bg-red-500/20 text-red-400'
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        : 'bg-red-50 text-red-700 border border-red-200'
                     }`}>
                       {req.status}
                     </span>
                   </div>
-                  <h4 className="text-xs font-bold text-white mt-1.5 truncate">{req.companyName}</h4>
-                  <p className="text-[11px] text-slate-400 truncate">{req.fullName} · {req.jobTitle}</p>
-                  <div className="mt-2 pt-2 border-t border-slate-800/60 flex items-center justify-between text-[10px] text-slate-500">
+                  <h4 className="text-xs font-bold text-[#68005F] mt-1.5 truncate">{req.companyName}</h4>
+                  <p className="text-[11px] text-[#111111] truncate">{req.fullName} · {req.jobTitle}</p>
+                  <div className="mt-2 pt-2 border-t border-[#D000A8]/10 flex items-center justify-between text-[10px] text-[#4A4A4A]">
                     <span>{req.city}</span>
                     <span>{req.createdAt}</span>
                   </div>
@@ -135,27 +135,27 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
           </div>
 
           {/* Details & Actions (8 cols) */}
-          <div className="md:col-span-8 p-6 overflow-y-auto space-y-5 bg-slate-900">
+          <div className="md:col-span-8 p-6 overflow-y-auto space-y-5 bg-white">
             {selectedRequest ? (
               <div className="space-y-5">
                 
                 {/* Applicant Summary */}
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#FAF9FB] p-4 rounded-2xl border border-[#D000A8]/20">
                   <div>
-                    <h3 className="text-base font-black text-white">{selectedRequest.companyName}</h3>
-                    <p className="text-xs text-[#D41872] font-bold mt-0.5">{selectedRequest.industryType}</p>
-                    <p className="text-xs text-slate-400 mt-1 flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-slate-500" />
+                    <h3 className="text-base font-black text-[#68005F]">{selectedRequest.companyName}</h3>
+                    <p className="text-xs text-[#9B0087] font-bold mt-0.5">{selectedRequest.industryType}</p>
+                    <p className="text-xs text-[#111111] mt-1 flex items-center gap-1">
+                      <MapPin className="w-3.5 h-3.5 text-[#68005F]" />
                       <span>{selectedRequest.companyAddress} — {selectedRequest.city}</span>
                     </p>
                   </div>
 
                   <span className={`text-xs px-3 py-1 rounded-xl font-bold border ${
                     selectedRequest.status === 'بانتظار المراجعة'
-                      ? 'bg-[#F9F9FB]0/20 text-[#D41872] border-amber-500/30'
+                      ? 'bg-amber-50 text-amber-800 border-amber-200'
                       : selectedRequest.status === 'تمت الموافقة والتفعيل'
-                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                      : 'bg-red-500/20 text-red-300 border-red-500/30'
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      : 'bg-red-50 text-red-700 border-red-200'
                   }`}>
                     {selectedRequest.status}
                   </span>
@@ -163,33 +163,33 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
 
                 {/* Contact Person Details */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-1">
-                    <span className="text-slate-400 font-semibold block">المفوض ومقدم الطلب</span>
-                    <span className="font-bold text-white text-sm">{selectedRequest.fullName}</span>
-                    <span className="text-slate-400 block">{selectedRequest.jobTitle}</span>
+                  <div className="bg-[#FAF9FB] p-3.5 rounded-xl border border-[#D000A8]/15 space-y-1">
+                    <span className="text-[#4A4A4A] font-semibold block">المفوض ومقدم الطلب</span>
+                    <span className="font-bold text-[#68005F] text-sm">{selectedRequest.fullName}</span>
+                    <span className="text-[#111111] block">{selectedRequest.jobTitle}</span>
                   </div>
 
-                  <div className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-1">
-                    <span className="text-slate-400 font-semibold block">بيانات الاتصال المؤسسي</span>
-                    <div className="flex items-center gap-1.5 text-white font-medium">
-                      <Phone className="w-3.5 h-3.5 text-[#D41872]" />
+                  <div className="bg-[#FAF9FB] p-3.5 rounded-xl border border-[#D000A8]/15 space-y-1">
+                    <span className="text-[#4A4A4A] font-semibold block">بيانات الاتصال المؤسسي</span>
+                    <div className="flex items-center gap-1.5 text-[#111111] font-medium">
+                      <Phone className="w-3.5 h-3.5 text-[#68005F]" />
                       <span>{selectedRequest.phone}</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-slate-300 font-mono text-[11px]">
-                      <Mail className="w-3.5 h-3.5 text-[#D41872]" />
+                    <div className="flex items-center gap-1.5 text-[#111111] font-mono text-[11px]">
+                      <Mail className="w-3.5 h-3.5 text-[#68005F]" />
                       <span>{selectedRequest.workEmail}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Purpose of Account */}
-                <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-1 text-xs">
-                  <span className="text-slate-400 font-bold block">الغرض من طلب الحساب والاحتياجات التوريدية</span>
-                  <p className="text-slate-200 leading-relaxed font-medium">
+                <div className="bg-[#FAF9FB] p-4 rounded-xl border border-[#D000A8]/15 space-y-1 text-xs">
+                  <span className="text-[#68005F] font-bold block">الغرض من طلب الحساب والاحتياجات التوريدية</span>
+                  <p className="text-[#111111] leading-relaxed font-medium">
                     {selectedRequest.requestReason}
                   </p>
                   {selectedRequest.attachedDocName && (
-                    <div className="pt-2 mt-2 border-t border-slate-800 flex items-center gap-2 text-[#D41872] font-semibold">
+                    <div className="pt-2 mt-2 border-t border-[#D000A8]/15 flex items-center gap-2 text-[#68005F] font-semibold">
                       <FileText className="w-4 h-4" />
                       <span>مستند مرفق: {selectedRequest.attachedDocName}</span>
                     </div>
@@ -198,26 +198,26 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
 
                 {/* Status-specific actions */}
                 {selectedRequest.status === 'بانتظار المراجعة' ? (
-                  <div className="bg-slate-950 p-4 rounded-2xl border border-[#D41872]/35 space-y-4">
-                    <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                      <h4 className="text-xs font-black text-white flex items-center gap-2">
-                        <ShieldCheck className="w-4 h-4 text-[#D41872]" />
+                  <div className="bg-[#FAF9FB] p-4 rounded-2xl border border-[#D000A8]/25 space-y-4">
+                    <div className="flex items-center justify-between border-b border-[#D000A8]/15 pb-2">
+                      <h4 className="text-xs font-black text-[#68005F] flex items-center gap-2">
+                        <ShieldCheck className="w-4 h-4 text-[#68005F]" />
                         <span>قرار المسؤول الأعلى (م/ مصطفى شعبان)</span>
                       </h4>
-                      <span className="text-[10px] text-slate-400">إجراء مشفر ومسجل بالـ Audit Log</span>
+                      <span className="text-[10px] text-[#4A4A4A]">إجراء مشفر ومسجل بالـ Audit Log</span>
                     </div>
 
                     {!isRejecting && !isRequestingInfo && (
                       <div className="space-y-3">
-                        <div className="p-3 bg-slate-900 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="p-3 bg-white rounded-xl border border-[#D000A8]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div>
-                            <span className="text-[11px] text-slate-400 block font-semibold">كلمة المرور المؤقتة التي ستصدر للعميل:</span>
-                            <span className="font-mono font-bold text-[#D41872] text-sm">{generatedTempPassword}</span>
+                            <span className="text-[11px] text-[#4A4A4A] block font-semibold">كلمة المرور المؤقتة التي ستصدر للعميل:</span>
+                            <span className="font-mono font-bold text-[#68005F] text-sm">{generatedTempPassword}</span>
                           </div>
                           <button
                             type="button"
                             onClick={handleCopyPassword}
-                            className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs flex items-center gap-1 self-start sm:self-auto cursor-pointer"
+                            className="px-2.5 py-1 rounded bg-[#FAF9FB] hover:bg-white border border-[#D000A8]/20 text-[#68005F] text-xs font-bold flex items-center gap-1 self-start sm:self-auto cursor-pointer"
                           >
                             <Copy className="w-3.5 h-3.5" />
                             <span>{copiedPass ? 'تم النسخ!' : 'نسخ'}</span>
@@ -227,25 +227,25 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2">
                           <button
                             onClick={() => onApproveRequest(selectedRequest.id, generatedTempPassword)}
-                            className="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md shadow-emerald-600/30 cursor-pointer"
+                            className="py-2.5 px-4 rounded-xl basit-glass-btn-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
                           >
-                            <CheckCircle2 className="w-4 h-4" />
+                            <CheckCircle2 className="w-4 h-4 text-white" />
                             <span>قبول وتفعيل الحساب</span>
                           </button>
 
                           <button
                             onClick={() => setIsRequestingInfo(true)}
-                            className="py-2.5 px-4 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 text-[#D41872] border border-amber-600/40 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+                            className="py-2.5 px-4 rounded-xl bg-white hover:bg-[#FAF9FB] text-[#68005F] border border-[#D000A8]/30 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
                           >
-                            <AlertCircle className="w-4 h-4" />
+                            <AlertCircle className="w-4 h-4 text-[#68005F]" />
                             <span>طلب استكمال بيانات</span>
                           </button>
 
                           <button
                             onClick={() => setIsRejecting(true)}
-                            className="py-2.5 px-4 rounded-xl bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-600/40 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+                            className="py-2.5 px-4 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
                           >
-                            <XCircle className="w-4 h-4" />
+                            <XCircle className="w-4 h-4 text-red-600" />
                             <span>رفض الطلب</span>
                           </button>
                         </div>
@@ -254,19 +254,19 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
 
                     {/* Reject reason input */}
                     {isRejecting && (
-                      <div className="space-y-3 p-3 bg-red-950/30 border border-red-500/40 rounded-xl">
-                        <label className="block text-xs font-bold text-red-300">سبب رفض طلب التسجيل:</label>
+                      <div className="space-y-3 p-3 bg-red-50 border border-red-200 rounded-xl">
+                        <label className="block text-xs font-bold text-red-800">سبب رفض طلب التسجيل:</label>
                         <input
                           type="text"
                           value={rejectReason}
                           onChange={(e) => setRejectReason(e.target.value)}
                           placeholder="مثال: بيانات المنشأة غير مطابقة للسجل أو السعة غير متوفرة..."
-                          className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-xs text-white"
+                          className="w-full bg-white border border-red-200 rounded-lg p-2 text-xs text-[#111111]"
                         />
                         <div className="flex justify-end gap-2">
                           <button
                             onClick={() => setIsRejecting(false)}
-                            className="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs"
+                            className="px-3 py-1.5 rounded-lg bg-white border border-[#D000A8]/20 text-[#111111] text-xs cursor-pointer"
                           >
                             إلغاء
                           </button>
@@ -275,7 +275,7 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
                               onRejectRequest(selectedRequest.id, rejectReason || 'غير مطابق للاشتراطات');
                               setIsRejecting(false);
                             }}
-                            className="px-4 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs"
+                            className="px-4 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs cursor-pointer"
                           >
                             تأكيد الرفض
                           </button>
@@ -285,19 +285,19 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
 
                     {/* Request info input */}
                     {isRequestingInfo && (
-                      <div className="space-y-3 p-3 bg-amber-950/30 border border-amber-500/40 rounded-xl">
-                        <label className="block text-xs font-bold text-[#D41872]">البيانات المطلوب استكمالها من العميل:</label>
+                      <div className="space-y-3 p-3 bg-amber-50 border border-amber-200 rounded-xl">
+                        <label className="block text-xs font-bold text-amber-900">البيانات المطلوب استكمالها من العميل:</label>
                         <input
                           type="text"
                           value={infoNote}
                           onChange={(e) => setInfoNote(e.target.value)}
                           placeholder="مثال: يرجى إرفاق صورة السجل التجاري وصورة تفويض الشركة..."
-                          className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-xs text-white"
+                          className="w-full bg-white border border-amber-200 rounded-lg p-2 text-xs text-[#111111]"
                         />
                         <div className="flex justify-end gap-2">
                           <button
                             onClick={() => setIsRequestingInfo(false)}
-                            className="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs"
+                            className="px-3 py-1.5 rounded-lg bg-white border border-[#D000A8]/20 text-[#111111] text-xs cursor-pointer"
                           >
                             إلغاء
                           </button>
@@ -306,7 +306,7 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
                               onRequestMoreInfo(selectedRequest.id, infoNote || 'مطلوب إرفاق السجل');
                               setIsRequestingInfo(false);
                             }}
-                            className="px-4 py-1.5 rounded-lg bg-amber-600 hover:bg-[#F9F9FB]0 text-white font-bold text-xs"
+                            className="px-4 py-1.5 rounded-lg basit-glass-btn-primary text-white font-bold text-xs cursor-pointer"
                           >
                             إرسال الطلب
                           </button>
@@ -316,14 +316,14 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
 
                   </div>
                 ) : (
-                  <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-2 text-xs">
-                    <div className="flex items-center gap-2 text-emerald-400 font-bold">
+                  <div className="p-4 bg-[#FAF9FB] rounded-2xl border border-[#D000A8]/20 space-y-2 text-xs">
+                    <div className="flex items-center gap-2 text-emerald-700 font-bold">
                       <CheckCircle2 className="w-4 h-4" />
                       <span>تم اتخاذ القرار في هذا الطلب بواسطة: {selectedRequest.reviewedBy || 'م/ مصطفى شعبان'}</span>
                     </div>
                     {selectedRequest.tempPasswordIssued && (
-                      <p className="text-slate-300">
-                        كلمة المرور المؤقتة الصادرة: <span className="font-mono text-[#D41872] font-bold">{selectedRequest.tempPasswordIssued}</span>
+                      <p className="text-[#111111]">
+                        كلمة المرور المؤقتة الصادرة: <span className="font-mono text-[#68005F] font-bold">{selectedRequest.tempPasswordIssued}</span>
                       </p>
                     )}
                   </div>
@@ -331,7 +331,7 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
 
               </div>
             ) : (
-              <div className="flex items-center justify-center h-full text-slate-500 text-xs">
+              <div className="flex items-center justify-center h-full text-[#4A4A4A] text-xs">
                 حدد طلباً من القائمة الجانبية لعرض التفاصيل
               </div>
             )}

@@ -87,16 +87,16 @@ export const ThreeDCountryFlags: React.FC<ThreeDCountryFlagsProps> = ({
 }) => {
   return (
     <div className={`space-y-4 ${className}`}>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] dark:border-[#E5B869]/30 pb-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D000A8]/20 pb-2.5">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#D41872] flex items-center justify-center text-white shadow-sm shadow-[#D41872]/30">
-            <Globe2 className="w-4 h-4 text-[#BAE6FD]" />
+          <div className="basit-icon-frame-3d w-9 h-9 rounded-xl bg-white flex items-center justify-center shrink-0">
+            <Globe2 className="w-4 h-4 text-[#68005F]" />
           </div>
           <div>
-            <h4 className="text-sm font-black text-[#1F1F24] dark:text-white flex items-center gap-2">
+            <h4 className="text-sm font-black text-[#68005F] flex items-center gap-2">
               <span>{isRtl ? 'النطاق الجغرافي المعتمد — BASIT | باسط' : 'Approved Geographic Scope — BASIT'}</span>
             </h4>
-            <p className="text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
+            <p className="text-[11px] font-medium text-[#111111]">
               {isRtl
                 ? 'مصر (السوق التشغيلي النشط) · قطر وسلطنة عُمان والمملكة المتحدة (في انتظار الافتتاح)'
                 : 'Egypt (Active Market) · Qatar, Oman & UK (Awaiting Opening)'}
@@ -104,7 +104,7 @@ export const ThreeDCountryFlags: React.FC<ThreeDCountryFlagsProps> = ({
           </div>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#0EA5E9] text-white text-[11px] font-black shadow-xs">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#FAF9FB] border border-[#D000A8]/25 text-[#68005F] text-[11px] font-black shadow-2xs">
           <span>{isRtl ? 'مصر نشطة · QA / OM / GB في انتظار الافتتاح' : 'EG Active · QA / OM / GB Awaiting'}</span>
         </span>
       </div>
@@ -120,8 +120,8 @@ export const ThreeDCountryFlags: React.FC<ThreeDCountryFlagsProps> = ({
               onClick={() => onSelectCountry(country.code)}
               className={`group text-start p-3.5 rounded-2xl border transition-all duration-200 cursor-pointer flex items-start gap-3 ${
                 isSelected
-                  ? 'bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9FF] dark:from-[#1E293B] dark:to-[#1F1F24] border-[#D41872] shadow-lg shadow-[#D41872]/15 ring-1 ring-[#D41872]/40'
-                  : 'bg-white dark:bg-[#33092A] border-[#E2E8F0] dark:border-[#E5B869]/25 hover:border-[#D41872]/70 hover:shadow-md'
+                  ? 'bg-white border-[#68005F] shadow-lg shadow-[#68005F]/10 ring-1 ring-[#D000A8]/25'
+                  : 'bg-white border-[#D000A8]/20 hover:border-[#68005F]/60 hover:shadow-md'
               }`}
             >
               <div className="shrink-0">
@@ -130,23 +130,23 @@ export const ThreeDCountryFlags: React.FC<ThreeDCountryFlagsProps> = ({
 
               <div className="flex-1 min-w-0 space-y-1">
                 <div className="flex items-center justify-between gap-1.5">
-                  <h5 className="text-xs sm:text-sm font-black text-[#1F1F24] dark:text-white truncate">
+                  <h5 className="text-xs sm:text-sm font-black text-[#68005F] truncate">
                     {isRtl ? country.nameAr : country.nameEn}
                   </h5>
                   {isSelected ? (
-                    <span className="w-5 h-5 rounded-full bg-[#D41872] text-white flex items-center justify-center shrink-0">
+                    <span className="w-5 h-5 rounded-full bg-[#68005F] text-white flex items-center justify-center shrink-0">
                       <Check className="w-3 h-3 stroke-[3]" />
                     </span>
                   ) : !country.isActive ? (
-                    <Clock className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] shrink-0" />
+                    <Clock className="w-4 h-4 text-[#4A4A4A] shrink-0" />
                   ) : null}
                 </div>
 
-                <p className="text-[11px] font-bold text-[#D41872] dark:text-[#F3D29B] truncate">
+                <p className="text-[11px] font-bold text-[#9B0087] truncate">
                   {isRtl ? country.statusAr : country.statusEn}
                 </p>
 
-                <p className="text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8] line-clamp-2 leading-relaxed">
+                <p className="text-[11px] font-medium text-[#111111] line-clamp-2 leading-relaxed">
                   {isRtl ? country.coverageTextAr : country.coverageTextEn}
                 </p>
               </div>

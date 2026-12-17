@@ -166,28 +166,28 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 backdrop-blur-md animate-in fade-in duration-200">
       <div
-        className="w-full max-w-2xl bg-white dark:bg-[#1A1325] rounded-3xl shadow-2xl border border-slate-200 dark:border-[#1F1F24]/40 overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-[#D000A8]/25 overflow-hidden flex flex-col max-h-[90vh]"
         dir={isRtl ? 'rtl' : 'ltr'}
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-[#1F1F24]/30 flex items-center justify-between bg-gradient-to-r from-pink-50/70 to-amber-50/30 dark:from-[#1F1F24]/40 dark:to-transparent">
+        <div className="p-4 sm:p-5 border-b border-[#D000A8]/15 flex items-center justify-between bg-[#FAF9FB]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#D41872] text-white flex items-center justify-center shadow-md shadow-[#D41872]/20">
+            <div className="w-10 h-10 rounded-2xl basit-icon-frame-3d bg-white text-[#68005F] flex items-center justify-center">
               <ClipboardList className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="font-black text-base sm:text-lg text-slate-900 dark:text-white">
+                <h3 className="font-black text-base sm:text-lg text-[#68005F]">
                   {isRtl ? 'إدارة مهام تشغيل وتوريد الإعاشة' : 'Catering Operations & Dispatch Tasks'}
                 </h3>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-[#F3D29B] flex items-center gap-1">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-[#D000A8]/20 text-[#68005F] flex items-center gap-1">
                   <Database className="w-3 h-3" />
                   <span>{isRtl ? 'حفظ محلي فوري' : 'Local Active'}</span>
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-[#E5B869]/70">
+              <p className="text-xs text-[#111111]">
                 {isRtl
                   ? 'متابعة طلبات التوريد، طهي بيت العيلة، ومهام الإعاشة اليومية داخل باسط'
                   : 'Track catering orders, central kitchen batches & daily logistics tasks'}
@@ -197,22 +197,22 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#1F1F24]/40 transition-colors cursor-pointer"
+            className="p-2 rounded-xl bg-white border border-[#D000A8]/20 text-[#68005F] hover:bg-[#FAF9FB] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-5">
+        <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-5 bg-white">
           {/* Add New Task Form */}
           <form
             onSubmit={handleAddTask}
-            className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-[#1F1F24]/40 space-y-3"
+            className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 space-y-3"
           >
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <h5 className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
-                <Plus className="w-3.5 h-3.5 text-[#D41872]" />
+              <h5 className="font-bold text-xs text-[#68005F] flex items-center gap-1.5">
+                <Plus className="w-3.5 h-3.5 text-[#68005F]" />
                 <span>{isRtl ? 'إضافة مهمة تشغيلية جديدة' : 'Add Operational Task'}</span>
               </h5>
               <div className="flex flex-wrap gap-1.5">
@@ -222,7 +222,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                     setNewTitle('توريد وجبات مطبخ بيت العيلة (15 صنف مسعر)');
                     setNewNotes('التسليم في تمام الساعة 1:30 ظهراً — تعبئة حرارية معقمة مع فواتير ضريبية معتمدة.');
                   }}
-                  className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-[#F9F9FB] dark:bg-[#33092A]/60 text-[#D41872] dark:text-[#E5B869] hover:bg-pink-50 transition-colors cursor-pointer"
+                  className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-white border border-[#D000A8]/25 text-[#68005F] hover:border-[#68005F] transition-colors cursor-pointer"
                 >
                   {isRtl ? '+ توريد بيت العيلة' : '+ Bait Al-Eila'}
                 </button>
@@ -232,7 +232,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                     setNewTitle('مطابقة فواتير الإعاشة الشهرية للشركات');
                     setNewNotes('مراجعة نسب الهدر و10 مؤشرات حقيقية لحسابات التكلفة والوفورات.');
                   }}
-                  className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-[#F9F9FB] dark:bg-amber-950/60 text-amber-800 dark:text-[#F3D29B] hover:bg-amber-100 transition-colors cursor-pointer"
+                  className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-white border border-[#D000A8]/25 text-[#68005F] hover:border-[#68005F] transition-colors cursor-pointer"
                 >
                   {isRtl ? '+ مطابقة الفواتير' : '+ Audit Invoice'}
                 </button>
@@ -244,7 +244,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder={isRtl ? 'عنوان المهمة (مثال: تجهيز 200 وجبة لمصنع الأغذية)' : 'Task title...'}
-              className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 text-xs border border-slate-200 dark:border-[#1F1F24]/50 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D41872]"
+              className="w-full px-3 py-2 rounded-xl bg-white text-xs border border-[#D000A8]/20 text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#D000A8]/30"
               required
             />
 
@@ -255,7 +255,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                   value={newNotes}
                   onChange={(e) => setNewNotes(e.target.value)}
                   placeholder={isRtl ? 'ملاحظات وتفاصيل التوريد، جهة الاتصال، العنوان...' : 'Notes, dispatch details, contact...'}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 text-xs border border-slate-200 dark:border-[#1F1F24]/50 text-slate-800 dark:text-white"
+                  className="w-full px-3 py-2 rounded-xl bg-white text-xs border border-[#D000A8]/20 text-[#111111]"
                 />
               </div>
               <div>
@@ -263,7 +263,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                   type="date"
                   value={newDue}
                   onChange={(e) => setNewDue(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 text-xs border border-slate-200 dark:border-[#1F1F24]/50 text-slate-800 dark:text-white"
+                  className="w-full px-3 py-2 rounded-xl bg-white text-xs border border-[#D000A8]/20 text-[#111111]"
                 />
               </div>
             </div>
@@ -272,9 +272,9 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
               <button
                 type="submit"
                 disabled={!newTitle.trim()}
-                className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#D41872] to-[#7B2B82] text-white text-xs font-bold shadow-md hover:brightness-105 transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
+                className="px-5 py-2 rounded-xl basit-glass-btn-primary text-white text-xs font-bold transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
               >
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="w-3.5 h-3.5 text-white" />
                 <span>{isRtl ? 'حفظ في مهام التشغيل' : 'Add Task'}</span>
               </button>
             </div>
@@ -282,16 +282,16 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
 
           {/* Tasks List */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs text-slate-500 font-bold px-1">
+            <div className="flex items-center justify-between text-xs text-[#68005F] font-bold px-1">
               <span>{isRtl ? `المهام الحالية (${tasks.length})` : `Current Tasks (${tasks.length})`}</span>
-              <span className="text-[10px] text-amber-700 dark:text-[#F3D29B] flex items-center gap-1">
+              <span className="text-[10px] text-[#9B0087] flex items-center gap-1">
                 <Database className="w-3 h-3" />
                 <span>{isRtl ? 'محفوظة محلياً وآمنة' : 'Stored locally in browser'}</span>
               </span>
             </div>
 
             {tasks.length === 0 ? (
-              <div className="p-8 text-center rounded-2xl bg-slate-50 dark:bg-[#33092A]/20 text-slate-400 text-xs">
+              <div className="p-8 text-center rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/15 text-[#4A4A4A] text-xs">
                 {isRtl
                   ? 'لا توجد مهام تشغيلية حالياً. أضف مهمتك الأولى بالأعلى.'
                   : 'No operational tasks yet.'}
@@ -305,18 +305,18 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                       key={task.id}
                       className={`p-3.5 rounded-2xl border transition-all flex items-start gap-3 ${
                         isCompleted
-                          ? 'bg-slate-50 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800 opacity-60'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-[#1F1F24]/30 hover:border-[#E5B869] shadow-sm'
+                          ? 'bg-[#FAF9FB] border-[#D000A8]/15 opacity-70'
+                          : 'bg-white border-[#D000A8]/20 hover:border-[#68005F] shadow-xs'
                       }`}
                     >
                       <button
                         type="button"
                         onClick={() => requestCompleteToggle(task)}
-                        className="mt-0.5 text-slate-400 hover:text-[#D41872] dark:hover:text-[#E5B869] transition-colors shrink-0 cursor-pointer"
+                        className="mt-0.5 text-[#4A4A4A] hover:text-[#68005F] transition-colors shrink-0 cursor-pointer"
                         title={isCompleted ? (isRtl ? 'إعادة المهمة' : 'Reopen') : isRtl ? 'اكتمال المهمة' : 'Complete'}
                       >
                         {isCompleted ? (
-                          <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                          <CheckCircle2 className="w-5 h-5 text-emerald-700" />
                         ) : (
                           <Circle className="w-5 h-5" />
                         )}
@@ -326,19 +326,19 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                         <h6
                           className={`text-xs font-bold ${
                             isCompleted
-                              ? 'line-through text-slate-400 dark:text-slate-500'
-                              : 'text-slate-900 dark:text-white'
+                              ? 'line-through text-[#4A4A4A]'
+                              : 'text-[#68005F]'
                           }`}
                         >
                           {task.title}
                         </h6>
                         {task.notes && (
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 whitespace-pre-wrap">
+                          <p className="text-[11px] text-[#111111] mt-0.5 whitespace-pre-wrap">
                             {task.notes}
                           </p>
                         )}
                         {task.due && (
-                          <div className="flex items-center gap-1 text-[10px] text-amber-700 dark:text-[#F3D29B] mt-1 font-semibold">
+                          <div className="flex items-center gap-1 text-[10px] text-[#9B0087] mt-1 font-semibold">
                             <Calendar className="w-3 h-3" />
                             <span>{new Date(task.due).toLocaleDateString(isRtl ? 'ar-EG' : 'en-US')}</span>
                           </div>
@@ -348,7 +348,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                       <button
                         type="button"
                         onClick={() => requestDelete(task)}
-                        className="text-slate-400 hover:text-rose-500 transition-colors p-1 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 shrink-0 cursor-pointer"
+                        className="text-[#4A4A4A] hover:text-rose-700 transition-colors p-1 rounded-lg hover:bg-rose-50 shrink-0 cursor-pointer"
                         title={isRtl ? 'حذف المهمة' : 'Delete'}
                       >
                         <Trash2 className="w-4 h-4" />
@@ -362,14 +362,14 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-slate-100 dark:border-[#1F1F24]/30 bg-slate-50 dark:bg-[#33092A]/20 flex items-center justify-between text-xs">
-          <span className="text-slate-400 text-[11px]">
+        <div className="p-4 border-t border-[#D000A8]/15 bg-[#FAF9FB] flex items-center justify-between text-xs">
+          <span className="text-[#4A4A4A] text-[11px]">
             {isRtl ? 'إدارة المهام التشغيلية المحلية — باسط' : 'BASIT Local Operational Task Manager'}
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-slate-200 dark:bg-[#33092A]/50 text-slate-700 dark:text-[#E5B869] font-bold hover:bg-slate-300 transition-colors cursor-pointer"
+            className="px-4 py-1.5 rounded-xl bg-white border border-[#D000A8]/25 hover:border-[#68005F] text-[#111111] font-bold transition-colors cursor-pointer"
           >
             {isRtl ? 'إغلاق' : 'Close'}
           </button>
@@ -377,14 +377,14 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
 
         {/* Confirmation Dialog */}
         {confirmModal.isOpen && confirmModal.task && (
-          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in">
-            <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-[#1F1F24] space-y-4">
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-sm animate-in fade-in">
+            <div className="w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl border border-[#D000A8]/25 space-y-4">
               <div className="flex items-center gap-3">
                 <div
-                  className={`w-10 h-10 rounded-2xl flex items-center justify-center ${
+                  className={`w-10 h-10 rounded-2xl basit-icon-frame-3d bg-white flex items-center justify-center ${
                     confirmModal.type === 'delete'
-                      ? 'bg-rose-100 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400'
-                      : 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400'
+                      ? 'text-rose-700'
+                      : 'text-emerald-700'
                   }`}
                 >
                   {confirmModal.type === 'delete' ? (
@@ -394,7 +394,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                   )}
                 </div>
                 <div>
-                  <h4 className="font-black text-sm text-slate-900 dark:text-white">
+                  <h4 className="font-black text-sm text-[#68005F]">
                     {confirmModal.type === 'delete'
                       ? isRtl
                         ? 'تأكيد حذف المهمة التشغيلية'
@@ -407,7 +407,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                       ? 'إعادة فتح المهمة'
                       : 'Reopen Task'}
                   </h4>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#111111]">
                     {isRtl
                       ? 'سيتم تحديث حالة المهمة فوراً في قائمة التشغيل المحلية.'
                       : 'This will immediately update the task in local storage.'}
@@ -415,7 +415,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 text-xs font-semibold text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800">
+              <div className="p-3 rounded-xl bg-[#FAF9FB] text-xs font-semibold text-[#111111] border border-[#D000A8]/18">
                 "{confirmModal.task.title}"
               </div>
 
@@ -423,7 +423,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setConfirmModal({ isOpen: false, type: 'complete', task: null })}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-bold bg-white border border-[#D000A8]/25 text-[#111111] hover:border-[#68005F] transition-colors cursor-pointer"
                 >
                   {isRtl ? 'إلغاء' : 'Cancel'}
                 </button>

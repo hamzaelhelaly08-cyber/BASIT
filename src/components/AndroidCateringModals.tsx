@@ -263,23 +263,17 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
       {activeModal && (
         <div
           dir={isRtl ? 'rtl' : 'ltr'}
-          className="fixed inset-0 z-50 bg-[#250027]/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-2.5"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-2.5"
         >
-          <div className="w-full max-w-[406px] max-h-[90vh] overflow-y-auto rounded-[28px] basit-royale-card border border-[#F5B335]/75 shadow-2xl">
+          <div className="w-full max-w-[406px] max-h-[90vh] overflow-y-auto rounded-[28px] bg-white border border-[#D000A8]/25 text-[#111111] shadow-2xl">
             {/* Header */}
-            <div
-              className={`sticky top-0 z-10 px-4 py-3.5 border-b border-[#F5B335]/55 text-[#FFFFFF] flex items-center justify-between gap-2 ${
-                activeModal === 'emergency_catering'
-                  ? 'bg-[linear-gradient(135deg,#B91C1C,#7F1D1D,#250027)]'
-                  : 'bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#4A004F)]'
-              }`}
-            >
+            <div className="sticky top-0 z-10 px-4 py-3.5 bg-[#FAF9F6] border-b border-[#D000A8]/18 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border border-[#FFD966]/70 ${
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                     activeModal === 'emergency_catering'
-                      ? 'bg-[#38003C] text-[#FFD966] shadow-md'
-                      : 'bg-[#38003C] text-[#FFD966]'
+                      ? 'bg-rose-50 border border-rose-300 text-rose-600 shadow-xs'
+                      : 'basit-icon-frame-3d text-[#68005F]'
                   }`}
                 >
                   {activeModal === 'emergency_catering' ? (
@@ -297,10 +291,14 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                   )}
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-xs font-black text-[#FFFFFF] leading-snug">
+                  <h3
+                    className={`text-xs font-black leading-snug ${
+                      activeModal === 'emergency_catering' ? 'text-rose-700' : 'text-[#68005F]'
+                    }`}
+                  >
                     {modalTitle}
                   </h3>
-                  <p className="text-[10px] font-bold text-[#FFD966]">
+                  <p className="text-[10px] font-bold text-[#111111]">
                     {activeModal === 'emergency_catering'
                       ? isRtl
                         ? 'غرفة عمليات الطوارئ 24/7 — تغطية جميع أنحاء الجمهورية'
@@ -319,27 +317,27 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                 type="button"
                 onClick={onCloseModal}
                 aria-label={isRtl ? 'إغلاق' : 'Close'}
-                className="min-h-[44px] min-w-[44px] rounded-xl bg-[#38003C]/75 hover:bg-[#38003C] border border-[#F5B335]/60 flex items-center justify-center cursor-pointer shrink-0"
+                className="min-h-[44px] min-w-[44px] rounded-xl bg-white hover:bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer shrink-0"
               >
-                <X className="w-4 h-4 text-[#FFFFFF]" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="p-4 sm:p-5 space-y-4">
               {submittedRef ? (
-                <div className="p-5 rounded-2xl bg-emerald-950/60 border border-emerald-400/55 text-center space-y-3">
-                  <CheckCircle2 className="w-12 h-12 text-emerald-300 mx-auto" />
-                  <h4 className="text-base font-black text-white">
+                <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-300 text-center space-y-3">
+                  <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
+                  <h4 className="text-base font-black text-[#68005F]">
                     {isRtl ? 'تم تسجيل وإرسال الطلب بنجاح!' : 'Request Submitted Successfully!'}
                   </h4>
-                  <p className="text-xs font-bold text-white/80">
+                  <p className="text-xs font-bold text-[#111111]">
                     {isRtl ? 'الرقم المرجعي للمتابعة:' : 'Tracking Reference:'}{' '}
-                    <span dir="ltr" className="font-mono font-black text-[#FFD966]">
+                    <span dir="ltr" className="font-mono font-black text-[#68005F]">
                       {submittedRef}
                     </span>
                   </p>
                   {activeModal === 'kitchen_partner_apply' && (
-                    <div className="p-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-[11px] font-bold text-[#FFD966] flex items-center justify-center gap-1.5">
+                    <div className="p-3 rounded-xl bg-white border border-[#D000A8]/22 text-[11px] font-bold text-[#68005F] flex items-center justify-center gap-1.5">
                       <Mail className="w-4 h-4 shrink-0" />
                       <span>
                         {isRtl
@@ -361,13 +359,13 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
               ) : (
                 <form onSubmit={handleSubmitModal} className="space-y-3 text-xs">
                   {activeModal === 'kitchen_partner_apply' && (
-                    <div className="p-3 rounded-2xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966]/70 text-[#FFFFFF] flex items-center justify-between gap-2">
+                    <div className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/22 text-[#111111] flex items-center justify-between gap-2">
                       <div className="space-y-0.5">
-                        <div className="text-[11px] font-black text-white flex items-center gap-1.5">
-                          <ShieldCheck className="w-4 h-4 text-[#FFD966]" />
+                        <div className="text-[11px] font-black text-[#68005F] flex items-center gap-1.5">
+                          <ShieldCheck className="w-4 h-4 text-[#68005F]" />
                           <span>{isRtl ? 'قناة اعتماد المطابخ المركزية' : 'Central Kitchen Approval Channel'}</span>
                         </div>
-                        <p className="text-[10px] font-bold text-white/90">
+                        <p className="text-[10px] font-bold text-[#111111]">
                           {isRtl ? 'مراجعة مباشرة من إدارة الجودة والتشغيل' : 'Direct Operations & Quality Desk Review'}
                         </p>
                       </div>
@@ -375,9 +373,9 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                   )}
 
                   {activeModal === 'emergency_catering' && (
-                    <div className="p-3 rounded-2xl bg-red-950/55 border border-red-400/55 space-y-2">
-                      <div className="flex items-center gap-2 text-xs font-black text-red-200">
-                        <Zap className="w-4 h-4 text-[#FFD966] shrink-0" />
+                    <div className="p-3 rounded-2xl bg-rose-50 border border-rose-300 space-y-2 text-[#111111]">
+                      <div className="flex items-center gap-2 text-xs font-black text-rose-700">
+                        <Zap className="w-4 h-4 text-rose-600 shrink-0" />
                         <span>
                           {isRtl
                             ? 'تغطية فورية لاعتذار الموردين أو أعطال المطابخ المركزية أو الورديات الطارئة بكل المحافظات'
@@ -386,13 +384,13 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                       </div>
                       <div className="grid grid-cols-1 gap-2">
                         <div>
-                          <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                          <label className="block text-[11px] font-black text-[#111111] mb-1">
                             {isRtl ? 'سبب الحالة الطارئة *' : 'Emergency Reason *'}
                           </label>
                           <select
                             value={emergencyReason}
                             onChange={(e) => setEmergencyReason(e.target.value)}
-                            className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-red-400/55 text-xs font-bold text-white"
+                            className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-rose-300 text-xs font-bold text-[#111111] focus:border-[#68005F] focus:outline-none"
                           >
                             {EMERGENCY_REASONS.map((r) => (
                               <option key={r.ar} value={r.ar}>
@@ -404,13 +402,13 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           <div>
-                            <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                            <label className="block text-[11px] font-black text-[#111111] mb-1">
                               {isRtl ? 'المحافظة (جميع أنحاء الجمهورية) *' : 'Governorate (Nationwide) *'}
                             </label>
                             <select
                               value={emergencyGovernorate}
                               onChange={(e) => setEmergencyGovernorate(e.target.value)}
-                              className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-red-400/55 text-xs font-bold text-white"
+                              className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-rose-300 text-xs font-bold text-[#111111] focus:border-[#68005F] focus:outline-none"
                             >
                               {NATIONWIDE_GOVERNORATES.map((gov) => (
                                 <option key={gov.ar} value={gov.ar}>
@@ -421,13 +419,13 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                           </div>
 
                           <div>
-                            <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                            <label className="block text-[11px] font-black text-[#111111] mb-1">
                               {isRtl ? 'سرعة التوريد المطلوبة *' : 'Required Dispatch Window *'}
                             </label>
                             <select
                               value={emergencyDispatchWindow}
                               onChange={(e) => setEmergencyDispatchWindow(e.target.value)}
-                              className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-red-400/55 text-xs font-bold text-white"
+                              className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-rose-300 text-xs font-bold text-[#111111] focus:border-[#68005F] focus:outline-none"
                             >
                               {EMERGENCY_DISPATCH_WINDOWS.map((win) => (
                                 <option key={win.ar} value={win.ar}>
@@ -439,7 +437,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                          <label className="block text-[11px] font-black text-[#111111] mb-1">
                             {isRtl ? 'عدد الوجبات الطارئة المطلوبة *' : 'Emergency Meals Quantity *'}
                           </label>
                           <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
@@ -450,8 +448,8 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                                 onClick={() => setMealsOrGuests(qtyPreset)}
                                 className={`min-h-[34px] px-2.5 rounded-lg text-[11px] font-black tabular-nums cursor-pointer border transition-colors ${
                                   mealsOrGuests === qtyPreset
-                                    ? 'bg-red-700 text-white border-[#FFD966]'
-                                    : 'bg-[#38003C] text-white border-red-400/45'
+                                    ? 'bg-rose-600 text-white border-rose-700'
+                                    : 'bg-white text-[#111111] border-rose-300 hover:border-rose-500'
                                 }`}
                               >
                                 {qtyPreset} {isRtl ? 'وجبة' : 'meals'}
@@ -463,7 +461,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                             min="20"
                             value={mealsOrGuests}
                             onChange={(e) => setMealsOrGuests(e.target.value)}
-                            className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-red-400/55 text-xs font-bold text-white tabular-nums"
+                            className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-rose-300 text-xs font-bold text-[#111111] tabular-nums focus:border-[#68005F] focus:outline-none"
                           />
                         </div>
                       </div>
@@ -472,7 +470,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                      <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                      <label className="block text-[11px] font-black text-[#111111] mb-1">
                         {activeModal === 'kitchen_partner_apply'
                           ? isRtl
                             ? 'اسم المطبخ المركزي *'
@@ -499,12 +497,12 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                               ? 'مثال: مصنع النساجون / شركة...'
                               : 'Company / Factory name'
                         }
-                        className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white placeholder:text-white/55 focus:border-[#FFD966] focus:outline-none"
+                        className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                      <label className="block text-[11px] font-black text-[#111111] mb-1">
                         {isRtl ? 'اسم المسؤول / مقدم الطلب *' : 'Contact Name *'}
                       </label>
                       <input
@@ -513,12 +511,12 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
                         placeholder={isRtl ? 'الاسم الكامل' : 'Full name'}
-                        className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white placeholder:text-white/55 focus:border-[#FFD966] focus:outline-none"
+                        className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                      <label className="block text-[11px] font-black text-[#111111] mb-1">
                         {isRtl ? 'رقم الهاتف / الواتساب *' : 'Phone / WhatsApp *'}
                       </label>
                       <input
@@ -528,19 +526,19 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder={`${countryObj.dialCode} 10XXXXXXXX`}
-                        className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white placeholder:text-white/55 focus:border-[#FFD966] focus:outline-none"
+                        className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] focus:outline-none"
                       />
                     </div>
 
                     {activeModal !== 'emergency_catering' && (
                       <div>
-                        <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                        <label className="block text-[11px] font-black text-[#111111] mb-1">
                           {isRtl ? 'منطقة الخدمة / النطاق' : 'Coverage Area'}
                         </label>
                         <select
                           value={area}
                           onChange={(e) => setArea(e.target.value)}
-                          className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white focus:border-[#FFD966] focus:outline-none"
+                          className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] focus:border-[#68005F] focus:outline-none"
                         >
                           {COVERAGE_ZONES.map((z) => (
                             <option key={z.ar} value={z.ar}>
@@ -555,13 +553,13 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                   {activeModal === 'events_conference_quote' && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div>
-                        <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                        <label className="block text-[11px] font-black text-[#111111] mb-1">
                           {isRtl ? 'نوع المناسبة / الحفل' : 'Event Type'}
                         </label>
                         <select
                           value={eventType}
                           onChange={(e) => setEventType(e.target.value)}
-                          className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white"
+                          className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] focus:border-[#68005F] focus:outline-none"
                         >
                           {EVENT_TYPES.map((ev) => (
                             <option key={ev.ar} value={ev.ar}>
@@ -571,7 +569,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                        <label className="block text-[11px] font-black text-[#111111] mb-1">
                           {isRtl ? 'عدد المدعوين / الوجبات المتوقع' : 'Estimated Guests'}
                         </label>
                         <input
@@ -579,7 +577,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                           min="10"
                           value={mealsOrGuests}
                           onChange={(e) => setMealsOrGuests(e.target.value)}
-                          className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white tabular-nums"
+                          className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] tabular-nums focus:border-[#68005F] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -588,13 +586,13 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                   {(activeModal === 'quote_tasting' || activeModal === 'client_supply_order') && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div>
-                        <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                        <label className="block text-[11px] font-black text-[#111111] mb-1">
                           {isRtl ? 'المطبخ المركزي' : 'Central Kitchen'}
                         </label>
                         <select
                           value={targetKitchen}
                           onChange={(e) => setTargetKitchen(e.target.value)}
-                          className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white"
+                          className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] focus:border-[#68005F] focus:outline-none"
                         >
                           {THREE_CENTRAL_KITCHENS.map((k) => (
                             <option key={k.id} value={isRtl ? k.nameAr : k.nameEn}>
@@ -604,13 +602,13 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                        <label className="block text-[11px] font-black text-[#111111] mb-1">
                           {isRtl ? 'المنيو المطلوب (من الـ 8 منيوهات)' : 'Target Menu'}
                         </label>
                         <select
                           value={selectedMenuTitle}
                           onChange={(e) => setSelectedMenuTitle(e.target.value)}
-                          className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white"
+                          className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] focus:border-[#68005F] focus:outline-none"
                         >
                           {EIGHT_CATERING_MENUS.map((m) => (
                             <option key={m.id} value={isRtl ? m.titleAr : m.titleEn}>
@@ -620,7 +618,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                        <label className="block text-[11px] font-black text-[#111111] mb-1">
                           {isRtl ? 'الكمية / عدد الوجبات' : 'Meals Quantity'}
                         </label>
                         <input
@@ -628,32 +626,32 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                           min="1"
                           value={mealsOrGuests}
                           onChange={(e) => setMealsOrGuests(e.target.value)}
-                          className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white tabular-nums"
+                          className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] tabular-nums focus:border-[#68005F] focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                        <label className="block text-[11px] font-black text-[#111111] mb-1">
                           {isRtl ? 'التاريخ المفضل للتست / التوريد' : 'Preferred Date'}
                         </label>
                         <input
                           type="date"
                           value={preferredDate}
                           onChange={(e) => setPreferredDate(e.target.value)}
-                          className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white"
+                          className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] focus:border-[#68005F] focus:outline-none"
                         />
                       </div>
                     </div>
                   )}
 
                   {activeModal === 'quote_tasting' && (
-                    <label className="flex items-center gap-2.5 p-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 cursor-pointer">
+                    <label className="flex items-center gap-2.5 p-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/22 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={includeTasting}
                         onChange={(e) => setIncludeTasting(e.target.checked)}
-                        className="w-4 h-4 accent-[#D000A8]"
+                        className="w-4 h-4 accent-[#68005F]"
                       />
-                      <span className="text-xs font-black text-[#FFD966]">
+                      <span className="text-xs font-black text-[#111111]">
                         {isRtl
                           ? 'إدراج عينات تذوق (Tasting Box) مجاناً مع عرض السعر المعتمد'
                           : 'Include Free Tasting Box with Quotation'}
@@ -663,13 +661,13 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
 
                   {activeModal === 'courier_apply' && (
                     <div>
-                      <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                      <label className="block text-[11px] font-black text-[#111111] mb-1">
                         {isRtl ? 'وسيلة التوصيل المتاحة' : 'Delivery Vehicle'}
                       </label>
                       <select
                         value={courierVehicle}
                         onChange={(e) => setCourierVehicle(e.target.value)}
-                        className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white"
+                        className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] focus:border-[#68005F] focus:outline-none"
                       >
                         {COURIER_VEHICLES.map((v) => (
                           <option key={v.ar} value={v.ar}>
@@ -683,13 +681,13 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                   {activeModal === 'kitchen_partner_apply' && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div>
-                        <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                        <label className="block text-[11px] font-black text-[#111111] mb-1">
                           {isRtl ? 'الطاقة الإنتاجية اليومية' : 'Daily Capacity'}
                         </label>
                         <select
                           value={partnerCapacity}
                           onChange={(e) => setPartnerCapacity(e.target.value)}
-                          className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white"
+                          className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] focus:border-[#68005F] focus:outline-none"
                         >
                           {PARTNER_CAPACITIES.map((cap) => (
                             <option key={cap.ar} value={cap.ar}>
@@ -699,14 +697,14 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                         </select>
                       </div>
                       <div className="flex items-end">
-                        <label className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 flex items-center gap-2 cursor-pointer">
+                        <label className="w-full min-h-[44px] px-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/22 flex items-center gap-2 cursor-pointer">
                           <input
                             type="checkbox"
                             checked={hasHaccpCert}
                             onChange={(e) => setHasHaccpCert(e.target.checked)}
-                            className="w-4 h-4 accent-[#D000A8]"
+                            className="w-4 h-4 accent-[#68005F]"
                           />
-                          <span className="text-[11px] font-black text-[#FFD966]">
+                          <span className="text-[11px] font-black text-[#111111]">
                             {isRtl ? 'مرخص سلامة الغذاء / HACCP' : 'Food Safety / HACCP Certified'}
                           </span>
                         </label>
@@ -715,7 +713,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                   )}
 
                   <div>
-                    <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                    <label className="block text-[11px] font-black text-[#111111] mb-1">
                       {isRtl ? 'البريد الإلكتروني (اختياري)' : 'Email (optional)'}
                     </label>
                     <input
@@ -724,12 +722,12 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@company.com"
-                      className="min-h-[44px] w-full px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white placeholder:text-white/55 focus:border-[#FFD966] focus:outline-none"
+                      className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-black text-[#FFD966] mb-1">
+                    <label className="block text-[11px] font-black text-[#111111] mb-1">
                       {isRtl ? 'ملاحظات إضافية' : 'Notes'}
                     </label>
                     <textarea
@@ -739,7 +737,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                       placeholder={
                         isRtl ? 'أضف أي تفاصيل عن المنيو أو الورديات أو مواعيد التسليم...' : 'Additional requirements...'
                       }
-                      className="w-full px-3 py-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/55 text-xs font-bold text-white placeholder:text-white/55 focus:border-[#FFD966] focus:outline-none"
+                      className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] focus:outline-none"
                     />
                   </div>
 
@@ -747,13 +745,13 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                     type="submit"
                     className={`min-h-[48px] w-full rounded-2xl text-sm font-black shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] ${
                       activeModal === 'emergency_catering'
-                        ? 'bg-[linear-gradient(135deg,#DC2626,#991B1B)] text-white border border-[#FFD966]/70'
+                        ? 'bg-red-600 hover:bg-red-700 text-white'
                         : 'basit-glass-btn-primary text-white'
                     }`}
                   >
                     {activeModal === 'emergency_catering' ? (
                       <>
-                        <Siren className="w-4 h-4 text-[#FFD966]" />
+                        <Siren className="w-4 h-4" />
                         <span>
                           {isRtl
                             ? 'تفعيل طلب وجبات الطوارئ فوراً'
@@ -762,7 +760,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                       </>
                     ) : (
                       <>
-                        <Sparkles className="w-4 h-4 text-[#FFD966]" />
+                        <Sparkles className="w-4 h-4" />
                         <span>{isRtl ? 'إرسال الطلب الآن' : 'Submit Request'}</span>
                       </>
                     )}
@@ -778,40 +776,40 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
       {selectedMenu && (
         <div
           dir={isRtl ? 'rtl' : 'ltr'}
-          className="fixed inset-0 z-50 bg-[#250027]/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-2.5"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-2.5"
         >
-          <div className="w-full max-w-[406px] max-h-[90vh] overflow-y-auto rounded-[28px] basit-royale-card border border-[#F5B335]/75 shadow-2xl">
-            <div className="relative h-44 w-full overflow-hidden bg-[#38003C]">
+          <div className="w-full max-w-[406px] max-h-[90vh] overflow-y-auto rounded-[28px] bg-white border border-[#D000A8]/25 text-[#111111] shadow-2xl">
+            <div className="relative h-44 w-full overflow-hidden bg-[#FAF9F6]">
               <img
                 src={selectedMenu.imageUrl}
                 alt={isRtl ? selectedMenu.titleAr : selectedMenu.titleEn}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#250027,rgba(74,0,79,0.45),transparent)]" />
               <button
                 type="button"
                 onClick={onCloseMenu}
                 aria-label={isRtl ? 'إغلاق المنيو' : 'Close menu'}
-                className="absolute top-3 end-3 min-h-[44px] min-w-[44px] rounded-full bg-[#38003C]/85 border border-[#F5B335]/65 text-[#FFFFFF] flex items-center justify-center cursor-pointer"
+                className="absolute top-3 end-3 min-h-[44px] min-w-[44px] rounded-full bg-white/95 border border-[#D000A8]/30 text-[#68005F] flex items-center justify-center cursor-pointer shadow-sm"
               >
                 <X className="w-4 h-4" />
               </button>
-              <div className="absolute bottom-3 inset-x-4 text-[#FFFFFF]">
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966]/70 text-white text-[10px] font-black mb-1">
-                  #{selectedMenu.order} · {isRtl ? selectedMenu.clientTierNoteAr : selectedMenu.clientTierNoteEn}
-                </span>
-                <h3 className="text-base font-black text-[#FFFFFF]">
-                  {isRtl ? selectedMenu.titleAr : selectedMenu.titleEn}
-                </h3>
-              </div>
+            </div>
+
+            <div className="px-4 pt-3.5 pb-2 border-b border-[#D000A8]/15 bg-white">
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black mb-1">
+                #{selectedMenu.order} · {isRtl ? selectedMenu.clientTierNoteAr : selectedMenu.clientTierNoteEn}
+              </span>
+              <h3 className="text-base font-black text-[#68005F]">
+                {isRtl ? selectedMenu.titleAr : selectedMenu.titleEn}
+              </h3>
             </div>
 
             <div className="p-4 space-y-4">
               {isGuestMode && (
-                <div className="p-3 rounded-2xl bg-[#38003C] border border-[#F5B335]/60 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs font-black text-[#FFD966]">
-                    <Lock className="w-4 h-4 text-[#FFD966] shrink-0" />
+                <div className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/22 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs font-black text-[#111111]">
+                    <Lock className="w-4 h-4 text-[#68005F] shrink-0" />
                     <span>
                       {isRtl
                         ? 'الأسعار مخفية للزوار — سجّل أو اطلب عرض سعر مخصص'
@@ -825,7 +823,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                         onCloseMenu();
                         onOpenAuthGate();
                       }}
-                      className="min-h-[44px] px-3 py-1.5 rounded-xl basit-glass-btn-primary text-[#FFFFFF] text-[11px] font-black shrink-0 cursor-pointer"
+                      className="min-h-[44px] px-3 py-1.5 rounded-xl basit-glass-btn-primary text-white text-[11px] font-black shrink-0 cursor-pointer"
                     >
                       {isRtl ? 'تسجيل' : 'Register'}
                     </button>
@@ -834,21 +832,21 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
               )}
 
               <div className="space-y-2">
-                <h4 className="text-xs font-black text-[#FFD966]">
+                <h4 className="text-xs font-black text-[#68005F]">
                   {isRtl ? 'مكونات وبنود المنيو المعتمدة:' : 'Approved Menu Highlights:'}
                 </h4>
                 {(isRtl ? selectedMenu.sampleDishesAr : selectedMenu.sampleDishesEn).map((dish, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-2xl bg-[#38003C] border border-[#F5B335]/55 flex items-center justify-between gap-2"
+                    className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 flex items-center justify-between gap-2"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <UtensilsCrossed className="w-4 h-4 text-[#FFD966] shrink-0" />
-                      <span className="text-xs font-extrabold text-[#FFFFFF] leading-snug">
+                      <UtensilsCrossed className="w-4 h-4 text-[#68005F] shrink-0" />
+                      <span className="text-xs font-extrabold text-[#111111] leading-snug">
                         {dish}
                       </span>
                     </div>
-                    <span className="shrink-0 px-2.5 py-1 rounded-lg bg-[#4A004F] text-[10px] font-black text-[#FFD966] border border-[#F5B335]/55">
+                    <span className="shrink-0 px-2.5 py-1 rounded-lg bg-white text-[10px] font-black text-[#68005F] border border-[#D000A8]/25">
                       {isGuestMode
                         ? isRtl
                           ? 'اطلب عرض سعر'
@@ -881,7 +879,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                 <button
                   type="button"
                   onClick={onCloseMenu}
-                  className="min-h-[46px] px-3 rounded-2xl bg-[#38003C] hover:bg-[#4A004F] text-white border border-[#F5B335]/60 text-xs font-black cursor-pointer"
+                  className="min-h-[46px] px-3 rounded-2xl bg-white hover:bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/25 text-xs font-black cursor-pointer"
                 >
                   {isRtl ? 'إغلاق' : 'Close'}
                 </button>

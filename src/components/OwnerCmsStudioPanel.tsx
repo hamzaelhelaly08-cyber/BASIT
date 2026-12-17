@@ -59,10 +59,10 @@ interface OwnerCmsStudioPanelProps {
 }
 
 const COLOR_PRESETS = [
-  { label: 'باسط الأساسي (Indigo & Sky)', purple: '#D41872', yellow: '#0EA5E9' },
-  { label: 'سليت ملكي (Slate & Indigo)', purple: '#8F0E54', yellow: '#7B2B82' },
-  { label: 'أزرق سماوي (Ocean Blue)', purple: '#2563EB', yellow: '#0284C7' },
-  { label: 'زمردي مؤسسي (Emerald Slate)', purple: '#1F1F24', yellow: '#10B981' },
+  { label: 'باسط الرسمي (عنابي وماجنتا)', purple: '#68005F', yellow: '#D000A8' },
+  { label: 'برقوقي ملكي (Plum & Gold)', purple: '#4A004F', yellow: '#F5B335' },
+  { label: 'ماجنتا نيون (Neon Magenta)', purple: '#9B0087', yellow: '#D000A8' },
+  { label: 'زمردي مؤسسي (Emerald)', purple: '#065F46', yellow: '#10B981' },
 ];
 
 interface ActiveServerSessionItem {
@@ -555,32 +555,32 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
   const pendingBookingsCount = allBenefitBookings.filter((b) => b.status === 'pending').length;
 
   return (
-    <section className="rounded-3xl bg-white dark:bg-[#33092A] border-2 border-[#D41872] shadow-lg overflow-hidden">
+    <section className="rounded-3xl bg-white border border-[#D000A8]/25 shadow-sm overflow-hidden">
       {/* Studio Header */}
-      <div className="bg-gradient-to-l from-[#8F0E54] via-[#D41872] to-[#4F0C36] text-white p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-[#FAF9FB] border-b border-[#D000A8]/15 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#0EA5E9] text-white flex items-center justify-center shadow-md shrink-0">
+          <div className="w-11 h-11 rounded-2xl basit-icon-frame-3d bg-white text-[#68005F] flex items-center justify-center shrink-0">
             <Crown className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-[11px] font-black text-[#BAE6FD] block">
+            <span className="text-[11px] font-black text-[#9B0087] block">
               غرفة تحكم صاحب المنصة (CMS Live & الحوكمة الأمنية)
             </span>
-            <h2 className="text-lg sm:text-xl font-black text-white">
+            <h2 className="text-lg sm:text-xl font-black text-[#68005F]">
               إدارة المالك الحية — حمزة الهلالي
             </h2>
           </div>
         </div>
 
         <div className="flex items-center gap-2 text-xs font-black">
-          <span className="px-3 py-1.5 rounded-xl bg-white/15 border border-white/25 text-white tabular-nums">
+          <span className="px-3 py-1.5 rounded-xl bg-white border border-[#D000A8]/25 text-[#68005F] tabular-nums">
             {pendingOrdersCount + pendingBookingsCount} بانتظار اعتمادك
           </span>
         </div>
       </div>
 
       {/* Studio Tabs */}
-      <div className="p-3 bg-[#F8FAFC] dark:bg-[#1E293B] border-b border-[#E2E8F0] dark:border-[#E5B869]/30 flex items-center gap-2 overflow-x-auto">
+      <div className="p-3 bg-[#FAF9FB] border-b border-[#D000A8]/15 flex items-center gap-2 overflow-x-auto">
         {(
           [
             {
@@ -624,11 +624,11 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-3.5 py-2.5 rounded-xl text-xs font-black flex items-center gap-2 whitespace-nowrap cursor-pointer transition-all ${
                   active
-                    ? 'bg-[#D41872] text-white shadow-md shadow-[#D41872]/25'
-                    : 'bg-white dark:bg-[#33092A] text-[#1F1F24] dark:text-slate-200 border border-[#E2E8F0] dark:border-[#E5B869]/30 hover:border-[#D41872]'
+                    ? 'basit-glass-btn-primary text-white shadow-sm'
+                    : 'bg-white text-[#111111] border border-[#D000A8]/20 hover:border-[#68005F]'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${active ? 'text-[#D41872]' : 'text-[#D41872]'}`} />
+                <Icon className={`w-4 h-4 ${active ? 'text-white' : 'text-[#68005F]'}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -636,7 +636,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
       </div>
 
       {/* Body */}
-      <div className="p-5 sm:p-6 space-y-6">
+      <div className="p-5 sm:p-6 space-y-6 bg-white">
         {activeTab === 'governance_rbac' && (
           <MasterRbacAndGovernancePanel
             isRtl={isRtl}
@@ -650,13 +650,13 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
           <div className="space-y-6">
             {/* Direct Orders (Camel Liver VIP & Cart) */}
             <div className="space-y-3">
-              <h3 className="text-sm sm:text-base font-black text-[#1F1F24] dark:text-white flex items-center gap-2">
-                <BellRing className="w-4 h-4 text-[#D41872]" />
+              <h3 className="text-sm sm:text-base font-black text-[#68005F] flex items-center gap-2">
+                <BellRing className="w-4 h-4 text-[#68005F]" />
                 <span>الطلبات المباشرة الواردة (الكبدة الجملي VIP والسلة) — {allVipOrders.length}</span>
               </h3>
 
               {allVipOrders.length === 0 ? (
-                <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] text-center text-xs text-[#64748B]">
+                <div className="p-6 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 text-center text-xs text-[#4A4A4A]">
                   لا توجد طلبات مباشرة مسجلة بعد — أي طلب جديد سيظهر هنا وفي جرس الإشعارات فوراً.
                 </div>
               ) : (
@@ -664,36 +664,36 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   {allVipOrders.map((ord) => (
                     <div
                       key={ord.orderId}
-                      className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/35 space-y-3"
+                      className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-3"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="px-2 py-0.5 rounded-md bg-[#D41872] text-white text-[10px] font-mono font-black">
+                            <span className="px-2 py-0.5 rounded-md bg-white border border-[#D000A8]/25 text-[#68005F] text-[10px] font-mono font-black">
                               {ord.orderId}
                             </span>
-                            <span className="text-sm font-black text-[#1F1F24] dark:text-white">
+                            <span className="text-sm font-black text-[#68005F]">
                               {ord.customerName}
                             </span>
-                            <span className="text-xs font-bold text-[#64748B] dark:text-[#94A3B8]" dir="ltr">
+                            <span className="text-xs font-bold text-[#111111]" dir="ltr">
                               {ord.phone}
                             </span>
                           </div>
-                          <p className="text-xs font-bold text-[#1F1F24] dark:text-[#E2E8F0] mt-1.5">
+                          <p className="text-xs font-bold text-[#111111] mt-1.5">
                             {ord.itemsSummary}
                           </p>
                           {ord.notes && (
-                            <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+                            <p className="text-[11px] text-[#4A4A4A] mt-0.5">
                               {ord.notes}
                             </p>
                           )}
                         </div>
 
                         <div className="text-end">
-                          <span className="text-base font-black text-[#D41872] dark:text-[#F3D29B] block tabular-nums">
+                          <span className="text-base font-black text-[#68005F] block tabular-nums">
                             {ord.totalEGP.toLocaleString()} ج.م
                           </span>
-                          <span className="inline-block mt-1 px-2.5 py-0.5 rounded-lg bg-[#0EA5E9] text-white text-[10px] font-black">
+                          <span className="inline-block mt-1 px-2.5 py-0.5 rounded-lg bg-white border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black">
                             {ord.status === 'pending_owner'
                               ? 'بانتظار اعتمادك'
                               : ord.status === 'approved'
@@ -707,7 +707,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E2E8F0] dark:border-[#E5B869]/20">
+                      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#D000A8]/12">
                         <input
                           type="text"
                           value={replyDrafts[ord.orderId] || ''}
@@ -715,7 +715,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                             setReplyDrafts((prev) => ({ ...prev, [ord.orderId]: e.target.value }))
                           }
                           placeholder="رد المالك للعميل (اختياري)..."
-                          className="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30 text-xs text-[#1F1F24] dark:text-white focus:outline-none"
+                          className="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl bg-white border border-[#D000A8]/20 text-xs text-[#111111] focus:outline-none"
                         />
                         <button
                           type="button"
@@ -723,23 +723,23 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                           onClick={() => handleVipStatus(ord, 'approved')}
                           className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center gap-1 cursor-pointer"
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-white" />
                           <span>قبول واعتماد</span>
                         </button>
                         <button
                           type="button"
                           disabled={busyId === ord.orderId}
                           onClick={() => handleVipStatus(ord, 'preparing')}
-                          className="px-3 py-1.5 rounded-xl bg-[#D41872] hover:bg-[#8F0E54] text-white text-xs font-black flex items-center gap-1 cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center gap-1 cursor-pointer"
                         >
-                          <Clock className="w-3.5 h-3.5 text-[#7B2B82]" />
+                          <Clock className="w-3.5 h-3.5 text-white" />
                           <span>تجهيز</span>
                         </button>
                         <button
                           type="button"
                           disabled={busyId === ord.orderId}
                           onClick={() => handleVipStatus(ord, 'completed')}
-                          className="px-3 py-1.5 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white text-xs font-black cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl bg-white border border-[#D000A8]/25 hover:border-[#68005F] text-[#68005F] text-xs font-black cursor-pointer"
                         >
                           تم التسليم
                         </button>
@@ -749,7 +749,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                           onClick={() => handleVipStatus(ord, 'rejected')}
                           className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black flex items-center gap-1 cursor-pointer"
                         >
-                          <XCircle className="w-3.5 h-3.5" />
+                          <XCircle className="w-3.5 h-3.5 text-white" />
                           <span>رفض</span>
                         </button>
                       </div>
@@ -760,14 +760,14 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
             </div>
 
             {/* Contracted Employee 10% Coupon Requests */}
-            <div className="space-y-3 pt-4 border-t border-[#E2E8F0] dark:border-[#E5B869]/25">
-              <h3 className="text-sm sm:text-base font-black text-[#1F1F24] dark:text-white flex items-center gap-2">
-                <Ticket className="w-4 h-4 text-[#D41872]" />
+            <div className="space-y-3 pt-4 border-t border-[#D000A8]/15">
+              <h3 className="text-sm sm:text-base font-black text-[#68005F] flex items-center gap-2">
+                <Ticket className="w-4 h-4 text-[#68005F]" />
                 <span>طلبات كوبون المزايا للعاملين بالقطاعات المتعاقدة ({allBenefitBookings.length})</span>
               </h3>
 
               {allBenefitBookings.length === 0 ? (
-                <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] text-center text-xs text-[#64748B]">
+                <div className="p-6 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 text-center text-xs text-[#4A4A4A]">
                   لا توجد طلبات تحقق موظفين بعد.
                 </div>
               ) : (
@@ -775,33 +775,33 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   {allBenefitBookings.map((bk) => (
                     <div
                       key={bk.bookingId}
-                      className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/35 space-y-2.5"
+                      className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-2.5"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
+                          <div className="text-xs font-black text-[#9B0087]">
                             {bk.venueName}
                           </div>
-                          <div className="text-sm font-black text-[#1F1F24] dark:text-white mt-0.5">
+                          <div className="text-sm font-black text-[#68005F] mt-0.5">
                             {bk.userName} {bk.employeeCode ? `(${bk.employeeCode})` : ''}
                           </div>
                           {bk.employerName && (
-                            <div className="text-xs font-bold text-[#64748B] dark:text-[#94A3B8]">
+                            <div className="text-xs font-bold text-[#111111]">
                               جهة العمل: {bk.employerName} · هاتف: {bk.phone || '—'}
                             </div>
                           )}
-                          <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+                          <div className="text-[11px] text-[#4A4A4A] mt-0.5">
                             الموعد: {bk.requestedDate} · الأفراد: {bk.peopleCount}
                           </div>
                         </div>
 
                         <span
-                          className={`px-2.5 py-1 rounded-lg text-[10px] font-black ${
+                          className={`px-2.5 py-1 rounded-lg text-[10px] font-black border ${
                             bk.status === 'approved'
-                              ? 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
                               : bk.status === 'rejected'
-                                ? 'bg-rose-100 text-rose-800'
-                                : 'bg-[#0EA5E9] text-white'
+                                ? 'bg-rose-50 border-rose-300 text-rose-800'
+                                : 'bg-white border-[#D000A8]/25 text-[#68005F]'
                           }`}
                         >
                           {bk.status === 'approved'
@@ -813,7 +813,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                       </div>
 
                       {bk.status === 'pending' && (
-                        <div className="flex items-center gap-2 pt-2 border-t border-[#E2E8F0] dark:border-[#E5B869]/20">
+                        <div className="flex items-center gap-2 pt-2 border-t border-[#D000A8]/12">
                           <button
                             type="button"
                             disabled={busyId === bk.bookingId}
@@ -846,10 +846,10 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
             {/* Add New Menu Item */}
             <form
               onSubmit={handleAddCustomMenu}
-              className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#D41872]/35 space-y-3"
+              className="p-4 sm:p-5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 space-y-3"
             >
-              <h3 className="text-sm font-black text-[#1F1F24] dark:text-white flex items-center gap-2">
-                <Plus className="w-4 h-4 text-[#D41872]" />
+              <h3 className="text-sm font-black text-[#68005F] flex items-center gap-2">
+                <Plus className="w-4 h-4 text-[#68005F]" />
                 <span>إضافة منيو أو عرض جديد بالأسعار فوراً</span>
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 text-xs">
@@ -859,7 +859,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="اسم الصنف / العرض *"
-                  className="lg:col-span-2 px-3 py-2 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] text-[#1F1F24] dark:text-white"
+                  className="lg:col-span-2 px-3 py-2 rounded-xl bg-white border border-[#D000A8]/20 text-[#111111]"
                 />
                 <input
                   type="text"
@@ -867,7 +867,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   value={newMerchant}
                   onChange={(e) => setNewMerchant(e.target.value)}
                   placeholder="اسم المطعم / المتجر *"
-                  className="px-3 py-2 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] text-[#1F1F24] dark:text-white"
+                  className="px-3 py-2 rounded-xl bg-white border border-[#D000A8]/20 text-[#111111]"
                 />
                 <input
                   type="number"
@@ -875,42 +875,42 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   value={newPrice}
                   onChange={(e) => setNewPrice(e.target.value)}
                   placeholder="السعر الحالي"
-                  className="px-3 py-2 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] text-[#1F1F24] dark:text-white"
+                  className="px-3 py-2 rounded-xl bg-white border border-[#D000A8]/20 text-[#111111]"
                 />
                 <input
                   type="number"
                   value={newOldPrice}
                   onChange={(e) => setNewOldPrice(e.target.value)}
                   placeholder="السعر قبل الخصم"
-                  className="px-3 py-2 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] text-[#1F1F24] dark:text-white"
+                  className="px-3 py-2 rounded-xl bg-white border border-[#D000A8]/20 text-[#111111]"
                 />
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-2 rounded-xl bg-[#D41872] hover:bg-[#8F0E54] text-white font-black flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-xl basit-glass-btn-primary text-white font-black flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <Plus className="w-4 h-4 text-[#7B2B82]" />
+                  <Plus className="w-4 h-4 text-white" />
                   <span>إضافة ونشر</span>
                 </button>
               </div>
               <div className="flex flex-wrap items-center gap-3 text-xs">
-                <label className="font-bold text-[#64748B]">القسم المستهدف:</label>
+                <label className="font-bold text-[#111111]">القسم المستهدف:</label>
                 <select
                   value={newSection}
                   onChange={(e) => setNewSection(e.target.value)}
-                  className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] font-bold text-[#1F1F24] dark:text-white"
+                  className="px-3 py-1.5 rounded-xl bg-white border border-[#D000A8]/20 font-bold text-[#111111]"
                 >
                   <option value="newest_offers">أجدد العروض</option>
                   <option value="cinema">وقت السينما</option>
                   <option value="care_spa">عناية وسبا</option>
                   <option value="gifts_gaming">هدايا وبطاقات ألعاب</option>
                 </select>
-                <label className="font-bold text-[#64748B]">شارة الخصم:</label>
+                <label className="font-bold text-[#111111]">شارة الخصم:</label>
                 <input
                   type="text"
                   value={newBadge}
                   onChange={(e) => setNewBadge(e.target.value)}
-                  className="w-24 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] font-bold text-[#1F1F24] dark:text-white"
+                  className="w-24 px-2.5 py-1.5 rounded-xl bg-white border border-[#D000A8]/20 font-bold text-[#111111]"
                 />
               </div>
             </form>
@@ -918,16 +918,16 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
             {/* Existing Items Price Editor */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
+                <h3 className="text-sm font-black text-[#68005F]">
                   تعديل أسعار وعناوين المنيو والعروض الحالية:
                 </h3>
                 <button
                   type="button"
                   disabled={saving}
                   onClick={() => void handleSaveMenus()}
-                  className="px-4 py-2 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white text-xs font-black flex items-center gap-1.5 shadow-sm cursor-pointer"
+                  className="px-4 py-2 rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center gap-1.5 cursor-pointer"
                 >
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                  {saving ? <Loader2 className="w-4 h-4 animate-spin text-white" /> : <Save className="w-4 h-4 text-white" />}
                   <span>حفظ كل الأسعار</span>
                 </button>
               </div>
@@ -936,7 +936,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                 {menuList.map((item, idx) => (
                   <div
                     key={item.id}
-                    className="p-3 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30 grid grid-cols-1 md:grid-cols-12 gap-2 items-center text-xs"
+                    className="p-3 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 grid grid-cols-1 md:grid-cols-12 gap-2 items-center text-xs"
                   >
                     <input
                       type="text"
@@ -947,7 +947,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                           prev.map((m, i) => (i === idx ? { ...m, titleAr: v } : m))
                         );
                       }}
-                      className="md:col-span-5 px-3 py-2 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] font-bold text-[#1F1F24] dark:text-white"
+                      className="md:col-span-5 px-3 py-2 rounded-xl bg-white border border-[#D000A8]/20 font-bold text-[#111111]"
                     />
                     <input
                       type="text"
@@ -958,7 +958,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                           prev.map((m, i) => (i === idx ? { ...m, merchantAr: v } : m))
                         );
                       }}
-                      className="md:col-span-2 px-3 py-2 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] text-[#1F1F24] dark:text-white"
+                      className="md:col-span-2 px-3 py-2 rounded-xl bg-white border border-[#D000A8]/20 text-[#111111]"
                     />
                     <input
                       type="number"
@@ -969,7 +969,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                           prev.map((m, i) => (i === idx ? { ...m, priceEGP: v } : m))
                         );
                       }}
-                      className="md:col-span-2 px-3 py-2 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] font-black text-[#D41872] dark:text-[#F3D29B] tabular-nums"
+                      className="md:col-span-2 px-3 py-2 rounded-xl bg-white border border-[#D000A8]/20 font-black text-[#68005F] tabular-nums"
                     />
                     <input
                       type="text"
@@ -981,7 +981,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                         );
                       }}
                       placeholder="شارة %"
-                      className="md:col-span-2 px-3 py-2 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] font-bold text-[#1F1F24] dark:text-white"
+                      className="md:col-span-2 px-3 py-2 rounded-xl bg-white border border-[#D000A8]/20 font-bold text-[#111111]"
                     />
                     <div className="md:col-span-1 flex justify-end">
                       {item.isCustom && (
@@ -991,7 +991,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                             const next = menuList.filter((_, i) => i !== idx);
                             setMenuList(next);
                           }}
-                          className="p-2 rounded-xl text-rose-600 hover:bg-rose-50 cursor-pointer"
+                          className="p-2 rounded-xl text-rose-700 hover:bg-rose-50 cursor-pointer"
                           title="حذف"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -1009,8 +1009,8 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
         {activeTab === 'colors' && (
           <div className="space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] space-y-2">
-                <label className="text-xs font-black text-[#1F1F24] dark:text-white block">
+              <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 space-y-2">
+                <label className="text-xs font-black text-[#68005F] block">
                   اللون الرئيسي للمنصة (--basit-purple)
                 </label>
                 <div className="flex items-center gap-3">
@@ -1018,20 +1018,20 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                     type="color"
                     value={purple}
                     onChange={(e) => setPurple(e.target.value)}
-                    className="w-14 h-11 rounded-xl border border-[#E2E8F0] cursor-pointer"
+                    className="w-14 h-11 rounded-xl border border-[#D000A8]/25 cursor-pointer"
                   />
                   <input
                     type="text"
                     value={purple}
                     onChange={(e) => setPurple(e.target.value)}
                     dir="ltr"
-                    className="flex-1 px-3 py-2.5 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] font-mono text-xs font-bold"
+                    className="flex-1 px-3 py-2.5 rounded-xl bg-white border border-[#D000A8]/20 text-[#111111] font-mono text-xs font-bold"
                   />
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] space-y-2">
-                <label className="text-xs font-black text-[#1F1F24] dark:text-white block">
+              <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 space-y-2">
+                <label className="text-xs font-black text-[#68005F] block">
                   اللون الثانوي الداعم (--basit-yellow)
                 </label>
                 <div className="flex items-center gap-3">
@@ -1039,14 +1039,14 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                     type="color"
                     value={yellow}
                     onChange={(e) => setYellow(e.target.value)}
-                    className="w-14 h-11 rounded-xl border border-[#E2E8F0] cursor-pointer"
+                    className="w-14 h-11 rounded-xl border border-[#D000A8]/25 cursor-pointer"
                   />
                   <input
                     type="text"
                     value={yellow}
                     onChange={(e) => setYellow(e.target.value)}
                     dir="ltr"
-                    className="flex-1 px-3 py-2.5 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] font-mono text-xs font-bold"
+                    className="flex-1 px-3 py-2.5 rounded-xl bg-white border border-[#D000A8]/20 text-[#111111] font-mono text-xs font-bold"
                   />
                 </div>
               </div>
@@ -1061,7 +1061,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                     setPurple(p.purple);
                     setYellow(p.yellow);
                   }}
-                  className="px-3.5 py-2 rounded-xl bg-white dark:bg-[#1E293B] border border-[#E2E8F0] text-xs font-black flex items-center gap-2 cursor-pointer hover:border-[#D41872]"
+                  className="px-3.5 py-2 rounded-xl bg-white border border-[#D000A8]/20 text-[#111111] text-xs font-black flex items-center gap-2 cursor-pointer hover:border-[#68005F]"
                 >
                   <span className="w-4 h-4 rounded-full" style={{ backgroundColor: p.purple }} />
                   <span className="w-4 h-4 rounded-full" style={{ backgroundColor: p.yellow }} />
@@ -1074,9 +1074,9 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
               type="button"
               disabled={saving}
               onClick={() => void handleSaveColors()}
-              className="px-6 py-3 rounded-2xl bg-[#D41872] hover:bg-[#8F0E54] text-white text-xs font-black flex items-center gap-2 shadow-lg cursor-pointer"
+              className="px-6 py-3 rounded-2xl basit-glass-btn-primary text-white text-xs font-black flex items-center gap-2 cursor-pointer"
             >
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4 text-[#7B2B82]" />}
+              {saving ? <Loader2 className="w-4 h-4 animate-spin text-white" /> : <Save className="w-4 h-4 text-white" />}
               <span>تطبيق وحفظ الألوان في التطبيق</span>
             </button>
           </div>
@@ -1086,36 +1086,36 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
         {activeTab === 'words' && (
           <div className="space-y-4 text-xs">
             <div className="space-y-1.5">
-              <label className="font-black text-[#1F1F24] dark:text-white block">
+              <label className="font-black text-[#68005F] block">
                 شارة التعريف العلوية (Badge):
               </label>
               <input
                 type="text"
                 value={heroBadge}
                 onChange={(e) => setHeroBadge(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] font-bold"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] font-bold"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="font-black text-[#1F1F24] dark:text-white block">
+              <label className="font-black text-[#68005F] block">
                 العنوان الرئيسي للواجهة (Headline):
               </label>
               <input
                 type="text"
                 value={heroTitle}
                 onChange={(e) => setHeroTitle(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] font-black text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] font-black text-sm"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="font-black text-[#1F1F24] dark:text-white block">
+              <label className="font-black text-[#68005F] block">
                 النص التوضيحي تحت العنوان (Subtitle):
               </label>
               <textarea
                 rows={3}
                 value={heroSubtitle}
                 onChange={(e) => setHeroSubtitle(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
               />
             </div>
 
@@ -1124,9 +1124,9 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                 type="button"
                 disabled={saving}
                 onClick={() => void handleSaveWords()}
-                className="px-6 py-3 rounded-2xl bg-[#D41872] hover:bg-[#8F0E54] text-white font-black flex items-center gap-2 shadow-lg cursor-pointer"
+                className="px-6 py-3 rounded-2xl basit-glass-btn-primary text-white font-black flex items-center gap-2 cursor-pointer"
               >
-                {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4 text-[#7B2B82]" />}
+                {saving ? <Loader2 className="w-4 h-4 animate-spin text-white" /> : <Save className="w-4 h-4 text-white" />}
                 <span>حفظ ونشر النصوص الجديدة</span>
               </button>
               <button
@@ -1136,7 +1136,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   setHeroTitle(DEFAULT_HERO_TITLE_AR);
                   setHeroSubtitle(DEFAULT_HERO_SUBTITLE_AR);
                 }}
-                className="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-[#1F1F24] dark:text-white font-bold cursor-pointer"
+                className="px-4 py-3 rounded-2xl bg-white border border-[#D000A8]/25 hover:border-[#68005F] text-[#111111] font-bold cursor-pointer"
               >
                 استعادة النصوص الافتراضية
               </button>
@@ -1153,11 +1153,11 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                 return (
                   <div
                     key={slot.key}
-                    className="p-3 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] flex items-center justify-between gap-3"
+                    className="p-3 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 flex items-center justify-between gap-3"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <Service3DIcon iconKey={chosen} size="sm" />
-                      <span className="text-xs font-black text-[#1F1F24] dark:text-white truncate">
+                      <span className="text-xs font-black text-[#68005F] truncate">
                         {slot.label}
                       </span>
                     </div>
@@ -1166,7 +1166,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                       onChange={(e) =>
                         setIconMap((prev) => ({ ...prev, [slot.key]: e.target.value }))
                       }
-                      className="px-2.5 py-2 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] text-xs font-bold text-[#1F1F24] dark:text-white"
+                      className="px-2.5 py-2 rounded-xl bg-white border border-[#D000A8]/20 text-xs font-bold text-[#111111]"
                     >
                       {AVAILABLE_ICON_GLYPHS.map((g) => (
                         <option key={g.key} value={g.key}>
@@ -1183,9 +1183,9 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
               type="button"
               disabled={saving}
               onClick={() => void handleSaveIcons()}
-              className="px-6 py-3 rounded-2xl bg-[#D41872] hover:bg-[#8F0E54] text-white text-xs font-black flex items-center gap-2 shadow-lg cursor-pointer"
+              className="px-6 py-3 rounded-2xl basit-glass-btn-primary text-white text-xs font-black flex items-center gap-2 cursor-pointer"
             >
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4 text-[#7B2B82]" />}
+              {saving ? <Loader2 className="w-4 h-4 animate-spin text-white" /> : <Save className="w-4 h-4 text-white" />}
               <span>حفظ وتطبيق الأيقونات فوراً</span>
             </button>
           </div>
@@ -1194,24 +1194,24 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
         {/* TAB 6: OWNER-ONLY RBAC DESIGNATIONS */}
         {activeTab === 'rbac' && (
           <div className="space-y-5">
-            <div className="p-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#1E293B] border border-[#D41872]/30 space-y-1.5">
-              <div className="flex items-center gap-2 text-xs font-black text-[#D41872] dark:text-[#F3D29B]">
-                <ShieldCheck className="w-4 h-4" />
+            <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 space-y-1.5">
+              <div className="flex items-center gap-2 text-xs font-black text-[#68005F]">
+                <ShieldCheck className="w-4 h-4 text-[#68005F]" />
                 <span>صلاحية مالك المنصة الحصرية — تعيين 1 إلى 2 من المديرين والمعتمدين</span>
               </div>
-              <p className="text-[11px] font-bold text-[#1F1F24] dark:text-slate-200 leading-relaxed">
-                بريدك الأساسي <span dir="ltr" className="font-mono text-[#D41872] dark:text-[#F3D29B]">{BOOTSTRAPPED_ADMIN_EMAIL}</span> يمتلك الصلاحية الكاملة دائماً. أضف هنا فقط بريد Google الخاص بالمدير أو المعتمد المصرح له بتنفيذ الاعتمادات.
+              <p className="text-[11px] font-bold text-[#111111] leading-relaxed">
+                بريدك الأساسي <span dir="ltr" className="font-mono text-[#68005F]">{BOOTSTRAPPED_ADMIN_EMAIL}</span> يمتلك الصلاحية الكاملة دائماً. أضف هنا فقط بريد Google الخاص بالمدير أو المعتمد المصرح له بتنفيذ الاعتمادات.
               </p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* BASIT Designated Admins */}
-              <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30 space-y-3">
+              <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 space-y-3">
                 <div>
-                  <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
+                  <h3 className="text-sm font-black text-[#68005F]">
                     1. مديرو منصة باسط المعينون
                   </h3>
-                  <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+                  <p className="text-[11px] text-[#111111] mt-0.5">
                     يملكون صلاحية تعديل حالات عروض الأسعار (RFQ) وتحديث الشعار الرسمي والإدارة التشغيلية.
                   </p>
                 </div>
@@ -1223,28 +1223,28 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                     value={newBasitAdminEmail}
                     onChange={(e) => setNewBasitAdminEmail(e.target.value)}
                     placeholder="manager@company.com"
-                    className="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/40 text-xs font-mono"
+                    className="flex-1 px-3 py-2 rounded-xl bg-white border border-[#D000A8]/20 text-xs font-mono text-[#111111]"
                   />
                   <button
                     type="button"
                     onClick={handleAddDesignatedEmail}
-                    className="px-3.5 py-2 rounded-xl bg-[#D41872] hover:bg-[#8F0E54] text-white text-xs font-black flex items-center gap-1 cursor-pointer shrink-0"
+                    className="px-3.5 py-2 rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center gap-1 cursor-pointer shrink-0"
                   >
-                    <UserPlus className="w-3.5 h-3.5 text-[#7B2B82]" />
+                    <UserPlus className="w-3.5 h-3.5 text-white" />
                     <span>إضافة</span>
                   </button>
                 </div>
 
                 <div className="flex flex-wrap gap-2">
                   {basitAdminEmails.length === 0 ? (
-                    <span className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
+                    <span className="text-[11px] font-bold text-[#4A4A4A]">
                       لا يوجد مديرون معينون حالياً (المالك فقط).
                     </span>
                   ) : (
                     basitAdminEmails.map((em) => (
                       <span
                         key={em}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#33092A] border border-[#D41872]/30 text-xs font-mono font-bold text-[#1F1F24] dark:text-white"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#D000A8]/25 text-xs font-mono font-bold text-[#111111]"
                       >
                         <span>{em}</span>
                         <button
@@ -1252,7 +1252,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                           onClick={() =>
                             setBasitAdminEmails((prev) => prev.filter((item) => item !== em))
                           }
-                          className="text-rose-600 hover:text-rose-700 cursor-pointer"
+                          className="text-rose-700 hover:text-rose-800 cursor-pointer"
                           aria-label={`Remove ${em}`}
                         >
                           <X className="w-3.5 h-3.5" />
@@ -1268,9 +1268,9 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
               type="button"
               disabled={saving}
               onClick={() => void handleSaveRbac()}
-              className="px-6 py-3 rounded-2xl bg-[#D41872] hover:bg-[#8F0E54] text-white text-xs font-black flex items-center gap-2 shadow-lg cursor-pointer"
+              className="px-6 py-3 rounded-2xl basit-glass-btn-primary text-white text-xs font-black flex items-center gap-2 cursor-pointer"
             >
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4 text-[#7B2B82]" />}
+              {saving ? <Loader2 className="w-4 h-4 animate-spin text-white" /> : <Save className="w-4 h-4 text-white" />}
               <span>حفظ صلاحيات المديرين (RBAC)</span>
             </button>
           </div>
@@ -1278,19 +1278,19 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
         {/* TAB 7: SERVER ACTIVE SESSIONS, ROLE ASSIGNMENT & IMMEDIATE REVOCATION */}
         {activeTab === 'sessions' && (
           <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#1E293B] border border-[#D41872]/30">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20">
               <div>
-                <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
+                <h3 className="text-sm font-black text-[#68005F]">
                   إدارة الجلسات النشطة وسحب الصلاحية الفوري على الخادم
                 </h3>
-                <p className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
+                <p className="text-[11px] font-bold text-[#111111]">
                   عند سحب صلاحية أي مدير أو مدير مالي، يتم إنهاء جميع جلساته النشطة في الخادم فوراً ومنع دخوله مجدداً.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => void loadServerSessions()}
-                className="px-3.5 py-2 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] text-xs font-black text-[#D41872] dark:text-[#F3D29B] flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-white border border-[#D000A8]/25 hover:border-[#68005F] text-xs font-black text-[#68005F] flex items-center gap-1.5 cursor-pointer"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${sessionsLoading ? 'animate-spin' : ''}`} />
                 <span>تحديث الجلسات</span>
@@ -1298,13 +1298,13 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
             </div>
 
             {/* Executive Password Provisioning */}
-            <div className="p-4 rounded-2xl bg-[#FFFDF0] dark:bg-[#1E293B] border-2 border-[#D41872] space-y-3">
+            <div className="p-4 rounded-2xl bg-white border-2 border-[#68005F]/30 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h4 className="text-xs sm:text-sm font-black text-[#1F1F24] dark:text-white">
+                  <h4 className="text-xs sm:text-sm font-black text-[#68005F]">
                     تعيين / تدوير كلمة مرور المالك (حمزة الهلالي — BASIT Super Admin)
                   </h4>
-                  <p className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
+                  <p className="text-[11px] font-bold text-[#111111]">
                     تطبيق باسط له مالك واحد فقط (حمزة الهلالي).
                   </p>
                 </div>
@@ -1315,23 +1315,23 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   {executiveStatuses.map((ex) => (
                     <div
                       key={ex.username}
-                      className="p-2.5 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30 text-xs space-y-1"
+                      className="p-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/18 text-xs space-y-1"
                     >
                       <div className="flex items-center justify-between gap-1">
-                        <span className="font-black text-[#1F1F24] dark:text-white">
+                        <span className="font-black text-[#68005F]">
                           {ex.fullNameAr || 'حمزة الهلالي (مالك المنصة)'}
                         </span>
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-black border ${
                             ex.hasPassword
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : 'bg-amber-100 text-amber-800'
+                              ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                              : 'bg-amber-50 border-amber-300 text-amber-900'
                           }`}
                         >
                           {ex.hasPassword ? 'مفعّلة' : 'بانتظار التفعيل'}
                         </span>
                       </div>
-                      <div className="text-[11px] font-mono text-[#D41872] dark:text-[#F3D29B]" dir="ltr">
+                      <div className="text-[11px] font-mono text-[#9B0087]" dir="ltr">
                         @{ex.username}
                       </div>
                     </div>
@@ -1346,7 +1346,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                 <select
                   value={execTargetUsername}
                   onChange={(e) => setExecTargetUsername(e.target.value)}
-                  className="px-3 py-2.5 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] font-bold text-[#1F1F24] dark:text-white"
+                  className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 font-bold text-[#111111]"
                 >
                   <option value="hamza">حمزة الهلالي (المالك والمشرف العام — BASIT Super Admin)</option>
                 </select>
@@ -1359,12 +1359,12 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   value={execNewPassword}
                   onChange={(e) => setExecNewPassword(e.target.value)}
                   placeholder="كلمة مرور جديدة قوية (8+ أحرف)"
-                  className="md:col-span-2 px-3 py-2.5 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] font-mono text-[#1F1F24] dark:text-white"
+                  className="md:col-span-2 px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 font-mono text-[#111111]"
                 />
                 <button
                   type="submit"
                   disabled={saving}
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#D41872] hover:bg-[#F3BC1C] text-[#1F1F24] font-black cursor-pointer"
+                  className="min-h-[44px] px-4 py-2 rounded-xl basit-glass-btn-primary text-white font-black cursor-pointer"
                 >
                   حفظ وتعيين كلمة المرور
                 </button>
@@ -1374,7 +1374,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
             {/* Assign Server Role on Active Sessions */}
             <form
               onSubmit={handleServerAssignRole}
-              className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30 grid grid-cols-1 md:grid-cols-4 gap-2.5 text-xs"
+              className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 grid grid-cols-1 md:grid-cols-4 gap-2.5 text-xs"
             >
               <input
                 type="email"
@@ -1383,14 +1383,14 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                 value={roleEmailInput}
                 onChange={(e) => setRoleEmailInput(e.target.value)}
                 placeholder="admin.or.finance@company.com"
-                className="md:col-span-2 px-3 py-2 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] font-mono text-[#1F1F24] dark:text-white"
+                className="md:col-span-2 px-3 py-2 rounded-xl bg-white border border-[#D000A8]/20 font-mono text-[#111111]"
               />
               <select
                 value={roleSelectInput}
                 onChange={(e) =>
                   setRoleSelectInput(e.target.value as 'basit_admin' | 'finance_admin' | 'none')
                 }
-                className="px-3 py-2 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] font-bold text-[#1F1F24] dark:text-white"
+                className="px-3 py-2 rounded-xl bg-white border border-[#D000A8]/20 font-bold text-[#111111]"
               >
                 <option value="finance_admin">المدير المالي (معزول / قراءة فقط)</option>
                 <option value="basit_admin">مدير عمليات باسط</option>
@@ -1399,7 +1399,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
               <button
                 type="submit"
                 disabled={saving}
-                className="px-4 py-2 rounded-xl bg-[#D41872] hover:bg-[#8F0E54] text-white font-black cursor-pointer"
+                className="px-4 py-2 rounded-xl basit-glass-btn-primary text-white font-black cursor-pointer"
               >
                 تعيين دور الخادم فوراً
               </button>
@@ -1408,23 +1408,23 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
             {/* Designated Roles List */}
             {Object.keys(designatedServerRoles).length > 0 && (
               <div className="space-y-2">
-                <h4 className="text-xs font-black text-[#1F1F24] dark:text-white">
+                <h4 className="text-xs font-black text-[#68005F]">
                   الأدوار المعينة على مستوى الخادم:
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {Object.entries(designatedServerRoles).map(([em, roleVal]) => (
                     <div
                       key={em}
-                      className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] text-xs flex items-center gap-2"
+                      className="px-3 py-1.5 rounded-xl bg-white border border-[#D000A8]/20 text-xs flex items-center gap-2 text-[#111111]"
                     >
                       <span dir="ltr" className="font-mono font-bold">{em}</span>
-                      <span className="px-2 py-0.5 rounded-full bg-[#F9F9FB] text-[#D41872] font-black text-[10px]">
+                      <span className="px-2 py-0.5 rounded-full bg-[#FAF9FB] border border-[#D000A8]/20 text-[#68005F] font-black text-[10px]">
                         {roleVal}
                       </span>
                       <button
                         type="button"
                         onClick={() => void handleServerRevokeAccess(em)}
-                        className="text-rose-600 hover:text-rose-700 font-black text-[11px] cursor-pointer"
+                        className="text-rose-700 hover:text-rose-800 font-black text-[11px] cursor-pointer"
                       >
                         سحب فوري
                       </button>
@@ -1437,7 +1437,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
             {/* Active Sessions */}
             <div className="space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h4 className="text-xs font-black text-[#1F1F24] dark:text-white">
+                <h4 className="text-xs font-black text-[#68005F]">
                   الجلسات النشطة حالياً ({activeSessions.length})
                 </h4>
                 <input
@@ -1445,12 +1445,12 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   value={revokeReasonInput}
                   onChange={(e) => setRevokeReasonInput(e.target.value)}
                   placeholder="سبب السحب الفوري (اختياري)..."
-                  className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] text-xs min-w-[220px]"
+                  className="px-3 py-1.5 rounded-xl bg-white border border-[#D000A8]/20 text-[#111111] text-xs min-w-[220px]"
                 />
               </div>
 
               {activeSessions.length === 0 ? (
-                <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] text-xs text-[#64748B]">
+                <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 text-xs text-[#4A4A4A]">
                   لا توجد جلسات خادم مسجلة في الذاكرة الحالية سوى جلستك أو جلسات قيد الفتح.
                 </div>
               ) : (
@@ -1458,17 +1458,17 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   {activeSessions.map((sess) => (
                     <div
                       key={sess.sessionPrefix + sess.email}
-                      className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 text-xs"
+                      className="p-3.5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-3 text-xs"
                     >
                       <div className="space-y-0.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-black text-[#1F1F24] dark:text-white">{sess.fullName}</span>
-                          <span dir="ltr" className="font-mono text-[#D41872] dark:text-[#F3D29B]">{sess.email}</span>
-                          <span className="px-2 py-0.5 rounded-full bg-[#F9F9FB] text-[#8F0E54] font-black text-[10px]">
+                          <span className="font-black text-[#68005F]">{sess.fullName}</span>
+                          <span dir="ltr" className="font-mono text-[#9B0087]">{sess.email}</span>
+                          <span className="px-2 py-0.5 rounded-full bg-white border border-[#D000A8]/20 text-[#68005F] font-black text-[10px]">
                             {sess.role}
                           </span>
                         </div>
-                        <div className="text-[11px] text-[#64748B]" dir="ltr">
+                        <div className="text-[11px] text-[#4A4A4A]" dir="ltr">
                           {sess.authKind} · {sess.sessionPrefix}
                         </div>
                       </div>
@@ -1479,7 +1479,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                           onClick={() => void handleServerRevokeAccess(sess.email, sess.uid)}
                           className="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs flex items-center gap-1.5 cursor-pointer"
                         >
-                          <UserX className="w-3.5 h-3.5" />
+                          <UserX className="w-3.5 h-3.5 text-white" />
                           <span>إلغاء الجلسة وسحب الصلاحية فوراً</span>
                         </button>
                       )}
@@ -1491,27 +1491,27 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
 
             {/* Revoked Subjects */}
             {revokedSubjects.length > 0 && (
-              <div className="space-y-2 pt-3 border-t border-[#E2E8F0]">
-                <h4 className="text-xs font-black text-rose-700 dark:text-rose-300">
+              <div className="space-y-2 pt-3 border-t border-[#D000A8]/15">
+                <h4 className="text-xs font-black text-rose-800">
                   الحسابات الموقوفة ومسحوبة الصلاحية ({revokedSubjects.length})
                 </h4>
                 <div className="space-y-2">
                   {revokedSubjects.map((rev) => (
                     <div
                       key={rev.subject}
-                      className="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 flex flex-wrap items-center justify-between gap-2 text-xs"
+                      className="p-3 rounded-2xl bg-rose-50 border border-rose-300 flex flex-wrap items-center justify-between gap-2 text-xs"
                     >
                       <div>
-                        <span dir="ltr" className="font-mono font-black text-rose-900 dark:text-rose-200">
+                        <span dir="ltr" className="font-mono font-black text-rose-900">
                           {rev.subject}
                         </span>
-                        <p className="text-[11px] text-rose-700 dark:text-rose-300">{rev.reason}</p>
+                        <p className="text-[11px] text-rose-800">{rev.reason}</p>
                       </div>
                       <button
                         type="button"
                         disabled={saving}
                         onClick={() => void handleServerRestoreAccess(rev.subject)}
-                        className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#33092A] border border-emerald-300 text-emerald-700 dark:text-emerald-300 font-black flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-white border border-emerald-300 text-emerald-800 font-black flex items-center gap-1 cursor-pointer"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
                         <span>إعادة إتاحة الحساب</span>

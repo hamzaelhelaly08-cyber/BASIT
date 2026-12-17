@@ -77,10 +77,10 @@ export const ContinuousPhotoStrip: React.FC<ContinuousPhotoStripProps> = ({
       {/* Clean Standalone Section Title + 1-line Subtitle OUTSIDE photo frames */}
       <div className="flex items-end justify-between gap-3 px-0.5">
         <div className="space-y-0.5">
-          <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
+          <h2 className="text-base sm:text-lg font-black text-[#68005F]">
             {isRtl ? titleAr : titleEn}
           </h2>
-          <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
+          <p className="text-xs font-medium text-[#111111]">
             {isRtl ? subtitleAr : subtitleEn}
           </p>
         </div>
@@ -89,7 +89,7 @@ export const ContinuousPhotoStrip: React.FC<ContinuousPhotoStripProps> = ({
           <button
             type="button"
             onClick={() => scrollByStep('prev')}
-            className="w-9 h-9 rounded-xl bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30 hover:border-[#D41872] text-[#1F1F24] dark:text-white flex items-center justify-center shadow-xs cursor-pointer transition-colors"
+            className="w-9 h-9 rounded-xl bg-white border border-[#D000A8]/22 hover:border-[#68005F] text-[#68005F] flex items-center justify-center shadow-xs cursor-pointer transition-colors"
             aria-label="Scroll Previous"
           >
             {isRtl ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -97,7 +97,7 @@ export const ContinuousPhotoStrip: React.FC<ContinuousPhotoStripProps> = ({
           <button
             type="button"
             onClick={() => scrollByStep('next')}
-            className="w-9 h-9 rounded-xl bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30 hover:border-[#D41872] text-[#1F1F24] dark:text-white flex items-center justify-center shadow-xs cursor-pointer transition-colors"
+            className="w-9 h-9 rounded-xl bg-white border border-[#D000A8]/22 hover:border-[#68005F] text-[#68005F] flex items-center justify-center shadow-xs cursor-pointer transition-colors"
             aria-label="Scroll Next"
           >
             {isRtl ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
@@ -136,7 +136,7 @@ export const ContinuousPhotoStrip: React.FC<ContinuousPhotoStripProps> = ({
               }}
               title={isRtl ? slide.altAr : slide.altEn}
               aria-label={isRtl ? slide.altAr : slide.altEn}
-              className="group relative shrink-0 w-64 sm:w-72 h-36 sm:h-40 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:shadow-[#D41872]/20 focus:outline-none focus:ring-2 focus:ring-[#D41872] cursor-pointer transition-transform duration-200 hover:scale-[1.02] bg-[#F8FAFC] dark:bg-[#1E293B]"
+              className="group relative shrink-0 w-64 sm:w-72 h-36 sm:h-40 rounded-2xl overflow-hidden shadow-sm border border-[#D000A8]/18 hover:border-[#68005F] focus:outline-none focus:ring-2 focus:ring-[#D000A8] cursor-pointer transition-transform duration-200 hover:scale-[1.02] bg-white"
             >
               <img
                 src={slide.imageUrl}

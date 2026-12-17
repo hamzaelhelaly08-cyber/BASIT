@@ -70,19 +70,19 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
       data-no-islamic
-      className="space-y-3.5 pb-6 text-[#FFFFFF]"
+      className="space-y-3.5 pb-6 text-[#111111]"
     >
-      {/* Top Action Strip Matching Cloned Pill Buttons */}
+      {/* Top Action Strip */}
       <div className="flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={onBack}
-          className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[linear-gradient(180deg,#E81DC4_0%,#9B0085_62%,#5A0052_100%)] border border-[#F5B335] text-[#FFFFFF] text-xs font-black inline-flex items-center gap-1.5 shadow-[0_0_12px_rgba(245,179,53,0.45),0_0_12px_rgba(255,59,207,0.55)] cursor-pointer active:scale-95 transition-transform"
+          className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-white border border-[#68005F]/35 text-[#111111] text-xs font-black inline-flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95 transition-transform"
         >
           {isRtl ? (
-            <ArrowRight className="w-3.5 h-3.5 text-[#FFFFFF]" />
+            <ArrowRight className="w-3.5 h-3.5 text-[#68005F]" />
           ) : (
-            <ArrowLeft className="w-3.5 h-3.5 text-[#FFFFFF]" />
+            <ArrowLeft className="w-3.5 h-3.5 text-[#68005F]" />
           )}
           <span>{isRtl ? 'العودة للباقات' : 'Back'}</span>
         </button>
@@ -91,7 +91,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
           <button
             type="button"
             onClick={onOpenCart}
-            className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#F5B335] border border-[#FFFFFF]/80 text-[#250027] text-xs font-black inline-flex items-center gap-1.5 shadow-[0_0_12px_rgba(245,179,53,0.65)] cursor-pointer active:scale-95 transition-transform"
+            className="min-h-[38px] px-3.5 py-1.5 rounded-full basit-glass-btn-primary text-white text-xs font-black inline-flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95 transition-transform"
           >
             <ShoppingCart className="w-3.5 h-3.5" />
             <span>{isRtl ? 'عرض الاشتراك بالسلة' : 'View Cart'}</span>
@@ -99,10 +99,10 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
         )}
       </div>
 
-      {/* 1. CLONED BASIT HERO PROGRAM CARD (Edge-to-Edge Image Fill) */}
+      {/* 1. HERO PROGRAM CARD */}
       <section
         data-no-islamic
-        className="relative rounded-[18px] p-0 overflow-hidden bg-[linear-gradient(180deg,#5A0B52_0%,#350930_100%)] border border-[#F5B335]/70 shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
+        className="relative rounded-[18px] p-0 overflow-hidden bg-white border border-[#D000A8]/25 shadow-sm"
       >
         {program.badgeText && (
           <div className="absolute top-3 -end-8 z-20 rotate-[40deg] bg-[linear-gradient(90deg,#FFE28A,#F5B335)] text-[#250027] px-9 py-0.5 text-[10px] font-black tracking-wider shadow-sm">
@@ -110,8 +110,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
           </div>
         )}
 
-        {/* Full-Bleed Edge-to-Edge Photo */}
-        <div className="aspect-[4/3] w-full overflow-hidden bg-[#260422]">
+        <div className="aspect-[4/3] w-full overflow-hidden bg-[#FAF9F6]">
           <img
             src={program.coverImageUrl}
             alt={isRtl ? program.nameAr : program.nameEn}
@@ -124,37 +123,39 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
         <div className="p-3.5 space-y-3">
           <div className="flex items-start justify-between gap-2">
             <div className="space-y-0.5">
-              <div className="flex items-center gap-1.5">
-                <HealthyProgramIcon iconKey={program.iconKey} className="w-5 h-5 shrink-0" />
-                <h1 className="text-lg font-black text-[#FFFFFF] leading-tight">
+              <div className="flex items-center gap-2">
+                <span className="w-8 h-8 rounded-xl basit-icon-frame-3d flex items-center justify-center shrink-0">
+                  <HealthyProgramIcon iconKey={program.iconKey} className="w-4 h-4 shrink-0" />
+                </span>
+                <h1 className="text-lg font-black text-[#68005F] leading-tight">
                   {isRtl ? program.nameAr : program.nameEn}
                 </h1>
               </div>
-              <p className="text-[11px] font-bold text-[#F5B335]">
+              <p className="text-[11px] font-bold text-[#9B0087]">
                 {isRtl ? program.shortDescAr : program.shortDescEn} · 6 {isRtl ? 'أيام' : 'Days'}
               </p>
             </div>
           </div>
 
-          <p className="text-xs leading-relaxed text-[#FFFFFF]/95">
+          <p className="text-xs leading-relaxed text-[#111111]">
             {isRtl ? program.fullDescAr : program.fullDescEn}
           </p>
 
-          {/* Weekly & Monthly Price Cards (Cloned Track Card Style) */}
+          {/* Weekly & Monthly Price Cards */}
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => setBillingCycle('weekly')}
               className={`min-h-[60px] p-2.5 rounded-[14px] text-start transition-all cursor-pointer border ${
                 billingCycle === 'weekly'
-                  ? 'bg-[linear-gradient(125deg,#B80097_0%,#750068_100%)] border-[#F5B335] shadow-[0_0_16px_rgba(245,179,53,0.45)]'
-                  : 'bg-[#4A004F]/85 border-[#FF85EA]/55 hover:border-[#F5B335]'
+                  ? 'basit-glass-btn-primary text-white shadow-sm'
+                  : 'bg-[#FAF9F6] border-[#D000A8]/25 text-[#111111] hover:border-[#68005F]'
               }`}
             >
-              <div className="text-[10px] font-bold text-[#FFFFFF]/90">
+              <div className={`text-[10px] font-bold ${billingCycle === 'weekly' ? 'text-white/90' : 'text-[#4A4A4A]'}`}>
                 {isRtl ? 'الاشتراك الأسبوعي' : 'Weekly Plan'}
               </div>
-              <div className="text-base font-black text-[#F5B335] tabular-nums mt-0.5">
+              <div className={`text-base font-black tabular-nums mt-0.5 ${billingCycle === 'weekly' ? 'text-white' : 'text-[#68005F]'}`}>
                 {program.weeklyPriceEgp} {currencyLabel}
               </div>
             </button>
@@ -164,29 +165,28 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
               onClick={() => setBillingCycle('monthly')}
               className={`min-h-[60px] p-2.5 rounded-[14px] text-start transition-all cursor-pointer border ${
                 billingCycle === 'monthly'
-                  ? 'bg-[linear-gradient(125deg,#B80097_0%,#750068_100%)] border-[#F5B335] shadow-[0_0_16px_rgba(245,179,53,0.45)]'
-                  : 'bg-[#4A004F]/85 border-[#FF85EA]/55 hover:border-[#F5B335]'
+                  ? 'basit-glass-btn-primary text-white shadow-sm'
+                  : 'bg-[#FAF9F6] border-[#D000A8]/25 text-[#111111] hover:border-[#68005F]'
               }`}
             >
-              <div className="text-[10px] font-bold text-[#FFFFFF]/90">
+              <div className={`text-[10px] font-bold ${billingCycle === 'monthly' ? 'text-white/90' : 'text-[#4A4A4A]'}`}>
                 {isRtl ? 'الاشتراك الشهري' : 'Monthly Plan'}
               </div>
-              <div className="text-base font-black text-[#F5B335] tabular-nums mt-0.5">
+              <div className={`text-base font-black tabular-nums mt-0.5 ${billingCycle === 'monthly' ? 'text-white' : 'text-[#68005F]'}`}>
                 {program.monthlyPriceEgp} {currencyLabel}
               </div>
             </button>
           </div>
 
-          {/* Exact Cloned < details / Subscribe Pill Button */}
           <button
             type="button"
             onClick={() => onSubscribe(program, billingCycle)}
-            className="w-full min-h-[44px] px-4 rounded-full bg-[linear-gradient(180deg,#E81DC4_0%,#9B0085_62%,#5A0052_100%)] border border-[#F5B335] text-[#FFFFFF] text-xs font-black flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(245,179,53,0.45),0_0_14px_rgba(255,59,207,0.55)] cursor-pointer active:scale-[0.98] transition-transform"
+            className="w-full min-h-[44px] px-4 rounded-full basit-glass-btn-primary text-white text-xs font-black flex items-center justify-center gap-2 shadow-sm cursor-pointer active:scale-[0.98] transition-transform"
           >
             {isSubscribedInCart ? (
-              <CheckCircle2 className="w-4 h-4 text-[#F5B335]" />
+              <CheckCircle2 className="w-4 h-4 text-white" />
             ) : (
-              <Sparkles className="w-4 h-4 text-[#F5B335]" />
+              <Sparkles className="w-4 h-4 text-white" />
             )}
             <span>
               {isRtl
@@ -197,18 +197,18 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
         </div>
       </section>
 
-      {/* 2. PROGRAM PROGRESS CARD (Cloned Identical Card Frame) */}
+      {/* 2. PROGRAM PROGRESS CARD */}
       <section
         data-no-islamic
-        className="rounded-[18px] p-3.5 bg-[linear-gradient(180deg,#8F007E_0%,#5B0053_100%)] border border-[#FF85EA]/85 shadow-[0_0_18px_rgba(255,59,207,0.45),inset_0_1px_1px_rgba(255,255,255,0.4)] space-y-3"
+        className="rounded-[18px] p-3.5 bg-white border border-[#D000A8]/25 shadow-sm space-y-3"
       >
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-black text-[#FFFFFF] flex items-center gap-1.5">
-              <Award className="w-4 h-4 text-[#F5B335]" />
+            <h2 className="text-sm font-black text-[#68005F] flex items-center gap-1.5">
+              <Award className="w-4 h-4 text-[#68005F]" />
               <span>{isRtl ? 'مؤشر التقدم والالتزام' : 'Program Progress'}</span>
             </h2>
-            <p className="text-[11px] text-[#FFFFFF]/85 mt-0.5">
+            <p className="text-[11px] text-[#4A4A4A] mt-0.5">
               {isRtl
                 ? 'سجّل إنجاز أيام الوجبات لتحديث تقدمك'
                 : 'Complete daily meals to track your commitment'}
@@ -219,7 +219,8 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
             <svg className="w-16 h-16 -rotate-90" viewBox="0 0 72 72" aria-hidden="true">
               <defs>
                 <linearGradient id="basitProgressRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#FF3BCF" />
+                  <stop offset="0%" stopColor="#68005F" />
+                  <stop offset="50%" stopColor="#D000A8" />
                   <stop offset="100%" stopColor="#F5B335" />
                 </linearGradient>
               </defs>
@@ -228,7 +229,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
                 cy="36"
                 r={ringRadius}
                 fill="none"
-                stroke="rgba(255,255,255,0.22)"
+                stroke="#EFE8F1"
                 strokeWidth="5.5"
               />
               <circle
@@ -244,79 +245,79 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
                 className="transition-all duration-500 ease-out"
               />
             </svg>
-            <span className="absolute text-xs font-black text-[#F5B335] tabular-nums">
+            <span className="absolute text-xs font-black text-[#68005F] tabular-nums">
               {commitmentPercent}%
             </span>
           </div>
         </div>
 
-        <div className="w-full h-2.5 rounded-full bg-[#43003D] border border-[#FF85EA]/60 overflow-hidden p-0.5">
+        <div className="w-full h-2.5 rounded-full bg-[#FAF9F6] border border-[#D000A8]/20 overflow-hidden p-0.5">
           <div
-            className="h-full rounded-full bg-[linear-gradient(90deg,#FF3BCF_0%,#F5B335_100%)] transition-all duration-500 ease-out"
+            className="h-full rounded-full bg-[linear-gradient(90deg,#68005F_0%,#D000A8_55%,#F5B335_100%)] transition-all duration-500 ease-out"
             style={{ width: `${commitmentPercent === 0 ? 0 : Math.max(commitmentPercent, 8)}%` }}
           />
         </div>
 
         <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-[12px] bg-[#43003D]/85 border border-[#FF85EA]/55 p-2.5 flex items-center justify-between gap-1.5">
+          <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 flex items-center justify-between gap-1.5">
             <div>
-              <div className="text-[10px] font-bold text-[#FFFFFF]/80">
+              <div className="text-[10px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'نسبة الالتزام' : 'Commitment'}
               </div>
-              <div className="text-sm font-black text-[#F5B335] tabular-nums">
+              <div className="text-sm font-black text-[#68005F] tabular-nums">
                 {commitmentPercent}%
               </div>
             </div>
-            <Sparkles className="w-4 h-4 text-[#F5B335] shrink-0" />
+            <Sparkles className="w-4 h-4 text-[#68005F] shrink-0" />
           </div>
 
-          <div className="rounded-[12px] bg-[#43003D]/85 border border-[#FF85EA]/55 p-2.5 flex items-center justify-between gap-1.5">
+          <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 flex items-center justify-between gap-1.5">
             <div>
-              <div className="text-[10px] font-bold text-[#FFFFFF]/80">
+              <div className="text-[10px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'الأيام النشطة' : 'Active Days'}
               </div>
-              <div className="text-sm font-black text-[#FFFFFF] tabular-nums">
+              <div className="text-sm font-black text-[#111111] tabular-nums">
                 {activeDaysCount} / 6 {isRtl ? 'أيام' : 'days'}
               </div>
             </div>
-            <CheckCircle2 className="w-4 h-4 text-[#FF3BCF] shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#D000A8] shrink-0" />
           </div>
 
-          <div className="rounded-[12px] bg-[#43003D]/85 border border-[#FF85EA]/55 p-2.5 flex items-center justify-between gap-1.5">
+          <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 flex items-center justify-between gap-1.5">
             <div>
-              <div className="text-[10px] font-bold text-[#FFFFFF]/80">
+              <div className="text-[10px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'السعرات اليومية' : 'Calories'}
               </div>
-              <div className="text-sm font-black text-[#FFFFFF] tabular-nums">
+              <div className="text-sm font-black text-[#111111] tabular-nums">
                 {program.dailyCaloriesOverview.toLocaleString('en-US')}{' '}
-                <span className="text-[10px] text-[#F5B335]">kcal</span>
+                <span className="text-[10px] text-[#68005F]">kcal</span>
               </div>
             </div>
-            <Flame className="w-4 h-4 text-[#F5B335] shrink-0" />
+            <Flame className="w-4 h-4 text-[#68005F] shrink-0" />
           </div>
 
-          <div className="rounded-[12px] bg-[#43003D]/85 border border-[#FF85EA]/55 p-2.5 flex items-center justify-between gap-1.5">
+          <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 flex items-center justify-between gap-1.5">
             <div>
-              <div className="text-[10px] font-bold text-[#FFFFFF]/80">
+              <div className="text-[10px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'البروتين اليومي' : 'Protein'}
               </div>
-              <div className="text-sm font-black text-[#FFFFFF] tabular-nums">
+              <div className="text-sm font-black text-[#111111] tabular-nums">
                 {program.dailyProteinOverview}{' '}
-                <span className="text-[10px] text-[#FF3BCF]">g</span>
+                <span className="text-[10px] text-[#D000A8]">g</span>
               </div>
             </div>
-            <ShieldCheck className="w-4 h-4 text-[#FF3BCF] shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-[#D000A8] shrink-0" />
           </div>
         </div>
       </section>
 
-      {/* 3. 6-DAY MEAL PROGRAM GRID (Cloned BASIT Card Components — Clean Untinted Photos) */}
+      {/* 3. 6-DAY MEAL PROGRAM GRID */}
       <section className="space-y-2.5">
         <div className="inline-flex flex-col">
-          <h2 className="text-[15px] font-black text-[#FFFFFF]">
+          <h2 className="text-[15px] font-black text-[#68005F]">
             {isRtl ? 'برنامج الوجبات (6 أيام)' : '6-Day Meal Program'}
           </h2>
-          <span className="h-[1.5px] w-full bg-[linear-gradient(90deg,#F5B335,transparent)] rounded-full mt-0.5" />
+          <span className="h-[1.5px] w-full bg-[linear-gradient(90deg,#68005F,transparent)] rounded-full mt-0.5" />
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
@@ -330,14 +331,13 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
                 type="button"
                 data-no-islamic
                 onClick={() => handleOpenDay(day.dayNumber)}
-                className={`rounded-[18px] p-0 overflow-hidden text-start transition-transform active:scale-[0.98] flex flex-col justify-between cursor-pointer bg-[linear-gradient(180deg,#5A0B52_0%,#350930_100%)] border ${
+                className={`rounded-[18px] p-0 overflow-hidden text-start transition-transform active:scale-[0.98] flex flex-col justify-between cursor-pointer bg-white border ${
                   isActive
-                    ? 'border-[#F5B335] ring-1 ring-[#F5B335] shadow-[0_0_20px_rgba(245,179,53,0.65)]'
-                    : 'border-[#F5B335]/55 shadow-[0_6px_18px_rgba(0,0,0,0.45)]'
+                    ? 'border-[#68005F] ring-1 ring-[#D000A8]/45 shadow-md'
+                    : 'border-[#D000A8]/20 shadow-xs'
                 }`}
               >
-                {/* Full-Bleed Flush Meal Image */}
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[#260422]">
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#FAF9F6]">
                   <img
                     src={day.imageUrl}
                     alt={isRtl ? day.mealNameAr : day.mealNameEn}
@@ -347,23 +347,22 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
                   />
                 </div>
 
-                {/* Clean Footer Below Photo */}
-                <div className="p-2.5 flex-1 flex flex-col justify-between gap-1">
+                <div className="p-2.5 flex-1 flex flex-col justify-between gap-1 bg-white">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="inline-flex items-center gap-1 text-[10.5px] font-black text-[#F5B335]">
+                    <span className="inline-flex items-center gap-1 text-[10.5px] font-black text-[#68005F]">
                       <HealthyDayMealIcon iconKey={day.mealIconKey} className="w-3.5 h-3.5" />
                       <span>{isRtl ? day.dayTitleAr : day.dayTitleEn}</span>
                     </span>
                     {isDone && (
-                      <Check className="w-3.5 h-3.5 text-[#F5B335] shrink-0" strokeWidth={2.8} />
+                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" strokeWidth={2.8} />
                     )}
                   </div>
-                  <h3 className="text-xs font-black text-[#FFFFFF] leading-snug line-clamp-2">
+                  <h3 className="text-xs font-black text-[#111111] leading-snug line-clamp-2">
                     {isRtl ? day.mealNameAr : day.mealNameEn}
                   </h3>
-                  <div className="flex items-center justify-between gap-1 text-[10.5px] font-bold pt-1 border-t border-white/15 tabular-nums">
-                    <span className="text-[#F5B335]">{day.calories} kcal</span>
-                    <span className="text-[#FFFFFF]">{day.proteinGrams}g P</span>
+                  <div className="flex items-center justify-between gap-1 text-[10.5px] font-bold pt-1 border-t border-[#D000A8]/15 tabular-nums">
+                    <span className="text-[#68005F]">{day.calories} kcal</span>
+                    <span className="text-[#111111]">{day.proteinGrams}g P</span>
                   </div>
                 </div>
               </button>
@@ -372,13 +371,13 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
         </div>
       </section>
 
-      {/* 4. DAY DETAILS VIEW (Full-Bleed Image Fill Card) */}
+      {/* 4. DAY DETAILS VIEW */}
       <section
         ref={dayDetailRef}
         data-no-islamic
-        className="rounded-[18px] p-0 overflow-hidden bg-[linear-gradient(180deg,#5A0B52_0%,#350930_100%)] border border-[#F5B335] shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
+        className="rounded-[18px] p-0 overflow-hidden bg-white border border-[#D000A8]/30 shadow-sm"
       >
-        <div className="aspect-[16/10] w-full overflow-hidden bg-[#260422]">
+        <div className="aspect-[16/10] w-full overflow-hidden bg-[#FAF9F6]">
           <img
             src={selectedDay.imageUrl}
             alt={isRtl ? selectedDay.mealNameAr : selectedDay.mealNameEn}
@@ -389,66 +388,66 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
 
         <div className="p-3.5 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#F5B335]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#68005F]">
               <HealthyDayMealIcon iconKey={selectedDay.mealIconKey} className="w-4 h-4" />
               <span>{isRtl ? selectedDay.dayTitleAr : selectedDay.dayTitleEn}</span>
             </span>
           </div>
 
-          <h3 className="text-sm font-black text-[#FFFFFF] leading-snug">
+          <h3 className="text-sm font-black text-[#68005F] leading-snug">
             {isRtl ? selectedDay.mealNameAr : selectedDay.mealNameEn}
           </h3>
 
           <div className="grid grid-cols-4 gap-1.5 text-center">
-            <div className="rounded-[12px] bg-[#43003D]/90 border border-[#FF85EA]/60 p-2">
-              <div className="text-[9.5px] font-bold text-[#FFFFFF]/80">
+            <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/20 p-2">
+              <div className="text-[9.5px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'السعرات' : 'Calories'}
               </div>
-              <div className="text-xs font-black text-[#F5B335] tabular-nums mt-0.5">
+              <div className="text-xs font-black text-[#68005F] tabular-nums mt-0.5">
                 {selectedDay.calories}
               </div>
-              <div className="text-[9px] text-[#FFFFFF]/75">kcal</div>
+              <div className="text-[9px] text-[#4A4A4A]">kcal</div>
             </div>
 
-            <div className="rounded-[12px] bg-[#43003D]/90 border border-[#FF85EA]/60 p-2">
-              <div className="text-[9.5px] font-bold text-[#FFFFFF]/80">
+            <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/20 p-2">
+              <div className="text-[9.5px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'البروتين' : 'Protein'}
               </div>
-              <div className="text-xs font-black text-[#FF3BCF] tabular-nums mt-0.5">
+              <div className="text-xs font-black text-[#D000A8] tabular-nums mt-0.5">
                 {selectedDay.proteinGrams}g
               </div>
-              <div className="text-[9px] text-[#FFFFFF]/75">{isRtl ? 'صافي' : 'Lean'}</div>
+              <div className="text-[9px] text-[#4A4A4A]">{isRtl ? 'صافي' : 'Lean'}</div>
             </div>
 
-            <div className="rounded-[12px] bg-[#43003D]/90 border border-[#FF85EA]/60 p-2">
-              <div className="text-[9.5px] font-bold text-[#FFFFFF]/80">
+            <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/20 p-2">
+              <div className="text-[9.5px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'الكارب' : 'Carbs'}
               </div>
-              <div className="text-xs font-black text-[#FFFFFF] tabular-nums mt-0.5">
+              <div className="text-xs font-black text-[#111111] tabular-nums mt-0.5">
                 {selectedDay.carbsGrams}g
               </div>
-              <div className="text-[9px] text-[#FFFFFF]/75">{isRtl ? 'نقي' : 'Clean'}</div>
+              <div className="text-[9px] text-[#4A4A4A]">{isRtl ? 'نقي' : 'Clean'}</div>
             </div>
 
-            <div className="rounded-[12px] bg-[#43003D]/90 border border-[#FF85EA]/60 p-2">
-              <div className="text-[9.5px] font-bold text-[#FFFFFF]/80">
+            <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/20 p-2">
+              <div className="text-[9.5px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'الدهون' : 'Fats'}
               </div>
-              <div className="text-xs font-black text-[#FFFFFF] tabular-nums mt-0.5">
+              <div className="text-xs font-black text-[#111111] tabular-nums mt-0.5">
                 {selectedDay.fatsGrams}g
               </div>
-              <div className="text-[9px] text-[#FFFFFF]/75">{isRtl ? 'صحية' : 'Good'}</div>
+              <div className="text-[9px] text-[#4A4A4A]">{isRtl ? 'صحية' : 'Good'}</div>
             </div>
           </div>
 
-          <div className="rounded-[12px] bg-[#43003D]/85 border border-[#FF85EA]/50 p-3 space-y-1.5">
-            <h4 className="text-xs font-black text-[#F5B335]">
+          <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/18 p-3 space-y-1.5">
+            <h4 className="text-xs font-black text-[#68005F]">
               {isRtl ? 'الفوائد الغذائية' : 'Benefits'}
             </h4>
             <ul className="space-y-1">
               {(isRtl ? selectedDay.benefitsAr : selectedDay.benefitsEn).map((benefit) => (
-                <li key={benefit} className="flex items-center gap-1.5 text-xs text-[#FFFFFF]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#F5B335] shrink-0" />
+                <li key={benefit} className="flex items-center gap-1.5 text-xs text-[#111111]">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#68005F] shrink-0" />
                   <span>{benefit}</span>
                 </li>
               ))}
@@ -456,22 +455,22 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
           </div>
 
           <div className="space-y-2">
-            <div className="rounded-[12px] bg-[#43003D]/85 border border-[#FF85EA]/50 p-2.5 space-y-1">
-              <div className="text-[11px] font-black text-[#F5B335] flex items-center gap-1.5">
+            <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 space-y-1">
+              <div className="text-[11px] font-black text-[#68005F] flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{isRtl ? 'ملاحظات غذائية' : 'Nutrition Notes'}</span>
               </div>
-              <p className="text-xs leading-relaxed text-[#FFFFFF]/95">
+              <p className="text-xs leading-relaxed text-[#111111]">
                 {isRtl ? selectedDay.nutritionNotesAr : selectedDay.nutritionNotesEn}
               </p>
             </div>
 
-            <div className="rounded-[12px] bg-[#43003D]/85 border border-[#FF85EA]/50 p-2.5 space-y-1">
-              <div className="text-[11px] font-black text-[#F5B335] flex items-center gap-1.5">
+            <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 space-y-1">
+              <div className="text-[11px] font-black text-[#68005F] flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" />
                 <span>{isRtl ? 'الاستخدام الموصى به' : 'Recommended Usage'}</span>
               </div>
-              <p className="text-xs leading-relaxed text-[#FFFFFF]/95">
+              <p className="text-xs leading-relaxed text-[#111111]">
                 {isRtl ? selectedDay.recommendedUsageAr : selectedDay.recommendedUsageEn}
               </p>
             </div>
@@ -482,8 +481,8 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
             onClick={() => onToggleDayComplete(program.id, selectedDay.dayNumber)}
             className={`w-full min-h-[42px] px-4 rounded-full text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98] transition-transform border ${
               isSelectedDayDone
-                ? 'bg-[#F5B335] border-[#FFFFFF] text-[#250027]'
-                : 'bg-[linear-gradient(180deg,#E81DC4_0%,#9B0085_62%,#5A0052_100%)] border-[#F5B335] text-[#FFFFFF] shadow-[0_0_14px_rgba(245,179,53,0.45),0_0_12px_rgba(255,59,207,0.55)]'
+                ? 'bg-emerald-600 border-emerald-500 text-white'
+                : 'basit-glass-btn-primary text-white shadow-sm'
             }`}
           >
             <CheckCircle2 className="w-4 h-4" />

@@ -7,7 +7,7 @@ interface BaitAlEilaLogoProps {
 
 /**
  * Official Bait Al-Eila Kitchen Logo Component.
- * Features the signature purple (#D41872) and warm golden yellow (#FBBF24) palette
+ * Features the signature Deep Plum & Neon Magenta (#D000A8) and warm golden yellow (#FFD966) palette
  * with clean Arabic typography "مطبخ بيت العيلة" and English "BAIT AL-EILA".
  */
 export const BaitAlEilaBrandLogo: React.FC<BaitAlEilaLogoProps> = ({

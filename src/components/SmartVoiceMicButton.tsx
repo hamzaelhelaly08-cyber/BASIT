@@ -349,7 +349,7 @@ export const SmartVoiceMicButton: React.FC<SmartVoiceMicButtonProps> = ({
           className={`min-h-[38px] px-3 py-1.5 rounded-xl font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition-all shadow-xs ${
             recording
               ? 'bg-rose-600 text-white animate-pulse border-2 border-[#FFD966]'
-              : 'bg-gradient-to-r from-[#D41872] to-[#4F0C36] text-white border border-[#E5B869]/70 hover:brightness-110'
+              : 'basit-glass-btn-primary text-white hover:brightness-105'
           } ${compact ? 'w-auto' : 'flex-1'} disabled:opacity-60`}
         >
           {processing ? (
@@ -374,7 +374,7 @@ export const SmartVoiceMicButton: React.FC<SmartVoiceMicButtonProps> = ({
             onClick={() => setShowTextFallback((v) => !v)}
             title="إملاء / أمر كتابي سريع للمساعد الذكي"
             aria-label="إملاء أو أمر كتابي سريع للمساعد الذكي"
-            className="min-h-[38px] min-w-[38px] rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-[#FFD966] flex items-center justify-center cursor-pointer hover:bg-[#4A004F] shrink-0"
+            className="min-h-[38px] min-w-[38px] rounded-xl bg-white border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer hover:bg-[#FAF9F6] shrink-0"
           >
             <Keyboard className="w-4 h-4" />
           </button>
@@ -388,12 +388,12 @@ export const SmartVoiceMicButton: React.FC<SmartVoiceMicButtonProps> = ({
             value={fallbackDraft}
             onChange={(e) => setFallbackDraft(e.target.value)}
             placeholder="اكتب أو أملِ عبر المايك: أضف 300 كرتونة..."
-            className="flex-1 min-w-0 min-h-[34px] px-2.5 rounded-lg bg-[#250027] text-white border border-[#F5B335]/55 text-[11px] font-bold placeholder:text-white/50 focus:outline-none focus:border-[#FFD966]"
+            className="flex-1 min-w-0 min-h-[34px] px-2.5 rounded-lg bg-white text-[#111111] border border-[#D000A8]/25 text-[11px] font-bold placeholder:text-[#4A4A4A] focus:outline-none focus:border-[#68005F]"
           />
           <button
             type="submit"
             disabled={processing || !fallbackDraft.trim()}
-            className="min-h-[34px] px-2.5 rounded-lg bg-[#F5B335] text-[#250027] text-[11px] font-black flex items-center gap-1 cursor-pointer disabled:opacity-50 shrink-0"
+            className="min-h-[34px] px-2.5 rounded-lg basit-glass-btn-primary text-white text-[11px] font-black flex items-center gap-1 cursor-pointer disabled:opacity-50 shrink-0"
           >
             <Send className="w-3 h-3" />
             <span>تنفيذ</span>
@@ -402,14 +402,14 @@ export const SmartVoiceMicButton: React.FC<SmartVoiceMicButtonProps> = ({
       )}
 
       {statusHint && !lastTranscript && (
-        <div className="px-2.5 py-1 rounded-lg bg-[#38003C] border border-[#F5B335]/40 text-[10px] font-bold text-[#FFD966] leading-snug">
+        <div className="px-2.5 py-1 rounded-lg bg-[#FAF9F6] border border-[#D000A8]/22 text-[10px] font-bold text-[#111111] leading-snug">
           {statusHint}
         </div>
       )}
 
       {lastTranscript && (
-        <div className="px-2.5 py-1.5 rounded-lg bg-[#38003C] border border-[#F5B335]/50 text-[10px] font-bold text-[#FFD966] flex items-start gap-1.5 break-words">
-          <Sparkles className="w-3.5 h-3.5 text-[#FF3BCF] shrink-0 mt-0.5" />
+        <div className="px-2.5 py-1.5 rounded-lg bg-[#FAF9F6] border border-[#D000A8]/22 text-[10px] font-bold text-[#111111] flex items-start gap-1.5 break-words">
+          <Sparkles className="w-3.5 h-3.5 text-[#68005F] shrink-0 mt-0.5" />
           <span className="min-w-0">الأمر المُلتقط: «{lastTranscript}»</span>
         </div>
       )}

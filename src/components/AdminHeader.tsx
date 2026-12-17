@@ -96,7 +96,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 z-30 bg-slate-900/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-[#D41872]/35 text-white shadow-xl select-none">
+    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#D000A8]/20 text-[#111111] shadow-sm select-none">
       
       {/* Top Bar Navigation */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-3 sm:gap-6">
@@ -111,30 +111,30 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
-              <span className="font-black text-base sm:text-xl tracking-tight text-white whitespace-nowrap">
-                CATERING <span className="text-[#D41872]">EGYPT</span>
+              <span className="font-black text-base sm:text-xl tracking-tight text-[#68005F] whitespace-nowrap">
+                CATERING <span className="text-[#9B0087]">EGYPT</span>
               </span>
-              <span className="hidden sm:inline-block text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded bg-[#D41872]/20 text-[#D41872] border border-[#D41872]/35">
+              <span className="hidden sm:inline-block text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded bg-[#FAF9FB] text-[#68005F] border border-[#D000A8]/25">
                 الوطنية اللوجستية
               </span>
             </div>
-            <span className="text-[11px] text-slate-400 font-medium whitespace-nowrap hidden sm:block">
+            <span className="text-[11px] text-[#111111] font-medium whitespace-nowrap hidden sm:block">
               {isRtl ? 'المطابخ المركزية · بوابات العملاء · سلامة الغذاء HACCP' : 'Central Kitchens · Client Portals · HACCP'}
             </span>
           </div>
         </div>
 
         {/* Zone 2: Navigation View Switcher (Desktop & Tablet) */}
-        <div className="hidden lg:flex items-center gap-1 bg-slate-800/80 p-1 rounded-xl border border-slate-700/80 text-xs font-bold">
+        <div className="hidden lg:flex items-center gap-1 bg-[#FAF9FB] p-1 rounded-xl border border-[#D000A8]/20 text-xs font-bold">
           <button
             onClick={() => onChangeView('public')}
             className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
               currentView === 'public'
-                ? 'bg-[#D41872] text-white shadow-xs'
-                : 'text-slate-400 hover:text-white'
+                ? 'basit-glass-btn-primary text-white shadow-xs'
+                : 'text-[#111111] hover:text-[#68005F] hover:bg-white'
             }`}
           >
-            <Globe className="w-3.5 h-3.5" />
+            <Globe className={`w-3.5 h-3.5 ${currentView === 'public' ? 'text-white' : 'text-[#68005F]'}`} />
             <span>{isRtl ? 'الواجهة العامة' : 'Public Home'}</span>
           </button>
 
@@ -143,12 +143,12 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
             onClick={() => onChangeView('departments')}
             className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
               currentView === 'departments'
-                ? 'bg-[#D41872] text-white shadow-xs'
-                : 'text-slate-400 hover:text-white'
+                ? 'basit-glass-btn-primary text-white shadow-xs'
+                : 'text-[#111111] hover:text-[#68005F] hover:bg-white'
             }`}
             title="تقسيم التطبيق إلى 6 إدارات احترافية"
           >
-            <Layers className="w-3.5 h-3.5" />
+            <Layers className={`w-3.5 h-3.5 ${currentView === 'departments' ? 'text-white' : 'text-[#68005F]'}`} />
             <span>{isRtl ? 'الإدارات (01-06)' : 'Departments'}</span>
           </button>
 
@@ -156,11 +156,11 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
             onClick={() => onChangeView('admin')}
             className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
               currentView === 'admin'
-                ? 'bg-[#D41872] text-white shadow-xs'
-                : 'text-slate-400 hover:text-white'
+                ? 'basit-glass-btn-primary text-white shadow-xs'
+                : 'text-[#111111] hover:text-[#68005F] hover:bg-white'
             }`}
           >
-            <LayoutDashboard className="w-3.5 h-3.5" />
+            <LayoutDashboard className={`w-3.5 h-3.5 ${currentView === 'admin' ? 'text-white' : 'text-[#68005F]'}`} />
             <span>{isRtl ? 'لوحة الإدارة (20)' : 'Admin'}</span>
           </button>
 
@@ -168,11 +168,11 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
             onClick={() => onChangeView('clients')}
             className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
               currentView === 'clients'
-                ? 'bg-[#D41872] text-white shadow-xs'
-                : 'text-slate-400 hover:text-white'
+                ? 'basit-glass-btn-primary text-white shadow-xs'
+                : 'text-[#111111] hover:text-[#68005F] hover:bg-white'
             }`}
           >
-            <Building2 className="w-3.5 h-3.5" />
+            <Building2 className={`w-3.5 h-3.5 ${currentView === 'clients' ? 'text-white' : 'text-[#68005F]'}`} />
             <span>{isRtl ? 'بوابات العملاء' : 'Clients'}</span>
           </button>
 
@@ -181,10 +181,10 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
             className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
               currentView === 'haccp'
                 ? 'bg-emerald-600 text-white shadow-xs'
-                : 'text-slate-400 hover:text-emerald-400'
+                : 'text-[#111111] hover:text-emerald-700 hover:bg-white'
             }`}
           >
-            <ShieldCheck className="w-3.5 h-3.5" />
+            <ShieldCheck className={`w-3.5 h-3.5 ${currentView === 'haccp' ? 'text-white' : 'text-emerald-600'}`} />
             <span>HACCP</span>
           </button>
 
@@ -194,12 +194,12 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
               onClick={() => onChangeView('vault')}
               className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
                 currentView === 'vault'
-                  ? 'bg-gradient-to-r from-[#D41872] to-[#4F0C36] text-white shadow-xs'
-                  : 'text-[#D41872] hover:text-[#D41872] hover:bg-slate-700/60'
+                  ? 'basit-glass-btn-primary text-white shadow-xs'
+                  : 'text-[#68005F] hover:bg-white'
               }`}
               title={isRtl ? 'الحافظة الرسمية للمستندات والشهادات' : 'Official Document Vault'}
             >
-              <Lock className="w-3.5 h-3.5" />
+              <Lock className={`w-3.5 h-3.5 ${currentView === 'vault' ? 'text-white' : 'text-[#68005F]'}`} />
               <span>{isRtl ? 'خزينة الوثائق' : 'Vault'}</span>
             </button>
           )}
@@ -212,10 +212,10 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           {onOpenLegalPaperwork && (
             <button
               onClick={onOpenLegalPaperwork}
-              className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#D41872]/20 to-[#8F0E54]/25 hover:from-[#D41872]/30 hover:to-[#8F0E54]/35 text-[#D41872] hover:text-white border border-amber-500/40 text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+              className="px-3 py-1.5 rounded-xl bg-white hover:border-[#68005F] text-[#68005F] border border-[#D000A8]/30 text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
               title="التعريف بالشركة والاطلاع على الأوراق الرسمية الممسوحة ضوئياً"
             >
-              <ShieldCheck className="w-4 h-4 text-[#D41872]" />
+              <ShieldCheck className="w-4 h-4 text-[#68005F]" />
               <span className="hidden sm:inline">{isRtl ? 'الأوراق الرسمية والتعريف' : 'Official Docs'}</span>
             </button>
           )}
@@ -224,10 +224,10 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           {onOpenUniversalDocBuilder && (
             <button
               onClick={onOpenUniversalDocBuilder}
-              className="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+              className="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-white hover:border-[#68005F] text-[#111111] border border-[#D000A8]/20 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
               title="محرر العروض والفواتير الإلكترونية المعتمدة من مصلحة الضرائب ETA"
             >
-              <Printer className="w-3.5 h-3.5 text-[#D41872]" />
+              <Printer className="w-3.5 h-3.5 text-[#68005F]" />
               <span className="hidden xl:inline">{isRtl ? 'الفاتورة الإلكترونية والعروض' : 'E-Invoice'}</span>
             </button>
           )}
@@ -236,13 +236,13 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           {currentRole.canManageUsers && onOpenRegistrationModal && (
             <button
               onClick={onOpenRegistrationModal}
-              className="relative p-2 rounded-xl bg-[#D41872]/20 hover:bg-[#D41872]/30 text-[#D41872] hover:text-white border border-[#D41872]/35 transition-colors flex items-center gap-1 text-xs font-bold cursor-pointer"
+              className="relative p-2 rounded-xl bg-white hover:border-[#68005F] text-[#68005F] border border-[#D000A8]/25 transition-colors flex items-center gap-1 text-xs font-bold cursor-pointer"
               title={isRtl ? 'طلبات تسجيل الحسابات الجديدة للشركات والمصانع' : 'Account Registration Requests'}
             >
               <KeyRound className="w-4 h-4" />
               <span className="hidden 2xl:inline">{isRtl ? 'طلبات الحسابات' : 'Requests'}</span>
               {pendingRegistrationCount > 0 && (
-                <span className="w-4 h-4 rounded-full bg-[#D41872] text-white text-[10px] font-black flex items-center justify-center">
+                <span className="w-4 h-4 rounded-full basit-glass-btn-primary text-white text-[10px] font-black flex items-center justify-center">
                   {pendingRegistrationCount}
                 </span>
               )}
@@ -252,10 +252,10 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           {/* Print & PDF button */}
           <button
             onClick={onOpenPrintModal}
-            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
+            className="p-2 rounded-xl bg-white hover:border-[#68005F] text-[#111111] border border-[#D000A8]/20 transition-colors flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
             title={isRtl ? 'طباعة المستندات وتصدير PDF' : 'Print & PDF Reports'}
           >
-            <Printer className="w-4 h-4 text-[#D41872]" />
+            <Printer className="w-4 h-4 text-[#68005F]" />
             <span className="hidden lg:inline">{isRtl ? 'طباعة PDF' : 'Print'}</span>
           </button>
 
@@ -263,38 +263,38 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           <div className="relative">
             <button
               onClick={() => setRoleDropdownOpen(!roleDropdownOpen)}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700/80 border border-slate-700 hover:border-[#D41872]/35 transition-all text-xs font-semibold text-slate-100 shadow-xs cursor-pointer"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:border-[#68005F] border border-[#D000A8]/25 transition-all text-xs font-semibold text-[#111111] shadow-xs cursor-pointer"
               title={isRtl ? 'الحساب والصلاحيات' : 'Account & Roles'}
             >
-              <div className={`w-6 h-6 rounded-lg ${currentRole.badgeColor} flex items-center justify-center text-[10px] font-bold shadow-xs`}>
+              <div className="w-6 h-6 rounded-lg basit-icon-frame-3d bg-white text-[#68005F] flex items-center justify-center text-[10px] font-bold">
                 {currentRole.avatarText}
               </div>
               <div className="text-start hidden sm:block">
-                <div className="text-[11px] font-bold text-white truncate max-w-[120px]">
+                <div className="text-[11px] font-bold text-[#111111] truncate max-w-[120px]">
                   {isRtl ? currentRole.nameAr : currentRole.nameEn}
                 </div>
-                <div className="text-[9px] text-[#D41872] font-medium truncate max-w-[120px]">
+                <div className="text-[9px] text-[#68005F] font-bold truncate max-w-[120px]">
                   {isRtl ? currentRole.titleAr.split('(')[0] : currentRole.titleEn}
                 </div>
               </div>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+              <ChevronDown className="w-3.5 h-3.5 text-[#68005F]" />
             </button>
 
             {/* Role Dropdown */}
             {roleDropdownOpen && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setRoleDropdownOpen(false)} />
-                <div className={`absolute ${isRtl ? 'left-0' : 'right-0'} mt-2 w-80 sm:w-96 rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150`}>
-                  <div className="px-3 py-2 border-b border-slate-800 mb-1 flex items-center justify-between">
+                <div className={`absolute ${isRtl ? 'left-0' : 'right-0'} mt-2 w-80 sm:w-96 rounded-2xl bg-white border border-[#D000A8]/25 shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150`}>
+                  <div className="px-3 py-2 border-b border-[#D000A8]/15 mb-1 flex items-center justify-between">
                     <div>
-                      <p className="text-xs font-bold text-[#D41872]">
+                      <p className="text-xs font-bold text-[#68005F]">
                         {isRtl ? 'الحسابات المعتمدة ونظام الصلاحيات' : 'Authorized Role Accounts'}
                       </p>
-                      <p className="text-[10px] text-slate-400">
+                      <p className="text-[10px] text-[#111111]">
                         {isRtl ? 'إدارة العمليات والأمان بإشراف م/ مصطفى شعبان' : 'Executive Security by Eng. Mostafa Shaaban'}
                       </p>
                     </div>
-                    <ShieldCheck className="w-4 h-4 text-[#D41872]" />
+                    <ShieldCheck className="w-4 h-4 text-[#68005F]" />
                   </div>
 
                   <div className="max-h-72 overflow-y-auto space-y-1 py-1">
@@ -309,21 +309,21 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
                           }}
                           className={`w-full flex items-start gap-3 p-2.5 rounded-xl text-start transition-all cursor-pointer ${
                             isSelected 
-                              ? 'bg-[#D41872]/15 border border-[#D41872]/35' 
-                              : 'hover:bg-slate-800/80 border border-transparent'
+                              ? 'bg-[#FAF9FB] border border-[#68005F]' 
+                              : 'hover:bg-[#FAF9FB] border border-transparent'
                           }`}
                         >
-                          <div className={`w-8 h-8 rounded-lg shrink-0 ${role.badgeColor} flex items-center justify-center font-bold text-xs`}>
+                          <div className="w-8 h-8 rounded-lg shrink-0 basit-icon-frame-3d bg-white text-[#68005F] flex items-center justify-center font-bold text-xs">
                             {role.avatarText}
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between">
-                              <span className="text-xs font-bold text-white truncate">
+                              <span className="text-xs font-bold text-[#111111] truncate">
                                 {isRtl ? role.nameAr : role.nameEn}
                               </span>
-                              {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-[#D41872] shrink-0" />}
+                              {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-[#68005F] shrink-0" />}
                             </div>
-                            <span className="block text-[10px] text-[#D41872] font-medium">
+                            <span className="block text-[10px] text-[#68005F] font-semibold">
                               {isRtl ? role.titleAr : role.titleEn}
                             </span>
                           </div>
@@ -332,13 +332,13 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
                     })}
                   </div>
 
-                  <div className="pt-2 border-t border-slate-800 flex items-center justify-between px-2">
+                  <div className="pt-2 border-t border-[#D000A8]/15 flex items-center justify-between px-2">
                     <button
                       onClick={() => {
                         setRoleDropdownOpen(false);
                         onOpenAuthModal();
                       }}
-                      className="text-xs text-[#D41872] hover:underline font-bold flex items-center gap-1"
+                      className="text-xs text-[#68005F] hover:underline font-bold flex items-center gap-1 cursor-pointer"
                     >
                       <KeyRound className="w-3.5 h-3.5" />
                       <span>{isRtl ? 'تسجيل دخول بحساب آخر' : 'Switch Account'}</span>
@@ -352,12 +352,12 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           {/* Audit Log Drawer Button */}
           <button
             onClick={onOpenAuditLogs}
-            className="relative p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors"
+            className="relative p-2 rounded-xl bg-white hover:border-[#68005F] text-[#111111] border border-[#D000A8]/20 transition-colors cursor-pointer"
             title={isRtl ? 'سجل التدقيق والعمليات (Audit Log)' : 'Audit Trail Logs'}
           >
-            <History className="w-4 h-4" />
+            <History className="w-4 h-4 text-[#68005F]" />
             {auditCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#D41872] text-white text-[10px] font-bold flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full basit-glass-btn-primary text-white text-[10px] font-bold flex items-center justify-center">
                 {auditCount}
               </span>
             )}
@@ -366,18 +366,18 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           {/* Language Toggle */}
           <button
             onClick={onToggleLang}
-            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors font-semibold text-xs flex items-center gap-1"
+            className="p-2 rounded-xl bg-white hover:border-[#68005F] text-[#111111] border border-[#D000A8]/20 transition-colors font-semibold text-xs flex items-center gap-1 cursor-pointer"
           >
-            <Languages className="w-4 h-4 text-[#D41872]" />
+            <Languages className="w-4 h-4 text-[#68005F]" />
             <span className="hidden sm:inline">{isRtl ? 'EN' : 'عربي'}</span>
           </button>
 
           {/* Theme Toggle */}
           <button
             onClick={onToggleTheme}
-            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors"
+            className="p-2 rounded-xl bg-white hover:border-[#68005F] text-[#111111] border border-[#D000A8]/20 transition-colors cursor-pointer"
           >
-            {isDark ? <Sun className="w-4 h-4 text-[#D41872]" /> : <Moon className="w-4 h-4 text-slate-300" />}
+            {isDark ? <Sun className="w-4 h-4 text-[#68005F]" /> : <Moon className="w-4 h-4 text-[#68005F]" />}
           </button>
         </div>
 
@@ -385,7 +385,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
 
       {/* Category Pills (Visible when in Admin view) */}
       {currentView === 'admin' && (
-        <div className="bg-slate-950/80 border-t border-slate-800/80 px-4 sm:px-6 lg:px-8 py-2 overflow-x-auto">
+        <div className="bg-[#FAF9FB] border-t border-[#D000A8]/15 px-4 sm:px-6 lg:px-8 py-2 overflow-x-auto">
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
             <div className="flex items-center gap-1.5 min-w-max">
               {categories.map((cat) => {
@@ -396,8 +396,8 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
                     onClick={() => onSelectCategory(cat.id)}
                     className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                       isActive
-                        ? 'bg-[#D41872] text-white shadow-md shadow-[#D41872]/25'
-                        : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                        ? 'basit-glass-btn-primary text-white shadow-sm'
+                        : 'bg-white border border-[#D000A8]/20 text-[#111111] hover:border-[#68005F]'
                     }`}
                   >
                     {isRtl ? cat.labelAr : cat.labelEn}
@@ -408,13 +408,13 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
 
             {/* Quick search input */}
             <div className="hidden lg:flex items-center relative w-64">
-              <Search className={`w-3.5 h-3.5 text-slate-400 absolute ${isRtl ? 'right-2.5' : 'left-2.5'}`} />
+              <Search className={`w-3.5 h-3.5 text-[#68005F] absolute ${isRtl ? 'right-2.5' : 'left-2.5'}`} />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder={isRtl ? 'بحث في الـ 20 موديول...' : 'Search modules...'}
-                className={`w-full bg-slate-900 border border-slate-700 text-xs rounded-lg py-1.5 ${isRtl ? 'pr-8 pl-2' : 'pl-8 pr-2'} text-white outline-none focus:border-[#D41872]`}
+                className={`w-full bg-white border border-[#D000A8]/20 text-xs rounded-lg py-1.5 ${isRtl ? 'pr-8 pl-2' : 'pl-8 pr-2'} text-[#111111] placeholder-[#4A4A4A] outline-none focus:border-[#68005F]`}
               />
             </div>
           </div>
@@ -422,10 +422,10 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
       )}
 
       {/* Mobile Bottom Navigation Bar (Android & iPhone native feel) */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-3 py-2 flex items-center justify-around text-[10px] font-bold text-slate-400">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#D000A8]/20 px-3 py-2 flex items-center justify-around text-[10px] font-bold text-[#111111]">
         <button
           onClick={() => onChangeView('public')}
-          className={`flex flex-col items-center gap-1 ${currentView === 'public' ? 'text-[#D41872]' : ''}`}
+          className={`flex flex-col items-center gap-1 ${currentView === 'public' ? 'text-[#68005F]' : ''}`}
         >
           <Globe className="w-4 h-4" />
           <span>الرئيسية</span>
@@ -433,7 +433,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
 
         <button
           onClick={() => onChangeView('admin')}
-          className={`flex flex-col items-center gap-1 ${currentView === 'admin' ? 'text-[#D41872]' : ''}`}
+          className={`flex flex-col items-center gap-1 ${currentView === 'admin' ? 'text-[#68005F]' : ''}`}
         >
           <LayoutDashboard className="w-4 h-4" />
           <span>الإدارة (20)</span>
@@ -441,7 +441,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
 
         <button
           onClick={() => onChangeView('clients')}
-          className={`flex flex-col items-center gap-1 ${currentView === 'clients' ? 'text-[#D41872]' : ''}`}
+          className={`flex flex-col items-center gap-1 ${currentView === 'clients' ? 'text-[#68005F]' : ''}`}
         >
           <Building2 className="w-4 h-4" />
           <span>بوابات العملاء</span>
@@ -449,7 +449,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
 
         <button
           onClick={() => onChangeView('haccp')}
-          className={`flex flex-col items-center gap-1 ${currentView === 'haccp' ? 'text-emerald-500' : ''}`}
+          className={`flex flex-col items-center gap-1 ${currentView === 'haccp' ? 'text-emerald-700' : ''}`}
         >
           <ShieldCheck className="w-4 h-4" />
           <span>HACCP</span>

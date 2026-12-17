@@ -50,14 +50,14 @@ export const BasitBrandMark: React.FC<BasitBrandMarkProps> = ({
       {showBadgeWordmark && (
         <div className="min-w-0 text-start">
           <div className="flex items-center gap-1.5">
-            <span className="text-sm sm:text-base font-black tracking-tight text-white">
+            <span className="text-sm sm:text-base font-black tracking-tight text-[#68005F]">
               BASIT
             </span>
-            <span className="text-xs font-extrabold text-[#FFD966]">
+            <span className="text-xs font-extrabold text-[#9B0087]">
               | باسط
             </span>
           </div>
-          <span className="block text-[10px] font-bold text-[#F8D7EA] leading-snug">
+          <span className="block text-[10px] font-bold text-[#111111] leading-snug">
             {isRtl ? 'الهوية الرسمية المعتمدة' : 'Official Brand Identity'}
           </span>
         </div>

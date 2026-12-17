@@ -622,15 +622,15 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
       {notifOpen && (
         <div
           aria-hidden="true"
-          className="fixed inset-0 z-40 bg-[#1F1F24]/40 backdrop-blur-[2px]"
+          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px]"
           onClick={() => {
             setNotifOpen(false);
           }}
         />
       )}
 
-      {/* Sleek Royal Purple Sticky Top Bar (Uncrowded Single-Row Header + Smooth Ivory Transition) */}
-      <header className="sticky top-0 z-50 w-full max-w-[430px] mx-auto pt-safe bg-gradient-to-b from-[#D41872] to-[#4F0C36] text-white shadow-[0_8px_24px_-8px_rgba(30,22,51,0.35)] transition-colors overflow-x-clip">
+      {/* Glossy Metallic White Sticky Top Bar */}
+      <header className="sticky top-0 z-50 w-full max-w-[430px] mx-auto pt-safe bg-white/95 backdrop-blur-md text-[#111111] border-b border-[#D000A8]/18 shadow-[0_6px_20px_-10px_rgba(74,0,79,0.12)] transition-colors overflow-x-clip">
         <div
           dir="ltr"
           className="w-full px-3.5 py-2.5 min-h-[54px] flex items-center justify-between gap-2 min-w-0"
@@ -645,14 +645,14 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
             className="flex items-center gap-2 cursor-pointer shrink-0 group text-left"
             aria-label="BASIT | باسط"
           >
-            <div className="w-9 h-9 rounded-xl bg-white p-0.5 shadow-sm overflow-hidden shrink-0">
+            <div className="w-9 h-9 rounded-xl basit-icon-frame-3d bg-white p-0.5 overflow-hidden shrink-0">
               <BasitBrandMark size="xs" isRtl={isRtl} className="w-full h-full border-0 shadow-none" />
             </div>
             <div className="flex flex-col leading-none">
-              <span className="text-xs font-black text-[#D41872] tracking-wide whitespace-nowrap">
+              <span className="text-xs font-black basit-brand-accent-text tracking-wide whitespace-nowrap">
                 BASIT
               </span>
-              <span className="text-[10px] font-bold text-white/90 whitespace-nowrap">
+              <span className="text-[10px] font-bold text-[#111111] whitespace-nowrap">
                 باسط
               </span>
             </div>
@@ -665,7 +665,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
               if (onOpenAuthGate && isGuestMode) onOpenAuthGate();
               else onNavigateSection('login');
             }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/12 hover:bg-white/18 border border-white/15 text-[11px] font-bold text-white cursor-pointer max-w-[165px] truncate transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF9FB] hover:border-[#68005F] border border-[#D000A8]/25 text-[11px] font-bold text-[#111111] cursor-pointer max-w-[165px] truncate transition-colors"
             title={loggedInEmail || (isRtl ? 'الحساب' : 'Account')}
           >
             <OfficialCountryFlag country={selectedCountryObj.code} className="w-4 h-3 rounded-[2px] shrink-0" />
@@ -687,9 +687,9 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                 setSearchModalOpen(true);
               }}
               aria-label={isRtl ? 'بحث' : 'Search'}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-white/90 hover:text-[#D41872] cursor-pointer transition-colors"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#68005F] hover:text-[#D000A8] cursor-pointer transition-colors"
             >
-              <Search className="w-5 h-5" strokeWidth={1.9} />
+              <Search className="w-5 h-5" strokeWidth={2} />
             </button>
             <button
               type="button"
@@ -698,7 +698,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                 setDrawerOpen(true);
               }}
               aria-label={isRtl ? 'فتح القائمة الرئيسية' : 'Open navigation menu'}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-white hover:text-[#D41872] cursor-pointer transition-colors"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#68005F] hover:text-[#D000A8] cursor-pointer transition-colors"
             >
               <Menu className="w-6 h-6" strokeWidth={2} />
             </button>
@@ -709,14 +709,14 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
         <div ref={notifContainerRef} className="relative">
           {notifOpen && (
             <div className="fixed inset-x-0 max-w-[430px] mx-auto px-3 top-20 z-50">
-              <div className="w-full max-h-[calc(100vh-7rem)] overflow-y-auto rounded-3xl bg-white dark:bg-[#1D0518] border border-[#D41872]/15 p-4 space-y-2.5 shadow-2xl text-[#4F0C36] dark:text-[#FAF8F5]">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D41872]/15 pb-2">
+              <div className="w-full max-h-[calc(100vh-7rem)] overflow-y-auto rounded-3xl bg-white border border-[#D000A8]/22 p-4 space-y-2.5 shadow-2xl text-[#111111]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D000A8]/15 pb-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-black text-[#1F1F24]">
+                    <span className="text-xs font-black text-[#68005F]">
                       {t.notificationsTitle}
                     </span>
                     {unreadCount > 0 && (
-                      <span className="px-1.5 py-0.2 rounded-full bg-[#F8D7EA] text-[#1F1F24] text-[9px] font-black">
+                      <span className="px-2 py-0.5 rounded-full basit-glass-btn-primary text-white text-[9px] font-black">
                         {unreadCount}
                       </span>
                     )}
@@ -726,7 +726,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                       <button
                         type="button"
                         onClick={handleClearAllNotifications}
-                        className="px-2 py-0.5 rounded-lg text-[10px] font-bold text-[#D41872] hover:bg-[#FDF4F9] flex items-center gap-1 cursor-pointer transition-colors"
+                        className="px-2 py-0.5 rounded-lg text-[10px] font-bold text-[#68005F] hover:bg-[#FAF9FB] flex items-center gap-1 cursor-pointer transition-colors"
                         title={isRtl ? 'مسح جميع الإشعارات' : 'Clear all notifications'}
                       >
                         <Trash2 className="w-3 h-3" />
@@ -736,7 +736,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                     <button
                       type="button"
                       onClick={() => setNotifOpen(false)}
-                      className="p-1 rounded-lg text-[#D41872] hover:bg-[#FDF4F9] cursor-pointer"
+                      className="p-1 rounded-lg text-[#68005F] hover:bg-[#FAF9FB] cursor-pointer"
                       aria-label={isRtl ? 'إغلاق الإشعارات' : 'Close notifications'}
                     >
                       <X className="w-3.5 h-3.5" />
@@ -744,17 +744,17 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                   </div>
                 </div>
 
-                <p className="text-[11px] text-[#6E6E77]">{t.notificationsScopedBy}</p>
+                <p className="text-[11px] text-[#4A4A4A]">{t.notificationsScopedBy}</p>
 
                 <div className="max-h-72 overflow-y-auto space-y-2">
                   {isAuthenticated ? (
                     sortedFirestoreNotifications.length === 0 ? (
-                      <div className="p-4 text-center text-xs text-[#6E6E77]">{t.noNotifications}</div>
+                      <div className="p-4 text-center text-xs text-[#4A4A4A]">{t.noNotifications}</div>
                     ) : (
                       sortedFirestoreNotifications.map((n) => (
                         <div
                           key={n.notifId}
-                          className="p-2.5 rounded-xl border border-[#D41872]/15 bg-[#FAF8F5] dark:bg-[#4F0C36] text-xs space-y-1.5"
+                          className="p-2.5 rounded-xl border border-[#D000A8]/18 bg-[#FAF9FB] text-xs space-y-1.5"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <button
@@ -766,24 +766,24 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                                 onNavigateSection(n.targetSection || 'home');
                                 setNotifOpen(false);
                               }}
-                              className="text-start font-extrabold text-[#1F1F24] hover:text-[#D41872] cursor-pointer flex-1 min-w-0 break-words"
+                              className="text-start font-extrabold text-[#68005F] hover:text-[#D000A8] cursor-pointer flex-1 min-w-0 break-words"
                             >
                               {isRtl ? n.titleAr : n.titleEn}
                             </button>
                             <div className="flex items-center gap-1 shrink-0">
-                              <span className="px-1.5 py-0.5 rounded bg-[#F8D7EA] text-[#1F1F24] text-[10px] font-black shrink-0">
+                              <span className="px-1.5 py-0.5 rounded bg-white border border-[#D000A8]/20 text-[#68005F] text-[10px] font-black shrink-0">
                                 {getStatusLabel(n.status)}
                               </span>
                               <button
                                 type="button"
                                 onClick={(e) => handleDismissNotification(n.notifId, e)}
-                                className="p-1 text-[#6E6E77] hover:text-[#1F1F24] rounded cursor-pointer"
+                                className="p-1 text-[#4A4A4A] hover:text-[#111111] rounded cursor-pointer"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
                             </div>
                           </div>
-                          <p className="text-[11px] text-[#6E6E77] leading-snug break-words">
+                          <p className="text-[11px] text-[#111111] leading-snug break-words">
                             {isRtl ? n.bodyAr : n.bodyEn}
                           </p>
                           {onMarkNotificationStatus && n.status !== 'processed' && (
@@ -792,7 +792,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => onMarkNotificationStatus(n.notifId, 'read')}
-                                  className="text-[10px] font-bold text-[#D41872] flex items-center gap-1 hover:underline cursor-pointer"
+                                  className="text-[10px] font-bold text-[#68005F] flex items-center gap-1 hover:underline cursor-pointer"
                                 >
                                   <CheckCheck className="w-3 h-3" />
                                   <span>{isRtl ? 'تحديد كمقروء' : 'Mark Read'}</span>
@@ -801,7 +801,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onMarkNotificationStatus(n.notifId, 'processed')}
-                                className="text-[10px] font-bold text-[#1F1F24] flex items-center gap-1 hover:underline cursor-pointer"
+                                className="text-[10px] font-bold text-[#111111] flex items-center gap-1 hover:underline cursor-pointer"
                               >
                                 <CheckCircle2 className="w-3 h-3" />
                                 <span>{isRtl ? 'تمت المعالجة' : 'Processed'}</span>
@@ -812,12 +812,12 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                       ))
                     )
                   ) : visibleFallbackNotifications.length === 0 ? (
-                    <div className="p-4 text-center text-xs text-[#6E6E77]">{t.noNotifications}</div>
+                    <div className="p-4 text-center text-xs text-[#4A4A4A]">{t.noNotifications}</div>
                   ) : (
                     visibleFallbackNotifications.map((n) => (
                       <div
                         key={n.id}
-                        className="p-2.5 rounded-xl bg-[#FAF8F5] dark:bg-[#4F0C36] border border-[#D41872]/15 text-xs space-y-1"
+                        className="p-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/18 text-xs space-y-1"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <button
@@ -828,26 +828,26 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                               else onNavigateSection('home');
                               setNotifOpen(false);
                             }}
-                            className="text-start font-bold text-[#1F1F24] cursor-pointer flex-1 min-w-0 break-words"
+                            className="text-start font-bold text-[#111111] cursor-pointer flex-1 min-w-0 break-words"
                           >
                             {isRtl ? n.titleAr : n.titleEn}
                           </button>
                           <button
                             type="button"
                             onClick={(e) => handleDismissNotification(n.id, e)}
-                            className="p-1 text-[#6E6E77] rounded cursor-pointer shrink-0"
+                            className="p-1 text-[#4A4A4A] rounded cursor-pointer shrink-0"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
-                        <div className="text-[10px] text-[#6E6E77]">{n.timeLabel}</div>
+                        <div className="text-[10px] text-[#4A4A4A]">{n.timeLabel}</div>
                       </div>
                     ))
                   )}
                 </div>
 
-                <div className="pt-2 border-t border-[#D41872]/15 text-[10px] text-[#6E6E77] flex items-start gap-1.5">
-                  <AlertCircle className="w-3.5 h-3.5 text-[#D41872] shrink-0 mt-0.5" />
+                <div className="pt-2 border-t border-[#D000A8]/15 text-[10px] text-[#4A4A4A] flex items-start gap-1.5">
+                  <AlertCircle className="w-3.5 h-3.5 text-[#68005F] shrink-0 mt-0.5" />
                   <span>
                     {isRtl
                       ? 'التنبيهات الداخلية عبر Firestore مفعّلة لحظياً داخل المنظومة.'
@@ -858,28 +858,26 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
             </div>
           )}
         </div>
-
-        <MobileCoverWaves />
       </header>
 
-      {/* Main Navigation Drawer (Calm Ivory Canvas + Royal Purple Header) */}
+      {/* Main Navigation Drawer (Glossy Metallic White Canvas) */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 max-w-[430px] w-full mx-auto z-50 bg-[#FAF8F5] dark:bg-[#1D0518] text-[#4F0C36] dark:text-[#FAF8F5] overflow-y-auto overflow-x-hidden pt-safe"
+          className="fixed inset-0 max-w-[430px] w-full mx-auto z-50 bg-[#FAF9FB] text-[#111111] overflow-y-auto overflow-x-hidden pt-safe"
           role="dialog"
           aria-modal="true"
           aria-label={isRtl ? 'القائمة الرئيسية — باسط' : 'BASIT Main Menu'}
         >
-          <div className="bg-gradient-to-b from-[#D41872] to-[#4F0C36] text-white px-4 py-3.5 flex items-center justify-between gap-3">
+          <div className="bg-white border-b border-[#D000A8]/18 text-[#111111] px-4 py-3.5 flex items-center justify-between gap-3 shadow-xs">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="p-0.5 rounded-xl bg-white shadow-sm shrink-0">
+              <div className="p-0.5 rounded-xl basit-icon-frame-3d bg-white shrink-0">
                 <BasitBrandMark size="xs" isRtl={isRtl} />
               </div>
               <div className="min-w-0">
-                <h2 className="text-sm font-black text-white truncate">
+                <h2 className="text-sm font-black text-[#68005F] truncate">
                   {isRtl ? 'القائمة الرئيسية — باسط' : 'BASIT Menu'}
                 </h2>
-                <p className="text-[11px] font-semibold text-white/80 truncate">
+                <p className="text-[11px] font-semibold text-[#111111] truncate">
                   {isRtl ? 'الضيافة، التموين، ومزايا العائلة' : 'Hospitality, Catering & Family Perks'}
                 </p>
               </div>
@@ -889,7 +887,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
               type="button"
               onClick={() => setDrawerOpen(false)}
               aria-label={isRtl ? 'إغلاق القائمة' : 'Close menu'}
-              className="min-h-[44px] min-w-[44px] text-white hover:text-[#D41872] flex items-center justify-center cursor-pointer transition-colors shrink-0"
+              className="min-h-[44px] min-w-[44px] text-[#111111] hover:text-[#68005F] flex items-center justify-center cursor-pointer transition-colors shrink-0"
             >
               <X className="w-6 h-6" />
             </button>
@@ -897,7 +895,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
 
           <div className="w-full px-3.5 py-4 space-y-4 pb-16 min-w-0">
             {/* Quick Settings Card: Search · Language · Country */}
-            <div className="rounded-2xl bg-white dark:bg-[#1D0518] border border-[#D41872]/12 p-3.5 space-y-3 shadow-xs">
+            <div className="rounded-2xl bg-white border border-[#D000A8]/18 p-3.5 space-y-3 shadow-xs">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -905,17 +903,17 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                     setDrawerOpen(false);
                     setSearchModalOpen(true);
                   }}
-                  className="flex-1 min-h-[44px] px-3 rounded-xl bg-[#8F0E54] text-white text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="flex-1 min-h-[44px] px-3 rounded-xl basit-glass-btn-primary text-white text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <Search className="w-4 h-4 text-[#D41872]" />
+                  <Search className="w-4 h-4 text-white" />
                   <span>{isRtl ? 'بحث شامل' : 'Search'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={onToggleLang}
-                  className="min-h-[44px] px-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#4F0C36] border border-[#D41872]/15 text-[#1F1F24] dark:text-white text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="min-h-[44px] px-3.5 rounded-xl bg-white border border-[#D000A8]/22 text-[#111111] text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <Languages className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B]" />
+                  <Languages className="w-4 h-4 text-[#68005F]" />
                   <span>{isRtl ? 'English' : 'العربية'}</span>
                 </button>
               </div>
@@ -930,8 +928,8 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                       onClick={() => onSelectCountry(c.code)}
                       className={`min-h-[40px] px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-between gap-1.5 cursor-pointer transition-all ${
                         active
-                          ? 'bg-[#8F0E54] text-white shadow-xs'
-                          : 'bg-[#FAF8F5] dark:bg-[#4F0C36] text-[#4F0C36] dark:text-[#FAF8F5] border border-[#D41872]/12'
+                          ? 'basit-glass-btn-primary text-white shadow-xs'
+                          : 'bg-[#FAF9FB] text-[#111111] border border-[#D000A8]/18'
                       }`}
                     >
                       <span className="flex items-center gap-1.5 min-w-0">
@@ -945,27 +943,27 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
               </div>
             </div>
 
-            {/* Dedicated Basit Card Featured Highlight (Royal Purple + Luminous Gold Accent) */}
-            <section className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#D41872] to-[#4F0C36] p-4 shadow-md text-white space-y-3">
-              <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
-                <div className="space-y-2.5">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F8D7EA] text-[#1F1F24] text-xs font-black">
-                    <CreditCard className="w-4 h-4" />
+            {/* Dedicated Basit Card Featured Highlight on Metallic White */}
+            <section className="relative rounded-3xl overflow-hidden bg-white border border-[#D000A8]/22 p-4 shadow-sm text-[#111111] space-y-3">
+              <div className="relative z-10 flex flex-col gap-4">
+                <div className="space-y-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF9FB] border border-[#D000A8]/25 text-[#68005F] text-xs font-black">
+                    <CreditCard className="w-4 h-4 text-[#68005F]" />
                     <span>{isRtl ? 'بطاقة باسط المعتمدة' : 'BASIT Official Card'}</span>
                   </div>
-                  <h3 className="text-lg font-black text-white">
+                  <h3 className="text-lg font-black text-[#68005F]">
                     {isRtl
                       ? 'مزايا كارت باسط للعاملين المتعاقدين'
                       : 'BASIT Card benefits for contracted employees'}
                   </h3>
-                  <p className="text-xs font-semibold text-[#FDF4F9] leading-relaxed">
+                  <p className="text-xs font-semibold text-[#111111] leading-relaxed">
                     {isRtl
                       ? 'تُستخدم بطاقة باسط في جميع مطاعم مول العين، والمطابخ المركزية المتعاقدة مع المصانع والشركات.'
                       : 'Valid across Al Ain Mall dining and contracted central kitchens.'}
                   </p>
                 </div>
 
-                <div className="w-full rounded-2xl bg-[#1D0518]/80 backdrop-blur-md border border-[#E5B869]/60 p-3.5 space-y-3">
+                <div className="w-full rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 p-3.5 space-y-3">
                   {/* Real 3D BASET Family Benefits Card */}
                   <button
                     type="button"
@@ -973,12 +971,8 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                       setDrawerOpen(false);
                       onNavigateSection('baset_card');
                     }}
-                    className="relative w-full rounded-2xl p-2 bg-gradient-to-b from-white/12 to-[#4F0C36]/75 border border-[#E5B869]/50 shadow-[0_12px_28px_rgba(0,0,0,0.45)] flex items-center justify-center overflow-hidden cursor-pointer group active:scale-98 transition-all"
+                    className="relative w-full rounded-2xl p-2 bg-white border border-[#D000A8]/22 shadow-sm flex items-center justify-center overflow-hidden cursor-pointer group active:scale-98 transition-all"
                   >
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-8 bottom-1 h-8 rounded-full bg-[#F8D7EA]/30 blur-xl"
-                    />
                     <img
                       src={BASIT_OFFICIAL_CARD_ASSET}
                       alt={isRtl ? 'بطاقة باسط الرسمية المعتمدة — الوجه الأمامي والخلفي' : 'Official BASIT Card Front & Back'}
@@ -993,7 +987,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                         setDrawerOpen(false);
                         onNavigateSection('baset_card');
                       }}
-                      className="w-full min-h-[40px] rounded-xl bg-gradient-to-r from-[#E5B869] to-[#FACC15] hover:brightness-105 text-[#1F1F24] text-xs font-black cursor-pointer shadow-sm transition-transform active:scale-95"
+                      className="w-full min-h-[40px] rounded-xl basit-glass-btn-primary text-white text-xs font-black cursor-pointer shadow-sm transition-transform active:scale-95"
                     >
                       {isRtl ? 'كارت باسط العائلي والتفعيل الرسمي' : 'BASET Family Card & Activation'}
                     </button>
@@ -1004,7 +998,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                           setDrawerOpen(false);
                           onNavigateSection('baset_food_benefits');
                         }}
-                        className="min-h-[38px] px-2 rounded-xl bg-white/15 hover:bg-white/25 border border-[#E5B869]/45 text-white text-[11px] font-black cursor-pointer truncate"
+                        className="min-h-[38px] px-2 rounded-xl bg-white border border-[#D000A8]/25 text-[#68005F] text-[11px] font-black cursor-pointer truncate"
                       >
                         {isRtl ? 'وجبات باسط (4 عروض)' : 'Food Offers (4)'}
                       </button>
@@ -1014,7 +1008,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                           setDrawerOpen(false);
                           onNavigateSection('baset_family_entertainment');
                         }}
-                        className="min-h-[38px] px-2 rounded-xl bg-white/15 hover:bg-white/25 border border-[#E5B869]/45 text-white text-[11px] font-black cursor-pointer truncate"
+                        className="min-h-[38px] px-2 rounded-xl bg-white border border-[#D000A8]/25 text-[#68005F] text-[11px] font-black cursor-pointer truncate"
                       >
                         {isRtl ? 'بسطناها على عيلتك (8)' : 'Family Fun (8)'}
                       </button>
@@ -1024,11 +1018,13 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
               </div>
             </section>
 
-            {/* Corporate & Hospitality Services (Unified Lucide Icons on Ivory Cards) */}
-            <section className="rounded-2xl bg-white dark:bg-[#1D0518] border border-[#D41872]/12 p-4 space-y-3 shadow-xs">
+            {/* Corporate & Hospitality Services (3D Icons on Metallic White) */}
+            <section className="rounded-2xl bg-white border border-[#D000A8]/18 p-4 space-y-3 shadow-xs">
               <div className="flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B]" />
-                <h3 className="text-xs font-black text-[#1F1F24] dark:text-white">
+                <div className="w-8 h-8 rounded-xl basit-icon-frame-3d bg-white text-[#68005F] flex items-center justify-center">
+                  <Building2 className="w-4 h-4" />
+                </div>
+                <h3 className="text-xs font-black text-[#68005F]">
                   {isRtl ? 'قطاع خدمات الأعمال والمناسبات B2B' : 'B2B Catering & Events'}
                 </h3>
               </div>
@@ -1083,15 +1079,13 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                       }}
                       className={`min-h-[46px] px-3.5 py-2.5 rounded-xl text-xs font-bold text-start flex items-center gap-2.5 cursor-pointer transition-colors border ${
                         srv.isUrgent
-                          ? 'bg-red-50 dark:bg-red-950/40 hover:bg-red-100 border-red-300 dark:border-red-700/60 text-red-900 dark:text-red-100 font-black'
-                          : 'bg-[#FAF8F5] dark:bg-[#4F0C36] hover:bg-[#FDF4F9]/60 border-[#D41872]/10 text-[#4F0C36] dark:text-white'
+                          ? 'bg-red-50 hover:bg-red-100 border-red-300 text-red-900 font-black'
+                          : 'bg-white hover:border-[#68005F] border-[#D000A8]/18 text-[#111111]'
                       }`}
                     >
                       <Icon
                         className={`w-4 h-4 shrink-0 ${
-                          srv.isUrgent
-                            ? 'text-red-600 dark:text-[#F3D29B]'
-                            : 'text-[#D41872] dark:text-[#F3D29B]'
+                          srv.isUrgent ? 'text-red-600' : 'text-[#68005F]'
                         }`}
                       />
                       <span className="truncate">{isRtl ? srv.labelAr : srv.labelEn}</span>
@@ -1109,9 +1103,9 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                   setDrawerOpen(false);
                   onNavigateSection('central_kitchens');
                 }}
-                className="min-h-[46px] px-3 rounded-xl bg-white dark:bg-[#1D0518] border border-[#D41872]/12 text-[#4F0C36] dark:text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                className="min-h-[46px] px-3 rounded-xl bg-white border border-[#D000A8]/18 text-[#111111] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
               >
-                <ChefHat className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B] shrink-0" />
+                <ChefHat className="w-4 h-4 text-[#68005F] shrink-0" />
                 <span className="truncate">{isRtl ? 'المطابخ المركزية' : 'Central Kitchens'}</span>
               </button>
 
@@ -1121,9 +1115,9 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                   setDrawerOpen(false);
                   onNavigateSection('al_ain_restaurants');
                 }}
-                className="min-h-[46px] px-3 rounded-xl bg-white dark:bg-[#1D0518] border border-[#D41872]/12 text-[#4F0C36] dark:text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                className="min-h-[46px] px-3 rounded-xl bg-white border border-[#D000A8]/18 text-[#111111] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
               >
-                <UtensilsCrossed className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B] shrink-0" />
+                <UtensilsCrossed className="w-4 h-4 text-[#68005F] shrink-0" />
                 <span className="truncate">{isRtl ? 'عالم العين' : 'Al Ain Mall'}</span>
               </button>
 
@@ -1133,9 +1127,9 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                   setDrawerOpen(false);
                   onOpenCart();
                 }}
-                className="min-h-[46px] px-3 rounded-xl bg-white dark:bg-[#1D0518] border border-[#D41872]/12 text-[#4F0C36] dark:text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                className="min-h-[46px] px-3 rounded-xl bg-white border border-[#D000A8]/18 text-[#111111] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
               >
-                <ShoppingCart className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B] shrink-0" />
+                <ShoppingCart className="w-4 h-4 text-[#68005F] shrink-0" />
                 <span className="truncate">{isRtl ? `السلة (${cartCount})` : `Cart (${cartCount})`}</span>
               </button>
 
@@ -1146,9 +1140,9 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                     setDrawerOpen(false);
                     onOpenFavorites();
                   }}
-                  className="min-h-[46px] px-3 rounded-xl bg-white dark:bg-[#1D0518] border border-[#D41872]/12 text-[#4F0C36] dark:text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                  className="min-h-[46px] px-3 rounded-xl bg-white border border-[#D000A8]/18 text-[#111111] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
                 >
-                  <Heart className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B] shrink-0" />
+                  <Heart className="w-4 h-4 text-[#68005F] shrink-0" />
                   <span className="truncate">{isRtl ? `المفضلة (${favoritesCount})` : `Favorites (${favoritesCount})`}</span>
                 </button>
               )}
@@ -1159,18 +1153,18 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                   setDrawerOpen(false);
                   setNotifOpen(true);
                 }}
-                className="min-h-[46px] px-3 rounded-xl bg-white dark:bg-[#1D0518] border border-[#D41872]/12 text-[#4F0C36] dark:text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                className="min-h-[46px] px-3 rounded-xl bg-white border border-[#D000A8]/18 text-[#111111] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
               >
-                <Bell className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B] shrink-0" />
+                <Bell className="w-4 h-4 text-[#68005F] shrink-0" />
                 <span className="truncate">{isRtl ? `التنبيهات (${unreadCount})` : `Alerts (${unreadCount})`}</span>
               </button>
 
               <button
                 type="button"
                 onClick={onToggleTheme}
-                className="min-h-[46px] px-3 rounded-xl bg-white dark:bg-[#1D0518] border border-[#D41872]/12 text-[#4F0C36] dark:text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                className="min-h-[46px] px-3 rounded-xl bg-white border border-[#D000A8]/18 text-[#111111] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
               >
-                {isDark ? <Sun className="w-4 h-4 text-[#D41872] shrink-0" /> : <Moon className="w-4 h-4 text-[#D41872] shrink-0" />}
+                {isDark ? <Sun className="w-4 h-4 text-[#68005F] shrink-0" /> : <Moon className="w-4 h-4 text-[#68005F] shrink-0" />}
                 <span className="truncate">{isDark ? (isRtl ? 'الوضع النهاري' : 'Light Mode') : (isRtl ? 'الوضع الليلي' : 'Dark Mode')}</span>
               </button>
 
@@ -1181,9 +1175,9 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                     setDrawerOpen(false);
                     onOpenOperationalTasks();
                   }}
-                  className="col-span-2 min-h-[46px] px-3 rounded-xl bg-white dark:bg-[#1D0518] border border-[#D41872]/12 text-[#4F0C36] dark:text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                  className="col-span-2 min-h-[46px] px-3 rounded-xl bg-white border border-[#D000A8]/18 text-[#111111] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
                 >
-                  <ClipboardList className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B] shrink-0" />
+                  <ClipboardList className="w-4 h-4 text-[#68005F] shrink-0" />
                   <span className="truncate">{isRtl ? 'مهام التشغيل والمتابعة' : 'Operational Tasks'}</span>
                 </button>
               )}
@@ -1196,7 +1190,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                     setDrawerOpen(false);
                     onNavigateSection('owner_finance');
                   }}
-                  className="col-span-2 min-h-[48px] px-3.5 rounded-xl bg-[#4F0C36] text-[#F3D29B] text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                  className="col-span-2 min-h-[48px] px-3.5 rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
                 >
                   <Lock className="w-4 h-4 shrink-0" />
                   <span className="truncate">
@@ -1212,9 +1206,9 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                     setDrawerOpen(false);
                     onNavigateSection('finance_manager_portal');
                   }}
-                  className="col-span-2 min-h-[46px] px-3.5 rounded-xl bg-[#8F0E54] text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
+                  className="col-span-2 min-h-[46px] px-3.5 rounded-xl basit-glass-btn-primary text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <Briefcase className="w-4 h-4 text-[#D41872] shrink-0" />
+                  <Briefcase className="w-4 h-4 text-white shrink-0" />
                   <span className="truncate">
                     {isRtl ? 'بوابة الإدارة والمالية' : 'Management & Finance Portal'}
                   </span>
@@ -1228,9 +1222,9 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                   if (onOpenAuthGate && isGuestMode) onOpenAuthGate();
                   else onNavigateSection('login');
                 }}
-                className="min-h-[46px] px-3 rounded-xl bg-white dark:bg-[#1D0518] border border-[#D41872]/12 text-[#4F0C36] dark:text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer min-w-0"
+                className="min-h-[46px] px-3 rounded-xl bg-white border border-[#D000A8]/18 text-[#111111] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer min-w-0"
               >
-                <UserIcon className="w-4 h-4 text-[#D41872] dark:text-[#F3D29B] shrink-0" />
+                <UserIcon className="w-4 h-4 text-[#68005F] shrink-0" />
                 <span className="truncate">{loggedInEmail || (isRtl ? 'الحساب والتسجيل' : 'Account')}</span>
               </button>
 
@@ -1241,7 +1235,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                     setDrawerOpen(false);
                     onSignOut();
                   }}
-                  className="min-h-[46px] px-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="min-h-[46px] px-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <LogOut className="w-4 h-4 shrink-0" />
                   <span className="truncate">{isRtl ? 'تسجيل الخروج' : 'Sign Out'}</span>
@@ -1258,34 +1252,34 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
       {/* Multi-Scope Search Modal (Constrained cleanly inside 430px) */}
       {searchModalOpen && (
         <div
-          className="fixed inset-0 max-w-[430px] w-full mx-auto z-50 bg-[#1F1F24]/65 backdrop-blur-md flex items-start justify-center p-3"
+          className="fixed inset-0 max-w-[430px] w-full mx-auto z-50 bg-black/45 backdrop-blur-md flex items-start justify-center p-3"
           onClick={() => setSearchModalOpen(false)}
         >
           <div
-            className="w-full basit-liquid-glass rounded-3xl overflow-hidden mt-6 text-[#1F1F24]"
+            className="w-full bg-white rounded-3xl border border-[#D000A8]/22 shadow-2xl overflow-hidden mt-6 text-[#111111]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-4 border-b border-[#D41872]/15 flex items-center gap-3 bg-gradient-to-r from-[#D41872] to-[#4F0C36] text-white">
-              <Search className="w-5 h-5 text-[#D41872] shrink-0" />
+            <div className="p-4 border-b border-[#D000A8]/15 flex items-center gap-3 bg-white text-[#111111]">
+              <Search className="w-5 h-5 text-[#68005F] shrink-0" />
               <input
                 type="text"
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t.searchPlaceholder}
-                className="flex-1 text-sm text-white placeholder-[#D8B4FE] focus:outline-none bg-transparent"
+                className="flex-1 text-sm text-[#111111] placeholder:text-[#4A4A4A] focus:outline-none bg-transparent"
               />
               <button
                 type="button"
                 onClick={() => setSearchModalOpen(false)}
-                className="p-2 text-white hover:text-[#D41872] cursor-pointer"
+                className="p-2 text-[#111111] hover:text-[#68005F] cursor-pointer"
                 aria-label="Close search"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="px-4 py-2.5 bg-[#FAF8F5] dark:bg-[#4F0C36] border-b border-[#D41872]/10 flex flex-wrap items-center gap-1.5">
+            <div className="px-4 py-2.5 bg-[#FAF9FB] border-b border-[#D000A8]/15 flex flex-wrap items-center gap-1.5">
               {scopeOptions.map((opt) => {
                 const active = searchScope === opt.id;
                 return (
@@ -1295,8 +1289,8 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                     onClick={() => setSearchScope(opt.id)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
                       active
-                        ? 'bg-[#8F0E54] text-white shadow-xs'
-                        : 'bg-white dark:bg-[#1D0518] text-[#1F1F24] dark:text-[#FAF8F5] border border-[#D41872]/15 hover:border-[#D41872]'
+                        ? 'basit-glass-btn-primary text-white shadow-xs'
+                        : 'bg-white text-[#111111] border border-[#D000A8]/20 hover:border-[#68005F]'
                     }`}
                   >
                     {opt.label}
@@ -1305,9 +1299,9 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
               })}
             </div>
 
-            <div className="max-h-96 overflow-y-auto divide-y divide-[#8F0E54]/10 p-2 bg-white dark:bg-[#1D0518]">
+            <div className="max-h-96 overflow-y-auto divide-y divide-[#D000A8]/10 p-2 bg-white">
               {searchResults.length === 0 ? (
-                <div className="p-8 text-center text-xs text-[#74365C] dark:text-[#F3D29B]">
+                <div className="p-8 text-center text-xs text-[#4A4A4A]">
                   {isRtl ? 'لا توجد نتائج مطابقة لبحثك' : 'No matching results found'}
                 </div>
               ) : (
@@ -1319,10 +1313,10 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                       onNavigateSection(item.section, item.kitchenId);
                       setSearchModalOpen(false);
                     }}
-                    className="w-full p-3 rounded-xl hover:bg-[#FAF8F5] dark:hover:bg-[#4F0C36] text-start flex items-center justify-between gap-3 transition-colors cursor-pointer"
+                    className="w-full p-3 rounded-xl hover:bg-[#FAF9FB] text-start flex items-center justify-between gap-3 transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-9 h-9 rounded-xl bg-[#FDF4F9] dark:bg-[#4F0C36] text-[#F3D29B] dark:text-[#F3D29B] flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-xl basit-icon-frame-3d bg-white text-[#68005F] flex items-center justify-center shrink-0">
                         {item.scope === 'products' && <Leaf className="w-4 h-4" />}
                         {item.scope === 'catering' && <PartyPopper className="w-4 h-4" />}
                         {item.scope === 'companies' && <Factory className="w-4 h-4" />}
@@ -1334,15 +1328,15 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                         {item.scope === 'meals' && <UtensilsCrossed className="w-4 h-4" />}
                       </div>
                       <div className="min-w-0">
-                        <div className="text-xs font-extrabold text-[#4F0C36] dark:text-white truncate">
+                        <div className="text-xs font-extrabold text-[#68005F] truncate">
                           {item.title}
                         </div>
-                        <div className="text-[11px] text-[#74365C] dark:text-[#F3D29B] truncate">
+                        <div className="text-[11px] text-[#111111] truncate">
                           {item.subtitle}
                         </div>
                       </div>
                     </div>
-                    <span className="text-[10px] font-bold text-[#D41872] dark:text-[#F3D29B] shrink-0">
+                    <span className="text-[10px] font-bold text-[#68005F] shrink-0">
                       {t.scopes[item.scope]}
                     </span>
                   </button>

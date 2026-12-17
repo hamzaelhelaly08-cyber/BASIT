@@ -431,18 +431,18 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
       dir={isRtl ? 'rtl' : 'ltr'}
       className={
         isFullscreen
-          ? 'fixed inset-0 z-50 w-screen h-dvh bg-[#1B0319] flex flex-col overflow-hidden'
-          : 'relative w-full h-[500px] sm:h-[540px] rounded-2xl overflow-hidden border border-[#F5B335]/55 bg-[#1B0319] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.8)]'
+          ? 'fixed inset-0 z-50 w-screen h-dvh bg-[#FAF9F6] flex flex-col overflow-hidden'
+          : 'relative w-full h-[500px] sm:h-[540px] rounded-2xl overflow-hidden border border-[#D000A8]/25 bg-[#FAF9F6] shadow-md'
       }
     >
       {/* Top minimal overlay badge (No backdrop-filter over WebGL!) */}
       <div className="absolute top-3 inset-x-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
-        <div className="px-3 py-1.5 rounded-xl bg-[#260422]/92 border border-[#F5B335]/50 pointer-events-auto">
-          <div className="flex items-center gap-1.5 text-[11px] font-black text-[#FFD966]">
-            <Box className="w-3.5 h-3.5" />
+        <div className="px-3 py-1.5 rounded-xl bg-white/95 border border-[#D000A8]/25 shadow-sm pointer-events-auto">
+          <div className="flex items-center gap-1.5 text-[11px] font-black text-[#68005F]">
+            <Box className="w-3.5 h-3.5 text-[#68005F]" />
             <span>{isRtl ? currentSceneMeta.titleAr : currentSceneMeta.titleEn}</span>
           </div>
-          <p className="text-[9.5px] font-semibold text-white/80">
+          <p className="text-[9.5px] font-semibold text-[#111111]">
             {isRtl ? currentSceneMeta.subAr : currentSceneMeta.subEn}
           </p>
         </div>
@@ -451,7 +451,7 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
           type="button"
           onClick={() => setIsFullscreen((v) => !v)}
           aria-label={isRtl ? 'تبديل ملء الشاشة' : 'Toggle fullscreen'}
-          className="w-9 h-9 rounded-xl bg-[#260422]/92 border border-[#F5B335]/55 text-[#FFD966] hover:bg-[#38003C] flex items-center justify-center cursor-pointer pointer-events-auto shadow-md"
+          className="w-9 h-9 rounded-xl bg-white/95 border border-[#D000A8]/25 text-[#68005F] hover:border-[#68005F] flex items-center justify-center cursor-pointer pointer-events-auto shadow-sm"
         >
           {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
         </button>
@@ -461,18 +461,18 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
       <div ref={mountRef} className="w-full h-full flex-1 cursor-grab active:cursor-grabbing" />
 
       {webglError && (
-        <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#260422] p-6 text-center">
-          <div className="max-w-xs space-y-2">
-            <p className="text-sm font-black text-[#FFD966]">
+        <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#FAF9F6] p-6 text-center">
+          <div className="max-w-xs space-y-2 rounded-2xl bg-white border border-[#D000A8]/22 p-5 shadow-sm">
+            <p className="text-sm font-black text-[#68005F]">
               {isRtl ? 'تعذر تهيئة العرض ثلاثي الأبعاد' : '3D WebGL Renderer Unavailable'}
             </p>
-            <p className="text-xs text-white/75">{webglError}</p>
+            <p className="text-xs text-[#111111]">{webglError}</p>
           </div>
         </div>
       )}
 
       {/* Single Compact Collapsible Control Dock (<= 15% collapsed, NO backdrop-filter) */}
-      <div className="absolute bottom-2.5 inset-x-2.5 z-20 rounded-2xl bg-[#260422]/94 border border-[#F5B335]/55 p-2 shadow-[0_12px_28px_-6px_rgba(0,0,0,0.85)]">
+      <div className="absolute bottom-2.5 inset-x-2.5 z-20 rounded-2xl bg-white/95 border border-[#D000A8]/25 p-2 shadow-md">
         <div className="flex items-center justify-between gap-1.5">
           {/* Scene Subject Switcher */}
           <div className="flex items-center gap-1 overflow-x-auto scrollbar-none min-w-0">
@@ -485,8 +485,8 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
                   onClick={() => setSceneId(opt.id)}
                   className={`px-2.5 py-1.5 rounded-xl text-[10.5px] font-black whitespace-nowrap cursor-pointer transition-colors ${
                     active
-                      ? 'bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422]'
-                      : 'bg-[#380A34] text-white/85 border border-[#F5B335]/30 hover:border-[#FFD966]'
+                      ? 'basit-glass-btn-primary text-white'
+                      : 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/20 hover:border-[#68005F]'
                   }`}
                 >
                   {isRtl ? opt.titleAr : opt.titleEn}
@@ -503,8 +503,8 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
               title={isRtl ? 'دوران تلقائي' : 'Auto Orbit'}
               className={`w-8 h-8 rounded-xl border flex items-center justify-center cursor-pointer ${
                 autoOrbit
-                  ? 'bg-[#D000A8] border-[#FFD966] text-white shadow-[0_0_12px_rgba(208,0,168,0.5)]'
-                  : 'bg-[#380A34] border-[#F5B335]/40 text-[#FFD966]'
+                  ? 'basit-glass-btn-primary border-[#F5B335] text-white'
+                  : 'bg-[#FAF9F6] border-[#D000A8]/25 text-[#68005F]'
               }`}
             >
               <RotateCw className="w-3.5 h-3.5" />
@@ -514,7 +514,7 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
               type="button"
               onClick={() => setDockExpanded((v) => !v)}
               aria-label={isRtl ? 'خيارات العرض والمواد' : 'Scene options'}
-              className="h-8 px-2.5 rounded-xl bg-[#380A34] border border-[#F5B335]/45 text-[#FFD966] text-[10px] font-black flex items-center gap-1 cursor-pointer"
+              className="h-8 px-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black flex items-center gap-1 cursor-pointer"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               {dockExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
@@ -524,7 +524,7 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
 
         {/* Collapsible Details Panel: Camera Presets + Material Finishes + Exploded View */}
         {dockExpanded && (
-          <div className="mt-2 pt-2 border-t border-[#F5B335]/25 space-y-2">
+          <div className="mt-2 pt-2 border-t border-[#D000A8]/15 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               {/* Camera angle presets */}
               <div className="flex items-center gap-1">
@@ -535,8 +535,8 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
                     onClick={() => setCameraPreset(preset.id)}
                     className={`px-2 py-1 rounded-lg text-[10px] font-black cursor-pointer ${
                       cameraPreset === preset.id
-                        ? 'bg-[#FFD966] text-[#260422]'
-                        : 'bg-[#380A34] text-white/80 border border-[#F5B335]/25'
+                        ? 'basit-glass-btn-primary text-white'
+                        : 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/20'
                     }`}
                   >
                     {isRtl ? preset.labelAr : preset.labelEn}
@@ -554,12 +554,12 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
                     title={isRtl ? fin.labelAr : fin.labelEn}
                     className={`px-2 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer border ${
                       finishId === fin.id
-                        ? 'border-[#FFD966] bg-[#4A0E44] text-white'
-                        : 'border-white/15 bg-[#32072D] text-white/75'
+                        ? 'border-[#68005F] bg-[#FAF9F6] text-[#68005F]'
+                        : 'border-[#D000A8]/20 bg-white text-[#111111]'
                     }`}
                   >
                     <span
-                      className="w-2.5 h-2.5 rounded-full shrink-0"
+                      className="w-2.5 h-2.5 rounded-full shrink-0 border border-black/15"
                       style={{ backgroundColor: fin.swatchHex }}
                     />
                     <span>{isRtl ? fin.labelAr : fin.labelEn}</span>
@@ -569,7 +569,7 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
             </div>
 
             {/* Exploded View Slider */}
-            <label className="flex items-center gap-2 text-[10px] font-bold text-[#FFD966]">
+            <label className="flex items-center gap-2 text-[10px] font-bold text-[#68005F]">
               <Layers className="w-3.5 h-3.5 shrink-0" />
               <span className="whitespace-nowrap">
                 {isRtl ? 'تفكيك الطبقات' : 'Explode Layers'} ({Math.round(explodeFactor * 100)}%)
@@ -581,7 +581,7 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
                 step={0.02}
                 value={explodeFactor}
                 onChange={(e) => setExplodeFactor(Number(e.target.value))}
-                className="flex-1 accent-[#F5B335] cursor-pointer"
+                className="flex-1 accent-[#68005F] cursor-pointer"
               />
             </label>
           </div>

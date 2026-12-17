@@ -125,7 +125,7 @@ export const EGYPT_CATERING_SECTORS: EgyptCateringSectorItem[] = [
     subtitleEn: 'Full camp catering for oil rigs, petroleum & remote border sites',
     badgeAr: 'البريمة والأطراف',
     badgeEn: 'Rigs & Remote',
-    accentBg: 'from-[#0EA5E9] to-[#0284C7]',
+    accentBg: 'from-[#68005F] to-[#D000A8]',
     targetModal: 'quote_tasting',
   },
   {

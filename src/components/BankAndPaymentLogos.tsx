@@ -206,7 +206,7 @@ export const BankLogosStrip: React.FC<{ isRtl?: boolean; compact?: boolean }> = 
 
   return (
     <div className="space-y-2">
-      <div className="text-[11px] font-black text-[#74365C] dark:text-[#F3D29B]">
+      <div className="text-[11px] font-black text-[#68005F]">
         {isRtl ? 'البنوك وشركاء التحويل المؤسسي المعتمدون' : 'Partner Banks'}
       </div>
       <div className={`grid ${compact ? 'grid-cols-4 gap-2' : 'grid-cols-2 sm:grid-cols-4 gap-2.5'}`}>
@@ -214,7 +214,7 @@ export const BankLogosStrip: React.FC<{ isRtl?: boolean; compact?: boolean }> = 
           <div
             key={id}
             title={label}
-            className="p-1.5 rounded-xl bg-white dark:bg-[#33092A] border border-[#E5B869]/50 dark:border-[#E5B869]/45 shadow-2xs flex flex-col items-center justify-center"
+            className="p-1.5 rounded-xl bg-white border border-[#D000A8]/20 shadow-2xs flex flex-col items-center justify-center"
           >
             <div className="w-full max-w-[96px] aspect-[3/2] flex items-center justify-center overflow-hidden">
               <Logo className="w-full h-full object-contain" />
@@ -243,7 +243,7 @@ export const PaymentLogosStrip: React.FC<{ isRtl?: boolean; compact?: boolean }>
 
   return (
     <div className="space-y-2">
-      <div className="text-[11px] font-black text-[#74365C] dark:text-[#F3D29B]">
+      <div className="text-[11px] font-black text-[#68005F]">
         {isRtl ? 'بطاقات وبوابات الدفع المعتمدة' : 'Accepted Cards & Payment Gateways'}
       </div>
       <div className={`grid ${compact ? 'grid-cols-4 gap-1.5' : 'grid-cols-4 sm:grid-cols-8 gap-2'}`}>
@@ -251,7 +251,7 @@ export const PaymentLogosStrip: React.FC<{ isRtl?: boolean; compact?: boolean }>
           <div
             key={id}
             title={label}
-            className="p-1 rounded-xl bg-white dark:bg-[#33092A] border border-[#E5B869]/50 dark:border-[#E5B869]/45 shadow-2xs flex items-center justify-center"
+            className="p-1 rounded-xl bg-white border border-[#D000A8]/20 shadow-2xs flex items-center justify-center"
           >
             <div className="w-full max-w-[78px] aspect-[3/2] flex items-center justify-center overflow-hidden">
               <Logo className="w-full h-full object-contain" />

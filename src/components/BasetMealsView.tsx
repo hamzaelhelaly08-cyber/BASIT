@@ -1,17 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import {
-  HeartHandshake,
-  ShieldAlert,
-  Siren,
-  Phone,
-  Building2,
-  Truck,
-  PackageCheck,
-} from 'lucide-react';
+import { ShieldAlert, Siren } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import { collection, onSnapshot, query, where } from 'firebase/firestore';
 import { VODAFONE_CASH_NUMBER, type LanguageCode } from '../data/phase1Data';
 import { CHARITY_CARAVAN_CARTONS_IMG } from '../data/visitorWorldData';
+import { REAL_ICON_IMAGES } from '../data/realisticIcons';
 import { db } from '../lib/firebase';
 import type { CharityContributionDoc, CharityInitiativeDoc } from '../types/faydEcosystem';
 import { CharityGoodDeedsView } from './CharityGoodDeedsView';
@@ -79,38 +72,40 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
     id: BasetMealCategory;
     titleAr: string;
     titleEn: string;
-    icon: React.ComponentType<{ className?: string }>;
+    image: string;
+    contain?: boolean;
   }[] = [
     {
       id: 'charity',
       titleAr: 'أعمال الخير',
       titleEn: 'Charity Deeds',
-      icon: HeartHandshake,
+      image: REAL_ICON_IMAGES.charity,
     },
     {
       id: 'relief',
       titleAr: 'الإغاثة والكوارث',
       titleEn: 'Disaster Relief',
-      icon: ShieldAlert,
+      image: REAL_ICON_IMAGES.deliveryVan,
+      contain: true,
     },
     {
       id: 'emergency',
       titleAr: 'الوجبات الطارئة',
       titleEn: 'Emergency Meals',
-      icon: Siren,
+      image: REAL_ICON_IMAGES.emergency,
+      contain: true,
     },
   ];
 
   return (
     <div dir={isRtl ? 'rtl' : 'ltr'} className="space-y-4 pb-3">
-      {/* Strictly 3 Categories Switcher */}
+      {/* Strictly 3 Categories Switcher (Frameless Realistic Photos) */}
       <div
         role="tablist"
         aria-label={isRtl ? 'فئات وجبات باسط الثلاث' : 'Three BASIT Meal Categories'}
-        className="basit-royale-card grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl shadow-xs"
+        className="bg-white border border-[#D000A8]/22 grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl shadow-xs"
       >
         {categories.map((cat) => {
-          const Icon = cat.icon;
           const active = activeCategory === cat.id;
           return (
             <button
@@ -119,17 +114,19 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
               aria-selected={active}
               type="button"
               onClick={() => setActiveCategory(cat.id)}
-              className={`min-h-[54px] px-1.5 py-2 rounded-xl text-[11px] font-black flex flex-col items-center justify-center gap-1 text-center leading-tight cursor-pointer transition-all ${
+              className={`min-h-[60px] px-1.5 py-2 rounded-xl text-[11px] font-black flex flex-col items-center justify-center gap-1.5 text-center leading-tight cursor-pointer transition-all ${
                 active
                   ? cat.id === 'emergency'
-                    ? 'bg-[#DC2626] border border-[#FFD966] text-white shadow-sm'
-                    : 'bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966] text-white shadow-sm'
-                  : 'text-white/90 hover:bg-[#38003C]/65'
+                    ? 'bg-[#DC2626] border border-[#F5B335]/70 text-white shadow-sm'
+                    : 'basit-glass-btn-primary text-white shadow-sm'
+                  : 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/15 hover:border-[#68005F]'
               }`}
             >
-              <Icon
-                className={`w-4 h-4 shrink-0 ${
-                  active ? 'text-[#FFD966]' : cat.id === 'emergency' ? 'text-[#FF6B6B]' : 'text-[#FFD966]'
+              <img
+                src={cat.image}
+                alt={isRtl ? cat.titleAr : cat.titleEn}
+                className={`w-7 h-7 shrink-0 ${
+                  cat.contain ? 'object-contain' : 'object-cover rounded-lg'
                 }`}
               />
               <span>{isRtl ? cat.titleAr : cat.titleEn}</span>
@@ -151,10 +148,10 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
         />
       )}
 
-      {/* Category 2: وجبات الإغاثة والكوارث (Visual Card + Concise Icon Specs Only) */}
+      {/* Category 2: وجبات الإغاثة والكوارث (Frameless Realistic Photos) */}
       {activeCategory === 'relief' && (
-        <div className="basit-royale-card rounded-3xl overflow-hidden shadow-xs">
-          <div className="aspect-[16/9] w-full bg-[#38003C] overflow-hidden">
+        <div className="bg-white border border-[#D000A8]/22 rounded-3xl overflow-hidden shadow-sm">
+          <div className="aspect-[16/9] w-full bg-[#FAF9F6] overflow-hidden">
             <img
               src={CHARITY_CARAVAN_CARTONS_IMG}
               alt={isRtl ? 'قافلة الإغاثة والكوارث' : 'Disaster Relief Convoy'}
@@ -162,21 +159,37 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
             />
           </div>
           <div className="p-3.5 space-y-3">
-            <div className="grid grid-cols-2 gap-2 text-[11px] font-black text-white">
-              <div className="p-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/45 flex items-center gap-2">
-                <PackageCheck className="w-4 h-4 text-[#FFD966] shrink-0" />
+            <div className="grid grid-cols-2 gap-2 text-[11px] font-black text-[#111111]">
+              <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/18 flex items-center gap-2">
+                <img
+                  src={REAL_ICON_IMAGES.basitMeals}
+                  alt={isRtl ? 'عبوات إغاثة معقمة' : 'Sealed Packs'}
+                  className="w-8 h-8 object-contain shrink-0"
+                />
                 <span>{isRtl ? 'عبوات إغاثة معقمة' : 'Sealed Packs'}</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/45 flex items-center gap-2">
-                <Truck className="w-4 h-4 text-[#FFD966] shrink-0" />
+              <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/18 flex items-center gap-2">
+                <img
+                  src={REAL_ICON_IMAGES.chefKitchen}
+                  alt={isRtl ? '5 مطابخ مركزية' : '5 Kitchens'}
+                  className="w-8 h-8 rounded-lg object-cover shrink-0"
+                />
                 <span>{isRtl ? '5 مطابخ مركزية' : '5 Kitchens'}</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/45 flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-[#FFD966] shrink-0" />
+              <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/18 flex items-center gap-2">
+                <img
+                  src={REAL_ICON_IMAGES.corporateContract}
+                  alt="ADIB"
+                  className="w-8 h-8 object-contain shrink-0"
+                />
                 <span className="tabular-nums">ADIB: 200000584581</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/45 flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#FFD966] shrink-0" />
+              <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/18 flex items-center gap-2">
+                <img
+                  src={REAL_ICON_IMAGES.cashback}
+                  alt="Vodafone Cash"
+                  className="w-8 h-8 rounded-lg object-cover shrink-0"
+                />
                 <span dir="ltr" className="font-mono">{VODAFONE_CASH_NUMBER}</span>
               </div>
             </div>
@@ -184,29 +197,41 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
             <button
               type="button"
               onClick={onOpenReliefQuoteModal}
-              className="w-full min-h-[46px] rounded-xl bg-[linear-gradient(135deg,#FF3BCF,#D000A8,#750068)] border border-[#FFD966] text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+              className="w-full min-h-[46px] rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-sm"
             >
-              <ShieldAlert className="w-4 h-4 text-[#FFD966]" />
+              <ShieldAlert className="w-4 h-4 text-white" />
               <span>{isRtl ? 'تنسيق قافلة إغاثة' : 'Coordinate Relief Convoy'}</span>
             </button>
           </div>
         </div>
       )}
 
-      {/* Category 3: الوجبات الطارئة (Icon-Driven Concise Specs + Direct CTA) */}
+      {/* Category 3: الوجبات الطارئة (Frameless Realistic Photos) */}
       {activeCategory === 'emergency' && (
-        <div className="basit-royale-card rounded-3xl p-4 space-y-3.5 shadow-xs">
-          <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-black text-white">
-            <div className="p-2.5 rounded-2xl bg-[#68001A]/75 border border-[#FF6B6B]/45 flex flex-col items-center gap-1.5">
-              <Siren className="w-5 h-5 text-[#FF6B6B]" />
+        <div className="bg-white border border-[#D000A8]/22 rounded-3xl p-4 space-y-3.5 shadow-sm">
+          <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-black text-[#111111]">
+            <div className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#DC2626]/25 flex flex-col items-center gap-1.5">
+              <img
+                src={REAL_ICON_IMAGES.emergency}
+                alt={isRtl ? 'استجابة 24/7' : '24/7 Dispatch'}
+                className="w-10 h-10 object-contain"
+              />
               <span>{isRtl ? 'استجابة 24/7' : '24/7 Dispatch'}</span>
             </div>
-            <div className="p-2.5 rounded-2xl bg-[#38003C] border border-[#F5B335]/45 flex flex-col items-center gap-1.5">
-              <PackageCheck className="w-5 h-5 text-[#FFD966]" />
+            <div className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 flex flex-col items-center gap-1.5">
+              <img
+                src={REAL_ICON_IMAGES.basitMeals}
+                alt={isRtl ? '50–5,000+ وجبة' : '50–5,000+ Meals'}
+                className="w-10 h-10 object-contain"
+              />
               <span>{isRtl ? '50–5,000+ وجبة' : '50–5,000+ Meals'}</span>
             </div>
-            <div className="p-2.5 rounded-2xl bg-[#38003C] border border-[#F5B335]/45 flex flex-col items-center gap-1.5">
-              <Truck className="w-5 h-5 text-[#FFD966]" />
+            <div className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 flex flex-col items-center gap-1.5">
+              <img
+                src={REAL_ICON_IMAGES.deliveryVan}
+                alt={isRtl ? 'كافة المحافظات' : 'Nationwide'}
+                className="w-10 h-10 object-contain"
+              />
               <span>{isRtl ? 'كافة المحافظات' : 'Nationwide'}</span>
             </div>
           </div>
@@ -214,7 +239,7 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
           <button
             type="button"
             onClick={onOpenEmergencyModal}
-            className="w-full min-h-[48px] rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] border border-[#FFD966]/70 text-white text-sm font-black flex items-center justify-center gap-2 cursor-pointer shadow-md"
+            className="w-full min-h-[48px] rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] border border-[#F5B335]/70 text-white text-sm font-black flex items-center justify-center gap-2 cursor-pointer shadow-md"
           >
             <Siren className="w-4 h-4 text-white" />
             <span>{isRtl ? 'طلب وجبات طوارئ فوري' : 'Dispatch Emergency Meals'}</span>

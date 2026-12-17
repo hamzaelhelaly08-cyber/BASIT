@@ -49,15 +49,13 @@ export const InternalNavigationBar: React.FC<InternalNavigationBarProps> = ({
   const BackIcon = isRtl ? ArrowRight : ArrowLeft;
 
   return (
-    <div className="bg-slate-900/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-[#D41872]/35 text-white px-4 sm:px-6 py-3 rounded-2xl shadow-lg mb-6 flex flex-wrap items-center justify-between gap-3 select-none">
-      
+    <div className="bg-white/95 backdrop-blur-md border border-[#D000A8]/22 text-[#111111] px-4 sm:px-6 py-3 rounded-2xl shadow-sm mb-6 flex flex-wrap items-center justify-between gap-3 select-none">
       {/* 3 Main Required Action Buttons: Home, Back, Logout */}
       <div className="flex items-center gap-2">
-        
         {/* 1. HOME BUTTON */}
         <button
           onClick={onGoHome}
-          className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#D41872] hover:bg-[#8F0E54] text-white font-black text-xs shadow-md transition-all cursor-pointer transform hover:-translate-y-0.5"
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl basit-glass-btn-primary text-white font-black text-xs shadow-sm transition-all cursor-pointer transform hover:-translate-y-0.5"
           title={isRtl ? 'الرئيسية — العودة للواجهة الرئيسية لدورك' : 'Home — Return to role dashboard'}
         >
           <Home className="w-4 h-4" />
@@ -68,47 +66,45 @@ export const InternalNavigationBar: React.FC<InternalNavigationBarProps> = ({
         <button
           onClick={onGoBack}
           disabled={!canGoBack}
-          className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition-all cursor-pointer ${
+          className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#D000A8]/25 bg-white hover:border-[#68005F] text-[#111111] font-bold text-xs transition-all cursor-pointer ${
             !canGoBack ? 'opacity-50 cursor-not-allowed' : 'hover:-translate-y-0.5'
           }`}
           title={isRtl ? 'الرجوع للصفحة السابقة' : 'Back to previous page'}
         >
-          <BackIcon className="w-4 h-4 text-[#D41872]" />
+          <BackIcon className="w-4 h-4 text-[#68005F]" />
           <span>{isRtl ? 'الرجوع' : 'Back'}</span>
         </button>
 
         {/* 3. LOGOUT BUTTON */}
         <button
           onClick={onLogout}
-          className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 hover:text-rose-300 font-bold text-xs transition-all cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition-all cursor-pointer"
           title={isRtl ? 'إنهاء الجلسة وتسجيل الخروج' : 'Logout & terminate session'}
         >
           <LogOut className="w-4 h-4" />
           <span>{isRtl ? 'تسجيل الخروج' : 'Logout'}</span>
         </button>
-
       </div>
 
       {/* Middle: Active View Breadcrumb Indicator */}
-      <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/60 border border-slate-800 text-xs">
+      <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/18 text-xs">
         <span className="w-2 h-2 rounded-full bg-emerald-500" />
-        <span className="text-slate-400">{isRtl ? 'الموقع الحالي:' : 'Current View:'}</span>
-        <span className="font-bold text-[#D41872]">{isRtl ? currentViewTitleAr : currentViewTitleEn}</span>
+        <span className="text-[#4A4A4A]">{isRtl ? 'الموقع الحالي:' : 'Current View:'}</span>
+        <span className="font-bold text-[#68005F]">{isRtl ? currentViewTitleAr : currentViewTitleEn}</span>
       </div>
 
       {/* Right Zone: User Profile Badge, Install PWA, Theme & Lang */}
       <div className="flex items-center gap-2">
-        
         {/* User Identity Pill */}
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700/80 text-xs">
-          <div className="w-6 h-6 rounded-full bg-[#D41872] text-white font-black text-[10px] flex items-center justify-center shrink-0">
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-xs">
+          <div className="w-6 h-6 rounded-full basit-icon-frame-3d bg-white text-[#68005F] font-black text-[10px] flex items-center justify-center shrink-0">
             {activeAccount?.avatarText || currentRole.avatarText}
           </div>
           <div className="text-right leading-tight">
-            <span className="font-bold text-white block text-[11px] truncate max-w-[130px]">
+            <span className="font-bold text-[#111111] block text-[11px] truncate max-w-[130px]">
               {activeAccount?.fullNameAr || currentRole.nameAr}
             </span>
-            <span className="text-[10px] text-[#D41872] font-medium truncate max-w-[130px] block">
+            <span className="text-[10px] text-[#68005F] font-semibold truncate max-w-[130px] block">
               {activeAccount?.jobTitleAr || currentRole.titleAr.split('(')[0]}
             </span>
           </div>
@@ -120,7 +116,7 @@ export const InternalNavigationBar: React.FC<InternalNavigationBarProps> = ({
         {/* Theme Toggle */}
         <button
           onClick={onToggleTheme}
-          className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[#D41872] transition-colors cursor-pointer"
+          className="p-2 rounded-xl bg-white border border-[#D000A8]/22 text-[#68005F] transition-colors cursor-pointer"
           title={isDark ? (isRtl ? 'الوضع الفاتح' : 'Light Mode') : (isRtl ? 'الوضع الداكن' : 'Dark Mode')}
         >
           {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -129,15 +125,13 @@ export const InternalNavigationBar: React.FC<InternalNavigationBarProps> = ({
         {/* Language Toggle */}
         <button
           onClick={onToggleLang}
-          className="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition-colors flex items-center gap-1 cursor-pointer"
+          className="px-2.5 py-1.5 rounded-xl bg-white border border-[#D000A8]/22 text-[#111111] font-bold text-xs transition-colors flex items-center gap-1 cursor-pointer"
           title={isRtl ? 'Switch to English' : 'التحويل إلى العربية'}
         >
-          <Globe className="w-3.5 h-3.5 text-[#D41872]" />
+          <Globe className="w-3.5 h-3.5 text-[#68005F]" />
           <span>{isRtl ? 'EN' : 'عربي'}</span>
         </button>
-
       </div>
-
     </div>
   );
 };

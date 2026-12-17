@@ -1019,6 +1019,43 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidMealReminderSettings(data) {
+      return data.keys().hasAll(['uid', 'enabled', 'browserPushEnabled', 'leadMinutesBefore', 'cateringLeadHours', 'breakfastEnabled', 'breakfastTime', 'lunchEnabled', 'lunchTime', 'dinnerEnabled', 'dinnerTime', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'enabled', 'browserPushEnabled', 'leadMinutesBefore', 'cateringLeadHours', 'breakfastEnabled', 'breakfastTime', 'lunchEnabled', 'lunchTime', 'dinnerEnabled', 'dinnerTime', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.enabled is bool
+        && data.browserPushEnabled is bool
+        && data.leadMinutesBefore is number && data.leadMinutesBefore >= 5 && data.leadMinutesBefore <= 180
+        && data.cateringLeadHours is number && data.cateringLeadHours >= 1 && data.cateringLeadHours <= 72
+        && data.breakfastEnabled is bool
+        && isValidString(data.breakfastTime, 4, 8) && data.breakfastTime.matches('^[0-2][0-9]:[0-5][0-9]$')
+        && data.lunchEnabled is bool
+        && isValidString(data.lunchTime, 4, 8) && data.lunchTime.matches('^[0-2][0-9]:[0-5][0-9]$')
+        && data.dinnerEnabled is bool
+        && isValidString(data.dinnerTime, 4, 8) && data.dinnerTime.matches('^[0-2][0-9]:[0-5][0-9]$')
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSmartReminder(data) {
+      return data.keys().hasAll(['reminderId', 'uid', 'kind', 'titleAr', 'titleEn', 'notes', 'scheduledDate', 'scheduledTime', 'repeatDaily', 'relatedRefId', 'targetRoute', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['reminderId', 'uid', 'kind', 'titleAr', 'titleEn', 'notes', 'scheduledDate', 'scheduledTime', 'repeatDaily', 'relatedRefId', 'targetRoute', 'status', 'createdAt', 'updatedAt'])
+        && isValidId(data.reminderId)
+        && data.reminderId.size() >= 3
+        && isValidId(data.uid)
+        && data.kind in ['meal_slot', 'catering_order', 'factory_shift', 'rfq_followup']
+        && isValidString(data.titleAr, 2, 140)
+        && isValidString(data.titleEn, 2, 140)
+        && isValidString(data.notes, 0, 400)
+        && isValidString(data.scheduledDate, 8, 20)
+        && isValidString(data.scheduledTime, 4, 8) && data.scheduledTime.matches('^[0-2][0-9]:[0-5][0-9]$')
+        && data.repeatDaily is bool
+        && isValidString(data.relatedRefId, 0, 128)
+        && isValidString(data.targetRoute, 2, 64)
+        && data.status in ['active', 'snoozed', 'completed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // =========================================================================
     // COLLECTION MATCH BLOCKS (100% Coverage of blueprint paths)
     // =========================================================================
@@ -2450,6 +2487,58 @@ service cloud.firestore {
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewNote', 'updatedAt']);
       allow delete: if isValidId(requestId) && isAdmin();
+    }
+
+    // =========================================================================
+    // SMART NOTIFICATIONS & DAILY MEAL / CATERING REMINDERS
+    // =========================================================================
+    match /meal_reminder_settings/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isBootstrappedAdmin() || (isSignedIn() && existing().uid == request.auth.uid);
+      allow create, update: if isValidId(uid)
+        && (isOwner(uid) || isAdmin())
+        && isValidMealReminderSettings(incoming())
+        && incoming().uid == uid
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(uid) && (isOwner(uid) || isAdmin());
+    }
+
+    match /smart_reminders/{reminderId} {
+      allow get: if isValidId(reminderId) && isSignedIn() && (existing().uid == request.auth.uid || isAdmin());
+      allow list: if isBootstrappedAdmin() || (isSignedIn() && existing().uid == request.auth.uid);
+      allow create: if isValidId(reminderId)
+        && isSignedIn()
+        && isValidSmartReminder(incoming())
+        && incoming().reminderId == reminderId
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(reminderId)
+        && isSignedIn()
+        && isValidSmartReminder(incoming())
+        && incoming().reminderId == existing().reminderId
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            existing().uid == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'kind',
+              'titleAr',
+              'titleEn',
+              'notes',
+              'scheduledDate',
+              'scheduledTime',
+              'repeatDaily',
+              'relatedRefId',
+              'targetRoute',
+              'status',
+              'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(reminderId) && isSignedIn() && (existing().uid == request.auth.uid || isAdmin());
     }
   }
 }

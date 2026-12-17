@@ -1197,21 +1197,21 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
   const amountWords = `${numberToEnglishWords(accountingTotals.grandTotal)} ${currencyWordsLabel(activeState.accounting.currency)} ONLY.`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-1.5 sm:p-4 bg-[#250027]/85 backdrop-blur-md overflow-y-auto">
-      <div className="w-full max-w-6xl rounded-2xl basit-royale-card border border-[#F5B335] shadow-2xl flex flex-col max-h-[96vh] text-white overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-1.5 sm:p-4 bg-black/45 backdrop-blur-md overflow-y-auto">
+      <div className="w-full max-w-6xl rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/25 shadow-2xl flex flex-col max-h-[96vh] text-[#111111] overflow-hidden">
         {/* Controls Toolbar */}
-        <div className="p-2.5 sm:p-4 border-b border-[#F5B335]/35 flex flex-wrap items-center justify-between gap-2 bg-[#38003C] print:hidden">
+        <div className="p-2.5 sm:p-4 border-b border-[#D000A8]/20 flex flex-wrap items-center justify-between gap-2 bg-white print:hidden">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-[11px] font-mono font-bold text-[#FFD966] truncate">
+            <span className="text-[11px] font-mono font-bold text-[#68005F] truncate">
               {doc.documentNumber}
             </span>
-            <span className="text-xs sm:text-sm font-black text-white truncate">
+            <span className="text-xs sm:text-sm font-black text-[#111111] truncate">
               معاينة وتعديل وحسابات المستند (A4)
             </span>
           </div>
 
           {/* Template Switcher */}
-          <div className="flex items-center gap-1 bg-[#250027] border border-[#F5B335]/40 p-1 rounded-xl text-[11px] font-bold overflow-x-auto max-w-full">
+          <div className="flex items-center gap-1 bg-[#FAF9F6] border border-[#D000A8]/20 p-1 rounded-xl text-[11px] font-bold overflow-x-auto max-w-full">
             {(
               [
                 ['commercial_invoice', 'فاتورة تجارية (Invoice)'],
@@ -1233,7 +1233,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                 className={`px-2.5 py-1.5 rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                   docType === key
                     ? 'basit-glass-btn-primary text-white shadow-xs'
-                    : 'text-[#F8D7EA] hover:bg-[#4A004F] hover:text-[#FFD966]'
+                    : 'text-[#111111] hover:bg-white hover:text-[#68005F]'
                 }`}
               >
                 {label}
@@ -1245,7 +1245,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
             <button
               type="button"
               onClick={() => setGeminiModalOpen(true)}
-              className="px-3 py-1.5 rounded-xl bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422] font-black text-[11px] flex items-center gap-1.5 cursor-pointer shadow-md"
+              className="px-3 py-1.5 rounded-xl basit-glass-btn-primary text-white font-black text-[11px] flex items-center gap-1.5 cursor-pointer shadow-md"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>مساعد Gemini الصوتي</span>
@@ -1256,8 +1256,8 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
               onClick={() => setIsEditMode((p) => !p)}
               className={`px-3 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1.5 cursor-pointer border transition-all ${
                 isEditMode
-                  ? 'basit-glass-btn-primary text-white shadow-md'
-                  : 'bg-[#4A004F] border-[#F5B335]/70 text-[#FFD966] hover:bg-[#750068]'
+                  ? 'basit-glass-btn-primary text-white shadow-md border-transparent'
+                  : 'bg-[#FAF9F6] border-[#D000A8]/25 text-[#68005F] hover:border-[#68005F]'
               }`}
             >
               <Pencil className="w-3.5 h-3.5" />
@@ -1267,10 +1267,10 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
             <button
               type="button"
               onClick={() => setFitToScreen((p) => !p)}
-              className="px-2.5 py-1.5 rounded-xl bg-[#4A004F] border border-[#F5B335]/50 text-[#FFD966] font-bold text-[11px] flex items-center gap-1 cursor-pointer hover:bg-[#750068]"
+              className="px-2.5 py-1.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#111111] font-bold text-[11px] flex items-center gap-1 cursor-pointer hover:border-[#68005F]"
               title="تبديل ملاءمة الورقة مع شاشة الموبايل"
             >
-              {fitToScreen ? <Maximize2 className="w-3.5 h-3.5" /> : <Minimize2 className="w-3.5 h-3.5" />}
+              {fitToScreen ? <Maximize2 className="w-3.5 h-3.5 text-[#68005F]" /> : <Minimize2 className="w-3.5 h-3.5 text-[#68005F]" />}
               <span>{fitToScreen ? 'حجم 100%' : 'ملائمة الشاشة'}</span>
             </button>
 
@@ -1279,11 +1279,11 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
               onClick={() => setIncludeExtendedTestRows((p) => !p)}
               className={`px-2.5 py-1.5 rounded-xl font-bold text-[11px] flex items-center gap-1 cursor-pointer border ${
                 includeExtendedTestRows
-                  ? 'basit-glass-btn-yellow text-[#250027] border-[#FFE89E]'
-                  : 'bg-[#4A004F] border-[#F5B335]/50 text-white hover:bg-[#750068]'
+                  ? 'basit-glass-btn-primary text-white border-transparent'
+                  : 'bg-[#FAF9F6] border-[#D000A8]/25 text-[#111111] hover:border-[#68005F]'
               }`}
             >
-              <Layers className={`w-3.5 h-3.5 ${includeExtendedTestRows ? 'text-[#250027]' : 'text-[#FFD966]'}`} />
+              <Layers className={`w-3.5 h-3.5 ${includeExtendedTestRows ? 'text-white' : 'text-[#68005F]'}`} />
               <span>{includeExtendedTestRows ? `${itemPages.length} صفحة` : 'تعدد الصفحات'}</span>
             </button>
 
@@ -1291,7 +1291,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
               type="button"
               onClick={handleDownloadPdf}
               disabled={isExportingPdf}
-              className="px-3.5 py-1.5 rounded-xl basit-glass-btn-yellow disabled:opacity-60 font-black text-[11px] flex items-center gap-1.5 shadow-md cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-60 font-black text-[11px] flex items-center gap-1.5 shadow-md cursor-pointer"
             >
               {isExportingPdf ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
               <span>{isExportingPdf ? 'جاري التجهيز...' : 'PDF'}</span>
@@ -1302,23 +1302,23 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
               onClick={handlePrint}
               className="px-3.5 py-1.5 rounded-xl basit-glass-btn-primary text-white font-black text-[11px] flex items-center gap-1.5 shadow-md cursor-pointer"
             >
-              <Printer className="w-3.5 h-3.5 text-[#FFD966]" />
+              <Printer className="w-3.5 h-3.5 text-white" />
               <span>طباعة A4</span>
             </button>
 
             <button
               type="button"
               onClick={() => setIsPreviewExpanded((p) => !p)}
-              className="px-2.5 py-1.5 rounded-xl bg-[#4A004F] border border-[#F5B335]/40 text-white font-bold text-[11px] flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 hover:border-[#68005F] text-[#68005F] font-bold text-[11px] flex items-center gap-1 cursor-pointer"
             >
-              <Eye className="w-3.5 h-3.5 text-[#FFD966]" />
+              <Eye className="w-3.5 h-3.5" />
             </button>
 
             <button
               type="button"
               onClick={onClose}
               aria-label="إغلاق"
-              className="p-1.5 rounded-xl bg-[#4A004F] text-[#FFD966] hover:text-white hover:bg-[#750068] border border-[#F5B335]/50 cursor-pointer"
+              className="p-1.5 rounded-xl bg-[#FAF9F6] text-[#111111] hover:border-[#68005F] border border-[#D000A8]/25 cursor-pointer"
             >
               <X className="w-4.5 h-4.5" />
             </button>
@@ -1330,22 +1330,22 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
           <div
             className={`px-4 py-2 text-xs font-bold flex items-center justify-between gap-3 border-b print:hidden ${
               pdfFeedback.type === 'success'
-                ? 'bg-[#4A004F] text-[#FFD966] border-[#FFD966]/70'
-                : 'bg-rose-950/85 text-rose-200 border-rose-500'
+                ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
+                : 'bg-rose-50 text-rose-900 border-rose-200'
             }`}
           >
             <div className="flex items-center gap-2">
               {pdfFeedback.type === 'success' ? (
-                <CheckCircle2 className="w-4 h-4 text-[#FFD966] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               ) : (
-                <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
               )}
               <span>{pdfFeedback.text}</span>
             </div>
             <button
               type="button"
               onClick={() => setPdfFeedback(null)}
-              className="text-xs underline cursor-pointer text-[#FFD966]"
+              className="text-xs underline cursor-pointer text-[#68005F]"
             >
               إخفاء
             </button>
@@ -1353,22 +1353,22 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
         )}
 
         {/* Main Scrollable Content: Interactive Edit Panel + Scaled A4 Sheets */}
-        <div className="flex-1 overflow-y-auto bg-[#1D041B]">
+        <div className="flex-1 overflow-y-auto bg-[#FAF9F6]">
           {isEditMode && (
             <div
               dir="rtl"
-              className="p-3 sm:p-5 bg-[#2D0030] border-b-2 border-[#F5B335]/50 space-y-4 print:hidden text-white"
+              className="p-3 sm:p-5 bg-white border-b border-[#D000A8]/20 space-y-4 print:hidden text-[#111111]"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-[#F5B335]/30">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-[#D000A8]/15">
                 <div className="flex items-center gap-2">
-                  <div className="w-9 h-9 rounded-xl basit-islamic-royal-surface text-white flex items-center justify-center shrink-0">
-                    <Calculator className="w-4 h-4 text-[#FFD966]" />
+                  <div className="basit-icon-frame-3d w-9 h-9 rounded-xl text-[#68005F] flex items-center justify-center shrink-0">
+                    <Calculator className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-black text-white">
+                    <h3 className="text-sm font-black text-[#68005F]">
                       محرر الفاتورة التجارية وبوالص الشحن والمستندات
                     </h3>
-                    <p className="text-[11px] font-medium text-[#F8D7EA]">
+                    <p className="text-[11px] font-medium text-[#111111]">
                       استخدم المايك الصوتي أو عدّل البيانات وسيتم تحديث المعاينة وملف PDF فوراً.
                     </p>
                   </div>
@@ -1388,7 +1388,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                   <button
                     type="button"
                     onClick={handleRecalculateAll}
-                    className="min-h-[38px] px-3 py-1.5 rounded-xl basit-glass-btn-yellow text-xs font-black flex items-center gap-1.5 cursor-pointer"
+                    className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 hover:border-[#68005F] text-[#68005F] text-xs font-black flex items-center gap-1.5 cursor-pointer"
                   >
                     <Calculator className="w-3.5 h-3.5" />
                     <span>احتساب الإجمالي</span>
@@ -1398,16 +1398,16 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                     onClick={handleAddItemRow}
                     className="min-h-[38px] px-3 py-1.5 rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center gap-1.5 cursor-pointer"
                   >
-                    <Plus className="w-3.5 h-3.5 text-[#FFD966]" />
+                    <Plus className="w-3.5 h-3.5 text-white" />
                     <span>إضافة صنف</span>
                   </button>
                   {hasCustomEdits && (
                     <button
                       type="button"
                       onClick={handleResetCurrentTemplate}
-                      className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-[#FFD966] text-xs font-bold flex items-center gap-1.5 cursor-pointer hover:bg-[#4A004F]"
+                      className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#111111] text-xs font-bold flex items-center gap-1.5 cursor-pointer hover:border-[#68005F]"
                     >
-                      <RotateCcw className="w-3.5 h-3.5" />
+                      <RotateCcw className="w-3.5 h-3.5 text-[#68005F]" />
                       <span>الافتراضي</span>
                     </button>
                   )}
@@ -1417,37 +1417,37 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
               {/* Header & Maritime Refs */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
                 <div>
-                  <label className="block font-black text-[#FFD966] mb-1">رقم الفاتورة / المستند</label>
+                  <label className="block font-black text-[#111111] mb-1">رقم الفاتورة / المستند</label>
                   <input
                     type="text"
                     dir="ltr"
                     value={activeState.doc.documentNumber}
                     onChange={(e) => handleUpdateDocField('documentNumber', e.target.value)}
-                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-mono font-bold focus:outline-none focus:border-[#68005F]"
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-[#FFD966] mb-1">تاريخ الإصدار (DATE)</label>
+                  <label className="block font-black text-[#111111] mb-1">تاريخ الإصدار (DATE)</label>
                   <input
                     type="date"
                     dir="ltr"
                     value={activeState.doc.issueDate}
                     onChange={(e) => handleUpdateDocField('issueDate', e.target.value)}
-                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-mono font-bold focus:outline-none focus:border-[#68005F]"
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-[#FFD966] mb-1">بوليصة الشحن (BL NO.)</label>
+                  <label className="block font-black text-[#111111] mb-1">بوليصة الشحن (BL NO.)</label>
                   <input
                     type="text"
                     dir="ltr"
                     value={activeState.doc.blNumber || ''}
                     onChange={(e) => handleUpdateDocField('blNumber', e.target.value)}
-                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-mono font-bold focus:outline-none focus:border-[#68005F]"
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-[#FFD966] mb-1">ACID NO. / الحجز (BOOKING)</label>
+                  <label className="block font-black text-[#111111] mb-1">ACID NO. / الحجز (BOOKING)</label>
                   <div className="grid grid-cols-2 gap-1.5">
                     <input
                       type="text"
@@ -1455,7 +1455,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                       placeholder="ACID"
                       value={activeState.doc.acidNumber || ''}
                       onChange={(e) => handleUpdateDocField('acidNumber', e.target.value)}
-                      className="w-full min-h-[36px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                      className="w-full min-h-[36px] px-2 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-mono font-bold focus:outline-none focus:border-[#68005F]"
                     />
                     <input
                       type="text"
@@ -1463,93 +1463,93 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                       placeholder="Booking"
                       value={activeState.doc.bookingRef || ''}
                       onChange={(e) => handleUpdateDocField('bookingRef', e.target.value)}
-                      className="w-full min-h-[36px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                      className="w-full min-h-[36px] px-2 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-mono font-bold focus:outline-none focus:border-[#68005F]"
                     />
                   </div>
                 </div>
 
                 {/* Exporter & Consignee */}
                 <div>
-                  <label className="block font-black text-[#FFD966] mb-1">1. المُصدّر / الشاحن (Exporter)</label>
+                  <label className="block font-black text-[#111111] mb-1">1. المُصدّر / الشاحن (Exporter)</label>
                   <input
                     type="text"
                     value={activeState.doc.exporterName || ''}
                     onChange={(e) => handleUpdateDocField('exporterName', e.target.value)}
-                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-bold focus:outline-none focus:border-[#68005F]"
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-[#FFD966] mb-1">4. المستورد / العميل (Consignee)</label>
+                  <label className="block font-black text-[#111111] mb-1">4. المستورد / العميل (Consignee)</label>
                   <input
                     type="text"
                     value={activeState.doc.recipientName}
                     onChange={(e) => handleUpdateDocField('recipientName', e.target.value)}
-                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-bold focus:outline-none focus:border-[#68005F]"
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-[#FFD966] mb-1">عنوان المستورد / الجهة</label>
+                  <label className="block font-black text-[#111111] mb-1">عنوان المستورد / الجهة</label>
                   <input
                     type="text"
                     value={activeState.doc.recipientOrg}
                     onChange={(e) => handleUpdateDocField('recipientOrg', e.target.value)}
-                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-bold focus:outline-none focus:border-[#68005F]"
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-[#FFD966] mb-1">2. طرف الإخطار (Notify Party)</label>
+                  <label className="block font-black text-[#111111] mb-1">2. طرف الإخطار (Notify Party)</label>
                   <input
                     type="text"
                     value={activeState.doc.notifyPartyName || ''}
                     onChange={(e) => handleUpdateDocField('notifyPartyName', e.target.value)}
-                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-bold focus:outline-none focus:border-[#68005F]"
                   />
                 </div>
 
                 {/* Shipping Details */}
                 <div>
-                  <label className="block font-black text-[#FFD966] mb-1">ميناء الشحن (POL)</label>
+                  <label className="block font-black text-[#111111] mb-1">ميناء الشحن (POL)</label>
                   <input
                     type="text"
                     value={activeState.doc.shippingDetails?.portOfLoading || ''}
                     onChange={(e) => handleUpdateShipping('portOfLoading', e.target.value)}
-                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-bold focus:outline-none focus:border-[#68005F]"
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-[#FFD966] mb-1">ميناء الوصول (POD)</label>
+                  <label className="block font-black text-[#111111] mb-1">ميناء الوصول (POD)</label>
                   <input
                     type="text"
                     value={activeState.doc.shippingDetails?.portOfDischarge || ''}
                     onChange={(e) => handleUpdateShipping('portOfDischarge', e.target.value)}
-                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-bold focus:outline-none focus:border-[#68005F]"
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-[#FFD966] mb-1">السفينة / شروط الشحن (Incoterms)</label>
+                  <label className="block font-black text-[#111111] mb-1">السفينة / شروط الشحن (Incoterms)</label>
                   <input
                     type="text"
                     value={activeState.doc.shippingDetails?.incoterms || ''}
                     onChange={(e) => handleUpdateShipping('incoterms', e.target.value)}
-                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
+                    className="w-full min-h-[36px] px-2.5 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-bold focus:outline-none focus:border-[#68005F]"
                   />
                 </div>
                 <div>
-                  <label className="block font-black text-[#FFD966] mb-1">رقم الحاوية / الوزن القائم</label>
+                  <label className="block font-black text-[#111111] mb-1">رقم الحاوية / الوزن القائم</label>
                   <div className="grid grid-cols-2 gap-1.5">
                     <input
                       type="text"
                       placeholder="Container"
                       value={activeState.doc.cargoSummary?.containerNo || ''}
                       onChange={(e) => handleUpdateCargo('containerNo', e.target.value)}
-                      className="w-full min-h-[36px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                      className="w-full min-h-[36px] px-2 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-mono font-bold focus:outline-none focus:border-[#68005F]"
                     />
                     <input
                       type="text"
                       placeholder="Gross Weight"
                       value={activeState.doc.cargoSummary?.grossWeight || ''}
                       onChange={(e) => handleUpdateCargo('grossWeight', e.target.value)}
-                      className="w-full min-h-[36px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                      className="w-full min-h-[36px] px-2 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-mono font-bold focus:outline-none focus:border-[#68005F]"
                     />
                   </div>
                 </div>
@@ -1557,68 +1557,68 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
 
               {/* Editable Goods / Line Items */}
               <div className="space-y-2">
-                <h4 className="text-xs font-black text-[#FFD966]">
+                <h4 className="text-xs font-black text-[#68005F]">
                   بنود البضائع والخدمات ({activeState.doc.items.length} بند)
                 </h4>
                 <div className="space-y-2 max-h-[260px] overflow-y-auto pe-1">
                   {activeState.doc.items.map((item, idx) => (
                     <div
                       key={`edit-row-${idx}`}
-                      className="p-2.5 rounded-xl basit-glass-tile border border-[#F5B335]/45 grid grid-cols-1 md:grid-cols-12 gap-2 items-center text-xs"
+                      className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/20 grid grid-cols-1 md:grid-cols-12 gap-2 items-center text-xs"
                     >
                       <div className="md:col-span-2 space-y-1">
-                        <span className="text-[10px] font-bold text-[#FFD966]">العلامات / HS Code</span>
+                        <span className="text-[10px] font-bold text-[#4A4A4A]">العلامات / HS Code</span>
                         <div className="grid grid-cols-2 gap-1">
                           <input
                             type="text"
                             placeholder="Marks"
                             value={item.marksAndNos || ''}
                             onChange={(e) => handleUpdateItem(idx, 'marksAndNos', e.target.value)}
-                            className="w-full min-h-[34px] px-1.5 rounded-lg bg-[#38003C] text-white border border-[#F5B335]/50 font-mono text-[11px]"
+                            className="w-full min-h-[34px] px-1.5 rounded-lg bg-white text-[#111111] border border-[#D000A8]/25 font-mono text-[11px]"
                           />
                           <input
                             type="text"
                             placeholder="HS"
                             value={item.hsCode || ''}
                             onChange={(e) => handleUpdateItem(idx, 'hsCode', e.target.value)}
-                            className="w-full min-h-[34px] px-1.5 rounded-lg bg-[#38003C] text-white border border-[#F5B335]/50 font-mono text-[11px]"
+                            className="w-full min-h-[34px] px-1.5 rounded-lg bg-white text-[#111111] border border-[#D000A8]/25 font-mono text-[11px]"
                           />
                         </div>
                       </div>
                       <div className="md:col-span-4 space-y-1">
-                        <span className="text-[10px] font-bold text-[#FFD966]">#{idx + 1} وصف البضاعة / الصنف</span>
+                        <span className="text-[10px] font-bold text-[#4A4A4A]">#{idx + 1} وصف البضاعة / الصنف</span>
                         <input
                           type="text"
                           value={item.description}
                           onChange={(e) => handleUpdateItem(idx, 'description', e.target.value)}
-                          className="w-full min-h-[34px] px-2 rounded-lg bg-[#38003C] text-white border border-[#F5B335]/50 font-bold"
+                          className="w-full min-h-[34px] px-2 rounded-lg bg-white text-[#111111] border border-[#D000A8]/25 font-bold"
                         />
                       </div>
                       <div className="md:col-span-2 space-y-1">
-                        <span className="text-[10px] font-bold text-[#FFD966]">الكمية (Qty)</span>
+                        <span className="text-[10px] font-bold text-[#4A4A4A]">الكمية (Qty)</span>
                         <input
                           type="text"
                           value={String(item.quantity ?? '')}
                           onChange={(e) => handleUpdateItem(idx, 'quantity', e.target.value)}
-                          className="w-full min-h-[34px] px-2 rounded-lg bg-[#38003C] text-white border border-[#F5B335]/50 font-bold tabular-nums"
+                          className="w-full min-h-[34px] px-2 rounded-lg bg-white text-[#111111] border border-[#D000A8]/25 font-bold tabular-nums"
                         />
                       </div>
                       <div className="md:col-span-1 space-y-1">
-                        <span className="text-[10px] font-bold text-[#FFD966]">السعر</span>
+                        <span className="text-[10px] font-bold text-[#4A4A4A]">السعر</span>
                         <input
                           type="text"
                           value={String(item.unitPrice ?? '')}
                           onChange={(e) => handleUpdateItem(idx, 'unitPrice', e.target.value)}
-                          className="w-full min-h-[34px] px-2 rounded-lg bg-[#38003C] text-white border border-[#F5B335]/50 font-bold tabular-nums"
+                          className="w-full min-h-[34px] px-2 rounded-lg bg-white text-[#111111] border border-[#D000A8]/25 font-bold tabular-nums"
                         />
                       </div>
                       <div className="md:col-span-2 space-y-1">
-                        <span className="text-[10px] font-bold text-[#FFD966]">الإجمالي</span>
+                        <span className="text-[10px] font-bold text-[#4A4A4A]">الإجمالي</span>
                         <input
                           type="text"
                           value={String(item.totalPrice ?? '')}
                           onChange={(e) => handleUpdateItem(idx, 'totalPrice', e.target.value, false)}
-                          className="w-full min-h-[34px] px-2 rounded-lg bg-[#38003C] border border-[#FFD966]/70 font-black text-[#FFD966] tabular-nums"
+                          className="w-full min-h-[34px] px-2 rounded-lg bg-white border border-[#D000A8]/35 font-black text-[#68005F] tabular-nums"
                         />
                       </div>
                       <div className="md:col-span-1 flex items-center justify-end gap-1 pt-3 md:pt-4">
@@ -1626,7 +1626,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                           type="button"
                           onClick={() => handleMoveItemRow(idx, -1)}
                           disabled={idx === 0}
-                          className="p-1 rounded-lg bg-[#38003C] border border-[#F5B335]/50 text-[#FFD966] disabled:opacity-35 cursor-pointer"
+                          className="p-1 rounded-lg bg-white border border-[#D000A8]/25 text-[#68005F] disabled:opacity-35 cursor-pointer"
                         >
                           <ArrowUp className="w-3.5 h-3.5" />
                         </button>
@@ -1634,7 +1634,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                           type="button"
                           onClick={() => handleMoveItemRow(idx, 1)}
                           disabled={idx === activeState.doc.items.length - 1}
-                          className="p-1 rounded-lg bg-[#38003C] border border-[#F5B335]/50 text-[#FFD966] disabled:opacity-35 cursor-pointer"
+                          className="p-1 rounded-lg bg-white border border-[#D000A8]/25 text-[#68005F] disabled:opacity-35 cursor-pointer"
                         >
                           <ArrowDown className="w-3.5 h-3.5" />
                         </button>
@@ -1642,7 +1642,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                           type="button"
                           onClick={() => handleRemoveItemRow(idx)}
                           disabled={activeState.doc.items.length <= 1}
-                          className="p-1 rounded-lg bg-rose-950/80 border border-rose-500/70 text-rose-300 disabled:opacity-35 cursor-pointer"
+                          className="p-1 rounded-lg bg-rose-50 border border-rose-300 text-rose-700 disabled:opacity-35 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1653,9 +1653,9 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
               </div>
 
               {/* Financial & Banking Controls */}
-              <div className="p-3 rounded-2xl basit-glass-tile border border-[#F5B335]/60 space-y-2.5 text-xs">
+              <div className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 space-y-2.5 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <label className="inline-flex items-center gap-2 font-black text-white cursor-pointer">
+                  <label className="inline-flex items-center gap-2 font-black text-[#111111] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={activeState.accounting.showSummary}
@@ -1665,18 +1665,18 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                           accounting: { ...prev.accounting, showSummary: e.target.checked },
                         }))
                       }
-                      className="w-4 h-4 accent-[#FF3BCF] rounded"
+                      className="w-4 h-4 accent-[#68005F] rounded"
                     />
                     <span>إدراج ملخص الحسابات (Subtotal + Freight + Insurance + Total)</span>
                   </label>
-                  <div className="font-black text-[#FFD966] tabular-nums">
+                  <div className="font-black text-[#68005F] tabular-nums">
                     الإجمالي المستحق: {formatMoney(accountingTotals.grandTotal, activeState.accounting.currency)}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-6 gap-2">
                   <div>
-                    <label className="block text-[10px] font-bold text-[#FFD966] mb-1">العملة</label>
+                    <label className="block text-[10px] font-bold text-[#111111] mb-1">العملة</label>
                     <select
                       value={activeState.accounting.currency}
                       onChange={(e) =>
@@ -1685,7 +1685,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                           accounting: { ...prev.accounting, currency: e.target.value },
                         }))
                       }
-                      className="w-full min-h-[34px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-bold"
+                      className="w-full min-h-[34px] px-2 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-bold"
                     >
                       <option value="$">USD ($)</option>
                       <option value="€">EUR (€)</option>
@@ -1695,7 +1695,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-[#FFD966] mb-1">نولون الشحن البحري</label>
+                    <label className="block text-[10px] font-bold text-[#111111] mb-1">نولون الشحن البحري</label>
                     <input
                       type="number"
                       min={0}
@@ -1707,11 +1707,11 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                           accounting: { ...prev.accounting, seaFreight: Number(e.target.value) || 0 },
                         }))
                       }
-                      className="w-full min-h-[34px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                      className="w-full min-h-[34px] px-2 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-mono font-bold"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-[#FFD966] mb-1">التأمين البحري</label>
+                    <label className="block text-[10px] font-bold text-[#111111] mb-1">التأمين البحري</label>
                     <input
                       type="number"
                       min={0}
@@ -1723,11 +1723,11 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                           accounting: { ...prev.accounting, marineInsurance: Number(e.target.value) || 0 },
                         }))
                       }
-                      className="w-full min-h-[34px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                      className="w-full min-h-[34px] px-2 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-mono font-bold"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-[#FFD966] mb-1">الخصم (%)</label>
+                    <label className="block text-[10px] font-bold text-[#111111] mb-1">الخصم (%)</label>
                     <input
                       type="number"
                       min={0}
@@ -1740,11 +1740,11 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                           accounting: { ...prev.accounting, discountPct: Number(e.target.value) || 0 },
                         }))
                       }
-                      className="w-full min-h-[34px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                      className="w-full min-h-[34px] px-2 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-mono font-bold"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-[#FFD966] mb-1">الضريبة (%)</label>
+                    <label className="block text-[10px] font-bold text-[#111111] mb-1">الضريبة (%)</label>
                     <input
                       type="number"
                       min={0}
@@ -1757,17 +1757,17 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                           accounting: { ...prev.accounting, taxPct: Number(e.target.value) || 0 },
                         }))
                       }
-                      className="w-full min-h-[34px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono font-bold"
+                      className="w-full min-h-[34px] px-2 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-mono font-bold"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-[#FFD966] mb-1">حساب IBAN البنكي</label>
+                    <label className="block text-[10px] font-bold text-[#111111] mb-1">حساب IBAN البنكي</label>
                     <input
                       type="text"
                       dir="ltr"
                       value={activeState.doc.bankingDetails?.iban || ''}
                       onChange={(e) => handleUpdateBanking('iban', e.target.value)}
-                      className="w-full min-h-[34px] px-2 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-mono text-[10px]"
+                      className="w-full min-h-[34px] px-2 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-mono text-[10px]"
                     />
                   </div>
                 </div>
@@ -1776,11 +1776,11 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
               {/* Notes */}
               <div className="space-y-1.5 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-black text-[#FFD966]">الملاحظات والاشتراطات</span>
+                  <span className="font-black text-[#68005F]">الملاحظات والاشتراطات</span>
                   <button
                     type="button"
                     onClick={handleAddNote}
-                    className="px-2 py-1 rounded-lg bg-[#4A004F] border border-[#FFD966]/70 text-[#FFD966] font-bold flex items-center gap-1 cursor-pointer"
+                    className="px-2 py-1 rounded-lg bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] font-bold flex items-center gap-1 cursor-pointer hover:border-[#68005F]"
                   >
                     <Plus className="w-3 h-3" />
                     <span>إضافة</span>
@@ -1792,12 +1792,12 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                       type="text"
                       value={note}
                       onChange={(e) => handleUpdateNote(idx, e.target.value)}
-                      className="flex-1 min-h-[34px] px-2.5 rounded-xl bg-[#38003C] text-white border border-[#F5B335]/55 font-medium"
+                      className="flex-1 min-h-[34px] px-2.5 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 font-medium"
                     />
                     <button
                       type="button"
                       onClick={() => handleRemoveNote(idx)}
-                      className="p-1.5 rounded-xl bg-rose-950/80 border border-rose-500/70 text-rose-300 cursor-pointer"
+                      className="p-1.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

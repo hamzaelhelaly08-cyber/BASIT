@@ -253,18 +253,18 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
 
   return (
     <div className="space-y-6">
-      <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/35 shadow-xs space-y-5">
+      <div className="p-5 sm:p-6 rounded-3xl bg-white border border-[#D000A8]/20 shadow-xs space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <span className="text-xs font-extrabold text-[#D41872] dark:text-[#F3D29B]">
+            <span className="text-xs font-extrabold text-[#9B0087]">
               {isRtl ? 'اختيار نوع الحساب والتسجيل — BASIT | باسط' : 'BASIT | باسط Account Type & Onboarding'}
             </span>
-            <h2 className="text-lg sm:text-xl font-black text-[#1F1F24] dark:text-white mt-0.5">
+            <h2 className="text-lg sm:text-xl font-black text-[#68005F] mt-0.5">
               {isRtl
                 ? 'حدد نوع حسابك للبدء أو تقديم طلب إنشاء مساحة عمل معزولة'
                 : 'Select Your Account Type to Start or Apply for an Isolated Workspace'}
             </h2>
-            <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-1">
+            <p className="text-xs text-[#111111] mt-1">
               {isRtl
                 ? 'يحصل كل مصنع أو تاجر أو جهة معتمدة على معرّف مستأجر معزول (tenantId) وبيانات محمية بقواعد Firestore.'
                 : 'Every approved Factory, Merchant, or Partner receives an isolated tenantId protected by Firestore rules.'}
@@ -272,11 +272,11 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
           </div>
 
           {user && userProfile && (
-            <div className="px-3.5 py-2 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/40 text-xs">
-              <div className="text-[10px] font-bold text-[#64748B] dark:text-[#94A3B8]">
+            <div className="px-3.5 py-2 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 text-xs">
+              <div className="text-[10px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'حالة حسابك الحالي في المنصة:' : 'Current Account Status:'}
               </div>
-              <div className="font-black text-[#D41872] dark:text-[#F3D29B]">
+              <div className="font-black text-[#68005F]">
                 {userProfile.role} · {userProfile.status}
               </div>
             </div>
@@ -294,8 +294,8 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                 onClick={() => handleSelectKind(opt)}
                 className={`min-h-[44px] p-4 rounded-2xl border text-start transition-all cursor-pointer flex flex-col justify-between gap-2.5 ${
                   active
-                    ? 'bg-[#D41872] text-white border-[#D41872] shadow-md shadow-[#D41872]/25'
-                    : 'bg-[#F8FAFC] dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#E5B869]/30 text-[#1F1F24] dark:text-white hover:border-[#D41872]'
+                    ? 'bg-white border-2 border-[#68005F] ring-2 ring-[#D000A8]/25 shadow-md'
+                    : 'bg-[#FAF9FB] border-[#D000A8]/18 hover:border-[#68005F] hover:bg-white'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -303,8 +303,8 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                   <span
                     className={`text-[10px] font-black px-2 py-0.5 rounded-md ${
                       active
-                        ? 'bg-white/15 text-[#BAE6FD]'
-                        : 'bg-white dark:bg-[#33092A] text-[#D41872] dark:text-[#F3D29B]'
+                        ? 'basit-glass-btn-primary text-white'
+                        : 'bg-white border border-[#D000A8]/20 text-[#68005F]'
                     }`}
                   >
                     {isRtl ? opt.badgeAr : opt.badgeEn}
@@ -312,14 +312,10 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                 </div>
 
                 <div>
-                  <div className="text-xs font-black leading-snug">
+                  <div className="text-xs font-black text-[#68005F] leading-snug">
                     {isRtl ? opt.titleAr : opt.titleEn}
                   </div>
-                  <p
-                    className={`text-[10px] mt-1 leading-relaxed ${
-                      active ? 'text-[#F9F9FB]' : 'text-[#64748B] dark:text-[#94A3B8]'
-                    }`}
-                  >
+                  <p className="text-[10px] mt-1 leading-relaxed text-[#111111]">
                     {isRtl ? opt.descAr : opt.descEn}
                   </p>
                 </div>
@@ -330,15 +326,15 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
 
         {/* Customer Account Track vs Business/Courier Onboarding Form */}
         {accountKind === 'customer' ? (
-          <div className="p-5 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/35 space-y-4 text-xs">
+          <div className="p-5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 space-y-4 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-[#D41872] dark:text-[#F3D29B]" />
-                <h3 className="text-sm font-black text-[#1F1F24] dark:text-white">
+                <ShieldCheck className="w-5 h-5 text-[#68005F]" />
+                <h3 className="text-sm font-black text-[#68005F]">
                   {isRtl ? 'تسجيل وتفعيل حساب العميل / المشتري' : 'Customer Account Registration & Activation'}
                 </h3>
               </div>
-              <span className="px-3 py-1 rounded-lg bg-[#0EA5E9]/15 text-[#0369A1] dark:text-[#F3D29B] font-black">
+              <span className="px-3 py-1 rounded-lg bg-white border border-[#D000A8]/25 text-[#9B0087] font-black">
                 {platformSettings?.autoActivateCustomers !== false
                   ? isRtl ? 'سياسة المنصة: تفعيل تلقائي للعملاء' : 'Policy: Auto-Activate Customers'
                   : isRtl ? 'سياسة المنصة: يتطلب موافقة الإدارة' : 'Policy: Admin Approval Required'}
@@ -347,7 +343,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
 
             {!user ? (
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-[#64748B] dark:text-[#CBD5E1]">
+                <p className="text-[#111111]">
                   {isRtl
                     ? 'سجّل الدخول بحساب Google لإنشاء سجل العميل في Firestore تلقائياً وفق السياسة المفعّلة من الإدارة المركزية.'
                     : 'Sign in with Google to initialize your verified Firestore customer account under current admin policy.'}
@@ -355,23 +351,23 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                 <button
                   type="button"
                   onClick={onRequireSignIn}
-                  className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#D41872] hover:bg-[#8F0E54] text-white font-black cursor-pointer"
+                  className="min-h-[44px] px-5 py-2.5 rounded-xl basit-glass-btn-primary text-white font-black cursor-pointer"
                 >
                   {isRtl ? 'تسجيل الدخول / إنشاء حساب عميل' : 'Sign In / Register Customer'}
                 </button>
               </div>
             ) : (
-              <div className="p-4 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30 space-y-2">
-                <div className="font-black text-[#1F1F24] dark:text-white">
+              <div className="p-4 rounded-xl bg-white border border-[#D000A8]/20 space-y-2">
+                <div className="font-black text-[#68005F]">
                   {user.displayName || user.email} ({user.uid.slice(0, 10)}...)
                 </div>
-                <div className="text-[#64748B] dark:text-[#94A3B8]">
+                <div className="text-[#111111]">
                   {isRtl
                     ? `حالة الحساب الحالية: ${userProfile?.status || 'active'} — الصلاحية: ${userProfile?.role || 'customer'}`
                     : `Status: ${userProfile?.status || 'active'} — Role: ${userProfile?.role || 'customer'}`}
                 </div>
                 {userProfile?.status === 'pending' && (
-                  <div className="p-2.5 rounded-xl bg-[#0EA5E9]/15 text-[#0369A1] dark:text-[#F3D29B] font-bold">
+                  <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-bold">
                     {isRtl
                       ? 'تم تعليق التفعيل التلقائي من الإدارة المركزية؛ حسابك بانتظار المراجعة في قسم إدارة الحسابات.'
                       : 'Auto-activation is disabled by admin; your account is pending admin activation.'}
@@ -381,9 +377,9 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
             )}
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-[#E2E8F0] dark:border-[#E5B869]/25 text-xs">
-            <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-2 bg-[#F8FAFC] dark:bg-[#1E293B] px-4 py-2.5 rounded-xl">
-              <span className="font-black text-[#D41872] dark:text-[#F3D29B]">
+          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-[#D000A8]/15 text-xs">
+            <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-2 bg-[#FAF9FB] border border-[#D000A8]/18 px-4 py-2.5 rounded-xl">
+              <span className="font-black text-[#68005F]">
                 {accountKind === 'factory_company'
                   ? isRtl ? 'نموذج طلب فتح مساحة عمل مصنع / شركة' : 'Factory / Company Workspace Application'
                   : accountKind === 'merchant_owner'
@@ -402,7 +398,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                     setTargetRole(normalized.targetRole);
                     setEntityType(normalized.entityType);
                   }}
-                  className="min-h-[44px] text-[11px] font-bold text-[#1F1F24] dark:text-[#E2E8F0] underline cursor-pointer"
+                  className="min-h-[44px] text-[11px] font-bold text-[#68005F] underline cursor-pointer"
                 >
                   {targetRole === 'delivery_client' ? (
                     <span className="inline-flex items-center gap-1">
@@ -417,7 +413,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
             </div>
 
             <div>
-              <label className="block font-bold text-[#1F1F24] dark:text-slate-200 mb-1">
+              <label className="block font-bold text-[#111111] mb-1">
                 {isRtl ? 'الاسم التجاري / اسم المصنع أو المندوب *' : 'Business / Applicant Name *'}
               </label>
               <input
@@ -426,12 +422,12 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                 value={businessName}
                 onChange={(e) => setBusinessName(e.target.value)}
                 placeholder={isRtl ? 'مثال: مصنع النيل للأغذية / مطاعم العين' : 'Entity or Courier Name'}
-                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30 text-[#1F1F24] dark:text-white focus:border-[#D41872] outline-none"
+                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-[#1F1F24] dark:text-slate-200 mb-1">
+              <label className="block font-bold text-[#111111] mb-1">
                 {isRtl ? 'تصنيف النشاط *' : 'Entity Classification *'}
               </label>
               <select
@@ -442,7 +438,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                   setEntityType(normalized.entityType);
                   setTargetRole(normalized.targetRole);
                 }}
-                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30 text-[#1F1F24] dark:text-white focus:border-[#D41872] outline-none"
+                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] focus:border-[#68005F] outline-none"
               >
                 {(
                   [
@@ -465,7 +461,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
             </div>
 
             <div>
-              <label className="block font-bold text-[#1F1F24] dark:text-slate-200 mb-1">
+              <label className="block font-bold text-[#111111] mb-1">
                 {isRtl ? 'اسم الشخص المسؤول *' : 'Contact Person *'}
               </label>
               <input
@@ -473,12 +469,12 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                 required
                 value={contactName}
                 onChange={(e) => setContactName(e.target.value)}
-                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30 text-[#1F1F24] dark:text-white focus:border-[#D41872] outline-none"
+                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] focus:border-[#68005F] outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-[#1F1F24] dark:text-slate-200 mb-1">
+              <label className="block font-bold text-[#111111] mb-1">
                 {isRtl ? 'رقم الهاتف للتواصل *' : 'Contact Phone *'}
               </label>
               <input
@@ -489,12 +485,12 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="010XXXXXXXX"
-                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30 text-[#1F1F24] dark:text-white focus:border-[#D41872] outline-none tabular-nums"
+                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] outline-none tabular-nums"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-[#1F1F24] dark:text-slate-200 mb-1">
+              <label className="block font-bold text-[#111111] mb-1">
                 {isRtl ? 'المدينة / نطاق التغطية *' : 'City / Zone *'}
               </label>
               <input
@@ -503,12 +499,12 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder={isRtl ? 'العاشر من رمضان / بدر / القاهرة / الدوحة / مسقط / لندن' : 'Cairo / Doha / Muscat / London'}
-                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30 text-[#1F1F24] dark:text-white focus:border-[#D41872] outline-none"
+                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-[#1F1F24] dark:text-slate-200 mb-1">
+              <label className="block font-bold text-[#111111] mb-1">
                 {isRtl ? 'رقم السجل التجاري / الضريبي / البطاقة القومية *' : 'Commercial Registry / National ID *'}
               </label>
               <input
@@ -517,12 +513,12 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                 value={commercialRegRef}
                 onChange={(e) => setCommercialRegRef(e.target.value)}
                 placeholder={isRtl ? 'مثال: CR-19132 أو الرقم القومي للمندوب' : 'Registry or National ID'}
-                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30 text-[#1F1F24] dark:text-white focus:border-[#D41872] outline-none tabular-nums"
+                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] outline-none tabular-nums"
               />
             </div>
 
             <div className="md:col-span-2">
-              <label className="block font-bold text-[#1F1F24] dark:text-slate-200 mb-2">
+              <label className="block font-bold text-[#111111] mb-2">
                 {isRtl ? 'اختر باقة الاشتراك (خاضعة للتحكم المركزي)' : 'Select Subscription Plan'}
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -535,17 +531,17 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                       onClick={() => setSelectedPlanId(p.planId)}
                       className={`min-h-[44px] p-3.5 rounded-2xl border text-start transition-all cursor-pointer space-y-1 ${
                         isSel
-                          ? 'border-[#D41872] bg-[#F9F9FB] dark:bg-[#1E293B] ring-2 ring-[#D41872]/25'
-                          : 'border-[#E2E8F0] dark:border-[#E5B869]/30 bg-white dark:bg-[#1E293B]'
+                          ? 'border-[#68005F] bg-white ring-2 ring-[#D000A8]/25 shadow-sm'
+                          : 'border-[#D000A8]/20 bg-[#FAF9FB] hover:border-[#68005F]'
                       }`}
                     >
-                      <div className="font-black text-[#1F1F24] dark:text-white">
+                      <div className="font-black text-[#68005F]">
                         {isRtl ? p.nameAr : p.nameEn}
                       </div>
-                      <div dir="ltr" className="text-sm font-black text-[#D41872] dark:text-[#F3D29B] tabular-nums">
+                      <div dir="ltr" className="text-sm font-black text-[#9B0087] tabular-nums">
                         {p.monthlyFeeEGP.toLocaleString()} {isRtl ? 'EGP / شهر' : 'EGP/mo'}
                       </div>
-                      <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                      <div className="text-[11px] text-[#111111]">
                         {isRtl
                           ? `عمولة طلبات ${p.orderCommissionPct}% · خصم توصيل ${p.deliveryDiscountPct}%`
                           : `${p.orderCommissionPct}% commission · ${p.deliveryDiscountPct}% delivery discount`}
@@ -557,9 +553,9 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
             </div>
 
             {requiresComplianceGates && (
-              <div className="md:col-span-2 p-4 rounded-2xl bg-[#F9F9FB] dark:bg-[#1E293B] border border-[#D41872]/30 space-y-2">
-                <div className="font-black text-[#D41872] dark:text-[#F3D29B] flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4" />
+              <div className="md:col-span-2 p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/25 space-y-2">
+                <div className="font-black text-[#68005F] flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-[#68005F]" />
                   <span>
                     {isRtl
                       ? 'بوابات الامتثال والتفتيش الإلزامية لاعتماد المصانع والمطابخ:'
@@ -586,13 +582,13 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                   ].map(([chk, setter, label], idx) => (
                     <label
                       key={idx}
-                      className="min-h-[44px] p-2.5 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30 flex items-center gap-2 font-bold text-[#1F1F24] dark:text-white cursor-pointer"
+                      className="min-h-[44px] p-2.5 rounded-xl bg-white border border-[#D000A8]/20 flex items-center gap-2 font-bold text-[#111111] cursor-pointer"
                     >
                       <input
                         type="checkbox"
                         checked={chk as boolean}
                         onChange={(e) => (setter as React.Dispatch<React.SetStateAction<boolean>>)(e.target.checked)}
-                        className="w-4 h-4 accent-[#D41872]"
+                        className="w-4 h-4 accent-[#68005F]"
                       />
                       <span>{label as string}</span>
                     </label>
@@ -602,14 +598,14 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
             )}
 
             <div className="md:col-span-2">
-              <label className="block font-bold text-[#1F1F24] dark:text-slate-200 mb-1">
+              <label className="block font-bold text-[#111111] mb-1">
                 {isRtl ? 'ملاحظات إضافية أو وصف الأوراق المتوفرة' : 'Additional Notes'}
               </label>
               <textarea
                 rows={2}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30 text-[#1F1F24] dark:text-white focus:border-[#D41872] outline-none resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] focus:border-[#68005F] outline-none resize-none"
               />
             </div>
 
@@ -617,9 +613,9 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
               <button
                 type="submit"
                 disabled={submitting}
-                className="min-h-[48px] px-6 py-3 rounded-xl bg-[#D41872] hover:bg-[#8F0E54] disabled:opacity-60 text-white font-black text-xs flex items-center gap-2 shadow-md shadow-[#D41872]/25 cursor-pointer"
+                className="min-h-[48px] px-6 py-3 rounded-xl basit-glass-btn-primary disabled:opacity-60 text-white font-black text-xs flex items-center gap-2 cursor-pointer"
               >
-                <Send className="w-4 h-4 text-[#BAE6FD]" />
+                <Send className="w-4 h-4 text-white" />
                 <span>
                   {user
                     ? submitting
@@ -635,12 +631,12 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
 
       {/* My Applications Status Tracker */}
       {user && (
-        <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/35 shadow-xs space-y-4">
-          <h3 className="text-base font-black text-[#1F1F24] dark:text-white">
+        <div className="p-5 sm:p-6 rounded-3xl bg-white border border-[#D000A8]/20 shadow-xs space-y-4">
+          <h3 className="text-base font-black text-[#68005F]">
             {isRtl ? 'متابعة طلبات انضمامي' : 'My Onboarding Applications'} ({myApplications.length})
           </h3>
           {myApplications.length === 0 ? (
-            <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+            <p className="text-xs text-[#4A4A4A]">
               {isRtl ? 'لم تقم بتقديم أي طلب انضمام بعد.' : 'No onboarding applications submitted yet.'}
             </p>
           ) : (
@@ -648,26 +644,26 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
               {myApplications.map((app) => (
                 <div
                   key={app.appId}
-                  className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#E5B869]/30 space-y-2 text-xs"
+                  className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-2 text-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <span dir="ltr" className="font-mono text-[10px] text-[#64748B] dark:text-[#94A3B8] tabular-nums">
+                      <span dir="ltr" className="font-mono text-[10px] text-[#4A4A4A] tabular-nums">
                         {app.appId} · {app.entityType} · {app.targetRole}
                       </span>
-                      <div className="text-sm font-black text-[#1F1F24] dark:text-white">
+                      <div className="text-sm font-black text-[#68005F]">
                         {app.businessName} ({app.entityType} · {app.targetRole})
                       </div>
                     </div>
                     <span
-                      className={`px-3 py-1 rounded-full font-extrabold text-[11px] flex items-center gap-1 ${
+                      className={`px-3 py-1 rounded-full font-extrabold text-[11px] flex items-center gap-1 border ${
                         app.status === 'approved'
-                          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                          ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
                           : app.status === 'needs_info'
-                          ? 'bg-[#0EA5E9]/15 text-[#0369A1] dark:text-[#F3D29B]'
+                          ? 'bg-amber-50 border-amber-300 text-amber-900'
                           : app.status === 'rejected'
-                          ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
-                          : 'bg-[#D41872]/15 text-[#D41872] dark:text-[#F3D29B]'
+                          ? 'bg-rose-50 border-rose-300 text-rose-800'
+                          : 'bg-white border-[#D000A8]/25 text-[#68005F]'
                       }`}
                     >
                       {app.status === 'approved' && <CheckCircle2 className="w-3.5 h-3.5" />}
@@ -679,8 +675,8 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                   </div>
 
                   {app.adminComment && (
-                    <div className="p-2.5 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30 text-[#1F1F24] dark:text-slate-200">
-                      <span className="font-bold text-[#D41872] dark:text-[#F3D29B]">
+                    <div className="p-2.5 rounded-xl bg-white border border-[#D000A8]/20 text-[#111111]">
+                      <span className="font-bold text-[#68005F]">
                         {isRtl ? 'رد الإدارة: ' : 'Admin Note: '}
                       </span>
                       {app.adminComment}
@@ -696,15 +692,15 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                             value={resubmitNote}
                             onChange={(e) => setResubmitNote(e.target.value)}
                             placeholder={isRtl ? 'أضف البيانات المستكملة...' : 'Add requested details...'}
-                            className="min-h-[44px] flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#33092A] border border-[#E2E8F0] dark:border-[#E5B869]/30"
+                            className="min-h-[44px] flex-1 px-3 py-2 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A]"
                           />
                           <button
                             type="button"
                             onClick={() => handleResubmit(app)}
                             disabled={submitting}
-                            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#D41872] text-white font-bold flex items-center gap-1 cursor-pointer"
+                            className="min-h-[44px] px-4 py-2 rounded-xl basit-glass-btn-primary text-white font-bold flex items-center gap-1 cursor-pointer"
                           >
-                            <RefreshCw className="w-3.5 h-3.5" />
+                            <RefreshCw className="w-3.5 h-3.5 text-white" />
                             <span>{isRtl ? 'إعادة الإرسال' : 'Resubmit'}</span>
                           </button>
                         </div>
@@ -712,7 +708,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                         <button
                           type="button"
                           onClick={() => setEditingAppId(app.appId)}
-                          className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[#0EA5E9] text-white font-black cursor-pointer"
+                          className="min-h-[44px] px-3 py-1.5 rounded-xl basit-glass-btn-primary text-white font-black cursor-pointer"
                         >
                           {isRtl ? 'استكمال البيانات المطلوبة' : 'Provide Requested Info'}
                         </button>

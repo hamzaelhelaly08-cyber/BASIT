@@ -183,27 +183,27 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="fixed inset-0 z-[65] flex justify-center bg-[#250027]/88 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-[65] flex justify-center bg-black/45 backdrop-blur-md overflow-y-auto"
     >
-      <div className="relative w-full max-w-[430px] min-h-dvh basit-app-islamic-canvas text-white shadow-2xl sm:border-x-2 sm:border-[#F5B335]/80 flex flex-col">
+      <div className="relative w-full max-w-[430px] min-h-dvh bg-[#FAF9F6] text-[#111111] shadow-2xl sm:border-x sm:border-[#D000A8]/25 flex flex-col">
         {/* Sticky Compact Mobile Top Bar (56px) */}
         <header
-          className="sticky top-0 z-30 h-[56px] px-3 basit-royal-purple-header border-b-2 border-[#FFD966] text-white flex items-center justify-between gap-2 shadow-lg"
+          className="sticky top-0 z-30 h-[56px] px-3 bg-white border-b border-[#D000A8]/20 text-[#111111] flex items-center justify-between gap-2 shadow-xs"
         >
           <button
             type="button"
             onClick={onBack}
             aria-label={isRtl ? 'العودة' : 'Back'}
-            className="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center cursor-pointer transition-colors shrink-0"
+            className="w-11 h-11 rounded-full bg-[#FAF9F6] hover:bg-white border border-[#D000A8]/25 hover:border-[#68005F] flex items-center justify-center cursor-pointer transition-colors shrink-0"
           >
-            <BackIcon className="w-5 h-5 text-white" />
+            <BackIcon className="w-5 h-5 text-[#68005F]" />
           </button>
 
-          <h1 className="text-[13px] font-black tracking-tight text-white text-center leading-tight">
+          <h1 className="text-[13px] font-black tracking-tight text-[#68005F] text-center leading-tight">
             {isRtl ? 'العرض الحصري للعاملين والمتعاقدين' : 'Exclusive Staff & Contractors Offer'}
           </h1>
 
-          <div data-no-islamic className="w-10 h-10 rounded-full border-2 border-[#FFD966] bg-white overflow-hidden p-0.5 shrink-0">
+          <div data-no-islamic className="w-10 h-10 rounded-full border border-[#D000A8]/30 bg-white overflow-hidden p-0.5 shrink-0 shadow-xs">
             <img
               src={BASIT_OFFICIAL_LOGO_PNG}
               alt="BASIT"
@@ -214,13 +214,13 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
         </header>
 
         <div className="flex-1 px-3.5 py-4 pb-10 space-y-4">
-          {/* 3D Pearl Glass Hero Card: BASIT Logo (#1) + Giant 10% Discount (#2) */}
+          {/* Hero Card: BASIT Logo (#1) + Giant 10% Discount (#2) */}
           <section
-            className="rounded-[26px] p-4 basit-islamic-royal-surface border-2 border-[#FFD966] text-white shadow-[0_18px_38px_-10px_rgba(208,0,168,0.62)] space-y-3"
+            className="rounded-[26px] p-4 bg-white border border-[#D000A8]/22 text-[#111111] shadow-sm space-y-3"
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-14 h-14 rounded-full p-0.5 bg-[linear-gradient(135deg,#FFD966,#F5B335)] shadow-lg shrink-0">
+                <div className="w-14 h-14 rounded-full p-0.5 border-2 border-[#D000A8]/30 bg-white shadow-sm shrink-0">
                   <div data-no-islamic className="w-full h-full rounded-full bg-white overflow-hidden">
                     <img
                       src={BASIT_OFFICIAL_LOGO_PNG}
@@ -231,31 +231,31 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                   </div>
                 </div>
                 <div>
-                  <div className="text-base font-black leading-tight">
-                    باسط <span className="text-[#FFD966]">| BASIT</span>
+                  <div className="text-base font-black leading-tight text-[#68005F]">
+                    باسط <span className="text-[#9B0087]">| BASIT</span>
                   </div>
-                  <div className="text-[11px] font-bold text-white/90">
+                  <div className="text-[11px] font-bold text-[#111111]">
                     {isRtl ? 'شريكك في التميز' : 'Your Partner in Excellence'}
                   </div>
                 </div>
               </div>
 
-              <span className="text-[11px] font-black text-[#FFD966]">
+              <span className="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[11px] font-black text-[#68005F]">
                 {isRtl ? 'عرض حصري' : 'Exclusive'}
               </span>
             </div>
 
             {/* #2 Largest Visual Element After BASIT Logo: Giant 10% Discount Centerpiece */}
-            <div className="rounded-[20px] px-4 py-3 bg-[#250027]/88 backdrop-blur-md border border-[#FFD966]/85 text-center shadow-inner">
+            <div className="rounded-[20px] px-4 py-3 bg-[#FAF9F6] border border-[#D000A8]/25 text-center shadow-xs">
               <div className="flex items-center justify-center gap-3 leading-none">
-                <span className="text-[46px] font-black bg-[linear-gradient(180deg,#FFF8DC_0%,#FFD966_52%,#F5B335_100%)] bg-clip-text text-transparent tabular-nums">
+                <span className="text-[46px] font-black text-[#68005F] tabular-nums">
                   {EXCLUSIVE_PROMO_DISCOUNT_PCT}%
                 </span>
                 <div className="text-start">
-                  <div className="text-[22px] font-black text-white">
+                  <div className="text-[22px] font-black text-[#68005F]">
                     {isRtl ? 'خصم فوري' : 'Instant OFF'}
                   </div>
-                  <div className="text-[11px] font-bold text-[#FFD966]">
+                  <div className="text-[11px] font-bold text-[#111111]">
                     {isRtl
                       ? 'متاح على أي كمية · بدون حد أدنى للطلب'
                       : 'Valid on any quantity · No minimum order'}
@@ -265,7 +265,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
             </div>
 
             {/* Untouched Official Promotional Image */}
-            <div data-no-islamic className="rounded-[18px] overflow-hidden border-2 border-[#FFD966]/90 bg-[#250027] shadow-xl">
+            <div data-no-islamic className="rounded-[18px] overflow-hidden border border-[#D000A8]/20 bg-white shadow-sm">
               <img
                 src={EXCLUSIVE_PROMO_AD_IMAGE}
                 alt={
@@ -279,24 +279,18 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
             </div>
 
             {/* Beneficiary Notice */}
-            <div className="rounded-2xl bg-[#38003C]/85 border border-[#F5B335]/60 px-3 py-2.5 flex items-start gap-2.5">
-              <Building2 className="w-4.5 h-4.5 text-[#FFD966] shrink-0 mt-0.5" />
-              <p className="text-xs font-bold leading-relaxed text-white">
+            <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 px-3 py-2.5 flex items-start gap-2.5">
+              <Building2 className="w-4.5 h-4.5 text-[#68005F] shrink-0 mt-0.5" />
+              <p className="text-xs font-bold leading-relaxed text-[#111111]">
                 {isRtl ? EXCLUSIVE_PROMO_BENEFICIARY_AR : EXCLUSIVE_PROMO_BENEFICIARY_EN}
               </p>
             </div>
           </section>
 
           {/* STEP 1: ELIGIBILITY VERIFICATION GATE (Mandatory before showing booking controls) */}
-          <section className="rounded-[24px] p-4 basit-royale-card border-2 border-[#F5B335]/80 space-y-3">
+          <section className="rounded-[24px] p-4 bg-white border border-[#D000A8]/22 shadow-sm space-y-3">
             <div className="flex items-start gap-2.5">
-              <span
-                className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                  eligibility.isEligible
-                    ? 'bg-[linear-gradient(135deg,#FFD966,#F5B335)] text-[#250027]'
-                    : 'bg-[linear-gradient(135deg,#FF3BCF,#D000A8)] text-[#FFD966] border border-[#FFD966]/60'
-                }`}
-              >
+              <span className="basit-icon-frame-3d w-10 h-10 rounded-xl text-[#68005F] flex items-center justify-center shrink-0">
                 {eligibility.isEligible ? (
                   <ShieldCheck className="w-5 h-5" />
                 ) : (
@@ -304,18 +298,18 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                 )}
               </span>
               <div className="min-w-0 flex-1 space-y-0.5">
-                <h2 className="text-sm font-black text-white leading-snug">
+                <h2 className="text-sm font-black text-[#68005F] leading-snug">
                   {isRtl ? eligibility.badgeLabelAr : eligibility.badgeLabelEn}
                 </h2>
-                <p className="text-xs font-semibold text-[#FFD966]/90 leading-relaxed">
+                <p className="text-xs font-semibold text-[#111111] leading-relaxed">
                   {isRtl ? eligibility.detailAr : eligibility.detailEn}
                 </p>
               </div>
             </div>
 
             {!eligibility.isEligible && (
-              <div className="pt-2 border-t border-[#F5B335]/35 space-y-3">
-                <div className="text-xs font-black text-[#FFD966]">
+              <div className="pt-2 border-t border-[#D000A8]/15 space-y-3">
+                <div className="text-xs font-black text-[#68005F]">
                   {isRtl
                     ? 'للتحقق من الأهلية وإتاحة الحجز:'
                     : 'Verify Eligibility to Unlock Booking:'}
@@ -323,27 +317,27 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
 
                 {/* Inline Employee/Contractor Activation Code Check */}
                 <form onSubmit={handleVerifyInlineCode} className="space-y-2">
-                  <label className="block text-[11px] font-bold text-[#FFD966]">
+                  <label className="block text-[11px] font-bold text-[#111111]">
                     {isRtl
                       ? 'أدخل رمز العامل أو المتعاقد المعتمد:'
                       : 'Enter Authorized Employee / Contractor Code:'}
                   </label>
                   <div className="flex items-stretch gap-2">
                     <div className="relative flex-1">
-                      <KeyRound className="w-4 h-4 text-[#FFD966] absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
+                      <KeyRound className="w-4 h-4 text-[#68005F] absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
                       <input
                         type="text"
                         value={codeInput}
                         onChange={(e) => setCodeInput(e.target.value)}
                         dir="ltr"
                         placeholder="BST-XXXX-XXXX"
-                        className="w-full min-h-[44px] ps-9 pe-3 rounded-xl bg-[#38003C] border border-[#F5B335]/70 text-xs font-black text-white placeholder:text-white/55 outline-none focus:border-[#FFD966]"
+                        className="w-full min-h-[44px] ps-9 pe-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-black text-[#111111] placeholder:text-[#4A4A4A] outline-none focus:border-[#68005F]"
                       />
                     </div>
                     <button
                       type="submit"
                       disabled={verifyingCode}
-                      className="min-h-[44px] px-4 rounded-xl basit-glass-btn-primary border border-[#FFD966] text-white text-xs font-black shrink-0 cursor-pointer disabled:opacity-60"
+                      className="min-h-[44px] px-4 rounded-xl basit-glass-btn-primary text-white text-xs font-black shrink-0 cursor-pointer disabled:opacity-60"
                     >
                       {verifyingCode
                         ? isRtl
@@ -355,7 +349,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                     </button>
                   </div>
                   {codeError && (
-                    <p className="text-[11px] font-bold text-rose-300">
+                    <p className="text-[11px] font-bold text-rose-700">
                       {codeError}
                     </p>
                   )}
@@ -365,7 +359,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                   <button
                     type="button"
                     onClick={onOpenAuthGate}
-                    className="w-full min-h-[46px] rounded-xl bg-[#38003C] hover:bg-[#4A004F] border border-[#F5B335]/65 text-[#FFD966] text-xs font-black flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    className="w-full min-h-[46px] rounded-xl bg-[#FAF9F6] hover:bg-white border border-[#D000A8]/25 hover:border-[#68005F] text-[#68005F] text-xs font-black flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     <UserRound className="w-4 h-4" />
                     <span>
@@ -381,47 +375,47 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
 
           {/* CONFIRMATION SCREEN AFTER SUCCESSFUL ORDER */}
           {confirmedOrder ? (
-            <section className="rounded-[26px] p-5 basit-royale-card border-2 border-[#FFD966] shadow-xl space-y-4">
+            <section className="rounded-[26px] p-5 bg-white border border-[#D000A8]/25 shadow-md space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[linear-gradient(135deg,#FFD966,#F5B335)] text-[#250027] flex items-center justify-center shrink-0 shadow-md">
+                <div className="basit-icon-frame-3d w-12 h-12 rounded-2xl text-[#68005F] flex items-center justify-center shrink-0">
                   <PackageCheck className="w-6 h-6" />
                 </div>
                 <div>
-                  <h2 className="text-base font-black text-[#FFD966]">
+                  <h2 className="text-base font-black text-[#68005F]">
                     {isRtl ? 'تم تأكيد حجز عرضك بنجاح!' : 'Your Offer Booking is Confirmed!'}
                   </h2>
-                  <p className="text-xs font-bold text-[#FFD966]" dir="ltr">
+                  <p className="text-xs font-bold text-[#111111]" dir="ltr">
                     Ref: {confirmedOrder.orderId}
                   </p>
                 </div>
               </div>
 
-              <div className="rounded-2xl p-3.5 bg-[#38003C] border border-[#F5B335]/65 space-y-2 text-xs">
+              <div className="rounded-2xl p-3.5 bg-[#FAF9F6] border border-[#D000A8]/20 space-y-2 text-xs">
                 <div className="flex justify-between font-bold">
-                  <span className="text-[#FFD966]">
+                  <span className="text-[#4A4A4A]">
                     {isRtl ? 'صاحب الطلب:' : 'Customer:'}
                   </span>
-                  <span className="font-black text-white">{confirmedOrder.customerName}</span>
+                  <span className="font-black text-[#111111]">{confirmedOrder.customerName}</span>
                 </div>
                 <div className="flex justify-between font-bold">
-                  <span className="text-[#FFD966]">
+                  <span className="text-[#4A4A4A]">
                     {isRtl ? 'الجهة:' : 'Entity:'}
                   </span>
-                  <span className="font-black text-end text-white">{confirmedOrder.entityName}</span>
+                  <span className="font-black text-end text-[#111111]">{confirmedOrder.entityName}</span>
                 </div>
-                <div className="border-t border-[#F5B335]/30 pt-2 space-y-1">
+                <div className="border-t border-[#D000A8]/15 pt-2 space-y-1">
                   {confirmedOrder.items.map((item) => (
-                    <div key={item.productId} className="flex justify-between gap-2 text-white">
+                    <div key={item.productId} className="flex justify-between gap-2 text-[#111111]">
                       <span className="font-bold">
                         {item.titleAr} × {item.quantity}
                       </span>
-                      <span className="font-black tabular-nums shrink-0">
+                      <span className="font-black tabular-nums shrink-0 text-[#68005F]">
                         {item.lineTotalEgp} {currency}
                       </span>
                     </div>
                   ))}
                 </div>
-                <div className="border-t border-[#F5B335]/30 pt-2 flex justify-between text-sm font-black text-[#FFD966]">
+                <div className="border-t border-[#D000A8]/15 pt-2 flex justify-between text-sm font-black text-[#68005F]">
                   <span>{isRtl ? 'الصافي بعد خصم 10%:' : 'Net Total (10% OFF):'}</span>
                   <span className="tabular-nums">
                     {confirmedOrder.netTotalEgp} {currency}
@@ -433,14 +427,14 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                 <button
                   type="button"
                   onClick={() => setConfirmedOrder(null)}
-                  className="min-h-[46px] rounded-xl bg-[#38003C] border border-[#F5B335] text-xs font-black text-[#FFD966] cursor-pointer"
+                  className="min-h-[46px] rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 hover:border-[#68005F] text-xs font-black text-[#111111] cursor-pointer"
                 >
                   {isRtl ? 'طلب كمية أخرى' : 'New Order'}
                 </button>
                 <button
                   type="button"
                   onClick={onBack}
-                  className="min-h-[46px] rounded-xl basit-glass-btn-primary border border-[#FFD966] text-xs font-black text-white cursor-pointer"
+                  className="min-h-[46px] rounded-xl basit-glass-btn-primary text-xs font-black text-white cursor-pointer"
                 >
                   {isRtl ? 'العودة للتطبيق' : 'Back to App'}
                 </button>
@@ -451,15 +445,15 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
               {/* STEP 2: 3 FEATURED PRODUCTS (Interactive qty unlocked ONLY if eligible) */}
               <section className="space-y-3">
                 <div className="flex items-center justify-between gap-2 px-1">
-                  <h2 className="text-sm font-black text-[#FFD966] flex items-center gap-1.5">
-                    <ShoppingBag className="w-4.5 h-4.5 text-[#FFD966]" />
+                  <h2 className="text-sm font-black text-[#68005F] flex items-center gap-1.5">
+                    <ShoppingBag className="w-4.5 h-4.5 text-[#68005F]" />
                     <span>
                       {isRtl
                         ? 'منتجات العرض (بدون حد أدنى للطلب)'
                         : 'Featured Offer Products (No Minimum)'}
                     </span>
                   </h2>
-                  <span className="text-[11px] font-black text-[#FFD966] tabular-nums">
+                  <span className="text-[11px] font-black text-[#68005F] tabular-nums">
                     {EXCLUSIVE_PROMO_DISCOUNT_PCT}%-
                   </span>
                 </div>
@@ -475,64 +469,64 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                   return (
                     <article
                       key={product.id}
-                      className="rounded-[22px] p-3.5 basit-royale-card border border-[#F5B335]/75 space-y-2.5"
+                      className="rounded-[22px] p-3.5 bg-white border border-[#D000A8]/22 shadow-sm space-y-2.5"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0 flex-1 space-y-1">
-                          <h3 className="text-sm font-black text-white leading-snug">
+                          <h3 className="text-sm font-black text-[#68005F] leading-snug">
                             {isRtl ? product.titleAr : product.titleEn}
                           </h3>
-                          <div className="text-[11px] font-bold text-[#FFD966]">
+                          <div className="text-[11px] font-bold text-[#9B0087]">
                             {isRtl ? product.specBadgeAr : product.specBadgeEn}
                           </div>
-                          <p className="text-[11px] text-white/85 leading-relaxed">
+                          <p className="text-[11px] text-[#111111] leading-relaxed">
                             {isRtl ? product.descriptionAr : product.descriptionEn}
                           </p>
                         </div>
 
                         <div className="text-end shrink-0 space-y-0.5">
-                          <div className="text-[11px] line-through text-white/55 tabular-nums">
+                          <div className="text-[11px] line-through text-[#4A4A4A] tabular-nums">
                             {product.originalPriceEgp} {currency}
                           </div>
-                          <div className="text-base font-black text-[#FFD966] tabular-nums">
+                          <div className="text-base font-black text-[#68005F] tabular-nums">
                             {netPrice} {currency}
                           </div>
-                          <div className="text-[10px] font-bold text-[#FF8BE6]">
+                          <div className="text-[10px] font-bold text-emerald-700">
                             {isRtl ? 'بعد خصم 10%' : 'After 10% OFF'}
                           </div>
                         </div>
                       </div>
 
                       {eligibility.isEligible ? (
-                        <div className="pt-2 border-t border-[#F5B335]/30 flex items-center justify-between gap-2">
+                        <div className="pt-2 border-t border-[#D000A8]/15 flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <button
                               type="button"
                               onClick={() => handleAdjustQty(product.id, -1)}
                               disabled={qty === 0}
                               aria-label={isRtl ? 'إنقاص الكمية' : 'Decrease quantity'}
-                              className="w-11 h-11 rounded-xl bg-[#38003C] border border-[#F5B335] text-white flex items-center justify-center disabled:opacity-40 cursor-pointer active:scale-95 transition-transform"
+                              className="w-11 h-11 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center disabled:opacity-40 cursor-pointer active:scale-95 transition-transform"
                             >
                               <Minus className="w-4 h-4" />
                             </button>
-                            <span className="min-w-[36px] text-center text-sm font-black text-white tabular-nums">
+                            <span className="min-w-[36px] text-center text-sm font-black text-[#111111] tabular-nums">
                               {qty}
                             </span>
                             <button
                               type="button"
                               onClick={() => handleAdjustQty(product.id, 1)}
                               aria-label={isRtl ? 'زيادة الكمية' : 'Increase quantity'}
-                              className="w-11 h-11 rounded-xl basit-glass-btn-primary border border-[#FFD966] text-white flex items-center justify-center shadow-sm cursor-pointer active:scale-95 transition-transform"
+                              className="w-11 h-11 rounded-xl basit-glass-btn-primary text-white flex items-center justify-center shadow-sm cursor-pointer active:scale-95 transition-transform"
                             >
                               <Plus className="w-4 h-4" />
                             </button>
                           </div>
 
                           <div className="text-end">
-                            <div className="text-[10px] font-bold text-[#FFD966]/90">
+                            <div className="text-[10px] font-bold text-[#4A4A4A]">
                               {isRtl ? product.unitLabelAr : product.unitLabelEn}
                             </div>
-                            <div className="text-xs font-black text-white tabular-nums">
+                            <div className="text-xs font-black text-[#68005F] tabular-nums">
                               {qty > 0
                                 ? `${lineTotal} ${currency}`
                                 : isRtl
@@ -542,9 +536,9 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                           </div>
                         </div>
                       ) : (
-                        <div className="pt-2 border-t border-[#F5B335]/30 flex items-center justify-between text-[11px] font-bold text-[#FFD966]">
+                        <div className="pt-2 border-t border-[#D000A8]/15 flex items-center justify-between text-[11px] font-bold text-[#111111]">
                           <span className="flex items-center gap-1.5">
-                            <Lock className="w-3.5 h-3.5 text-[#FFD966]" />
+                            <Lock className="w-3.5 h-3.5 text-[#68005F]" />
                             <span>
                               {isRtl
                                 ? 'يُتاح اختيار الكميات بعد التحقق من الأهلية أعلى الصفحة'
@@ -562,41 +556,41 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
               {eligibility.isEligible && (
                 <form
                   onSubmit={handleCompleteBooking}
-                  className="rounded-[24px] p-4 basit-royale-card border-2 border-[#F5B335] space-y-3.5"
+                  className="rounded-[24px] p-4 bg-white border border-[#D000A8]/25 shadow-sm space-y-3.5"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-sm font-black text-[#FFD966] flex items-center gap-1.5">
+                    <h2 className="text-sm font-black text-[#68005F] flex items-center gap-1.5">
                       <ReceiptText className="w-4.5 h-4.5" />
                       <span>{isRtl ? 'ملخص الطلب وإتمام الحجز' : 'Order Summary & Checkout'}</span>
                     </h2>
-                    <span className="text-[11px] font-black text-[#FFD966]">
+                    <span className="text-[11px] font-black text-[#68005F]">
                       {isRtl ? 'بدون حد أدنى' : 'No Minimum'}
                     </span>
                   </div>
 
                   {/* Summary Totals */}
-                  <div className="rounded-2xl p-3 bg-[#38003C] border border-[#F5B335]/65 space-y-1.5 text-xs">
+                  <div className="rounded-2xl p-3 bg-[#FAF9F6] border border-[#D000A8]/20 space-y-1.5 text-xs">
                     <div className="flex justify-between">
-                      <span className="font-bold text-white/85">
+                      <span className="font-bold text-[#111111]">
                         {isRtl ? 'إجمالي القطع المختارة:' : 'Selected Units:'}
                       </span>
-                      <span className="font-black text-white tabular-nums">{totals.totalQty}</span>
+                      <span className="font-black text-[#111111] tabular-nums">{totals.totalQty}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="font-bold text-white/85">
+                      <span className="font-bold text-[#111111]">
                         {isRtl ? 'القيمة قبل الخصم:' : 'Original Subtotal:'}
                       </span>
-                      <span className="font-bold text-white/65 line-through tabular-nums">
+                      <span className="font-bold text-[#4A4A4A] line-through tabular-nums">
                         {totals.subtotalOriginal} {currency}
                       </span>
                     </div>
-                    <div className="flex justify-between text-[#FF8BE6] font-black">
+                    <div className="flex justify-between text-emerald-700 font-black">
                       <span>{isRtl ? 'خصم العاملين والمتعاقدين (10%):' : 'Staff Discount (10%):'}</span>
                       <span className="tabular-nums">
                         -{totals.discountSaved} {currency}
                       </span>
                     </div>
-                    <div className="pt-1.5 border-t border-[#F5B335]/35 flex justify-between text-sm font-black text-[#FFD966]">
+                    <div className="pt-1.5 border-t border-[#D000A8]/15 flex justify-between text-sm font-black text-[#68005F]">
                       <span>{isRtl ? 'الصافي المطلوب:' : 'Net Total:'}</span>
                       <span className="tabular-nums">
                         {totals.netTotal} {currency}
@@ -607,28 +601,28 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                   {/* Contact & Delivery Inputs */}
                   <div className="space-y-2.5">
                     <div>
-                      <label className="block text-xs font-bold text-[#FFD966] mb-1">
+                      <label className="block text-xs font-bold text-[#111111] mb-1">
                         {isRtl ? 'الاسم الكامل للعامل / المتعاقد *' : 'Full Name *'}
                       </label>
                       <div className="relative">
-                        <UserRound className="w-4 h-4 text-[#FFD966] absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
+                        <UserRound className="w-4 h-4 text-[#68005F] absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
                         <input
                           type="text"
                           required
                           value={customerName}
                           onChange={(e) => setCustomerName(e.target.value)}
                           placeholder={isRtl ? 'الاسم ثلاثي' : 'Full Name'}
-                          className="w-full min-h-[44px] ps-9 pe-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-xs font-bold text-white placeholder:text-white/55 outline-none focus:border-[#FFD966]"
+                          className="w-full min-h-[44px] ps-9 pe-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] outline-none focus:border-[#68005F]"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#FFD966] mb-1">
+                      <label className="block text-xs font-bold text-[#111111] mb-1">
                         {isRtl ? 'رقم الموبايل للتواصل والتسليم *' : 'Mobile Phone *'}
                       </label>
                       <div className="relative">
-                        <Phone className="w-4 h-4 text-[#FFD966] absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
+                        <Phone className="w-4 h-4 text-[#68005F] absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
                         <input
                           type="tel"
                           required
@@ -636,25 +630,25 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="01000000000"
-                          className="w-full min-h-[44px] ps-9 pe-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-xs font-bold text-white placeholder:text-white/55 outline-none focus:border-[#FFD966]"
+                          className="w-full min-h-[44px] ps-9 pe-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] outline-none focus:border-[#68005F]"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#FFD966] mb-1">
+                      <label className="block text-xs font-bold text-[#111111] mb-1">
                         {isRtl ? 'الجهة / الشركة المتعاقدة' : 'Organization'}
                       </label>
                       <input
                         type="text"
                         readOnly
                         value={eligibility.entityName || EXCLUSIVE_PROMO_COMPANY_AR}
-                        className="w-full min-h-[42px] px-3 rounded-xl bg-[#250027] border border-[#F5B335]/55 text-xs font-black text-[#FFD966]"
+                        className="w-full min-h-[42px] px-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/20 text-xs font-black text-[#68005F]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#FFD966] mb-1">
+                      <label className="block text-xs font-bold text-[#111111] mb-1">
                         {isRtl ? 'موقع العمل أو عنوان التسليم' : 'Delivery Location'}
                       </label>
                       <input
@@ -664,12 +658,12 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                         placeholder={
                           isRtl ? 'مقر الشركة، القسم، أو عنوان المنزل' : 'Worksite or delivery address'
                         }
-                        className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-xs font-bold text-white placeholder:text-white/55 outline-none focus:border-[#FFD966]"
+                        className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] outline-none focus:border-[#68005F]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#FFD966] mb-1">
+                      <label className="block text-xs font-bold text-[#111111] mb-1">
                         {isRtl ? 'ملاحظات إضافية (اختياري)' : 'Notes (Optional)'}
                       </label>
                       <textarea
@@ -677,13 +671,13 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder={isRtl ? 'أي تفاصيل خاصة بالموعد أو الاستلام...' : 'Delivery timing or notes...'}
-                        className="w-full p-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-xs font-bold text-white placeholder:text-white/55 outline-none focus:border-[#FFD966]"
+                        className="w-full p-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] outline-none focus:border-[#68005F]"
                       />
                     </div>
                   </div>
 
                   {formError && (
-                    <div className="p-2.5 rounded-xl bg-rose-950/70 border border-rose-400/60 text-rose-200 text-xs font-bold">
+                    <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs font-bold">
                       {formError}
                     </div>
                   )}
@@ -691,9 +685,9 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                   <button
                     type="submit"
                     disabled={submitting || totals.totalQty === 0}
-                    className="w-full min-h-[50px] px-5 py-3 rounded-2xl basit-glass-btn-primary border-2 border-[#FFD966] text-white text-sm font-black flex items-center justify-center gap-2 shadow-[0_14px_28px_-6px_rgba(255,59,207,0.58)] hover:brightness-110 active:scale-[0.98] disabled:opacity-50 transition-all cursor-pointer"
+                    className="w-full min-h-[50px] px-5 py-3 rounded-2xl basit-glass-btn-primary text-white text-sm font-black flex items-center justify-center gap-2 shadow-md hover:brightness-110 active:scale-[0.98] disabled:opacity-50 transition-all cursor-pointer"
                   >
-                    <Sparkles className="w-4.5 h-4.5 text-[#FFD966]" />
+                    <Sparkles className="w-4.5 h-4.5 text-white" />
                     <span>
                       {submitting
                         ? isRtl
@@ -711,26 +705,26 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
 
           {/* Previous Promo Reservations (if any) */}
           {pastOrders.length > 0 && (
-            <section className="rounded-[22px] p-3.5 basit-royale-card border border-[#F5B335]/65 space-y-2">
-              <div className="text-xs font-black text-[#FFD966] flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#FFD966]" />
+            <section className="rounded-[22px] p-3.5 bg-white border border-[#D000A8]/22 shadow-sm space-y-2">
+              <div className="text-xs font-black text-[#68005F] flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-[#68005F]" />
                 <span>{isRtl ? 'حجوزاتي المسجلة من هذا العرض' : 'My Promo Reservations'}</span>
               </div>
               <div className="space-y-1.5">
                 {pastOrders.slice(0, 3).map((ord) => (
                   <div
                     key={ord.orderId}
-                    className="rounded-xl p-2.5 bg-[#38003C] border border-[#F5B335]/55 flex items-center justify-between gap-2 text-xs"
+                    className="rounded-xl p-2.5 bg-[#FAF9F6] border border-[#D000A8]/18 flex items-center justify-between gap-2 text-xs"
                   >
                     <div className="min-w-0">
-                      <div className="font-black text-white truncate" dir="ltr">
+                      <div className="font-black text-[#111111] truncate" dir="ltr">
                         {ord.orderId}
                       </div>
-                      <div className="text-[11px] font-bold text-[#FFD966]/90">
+                      <div className="text-[11px] font-bold text-[#4A4A4A]">
                         {ord.totalQuantity} {isRtl ? 'عبوة' : 'units'} · {ord.customerName}
                       </div>
                     </div>
-                    <div className="text-end font-black text-[#FFD966] tabular-nums shrink-0">
+                    <div className="text-end font-black text-[#68005F] tabular-nums shrink-0">
                       {ord.netTotalEgp} {currency}
                     </div>
                   </div>

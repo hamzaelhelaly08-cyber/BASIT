@@ -1,13 +1,7 @@
 import React from 'react';
-import {
-  Home,
-  LayoutGrid,
-  Crown,
-  ClipboardList,
-  UserRound,
-} from 'lucide-react';
 import type { ExtendedAppRoute } from './MobileHeader';
 import type { LanguageCode } from '../../data/phase1Data';
+import { REAL_ICON_IMAGES } from '../../data/realisticIcons';
 
 interface BottomNavBarProps {
   activeRoute: ExtendedAppRoute;
@@ -19,7 +13,8 @@ interface NavTabItem {
   id: ExtendedAppRoute;
   labelAr: string;
   labelEn: string;
-  icon: React.FC<{ className?: string; strokeWidth?: number }>;
+  image: string;
+  contain?: boolean;
   matchRoutes: ExtendedAppRoute[];
 }
 
@@ -28,14 +23,16 @@ const NAV_TABS: NavTabItem[] = [
     id: 'home',
     labelAr: 'الرئيسية',
     labelEn: 'Home',
-    icon: Home,
+    image: REAL_ICON_IMAGES.basitLogo,
+    contain: true,
     matchRoutes: ['home'],
   },
   {
     id: 'sectors',
     labelAr: 'الخدمات',
     labelEn: 'Services',
-    icon: LayoutGrid,
+    image: REAL_ICON_IMAGES.proCateringBuffet,
+    contain: true,
     matchRoutes: [
       'sectors',
       'central_kitchens',
@@ -55,21 +52,24 @@ const NAV_TABS: NavTabItem[] = [
     id: 'card',
     labelAr: 'المزايا',
     labelEn: 'Benefits',
-    icon: Crown,
+    image: REAL_ICON_IMAGES.basitCard,
+    contain: true,
     matchRoutes: ['card', 'daily_rewards'],
   },
   {
     id: 'orders',
     labelAr: 'طلباتي',
     labelEn: 'Orders',
-    icon: ClipboardList,
+    image: REAL_ICON_IMAGES.basitMeals,
+    contain: true,
     matchRoutes: ['orders'],
   },
   {
     id: 'auth_gate',
     labelAr: 'حسابي',
     labelEn: 'Account',
-    icon: UserRound,
+    image: REAL_ICON_IMAGES.corporateContract,
+    contain: true,
     matchRoutes: ['auth_gate'],
   },
 ];
@@ -84,11 +84,10 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
   return (
     <nav
       aria-label={isRtl ? 'شريط التنقل السفلي' : 'Bottom Tab Bar'}
-      className="sticky bottom-0 shrink-0 w-full z-40 bg-[#260422]/96 backdrop-blur-md border-t border-[#F5B335]/40 shadow-[0_-8px_24px_-6px_rgba(0,0,0,0.65)] pb-[env(safe-area-inset-bottom,0px)]"
+      className="sticky bottom-0 shrink-0 w-full z-40 bg-white/96 backdrop-blur-md border-t border-[#D000A8]/20 shadow-[0_-6px_20px_-8px_rgba(74,0,79,0.12)] pb-[env(safe-area-inset-bottom,0px)]"
     >
-      <div className="grid grid-cols-5 h-[50px] w-full px-3 items-center gap-1">
+      <div className="grid grid-cols-5 h-[56px] w-full px-2 items-center gap-1">
         {NAV_TABS.map((tab) => {
-          const IconComponent = tab.icon;
           const isActive = tab.matchRoutes.includes(activeRoute);
 
           return (
@@ -97,21 +96,19 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               type="button"
               onClick={() => onNavigate(tab.id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`relative h-[44px] min-w-[40px] rounded-xl flex flex-col items-center justify-center gap-0.5 px-1 transition-all cursor-pointer ${
-                isActive
-                  ? 'text-[#FFD966] bg-[#4A004F]/75 border border-[#F5B335]/45 shadow-[0_0_12px_rgba(245,179,53,0.18)]'
-                  : 'text-white/75 hover:text-[#FFD966]'
-              }`}
+              className="relative h-[48px] min-w-[40px] flex flex-col items-center justify-center gap-0.5 px-1 transition-all cursor-pointer"
             >
-              <IconComponent
-                className={`w-[20px] h-[20px] shrink-0 ${
-                  isActive ? 'text-[#FFD966]' : 'text-white/75'
-                }`}
-                strokeWidth={isActive ? 2.3 : 1.85}
+              <img
+                src={tab.image}
+                alt={isRtl ? tab.labelAr : tab.labelEn}
+                referrerPolicy="no-referrer"
+                className={`w-6 h-6 shrink-0 transition-transform ${
+                  tab.contain ? 'object-contain' : 'object-cover rounded-md'
+                } ${isActive ? 'scale-115' : 'opacity-85'}`}
               />
               <span
                 className={`text-[10px] leading-none whitespace-nowrap ${
-                  isActive ? 'font-black text-[#FFD966]' : 'font-bold text-white/80'
+                  isActive ? 'font-black text-[#68005F]' : 'font-bold text-[#111111]'
                 }`}
               >
                 {isRtl ? tab.labelAr : tab.labelEn}

@@ -769,19 +769,19 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
   ];
 
   return (
-    <div className="space-y-3.5 pb-6 text-white" dir={isRtl ? 'rtl' : 'ltr'}>
+    <div className="space-y-3.5 pb-6 text-[#111111]" dir={isRtl ? 'rtl' : 'ltr'}>
       {/* Hero Banner */}
-      <section className="rounded-2xl bg-[linear-gradient(135deg,#4A004F_0%,#260422_100%)] border border-[#F5B335]/60 p-3.5 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.75)]">
+      <section className="rounded-2xl bg-white border border-[#D000A8]/22 p-3.5 shadow-sm">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-10 h-10 rounded-xl bg-[linear-gradient(135deg,#FFD966,#F5B335)] text-[#260422] flex items-center justify-center shrink-0 shadow-sm">
+            <span className="w-10 h-10 rounded-xl basit-icon-frame-3d text-[#68005F] flex items-center justify-center shrink-0">
               <Sparkles className="w-5 h-5" />
             </span>
             <div className="min-w-0">
-              <h2 className="text-sm font-black text-[#FFD966] leading-snug">
+              <h2 className="text-sm font-black text-[#68005F] leading-snug">
                 {isRtl ? 'استوديو باسط للذكاء والـ 3D' : 'BASIT Smart AI & 3D Studio'}
               </h2>
-              <p className="text-[10.5px] font-bold text-white/80 leading-snug">
+              <p className="text-[10.5px] font-bold text-[#111111] leading-snug">
                 {isRtl
                   ? 'محادثة متصلة · صوت حي · تفريغ · بحث دلالي · تقييم ذكي · 3D'
                   : 'Streaming Chat · Live Voice · Transcribe · Semantic Match · Scoring · 3D'}
@@ -802,8 +802,8 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                 onClick={() => setActiveTab(tab.id)}
                 className={`min-h-[42px] px-2 py-1.5 rounded-xl text-[11px] font-black flex items-center justify-center gap-1.5 cursor-pointer transition-all text-center leading-tight ${
                   active
-                    ? 'bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422] shadow-sm'
-                    : 'bg-[#350930] border border-[#F5B335]/35 text-white/85 hover:border-[#FFD966]'
+                    ? 'basit-glass-btn-primary text-white shadow-sm'
+                    : 'bg-[#FAF9F6] border border-[#D000A8]/20 text-[#111111] hover:border-[#68005F]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -818,9 +818,9 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
       {/* TAB 1: STREAMING CHATBOT                                        */}
       {/* =============================================================== */}
       {activeTab === 'chat' && (
-        <section className="rounded-2xl bg-[#2E062A] border border-[#F5B335]/50 overflow-hidden shadow-lg flex flex-col">
+        <section className="rounded-2xl bg-white border border-[#D000A8]/22 overflow-hidden shadow-sm flex flex-col">
           {/* Controls bar */}
-          <div className="p-3 bg-[#380A34] border-b border-[#F5B335]/30 space-y-2">
+          <div className="p-3 bg-[#FAF9F6] border-b border-[#D000A8]/15 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 flex-wrap">
                 <button
@@ -828,8 +828,8 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                   onClick={() => setChatModel('gemini-3.5-flash-lite')}
                   className={`px-2.5 py-1.5 rounded-lg text-[10.5px] font-black cursor-pointer transition-colors ${
                     chatModel === 'gemini-3.5-flash-lite'
-                      ? 'bg-[#D000A8] text-white border border-[#FFD966]'
-                      : 'bg-[#260422] text-white/80 border border-[#F5B335]/30'
+                      ? 'basit-glass-btn-primary text-white'
+                      : 'bg-white text-[#111111] border border-[#D000A8]/20'
                   }`}
                 >
                   {isRtl ? 'رد فوري سريع' : 'Fast Instant'}
@@ -839,8 +839,8 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                   onClick={() => setChatModel('gemini-4-hydrogen')}
                   className={`px-2.5 py-1.5 rounded-lg text-[10.5px] font-black cursor-pointer transition-colors ${
                     chatModel === 'gemini-4-hydrogen'
-                      ? 'bg-[#FFD966] text-[#260422]'
-                      : 'bg-[#260422] text-white/80 border border-[#F5B335]/30'
+                      ? 'basit-glass-btn-primary text-white'
+                      : 'bg-white text-[#111111] border border-[#D000A8]/20'
                   }`}
                 >
                   {isRtl ? 'تحليل متعمق' : 'Deep Analysis'}
@@ -863,7 +863,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                     },
                   ]);
                 }}
-                className="px-2.5 py-1.5 rounded-lg bg-[#260422] border border-[#F5B335]/40 text-[#FFD966] text-[10px] font-black flex items-center gap-1 cursor-pointer shrink-0"
+                className="px-2.5 py-1.5 rounded-lg bg-white border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black flex items-center gap-1 cursor-pointer shrink-0"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>{isRtl ? 'محادثة جديدة' : 'New Chat'}</span>
@@ -878,8 +878,8 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                   onClick={() => setChatPreset(p.id)}
                   className={`px-2.5 py-1 rounded-lg text-[10px] font-bold whitespace-nowrap cursor-pointer ${
                     chatPreset === p.id
-                      ? 'bg-[#6E1463] text-[#FFD966] border border-[#FFD966]/70'
-                      : 'bg-[#260422] text-white/75 border border-white/10'
+                      ? 'bg-[#68005F] text-white border border-[#68005F]'
+                      : 'bg-white text-[#111111] border border-[#D000A8]/20'
                   }`}
                 >
                   {isRtl ? p.ar : p.en}
@@ -889,7 +889,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
           </div>
 
           {/* Messages */}
-          <div ref={chatFeedRef} className="h-[320px] overflow-y-auto p-3.5 space-y-2.5 bg-[#1E031B]">
+          <div ref={chatFeedRef} className="h-[320px] overflow-y-auto p-3.5 space-y-2.5 bg-[#FAF9F6]">
             {chatMessages.map((msg) => (
               <div
                 key={msg.id}
@@ -898,12 +898,12 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                 <div
                   className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-line ${
                     msg.role === 'user'
-                      ? 'bg-[linear-gradient(135deg,#D000A8,#750068)] border border-[#F5B335]/50 font-bold'
-                      : 'bg-[#350930] border border-[#F5B335]/35 font-medium'
+                      ? 'basit-glass-btn-primary text-white font-bold'
+                      : 'bg-white border border-[#D000A8]/20 text-[#111111] font-medium'
                   }`}
                 >
                   {msg.role === 'model' && (
-                    <div className="flex items-center gap-1.5 text-[10px] font-black text-[#FFD966] mb-1">
+                    <div className="flex items-center gap-1.5 text-[10px] font-black text-[#68005F] mb-1">
                       <Bot className="w-3.5 h-3.5" />
                       <span>{isRtl ? 'مساعد باسط الذكي' : 'BASIT Smart Assistant'}</span>
                     </div>
@@ -913,13 +913,13 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
               </div>
             ))}
             {chatError && (
-              <div className="rounded-xl bg-rose-950/90 border border-rose-400/60 px-3 py-2.5 text-xs font-bold text-rose-100 flex items-center justify-between gap-2">
+              <div className="rounded-xl bg-rose-50 border border-rose-300 px-3 py-2.5 text-xs font-bold text-rose-800 flex items-center justify-between gap-2">
                 <span className="min-w-0 leading-snug">{chatError}</span>
                 {lastFailedPrompt && (
                   <button
                     type="button"
                     onClick={() => void handleSendChat(lastFailedPrompt)}
-                    className="px-2.5 py-1 rounded-lg bg-[#FFD966] text-[#260422] text-[10.5px] font-black shrink-0 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg basit-glass-btn-primary text-white text-[10.5px] font-black shrink-0 cursor-pointer"
                   >
                     {isRtl ? 'إعادة المحاولة' : 'Retry'}
                   </button>
@@ -934,7 +934,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
               e.preventDefault();
               void handleSendChat();
             }}
-            className="p-3 bg-[#280524] border-t border-[#F5B335]/35 flex items-center gap-2"
+            className="p-3 bg-white border-t border-[#D000A8]/15 flex items-center gap-2"
           >
             <input
               type="text"
@@ -945,12 +945,12 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                   ? 'اسأل عن التموين، باسط زيرو، التصدير أو البرامج...'
                   : 'Ask about catering, BASIT ZERO, export, or plans...'
               }
-              className="flex-1 min-w-0 min-h-[42px] px-3 rounded-xl bg-[#380A34] border border-[#F5B335]/50 text-xs font-bold text-white placeholder:text-white/55 focus:outline-none focus:border-[#FFD966]"
+              className="flex-1 min-w-0 min-h-[42px] px-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:outline-none focus:border-[#68005F]"
             />
             <button
               type="submit"
               disabled={chatStreaming || !chatInput.trim()}
-              className="min-h-[42px] px-3.5 rounded-xl bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422] font-black text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="min-h-[42px] px-3.5 rounded-xl basit-glass-btn-primary text-white font-black text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               {chatStreaming ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
               <span>{isRtl ? 'إرسال' : 'Send'}</span>
@@ -963,23 +963,23 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
       {/* TAB 2: LIVE BIDIRECTIONAL VOICE (gemini-4-live)                 */}
       {/* =============================================================== */}
       {activeTab === 'voice' && (
-        <section className="rounded-2xl bg-[#2E062A] border border-[#F5B335]/50 p-4 space-y-3.5 shadow-lg">
+        <section className="rounded-2xl bg-white border border-[#D000A8]/22 p-4 space-y-3.5 shadow-sm">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h3 className="text-xs font-black text-[#FFD966]">
+              <h3 className="text-xs font-black text-[#68005F]">
                 {isRtl ? 'محادثة صوتية ثنائية الاتجاه مباشرة' : 'Real-Time Two-Way Live Voice'}
               </h3>
-              <p className="text-[10.5px] text-white/75">
+              <p className="text-[10.5px] text-[#111111]">
                 {isRtl
                   ? 'صوت فوري عالي الوضوح مع استجابة ومقاطعة طبيعية عبر مساعد باسط الصوتي'
                   : 'Low-latency bidirectional voice streaming powered by BASIT Live Voice'}
               </p>
             </div>
-            <Volume2 className="w-5 h-5 text-[#FFD966] shrink-0" />
+            <Volume2 className="w-5 h-5 text-[#68005F] shrink-0" />
           </div>
 
           <div className="space-y-1.5">
-            <span className="text-[10.5px] font-black text-white/80">
+            <span className="text-[10.5px] font-black text-[#111111]">
               {isRtl ? 'اختر نبرة الصوت:' : 'Select Voice Preset:'}
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -991,8 +991,8 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                   onClick={() => setLiveVoiceName(v)}
                   className={`px-2.5 py-1 rounded-lg text-[10.5px] font-black cursor-pointer disabled:opacity-60 ${
                     liveVoiceName === v
-                      ? 'bg-[#FFD966] text-[#260422]'
-                      : 'bg-[#380A34] text-white/85 border border-[#F5B335]/35'
+                      ? 'basit-glass-btn-primary text-white'
+                      : 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/20'
                   }`}
                 >
                   {v}
@@ -1005,10 +1005,10 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
             type="button"
             onClick={voiceConnected ? stopLiveVoice : () => void startLiveVoice()}
             disabled={voiceConnecting}
-            className={`w-full min-h-[48px] rounded-2xl font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition-all shadow-md ${
+            className={`w-full min-h-[48px] rounded-2xl font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition-all shadow-sm ${
               voiceConnected
-                ? 'bg-rose-700 hover:bg-rose-600 border border-rose-300 text-white'
-                : 'bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422]'
+                ? 'bg-rose-600 hover:bg-rose-700 text-white'
+                : 'basit-glass-btn-primary text-white'
             }`}
           >
             {voiceConnecting ? (
@@ -1030,18 +1030,18 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
           </button>
 
           {voiceStatusMsg && (
-            <div className="text-[11px] font-bold text-[#FFD966] bg-[#350930] border border-[#FFD966]/45 rounded-xl px-3 py-2">
+            <div className="text-[11px] font-bold text-[#68005F] bg-[#FAF9F6] border border-[#D000A8]/25 rounded-xl px-3 py-2">
               {voiceStatusMsg}
             </div>
           )}
 
           {voiceError && (
-            <div className="text-[11px] font-bold text-rose-100 bg-rose-950/90 border border-rose-400/60 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <div className="text-[11px] font-bold text-rose-800 bg-rose-50 border border-rose-300 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
               <span className="min-w-0 leading-snug">{voiceError}</span>
               <button
                 type="button"
                 onClick={() => void startLiveVoice()}
-                className="px-2.5 py-1 rounded-lg bg-[#FFD966] text-[#260422] text-[10px] font-black shrink-0 cursor-pointer"
+                className="px-2.5 py-1 rounded-lg basit-glass-btn-primary text-white text-[10px] font-black shrink-0 cursor-pointer"
               >
                 {isRtl ? 'إعادة المحاولة' : 'Retry'}
               </button>
@@ -1065,20 +1065,20 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                 value={voiceQuickText}
                 onChange={(e) => setVoiceQuickText(e.target.value)}
                 placeholder={isRtl ? 'أرسل سطر نصي أثناء المكالمة...' : 'Send a text turn during call...'}
-                className="flex-1 min-w-0 min-h-[38px] px-3 rounded-xl bg-[#380A34] border border-[#F5B335]/45 text-xs text-white"
+                className="flex-1 min-w-0 min-h-[38px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-xs text-[#111111]"
               />
               <button
                 type="submit"
-                className="min-h-[38px] px-3 rounded-xl bg-[#FFD966] text-[#260422] font-black text-xs cursor-pointer"
+                className="min-h-[38px] px-3 rounded-xl basit-glass-btn-primary text-white font-black text-xs cursor-pointer"
               >
                 {isRtl ? 'إرسال' : 'Send'}
               </button>
             </form>
           )}
 
-          <div className="rounded-xl bg-[#1E031B] border border-[#F5B335]/25 p-3 min-h-[140px] max-h-[240px] overflow-y-auto space-y-2">
+          <div className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/18 p-3 min-h-[140px] max-h-[240px] overflow-y-auto space-y-2">
             {voiceCaptions.length === 0 ? (
-              <p className="text-[11px] text-white/60 text-center py-6">
+              <p className="text-[11px] text-[#4A4A4A] text-center py-6">
                 {isRtl
                   ? 'ستظهر ترجمة ونص الحوار الصوتي هنا فور التحدث.'
                   : 'Live voice transcripts will appear here as you speak.'}
@@ -1087,10 +1087,10 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
               voiceCaptions.map((cap) => (
                 <div
                   key={cap.id}
-                  className={`rounded-xl px-3 py-2 text-xs ${
+                  className={`rounded-xl px-3 py-2 text-xs border ${
                     cap.speaker === 'user'
-                      ? 'bg-[#4A0E44] text-white font-bold'
-                      : 'bg-[#350930] text-[#FFD966] font-medium'
+                      ? 'bg-white border-[#D000A8]/22 text-[#111111] font-bold'
+                      : 'bg-white border-[#68005F]/30 text-[#68005F] font-medium'
                   }`}
                 >
                   <span className="text-[10px] font-black opacity-80 block mb-0.5">
@@ -1108,14 +1108,14 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
       {/* TAB 3: TRANSCRIBE AUDIO (LIVE + UPLOAD / CLIP)                  */}
       {/* =============================================================== */}
       {activeTab === 'transcribe' && (
-        <section className="rounded-2xl bg-[#2E062A] border border-[#F5B335]/50 p-4 space-y-4 shadow-lg">
+        <section className="rounded-2xl bg-white border border-[#D000A8]/22 p-4 space-y-4 shadow-sm">
           {/* Sub-section A: Live Streaming Transcription */}
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-xs font-black text-[#FFD966]">
+              <h3 className="text-xs font-black text-[#68005F]">
                 {isRtl ? '1) تفريغ صوتي فوري من المايك' : '1) Live Microphone Transcription'}
               </h3>
-              <span className="text-[10px] font-bold text-[#FFD966]/85 shrink-0">
+              <span className="text-[10px] font-bold text-[#68005F] shrink-0">
                 {isRtl ? 'تفريغ فوري' : 'Real-Time'}
               </span>
             </div>
@@ -1126,8 +1126,8 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                 onClick={liveTransActive ? stopLiveTranscribe : () => void startLiveTranscribe()}
                 className={`flex-1 min-h-[42px] rounded-xl font-black text-xs flex items-center justify-center gap-2 cursor-pointer ${
                   liveTransActive
-                    ? 'bg-rose-700 text-white border border-rose-300'
-                    : 'bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422]'
+                    ? 'bg-rose-600 text-white'
+                    : 'basit-glass-btn-primary text-white'
                 }`}
               >
                 {liveTransActive ? <Square className="w-3.5 h-3.5" /> : <Mic className="w-4 h-4" />}
@@ -1149,31 +1149,31 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                     void navigator.clipboard.writeText(liveTransText);
                     onShowToast?.(isRtl ? 'تم نسخ النص المفرّغ.' : 'Transcript copied.');
                   }}
-                  className="min-h-[42px] px-3 rounded-xl bg-[#380A34] border border-[#F5B335]/45 text-[#FFD966] text-xs font-black flex items-center gap-1 cursor-pointer"
+                  className="min-h-[42px] px-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-xs font-black flex items-center gap-1 cursor-pointer"
                 >
                   <Copy className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
 
-            <div className="rounded-xl bg-[#1E031B] border border-[#F5B335]/30 p-3 min-h-[90px] max-h-[160px] overflow-y-auto text-xs leading-relaxed text-white/95">
+            <div className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/18 p-3 min-h-[90px] max-h-[160px] overflow-y-auto text-xs leading-relaxed text-[#111111]">
               {liveTransText || (
-                <span className="text-white/50">
+                <span className="text-[#4A4A4A]">
                   {isRtl ? 'ابدأ الإملاء ليتم تفريغ كلماتك لحظياً...' : 'Start live mic to stream real-time transcription...'}
                 </span>
               )}
             </div>
           </div>
 
-          <hr className="border-[#F5B335]/20" />
+          <hr className="border-[#D000A8]/15" />
 
           {/* Sub-section B: Recorded Clip or Audio File Upload */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-xs font-black text-[#FFD966]">
+              <h3 className="text-xs font-black text-[#68005F]">
                 {isRtl ? '2) تفريغ ملف صوتي أو مقطع مسجل' : '2) Audio File or Clip Transcription'}
               </h3>
-              <span className="text-[10px] font-bold text-[#FFD966]/85 shrink-0">
+              <span className="text-[10px] font-bold text-[#68005F] shrink-0">
                 {isRtl ? 'ملفات ومقاطع' : 'Files & Clips'}
               </span>
             </div>
@@ -1184,8 +1184,8 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                 onClick={() => setFileTransMode('verbatim')}
                 className={`px-2.5 py-1 rounded-lg text-[10.5px] font-black cursor-pointer ${
                   fileTransMode === 'verbatim'
-                    ? 'bg-[#FFD966] text-[#260422]'
-                    : 'bg-[#380A34] text-white/80 border border-[#F5B335]/30'
+                    ? 'basit-glass-btn-primary text-white'
+                    : 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/20'
                 }`}
               >
                 {isRtl ? 'تفريغ حرفي' : 'Verbatim'}
@@ -1195,8 +1195,8 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                 onClick={() => setFileTransMode('summary')}
                 className={`px-2.5 py-1 rounded-lg text-[10.5px] font-black cursor-pointer ${
                   fileTransMode === 'summary'
-                    ? 'bg-[#FFD966] text-[#260422]'
-                    : 'bg-[#380A34] text-white/80 border border-[#F5B335]/30'
+                    ? 'basit-glass-btn-primary text-white'
+                    : 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/20'
                 }`}
               >
                 {isRtl ? 'تفريغ + ملخص بنود' : 'Verbatim + Summary'}
@@ -1204,8 +1204,8 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
             </div>
 
             <div className="grid grid-cols-2 gap-2">
-              <label className="min-h-[42px] px-3 rounded-xl bg-[#380A34] hover:bg-[#4A0E44] border border-[#F5B335]/50 text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer text-center leading-tight">
-                <Upload className="w-4 h-4 text-[#FFD966] shrink-0" />
+              <label className="min-h-[42px] px-3 rounded-xl bg-[#FAF9F6] hover:border-[#68005F] border border-[#D000A8]/25 text-[#111111] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer text-center leading-tight">
+                <Upload className="w-4 h-4 text-[#68005F] shrink-0" />
                 <span>{isRtl ? 'رفع ملف صوتي' : 'Upload Audio'}</span>
                 <input
                   type="file"
@@ -1224,8 +1224,8 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                 onClick={() => void toggleRecordClip()}
                 className={`min-h-[42px] px-3 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer text-center leading-tight ${
                   isRecordingClip
-                    ? 'bg-rose-700 text-white border border-rose-300'
-                    : 'bg-[#D000A8] text-white border border-[#FFD966]/70 shadow-sm'
+                    ? 'bg-rose-600 text-white'
+                    : 'basit-glass-btn-primary text-white shadow-sm'
                 }`}
               >
                 {isRecordingClip ? <Square className="w-3.5 h-3.5 shrink-0" /> : <Mic className="w-4 h-4 shrink-0" />}
@@ -1242,19 +1242,19 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
             </div>
 
             {fileTransLoading && (
-              <div className="flex items-center gap-2 text-xs font-bold text-[#FFD966]">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#68005F]">
                 <Loader2 className="w-4 h-4 animate-spin" />
                 <span>{isRtl ? 'جارٍ معالجة وتفريغ الملف الصوتي...' : 'Transcribing audio file...'}</span>
               </div>
             )}
 
             {transError && (
-              <div className="rounded-xl bg-rose-950/90 border border-rose-400/60 px-3 py-2 text-xs font-bold text-rose-100 flex items-center justify-between gap-2">
+              <div className="rounded-xl bg-rose-50 border border-rose-300 px-3 py-2 text-xs font-bold text-rose-800 flex items-center justify-between gap-2">
                 <span className="min-w-0 leading-snug">{transError}</span>
                 <button
                   type="button"
                   onClick={() => setTransError(null)}
-                  className="px-2 py-1 rounded-lg bg-[#FFD966] text-[#260422] text-[10px] font-black shrink-0 cursor-pointer"
+                  className="px-2 py-1 rounded-lg basit-glass-btn-primary text-white text-[10px] font-black shrink-0 cursor-pointer"
                 >
                   {isRtl ? 'إغلاق' : 'Dismiss'}
                 </button>
@@ -1262,8 +1262,8 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
             )}
 
             {fileTransResult && (
-              <div className="rounded-xl bg-[#1E031B] border border-[#F5B335]/40 p-3 space-y-2">
-                <div className="flex items-center justify-between text-[10.5px] font-black text-[#FFD966]">
+              <div className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/22 p-3 space-y-2">
+                <div className="flex items-center justify-between text-[10.5px] font-black text-[#68005F]">
                   <span>{isRtl ? 'نتيجة التفريغ:' : 'Transcription Output:'}</span>
                   <button
                     type="button"
@@ -1271,13 +1271,13 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                       void navigator.clipboard.writeText(fileTransResult);
                       onShowToast?.(isRtl ? 'تم النسخ للحافظة.' : 'Copied to clipboard.');
                     }}
-                    className="flex items-center gap-1 text-white/80 hover:text-[#FFD966] cursor-pointer"
+                    className="flex items-center gap-1 text-[#68005F] cursor-pointer"
                   >
                     <Copy className="w-3 h-3" />
                     <span>{isRtl ? 'نسخ' : 'Copy'}</span>
                   </button>
                 </div>
-                <p className="text-xs leading-relaxed whitespace-pre-line text-white/95">{fileTransResult}</p>
+                <p className="text-xs leading-relaxed whitespace-pre-line text-[#111111]">{fileTransResult}</p>
               </div>
             )}
           </div>
@@ -1288,12 +1288,12 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
       {/* TAB 4: SMART SEARCH & MATCH (gemini-embedding-2)                */}
       {/* =============================================================== */}
       {activeTab === 'search' && (
-        <section className="rounded-2xl bg-[#2E062A] border border-[#F5B335]/50 p-4 space-y-3.5 shadow-lg">
+        <section className="rounded-2xl bg-white border border-[#D000A8]/22 p-4 space-y-3.5 shadow-sm">
           <div>
-            <h3 className="text-xs font-black text-[#FFD966]">
+            <h3 className="text-xs font-black text-[#68005F]">
               {isRtl ? 'البحث الدلالي ومتعدد الوسائط' : 'Smart Semantic & Image Match'}
             </h3>
-            <p className="text-[10.5px] text-white/75 leading-snug">
+            <p className="text-[10.5px] text-[#111111] leading-snug">
               {isRtl
                 ? 'ابحث بالمعنى أو ارفع صورة وجبة/منتج للعثور على أقرب خدمة أو قطاع في باسط'
                 : 'Search by intent or attach an image to find matching BASIT sectors'}
@@ -1314,11 +1314,11 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                     ? 'مثال: عايز افتح مطبخ منزلي أو تصدير برتقال لأوروبا...'
                     : 'e.g., open a home kitchen or ship oranges to Europe...'
                 }
-                className="flex-1 min-w-0 min-h-[42px] px-3 rounded-xl bg-[#380A34] border border-[#F5B335]/50 text-xs font-bold text-white placeholder:text-white/55 focus:outline-none focus:border-[#FFD966]"
+                className="flex-1 min-w-0 min-h-[42px] px-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:outline-none focus:border-[#68005F]"
               />
               <label
                 title={isRtl ? 'إرفاق صورة للبحث' : 'Attach image'}
-                className="w-[42px] h-[42px] rounded-xl bg-[#380A34] border border-[#F5B335]/50 text-[#FFD966] flex items-center justify-center cursor-pointer shrink-0 hover:bg-[#4A0E44]"
+                className="w-[42px] h-[42px] rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer shrink-0 hover:border-[#68005F]"
               >
                 <ImagePlus className="w-4 h-4" />
                 <input
@@ -1344,21 +1344,21 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
             </div>
 
             {searchImagePreview && (
-              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#220420] border border-[#F5B335]/40 p-2">
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/20 p-2">
                 <div className="flex items-center gap-2">
                   <img
                     src={searchImagePreview}
                     alt="Query attachment"
-                    className="w-10 h-10 rounded-lg object-cover border border-[#FFD966]/60"
+                    className="w-10 h-10 rounded-lg object-cover border border-[#D000A8]/25"
                   />
-                  <span className="text-[11px] font-bold text-white/85">
+                  <span className="text-[11px] font-bold text-[#111111]">
                     {isRtl ? 'صورة مرفقة للبحث البصري' : 'Attached visual search image'}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSearchImagePreview(null)}
-                  className="w-7 h-7 rounded-lg bg-white/10 text-white flex items-center justify-center cursor-pointer"
+                  className="w-7 h-7 rounded-lg bg-white border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -1369,7 +1369,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
               type="button"
               onClick={() => void handleRunSemanticSearch()}
               disabled={searchLoading || (!searchQuery.trim() && !searchImagePreview)}
-              className="w-full min-h-[42px] rounded-xl bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422] font-black text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full min-h-[42px] rounded-xl basit-glass-btn-primary text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {searchLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
               <span>{isRtl ? 'مطابقة بالذكاء الدلالي' : 'Run Semantic Match'}</span>
@@ -1377,12 +1377,12 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
           </div>
 
           {searchError && (
-            <div className="rounded-xl bg-rose-950/90 border border-rose-400/60 px-3 py-2 text-xs font-bold text-rose-100 flex items-center justify-between gap-2">
+            <div className="rounded-xl bg-rose-50 border border-rose-300 px-3 py-2 text-xs font-bold text-rose-800 flex items-center justify-between gap-2">
               <span className="min-w-0 leading-snug">{searchError}</span>
               <button
                 type="button"
                 onClick={() => void handleRunSemanticSearch()}
-                className="px-2.5 py-1 rounded-lg bg-[#FFD966] text-[#260422] text-[10px] font-black shrink-0 cursor-pointer"
+                className="px-2.5 py-1 rounded-lg basit-glass-btn-primary text-white text-[10px] font-black shrink-0 cursor-pointer"
               >
                 {isRtl ? 'إعادة المحاولة' : 'Retry'}
               </button>
@@ -1396,28 +1396,28 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                 return (
                   <div
                     key={item.id}
-                    className="rounded-xl bg-[#220420] border border-[#F5B335]/40 p-3 space-y-1.5"
+                    className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/20 p-3 space-y-1.5"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <span className="text-[10px] font-black text-[#FFD966]">
+                        <span className="text-[10px] font-black text-[#68005F]">
                           #{idx + 1} · {isRtl ? item.categoryAr : item.categoryEn}
                         </span>
-                        <h4 className="text-xs font-black text-white leading-snug">
+                        <h4 className="text-xs font-black text-[#111111] leading-snug">
                           {isRtl ? item.titleAr : item.titleEn}
                         </h4>
                       </div>
-                      <span className="px-2 py-0.5 rounded-lg bg-[#4A0E44] border border-[#FFD966]/55 text-[10px] font-black text-[#FFD966] tabular-nums shrink-0">
+                      <span className="px-2 py-0.5 rounded-lg bg-white border border-[#D000A8]/25 text-[10px] font-black text-[#68005F] tabular-nums shrink-0">
                         {isRtl ? `تطابق ${pct}%` : `${pct}% match`}
                       </span>
                     </div>
-                    <p className="text-[11px] text-white/80 leading-relaxed">
+                    <p className="text-[11px] text-[#111111] leading-relaxed">
                       {isRtl ? item.summaryAr : item.summaryEn}
                     </p>
                     <button
                       type="button"
                       onClick={() => onNavigateSection(item.route)}
-                      className="px-3 py-1.5 rounded-lg bg-[#380A34] hover:bg-[#4A0E44] border border-[#F5B335]/50 text-[#FFD966] text-[10.5px] font-black cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg basit-glass-btn-primary text-white text-[10.5px] font-black cursor-pointer"
                     >
                       {isRtl ? 'فتح هذا القسم مباشرة' : 'Open Section'}
                     </button>
@@ -1433,12 +1433,12 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
       {/* TAB 5: SORT, SCORE & DECIDE                                     */}
       {/* =============================================================== */}
       {activeTab === 'decide' && (
-        <section className="rounded-2xl bg-[#2E062A] border border-[#F5B335]/50 p-4 space-y-3.5 shadow-lg">
+        <section className="rounded-2xl bg-white border border-[#D000A8]/22 p-4 space-y-3.5 shadow-sm">
           <div>
-            <h3 className="text-xs font-black text-[#FFD966]">
+            <h3 className="text-xs font-black text-[#68005F]">
               {isRtl ? 'مؤشر تحليل وتصنيف الطلبات الذكي' : 'Smart Request Evaluation & Scoring'}
             </h3>
-            <p className="text-[10.5px] text-white/75 leading-snug">
+            <p className="text-[10.5px] text-[#111111] leading-snug">
               {isRtl
                 ? 'تصنيف تلقائي للقطاع وقياس درجة وضوح الطلب وأولوية التنفيذ'
                 : 'Automatic sector classification, request clarity score & dispatch priority'}
@@ -1463,8 +1463,8 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                 }}
                 className={`py-1.5 px-2 rounded-xl text-[10.5px] font-black cursor-pointer ${
                   decidePreset === opt.id
-                    ? 'bg-[#FFD966] text-[#260422]'
-                    : 'bg-[#380A34] text-white/80 border border-[#F5B335]/35'
+                    ? 'basit-glass-btn-primary text-white'
+                    : 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/20'
                 }`}
               >
                 {isRtl ? opt.ar : opt.en}
@@ -1477,26 +1477,26 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
             value={decideInput}
             onChange={(e) => setDecideInput(e.target.value)}
             placeholder={isRtl ? 'اكتب تفاصيل الطلب هنا لتقييمه...' : 'Paste request details to score & classify...'}
-            className="w-full rounded-xl bg-[#380A34] border border-[#F5B335]/50 p-3 text-xs font-bold text-white placeholder:text-white/55 focus:outline-none focus:border-[#FFD966]"
+            className="w-full rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 p-3 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:outline-none focus:border-[#68005F]"
           />
 
           <button
             type="button"
             onClick={() => void handleRunDecision()}
             disabled={decideLoading || !decideInput.trim()}
-            className="w-full min-h-[42px] rounded-xl bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422] font-black text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full min-h-[42px] rounded-xl basit-glass-btn-primary text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             {decideLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Scale className="w-4 h-4" />}
             <span>{isRtl ? 'تشغيل الفرز والتقييم الفوري' : 'Evaluate & Score Request'}</span>
           </button>
 
           {decideError && (
-            <div className="rounded-xl bg-rose-950/90 border border-rose-400/60 px-3 py-2 text-xs font-bold text-rose-100 flex items-center justify-between gap-2">
+            <div className="rounded-xl bg-rose-50 border border-rose-300 px-3 py-2 text-xs font-bold text-rose-800 flex items-center justify-between gap-2">
               <span className="min-w-0 leading-snug">{decideError}</span>
               <button
                 type="button"
                 onClick={() => void handleRunDecision()}
-                className="px-2.5 py-1 rounded-lg bg-[#FFD966] text-[#260422] text-[10px] font-black shrink-0 cursor-pointer"
+                className="px-2.5 py-1 rounded-lg basit-glass-btn-primary text-white text-[10px] font-black shrink-0 cursor-pointer"
               >
                 {isRtl ? 'إعادة المحاولة' : 'Retry'}
               </button>
@@ -1541,17 +1541,17 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                     : 'General';
 
                 return (
-                  <div key={key} className="rounded-xl bg-[#220420] border border-[#F5B335]/40 p-3 space-y-2">
+                  <div key={key} className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/20 p-3 space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[11.5px] font-black text-[#FFD966] leading-snug">
+                      <span className="text-[11.5px] font-black text-[#68005F] leading-snug">
                         {questionTitle}
                       </span>
                       {ans.type === 'noul' && (
                         <span
                           className={`px-2.5 py-0.5 rounded-lg text-[10.5px] font-black shrink-0 ${
                             noulPassed
-                              ? 'bg-[#D000A8] text-white border border-[#FFD966]/70'
-                              : 'bg-[#380A34] text-white/85 border border-white/15'
+                              ? 'basit-glass-btn-primary text-white'
+                              : 'bg-white text-[#111111] border border-[#D000A8]/20'
                           }`}
                         >
                           {noulPassed
@@ -1565,13 +1565,13 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                         </span>
                       )}
                       {ans.type === 'choice' && (
-                        <span className="px-2.5 py-0.5 rounded-lg bg-[#6E1463] border border-[#FFD966]/55 text-[10.5px] font-black text-[#FFD966] flex items-center gap-1">
+                        <span className="px-2.5 py-0.5 rounded-lg bg-white border border-[#D000A8]/25 text-[10.5px] font-black text-[#68005F] flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3 shrink-0" />
                           <span>{topChoiceLabel}</span>
                         </span>
                       )}
                       {ans.type === 'score' && (
-                        <span className="px-2.5 py-0.5 rounded-lg bg-[#FFD966] text-[#260422] text-[11px] font-black tabular-nums shrink-0">
+                        <span className="px-2.5 py-0.5 rounded-lg basit-glass-btn-primary text-white text-[11px] font-black tabular-nums shrink-0">
                           {normalizedScoreFive} / 5 · {isRtl ? scoreMeaning.ar : scoreMeaning.en}
                         </span>
                       )}
@@ -1591,13 +1591,13 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                               : 'General';
                           return (
                             <div key={optKey} className="flex items-center gap-2 text-[10.5px]">
-                              <span className="min-w-[116px] max-w-[150px] text-white/90 font-bold leading-snug">
+                              <span className="min-w-[116px] max-w-[150px] text-[#111111] font-bold leading-snug">
                                 {optLabel}
                               </span>
-                              <div className="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
-                                <div className="h-full bg-[#F5B335]" style={{ width: `${pct}%` }} />
+                              <div className="flex-1 h-1.5 rounded-full bg-black/10 overflow-hidden">
+                                <div className="h-full bg-[#68005F]" style={{ width: `${pct}%` }} />
                               </div>
-                              <span className="w-9 text-end tabular-nums text-[#FFD966] font-bold">{pct}%</span>
+                              <span className="w-9 text-end tabular-nums text-[#68005F] font-bold">{pct}%</span>
                             </div>
                           );
                         })}
@@ -1616,8 +1616,8 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                               key={lvl}
                               className={`rounded-lg p-1.5 text-center text-[9.5px] border leading-tight ${
                                 isClosest
-                                  ? 'bg-[#FFD966]/20 border-[#FFD966] text-[#FFD966] font-black'
-                                  : 'bg-[#350930] border-white/10 text-white/70'
+                                  ? 'bg-white border-[#68005F] text-[#68005F] font-black'
+                                  : 'bg-white border-[#D000A8]/15 text-[#4A4A4A]'
                               }`}
                             >
                               <div>{isRtl ? lvlMeta.ar : lvlMeta.en}</div>

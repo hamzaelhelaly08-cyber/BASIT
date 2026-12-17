@@ -172,22 +172,22 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
   const suggestions = isRtl ? QUICK_PROMPTS_AR : QUICK_PROMPTS_EN;
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#1B0219]/85 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div
         dir={isRtl ? 'rtl' : 'ltr'}
-        className="w-full max-w-[430px] h-[86dvh] sm:h-[640px] rounded-t-3xl sm:rounded-3xl bg-[#280524] border-2 border-[#F5B335] shadow-[0_24px_60px_-10px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden text-white"
+        className="w-full max-w-[430px] h-[86dvh] sm:h-[640px] rounded-t-3xl sm:rounded-3xl bg-white border border-[#D000A8]/25 shadow-2xl flex flex-col overflow-hidden text-[#111111]"
       >
         {/* Header */}
-        <div className="px-4 py-3 bg-[linear-gradient(135deg,#4A004F,#750068,#280524)] border-b border-[#F5B335]/40 flex items-center justify-between gap-2 shrink-0">
+        <div className="px-4 py-3 bg-[#FAF9F6] border-b border-[#D000A8]/18 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-[linear-gradient(135deg,#FFD966,#F5B335)] text-[#260422] flex items-center justify-center shadow-md shrink-0">
+            <div className="w-9 h-9 rounded-xl basit-icon-frame-3d text-[#68005F] flex items-center justify-center shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-sm font-black text-[#FFD966] leading-snug">
+              <h3 className="text-sm font-black text-[#68005F] leading-snug">
                 {isRtl ? 'مساعد باسط الذكي' : 'BASIT Smart Assistant'}
               </h3>
-              <p className="text-[10.5px] font-bold text-white/80 leading-snug">
+              <p className="text-[10.5px] font-bold text-[#111111] leading-snug">
                 {isRtl ? 'تفاعل صوتي ونصي مباشر · فواتير · خدمات' : 'Interactive Voice & Text · Invoices · Services'}
               </p>
             </div>
@@ -201,7 +201,7 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
                   onClose();
                   onOpenAiStudio();
                 }}
-                className="h-8 px-2.5 rounded-xl bg-[#FFD966] text-[#260422] text-[10.5px] font-black cursor-pointer hover:brightness-105"
+                className="h-8 px-2.5 rounded-xl basit-glass-btn-primary text-white text-[10.5px] font-black cursor-pointer hover:brightness-105"
               >
                 {isRtl ? 'استوديو 3D والصوت' : '3D & Live Studio'}
               </button>
@@ -218,8 +218,8 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
               title={isRtl ? 'قراءة الردود صوتياً' : 'Voice readout'}
               className={`w-8 h-8 rounded-xl border flex items-center justify-center cursor-pointer transition-colors ${
                 speakReplies
-                  ? 'bg-[#F5B335] text-[#260422] border-[#FFD966]'
-                  : 'bg-[#38003C] text-white/70 border-[#F5B335]/40'
+                  ? 'basit-glass-btn-primary text-white border-[#F5B335]'
+                  : 'bg-white text-[#68005F] border-[#D000A8]/25'
               }`}
             >
               {speakReplies ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
@@ -228,7 +228,7 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label={isRtl ? 'إغلاق' : 'Close'}
-              className="w-8 h-8 rounded-xl bg-[#38003C] border border-[#F5B335]/50 text-[#FFD966] flex items-center justify-center cursor-pointer hover:bg-[#4A004F]"
+              className="w-8 h-8 rounded-xl bg-white border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer hover:bg-[#FAF9F6]"
             >
               <X className="w-4 h-4" />
             </button>
@@ -236,7 +236,7 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
         </div>
 
         {/* Conversation Feed */}
-        <div ref={scrollRef} className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[#1E031B]">
+        <div ref={scrollRef} className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[#FAF9F6]">
           {messages.map((msg) => (
             <div
               key={msg.id}
@@ -245,12 +245,12 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
               <div
                 className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed shadow-sm ${
                   msg.role === 'user'
-                    ? 'bg-[linear-gradient(135deg,#D000A8,#750068)] text-white border border-[#F5B335]/50 font-bold'
-                    : 'bg-[#350930] text-white border border-[#F5B335]/35 font-medium'
+                    ? 'basit-glass-btn-primary text-white border border-[#F5B335]/60 font-bold'
+                    : 'bg-white text-[#111111] border border-[#D000A8]/20 font-medium'
                 }`}
               >
                 {msg.role === 'model' && (
-                  <div className="flex items-center gap-1.5 text-[10px] font-black text-[#FFD966] mb-1">
+                  <div className="flex items-center gap-1.5 text-[10px] font-black text-[#68005F] mb-1">
                     <Bot className="w-3.5 h-3.5" />
                     <span>{isRtl ? 'مساعد باسط الذكي' : 'BASIT Smart Assistant'}</span>
                   </div>
@@ -261,7 +261,7 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
                   <button
                     type="button"
                     onClick={() => onExecuteAction(msg.action!)}
-                    className="mt-2 w-full px-3 py-1.5 rounded-xl bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422] font-black text-[11px] flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                    className="mt-2 w-full px-3 py-1.5 rounded-xl basit-glass-btn-primary text-white font-black text-[11px] flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                   >
                     {msg.action.route ? (
                       <>
@@ -282,7 +282,7 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
           ))}
 
           {loading && (
-            <div className="flex items-center gap-2 text-xs font-bold text-[#FFD966] px-2">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#68005F] px-2">
               <Loader2 className="w-4 h-4 animate-spin" />
               <span>{isRtl ? 'المساعد الذكي يجهز الرد...' : 'Assistant is preparing response...'}</span>
             </div>
@@ -290,13 +290,13 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
         </div>
 
         {/* Quick Prompts */}
-        <div className="px-3 py-2 bg-[#250421] border-t border-[#F5B335]/25 flex items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0">
+        <div className="px-3 py-2 bg-[#FAF9F6] border-t border-[#D000A8]/15 flex items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0">
           {suggestions.map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => void sendPrompt(s)}
-              className="px-2.5 py-1 rounded-lg bg-[#380A34] hover:bg-[#4A0E44] border border-[#F5B335]/45 text-[10.5px] font-bold text-[#FFD966] whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-white hover:border-[#68005F] border border-[#D000A8]/25 text-[10.5px] font-bold text-[#111111] whitespace-nowrap shrink-0 cursor-pointer"
             >
               {s}
             </button>
@@ -304,7 +304,7 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
         </div>
 
         {/* Voice Mic + Text Input Bar */}
-        <div className="p-3 bg-[#280524] border-t border-[#F5B335]/40 space-y-2 shrink-0 pb-safe">
+        <div className="p-3 bg-white border-t border-[#D000A8]/18 space-y-2 shrink-0 pb-safe">
           <SmartVoiceMicButton
             context={contextLabel}
             mode="assistant"
@@ -332,13 +332,13 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
                   ? 'اكتب أمرك هنا للمساعد الذكي (فاتورة، عرض سعر، استفسار)...'
                   : 'Ask the smart assistant or request an invoice...'
               }
-              className="flex-1 min-w-0 min-h-[40px] px-3 rounded-xl bg-[#380A34] text-white border border-[#F5B335]/50 text-xs font-bold placeholder:text-white/55 focus:outline-none focus:border-[#FFD966]"
+              className="flex-1 min-w-0 min-h-[40px] px-3 rounded-xl bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/25 text-xs font-bold placeholder:text-[#4A4A4A] focus:outline-none focus:border-[#68005F]"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
               aria-label={isRtl ? 'إرسال' : 'Send'}
-              className="min-h-[40px] px-3.5 rounded-xl bg-[linear-gradient(90deg,#FFD966,#F5B335)] text-[#260422] font-black text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shrink-0 shadow-sm"
+              className="min-h-[40px] px-3.5 rounded-xl basit-glass-btn-primary text-white font-black text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shrink-0 shadow-sm"
             >
               <Send className="w-4 h-4" />
               <span>{isRtl ? 'إرسال' : 'Send'}</span>

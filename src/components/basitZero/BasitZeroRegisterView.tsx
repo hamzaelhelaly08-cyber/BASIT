@@ -39,12 +39,12 @@ interface BasitZeroRegisterViewProps {
 }
 
 const VERIFICATION_LABELS: Record<BzVerificationStatus, { label: string; cls: string }> = {
-  pending_review: { label: 'قيد المراجعة الأولية', cls: 'bg-sky-100 text-sky-900' },
-  in_review: { label: 'جاري المراجعة والتدقيق', cls: 'bg-indigo-100 text-indigo-900' },
-  needs_info: { label: 'مطلوب استكمال مستندات', cls: 'bg-amber-100 text-amber-900' },
-  approved: { label: 'معتمد ومنشور للعملاء', cls: 'bg-emerald-100 text-emerald-900' },
-  rejected: { label: 'مرفوض', cls: 'bg-rose-100 text-rose-900' },
-  suspended: { label: 'موقوف مؤقتاً', cls: 'bg-rose-100 text-rose-900' },
+  pending_review: { label: 'قيد المراجعة الأولية', cls: 'bg-[#FAF9FB] border border-[#D000A8]/25 text-[#68005F]' },
+  in_review: { label: 'جاري المراجعة والتدقيق', cls: 'bg-white border border-[#D000A8]/25 text-[#68005F]' },
+  needs_info: { label: 'مطلوب استكمال مستندات', cls: 'bg-amber-50 border border-amber-200 text-amber-800' },
+  approved: { label: 'معتمد ومنشور للعملاء', cls: 'bg-emerald-50 border border-emerald-200 text-emerald-800' },
+  rejected: { label: 'مرفوض', cls: 'bg-rose-50 border border-rose-200 text-rose-800' },
+  suspended: { label: 'موقوف مؤقتاً', cls: 'bg-rose-50 border border-rose-200 text-rose-800' },
 };
 
 const STEP_TITLES = [
@@ -312,12 +312,12 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
   return (
     <div className="space-y-4">
       {/* Zero Commission & 90-Day Trial Policy Banner */}
-      <div className="basit-royale-card rounded-2xl p-3.5 space-y-1.5">
-        <div className="flex items-center gap-2 text-xs font-black text-[#FFD966]">
+      <div className="bg-white border border-[#D000A8]/22 shadow-sm rounded-2xl p-3.5 space-y-1.5">
+        <div className="flex items-center gap-2 text-xs font-black text-[#68005F]">
           <ShieldCheck className="w-4 h-4 shrink-0" />
           <span>نموذج BASIT ZERO — عمولة 0% على الطلبات + تجربة مجانية 90 يوماً</span>
         </div>
-        <p className="text-[11px] font-medium text-white/85 leading-relaxed">
+        <p className="text-[11px] font-medium text-[#111111] leading-relaxed">
           يحتفظ المطعم بـ 100% من قيمة الطلبات والتوصيل، ويُحفظ تقدمك تلقائياً بين الخطوات دون فقدان البيانات.
         </p>
       </div>
@@ -327,8 +327,8 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
 
       {/* Live Status Notifications Feed */}
       {myNotifications.length > 0 && (
-        <div className="basit-royale-card rounded-2xl p-3 space-y-2">
-          <div className="flex items-center gap-1.5 text-xs font-black text-[#FFD966]">
+        <div className="bg-white border border-[#D000A8]/22 shadow-sm rounded-2xl p-3 space-y-2">
+          <div className="flex items-center gap-1.5 text-xs font-black text-[#68005F]">
             <Bell className="w-4 h-4" />
             <span>إشعارات الطلبات والمراجعة ({myNotifications.length})</span>
           </div>
@@ -336,15 +336,15 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
             {myNotifications.slice(0, 4).map((notif) => (
               <div
                 key={notif.notificationId}
-                className="rounded-xl bg-[#38003C] border border-[#F5B335]/45 p-2.5 text-[11px] space-y-0.5"
+                className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 text-[11px] space-y-0.5"
               >
-                <div className="flex items-center justify-between gap-2 font-black text-white">
+                <div className="flex items-center justify-between gap-2 font-black text-[#111111]">
                   <span>{notif.titleAr}</span>
-                  <span dir="ltr" className="text-[10px] text-[#FFD966]">
+                  <span dir="ltr" className="text-[10px] text-[#68005F]">
                     {notif.createdAt.slice(0, 10)}
                   </span>
                 </div>
-                <div className="text-white/80">{notif.messageAr}</div>
+                <div className="text-[#4A4A4A]">{notif.messageAr}</div>
               </div>
             ))}
           </div>
@@ -355,13 +355,13 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
       {myRestaurants.length > 0 && (
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-xs font-black text-white">
+            <h3 className="text-xs font-black text-[#68005F]">
               حالة طلبات المطاعم المسجلة ({myRestaurants.length})
             </h3>
             <button
               type="button"
               onClick={() => setShowNewWizard((prev) => !prev)}
-              className="min-h-[34px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/65 text-[#FFD966] text-[11px] font-black cursor-pointer"
+              className="min-h-[34px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-[#68005F] hover:border-[#68005F] text-[11px] font-black cursor-pointer"
             >
               {showNewWizard ? 'إخفاء نموذج التسجيل' : '+ تسجيل مطعم إضافي'}
             </button>
@@ -371,13 +371,13 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
             const st = VERIFICATION_LABELS[rest.verificationStatus] || VERIFICATION_LABELS.pending_review;
             const isSuspended = rest.verificationStatus === 'suspended';
             return (
-              <div key={rest.restaurantId} className="basit-royale-card rounded-2xl p-3.5 space-y-2.5">
+              <div key={rest.restaurantId} className="bg-white border border-[#D000A8]/22 shadow-sm rounded-2xl p-3.5 space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="text-sm font-black text-white">
+                    <div className="text-sm font-black text-[#111111]">
                       {rest.nameAr}
                     </div>
-                    <div className="text-[11px] text-white/75">
+                    <div className="text-[11px] text-[#4A4A4A]">
                       {rest.city} · ترخيص {rest.licenseRef}
                     </div>
                   </div>
@@ -387,12 +387,12 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                 </div>
 
                 {isSuspended ? (
-                  <div className="rounded-2xl bg-rose-950/65 border border-rose-400/60 p-3 space-y-2 text-xs">
-                    <div className="flex items-center gap-1.5 font-black text-rose-200">
+                  <div className="rounded-2xl bg-rose-50 border border-rose-300 p-3 space-y-2 text-xs">
+                    <div className="flex items-center gap-1.5 font-black text-rose-800">
                       <ShieldAlert className="w-4 h-4 shrink-0" />
                       <span>تم إيقاف حساب المطعم مؤقتاً</span>
                     </div>
-                    <p className="text-[11px] text-rose-100 leading-relaxed">
+                    <p className="text-[11px] text-[#111111] leading-relaxed">
                       <strong>سبب الإيقاف:</strong>{' '}
                       {rest.reviewNote || 'مخالفة تشغيلية أو مراجعة مستندات مطلوبة.'}
                     </p>
@@ -406,7 +406,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                       </a>
                       <a
                         href="tel:+201000000000"
-                        className="min-h-[36px] px-3 rounded-xl bg-[#38003C] border border-rose-400/55 text-rose-200 text-[11px] font-black inline-flex items-center gap-1.5"
+                        className="min-h-[36px] px-3 rounded-xl bg-white border border-rose-300 text-rose-800 text-[11px] font-black inline-flex items-center gap-1.5"
                       >
                         <Phone className="w-3.5 h-3.5" />
                         <span>خط دعم المطاعم</span>
@@ -415,13 +415,13 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                   </div>
                 ) : (
                   rest.reviewNote && (
-                    <div className="text-[11px] text-white/85 bg-[#38003C] border border-[#F5B335]/40 p-2.5 rounded-xl flex items-start gap-1.5">
+                    <div className="text-[11px] text-[#111111] bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 rounded-xl flex items-start gap-1.5">
                       {rest.verificationStatus === 'approved' ? (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
                       ) : rest.verificationStatus === 'rejected' ? (
-                        <AlertCircle className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" />
+                        <AlertCircle className="w-3.5 h-3.5 text-rose-700 shrink-0 mt-0.5" />
                       ) : (
-                        <Clock className="w-3.5 h-3.5 text-[#FFD966] shrink-0 mt-0.5" />
+                        <Clock className="w-3.5 h-3.5 text-[#68005F] shrink-0 mt-0.5" />
                       )}
                       <span>{rest.reviewNote}</span>
                     </div>
@@ -432,7 +432,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenPortal(rest.restaurantId)}
-                    className="min-h-[40px] px-4 rounded-xl basit-glass-btn-primary text-xs font-black cursor-pointer"
+                    className="min-h-[40px] px-4 rounded-xl basit-glass-btn-primary text-white text-xs font-black cursor-pointer"
                   >
                     فتح لوحة تحكم المطعم
                   </button>
@@ -448,29 +448,29 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
         <form
           ref={registerFormRef}
           onSubmit={handleSubmit}
-          className="basit-royale-card rounded-3xl p-4 space-y-3.5"
+          className="bg-white border border-[#D000A8]/22 shadow-sm rounded-3xl p-4 space-y-3.5"
         >
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-sm font-black text-[#FFD966]">
+            <div className="flex items-center gap-2 text-sm font-black text-[#68005F]">
               <Store className="w-4 h-4 shrink-0" />
               <span>تسجيل مطعم جديد في BASIT ZERO</span>
             </div>
-            <span className="text-[11px] font-black text-[#FFD966] tabular-nums">
+            <span className="text-[11px] font-black text-[#68005F] tabular-nums">
               الخطوة {draft.step} / 10
             </span>
           </div>
 
           {/* Progress Bar + Current Step Heading */}
           <div className="space-y-1.5">
-            <div className="h-2 w-full rounded-full bg-[#38003C] overflow-hidden">
+            <div className="h-2 w-full rounded-full bg-[#FAF9F6] border border-[#D000A8]/18 overflow-hidden">
               <div
-                className="h-full rounded-full bg-[linear-gradient(90deg,#FFD966,#FF3BCF,#D000A8)] transition-all duration-300"
+                className="h-full rounded-full bg-[linear-gradient(90deg,#68005F,#D000A8,#F5B335)] transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
-            <div className="flex items-center justify-between text-[11px] font-black text-white">
+            <div className="flex items-center justify-between text-[11px] font-black text-[#111111]">
               <span>{draft.step}. {STEP_TITLES[draft.step - 1]}</span>
-              <span className="text-[#FFD966] tabular-nums">{progressPct}%</span>
+              <span className="text-[#68005F] tabular-nums">{progressPct}%</span>
             </div>
             <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
               {STEP_TITLES.map((title, i) => {
@@ -483,12 +483,12 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                     type="button"
                     title={title}
                     onClick={() => goStep(n)}
-                    className={`h-9 sm:h-7 rounded-lg text-[11px] sm:text-[10px] font-black cursor-pointer transition-colors ${
+                    className={`h-9 sm:h-7 rounded-lg text-[11px] sm:text-[10px] font-black cursor-pointer transition-colors border ${
                       active
-                        ? 'basit-glass-btn-primary text-white border border-[#FFD966]'
+                        ? 'basit-glass-btn-primary text-white border-[#D000A8]/30'
                         : completed
-                          ? 'bg-[#D000A8] text-white border border-[#FFD966]/70'
-                          : 'bg-[#38003C] text-white/75 border border-[#F5B335]/45'
+                          ? 'bg-[#68005F] text-white border-[#68005F]'
+                          : 'bg-[#FAF9F6] text-[#111111] border-[#D000A8]/20'
                     }`}
                   >
                     {n}
@@ -499,7 +499,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
           </div>
 
           {!isAuthenticated && (
-            <div className="p-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-xs font-bold text-[#FFD966] flex items-center justify-between gap-2">
+            <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/22 text-xs font-bold text-[#111111] flex items-center justify-between gap-2">
               <span>بياناتك محفوظة محلياً، وسجّل الدخول بحساب باسط لإرسال الطلب.</span>
               <button
                 type="button"
@@ -514,7 +514,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
           {/* STEP 1: اسم المطعم أو المطبخ */}
           {draft.step === 1 && (
             <div className="space-y-2.5">
-              <label className="block text-[11px] font-bold text-[#FFD966]">
+              <label className="block text-[11px] font-bold text-[#111111]">
                 الاسم التجاري للمطعم أو المطبخ (عربي) *
               </label>
               <input
@@ -523,9 +523,9 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                 value={draft.nameAr}
                 onChange={(e) => updateDraft('nameAr', e.target.value)}
                 placeholder="مثال: مطبخ ومشويات الأصيل"
-                className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
               />
-              <label className="block text-[11px] font-bold text-[#FFD966]">
+              <label className="block text-[11px] font-bold text-[#111111]">
                 الاسم بالإنجليزية (اختياري)
               </label>
               <input
@@ -534,7 +534,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                 value={draft.nameEn}
                 onChange={(e) => updateDraft('nameEn', e.target.value)}
                 placeholder="e.g. Al-Aseel Grill Kitchen"
-                className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
               />
             </div>
           )}
@@ -542,7 +542,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
           {/* STEP 2: اسم المسؤول */}
           {draft.step === 2 && (
             <div className="space-y-2.5">
-              <label className="block text-[11px] font-bold text-[#FFD966]">
+              <label className="block text-[11px] font-bold text-[#111111]">
                 اسم المالك أو المدير المسؤول *
               </label>
               <input
@@ -551,9 +551,9 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                 value={draft.ownerName}
                 onChange={(e) => updateDraft('ownerName', e.target.value)}
                 placeholder="الاسم الثلاثي للمسؤول"
-                className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
               />
-              <label className="block text-[11px] font-bold text-[#FFD966]">
+              <label className="block text-[11px] font-bold text-[#111111]">
                 البريد الإلكتروني الرسمي للإدارة والتقارير *
               </label>
               <input
@@ -563,7 +563,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                 value={draft.email}
                 onChange={(e) => updateDraft('email', e.target.value)}
                 placeholder="owner@restaurant.eg"
-                className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
               />
             </div>
           )}
@@ -571,7 +571,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
           {/* STEP 3: رقم التواصل */}
           {draft.step === 3 && (
             <div className="space-y-2.5">
-              <label className="block text-[11px] font-bold text-[#FFD966]">
+              <label className="block text-[11px] font-bold text-[#111111]">
                 رقم الهاتف المباشر لاستقبال طلبات العملاء والتشغيل *
               </label>
               <input
@@ -581,7 +581,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                 value={draft.contactPhone}
                 onChange={(e) => updateDraft('contactPhone', e.target.value)}
                 placeholder="010XXXXXXXX"
-                className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
               />
             </div>
           )}
@@ -589,7 +589,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
           {/* STEP 4: عنوان المطعم */}
           {draft.step === 4 && (
             <div className="space-y-2.5">
-              <label className="block text-[11px] font-bold text-[#FFD966]">
+              <label className="block text-[11px] font-bold text-[#111111]">
                 المدينة / المحافظة *
               </label>
               <input
@@ -598,9 +598,9 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                 value={draft.city}
                 onChange={(e) => updateDraft('city', e.target.value)}
                 placeholder="القاهرة / الجيزة / الإسكندرية..."
-                className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
               />
-              <label className="block text-[11px] font-bold text-[#FFD966]">
+              <label className="block text-[11px] font-bold text-[#111111]">
                 العنوان التفصيلي للمقر الرئيسي *
               </label>
               <input
@@ -609,7 +609,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                 value={draft.addressAr}
                 onChange={(e) => updateDraft('addressAr', e.target.value)}
                 placeholder="الشارع، رقم العقار، المنطقة..."
-                className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
               />
             </div>
           )}
@@ -617,7 +617,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
           {/* STEP 5: نوع النشاط */}
           {draft.step === 5 && (
             <div className="space-y-2.5">
-              <label className="block text-[11px] font-bold text-[#FFD966]">
+              <label className="block text-[11px] font-bold text-[#111111]">
                 تصنيف النشاط ونوع المطبخ *
               </label>
               <input
@@ -626,9 +626,9 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                 value={draft.cuisineCategory}
                 onChange={(e) => updateDraft('cuisineCategory', e.target.value)}
                 placeholder="مشويات، مأكولات بحرية، أكل بيتي، حلويات..."
-                className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
               />
-              <label className="block text-[11px] font-bold text-[#FFD966]">
+              <label className="block text-[11px] font-bold text-[#111111]">
                 رقم السجل التجاري / الرخصة التشغيلية *
               </label>
               <input
@@ -637,7 +637,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                 value={draft.licenseRef}
                 onChange={(e) => updateDraft('licenseRef', e.target.value)}
                 placeholder="رقم السجل التجاري أو الرخصة"
-                className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
               />
             </div>
           )}
@@ -651,7 +651,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                 value={draft.branchNameAr}
                 onChange={(e) => updateDraft('branchNameAr', e.target.value)}
                 placeholder="اسم الفرع الأول (مثال: فرع مدينة نصر) *"
-                className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
               />
               <div className="grid grid-cols-2 gap-2">
                 <input
@@ -659,7 +659,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                   value={draft.branchCity}
                   onChange={(e) => updateDraft('branchCity', e.target.value)}
                   placeholder="مدينة الفرع"
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
                 />
                 <input
                   type="tel"
@@ -667,7 +667,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                   value={draft.branchPhone}
                   onChange={(e) => updateDraft('branchPhone', e.target.value)}
                   placeholder="هاتف الفرع"
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
                 />
               </div>
               <input
@@ -675,7 +675,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                 value={draft.branchAddress}
                 onChange={(e) => updateDraft('branchAddress', e.target.value)}
                 placeholder="عنوان الفرع (اتركه فارغاً إذا كان نفس المقر الرئيسي)"
-                className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
               />
             </div>
           )}
@@ -683,8 +683,8 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
           {/* STEP 7: صور المطعم والوجبات */}
           {draft.step === 7 && (
             <div className="space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-black text-white">
-                <ImageIcon className="w-4 h-4 text-[#FFD966]" />
+              <div className="flex items-center gap-2 text-xs font-black text-[#68005F]">
+                <ImageIcon className="w-4 h-4 text-[#68005F]" />
                 <span>صورة شعار أو واجهة المطعم (رابط أو رفع من الجهاز)</span>
               </div>
               <input
@@ -693,10 +693,10 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                 value={draft.coverImageUrl}
                 onChange={(e) => updateDraft('coverImageUrl', e.target.value)}
                 placeholder="https://... (اختياري)"
-                className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
               />
               <div className="flex items-center gap-2">
-                <label className="flex-1 min-h-[42px] px-3 rounded-xl bg-[#38003C] border border-dashed border-[#FFD966]/70 text-[#FFD966] text-xs font-black flex items-center justify-center gap-2 cursor-pointer hover:bg-[#4A004F] transition-colors">
+                <label className="flex-1 min-h-[42px] px-3 rounded-xl bg-[#FAF9F6] border border-dashed border-[#D000A8]/45 text-[#68005F] text-xs font-black flex items-center justify-center gap-2 cursor-pointer hover:border-[#68005F] transition-colors">
                   <ImageIcon className="w-4 h-4" />
                   <span>رفع صورة من الجهاز (يتم ضغطها تلقائياً)</span>
                   <input
@@ -745,7 +745,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                   <button
                     type="button"
                     onClick={() => updateDraft('coverImageUrl', '')}
-                    className="min-h-[42px] px-3 rounded-xl bg-rose-950/70 border border-rose-400/50 text-rose-200 text-xs font-black cursor-pointer"
+                    className="min-h-[42px] px-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs font-black cursor-pointer"
                   >
                     حذف
                   </button>
@@ -756,7 +756,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                   src={draft.coverImageUrl}
                   alt="معاينة صورة المطعم"
                   referrerPolicy="no-referrer"
-                  className="w-full h-28 rounded-2xl object-cover border border-[#F5B335]/60"
+                  className="w-full h-28 rounded-2xl object-cover border border-[#D000A8]/25"
                 />
               )}
             </div>
@@ -765,7 +765,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
           {/* STEP 8: أوقات العمل ومناطق التوصيل */}
           {draft.step === 8 && (
             <div className="space-y-2.5">
-              <label className="block text-[11px] font-bold text-[#FFD966]">
+              <label className="block text-[11px] font-bold text-[#111111]">
                 ساعات العمل اليومية *
               </label>
               <input
@@ -774,10 +774,10 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                 value={draft.hoursText}
                 onChange={(e) => updateDraft('hoursText', e.target.value)}
                 placeholder="11:00 ص - 01:00 ص"
-                className="w-full min-h-[44px] px-3 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
               />
               <div className="flex items-center justify-between pt-1">
-                <span className="text-[11px] font-black text-white">
+                <span className="text-[11px] font-black text-[#68005F]">
                   مناطق التوصيل وتكلفتها (توصيل المطعم)
                 </span>
                 <button
@@ -788,7 +788,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                       { zoneNameAr: '', feeEGP: 25, minOrderEGP: 100, etaMinutes: 35 },
                     ])
                   }
-                  className="text-[11px] font-black text-[#FFD966] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-[11px] font-black text-[#68005F] inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>إضافة منطقة</span>
@@ -806,7 +806,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                       )
                     }
                     placeholder="المنطقة"
-                    className="min-h-[40px] px-2.5 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                    className="min-h-[40px] px-2.5 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
                   />
                   <input
                     type="number"
@@ -819,7 +819,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                       )
                     }
                     placeholder="توصيل"
-                    className="min-h-[40px] px-2 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                    className="min-h-[40px] px-2 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
                   />
                   <input
                     type="number"
@@ -834,7 +834,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                       )
                     }
                     placeholder="أدنى"
-                    className="min-h-[40px] px-2 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                    className="min-h-[40px] px-2 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
                   />
                   <button
                     type="button"
@@ -845,7 +845,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                         draft.zones.filter((_, i) => i !== idx)
                       )
                     }
-                    className="h-9 rounded-xl bg-rose-950/70 border border-rose-400/50 text-rose-300 flex items-center justify-center cursor-pointer"
+                    className="h-9 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 flex items-center justify-center cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -858,7 +858,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
           {draft.step === 9 && (
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-black text-white">
+                <span className="text-[11px] font-black text-[#68005F]">
                   أصناف المنيو الأساسية
                 </span>
                 <button
@@ -869,14 +869,14 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                       { categoryNameAr: 'أطباق رئيسية', nameAr: '', descriptionAr: '', imageUrl: '', priceEGP: 120 },
                     ])
                   }
-                  className="text-[11px] font-black text-[#FFD966] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-[11px] font-black text-[#68005F] inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>إضافة صنف</span>
                 </button>
               </div>
               {draft.menuDrafts.map((m, idx) => (
-                <div key={idx} className="rounded-2xl bg-[#38003C] border border-[#F5B335]/45 p-2.5 space-y-1.5">
+                <div key={idx} className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 space-y-1.5">
                   <div className="grid grid-cols-[1fr_84px_32px] gap-1.5 items-center">
                     <input
                       type="text"
@@ -888,7 +888,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                         )
                       }
                       placeholder="اسم الوجبة"
-                      className="min-h-[38px] px-2.5 rounded-xl bg-[#250027] border border-[#F5B335]/55 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                      className="min-h-[38px] px-2.5 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
                     />
                     <input
                       type="number"
@@ -903,7 +903,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                         )
                       }
                       placeholder="السعر"
-                      className="min-h-[38px] px-2 rounded-xl bg-[#250027] border border-[#F5B335]/55 text-white placeholder:text-white/55 text-xs font-bold focus:outline-none focus:border-[#FFD966]"
+                      className="min-h-[38px] px-2 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
                     />
                     <button
                       type="button"
@@ -919,7 +919,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                           draft.menuDrafts.filter((_, i) => i !== idx)
                         );
                       }}
-                      className="h-9 rounded-xl bg-rose-950/70 border border-rose-400/50 text-rose-300 flex items-center justify-center cursor-pointer"
+                      className="h-9 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 flex items-center justify-center cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -937,7 +937,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                         )
                       }
                       placeholder="القسم (مثال: مشويات، مقبلات، حلويات)"
-                      className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#250027] border border-[#F5B335]/55 text-white placeholder:text-white/55 text-[11px] font-bold focus:outline-none focus:border-[#FFD966]"
+                      className="w-full min-h-[36px] px-2.5 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-[11px] font-bold focus:outline-none focus:border-[#68005F]"
                     />
                     <input
                       type="text"
@@ -951,7 +951,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                         )
                       }
                       placeholder="وصف مختصر للصنف (اختياري)"
-                      className="w-full min-h-[36px] px-2.5 rounded-xl bg-[#250027] border border-[#F5B335]/55 text-white placeholder:text-white/55 text-[11px] focus:outline-none focus:border-[#FFD966]"
+                      className="w-full min-h-[36px] px-2.5 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-[11px] focus:outline-none focus:border-[#68005F]"
                     />
                   </div>
                 </div>
@@ -961,27 +961,27 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
 
           {/* STEP 10: إرسال الطلب للمراجعة */}
           {draft.step === 10 && (
-            <div className="rounded-2xl bg-[#38003C] border border-[#F5B335]/55 p-3.5 space-y-2 text-xs text-white">
-              <div className="font-black text-[#FFD966]">ملخص طلب الانضمام قبل الإرسال</div>
+            <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/22 p-3.5 space-y-2 text-xs text-[#111111]">
+              <div className="font-black text-[#68005F]">ملخص طلب الانضمام قبل الإرسال</div>
               <div className="flex justify-between gap-2">
-                <span className="text-white/75">المطعم والنشاط</span>
+                <span className="text-[#4A4A4A]">المطعم والنشاط</span>
                 <span className="font-black">{draft.nameAr} · {draft.cuisineCategory}</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-white/75">المسؤول والهاتف</span>
+                <span className="text-[#4A4A4A]">المسؤول والهاتف</span>
                 <span className="font-black">{draft.ownerName} · {draft.contactPhone}</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-white/75">العنوان والفرع</span>
+                <span className="text-[#4A4A4A]">العنوان والفرع</span>
                 <span className="font-black">{draft.city} — {draft.branchNameAr}</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-white/75">الترخيص</span>
+                <span className="text-[#4A4A4A]">الترخيص</span>
                 <span className="font-black">{draft.licenseRef}</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-white/75">المناطق / الأصناف</span>
-                <span className="font-black text-[#FFD966]">
+                <span className="text-[#4A4A4A]">المناطق / الأصناف</span>
+                <span className="font-black text-[#68005F]">
                   {draft.zones.filter((z) => z.zoneNameAr.trim()).length} مناطق ·{' '}
                   {draft.menuDrafts.filter((m) => m.nameAr.trim()).length} أصناف
                 </span>
@@ -995,7 +995,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
               type="button"
               disabled={draft.step <= 1}
               onClick={() => goStep(draft.step - 1)}
-              className="min-h-[44px] px-4 rounded-xl bg-[#38003C] border border-[#F5B335]/60 text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
+              className="min-h-[44px] px-4 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] hover:border-[#68005F] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
             >
               <ArrowRight className="w-4 h-4" />
               <span>السابق</span>
@@ -1005,7 +1005,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
               <button
                 type="button"
                 onClick={() => goStep(draft.step + 1)}
-                className="min-h-[44px] px-5 rounded-xl basit-glass-btn-primary text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] px-5 rounded-xl basit-glass-btn-primary text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <span>التالي</span>
                 <ArrowLeft className="w-4 h-4" />
@@ -1014,7 +1014,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="min-h-[44px] px-5 rounded-xl basit-glass-btn-yellow text-xs font-black inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                className="min-h-[44px] px-5 rounded-xl basit-glass-btn-primary text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{submitting ? 'جاري الإرسال...' : 'إرسال الطلب للمراجعة'}</span>
