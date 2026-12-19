@@ -88,7 +88,7 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
   };
 
   return (
-    <div className="space-y-4 pb-3">
+    <div className="space-y-6 pb-4">
 
       {/* Urgent Humanitarian Relief Video & Official Red Crescent Channels */}
       <section className="rounded-[28px] bg-white border border-[#D000A8]/25 shadow-sm text-[#111111] overflow-hidden grid grid-cols-1 lg:grid-cols-12">

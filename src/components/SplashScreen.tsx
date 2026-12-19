@@ -84,14 +84,14 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
             className="pointer-events-none absolute w-52 h-40 rounded-3xl bg-[#F5B335]/25 blur-2xl"
           />
 
-          {/* Metallic Milky White Card Showcase Pedestal */}
-          <div className="relative w-full rounded-[28px] p-2.5 bg-white border border-[#F5B335]/70 shadow-[0_24px_60px_rgba(56,0,60,0.45),0_0_28px_rgba(245,179,53,0.3)] overflow-hidden">
+          {/* Frameless Mobile-Native BASIT Card Showcase */}
+          <div className="relative w-full aspect-[16/9] rounded-[22px] bg-[#F5F5F5] shadow-[0_24px_60px_rgba(56,0,60,0.45),0_0_28px_rgba(245,179,53,0.3)] overflow-hidden">
             <img
               src={BASIT_OFFICIAL_CARD_ASSET}
-              alt="كارت باسط الرسمي المعتمد — الوجه الأمامي والخلفي"
+              alt="كارت باسط الرسمي المعتمد — شريكك في التميز"
               loading="eager"
               decoding="async"
-              className="relative z-10 w-full h-auto max-h-[220px] object-contain mx-auto rounded-xl"
+              className="relative z-10 w-full h-full object-contain object-center"
             />
           </div>
         </div>
@@ -128,11 +128,11 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
             style={{ animationDuration: '1.15s' }}
             aria-hidden="true"
           />
-          <span className="text-xs font-extrabold text-white tracking-wide">
+          <span className="text-xs font-extrabold text-[#68005F] tracking-wide">
             {isRtl ? 'جاري تجهيز برنامج مزايا كارت باسط...' : 'Preparing BASET Family Benefits...'}
           </span>
-          <div className="w-40 h-1.5 rounded-full bg-white/20 overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-[#F5B335] via-[#FFD966] to-white ce-splash-5s-bar" />
+          <div className="w-40 h-1.5 rounded-full bg-[#68005F]/15 overflow-hidden">
+            <div className="h-full bg-gradient-to-r from-[#68005F] via-[#D000A8] to-[#F5B335] ce-splash-5s-bar" />
           </div>
         </div>
       </BottomRoyalWaveFooter>

@@ -964,19 +964,19 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                 </div>
 
                 <div className="w-full rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 p-3.5 space-y-3">
-                  {/* Real 3D BASET Family Benefits Card */}
+                  {/* Frameless Mobile-Native BASIT Card */}
                   <button
                     type="button"
                     onClick={() => {
                       setDrawerOpen(false);
                       onNavigateSection('baset_card');
                     }}
-                    className="relative w-full rounded-2xl p-2 bg-white border border-[#D000A8]/22 shadow-sm flex items-center justify-center overflow-hidden cursor-pointer group active:scale-98 transition-all"
+                    className="relative w-full aspect-[16/9] rounded-[18px] bg-[#F5F5F5] shadow-md overflow-hidden cursor-pointer group active:scale-98 transition-all"
                   >
                     <img
                       src={BASIT_OFFICIAL_CARD_ASSET}
-                      alt={isRtl ? 'بطاقة باسط الرسمية المعتمدة — الوجه الأمامي والخلفي' : 'Official BASIT Card Front & Back'}
-                      className="relative z-10 w-full max-h-[185px] object-contain rounded-xl group-hover:scale-[1.02] transition-transform"
+                      alt={isRtl ? 'بطاقة باسط الرسمية المعتمدة — شريكك في التميز' : 'Official BASIT Card — Benefits'}
+                      className="relative z-10 w-full h-full object-contain object-center group-hover:scale-[1.02] transition-transform"
                     />
                   </button>
 

@@ -11,7 +11,9 @@ import {
 } from 'lucide-react';
 import type { LanguageCode } from '../data/phase1Data';
 import {
+  BASIT_FRIDAY_EXCLUSIVE_OFFER_ASSET,
   FOOD_BENEFIT_OFFERS,
+  FRIDAY_EXCLUSIVE_OFFER_META,
   type BasetFoodOfferItem,
 } from '../data/basetBenefitsData';
 import {
@@ -55,9 +57,25 @@ interface FeaturedVisualOffer {
   descriptionAr: string;
   descriptionEn: string;
   image: string;
+  isCardAspect?: boolean;
 }
 
 const FEATURED_VISUAL_OFFERS: FeaturedVisualOffer[] = [
+  {
+    id: FRIDAY_EXCLUSIVE_OFFER_META.id,
+    category: 'discounts',
+    badgeAr: 'كل يوم جمعة · عرض حصري',
+    badgeEn: 'Every Friday · Exclusive',
+    titleAr: 'عرض باسط الحصري: تمر الوادي + عسل بالمكسرات + زعفران إيراني',
+    titleEn: 'Friday Exclusive: El-Wadi Dates + Honey with Nuts + Iranian Saffron',
+    partnerAr: 'تصفح العروض كل يوم جمعة · الوطنية اللوجستية',
+    partnerEn: 'Every Friday Showcase · National Logistics Export',
+    descriptionAr:
+      'عرض حصري في جميع الفعاليات كل يوم جمعة للعاملين والمتعاقدين مع الوطنية اللوجستية لتصدير الحاصلات الزراعية: تمر الوادي 700 جم، عسل طبيعي نقي بالمكسرات 450 جم، وزعفران إيراني 100%.',
+    descriptionEn:
+      'Every Friday exclusive event bundle for National Logistics contracted staff & members: 700g El-Wadi dates, 450g pure nut honey, and 100% Iranian saffron.',
+    image: BASIT_FRIDAY_EXCLUSIVE_OFFER_ASSET,
+  },
   {
     id: 'offer_gaming_recharge',
     category: 'discounts',
@@ -215,7 +233,7 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
   };
 
   return (
-    <div className="space-y-3.5 pb-4 text-[#111111]">
+    <div className="space-y-6 pb-8 text-[#111111]">
       <BasetBenefitsHeaderNav
         lang={lang}
         activeTab="baset_food_benefits"
@@ -227,21 +245,21 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
         onOpenAccount={onOpenAccount}
       />
 
-      {/* PHONE 2 HEADER BANNER: "العروض الحالية" */}
+      {/* CLEAN BORDERLESS TOP BAR: "العروض الحالية" */}
       <section
         data-no-islamic
-        className="rounded-3xl bg-white border border-[#D000A8]/25 px-3.5 py-2.5 text-[#111111] shadow-xs flex items-center justify-between gap-2"
+        className="px-1 py-1 text-[#111111] flex items-center justify-between gap-3"
       >
         <button
           type="button"
           onClick={onBackHome}
           aria-label={isRtl ? 'الرجوع' : 'Back'}
-          className="basit-icon-frame-3d w-9 h-9 flex items-center justify-center cursor-pointer"
+          className="basit-bento-card w-11 h-11 rounded-2xl flex items-center justify-center cursor-pointer"
         >
-          <BackIcon className="w-4 h-4 text-[#68005F]" />
+          <BackIcon className="w-4.5 h-4.5 text-[#68005F]" />
         </button>
 
-        <h1 className="text-base font-black tracking-tight text-[#68005F]">
+        <h1 className="text-lg font-black tracking-tight text-[#68005F]">
           {isRtl ? 'العروض الحالية' : 'Current Offers'}
         </h1>
 
@@ -255,15 +273,15 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
             )
           }
           aria-label={isRtl ? 'تنبيهات العروض' : 'Offer Alerts'}
-          className="basit-icon-frame-3d relative w-9 h-9 flex items-center justify-center cursor-pointer"
+          className="basit-bento-card relative w-11 h-11 rounded-2xl flex items-center justify-center cursor-pointer"
         >
-          <Bell className="w-4 h-4 text-[#68005F]" />
-          <span className="absolute top-1.5 end-1.5 w-2 h-2 rounded-full bg-[#D000A8]" />
+          <Bell className="w-4.5 h-4.5 text-[#68005F]" />
+          <span className="absolute top-2.5 end-2.5 w-2 h-2 rounded-full bg-[#D000A8]" />
         </button>
       </section>
 
-      {/* PHONE 2 FILTER TABS: كل العروض | خصومات | مفاجآت */}
-      <div className="grid grid-cols-3 gap-2">
+      {/* FILTER SEGMENTED CONTROL: كل العروض | خصومات | مفاجآت */}
+      <div className="grid grid-cols-3 gap-2.5 p-1.5 rounded-2xl bg-white shadow-[0_8px_24px_-12px_rgba(74,0,79,0.12)]">
         {(
           [
             { id: 'all', ar: 'كل العروض', en: 'All Offers' },
@@ -277,10 +295,10 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
               key={tab.id}
               type="button"
               onClick={() => setFilterTab(tab.id)}
-              className={`min-h-[38px] rounded-full text-xs font-black transition-all cursor-pointer ${
+              className={`min-h-[42px] rounded-xl text-xs font-black transition-all cursor-pointer ${
                 active
                   ? 'basit-glass-btn-primary text-white shadow-xs'
-                  : 'bg-white text-[#111111] border border-[#D000A8]/25 hover:border-[#D000A8]'
+                  : 'bg-transparent text-[#111111] hover:bg-[#FAF9F6]'
               }`}
             >
               {isRtl ? tab.ar : tab.en}
@@ -289,40 +307,57 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
         })}
       </div>
 
-      {/* FEATURED OFFER PHOTO CARDS (Photo top, crisp white caption & CTA below) */}
-      <div className="space-y-3">
-        {visibleFeatured.map((offer) => (
+      {/* FEATURED OFFER FULL-BLEED BENTO CARDS */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {visibleFeatured.map((offer, idx) => (
           <article
             key={offer.id}
             data-no-islamic
-            className="rounded-3xl overflow-hidden border border-[#D000A8]/25 bg-white shadow-xs"
+            className={`space-y-3 ${idx === 0 ? 'md:col-span-2' : ''}`}
           >
-            <div className="relative">
+            <div
+              onClick={() => setSelectedFeatured(offer)}
+              className={`relative w-full overflow-hidden rounded-[26px] shadow-[0_18px_38px_-14px_rgba(74,0,79,0.26)] cursor-pointer group active:scale-[0.99] transition-transform ${
+                offer.isCardAspect ? 'aspect-[1.62/1] bg-[#38003C]' : idx === 0 ? 'aspect-[16/9]' : 'aspect-[16/10]'
+              }`}
+            >
               <img
                 src={offer.image}
                 alt={isRtl ? offer.titleAr : offer.titleEn}
                 loading="eager"
                 decoding="async"
-                className="w-full h-[144px] object-cover"
+                referrerPolicy="no-referrer"
+                className={`w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-700 ${
+                  offer.isCardAspect ? 'scale-[1.03]' : ''
+                }`}
               />
-              <span className="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-full bg-white/95 border border-[#D000A8]/35 text-[#68005F] text-[11px] font-black shadow-xs">
-                {isRtl ? `${offer.badgeAr} 10%` : `${offer.badgeEn} 10%`}
-              </span>
             </div>
 
-            <div className="p-3 flex items-center justify-between gap-2.5 bg-white">
-              <div className="min-w-0">
-                <h2 className="text-sm font-black text-[#68005F] leading-snug">
+            <div className="px-1 flex items-center justify-between gap-3">
+              <div className="min-w-0 space-y-0.5">
+                <div className="flex items-center gap-1.5 text-[11px] font-black text-[#D000A8]">
+                  <span>
+                    {offer.badgeAr.includes('40%') || offer.badgeAr.includes('85')
+                      ? isRtl
+                        ? offer.badgeAr
+                        : offer.badgeEn
+                      : isRtl
+                        ? `${offer.badgeAr} 10%`
+                        : `${offer.badgeEn} 10%`}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span className="truncate text-[#68005F]">
+                    {isRtl ? offer.partnerAr : offer.partnerEn}
+                  </span>
+                </div>
+                <h2 className="text-sm sm:text-base font-black text-[#111111] leading-snug">
                   {isRtl ? offer.titleAr : offer.titleEn}
                 </h2>
-                <p className="text-[11px] text-[#111111] truncate">
-                  {isRtl ? offer.partnerAr : offer.partnerEn}
-                </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedFeatured(offer)}
-                className="min-h-[36px] px-4 py-1.5 rounded-full basit-glass-btn-primary text-white text-xs font-black flex items-center gap-1.5 shrink-0 cursor-pointer"
+                className="min-h-[42px] px-4 py-2 rounded-full basit-glass-btn-primary text-white text-xs font-black flex items-center gap-1.5 shrink-0 cursor-pointer"
               >
                 <span>{isRtl ? 'احجز الآن' : 'Book Now'}</span>
                 <CtaArrow className="w-3.5 h-3.5" />
@@ -332,11 +367,11 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
         ))}
       </div>
 
-      {/* SEASONAL PANTRY & SURPRISES (Visible on "كل العروض" & "مفاجآت") */}
+      {/* SEASONAL PANTRY & SURPRISES — FULL-BLEED BENTO CAROUSEL/GRID */}
       {filterTab !== 'discounts' && (
-        <section className="space-y-3 pt-2">
+        <section className="space-y-4 pt-3 border-t border-[#68005F]/8">
           <div className="flex items-center justify-between px-1">
-            <h2 className="text-xs font-black text-[#68005F] flex items-center gap-1.5">
+            <h2 className="text-sm sm:text-base font-black text-[#68005F] flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#D000A8]" />
               <span>
                 {isRtl ? 'مفاجآت وهدايا السلع الغذائية والتمور' : 'Pantry & Seasonal Gift Surprises'}
@@ -344,40 +379,29 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-2.5">
+          <div className="-mx-4 sm:mx-0 px-4 sm:px-0 flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 overflow-x-auto md:overflow-visible pb-2 snap-x snap-mandatory scrollbar-none touch-pan-x">
             {FOOD_BENEFIT_OFFERS.map((offer) => (
               <article
                 key={offer.id}
-                className="rounded-2xl bg-white p-0 overflow-hidden border border-[#D000A8]/20 shadow-xs flex items-stretch"
+                onClick={() => setSelectedOffer(offer)}
+                className="basit-bento-card w-[76vw] max-w-[300px] md:w-full md:max-w-none shrink-0 snap-start overflow-hidden flex flex-col cursor-pointer group"
               >
-                <div className="relative w-26 sm:w-28 min-h-[96px] overflow-hidden bg-white shrink-0">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
                   <img
                     src={offer.primaryImage}
                     alt={isRtl ? offer.titleAr : offer.titleEn}
-                    className="w-full h-full object-cover"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <span className="absolute top-1.5 start-1.5 px-1.5 py-0.5 rounded-full bg-white/95 border border-[#D000A8]/35 text-[#68005F] text-[9px] font-black">
-                    -{offer.discountPct}%
-                  </span>
-                </div>
-
-                <div className="min-w-0 flex-1 p-3 flex flex-col justify-between gap-1.5">
-                  <div className="space-y-0.5">
-                    <div className="text-[10px] font-black text-[#9B0087] truncate">
-                      {isRtl ? offer.partnerBrandAr : offer.partnerBrandEn}
+                  <div aria-hidden="true" className="absolute inset-0 basit-scrim-plum" />
+                  <div className="absolute inset-x-0 bottom-0 p-4 text-white space-y-0.5">
+                    <div className="text-[10.5px] font-black text-[#FFD966]">
+                      -{offer.discountPct}% · {isRtl ? offer.partnerBrandAr : offer.partnerBrandEn}
                     </div>
-                    <h3 className="text-xs font-black text-[#111111] leading-snug line-clamp-2">
+                    <h3 className="text-sm font-black text-white leading-snug line-clamp-2">
                       {isRtl ? offer.titleAr : offer.titleEn}
                     </h3>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedOffer(offer)}
-                    className="self-start min-h-[30px] px-3 py-1 rounded-full basit-glass-btn-primary text-white text-[10.5px] font-black inline-flex items-center gap-1 cursor-pointer"
-                  >
-                    <span>{isRtl ? 'مشاهدة العرض' : 'View Offer'}</span>
-                    <CtaArrow className="w-3 h-3" />
-                  </button>
                 </div>
               </article>
             ))}
@@ -414,11 +438,17 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
               </button>
             </div>
 
-            <div className="rounded-2xl overflow-hidden border border-[#D000A8]/25 aspect-[16/9]">
+            <div
+              className={`rounded-2xl overflow-hidden border border-[#D000A8]/25 ${
+                selectedFeatured.isCardAspect ? 'aspect-[1.62/1] bg-[#38003C]' : 'aspect-[16/9]'
+              }`}
+            >
               <img
                 src={selectedFeatured.image}
                 alt={isRtl ? selectedFeatured.titleAr : selectedFeatured.titleEn}
-                className="w-full h-full object-cover"
+                className={`w-full h-full object-cover object-center ${
+                  selectedFeatured.isCardAspect ? 'scale-[1.03]' : ''
+                }`}
               />
             </div>
 

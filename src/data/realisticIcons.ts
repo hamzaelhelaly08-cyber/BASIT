@@ -6,7 +6,6 @@ import realDeliveryVanImg from '../assets/images/real_delivery_van_icon_17975177
 import realProCateringBuffetImg from '../assets/images/real_pro_catering_buffet_icon_1797517786502.jpg';
 
 import basitMicrowaveIcon from '../assets/images/icon_basit_meal_white_1797502198980.jpg';
-import basitCardWhiteIcon from '../assets/images/icon_basit_card_white_1797502195456.jpg';
 import basitHealthyWhiteIcon from '../assets/images/icon_basit_healthy_white_1797502197177.jpg';
 import basitEmergencyWhiteIcon from '../assets/images/icon_emergency_relief_white_1797502195143.jpg';
 import freshSealImg from '../assets/images/icon_fresh_seal_white_1797502197265.jpg';
@@ -55,7 +54,8 @@ export const REAL_ICON_IMAGES = {
   deliveryVan: realDeliveryVanImg,
   proCateringBuffet: realProCateringBuffetImg,
   basitMeals: basitMicrowaveIcon,
-  basitCard: basitCardWhiteIcon,
+  basitCard: '/assets/aistudio/image__4__34dded3f.png',
+  fridayOffer: '/assets/aistudio/474297cb-ee27-4a13-962e-83e0c4b50ef4_db19e4d4.png',
   basitHealthy: basitHealthyWhiteIcon,
   emergency: basitEmergencyWhiteIcon,
   freshSeal: freshSealImg,
@@ -188,6 +188,23 @@ const ICON_KEY_PHOTO_MAP: Record<string, { src: string; contain?: boolean }> = {
   al_ain: { src: REAL_ICON_IMAGES.alAin },
   about: { src: REAL_ICON_IMAGES.basitLogo, contain: true },
   home: { src: REAL_ICON_IMAGES.basitLogo, contain: true },
+  chefhat: { src: REAL_ICON_IMAGES.chefKitchen },
+  building2: { src: REAL_ICON_IMAGES.hospitality },
+  hourglass: { src: REAL_ICON_IMAGES.corporateContract, contain: true },
+  users2: { src: REAL_ICON_IMAGES.basitCard, contain: true },
+  filetext: { src: REAL_ICON_IMAGES.corporateContract, contain: true },
+  usercheck: { src: REAL_ICON_IMAGES.basitCard, contain: true },
+  utensilscrossed: { src: REAL_ICON_IMAGES.basitMeals, contain: true },
+  megaphone: { src: REAL_ICON_IMAGES.coupons },
+  ticketpercent: { src: REAL_ICON_IMAGES.coupons },
+  boxes: { src: REAL_ICON_IMAGES.marketplace },
+  messagesquarewarning: { src: REAL_ICON_IMAGES.corporateContract, contain: true },
+  shieldcheck: { src: REAL_ICON_IMAGES.haccp, contain: true },
+  barchart3: { src: REAL_ICON_IMAGES.ownerFinance },
+  lockkeyhole: { src: REAL_ICON_IMAGES.ownerFinance },
+  messagecircle: { src: REAL_ICON_IMAGES.rewardsGift, contain: true },
+  flame: { src: REAL_ICON_IMAGES.grills },
+  sliders: { src: REAL_ICON_IMAGES.ownerFinance },
 };
 
 export function resolveRealisticIcon(iconKey: string): { src: string; contain: boolean } {

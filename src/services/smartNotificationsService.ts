@@ -23,6 +23,7 @@ import type { ExtendedAppRoute } from '../components/phase1/MobileHeader';
 import type { Phase1CartItem } from '../components/Phase1CartDrawer';
 import type { Phase1RfqSubmission } from '../components/Phase1ServicesHub';
 import type { NotificationDoc, NotificationStatus } from '../types/faydEcosystem';
+import { computeFactoryShiftCountdowns } from '../utils/factoryVoiceAlerts';
 
 export type SmartReminderKind =
   | 'meal_slot'
@@ -43,6 +44,8 @@ export interface MealReminderSettings {
   lunchTime: string;
   dinnerEnabled: boolean;
   dinnerTime: string;
+  factoryVoiceAlertsEnabled: boolean;
+  factoryLeadMinutesBefore: number;
 }
 
 export interface SmartCateringReminder {
@@ -74,7 +77,7 @@ export interface DailyMealSlotCountdown {
 
 export interface SmartAlertItem {
   id: string;
-  sourceType: 'meal_slot' | 'custom_reminder' | 'catering_rfq' | 'cart_reminder' | 'firestore_notif';
+  sourceType: 'meal_slot' | 'custom_reminder' | 'catering_rfq' | 'cart_reminder' | 'firestore_notif' | 'factory_delivery';
   urgency: 'urgent' | 'upcoming' | 'info';
   titleAr: string;
   titleEn: string;
@@ -107,6 +110,8 @@ export const DEFAULT_MEAL_REMINDER_SETTINGS: MealReminderSettings = {
   lunchTime: '13:30',
   dinnerEnabled: true,
   dinnerTime: '19:30',
+  factoryVoiceAlertsEnabled: true,
+  factoryLeadMinutesBefore: 20,
 };
 
 function clampTimeHHMM(raw: string | undefined, fallback: string): string {
@@ -192,6 +197,15 @@ export function sanitizeMealReminderSettings(
     lunchTime: clampTimeHHMM(raw?.lunchTime, DEFAULT_MEAL_REMINDER_SETTINGS.lunchTime),
     dinnerEnabled: raw?.dinnerEnabled ?? DEFAULT_MEAL_REMINDER_SETTINGS.dinnerEnabled,
     dinnerTime: clampTimeHHMM(raw?.dinnerTime, DEFAULT_MEAL_REMINDER_SETTINGS.dinnerTime),
+    factoryVoiceAlertsEnabled:
+      raw?.factoryVoiceAlertsEnabled ??
+      DEFAULT_MEAL_REMINDER_SETTINGS.factoryVoiceAlertsEnabled,
+    factoryLeadMinutesBefore: clampInt(
+      raw?.factoryLeadMinutesBefore,
+      5,
+      120,
+      DEFAULT_MEAL_REMINDER_SETTINGS.factoryLeadMinutesBefore
+    ),
   };
 }
 
@@ -726,6 +740,37 @@ export function buildSmartAlertsFeed(params: {
     });
   }
 
+  // 1b. Factory Shift Meal Delivery Voice Alerts
+  if (params.settings.factoryVoiceAlertsEnabled) {
+    const factoryShifts = computeFactoryShiftCountdowns(
+      params.settings.factoryLeadMinutesBefore,
+      now
+    );
+    for (const shift of factoryShifts) {
+      const alertId = `factory_${shift.shiftId}_${getTodayDateStr(now)}`;
+      if (dismissed.has(alertId)) continue;
+      items.push({
+        id: alertId,
+        sourceType: 'factory_delivery',
+        urgency: shift.isDueNow ? 'urgent' : 'upcoming',
+        titleAr: `تسليم وجبات المصانع: ${shift.nameAr}`,
+        titleEn: `Factory Meal Delivery: ${shift.nameEn}`,
+        bodyAr: shift.isDueNow
+          ? `اقترب موعد تسليم ${shift.nameAr} (${shift.deliveryTime}) — ${shift.focusAr} (تنبيه صوتي فوري جاهز).`
+          : `موعد التسليم المجدول الساعة ${shift.deliveryTime} · ${shift.defaultGateAr} (تنبيه صوتي قبل ${params.settings.factoryLeadMinutesBefore} دقيقة).`,
+        bodyEn: shift.isDueNow
+          ? `${shift.nameEn} delivery window (${shift.deliveryTime}) is due — instant voice alert ready.`
+          : `Scheduled delivery at ${shift.deliveryTime} · ${shift.defaultGateEn} (${params.settings.factoryLeadMinutesBefore}m pre-alert).`,
+        timeLabelAr: formatCountdownAr(shift.minutesUntil),
+        timeLabelEn: formatCountdownEn(shift.minutesUntil),
+        minutesUntil: shift.minutesUntil,
+        targetRoute: 'factory',
+        kind: 'factory_shift',
+        isUnread: shift.isDueNow,
+      });
+    }
+  }
+
   // 2. Custom Scheduled Catering / Delivery / Shift Reminders
   for (const rem of params.customReminders) {
     if (rem.status === 'completed') continue;
@@ -879,7 +924,7 @@ export function dispatchBrowserNotification(title: string, body: string): boolea
   try {
     new window.Notification(title, {
       body,
-      icon: '/assets/aistudio/BASIT_favicon_192.png',
+      icon: '/pwa-192x192.png',
     });
     return true;
   } catch {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, Globe, Info, Bell, ShoppingCart } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Globe, Info, Bell, ShoppingCart, UserRound } from 'lucide-react';
 import type { AppRoute } from '../../data/phase1Sectors';
 import type { LanguageCode } from '../../data/phase1Data';
 import { BASIT_OFFICIAL_LOGO_PNG } from '../BasitBrandMark';
@@ -13,7 +13,9 @@ export type ExtendedAppRoute =
   | 'ai_studio'
   | 'orders'
   | 'daily_rewards'
-  | 'notifications';
+  | 'notifications'
+  | 'offers'
+  | 'entertainment';
 
 interface MobileHeaderProps {
   activeRoute: ExtendedAppRoute;
@@ -58,15 +60,15 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
   const displayTitle = isRtl ? titleAr : titleEn || titleAr;
 
   return (
-    <header className="sticky top-0 z-30 pt-[max(10px,env(safe-area-inset-top))] transition-colors bg-white/95 backdrop-blur-md border-b border-[#D000A8]/18 shadow-[0_6px_18px_-10px_rgba(74,0,79,0.14)]">
-      <div className="w-full h-[52px] px-4 flex items-center justify-between gap-2">
+    <header className="sticky top-0 z-30 pt-[max(10px,env(safe-area-inset-top))] transition-colors bg-white/90 backdrop-blur-xl border-b border-[#68005F]/8 shadow-[0_6px_24px_-14px_rgba(74,0,79,0.12)]">
+      <div className="w-full h-[54px] px-4 sm:px-6 flex items-center justify-between gap-2">
         {isRoot ? (
           <>
             <button
               type="button"
               onClick={() => onNavigate('home')}
               aria-label="BASIT | باسط"
-              className="flex items-center gap-2 min-w-0 cursor-pointer"
+              className="flex items-center gap-2.5 min-w-0 cursor-pointer"
             >
               <img
                 src={BASIT_OFFICIAL_LOGO_PNG}
@@ -93,20 +95,20 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
                 type="button"
                 onClick={onOpenAbout}
                 aria-label="About"
-                className="w-9 h-9 rounded-xl basit-icon-frame-3d text-[#68005F] flex items-center justify-center cursor-pointer transition-transform active:scale-95"
+                className="w-10 h-10 rounded-xl basit-icon-frame-3d text-[#68005F] flex items-center justify-center cursor-pointer transition-transform active:scale-95"
               >
-                <Info className="w-4 h-4" />
+                <Info className="w-4.5 h-4.5" />
               </button>
 
               <button
                 type="button"
                 onClick={() => (onOpenNotifications ? onOpenNotifications() : onNavigate('notifications'))}
                 aria-label={isRtl ? 'الإشعارات والتذكيرات' : 'Smart Notifications'}
-                className="relative w-9 h-9 rounded-xl basit-icon-frame-3d text-[#68005F] flex items-center justify-center cursor-pointer transition-transform active:scale-95"
+                className="relative w-10 h-10 rounded-xl basit-icon-frame-3d text-[#68005F] flex items-center justify-center cursor-pointer transition-transform active:scale-95"
               >
-                <Bell className="w-4 h-4" />
+                <Bell className="w-4.5 h-4.5" />
                 {unreadAlertsCount > 0 && (
-                  <span className="absolute -top-1 -end-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#D000A8] border border-[#FFD966] text-white text-[9px] font-black flex items-center justify-center tabular-nums">
+                  <span className="absolute top-0.5 end-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#D000A8] border border-[#FFD966] text-white text-[9px] font-black flex items-center justify-center tabular-nums">
                     {unreadAlertsCount}
                   </span>
                 )}
@@ -116,11 +118,11 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
                 type="button"
                 onClick={onOpenCart}
                 aria-label={isRtl ? 'سلة الطلبات' : 'Cart'}
-                className="relative w-9 h-9 rounded-xl basit-icon-frame-3d text-[#68005F] flex items-center justify-center cursor-pointer transition-transform active:scale-95"
+                className="relative w-10 h-10 rounded-xl basit-icon-frame-3d text-[#68005F] flex items-center justify-center cursor-pointer transition-transform active:scale-95"
               >
-                <ShoppingCart className="w-4 h-4" />
+                <ShoppingCart className="w-4.5 h-4.5" />
                 {cartCount > 0 && (
-                  <span className="absolute -top-1 -end-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#68005F] border border-[#FFD966] text-white text-[9px] font-black flex items-center justify-center tabular-nums">
+                  <span className="absolute top-0.5 end-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#68005F] border border-[#FFD966] text-white text-[9px] font-black flex items-center justify-center tabular-nums">
                     {cartCount}
                   </span>
                 )}
@@ -135,7 +137,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
                   type="button"
                   onClick={onBack}
                   aria-label={isRtl ? 'العودة' : 'Back'}
-                  className="min-h-[38px] min-w-[38px] rounded-xl basit-icon-frame-3d flex items-center justify-center text-[#68005F] transition-transform cursor-pointer shrink-0 active:scale-95"
+                  className="min-h-[42px] min-w-[42px] rounded-xl basit-icon-frame-3d flex items-center justify-center text-[#68005F] transition-transform cursor-pointer shrink-0 active:scale-95"
                 >
                   <BackArrow className="w-4.5 h-4.5" strokeWidth={2.2} />
                 </button>
@@ -155,17 +157,17 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
               </button>
             </div>
 
-            <div className="min-w-0 flex-1 flex items-center justify-center px-1">
-              <h1 className="text-xs min-[360px]:text-[13px] font-black text-[#68005F] text-center leading-tight line-clamp-2 max-w-full">
+            <div className="min-w-0 flex-1 flex items-center justify-center px-2">
+              <h1 className="text-[13px] sm:text-sm font-black text-[#68005F] text-center leading-tight line-clamp-1 max-w-full">
                 {displayTitle}
               </h1>
             </div>
 
-            <div className="flex items-center justify-end gap-1.5 shrink-0">
+            <div className="flex items-center justify-end gap-1 shrink-0">
               <button
                 type="button"
                 onClick={onToggleLanguage}
-                className="min-h-[36px] px-2 rounded-xl basit-icon-frame-3d text-[#111111] flex items-center gap-1 font-black text-[11px] cursor-pointer active:scale-95"
+                className="min-h-[40px] px-2.5 rounded-xl basit-icon-frame-3d text-[#111111] flex items-center gap-1 font-black text-[11px] cursor-pointer active:scale-95"
               >
                 <Globe className="w-3.5 h-3.5 text-[#D000A8]" />
                 <span>{isRtl ? 'EN' : 'ع'}</span>
@@ -175,11 +177,11 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
                 type="button"
                 onClick={() => (onOpenNotifications ? onOpenNotifications() : onNavigate('notifications'))}
                 aria-label={isRtl ? 'الإشعارات والتذكيرات' : 'Smart Notifications'}
-                className="relative min-h-[36px] min-w-[36px] rounded-xl basit-icon-frame-3d text-[#68005F] flex items-center justify-center cursor-pointer active:scale-95"
+                className="relative min-h-[40px] min-w-[40px] rounded-xl basit-icon-frame-3d text-[#68005F] flex items-center justify-center cursor-pointer active:scale-95"
               >
                 <Bell className="w-4 h-4" />
                 {unreadAlertsCount > 0 && (
-                  <span className="absolute -top-1 -end-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#D000A8] border border-[#FFD966] text-white text-[9px] font-black flex items-center justify-center tabular-nums">
+                  <span className="absolute top-0.5 end-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#D000A8] border border-[#FFD966] text-white text-[9px] font-black flex items-center justify-center tabular-nums">
                     {unreadAlertsCount}
                   </span>
                 )}
@@ -204,8 +206,10 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
                   type="button"
                   onClick={onOpenAuthGate}
                   aria-label={isRtl ? 'حسابي' : 'Account'}
-                  className="sr-only"
-                />
+                  className="min-h-[40px] min-w-[40px] rounded-xl basit-icon-frame-3d text-[#68005F] flex items-center justify-center cursor-pointer active:scale-95"
+                >
+                  <UserRound className="w-4 h-4" />
+                </button>
               )}
             </div>
           </>

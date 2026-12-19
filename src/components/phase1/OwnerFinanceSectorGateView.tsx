@@ -27,6 +27,7 @@ import { getAccessToken } from '../../lib/firebase';
 import { SmartVoiceMicButton } from '../SmartVoiceMicButton';
 import type { GeminiAssistantResponse } from '../../services/aiAssistantService';
 import { safeFetchJson } from '../../lib/safeFetch';
+import { PasswordInputWithEyelash } from '../PasswordInputWithEyelash';
 import {
   deleteActivationCodeInFirestore,
   generateClientActivationCode,
@@ -67,6 +68,7 @@ interface OwnerFinanceSectorGateViewProps {
   onOpenPrintableReport?: () => void;
   onOpenDocBuilder?: () => void;
   onOpenGeminiAssistant?: () => void;
+  onOpenAiStudio?: () => void;
   onOpenRewardsAdmin?: () => void;
   onGeminiAction?: (res: GeminiAssistantResponse) => void;
 }
@@ -83,6 +85,7 @@ export const OwnerFinanceSectorGateView: React.FC<
   onOpenPrintableReport,
   onOpenDocBuilder,
   onOpenGeminiAssistant,
+  onOpenAiStudio,
   onOpenRewardsAdmin,
   onGeminiAction,
 }) => {
@@ -681,6 +684,16 @@ export const OwnerFinanceSectorGateView: React.FC<
               </div>
             </div>
             <div className="flex flex-wrap gap-2.5 pt-3 border-t border-[#D000A8]/15">
+              {onOpenAiStudio && (
+                <button
+                  type="button"
+                  onClick={onOpenAiStudio}
+                  className="min-h-[44px] px-4 py-2.5 rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
+                >
+                  <Sparkles className="w-4 h-4 text-[#FFD966]" />
+                  <span>{isRtl ? 'استوديو باسط الذكي والـ 3D الكامل' : 'Open Smart AI & 3D Studio'}</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={handleExportExcel}
@@ -728,7 +741,7 @@ export const OwnerFinanceSectorGateView: React.FC<
           </section>
 
           {/* 0. OWNER EXCLUSIVE VOICE MIC & GEMINI SMART STUDIO FOR DOCUMENTS, LEDGERS & INVOICES */}
-          <section className="rounded-3xl bg-white border border-[#D000A8]/25 p-4 space-y-3 shadow-sm">
+          <section className="rounded-3xl bg-white border border-[#D000A8]/25 p-4 space-y-3.5 shadow-sm">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
                 <img
@@ -739,19 +752,30 @@ export const OwnerFinanceSectorGateView: React.FC<
                 <div className="min-w-0">
                   <h3 className="text-sm font-black text-[#68005F]">
                     {isRtl
-                      ? 'استوديو المالك الذكي — إنشاء الدفاتر والفواتير والترويسة بالصوت (Gemini)'
-                      : 'Owner Smart Studio — Voice Invoices & Ledgers (Gemini)'}
+                      ? 'استوديو المالك الذكي والـ 3D — متاح دائماً للمسؤول وحاملي الكارت المفعّل'
+                      : 'Owner Smart AI & 3D Studio — Always Active for Admin'}
                   </h3>
                   <p className="text-[11px] font-medium text-[#111111] leading-snug">
                     {isRtl
-                      ? 'حصري لحساب المالك: تحدث بالمايك لإملاء الفاتورة التجارية، ترويسة التصدير، أو قيود الدفاتر مباشرة.'
-                      : 'Owner exclusive: speak to dictate commercial invoices, letterheads, and ledger items.'}
+                      ? 'نُقل الاستوديو الذكي بالكامل هنا لخصوصية الإدارة: محادثة ذكية، صوت حي، عرض 3D، وإملاء الفواتير.'
+                      : 'Smart AI Studio is secured here for Admin: AI Chat, Live Voice, 3D Showcase, and Voice Invoices.'}
                   </p>
                 </div>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+              {onOpenAiStudio && (
+                <button
+                  type="button"
+                  onClick={onOpenAiStudio}
+                  className="min-h-[44px] px-4 py-2 rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center justify-center gap-2 shadow-sm cursor-pointer hover:brightness-105 sm:col-span-2"
+                >
+                  <Sparkles className="w-4 h-4 text-[#FFD966]" />
+                  <span>{isRtl ? 'دخول الاستوديو الذكي الكامل والـ 3D' : 'Launch Full Smart AI & 3D Studio'}</span>
+                </button>
+              )}
+
               <SmartVoiceMicButton
                 context="owner_finance_studio"
                 mode="assistant"
@@ -768,10 +792,10 @@ export const OwnerFinanceSectorGateView: React.FC<
                 <button
                   type="button"
                   onClick={onOpenGeminiAssistant}
-                  className="min-h-[44px] px-4 py-2 rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center justify-center gap-2 shadow-sm cursor-pointer hover:brightness-105"
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/35 text-[#68005F] text-xs font-black flex items-center justify-center gap-2 shadow-xs cursor-pointer hover:border-[#68005F]"
                 >
-                  <Sparkles className="w-4 h-4 text-[#FFD966]" />
-                  <span>{isRtl ? 'فتح مساعد Gemini التفاعلي للمالك' : 'Open Owner Gemini Copilot'}</span>
+                  <Sparkles className="w-4 h-4 text-[#D000A8]" />
+                  <span>{isRtl ? 'فتح مساعد Gemini السريع' : 'Open Quick Gemini Copilot'}</span>
                 </button>
               )}
             </div>
@@ -1000,8 +1024,7 @@ export const OwnerFinanceSectorGateView: React.FC<
 
             <form onSubmit={handleSaveDirectPassword} className="space-y-2.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <input
-                  type="password"
+                <PasswordInputWithEyelash
                   required
                   minLength={8}
                   dir="ltr"
@@ -1009,10 +1032,10 @@ export const OwnerFinanceSectorGateView: React.FC<
                   value={directPw}
                   onChange={(e) => setDirectPw(e.target.value)}
                   placeholder={isRtl ? 'كلمة مرور جديدة (8+ أحرف)' : 'New password (8+ chars)'}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 font-mono text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] focus:outline-none"
+                  isRtl={isRtl}
+                  inputClassName="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 font-mono text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] focus:outline-none"
                 />
-                <input
-                  type="password"
+                <PasswordInputWithEyelash
                   required
                   minLength={8}
                   dir="ltr"
@@ -1020,7 +1043,8 @@ export const OwnerFinanceSectorGateView: React.FC<
                   value={directPwConfirm}
                   onChange={(e) => setDirectPwConfirm(e.target.value)}
                   placeholder={isRtl ? 'تأكيد كلمة المرور' : 'Confirm password'}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 font-mono text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] focus:outline-none"
+                  isRtl={isRtl}
+                  inputClassName="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 font-mono text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] focus:outline-none"
                 />
               </div>
               {directPwFeedback && (

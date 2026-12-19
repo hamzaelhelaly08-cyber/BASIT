@@ -38,6 +38,7 @@ import {
   adminSaveRbacDesignations,
   parseEmailCsv,
 } from '../services/faydFirestoreService';
+import { PasswordInputWithEyelash } from './PasswordInputWithEyelash';
 import {
   DEFAULT_HERO_BADGE_AR,
   DEFAULT_HERO_SUBTITLE_AR,
@@ -1350,8 +1351,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                 >
                   <option value="hamza">حمزة الهلالي (المالك والمشرف العام — BASIT Super Admin)</option>
                 </select>
-                <input
-                  type="password"
+                <PasswordInputWithEyelash
                   required
                   minLength={8}
                   dir="ltr"
@@ -1359,7 +1359,9 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   value={execNewPassword}
                   onChange={(e) => setExecNewPassword(e.target.value)}
                   placeholder="كلمة مرور جديدة قوية (8+ أحرف)"
-                  className="md:col-span-2 px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 font-mono text-[#111111]"
+                  isRtl={true}
+                  wrapperClassName="md:col-span-2"
+                  inputClassName="w-full h-11 px-3 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 font-mono text-[#111111]"
                 />
                 <button
                   type="submit"

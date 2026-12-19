@@ -76,6 +76,8 @@ import { OrdersHubView } from './components/OrdersHubView';
 import { GeminiAssistantModal } from './components/GeminiAssistantModal';
 import { BasitDailyRewardsView } from './components/rewards/BasitDailyRewardsView';
 import { SmartNotificationsCenterView } from './components/SmartNotificationsCenterView';
+import { OffersZoneView } from './components/OffersZoneView';
+import { FRIDAY_EXCLUSIVE_OFFER_META } from './data/basetBenefitsData';
 import { fetchDailyRewardsState } from './services/dailyRewardsService';
 import {
   addMinutesToHHMM,
@@ -106,6 +108,12 @@ import {
 } from './services/smartNotificationsService';
 import type { PublicDailyRewardsStateResponse } from './types/dailyRewards';
 import type { NotificationDoc, NotificationStatus } from './types/faydEcosystem';
+import {
+  buildFactoryVoiceAnnouncementText,
+  computeFactoryShiftCountdowns,
+  setFactoryVoiceAlertEnabled,
+  triggerFactoryVoiceAnnouncement,
+} from './utils/factoryVoiceAlerts';
 import type { PrintableDocData, PrintableDocType } from './types/dashboard';
 import type { GeminiAssistantResponse } from './services/aiAssistantService';
 const PrintableReportModal = React.lazy(() =>
@@ -145,6 +153,8 @@ const ROUTE_TITLES_AR: Record<ExtendedAppRoute, string> = {
   ai_studio: 'الاستوديو الذكي والـ 3D',
   daily_rewards: 'عجلة الجوائز اليومية',
   notifications: 'الإشعارات والتذكيرات الذكية',
+  offers: 'منطقة العروض الأسبوعية',
+  entertainment: 'ترفيه العائلة والرحلات',
 };
 
 const ROUTE_TITLES_EN: Record<ExtendedAppRoute, string> = {
@@ -166,6 +176,8 @@ const ROUTE_TITLES_EN: Record<ExtendedAppRoute, string> = {
   ai_studio: 'Smart AI & 3D Studio',
   daily_rewards: 'BASIT Daily Rewards',
   notifications: 'Smart Alerts & Reminders',
+  offers: 'Weekly Offers Zone',
+  entertainment: 'Family Entertainment',
 };
 
 export default function App() {
@@ -266,6 +278,11 @@ export default function App() {
       otpEmail === STRICT_OWNER_EMAIL
     );
   }, [firebaseUser, otpSession]);
+
+  const canAccessSmartStudio = useMemo(
+    () => isOwnerAdmin || (cardActivated && Boolean(cardRecord)),
+    [isOwnerAdmin, cardActivated, cardRecord]
+  );
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -515,8 +532,49 @@ export default function App() {
             ? `موعد مجدول الساعة ${rem.scheduledTime}`
             : `Scheduled at ${rem.scheduledTime}`);
         showToast(`${title} · ${rem.scheduledTime}`);
+        if (rem.kind === 'factory_shift' && reminderSettings.factoryVoiceAlertsEnabled) {
+          const spoken = buildFactoryVoiceAnnouncementText({
+            lang,
+            shiftName: title,
+            deliveryTime: rem.scheduledTime,
+            customMessage: rem.notes || undefined,
+          });
+          triggerFactoryVoiceAnnouncement({ lang, message: spoken });
+        }
         if (reminderSettings.browserPushEnabled) {
           dispatchBrowserNotification(title, body);
+        }
+      }
+
+      if (reminderSettings.factoryVoiceAlertsEnabled) {
+        const dueShifts = computeFactoryShiftCountdowns(
+          reminderSettings.factoryLeadMinutesBefore,
+          now
+        );
+        for (const shift of dueShifts) {
+          if (!shift.isDueNow) continue;
+          const alertId = `factory_${shift.shiftId}_${todayKey}`;
+          if (dismissedAlertIds.includes(alertId)) continue;
+          const fireKey = `factory_shift_${shift.shiftId}_${todayKey}_${shift.deliveryTime}`;
+          if (hasFiredAlertKey(fireKey)) continue;
+          markAlertKeyFired(fireKey);
+          const shiftName = lang === 'ar' ? shift.nameAr : shift.nameEn;
+          const gateName = lang === 'ar' ? shift.defaultGateAr : shift.defaultGateEn;
+          const spoken = buildFactoryVoiceAnnouncementText({
+            lang,
+            shiftName,
+            deliveryTime: shift.deliveryTime,
+            gateOrFactory: gateName,
+          });
+          showToast(
+            lang === 'ar'
+              ? `تنبيه تسليم المصانع: ${shift.nameAr} (${shift.deliveryTime})`
+              : `Factory Meal Delivery: ${shift.nameEn} (${shift.deliveryTime})`
+          );
+          triggerFactoryVoiceAnnouncement({ lang, message: spoken });
+          if (reminderSettings.browserPushEnabled) {
+            dispatchBrowserNotification(shiftName, spoken);
+          }
         }
       }
     };
@@ -525,6 +583,63 @@ export default function App() {
     const timer = window.setInterval(checkDueReminders, 30000);
     return () => window.clearInterval(timer);
   }, [reminderSettings, customReminders, dismissedAlertIds, lang, showToast]);
+
+  const handleSendFactoryVoiceAlert = useCallback(
+    async (payload: {
+      shiftNameAr: string;
+      shiftNameEn: string;
+      deliveryTime: string;
+      gateOrFactory?: string;
+      mealCount?: string;
+      customMessage?: string;
+      persistReminder?: boolean;
+    }) => {
+      const shiftLabel = lang === 'ar' ? payload.shiftNameAr : payload.shiftNameEn;
+      const spokenText = buildFactoryVoiceAnnouncementText({
+        lang,
+        shiftName: shiftLabel,
+        deliveryTime: payload.deliveryTime,
+        gateOrFactory: payload.gateOrFactory,
+        mealCount: payload.mealCount,
+        customMessage: payload.customMessage,
+      });
+
+      triggerFactoryVoiceAnnouncement({
+        lang,
+        message: spokenText,
+        forceSpeak: true,
+      });
+
+      const titleText =
+        lang === 'ar'
+          ? `تنبيه صوتي فوري: ${payload.shiftNameAr} (${payload.deliveryTime})`
+          : `Instant Factory Voice Alert: ${payload.shiftNameEn} (${payload.deliveryTime})`;
+      showToast(titleText);
+
+      if (browserPushState === 'granted') {
+        dispatchBrowserNotification(titleText, spokenText);
+      }
+
+      if (payload.persistReminder) {
+        try {
+          const created = await createSmartReminder({
+            kind: 'factory_shift',
+            titleAr: payload.shiftNameAr,
+            titleEn: payload.shiftNameEn,
+            notes: spokenText,
+            scheduledDate: getTodayDateStr(),
+            scheduledTime: payload.deliveryTime,
+            repeatDaily: false,
+            targetRoute: 'factory',
+          });
+          setCustomReminders((prev) => [created.reminder, ...prev]);
+        } catch {
+          // ignore invalid custom reminder persistence failures
+        }
+      }
+    },
+    [browserPushState, lang, showToast]
+  );
 
   useEffect(() => {
     const handleOpenCateringModal = (ev: Event) => {
@@ -539,18 +654,35 @@ export default function App() {
     };
   }, []);
 
-  const navigateTo = useCallback((nextRoute: ExtendedAppRoute) => {
-    if (nextRoute === 'basit_zero') {
-      setBzLaunchTrigger((prev) => prev + 1);
+  const navigateTo = useCallback(
+    (nextRoute: ExtendedAppRoute) => {
+      if (nextRoute === 'ai_studio' && !canAccessSmartStudio) {
+        showToast(
+          lang === 'ar'
+            ? 'الاستوديو الذكي متاح حصرياً لحاملي كارت باسط المفعّل أو لوحة المالك.'
+            : 'Smart Studio is exclusively unlocked for active BASIT cardholders and Owner Portal.'
+        );
+        return;
+      }
+      if (nextRoute === 'basit_zero') {
+        setBzLaunchTrigger((prev) => prev + 1);
+      }
+      setRouteHistory((prev) => {
+        const current = prev[prev.length - 1];
+        if (current === nextRoute) return prev;
+        if (nextRoute === 'home') return ['home'];
+        return [...prev.slice(-10), nextRoute];
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [canAccessSmartStudio, lang, showToast]
+  );
+
+  useEffect(() => {
+    if (activeRoute === 'ai_studio' && !canAccessSmartStudio) {
+      setRouteHistory(['home']);
     }
-    setRouteHistory((prev) => {
-      const current = prev[prev.length - 1];
-      if (current === nextRoute) return prev;
-      if (nextRoute === 'home') return ['home'];
-      return [...prev.slice(-10), nextRoute];
-    });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  }, [activeRoute, canAccessSmartStudio]);
 
   const openAuthGate = useCallback(() => {
     setAuthViewMode(firebaseUser || otpSession ? 'profile' : 'login');
@@ -624,6 +756,10 @@ export default function App() {
         navigateTo('daily_rewards');
       } else if (section === 'notifications') {
         navigateTo('notifications');
+      } else if (section === 'offers' || section === 'friday_offers') {
+        navigateTo('offers');
+      } else if (section === 'entertainment') {
+        navigateTo('entertainment');
       } else if (section === 'join_kitchen') {
         navigateTo('central_kitchens');
         setActiveCateringModal('kitchen_partner_apply');
@@ -634,8 +770,7 @@ export default function App() {
         setBasetTab('baset_food_benefits');
         navigateTo('card');
       } else if (section === 'baset_family_entertainment') {
-        setBasetTab('baset_family_entertainment');
-        navigateTo('card');
+        navigateTo('entertainment');
       } else if (section === 'quotation') {
         setRfqInitialSection('quotation');
         navigateTo('business');
@@ -776,10 +911,10 @@ export default function App() {
       )}
       <div
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
-        className="basit-islamic-theme w-full bg-[#FAF9F6] flex justify-center min-h-dvh"
+        className="basit-islamic-theme w-full bg-[#FAF9F6] min-h-dvh flex flex-col"
       >
         <div
-          className="relative w-full max-w-[430px] mx-auto bg-[#FAF9F6] text-[#111111] flex flex-col shadow-[0_14px_42px_-14px_rgba(74,0,79,0.12)] sm:border-x sm:border-[#D000A8]/20 overflow-x-clip min-h-dvh"
+          className="relative w-full max-w-[1180px] mx-auto bg-[#FAF9F6] text-[#111111] flex flex-col overflow-x-clip min-h-dvh"
         >
           {activeRoute !== 'home' && activeRoute !== 'auth_gate' && activeRoute !== 'gnh_export' && (
             <MobileHeader
@@ -809,7 +944,7 @@ export default function App() {
             className={`flex-1 w-full ${
               activeRoute === 'auth_gate' || activeRoute === 'home' || activeRoute === 'gnh_export'
                 ? 'px-0 pt-0 pb-0'
-                : 'px-4 pt-4 pb-6'
+                : 'px-4 sm:px-6 pt-4 sm:pt-6 pb-8'
             }`}
           >
             {/* HOME SCREEN: Clean Single-Screen Mobile App Layout */}
@@ -817,6 +952,7 @@ export default function App() {
               <Phase1HomeView
                 lang={lang}
                 isOwnerAdmin={isOwnerAdmin}
+                canAccessSmartStudio={canAccessSmartStudio}
                 isAuthenticated={Boolean(firebaseUser || otpSession)}
                 userDisplayName={otpSession?.fullName || firebaseUser?.displayName || undefined}
                 cartCount={totalCartCount}
@@ -942,9 +1078,23 @@ export default function App() {
                       ? 'نظام الإشعارات اليومية يعمل بنجاح — تذكير بمواعيد الوجبات وطلبات الإعاشة.'
                       : 'Daily smart reminders are active for your meals and catering orders.';
                   showToast(title);
+                  triggerFactoryVoiceAnnouncement({
+                    lang,
+                    message: body,
+                    forceSpeak: true,
+                  });
                   if (browserPushState === 'granted') {
                     dispatchBrowserNotification(title, body);
                   }
+                }}
+                onSendFactoryVoiceAlert={handleSendFactoryVoiceAlert}
+                onToggleFactoryVoice={async (enabled) => {
+                  setFactoryVoiceAlertEnabled(enabled);
+                  const res = await saveMealReminderSettings({
+                    ...reminderSettings,
+                    factoryVoiceAlertsEnabled: enabled,
+                  });
+                  setReminderSettings(res.settings);
                 }}
                 onNavigate={navigateTo}
                 onOpenAuthGate={openAuthGate}
@@ -1009,8 +1159,8 @@ export default function App() {
               />
             )}
 
-            {/* BASIT SMART AI & 3D STUDIO */}
-            {activeRoute === 'ai_studio' && (
+            {/* BASIT SMART AI & 3D STUDIO (Strictly Owner Admin or Verified Active BASIT Card) */}
+            {activeRoute === 'ai_studio' && canAccessSmartStudio && (
               <React.Suspense
                 fallback={
                   <div className="p-6 text-center text-xs font-bold text-[#68005F]">
@@ -1077,6 +1227,7 @@ export default function App() {
             {activeRoute === 'sectors' && (
               <SectorsHubView
                 lang={lang}
+                canAccessSmartStudio={canAccessSmartStudio}
                 onNavigate={navigateTo}
                 onOpenAlAinWorld={() => navigateTo('al_ain')}
                 onOpenAuthGate={openAuthGate}
@@ -1088,19 +1239,19 @@ export default function App() {
 
             {/* SECTOR 1: CENTRAL KITCHENS NETWORK */}
             {activeRoute === 'central_kitchens' && (
-              <div className="space-y-3.5 pb-6">
-                <section className="grid grid-cols-2 gap-2.5 items-stretch">
+              <div className="space-y-5 pb-8">
+                <section className="grid grid-cols-2 gap-3.5 items-stretch">
                   <button
                     type="button"
                     onClick={() => setActiveCateringModal('kitchen_partner_apply')}
-                    className="min-h-[58px] p-2.5 rounded-2xl bg-white border border-[#D000A8]/25 hover:border-[#D000A8]/60 text-[#111111] flex items-center justify-center gap-2.5 cursor-pointer shadow-xs active:scale-[0.98] transition-all"
+                    className="basit-bento-card min-h-[68px] p-3.5 text-[#111111] flex items-center justify-center gap-3 cursor-pointer"
                   >
                     <img
                       src={REAL_ICON_IMAGES.chefKitchen}
                       alt={lang === 'ar' ? 'انضم كمطبخ مركزي' : 'Join Kitchen'}
-                      className="w-9 h-9 rounded-xl object-cover shrink-0"
+                      className="w-10 h-10 rounded-xl object-cover shrink-0"
                     />
-                    <span className="text-xs font-black leading-tight text-start text-[#111111]">
+                    <span className="text-xs sm:text-sm font-black leading-tight text-start text-[#68005F]">
                       {lang === 'ar' ? 'انضم كمطبخ مركزي' : 'Join Kitchen'}
                     </span>
                   </button>
@@ -1111,14 +1262,14 @@ export default function App() {
                       setPreselectedKitchenName(undefined);
                       setActiveCateringModal('quote_tasting');
                     }}
-                    className="min-h-[58px] p-2.5 rounded-2xl bg-white border border-[#D000A8]/25 hover:border-[#D000A8]/60 text-[#111111] flex items-center justify-center gap-2.5 cursor-pointer shadow-xs active:scale-[0.98] transition-all"
+                    className="basit-bento-card min-h-[68px] p-3.5 text-[#111111] flex items-center justify-center gap-3 cursor-pointer"
                   >
                     <img
                       src={REAL_ICON_IMAGES.basitMeals}
                       alt={lang === 'ar' ? 'طلب تسعير مطبخ' : 'Kitchen Quote'}
-                      className="w-9 h-9 object-contain shrink-0"
+                      className="w-10 h-10 object-contain shrink-0"
                     />
-                    <span className="text-xs font-black leading-tight text-start text-[#111111]">
+                    <span className="text-xs sm:text-sm font-black leading-tight text-start text-[#68005F]">
                       {lang === 'ar' ? 'طلب تسعير مطبخ' : 'Kitchen Quote'}
                     </span>
                   </button>
@@ -1182,6 +1333,7 @@ export default function App() {
                     setDailyRewardsInitialTab('wheel');
                     navigateTo('daily_rewards');
                   }}
+                  onOpenAiStudio={() => navigateTo('ai_studio')}
                   onNavigateTab={setBasetTab}
                   onBackHome={() => navigateTo('home')}
                   onOpenAccount={openAccountHub}
@@ -1226,6 +1378,77 @@ export default function App() {
             </>
           )}
 
+          {/* DEDICATED DESTINATION: WEEKLY FRIDAY EXCLUSIVE OFFERS ZONE */}
+          {activeRoute === 'offers' && (
+            <OffersZoneView
+              lang={lang}
+              cardActivated={cardActivated}
+              card={cardRecord}
+              onNavigate={navigateTo}
+              onOpenCardTab={() => {
+                setBasetTab('baset_card');
+                navigateTo('card');
+              }}
+              onEnableFridayReminder={() => {
+                const now = new Date();
+                const day = now.getDay();
+                const addDays = day === 5 ? 0 : (5 - day + 7) % 7;
+                const nextFriday = new Date(now);
+                nextFriday.setDate(now.getDate() + addDays);
+                const fridayDate = nextFriday.toISOString().slice(0, 10);
+                void createSmartReminder({
+                  kind: 'catering_order',
+                  titleAr: FRIDAY_EXCLUSIVE_OFFER_META.titleAr,
+                  titleEn: FRIDAY_EXCLUSIVE_OFFER_META.titleEn,
+                  notes: FRIDAY_EXCLUSIVE_OFFER_META.headlineAr,
+                  scheduledDate: fridayDate,
+                  scheduledTime: '10:00',
+                  repeatDaily: false,
+                  targetRoute: 'offers',
+                })
+                  .then((created) => {
+                    setCustomReminders((prev) => [created.reminder, ...prev]);
+                    showToast(
+                      lang === 'ar'
+                        ? 'تمت جدولة تذكير عروض يوم الجمعة الحصرية الساعة 10:00 صباحاً.'
+                        : 'Weekly Friday Exclusive Offer reminder scheduled for 10:00 AM.'
+                    );
+                  })
+                  .catch(() => {
+                    showToast(
+                      lang === 'ar'
+                        ? 'تم تفعيل تنبيهات عروض يوم الجمعة في منطقة العروض.'
+                        : 'Friday offer notifications active.'
+                    );
+                  });
+              }}
+              onRefreshCardStatus={refreshBasetCard}
+              onToast={showToast}
+            />
+          )}
+
+          {/* DEDICATED DESTINATION: FAMILY ENTERTAINMENT & TRAVEL */}
+          {activeRoute === 'entertainment' && (
+            <BasetFamilyEntertainmentView
+              lang={lang}
+              cardActivated={cardActivated}
+              cardLoading={cardLoading}
+              card={cardRecord}
+              onNavigateTab={(tab) => {
+                if (tab === 'baset_food_benefits') {
+                  navigateTo('offers');
+                  return;
+                }
+                setBasetTab(tab);
+                navigateTo('card');
+              }}
+              onBackHome={() => navigateTo('home')}
+              onOpenAccount={openAccountHub}
+              onRefreshCardStatus={refreshBasetCard}
+              onToast={showToast}
+            />
+          )}
+
           {/* SECTOR 4: BASIT HEALTHY */}
           {activeRoute === 'healthy' && (
             <BasitHealthySectorView
@@ -1259,6 +1482,26 @@ export default function App() {
               onRequestFactoryQuote={() => setActiveCateringModal('quote_tasting')}
               onOpenOperationsOrder={() => setOperationsOrderModalOpen(true)}
               onAddToCart={handleAddToCart}
+              factoryVoiceEnabled={reminderSettings.factoryVoiceAlertsEnabled}
+              factoryLeadMinutesBefore={reminderSettings.factoryLeadMinutesBefore}
+              onToggleFactoryVoice={async (enabled) => {
+                setFactoryVoiceAlertEnabled(enabled);
+                const res = await saveMealReminderSettings({
+                  ...reminderSettings,
+                  factoryVoiceAlertsEnabled: enabled,
+                });
+                setReminderSettings(res.settings);
+                showToast(
+                  lang === 'ar'
+                    ? enabled
+                      ? 'تم تفعيل التنبيهات الصوتية الفورية لوجبات المصانع.'
+                      : 'تم إيقاف التنبيهات الصوتية التلقائية للمصانع.'
+                    : enabled
+                      ? 'Factory voice alerts enabled.'
+                      : 'Factory voice alerts muted.'
+                );
+              }}
+              onSendFactoryVoiceAlert={handleSendFactoryVoiceAlert}
             />
           )}
 
@@ -1278,6 +1521,7 @@ export default function App() {
               }}
               onOpenDocBuilder={() => setDocBuilderModalOpen(true)}
               onOpenGeminiAssistant={() => setGeminiModalOpen(true)}
+              onOpenAiStudio={() => navigateTo('ai_studio')}
               onGeminiAction={handleGeminiGlobalAction}
               onOpenRewardsAdmin={() => {
                 setDailyRewardsInitialTab('admin');
@@ -1490,7 +1734,13 @@ export default function App() {
 
           <OfflineIndicator isRtl={lang === 'ar'} />
           {activeRoute !== 'gnh_export' && (
-            <BottomNavBar activeRoute={activeRoute} lang={lang} onNavigate={navigateTo} />
+            <BottomNavBar
+              activeRoute={activeRoute}
+              lang={lang}
+              canAccessSmartStudio={canAccessSmartStudio}
+              isOwnerAdmin={isOwnerAdmin}
+              onNavigate={navigateTo}
+            />
           )}
 
           <AboutBasitModal

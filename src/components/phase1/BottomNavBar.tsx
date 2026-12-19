@@ -1,20 +1,32 @@
-import React from 'react';
+import React, { useState } from 'react';
+import {
+  Home,
+  CreditCard,
+  ClipboardList,
+  MapPin,
+  MoreHorizontal,
+  X,
+  ArrowLeft,
+  ArrowRight,
+} from 'lucide-react';
 import type { ExtendedAppRoute } from './MobileHeader';
 import type { LanguageCode } from '../../data/phase1Data';
 import { REAL_ICON_IMAGES } from '../../data/realisticIcons';
+import { BASIT_OFFICIAL_LOGO_PNG } from '../BasitBrandMark';
 
 interface BottomNavBarProps {
   activeRoute: ExtendedAppRoute;
   lang: LanguageCode;
+  canAccessSmartStudio?: boolean;
+  isOwnerAdmin?: boolean;
   onNavigate: (route: ExtendedAppRoute) => void;
 }
 
 interface NavTabItem {
-  id: ExtendedAppRoute;
+  id: ExtendedAppRoute | 'more';
   labelAr: string;
   labelEn: string;
-  image: string;
-  contain?: boolean;
+  Icon: React.FC<{ className?: string; strokeWidth?: number }>;
   matchRoutes: ExtendedAppRoute[];
 }
 
@@ -23,16 +35,28 @@ const NAV_TABS: NavTabItem[] = [
     id: 'home',
     labelAr: 'الرئيسية',
     labelEn: 'Home',
-    image: REAL_ICON_IMAGES.basitLogo,
-    contain: true,
+    Icon: Home,
     matchRoutes: ['home'],
   },
   {
+    id: 'card',
+    labelAr: 'كارت المزايا',
+    labelEn: 'Card',
+    Icon: CreditCard,
+    matchRoutes: ['card'],
+  },
+  {
+    id: 'orders',
+    labelAr: 'التوريد / طلباتي',
+    labelEn: 'Orders',
+    Icon: ClipboardList,
+    matchRoutes: ['orders'],
+  },
+  {
     id: 'sectors',
-    labelAr: 'الخدمات',
-    labelEn: 'Services',
-    image: REAL_ICON_IMAGES.proCateringBuffet,
-    contain: true,
+    labelAr: 'الوجهات',
+    labelEn: 'Destinations',
+    Icon: MapPin,
     matchRoutes: [
       'sectors',
       'central_kitchens',
@@ -41,82 +65,230 @@ const NAV_TABS: NavTabItem[] = [
       'healthy',
       'factory',
       'business',
-      'owner_finance',
       'al_ain',
       'gnh_export',
       'basit_zero',
-      'ai_studio',
     ],
   },
   {
-    id: 'card',
-    labelAr: 'المزايا',
-    labelEn: 'Benefits',
-    image: REAL_ICON_IMAGES.basitCard,
-    contain: true,
-    matchRoutes: ['card', 'daily_rewards'],
-  },
-  {
-    id: 'orders',
-    labelAr: 'طلباتي',
-    labelEn: 'Orders',
-    image: REAL_ICON_IMAGES.basitMeals,
-    contain: true,
-    matchRoutes: ['orders'],
-  },
-  {
-    id: 'auth_gate',
-    labelAr: 'حسابي',
-    labelEn: 'Account',
-    image: REAL_ICON_IMAGES.corporateContract,
-    contain: true,
-    matchRoutes: ['auth_gate'],
+    id: 'more',
+    labelAr: 'المزيد',
+    labelEn: 'More',
+    Icon: MoreHorizontal,
+    matchRoutes: ['offers', 'auth_gate', 'daily_rewards', 'entertainment', 'notifications', 'ai_studio', 'owner_finance'],
   },
 ];
 
 export const BottomNavBar: React.FC<BottomNavBarProps> = ({
   activeRoute,
   lang,
+  canAccessSmartStudio = false,
+  isOwnerAdmin = false,
   onNavigate,
 }) => {
   const isRtl = lang === 'ar';
+  const NavArrow = isRtl ? ArrowLeft : ArrowRight;
+  const [moreOpen, setMoreOpen] = useState(false);
+
+  const moreItems: {
+    route: ExtendedAppRoute;
+    titleAr: string;
+    titleEn: string;
+    subAr: string;
+    subEn: string;
+    image: string;
+    contain?: boolean;
+  }[] = [
+    {
+      route: 'offers',
+      titleAr: 'العروض والمزايا (كل يوم جمعة)',
+      titleEn: 'Offers & Friday Deals',
+      subAr: 'تمر الوادي + عسل بالمكسرات + زعفران إيراني',
+      subEn: 'Refreshed exclusive bundles every Friday',
+      image: REAL_ICON_IMAGES.rewardsGift,
+      contain: true,
+    },
+    {
+      route: 'auth_gate',
+      titleAr: 'حسابي والمنشأة',
+      titleEn: 'Account & Organization',
+      subAr: 'البيانات الشخصية · الفواتير · الإعدادات',
+      subEn: 'Profile, company info & invoices',
+      image: REAL_ICON_IMAGES.corporateContract,
+      contain: true,
+    },
+    {
+      route: 'entertainment',
+      titleAr: 'ترفيه العائلة والرحلات',
+      titleEn: 'Family Entertainment',
+      subAr: 'الملاعب · العمرة · السينما · السفر',
+      subEn: 'Parks, sports, trips & Umrah perks',
+      image: REAL_ICON_IMAGES.circus,
+    },
+    {
+      route: 'daily_rewards',
+      titleAr: 'عجلة الجوائز اليومية',
+      titleEn: 'Daily Rewards Wheel',
+      subAr: 'نقاط وهدايا وكاش باك يومي',
+      subEn: 'Daily spins & member cashback',
+      image: REAL_ICON_IMAGES.coupons,
+    },
+    {
+      route: 'notifications',
+      titleAr: 'الإشعارات والتذكيرات الذكية',
+      titleEn: 'Smart Alerts & Reminders',
+      subAr: 'مواعيد الوجبات وتنبيهات المصانع والجمعة',
+      subEn: 'Meals, factory voice & Friday alerts',
+      image: REAL_ICON_IMAGES.deliveryVan,
+      contain: true,
+    },
+    ...(canAccessSmartStudio
+      ? [
+          {
+            route: 'ai_studio' as ExtendedAppRoute,
+            titleAr: 'الاستوديو الذكي والـ 3D',
+            titleEn: 'Smart AI & 3D Studio',
+            subAr: 'حصري لحاملي الكارت المفعّل ولوحة المالك',
+            subEn: 'Exclusive for cardholders & owner',
+            image: REAL_ICON_IMAGES.aiStudio,
+            contain: true,
+          },
+        ]
+      : []),
+    ...(isOwnerAdmin
+      ? [
+          {
+            route: 'owner_finance' as ExtendedAppRoute,
+            titleAr: 'لوحة تحكم المالك',
+            titleEn: 'Owner Control Portal',
+            subAr: 'الدفاتر · الفواتير · الإدارة',
+            subEn: 'Operations & invoices',
+            image: REAL_ICON_IMAGES.ownerFinance,
+          },
+        ]
+      : []),
+  ];
 
   return (
-    <nav
-      aria-label={isRtl ? 'شريط التنقل السفلي' : 'Bottom Tab Bar'}
-      className="sticky bottom-0 shrink-0 w-full z-40 bg-white/96 backdrop-blur-md border-t border-[#D000A8]/20 shadow-[0_-6px_20px_-8px_rgba(74,0,79,0.12)] pb-[env(safe-area-inset-bottom,0px)]"
-    >
-      <div className="grid grid-cols-5 h-[56px] w-full px-2 items-center gap-1">
-        {NAV_TABS.map((tab) => {
-          const isActive = tab.matchRoutes.includes(activeRoute);
+    <>
+      <nav
+        aria-label={isRtl ? 'شريط التنقل السفلي' : 'Bottom Tab Bar'}
+        className="sticky bottom-0 shrink-0 w-full z-40 bg-white/96 backdrop-blur-xl border-t border-[#68005F]/10 shadow-[0_-8px_26px_-14px_rgba(74,0,79,0.16)] pb-[env(safe-area-inset-bottom,0px)]"
+      >
+        <div className="max-w-[740px] mx-auto grid grid-cols-5 h-[62px] w-full px-1 sm:px-3 items-center gap-0.5">
+          {NAV_TABS.map((tab) => {
+            const isActive = tab.matchRoutes.includes(activeRoute);
+            const Icon = tab.Icon;
 
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => onNavigate(tab.id)}
-              aria-current={isActive ? 'page' : undefined}
-              className="relative h-[48px] min-w-[40px] flex flex-col items-center justify-center gap-0.5 px-1 transition-all cursor-pointer"
-            >
-              <img
-                src={tab.image}
-                alt={isRtl ? tab.labelAr : tab.labelEn}
-                referrerPolicy="no-referrer"
-                className={`w-6 h-6 shrink-0 transition-transform ${
-                  tab.contain ? 'object-contain' : 'object-cover rounded-md'
-                } ${isActive ? 'scale-115' : 'opacity-85'}`}
-              />
-              <span
-                className={`text-[10px] leading-none whitespace-nowrap ${
-                  isActive ? 'font-black text-[#68005F]' : 'font-bold text-[#111111]'
-                }`}
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  if (tab.id === 'more') {
+                    setMoreOpen(true);
+                  } else {
+                    setMoreOpen(false);
+                    onNavigate(tab.id);
+                  }
+                }}
+                aria-current={isActive ? 'page' : undefined}
+                className="relative h-[54px] min-w-[44px] flex flex-col items-center justify-center gap-1 px-1 transition-all cursor-pointer active:scale-95"
               >
-                {isRtl ? tab.labelAr : tab.labelEn}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </nav>
+                <span
+                  className={`flex items-center justify-center transition-transform duration-200 ${
+                    isActive ? 'text-[#8C006C] -translate-y-0.5 scale-110' : 'text-[#4A004F]/75'
+                  }`}
+                >
+                  <Icon className="w-[21px] h-[21px]" strokeWidth={isActive ? 2.4 : 1.9} />
+                </span>
+                <span
+                  className={`text-[10px] sm:text-[10.5px] leading-none whitespace-nowrap truncate max-w-full ${
+                    isActive ? 'font-black text-[#68005F]' : 'font-bold text-[#333333]'
+                  }`}
+                >
+                  {isRtl ? tab.labelAr : tab.labelEn}
+                </span>
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 w-8 h-[2.5px] rounded-full bg-gradient-to-r from-[#8C006C] via-[#D000A8] to-[#F5B335]"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+
+      {moreOpen && (
+        <div
+          dir={isRtl ? 'rtl' : 'ltr'}
+          onClick={() => setMoreOpen(false)}
+          className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[460px] max-h-[82dvh] rounded-t-[28px] sm:rounded-[28px] bg-[#FAF9F6] shadow-2xl flex flex-col overflow-hidden text-[#111111]"
+          >
+            <div className="px-5 py-4 border-b border-[#68005F]/10 bg-white flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <img
+                  src={BASIT_OFFICIAL_LOGO_PNG}
+                  alt="BASIT"
+                  referrerPolicy="no-referrer"
+                  className="w-8 h-8 object-contain"
+                />
+                <h3 className="text-sm font-black text-[#68005F]">
+                  {isRtl ? 'المزيد من خدمات ووجهات باسط' : 'More BASIT Destinations'}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMoreOpen(false)}
+                aria-label={isRtl ? 'إغلاق' : 'Close'}
+                className="w-9 h-9 rounded-full bg-[#FAF9F6] text-[#68005F] flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4.5 h-4.5" />
+              </button>
+            </div>
+
+            <div className="p-4 space-y-2.5 overflow-y-auto">
+              {moreItems.map((item) => (
+                <button
+                  key={item.route}
+                  type="button"
+                  onClick={() => {
+                    setMoreOpen(false);
+                    onNavigate(item.route);
+                  }}
+                  className="w-full min-h-[58px] px-3.5 py-2.5 rounded-2xl bg-white border border-[#8C006C]/15 hover:border-[#D000A8]/50 flex items-center justify-between gap-3 text-start cursor-pointer transition-all active:scale-[0.985]"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <img
+                      src={item.image}
+                      alt={isRtl ? item.titleAr : item.titleEn}
+                      referrerPolicy="no-referrer"
+                      className={`w-10 h-10 shrink-0 ${
+                        item.contain ? 'object-contain' : 'object-cover rounded-xl'
+                      }`}
+                    />
+                    <div className="min-w-0">
+                      <div className="text-xs font-black text-[#68005F] truncate">
+                        {isRtl ? item.titleAr : item.titleEn}
+                      </div>
+                      <div className="text-[10.5px] font-semibold text-[#555555] truncate">
+                        {isRtl ? item.subAr : item.subEn}
+                      </div>
+                    </div>
+                  </div>
+                  <NavArrow className="w-4 h-4 text-[#D000A8] shrink-0" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 };

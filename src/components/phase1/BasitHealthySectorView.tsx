@@ -43,10 +43,10 @@ interface BasitHealthySectorViewProps {
 }
 
 import basitHealthyWhiteIcon from '../../assets/images/icon_basit_healthy_white_1797502197177.jpg';
-import basitCardWhiteIcon from '../../assets/images/icon_basit_card_white_1797502195456.jpg';
+import { BASIT_OFFICIAL_CARD_ASSET } from '../../data/basetBenefitsData';
 import { REAL_ICON_IMAGES } from '../../data/realisticIcons';
 
-const BASIT_CARD_IMG = basitCardWhiteIcon;
+const BASIT_CARD_IMG = BASIT_OFFICIAL_CARD_ASSET;
 
 const MAIN_FIVE_IDS: HealthyProgramId[] = [
   'rashaqa',
@@ -165,7 +165,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
     <div
       data-no-islamic
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="w-full space-y-4 pb-6 text-[#111111]"
+      className="w-full space-y-6 pb-8 text-[#111111]"
     >
       {/* ROUTE A: INTERACTIVE PROGRAM JOURNEY VIEW */}
       {activeProgram ? (
@@ -183,60 +183,61 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
       ) : (
         /* ROUTE B: RESPONSIVE MOBILE HEALTHY NUTRITION HUB */
         <>
-          {/* 0. Official BASIT HEALTHY Identity Header (Frameless Photo) */}
-          <div className="w-full rounded-[20px] bg-white border border-[#D000A8]/25 p-3 flex items-center gap-3 shadow-sm">
-            <img
-              src={basitHealthyWhiteIcon}
-              alt={isRtl ? 'شعار باسط هيلثي' : 'BASIT Healthy Emblem'}
-              referrerPolicy="no-referrer"
-              className="w-13 h-13 object-contain shrink-0"
-            />
-            <div className="min-w-0 space-y-0.5">
-              <div className="font-latin text-[10px] font-black tracking-wider text-[#9B0087]">
-                BASIT HEALTHY · NUTRITION PROGRAMS
+          {/* 0 & 1 TOP BENTO ROW: Official Identity + Card Discount */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div className="lg:col-span-7 basit-bento-card p-4 sm:p-5 flex items-center gap-4">
+              <img
+                src={basitHealthyWhiteIcon}
+                alt={isRtl ? 'شعار باسط هيلثي' : 'BASIT Healthy Emblem'}
+                referrerPolicy="no-referrer"
+                className="w-14 h-14 object-contain shrink-0"
+              />
+              <div className="min-w-0 space-y-1">
+                <div className="font-latin text-[10px] font-black tracking-wider text-[#9B0087]">
+                  BASIT HEALTHY · NUTRITION PROGRAMS
+                </div>
+                <h2 className="text-sm sm:text-base font-black text-[#68005F] truncate">
+                  {isRtl ? 'باسط هيلثي — البرامج الغذائية الصحية' : 'BASIT Healthy — Daily Meal Programs'}
+                </h2>
+                <p className="text-xs font-medium text-[#111111]/85 truncate">
+                  {isRtl
+                    ? 'وجبات محسوبة السعرات للياقة والصحة اليومية'
+                    : 'Calorie-counted meal subscriptions for fitness & daily health'}
+                </p>
               </div>
-              <h2 className="text-sm font-black text-[#68005F] truncate">
-                {isRtl ? 'باسط هيلثي — البرامج الغذائية الصحية' : 'BASIT Healthy — Daily Meal Programs'}
-              </h2>
-              <p className="text-[11px] font-medium text-[#111111] truncate">
-                {isRtl
-                  ? 'وجبات محسوبة السعرات للياقة والصحة اليومية'
-                  : 'Calorie-counted meal subscriptions for fitness & daily health'}
-              </p>
             </div>
+
+            <button
+              type="button"
+              onClick={() => onOpenBasitCard?.()}
+              className="lg:col-span-5 basit-bento-card p-4 sm:p-5 flex items-center justify-between gap-3 text-start cursor-pointer"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <img
+                  src={BASIT_CARD_IMG}
+                  alt={isRtl ? 'كارت باسط' : 'BASIT Card'}
+                  className="w-12 h-12 object-contain shrink-0"
+                />
+                <div className="min-w-0 space-y-0.5">
+                  <div className="text-[11px] font-black text-[#68005F]">
+                    {isRtl ? 'بطاقة المزايا' : 'BASIT Card'}
+                  </div>
+                  <div className="text-xs font-black text-[#111111] truncate">
+                    {isRtl ? 'شريكك في التميز — خصم 10% على الباقات' : '10% Off All Nutrition Plans'}
+                  </div>
+                </div>
+              </div>
+              <span className="px-3 py-1.5 rounded-full basit-glass-btn-primary text-white text-[11px] font-black shrink-0 inline-flex items-center gap-1">
+                <span>{isRtl ? 'المزايا' : 'Perks'}</span>
+                <NavArrow className="w-3 h-3" />
+              </span>
+            </button>
           </div>
 
-          {/* 1. BASIT Card Benefits Banner (Frameless Card Photo) */}
-          <button
-            type="button"
-            onClick={() => onOpenBasitCard?.()}
-            className="w-full rounded-[20px] bg-white border border-[#D000A8]/25 p-3 flex items-center justify-between gap-3 text-start cursor-pointer shadow-sm active:scale-[0.99] transition-all"
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <img
-                src={BASIT_CARD_IMG}
-                alt={isRtl ? 'كارت باسط' : 'BASIT Card'}
-                className="w-12 h-12 object-contain shrink-0"
-              />
-              <div className="min-w-0 space-y-0.5">
-                <div className="text-[10.5px] font-black text-[#68005F]">
-                  {isRtl ? 'بطاقة المزايا' : 'BASIT Card'}
-                </div>
-                <div className="text-xs font-black text-[#111111] truncate">
-                  {isRtl ? 'شريكك في التميز — خصم 10% على الباقات' : '10% Off All Nutrition Plans'}
-                </div>
-              </div>
-            </div>
-            <span className="px-2.5 py-1.5 rounded-xl basit-glass-btn-primary text-white text-[10.5px] font-black shrink-0 inline-flex items-center gap-1">
-              <span>{isRtl ? 'المزايا' : 'Perks'}</span>
-              <NavArrow className="w-3 h-3" />
-            </span>
-          </button>
-
-          {/* 2. Main Packages Horizontal Strip + View All */}
-          <section className="space-y-2.5">
+          {/* 2. Main Packages Horizontal Edge-to-Edge Strip + View All */}
+          <section className="space-y-3">
             <div className="flex items-center justify-between gap-2 px-0.5">
-              <h2 className="text-sm font-black text-[#68005F] flex items-center gap-1.5">
+              <h2 className="text-base font-black text-[#68005F] flex items-center gap-2">
                 <img
                   src={basitHealthyWhiteIcon}
                   alt={isRtl ? 'الباقات الرئيسية' : 'Main Packages'}
@@ -247,38 +248,39 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
               <button
                 type="button"
                 onClick={() => setAllPackagesModalOpen(true)}
-                className="text-xs font-black text-[#68005F] inline-flex items-center gap-1 cursor-pointer hover:underline"
+                className="text-xs font-black text-[#D000A8] hover:text-[#68005F] inline-flex items-center gap-1 cursor-pointer"
               >
                 <span>{isRtl ? 'عرض الكل' : 'View All'}</span>
                 <NavArrow className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            <div className="flex items-stretch gap-3 overflow-x-auto scrollbar-none pb-1">
+            <div className="-mx-4 sm:mx-0 px-4 sm:px-0 flex items-stretch gap-3.5 overflow-x-auto pb-2 snap-x snap-mandatory scrollbar-none touch-pan-x">
               {mainFivePrograms.map((prog) => (
                 <button
                   key={prog.id}
                   type="button"
                   onClick={() => setActiveProgramId(prog.id)}
                   data-no-islamic
-                  className="relative w-[138px] shrink-0 rounded-[18px] overflow-hidden border border-[#D000A8]/25 hover:border-[#68005F] bg-white text-start cursor-pointer active:scale-[0.98] shadow-sm transition-all group flex flex-col"
+                  className="basit-bento-card relative w-[160px] sm:w-[190px] shrink-0 snap-start text-start cursor-pointer group flex flex-col"
                 >
-                  <div className="relative h-[94px] w-full overflow-hidden bg-[#FAF9F6]">
+                  <div className="relative h-[116px] w-full overflow-hidden bg-[#38003C]">
                     <img
                       src={prog.coverImageUrl}
                       alt={isRtl ? prog.nameAr : prog.nameEn}
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute top-1.5 start-1.5 px-2 py-0.5 rounded-full bg-white/95 border border-[#D000A8]/30 text-[#68005F] text-[9px] font-black tabular-nums shadow-xs">
-                      {prog.dailyCaloriesOverview} {isRtl ? 'سعر' : 'kcal'}
+                    <div aria-hidden="true" className="absolute inset-0 basit-scrim-plum" />
+                    <span className="absolute bottom-2 start-2.5 text-[#FFD966] text-[10px] font-black tabular-nums">
+                      {prog.dailyCaloriesOverview} {isRtl ? 'سعر حراري' : 'kcal'}
                     </span>
                   </div>
-                  <div className="p-2 bg-white space-y-0.5">
-                    <div className="text-[11px] font-black text-[#68005F] leading-tight line-clamp-1">
+                  <div className="p-3 bg-white space-y-1">
+                    <div className="text-xs font-black text-[#68005F] leading-tight line-clamp-1">
                       {isRtl ? prog.nameAr : prog.nameEn}
                     </div>
-                    <div className="text-[10px] font-black text-[#111111] tabular-nums">
-                      {prog.weeklyPriceEgp} {isRtl ? 'ج.م/أسبوع' : `${currencyLabel}/wk`}
+                    <div className="text-[11px] font-black text-[#111111] tabular-nums">
+                      {prog.weeklyPriceEgp} {isRtl ? 'ج.م / أسبوع' : `${currencyLabel}/wk`}
                     </div>
                   </div>
                 </button>
@@ -286,23 +288,23 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
             </div>
           </section>
 
-          {/* 3. Browse Tracks & Packages (2x3 Visual Grid) */}
-          <section className="space-y-2.5">
+          {/* 3. Browse Tracks & Packages (Responsive Bento Visual Grid) */}
+          <section className="space-y-3">
             <div className="flex items-center justify-between gap-2 px-0.5">
-              <h2 className="text-sm font-black text-[#68005F]">
+              <h2 className="text-base font-black text-[#68005F]">
                 {isRtl ? 'تصفح المسارات والباقات' : 'Browse Plans & Tracks'}
               </h2>
               <button
                 type="button"
                 onClick={() => setReadyMealsModalOpen(true)}
-                className="text-xs font-black text-[#68005F] inline-flex items-center gap-1 cursor-pointer hover:underline"
+                className="text-xs font-black text-[#D000A8] hover:text-[#68005F] inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <UtensilsCrossed className="w-3.5 h-3.5" />
                 <span>{isRtl ? 'وجبات جاهزة' : 'Ready Meals'}</span>
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 items-stretch">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
               {trackSixPrograms.map((prog) => {
                 const completedCount = (progressMap[prog.id] || []).length;
                 return (
@@ -310,32 +312,33 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
                     key={prog.id}
                     type="button"
                     onClick={() => setActiveProgramId(prog.id)}
-                    className="h-full rounded-[18px] overflow-hidden border border-[#D000A8]/25 hover:border-[#68005F] bg-white text-start cursor-pointer group active:scale-[0.98] transition-all shadow-sm flex flex-col"
+                    className="basit-bento-card h-full text-start cursor-pointer group flex flex-col"
                   >
-                    <div className="relative h-[96px] w-full overflow-hidden bg-[#FAF9F6]">
+                    <div className="relative h-[126px] w-full overflow-hidden bg-[#38003C]">
                       <img
                         src={prog.coverImageUrl}
                         alt={isRtl ? prog.nameAr : prog.nameEn}
                         className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                       />
+                      <div aria-hidden="true" className="absolute inset-0 basit-scrim-plum" />
                       {prog.badgeText && (
-                        <span className="absolute top-1.5 start-1.5 px-2 py-0.5 rounded-full bg-[#F5B335] text-[#250027] text-[9px] font-black shadow-xs">
+                        <span className="absolute top-2.5 start-2.5 px-2.5 py-0.5 rounded-full bg-[#F5B335] text-[#250027] text-[9.5px] font-black shadow-xs">
                           {prog.badgeText}
                         </span>
                       )}
                       {completedCount > 0 && (
-                        <span className="absolute top-1.5 end-1.5 px-1.5 py-0.5 rounded-full bg-[#68005F] text-white text-[9px] font-black tabular-nums">
+                        <span className="absolute top-2.5 end-2.5 px-2 py-0.5 rounded-full bg-[#68005F] text-white text-[9.5px] font-black tabular-nums">
                           {completedCount}/6
                         </span>
                       )}
                     </div>
-                    <div className="p-2.5 bg-white space-y-1 flex-1 flex flex-col justify-between">
-                      <h3 className="text-xs font-black text-[#68005F] leading-tight line-clamp-2">
+                    <div className="p-3.5 bg-white space-y-2 flex-1 flex flex-col justify-between">
+                      <h3 className="text-xs sm:text-sm font-black text-[#68005F] leading-tight line-clamp-2">
                         {isRtl ? prog.nameAr : prog.nameEn}
                       </h3>
-                      <div className="flex items-center justify-between gap-1 text-[10px]">
-                        <span className="text-[#4A4A4A] font-bold flex items-center gap-0.5 tabular-nums">
-                          <Flame className="w-3 h-3 text-[#68005F] shrink-0" />
+                      <div className="flex items-center justify-between gap-1 text-[11px]">
+                        <span className="text-[#4A4A4A] font-bold flex items-center gap-1 tabular-nums">
+                          <Flame className="w-3.5 h-3.5 text-[#D000A8] shrink-0" />
                           <span>{prog.dailyCaloriesOverview} {isRtl ? 'سعر' : 'kcal'}</span>
                         </span>
                         <span className="font-black text-[#111111] shrink-0 tabular-nums">
@@ -353,26 +356,26 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
           <button
             type="button"
             onClick={onRequestHealthyQuote}
-            className="w-full rounded-[20px] bg-white border border-[#D000A8]/25 p-3.5 flex items-center justify-between gap-3 text-start cursor-pointer shadow-sm active:scale-[0.99] transition-all"
+            className="basit-bento-card w-full p-4 sm:p-5 flex items-center justify-between gap-3 text-start cursor-pointer"
           >
-            <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center gap-3.5 min-w-0">
               <img
                 src={REAL_ICON_IMAGES.corporateContract}
                 alt={isRtl ? 'شركات · المكتب الصحي' : 'Corporate Wellness'}
-                className="w-11 h-11 object-contain shrink-0"
+                className="w-12 h-12 object-contain shrink-0"
               />
               <div className="min-w-0 space-y-0.5">
-                <div className="text-[10.5px] font-black text-[#68005F]">
+                <div className="text-[11px] font-black text-[#68005F]">
                   {isRtl ? 'شركات · المكتب الصحي' : 'Corporate Wellness'}
                 </div>
-                <div className="text-xs font-black text-[#111111] leading-snug">
+                <div className="text-xs sm:text-sm font-black text-[#111111] leading-snug">
                   {isRtl ? 'تغذية طبية ومؤسسية للشركات والفنادق' : 'Hospitality & Corporate Meal Plans'}
                 </div>
               </div>
             </div>
-            <span className="px-3 py-1.5 rounded-xl basit-glass-btn-primary text-white text-[11px] font-black shrink-0 inline-flex items-center gap-1">
+            <span className="px-3.5 py-2 rounded-full basit-glass-btn-primary text-white text-xs font-black shrink-0 inline-flex items-center gap-1.5">
               <span>{isRtl ? 'طلب عرض' : 'Quote'}</span>
-              <NavArrow className="w-3 h-3" />
+              <NavArrow className="w-3.5 h-3.5" />
             </span>
           </button>
         </>
@@ -384,34 +387,34 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
           role="dialog"
           aria-modal="true"
           dir={isRtl ? 'rtl' : 'ltr'}
-          className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-3"
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3"
           onClick={() => setAllPackagesModalOpen(false)}
         >
           <div
             data-no-islamic
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[405px] max-h-[84vh] overflow-y-auto rounded-[20px] p-3.5 bg-[#FAF9F6] border border-[#D000A8]/35 shadow-xl space-y-3 text-[#111111]"
+            className="w-full max-w-[540px] max-h-[86vh] overflow-y-auto rounded-[28px] p-5 bg-[#FAF9F6] shadow-2xl space-y-4 text-[#111111]"
           >
-            <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#D000A8]/20">
-              <h3 className="text-sm font-black text-[#68005F]">
+            <div className="flex items-center justify-between gap-2 pb-1">
+              <h3 className="text-base font-black text-[#68005F]">
                 {isRtl ? 'جميع الباقات الغذائية (6 برامج)' : 'All 6 Nutrition Programs'}
               </h3>
               <button
                 type="button"
                 onClick={() => setAllPackagesModalOpen(false)}
                 aria-label={isRtl ? 'إغلاق' : 'Close'}
-                className="w-9 h-9 rounded-full bg-white border border-[#D000A8]/25 flex items-center justify-center text-[#111111] cursor-pointer"
+                className="w-10 h-10 rounded-2xl bg-white shadow-xs flex items-center justify-center text-[#111111] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {HEALTHY_NUTRITION_PROGRAMS.map((program) => (
                 <div
                   key={program.id}
                   data-no-islamic
-                  className="relative rounded-[18px] p-0 bg-white border border-[#D000A8]/25 shadow-sm flex flex-col justify-between overflow-hidden"
+                  className="basit-bento-card relative flex flex-col justify-between overflow-hidden"
                 >
                   {program.badgeText && (
                     <div className="absolute top-2 -end-7 z-20 rotate-[42deg] bg-[linear-gradient(90deg,#FFE28A,#F5B335)] text-[#250027] px-8 py-0.5 text-[9px] font-black tracking-wider shadow-xs">
@@ -432,11 +435,11 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
                       className="w-full h-full object-cover object-top"
                     />
                   </button>
-                  <div className="p-2.5 text-center space-y-1">
+                  <div className="p-3 text-center space-y-1.5">
                     <div className="text-xs font-black text-[#68005F]">
                       {isRtl ? program.nameAr : program.nameEn}
                     </div>
-                    <div className="text-[10px] text-[#4A4A4A] line-clamp-1">
+                    <div className="text-[10.5px] text-[#4A4A4A] line-clamp-1">
                       {isRtl ? program.shortDescAr : program.shortDescEn}
                     </div>
                     <div className="text-sm font-black text-[#111111] tabular-nums">
@@ -448,7 +451,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
                         setAllPackagesModalOpen(false);
                         setActiveProgramId(program.id);
                       }}
-                      className="mt-1 w-full min-h-[34px] px-2 rounded-full basit-glass-btn-primary text-white text-[11px] font-black inline-flex items-center justify-center gap-0.5 cursor-pointer"
+                      className="mt-1 w-full min-h-[38px] px-2 rounded-full basit-glass-btn-primary text-white text-[11px] font-black inline-flex items-center justify-center gap-0.5 cursor-pointer"
                     >
                       <span>{isRtl ? 'تفاصيل' : 'Details'}</span>
                       {isRtl ? <ChevronLeft className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
@@ -464,7 +467,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
                 setAllPackagesModalOpen(false);
                 setReadyMealsModalOpen(true);
               }}
-              className="w-full min-h-[42px] rounded-full bg-white border border-[#68005F]/35 text-[#68005F] text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full min-h-[44px] rounded-full bg-white shadow-xs text-[#68005F] text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
             >
               <UtensilsCrossed className="w-4 h-4" />
               <span>{isRtl ? 'عرض الوجبات الجاهزة ومنيو الجيم' : 'Browse Ready Meals & Gym Menu'}</span>
@@ -479,23 +482,23 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
           role="dialog"
           aria-modal="true"
           dir={isRtl ? 'rtl' : 'ltr'}
-          className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-3"
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3"
           onClick={() => setReadyMealsModalOpen(false)}
         >
           <div
             data-no-islamic
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[400px] max-h-[82vh] overflow-y-auto rounded-[20px] p-3.5 bg-[#FAF9F6] border border-[#D000A8]/35 shadow-xl space-y-3 text-[#111111]"
+            className="w-full max-w-[540px] max-h-[84vh] overflow-y-auto rounded-[28px] p-5 bg-[#FAF9F6] shadow-2xl space-y-4 text-[#111111]"
           >
-            <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#D000A8]/20">
-              <h3 className="text-sm font-black text-[#68005F]">
+            <div className="flex items-center justify-between gap-2 pb-1">
+              <h3 className="text-base font-black text-[#68005F]">
                 {isRtl ? 'الوجبات الجاهزة ومنيو الهيلثي' : 'Ready Meals & Healthy Menu'}
               </h3>
               <button
                 type="button"
                 onClick={() => setReadyMealsModalOpen(false)}
                 aria-label={isRtl ? 'إغلاق' : 'Close'}
-                className="w-9 h-9 rounded-full bg-white border border-[#D000A8]/25 flex items-center justify-center text-[#111111] cursor-pointer"
+                className="w-10 h-10 rounded-2xl bg-white shadow-xs flex items-center justify-center text-[#111111] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -507,19 +510,19 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
                 setReadyMealsModalOpen(false);
                 onSelectMenu(healthyMenu);
               }}
-              className="w-full min-h-[40px] rounded-full basit-glass-btn-primary text-xs font-black text-white cursor-pointer"
+              className="w-full min-h-[44px] rounded-full basit-glass-btn-primary text-xs font-black text-white cursor-pointer"
             >
               {isRtl ? 'فتح منيو الهيلثي والجيم المعتمد' : 'Open Approved Gym Menu'}
             </button>
 
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {healthyFreshItems.map((product) => {
                 const qty = getQty(product.id);
                 return (
                   <div
                     key={product.id}
                     data-no-islamic
-                    className="rounded-[18px] overflow-hidden p-0 bg-white border border-[#D000A8]/25 flex flex-col justify-between shadow-xs"
+                    className="basit-bento-card flex flex-col justify-between"
                   >
                     <div className="aspect-[4/3] w-full overflow-hidden bg-[#FAF9F6]">
                       <img
@@ -530,11 +533,11 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
                         className="w-full h-full object-cover"
                       />
                     </div>
-                    <div className="p-2.5 flex-1 flex flex-col justify-between gap-1.5">
-                      <h4 className="text-[11px] font-black text-[#111111] leading-snug line-clamp-2">
+                    <div className="p-3 flex-1 flex flex-col justify-between gap-2">
+                      <h4 className="text-[11.5px] font-black text-[#111111] leading-snug line-clamp-2">
                         {isRtl ? product.nameAr : product.nameEn}
                       </h4>
-                      <div className="flex items-center justify-between gap-1 pt-1 border-t border-[#D000A8]/15">
+                      <div className="flex items-center justify-between gap-1 pt-1">
                         <span className="text-xs font-black text-[#68005F] tabular-nums">
                           {product.priceEgp} {currencyLabel}
                         </span>
@@ -552,9 +555,9 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
                             })
                           }
                           aria-label={isRtl ? `إضافة ${product.nameAr}` : `Add ${product.nameEn}`}
-                          className={`min-h-[34px] min-w-[34px] rounded-full flex items-center justify-center cursor-pointer border ${
+                          className={`min-h-[38px] min-w-[38px] rounded-full flex items-center justify-center cursor-pointer ${
                             qty > 0
-                              ? 'bg-[#F5B335] border-[#D000A8] text-[#111111] font-black px-2 gap-1 text-[10px]'
+                              ? 'bg-[#F5B335] text-[#111111] font-black px-2.5 gap-1 text-[10px]'
                               : 'basit-glass-btn-primary text-white'
                           }`}
                         >

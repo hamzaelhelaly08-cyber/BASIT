@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { 
   X, 
-  Eye, 
-  EyeOff, 
   User, 
   Lock, 
   Building2, 
@@ -23,6 +21,7 @@ import {
 import { RoleProfile, AccountRegistrationRequest } from '../types/dashboard';
 import { USER_ROLES } from '../data/mockOperationalData';
 import { BrandLogo } from './BrandLogo';
+import { PasswordInputWithEyelash } from './PasswordInputWithEyelash';
 
 interface GatewayAuthModalProps {
   isOpen: boolean;
@@ -49,7 +48,6 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
   // Login form states
   const [loginUsername, setLoginUsername] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [loginError, setLoginError] = useState<string | null>(null);
   const [loginSuccess, setLoginSuccess] = useState<string | null>(null);
@@ -295,25 +293,14 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
                   نسيت كلمة المرور؟
                 </span>
               </div>
-              <div className="relative">
-                <Lock className={`w-4 h-4 text-[#68005F] absolute top-3 ${isRtl ? 'right-3' : 'left-3'}`} />
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  required
-                  value={loginPassword}
-                  onChange={(e) => setLoginPassword(e.target.value)}
-                  className={`w-full py-2.5 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] font-mono outline-none focus:ring-1 focus:ring-[#D000A8] ${isRtl ? 'pr-9 pl-10' : 'pl-9 pr-10'}`}
-                />
-
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className={`absolute top-2.5 ${isRtl ? 'left-3' : 'right-3'} p-1 text-[#4A4A4A] hover:text-[#68005F] transition-colors cursor-pointer`}
-                  title={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
+              <PasswordInputWithEyelash
+                required
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                showLockIcon={true}
+                isRtl={isRtl}
+                inputClassName="w-full h-11 ps-10 pe-3.5 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] font-mono outline-none focus:ring-1 focus:ring-[#D000A8]"
+              />
             </div>
 
             <div className="flex items-center justify-between text-xs">

@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { 
   X, 
-  Eye, 
-  EyeOff, 
   User, 
   Lock, 
   Building2, 
@@ -24,6 +22,7 @@ import { UserAccount, getStoredUsers, saveStoredUsers, setActiveSessionUser } fr
 import { RoleProfile, AccountRegistrationRequest } from '../types/dashboard';
 import { USER_ROLES } from '../data/mockOperationalData';
 import { BrandLogo } from './BrandLogo';
+import { PasswordInputWithEyelash } from './PasswordInputWithEyelash';
 
 interface EnterpriseLoginModalProps {
   isOpen: boolean;
@@ -47,7 +46,6 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
   // Form states
   const [loginInput, setLoginInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -215,26 +213,15 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                     {isRtl ? 'كلمة المرور' : 'Password'}
                   </label>
                 </div>
-                <div className="relative">
-                  <Lock className="w-4 h-4 absolute right-3.5 top-3 text-[#68005F]" />
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    required
-                    value={passwordInput}
-                    onChange={(e) => setPasswordInput(e.target.value)}
-                    placeholder="••••••••••••"
-                    className="w-full pr-10 pl-10 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] placeholder-[#4A4A4A] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#68005F]"
-                  />
-                  {/* Eye Toggle */}
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute left-3 top-3 text-[#4A4A4A] hover:text-[#68005F] cursor-pointer"
-                    title={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
+                <PasswordInputWithEyelash
+                  required
+                  value={passwordInput}
+                  onChange={(e) => setPasswordInput(e.target.value)}
+                  placeholder="••••••••••••"
+                  showLockIcon={true}
+                  isRtl={isRtl}
+                  inputClassName="w-full h-11 ps-10 pe-3.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] placeholder-[#4A4A4A] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#68005F]"
+                />
               </div>
 
               {/* Remember Me Checkbox */}
@@ -326,13 +313,14 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                 <label className="text-xs font-bold text-[#111111]">
                   {isRtl ? 'كلمة المرور الجديدة (6 أحرف على الأقل)' : 'New Password'}
                 </label>
-                <input
-                  type="password"
+                <PasswordInputWithEyelash
                   required
+                  autoComplete="new-password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#68005F]"
+                  isRtl={isRtl}
+                  inputClassName="w-full h-11 px-3.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#68005F]"
                 />
               </div>
 
@@ -340,13 +328,14 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                 <label className="text-xs font-bold text-[#111111]">
                   {isRtl ? 'تأكيد كلمة المرور الجديدة' : 'Confirm New Password'}
                 </label>
-                <input
-                  type="password"
+                <PasswordInputWithEyelash
                   required
+                  autoComplete="new-password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#68005F]"
+                  isRtl={isRtl}
+                  inputClassName="w-full h-11 px-3.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#68005F]"
                 />
               </div>
 

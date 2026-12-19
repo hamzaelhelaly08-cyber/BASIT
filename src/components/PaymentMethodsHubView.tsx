@@ -33,6 +33,7 @@ import {
   NbkBankLogo,
   ApplePayLogo,
 } from './BankAndPaymentLogos';
+import { PasswordInputWithEyelash } from './PasswordInputWithEyelash';
 
 export type PaymentCategory = 'retail' | 'corporate';
 
@@ -685,14 +686,14 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                         <label className="text-xs font-black text-[#111111] block">
                           {isRtl ? 'رمز الأمان (CVV):' : 'Security Code (CVV):'}
                         </label>
-                        <input
-                          type="password"
+                        <PasswordInputWithEyelash
                           value={cardCvv}
                           onChange={(e) => setCardCvv(e.target.value)}
                           maxLength={4}
                           placeholder="***"
                           dir="ltr"
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-mono font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:outline-none focus:border-[#68005F]"
+                          isRtl={isRtl}
+                          inputClassName="w-full h-11 px-3.5 rounded-xl bg-white border border-[#D000A8]/25 text-xs font-mono font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:outline-none focus:border-[#68005F]"
                         />
                       </div>
                     </div>

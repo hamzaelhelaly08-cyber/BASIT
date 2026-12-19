@@ -7,8 +7,6 @@ import {
   Briefcase,
   ChevronLeft,
   ChevronRight,
-  Eye,
-  EyeOff,
   Headphones,
   Info,
   KeyRound,
@@ -28,6 +26,7 @@ import type { LanguageCode } from '../data/phase1Data';
 import type { CanonicalRole } from '../types/rbac';
 import type { RewardNotificationItem } from '../types/dailyRewards';
 import { BASIT_OFFICIAL_LOGO_PNG } from './BasitBrandMark';
+import { PasswordInputWithEyelash } from './PasswordInputWithEyelash';
 import {
   clearLastSocialAuthError,
   firebaseEmailSignIn,
@@ -265,13 +264,11 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
   // Sign In form state
   const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
 
   // Sign Up form state
   const [regName, setRegName] = useState('');
   const [regEmail, setRegEmail] = useState('');
   const [regPassword, setRegPassword] = useState('');
-  const [showRegPassword, setShowRegPassword] = useState(false);
 
   // Forgot Password form state
   const [resetEmail, setResetEmail] = useState('');
@@ -1140,34 +1137,16 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 />
               </div>
 
-              <div className="relative">
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  dir="ltr"
-                  autoComplete="current-password"
-                  value={passwordInput}
-                  onChange={(e) => setPasswordInput(e.target.value)}
-                  placeholder={isRtl ? 'كلمة المرور' : 'Password'}
-                  aria-label={isRtl ? 'كلمة المرور' : 'Password'}
-                  className="w-full h-11 ps-3.5 pe-11 rounded-xl bg-white border border-neutral-300 focus:border-[#D000A8] text-sm font-medium text-[#111111] placeholder:text-neutral-400 focus:outline-none transition-colors"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label={
-                    showPassword
-                      ? isRtl
-                        ? 'إخفاء كلمة المرور'
-                        : 'Hide password'
-                      : isRtl
-                        ? 'إظهار كلمة المرور'
-                        : 'Show password'
-                  }
-                  className="absolute end-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-[#68005F] cursor-pointer"
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
+              <PasswordInputWithEyelash
+                dir="ltr"
+                autoComplete="current-password"
+                value={passwordInput}
+                onChange={(e) => setPasswordInput(e.target.value)}
+                placeholder={isRtl ? 'كلمة المرور' : 'Password'}
+                ariaLabel={isRtl ? 'كلمة المرور' : 'Password'}
+                isRtl={isRtl}
+                inputClassName="w-full h-11 px-3.5 rounded-xl bg-white border border-neutral-300 focus:border-[#D000A8] text-sm font-medium text-[#111111] placeholder:text-neutral-400 focus:outline-none transition-colors"
+              />
 
               <div className="flex justify-end">
                 <button
@@ -1318,34 +1297,16 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                 aria-label={isRtl ? 'البريد الإلكتروني' : 'Email'}
                 className="w-full h-11 px-3.5 rounded-xl bg-white border border-neutral-300 focus:border-[#D000A8] text-sm font-medium text-[#111111] placeholder:text-neutral-400 focus:outline-none"
               />
-              <div className="relative">
-                <input
-                  type={showRegPassword ? 'text' : 'password'}
-                  dir="ltr"
-                  autoComplete="new-password"
-                  value={regPassword}
-                  onChange={(e) => setRegPassword(e.target.value)}
-                  placeholder={isRtl ? 'كلمة المرور (6 أحرف فأكثر)' : 'Password (6+ characters)'}
-                  aria-label={isRtl ? 'كلمة المرور' : 'Password'}
-                  className="w-full h-11 ps-3.5 pe-11 rounded-xl bg-white border border-neutral-300 focus:border-[#D000A8] text-sm font-medium text-[#111111] placeholder:text-neutral-400 focus:outline-none"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowRegPassword((prev) => !prev)}
-                  aria-label={
-                    showRegPassword
-                      ? isRtl
-                        ? 'إخفاء كلمة المرور'
-                        : 'Hide password'
-                      : isRtl
-                        ? 'إظهار كلمة المرور'
-                        : 'Show password'
-                  }
-                  className="absolute end-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-[#68005F] cursor-pointer"
-                >
-                  {showRegPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
+              <PasswordInputWithEyelash
+                dir="ltr"
+                autoComplete="new-password"
+                value={regPassword}
+                onChange={(e) => setRegPassword(e.target.value)}
+                placeholder={isRtl ? 'كلمة المرور (6 أحرف فأكثر)' : 'Password (6+ characters)'}
+                ariaLabel={isRtl ? 'كلمة المرور' : 'Password'}
+                isRtl={isRtl}
+                inputClassName="w-full h-11 px-3.5 rounded-xl bg-white border border-neutral-300 focus:border-[#D000A8] text-sm font-medium text-[#111111] placeholder:text-neutral-400 focus:outline-none"
+              />
 
               <button
                 type="submit"

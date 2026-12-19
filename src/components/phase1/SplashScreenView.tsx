@@ -214,52 +214,26 @@ export const SplashScreenView: React.FC<SplashScreenViewProps> = ({
       `}</style>
 
       <div className="relative w-full max-w-[430px] h-dvh bg-[radial-gradient(circle_at_top,#750068_0%,#38003C_46%,#210424_100%)] overflow-hidden flex flex-col justify-between shadow-2xl">
-        {/* Ideal Slow Pure-White Snow Particles */}
+        {/* Soft Radiant Bokeh Particles */}
         <div className="absolute inset-0 pointer-events-none z-20 overflow-hidden" aria-hidden="true">
-          {snowFlakes.map((flake) =>
-            flake.isCrystal ? (
-              <svg
-                key={`snow-${flake.id}`}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                className="basit-ideal-snowflake drop-shadow-[0_0_6px_rgba(255,255,255,0.85)]"
-                style={
-                  {
-                    left: flake.left,
-                    top: flake.startTop,
-                    width: `${flake.size}px`,
-                    height: `${flake.size}px`,
-                    animationDuration: flake.duration,
-                    animationDelay: flake.delay,
-                    opacity: flake.opacity,
-                    '--snow-drift': flake.drift,
-                  } as React.CSSProperties
-                }
-              >
-                <path d="M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17" />
-              </svg>
-            ) : (
-              <div
-                key={`snow-${flake.id}`}
-                className="basit-ideal-snowdot"
-                style={
-                  {
-                    left: flake.left,
-                    top: flake.startTop,
-                    width: `${flake.size}px`,
-                    height: `${flake.size}px`,
-                    animationDuration: flake.duration,
-                    animationDelay: flake.delay,
-                    opacity: flake.opacity,
-                    '--snow-drift': flake.drift,
-                  } as React.CSSProperties
-                }
-              />
-            )
-          )}
+          {snowFlakes.map((flake) => (
+            <div
+              key={`snow-${flake.id}`}
+              className="basit-ideal-snowdot"
+              style={
+                {
+                  left: flake.left,
+                  top: flake.startTop,
+                  width: `${flake.size}px`,
+                  height: `${flake.size}px`,
+                  animationDuration: flake.duration,
+                  animationDelay: flake.delay,
+                  opacity: flake.opacity,
+                  '--snow-drift': flake.drift,
+                } as React.CSSProperties
+              }
+            />
+          ))}
         </div>
 
         {/* Top Skip Action */}
@@ -306,11 +280,11 @@ export const SplashScreenView: React.FC<SplashScreenViewProps> = ({
             </div>
           </div>
 
-          <div className="relative w-full max-w-[320px] rounded-[20px] p-1.5 bg-[linear-gradient(135deg,#4A004F,#D000A8,#F5B335)] shadow-[0_20px_50px_rgba(0,0,0,0.55),0_0_28px_rgba(255,59,207,0.45)] overflow-hidden basit-anim-card-wrap">
+          <div className="relative w-full max-w-[356px] aspect-[16/9] rounded-[22px] bg-[#F5F5F5] shadow-[0_20px_50px_rgba(0,0,0,0.55),0_0_28px_rgba(255,59,207,0.45)] overflow-hidden basit-anim-card-wrap">
             <img
               src={BASIT_WELCOME_SPLASH_IMAGE_SRC}
-              alt="كارت مزايا باسط البلاتيني — الوجه الأمامي والخلفي"
-              className="w-full h-auto object-contain rounded-[15px] block mx-auto"
+              alt="كارت باسط الرسمي للمزايا — شريكك في التميز"
+              className="w-full h-full object-contain object-center block mx-auto"
               loading="eager"
               decoding="sync"
             />

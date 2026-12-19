@@ -1,30 +1,7 @@
 import React from 'react';
-import { 
-  ChefHat, 
-  Building2, 
-  Hourglass, 
-  Users2, 
-  FileText, 
-  UserCheck, 
-  UtensilsCrossed, 
-  Megaphone, 
-  TicketPercent, 
-  Boxes, 
-  Landmark, 
-  Receipt, 
-  MessageSquareWarning, 
-  ShieldCheck, 
-  Sparkles, 
-  BarChart3, 
-  LockKeyhole, 
-  MessageCircle, 
-  Flame, 
-  Sliders,
-  Lock,
-  ArrowUpRight,
-  ShieldAlert
-} from 'lucide-react';
+import { Lock, ArrowUpRight } from 'lucide-react';
 import { AdminModule, UserRole } from '../types/dashboard';
+import { resolveRealisticIcon } from '../data/realisticIcons';
 
 interface ModuleCardProps {
   module: AdminModule;
@@ -34,30 +11,6 @@ interface ModuleCardProps {
   onAccessDenied: (module: AdminModule) => void;
 }
 
-// Map string icon names to Lucide icon components
-const ICON_MAP: Record<string, React.ElementType> = {
-  ChefHat,
-  Building2,
-  Hourglass,
-  Users2,
-  FileText,
-  UserCheck,
-  UtensilsCrossed,
-  Megaphone,
-  TicketPercent,
-  Boxes,
-  Landmark,
-  Receipt,
-  MessageSquareWarning,
-  ShieldCheck,
-  Sparkles,
-  BarChart3,
-  LockKeyhole,
-  MessageCircle,
-  Flame,
-  Sliders,
-};
-
 export const ModuleCard: React.FC<ModuleCardProps> = ({
   module,
   currentUserRole,
@@ -65,7 +18,7 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
   onOpenModule,
   onAccessDenied,
 }) => {
-  const IconComponent = ICON_MAP[module.iconName] || Boxes;
+  const iconMedia = resolveRealisticIcon(module.iconName);
   const isAuthorized = module.allowedRoles.includes(currentUserRole);
 
   const handleClick = () => {
@@ -110,16 +63,21 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
       <div>
         <div className="flex items-start justify-between gap-3 mb-4">
           
-          {/* 3D White Icon Frame */}
+          {/* Realistic Frameless Module Image */}
           <div className="relative">
             <div
-              className={`w-13 h-13 rounded-2xl flex items-center justify-center transition-all duration-200 ${
+              className={`w-13 h-13 rounded-2xl overflow-hidden flex items-center justify-center transition-all duration-200 ${
                 isAuthorized
-                  ? 'basit-icon-frame-3d bg-white text-[#68005F] group-hover:scale-105'
-                  : 'basit-icon-frame-3d bg-[#FAF9FB] text-[#4A4A4A]'
+                  ? 'group-hover:scale-105'
+                  : 'opacity-80'
               }`}
             >
-              <IconComponent className="w-6 h-6" />
+              <img
+                src={iconMedia.src}
+                alt={isRtl ? module.titleAr : module.titleEn}
+                loading="lazy"
+                className={`w-full h-full ${iconMedia.contain ? 'object-contain' : 'object-cover rounded-2xl'}`}
+              />
             </div>
             {!isAuthorized && (
               <div 

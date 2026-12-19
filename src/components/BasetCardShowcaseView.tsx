@@ -28,6 +28,7 @@ import {
   type BasetProgramTab,
 } from './BasetBenefitsHeaderNav';
 import { BASIT_OFFICIAL_CARD_ASSET } from '../data/basetBenefitsData';
+import { REAL_ICON_IMAGES } from '../data/realisticIcons';
 
 interface BasetCardShowcaseViewProps {
   lang: LanguageCode;
@@ -41,6 +42,7 @@ interface BasetCardShowcaseViewProps {
   rewardPoints?: number;
   rewardCashbackEgp?: number;
   onOpenDailyRewards?: () => void;
+  onOpenAiStudio?: () => void;
   onNavigateTab: (tab: BasetProgramTab) => void;
   onBackHome: () => void;
   onOpenAccount?: () => void;
@@ -135,6 +137,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
   rewardPoints = 0,
   rewardCashbackEgp = 0,
   onOpenDailyRewards,
+  onOpenAiStudio,
   onNavigateTab,
   onBackHome,
   onOpenAccount,
@@ -251,7 +254,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
   };
 
   return (
-    <div className="space-y-3.5 pb-4">
+    <div className="space-y-6 pb-8">
       <BasetBenefitsHeaderNav
         lang={lang}
         activeTab="baset_card"
@@ -263,31 +266,31 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
         onOpenAccount={onOpenAccount}
       />
 
-      {/* PHONE 3 HEADER BANNER: "كارت المزايا" */}
+      {/* HEADER BAR: Airy Borderless Title + Status */}
       <section
         data-no-islamic
-        className="rounded-3xl bg-white border border-[#D000A8]/25 px-3.5 py-2.5 text-[#111111] shadow-xs flex items-center justify-between gap-2"
+        className="basit-bento-card px-4 sm:px-5 py-3.5 text-[#111111] flex items-center justify-between gap-3"
       >
         <button
           type="button"
           onClick={onBackHome}
           aria-label={isRtl ? 'الرجوع' : 'Back'}
-          className="w-9 h-9 flex items-center justify-center cursor-pointer"
+          className="min-h-[42px] min-w-[42px] rounded-2xl bg-[#FAF9F6] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
         >
           <BackIcon className="w-4 h-4 text-[#68005F]" />
         </button>
 
-        <h1 className="text-base font-black tracking-tight text-[#68005F]">
-          {isRtl ? 'كارت المزايا' : 'Membership Card'}
+        <h1 className="text-base sm:text-lg font-black tracking-tight text-[#68005F]">
+          {isRtl ? 'كارت مزايا باسط' : 'BASIT Membership Card'}
         </h1>
 
         <span
-          className={`px-2.5 py-1 rounded-full text-[10px] font-black border shrink-0 ${
+          className={`px-3 py-1 rounded-full text-[11px] font-black shrink-0 ${
             cardLoading
-              ? 'bg-[#FAF9F6] border-[#D000A8]/25 text-[#111111]'
+              ? 'bg-[#FAF9F6] text-[#111111]'
               : cardActivated
-                ? 'bg-emerald-50 border-emerald-400 text-emerald-700'
-                : 'bg-[#FAF9F6] border-[#D000A8]/35 text-[#68005F]'
+                ? 'bg-emerald-50 text-emerald-700'
+                : 'bg-[#FAF9F6] text-[#68005F]'
           }`}
         >
           {cardLoading
@@ -304,45 +307,49 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
         </span>
       </section>
 
-      {/* PHONE 3 HERO CARD STAGE: Official BASIT BENEFITS Platinum Card (Front & Back) */}
-      <section
-        onPointerMove={handleCardPointerMove}
-        onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
-        style={{ perspective: '900px' }}
-        className="px-0.5"
-      >
-        <div
-          data-no-islamic
-          style={{
-            transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-          }}
-          className="relative rounded-[24px] overflow-hidden bg-white transition-transform duration-200 ease-out"
+      {/* HERO CARD STAGE: Frameless Official BASIT Card + Quick Bento Metadata */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <section
+          onPointerMove={handleCardPointerMove}
+          onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
+          style={{ perspective: '900px' }}
+          className="lg:col-span-7 space-y-3.5"
         >
-          <div className="bg-white overflow-hidden">
+          <div
+            data-no-islamic
+            style={{
+              transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+            }}
+            className="relative aspect-[16/9] w-full rounded-[28px] overflow-hidden shadow-[0_20px_42px_-12px_rgba(74,0,79,0.24)] bg-[#F5F5F5] transition-transform duration-200 ease-out"
+          >
             <img
               src={BASIT_OFFICIAL_CARD_ASSET}
-              alt={isRtl ? 'كارت باسط الرسمي للمزايا — الوجه الأمامي والخلفي' : 'BASIT Benefits Card — Front & Back'}
+              alt={isRtl ? 'كارت باسط الرسمي للمزايا — الوجه الأمامي والخلفي' : 'BASIT Official Benefits Card — Front & Back'}
               loading="eager"
               decoding="async"
-              className="w-full h-auto object-cover block mx-auto"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-contain object-center block mx-auto"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 w-1/3 bg-[linear-gradient(90deg,transparent,rgba(255,217,102,0.32),rgba(255,255,255,0.35),transparent)] basit-gold-gleam"
             />
           </div>
 
-          <div className="px-3.5 py-2.5 bg-white border-t border-[#D000A8]/20 flex items-center justify-between gap-2.5 text-[#111111]">
-            <div className="min-w-0 space-y-0.5">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-black text-[#68005F] leading-snug">
+          <div className="basit-bento-card p-4 sm:p-5 flex items-center justify-between gap-3 text-[#111111]">
+            <div className="min-w-0 space-y-1">
+              <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                <span className="font-black text-[#68005F] leading-snug">
                   {cardActivated && card
                     ? card.holderName
                     : isRtl
                       ? 'بطاقة عضوية باسط'
                       : 'BASIT Membership Card'}
                 </span>
+                <span aria-hidden="true" className="text-[#D000A8]">·</span>
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[9px] font-black tracking-wide shrink-0 ${
-                    cardActivated && card
-                      ? 'bg-emerald-50 border border-emerald-400 text-emerald-700'
-                      : 'bg-[#FAF9F6] border border-[#D000A8]/30 text-[#68005F]'
+                  className={`text-[11px] font-black tracking-wide shrink-0 ${
+                    cardActivated && card ? 'text-emerald-700' : 'text-[#D000A8]'
                   }`}
                 >
                   {cardLoading
@@ -352,16 +359,16 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
                     : cardActivated && card
                       ? `${card.tier === 'family_benefits' ? 'PLATINUM' : 'BASIT VIP'} · -${card.discountPct}%`
                       : isRtl
-                        ? 'غير مفعّل'
+                        ? 'بانتظار التفعيل'
                         : 'Not Activated'}
                 </span>
               </div>
               {cardActivated && card?.entityName && (
-                <div className="text-[10px] font-bold text-[#111111] leading-snug">
+                <div className="text-xs font-bold text-[#111111] leading-snug">
                   {card.entityName}
                 </div>
               )}
-              <div className="font-mono text-xs font-black tracking-wider text-[#111111]" dir="ltr">
+              <div className="font-mono text-xs sm:text-sm font-black tracking-wider text-[#111111]" dir="ltr">
                 {displayedCardNumber}
               </div>
             </div>
@@ -370,287 +377,341 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
               type="button"
               onClick={() => setBarcodeModalOpen(true)}
               aria-label={isRtl ? 'عرض تفاصيل الباركود' : 'Show QR Details'}
-              className="shrink-0 cursor-pointer active:scale-95 transition-transform"
+              className="min-h-[48px] min-w-[48px] rounded-2xl bg-[#FAF9F6] p-1.5 flex items-center justify-center shrink-0 cursor-pointer active:scale-95 transition-transform"
             >
-              <VerifiedCardQrImg payload={displayedQrPayload} sizeClass="w-12 h-12" />
+              <VerifiedCardQrImg payload={displayedQrPayload} sizeClass="w-11 h-11" />
             </button>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* PHONE 3 CARD NUMBER PANEL: "رقم الكارت" + Copy Button */}
-      <section className="rounded-2xl bg-white border border-[#D000A8]/20 px-4 py-3 text-center space-y-1.5 shadow-xs">
-        <div className="text-xs font-black text-[#68005F]">
-          {isRtl ? 'رقم الكارت' : 'Card Number'}
-        </div>
-        <div className="flex items-center justify-center gap-2.5">
-          <span
-            className="font-mono text-xl font-black tracking-wider text-[#111111]"
-            dir="ltr"
-          >
-            {displayedCardNumber}
-          </span>
+        {/* BENTO RIGHT COLUMN ON DESKTOP: Card Serial + Primary Barcode CTA + Perks */}
+        <div className="lg:col-span-5 space-y-4">
+          <section className="basit-bento-card p-5 text-center space-y-2.5">
+            <div className="text-xs font-black text-[#68005F]">
+              {isRtl ? 'رقم الكارت' : 'Card Number'}
+            </div>
+            <div className="flex items-center justify-center gap-3">
+              <span
+                className="font-mono text-xl sm:text-2xl font-black tracking-wider text-[#111111]"
+                dir="ltr"
+              >
+                {displayedCardNumber}
+              </span>
+              <button
+                type="button"
+                onClick={handleCopyCardNumber}
+                aria-label={isRtl ? 'نسخ رقم الكارت' : 'Copy Card Number'}
+                className="min-h-[40px] min-w-[40px] rounded-xl bg-[#FAF9F6] flex items-center justify-center text-[#68005F] cursor-pointer active:scale-95 transition-transform"
+              >
+                <Copy className="w-4 h-4" />
+              </button>
+            </div>
+          </section>
+
           <button
             type="button"
-            onClick={handleCopyCardNumber}
-            aria-label={isRtl ? 'نسخ رقم الكارت' : 'Copy Card Number'}
-            className="basit-icon-frame-3d w-8 h-8 flex items-center justify-center text-[#68005F] cursor-pointer"
+            onClick={() => setBarcodeModalOpen(true)}
+            className="w-full min-h-[48px] rounded-full basit-glass-btn-primary text-white text-sm font-black flex items-center justify-center gap-2.5 shadow-[0_12px_26px_-10px_rgba(104,0,95,0.45)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer"
           >
-            <Copy className="w-4 h-4" />
+            <QrCode className="w-5 h-5" />
+            <span>{isRtl ? 'عرض الباركود' : 'Show Barcode & QR'}</span>
           </button>
-        </div>
-      </section>
 
-      {/* PHONE 3 PRIMARY BUTTON: "عرض الباركود" */}
+          <section className="basit-bento-card p-5 space-y-4">
+            <h2 className="text-sm font-black text-[#68005F]">
+              {isRtl ? 'مزايا الكارت' : 'Card Benefits'}
+            </h2>
+
+            <ul className="space-y-3 text-xs font-black text-[#111111]">
+              <li className="flex items-center gap-3">
+                <span className="w-7 h-7 rounded-xl bg-[#FAF9F6] text-[#68005F] flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="w-4 h-4" strokeWidth={2.4} />
+                </span>
+                <span>{isRtl ? 'خصومات حصرية تصل إلى 10%' : 'Exclusive discounts up to 10%'}</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="w-7 h-7 rounded-xl bg-[#FAF9F6] text-[#68005F] flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="w-4 h-4" strokeWidth={2.4} />
+                </span>
+                <span>{isRtl ? 'عروض خاصة على الترفيه والسفر' : 'Special leisure & travel offers'}</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="w-7 h-7 rounded-xl bg-[#FAF9F6] text-[#68005F] flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="w-4 h-4" strokeWidth={2.4} />
+                </span>
+                <span>{isRtl ? 'مفاجآت وهدايا مميزة' : 'Exclusive seasonal gifts & surprises'}</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              onClick={() => onNavigateTab('baset_food_benefits')}
+              className="w-full min-h-[44px] rounded-full basit-glass-btn-primary text-white text-xs sm:text-sm font-black flex items-center justify-center gap-2 shadow-sm hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer"
+            >
+              <Gift className="w-4 h-4" />
+              <span>{isRtl ? 'تفاصيل المزايا' : 'Explore Benefit Details'}</span>
+            </button>
+          </section>
+        </div>
+      </div>
+
+      {/* CLEAN LINK TO WEEKLY FRIDAY OFFERS ZONE (ZERO COMPETING CARDS) */}
       <button
         type="button"
-        onClick={() => setBarcodeModalOpen(true)}
-        className="w-full min-h-[46px] rounded-full basit-glass-btn-primary text-white text-sm font-black flex items-center justify-center gap-2.5 shadow-sm hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer"
+        onClick={() => onNavigateTab('baset_food_benefits')}
+        className="basit-bento-card w-full p-5 flex items-center justify-between gap-4 text-start cursor-pointer group"
       >
-        <QrCode className="w-5 h-5" />
-        <span>{isRtl ? 'عرض الباركود' : 'Show Barcode & QR'}</span>
+        <div className="flex items-center gap-4 min-w-0">
+          <img
+            src={REAL_ICON_IMAGES.fridayOffer}
+            alt={isRtl ? 'عروض كل يوم جمعة الحصرية' : 'Weekly Friday Exclusive Offers'}
+            referrerPolicy="no-referrer"
+            className="w-16 h-12 sm:w-20 sm:h-14 rounded-2xl object-cover shrink-0 shadow-sm basit-joy-icon"
+          />
+          <div className="min-w-0 space-y-1">
+            <div className="text-[11px] font-black text-[#D000A8]">
+              {isRtl ? 'منطقة العروض · كل يوم جمعة' : 'Offers Zone · Every Friday'}
+            </div>
+            <h2 className="text-sm sm:text-base font-black text-[#68005F] leading-snug truncate">
+              {isRtl ? 'تصفح عرض باسط الحصري كل يوم جمعة' : 'Browse BASIT Exclusive Friday Offer'}
+            </h2>
+          </div>
+        </div>
+        <span className="px-4 py-2 rounded-full basit-glass-btn-primary text-white text-xs font-black shrink-0">
+          {isRtl ? 'تصفح العروض' : 'Browse Offers'}
+        </span>
       </button>
 
-      {/* PHONE 3 PERKS LIST CARD: "مزايا الكارت" */}
-      <section className="rounded-2xl bg-white border border-[#D000A8]/20 p-4 space-y-3 shadow-xs">
-        <h2 className="text-center text-sm font-black text-[#68005F]">
-          {isRtl ? 'مزايا الكارت' : 'Card Benefits'}
-        </h2>
-
-        <ul className="space-y-2.5 text-xs font-black text-[#111111]">
-          <li className="flex items-center gap-2.5">
-            <span className="basit-icon-frame-3d w-6 h-6 text-[#68005F] flex items-center justify-center shrink-0">
-              <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={2.6} />
-            </span>
-            <span>{isRtl ? 'خصومات حصرية تصل إلى 10%' : 'Exclusive discounts up to 10%'}</span>
-          </li>
-          <li className="flex items-center gap-2.5">
-            <span className="basit-icon-frame-3d w-6 h-6 text-[#68005F] flex items-center justify-center shrink-0">
-              <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={2.6} />
-            </span>
-            <span>{isRtl ? 'عروض خاصة على الترفيه والسفر' : 'Special leisure & travel offers'}</span>
-          </li>
-          <li className="flex items-center gap-2.5">
-            <span className="basit-icon-frame-3d w-6 h-6 text-[#68005F] flex items-center justify-center shrink-0">
-              <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={2.6} />
-            </span>
-            <span>{isRtl ? 'مفاجآت وهدايا مميزة' : 'Exclusive seasonal gifts & surprises'}</span>
-          </li>
-        </ul>
-
-        <button
-          type="button"
-          onClick={() => onNavigateTab('baset_food_benefits')}
-          className="w-full min-h-[44px] rounded-full basit-glass-btn-primary text-white text-sm font-black flex items-center justify-center gap-2 shadow-sm hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer"
-        >
-          <Gift className="w-4.5 h-4.5" />
-          <span>{isRtl ? 'تفاصيل المزايا' : 'Explore Benefit Details'}</span>
-        </button>
-      </section>
-
-      {/* SYNCED BASIT DAILY REWARDS LINKED TO CARD */}
-      <section className="rounded-2xl bg-white border border-[#D000A8]/20 p-4 space-y-3 shadow-xs">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="basit-icon-frame-3d w-8 h-8 text-[#68005F] flex items-center justify-center shrink-0">
-              <Sparkles className="w-4 h-4" />
+      {/* SYNCED BASIT DAILY REWARDS & ACTIVATION BENTO ROW */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <section className="lg:col-span-5 basit-bento-card p-5 space-y-4">
+          <div className="flex items-center gap-3">
+            <span className="w-10 h-10 rounded-2xl bg-[#FAF9F6] text-[#68005F] flex items-center justify-center shrink-0">
+              <Sparkles className="w-5 h-5" />
             </span>
             <div>
-              <h3 className="text-xs font-black text-[#68005F]">
+              <h3 className="text-xs sm:text-sm font-black text-[#68005F]">
                 {isRtl ? 'رصيد عجلة الجوائز المرتبط بالكارت' : 'Linked Daily Rewards Balance'}
               </h3>
-              <p className="text-[10px] font-bold text-[#111111]">
+              <p className="text-[11px] font-semibold text-[#111111]/80">
                 {isRtl
                   ? 'نقاط باسط والكاش باك الترويجي تضاف تلقائياً لحسابك'
                   : 'BASIT points and promo cashback sync directly with your card'}
               </p>
             </div>
           </div>
-        </div>
 
-        <div className="grid grid-cols-2 gap-2">
-          <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/15 text-center">
-            <div className="text-[10px] font-bold text-[#111111]">
-              {isRtl ? 'نقاط المكافآت' : 'Reward Points'}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="p-3.5 rounded-2xl bg-[#FAF9F6] text-center space-y-0.5">
+              <div className="text-[11px] font-bold text-[#111111]/80">
+                {isRtl ? 'نقاط المكافآت' : 'Reward Points'}
+              </div>
+              <div className="text-lg font-black text-[#68005F] tabular-nums">
+                {rewardPoints} {isRtl ? 'نقطة' : 'pts'}
+              </div>
             </div>
-            <div className="text-base font-black text-[#68005F] tabular-nums">
-              {rewardPoints} {isRtl ? 'نقطة' : 'pts'}
-            </div>
-          </div>
-          <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/15 text-center">
-            <div className="text-[10px] font-bold text-[#111111]">
-              {isRtl ? 'كاش باك ترويجي' : 'Promo Cashback'}
-            </div>
-            <div className="text-base font-black text-[#68005F] tabular-nums">
-              {rewardCashbackEgp} {isRtl ? 'ج.م' : 'EGP'}
-            </div>
-          </div>
-        </div>
-
-        {onOpenDailyRewards && (
-          <button
-            type="button"
-            onClick={onOpenDailyRewards}
-            className="w-full min-h-[42px] rounded-full basit-glass-btn-primary text-white text-xs font-black flex items-center justify-center gap-2 shadow-sm hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer"
-          >
-            <Gift className="w-4 h-4" />
-            <span>{isRtl ? 'لف عجلة جوائز باسط اليومية' : 'Open BASIT Daily Rewards Wheel'}</span>
-          </button>
-        )}
-      </section>
-
-      {/* REAL OWNER-AUTHORIZED ACTIVATION FORM / ACTIVE CONTROLS */}
-      {cardActivated && card ? (
-        <section className="rounded-3xl bg-white border border-[#D000A8]/20 text-[#111111] p-4 shadow-xs space-y-3">
-          <div className="flex items-center gap-2.5">
-            <div className="basit-icon-frame-3d w-10 h-10 text-[#68005F] flex items-center justify-center shrink-0">
-              <BadgeCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-sm font-black text-[#68005F]">
-                {isRtl ? 'كارت باسط مفعّل الآن' : 'BASIT Card Activated'}
-              </h2>
-              <p className="text-[11px] font-bold text-[#111111]">
-                {card.holderName} · {card.entityName}
-              </p>
+            <div className="p-3.5 rounded-2xl bg-[#FAF9F6] text-center space-y-0.5">
+              <div className="text-[11px] font-bold text-[#111111]/80">
+                {isRtl ? 'كاش باك ترويجي' : 'Promo Cashback'}
+              </div>
+              <div className="text-lg font-black text-[#68005F] tabular-nums">
+                {rewardCashbackEgp} {isRtl ? 'ج.م' : 'EGP'}
+              </div>
             </div>
           </div>
 
-          <button
-            type="button"
-            disabled={submitting}
-            onClick={() => void handleDeactivate()}
-            className="w-full min-h-[42px] rounded-xl bg-white border border-[#D000A8]/35 text-[11px] font-bold text-[#111111] cursor-pointer"
-          >
-            {isRtl ? 'إلغاء ربط الكارت على هذا الجهاز' : 'Deactivate Card on This Session'}
-          </button>
+          {onOpenDailyRewards && (
+            <button
+              type="button"
+              onClick={onOpenDailyRewards}
+              className="w-full min-h-[44px] rounded-full basit-glass-btn-primary text-white text-xs font-black flex items-center justify-center gap-2 shadow-sm hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer"
+            >
+              <Gift className="w-4 h-4" />
+              <span>{isRtl ? 'لف عجلة جوائز باسط اليومية' : 'Open BASIT Daily Rewards Wheel'}</span>
+            </button>
+          )}
         </section>
-      ) : (
-        <section className="rounded-3xl bg-white border border-[#D000A8]/20 text-[#111111] p-4 shadow-xs">
-          <form onSubmit={handleActivateSubmit} className="space-y-3">
-            <div className="space-y-1">
-              <h2 className="text-sm font-black text-[#68005F]">
-                {isRtl ? 'تفعيل كارت باسط بصلاحية المالك' : 'Owner-Authorized Card Activation'}
-              </h2>
-              <p className="text-[11px] text-[#111111] leading-relaxed">
-                {isOwnerAdmin
-                  ? isRtl
-                    ? 'أنت مسجّل بصلاحية المالك — يمكنك التفعيل مباشرة أو استخدام أي رمز صادر من لوحة المالك.'
-                    : 'Signed in as Owner — direct activation enabled.'
-                  : isRtl
-                    ? 'أدخل رمز التفعيل المعتمد من المالك لربط رقم الكارت الحقيقي وتفعيل الخصم الفوري.'
-                    : 'Enter your Owner-issued activation code to unlock live QR & instant discounts.'}
-              </p>
+
+        {/* REAL OWNER-AUTHORIZED ACTIVATION FORM / ACTIVE CONTROLS */}
+        {cardActivated && card ? (
+          <section className="lg:col-span-7 basit-bento-card text-[#111111] p-5 space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-2xl bg-[#FAF9F6] text-[#68005F] flex items-center justify-center shrink-0">
+                <BadgeCheck className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-sm sm:text-base font-black text-[#68005F]">
+                  {isRtl ? 'كارت باسط مفعّل الآن' : 'BASIT Card Activated'}
+                </h2>
+                <p className="text-xs font-bold text-[#111111]">
+                  {card.holderName} · {card.entityName}
+                </p>
+              </div>
             </div>
 
-            <div className="space-y-2.5 text-xs">
-              <div className="relative">
-                <UserRound className="w-4 h-4 text-[#68005F] absolute top-3.5 start-3 pointer-events-none" />
-                <input
-                  type="text"
-                  required
-                  minLength={3}
-                  value={holderName}
-                  onChange={(e) => setHolderName(e.target.value)}
-                  placeholder={isRtl ? 'الاسم الكامل لصاحب الكارت *' : 'Card Holder Full Name *'}
-                  className="min-h-[44px] w-full ps-9 pe-3 rounded-xl bg-white border border-[#D000A8]/30 text-[#111111] placeholder:text-[#737373] focus:outline-none focus:border-[#D000A8]"
-                />
-              </div>
-
-              <div className="relative">
-                <Phone className="w-4 h-4 text-[#68005F] absolute top-3.5 start-3 pointer-events-none" />
-                <input
-                  type="tel"
-                  required
-                  minLength={8}
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="010XXXXXXXX"
-                  dir="ltr"
-                  className="min-h-[44px] w-full ps-9 pe-3 rounded-xl bg-white border border-[#D000A8]/30 text-[#111111] placeholder:text-[#737373] focus:outline-none focus:border-[#D000A8]"
-                />
-              </div>
-
-              <div className="relative">
-                <Building2 className="w-4 h-4 text-[#68005F] absolute top-3.5 start-3 pointer-events-none" />
-                <input
-                  type="text"
-                  value={entityName}
-                  onChange={(e) => setEntityName(e.target.value)}
-                  placeholder={isRtl ? 'جهة العمل / الشركة المتعاقدة (أو عائلي)' : 'Employer / Contracted Entity'}
-                  className="min-h-[44px] w-full ps-9 pe-3 rounded-xl bg-white border border-[#D000A8]/30 text-[#111111] placeholder:text-[#737373] focus:outline-none focus:border-[#D000A8]"
-                />
-              </div>
-
-              <input
-                type="text"
-                required={!isOwnerAdmin}
-                value={employeeCode}
-                onChange={(e) => setEmployeeCode(e.target.value.toUpperCase())}
-                placeholder={
-                  isOwnerAdmin
-                    ? isRtl
-                      ? 'اختياري للمالك أو رمز BST-XXXX-XXXX'
-                      : 'Optional for Owner or BST-XXXX-XXXX'
-                    : isRtl
-                      ? 'رمز التفعيل المعتمد: BST-XXXX-XXXX'
-                      : 'Activation code: BST-XXXX-XXXX'
-                }
-                dir="ltr"
-                className="min-h-[44px] w-full px-3 rounded-xl bg-white border border-[#D000A8]/30 font-mono font-bold text-[#111111] placeholder:text-[#737373] focus:outline-none focus:border-[#D000A8]"
-              />
-
-              <label className="flex items-start gap-2 cursor-pointer pt-0.5">
-                <input
-                  type="checkbox"
-                  checked={acceptedTerms}
-                  onChange={(e) => setAcceptedTerms(e.target.checked)}
-                  className="mt-1 accent-[#D000A8] w-4 h-4"
-                />
-                <span className="text-[11px] text-[#111111] leading-relaxed">
-                  {isRtl
-                    ? 'أقر بصحة البيانات ومطابقتها للشروط المعتمدة للاستفادة من مزايا كارت باسط.'
-                    : 'I agree to the verified membership terms for BASIT card benefits.'}
+            {onOpenAiStudio && (
+              <button
+                type="button"
+                onClick={onOpenAiStudio}
+                className="w-full p-4 rounded-2xl bg-[#FAF9F6] hover:bg-[#FAF9F6]/80 flex items-center justify-between gap-3 text-start cursor-pointer transition-all"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <img
+                    src={REAL_ICON_IMAGES.aiStudio}
+                    alt={isRtl ? 'استوديو باسط الذكي والـ 3D' : 'Smart AI & 3D Studio'}
+                    className="w-11 h-11 object-contain shrink-0"
+                  />
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="text-xs font-black text-[#68005F]">
+                      {isRtl ? 'استوديو باسط الذكي والـ 3D (مفعّل بالكارت)' : 'Smart AI & 3D Studio (Unlocked)'}
+                    </div>
+                    <p className="text-[11px] font-bold text-[#111111]/80 truncate">
+                      {isRtl ? 'ميزة حصرية لحاملي الكارت المفعّل — محادثة ذكية وصوت ومجسمات 3D' : 'Exclusive member access: AI Chat, Voice & 3D Models'}
+                    </p>
+                  </div>
+                </div>
+                <span className="shrink-0 px-3.5 py-1.5 rounded-full basit-glass-btn-primary text-white text-[11px] font-black">
+                  {isRtl ? 'دخول' : 'Open'}
                 </span>
-              </label>
-            </div>
+              </button>
+            )}
 
             <button
-              type="submit"
-              disabled={submitting || !acceptedTerms}
-              className="min-h-[46px] w-full rounded-xl basit-glass-btn-primary text-white text-sm font-black shadow-sm cursor-pointer disabled:opacity-60 transition-transform active:scale-[0.99]"
+              type="button"
+              disabled={submitting}
+              onClick={() => void handleDeactivate()}
+              className="w-full min-h-[44px] rounded-2xl bg-[#FAF9F6] text-xs font-bold text-[#111111] cursor-pointer hover:bg-[#FAF9F6]/70 transition-colors"
             >
-              {submitting
-                ? isRtl
-                  ? 'جاري التحقق والتفعيل...'
-                  : 'Verifying...'
-                : isRtl
-                  ? 'تفعيل الكارت الآن'
-                  : 'Activate Card Now'}
+              {isRtl ? 'إلغاء ربط الكارت على هذا الجهاز' : 'Deactivate Card on This Session'}
             </button>
-          </form>
-        </section>
-      )}
+          </section>
+        ) : (
+          <section className="lg:col-span-7 basit-bento-card text-[#111111] p-5">
+            <form onSubmit={handleActivateSubmit} className="space-y-3.5">
+              <div className="space-y-1">
+                <h2 className="text-sm sm:text-base font-black text-[#68005F]">
+                  {isRtl ? 'تفعيل كارت باسط بصلاحية المالك' : 'Owner-Authorized Card Activation'}
+                </h2>
+                <p className="text-xs text-[#111111]/85 leading-relaxed">
+                  {isOwnerAdmin
+                    ? isRtl
+                      ? 'أنت مسجّل بصلاحية المالك — يمكنك التفعيل مباشرة أو استخدام أي رمز صادر من لوحة المالك.'
+                      : 'Signed in as Owner — direct activation enabled.'
+                    : isRtl
+                      ? 'أدخل رمز التفعيل المعتمد من المالك لربط رقم الكارت الحقيقي وتفعيل الخصم الفوري.'
+                      : 'Enter your Owner-issued activation code to unlock live QR & instant discounts.'}
+                </p>
+              </div>
+
+              <div className="space-y-3 text-xs">
+                <div className="relative">
+                  <UserRound className="w-4 h-4 text-[#68005F] absolute top-3.5 start-3.5 pointer-events-none" />
+                  <input
+                    type="text"
+                    required
+                    minLength={3}
+                    value={holderName}
+                    onChange={(e) => setHolderName(e.target.value)}
+                    placeholder={isRtl ? 'الاسم الكامل لصاحب الكارت *' : 'Card Holder Full Name *'}
+                    className="min-h-[46px] w-full ps-10 pe-3.5 rounded-2xl bg-[#FAF9F6] text-[#111111] placeholder:text-[#737373] focus:outline-none focus:ring-2 focus:ring-[#D000A8]/35"
+                  />
+                </div>
+
+                <div className="relative">
+                  <Phone className="w-4 h-4 text-[#68005F] absolute top-3.5 start-3.5 pointer-events-none" />
+                  <input
+                    type="tel"
+                    required
+                    minLength={8}
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="010XXXXXXXX"
+                    dir="ltr"
+                    className="min-h-[46px] w-full ps-10 pe-3.5 rounded-2xl bg-[#FAF9F6] text-[#111111] placeholder:text-[#737373] focus:outline-none focus:ring-2 focus:ring-[#D000A8]/35"
+                  />
+                </div>
+
+                <div className="relative">
+                  <Building2 className="w-4 h-4 text-[#68005F] absolute top-3.5 start-3.5 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={entityName}
+                    onChange={(e) => setEntityName(e.target.value)}
+                    placeholder={isRtl ? 'جهة العمل / الشركة المتعاقدة (أو عائلي)' : 'Employer / Contracted Entity'}
+                    className="min-h-[46px] w-full ps-10 pe-3.5 rounded-2xl bg-[#FAF9F6] text-[#111111] placeholder:text-[#737373] focus:outline-none focus:ring-2 focus:ring-[#D000A8]/35"
+                  />
+                </div>
+
+                <input
+                  type="text"
+                  required={!isOwnerAdmin}
+                  value={employeeCode}
+                  onChange={(e) => setEmployeeCode(e.target.value.toUpperCase())}
+                  placeholder={
+                    isOwnerAdmin
+                      ? isRtl
+                        ? 'اختياري للمالك أو رمز BST-XXXX-XXXX'
+                        : 'Optional for Owner or BST-XXXX-XXXX'
+                      : isRtl
+                        ? 'رمز التفعيل المعتمد: BST-XXXX-XXXX'
+                        : 'Activation code: BST-XXXX-XXXX'
+                  }
+                  dir="ltr"
+                  className="min-h-[46px] w-full px-3.5 rounded-2xl bg-[#FAF9F6] font-mono font-bold text-[#111111] placeholder:text-[#737373] focus:outline-none focus:ring-2 focus:ring-[#D000A8]/35"
+                />
+
+                <label className="flex items-start gap-2.5 cursor-pointer pt-1">
+                  <input
+                    type="checkbox"
+                    checked={acceptedTerms}
+                    onChange={(e) => setAcceptedTerms(e.target.checked)}
+                    className="mt-1 accent-[#D000A8] w-4 h-4"
+                  />
+                  <span className="text-[11px] text-[#111111] leading-relaxed">
+                    {isRtl
+                      ? 'أقر بصحة البيانات ومطابقتها للشروط المعتمدة للاستفادة من مزايا كارت باسط.'
+                      : 'I agree to the verified membership terms for BASIT card benefits.'}
+                  </span>
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                disabled={submitting || !acceptedTerms}
+                className="min-h-[48px] w-full rounded-2xl basit-glass-btn-primary text-white text-sm font-black shadow-sm cursor-pointer disabled:opacity-60 transition-transform active:scale-[0.99]"
+              >
+                {submitting
+                  ? isRtl
+                    ? 'جاري التحقق والتفعيل...'
+                    : 'Verifying...'
+                  : isRtl
+                    ? 'تفعيل الكارت الآن'
+                    : 'Activate Card Now'}
+              </button>
+            </form>
+          </section>
+        )}
+      </div>
 
       {/* Recorded Redemptions History */}
       {redemptions.length > 0 && (
-        <section className="rounded-3xl bg-white border border-[#D000A8]/20 p-4 text-[#111111] space-y-2.5 shadow-xs">
-          <h3 className="text-xs font-black text-[#68005F]">
+        <section className="basit-bento-card p-5 text-[#111111] space-y-3">
+          <h3 className="text-sm font-black text-[#68005F]">
             {isRtl ? 'سجل الاستفادة والخصومات المسجلة بالكارت' : 'Verified Card Redemptions'}
           </h3>
-          <div className="space-y-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {redemptions.slice(0, 6).map((r) => (
               <div
                 key={r.redemptionId}
-                className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/15 flex items-center justify-between gap-2 text-[11px]"
+                className="p-3 rounded-2xl bg-[#FAF9F6] flex items-center justify-between gap-2.5 text-xs"
               >
                 <div className="min-w-0">
                   <div className="font-black text-[#111111] leading-snug">{r.offerTitle}</div>
-                  <div className="text-[10px] text-[#4A4A4A] leading-snug">
+                  <div className="text-[10.5px] text-[#4A4A4A] leading-snug">
                     {r.partnerName} · {r.redemptionId}
                   </div>
                 </div>
-                <span className="shrink-0 px-2 py-0.5 rounded-full bg-white border border-[#D000A8]/35 text-[#68005F] font-black text-[10px]">
+                <span className="shrink-0 px-2.5 py-1 rounded-full bg-white text-[#68005F] font-black text-[10.5px]">
                   -{r.discountAppliedPct}%
                 </span>
               </div>
@@ -668,7 +729,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[360px] rounded-[28px] bg-white border-2 border-[#D000A8]/40 p-5 text-center space-y-4 shadow-2xl text-[#111111]"
+            className="w-full max-w-[360px] rounded-[28px] bg-white p-5 text-center space-y-4 shadow-2xl text-[#111111]"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-black text-[#68005F]">
@@ -678,7 +739,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
                 type="button"
                 onClick={() => setBarcodeModalOpen(false)}
                 aria-label={isRtl ? 'إغلاق' : 'Close'}
-                className="basit-icon-frame-3d w-8 h-8 text-[#68005F] flex items-center justify-center cursor-pointer"
+                className="min-h-[38px] min-w-[38px] rounded-xl bg-[#FAF9F6] text-[#68005F] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -710,7 +771,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
               </>
             ) : (
               <>
-                <div className="mx-auto w-44 h-44 rounded-2xl bg-[#FAF9F6] border-2 border-dashed border-[#D000A8]/35 flex flex-col items-center justify-center gap-2.5 p-4">
+                <div className="mx-auto w-44 h-44 rounded-2xl bg-[#FAF9F6] flex flex-col items-center justify-center gap-2.5 p-4">
                   <Lock className="w-10 h-10 text-[#68005F]" />
                   <p className="text-xs font-black text-[#111111] leading-snug">
                     {isRtl ? 'الباركود غير متاح قبل التفعيل' : 'QR Locked Until Activation'}

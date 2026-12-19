@@ -3,6 +3,7 @@ import { X, Lock, User, ShieldCheck, CheckCircle2, KeyRound, AlertCircle } from 
 import { RoleProfile } from '../types/dashboard';
 import { USER_ROLES } from '../data/mockOperationalData';
 import { BrandLogo } from './BrandLogo';
+import { PasswordInputWithEyelash } from './PasswordInputWithEyelash';
 
 interface AuthLoginModalProps {
   isOpen: boolean;
@@ -125,12 +126,12 @@ export const AuthLoginModal: React.FC<AuthLoginModalProps> = ({
                   تغيير كلمة المرور
                 </button>
               </div>
-              <input
-                type="password"
+              <PasswordInputWithEyelash
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] outline-none focus:border-[#68005F] font-mono"
+                isRtl={isRtl}
+                inputClassName="w-full h-11 px-3.5 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] outline-none focus:border-[#68005F] font-mono"
               />
             </div>
 
@@ -153,13 +154,14 @@ export const AuthLoginModal: React.FC<AuthLoginModalProps> = ({
               <label className="block font-bold text-[#111111] mb-1">
                 كلمة المرور الجديدة
               </label>
-              <input
-                type="password"
+              <PasswordInputWithEyelash
                 required
+                autoComplete="new-password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="أدخل كلمة مرور قوية (أرقام وحروف)"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] outline-none focus:border-[#68005F]"
+                isRtl={isRtl}
+                inputClassName="w-full h-11 px-3.5 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] outline-none focus:border-[#68005F]"
               />
             </div>
 
@@ -167,13 +169,14 @@ export const AuthLoginModal: React.FC<AuthLoginModalProps> = ({
               <label className="block font-bold text-[#111111] mb-1">
                 تأكيد كلمة المرور
               </label>
-              <input
-                type="password"
+              <PasswordInputWithEyelash
                 required
+                autoComplete="new-password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="أعد إدخال كلمة المرور"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] outline-none focus:border-[#68005F]"
+                isRtl={isRtl}
+                inputClassName="w-full h-11 px-3.5 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] outline-none focus:border-[#68005F]"
               />
             </div>
 

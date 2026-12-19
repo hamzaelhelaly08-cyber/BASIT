@@ -1,32 +1,10 @@
 import React, { useMemo, useRef, useState } from 'react';
 import {
-  Gift,
-  Percent,
-  Clapperboard,
-  Palmtree,
-  Plane,
-  Umbrella,
-  Sparkles,
-  ShoppingCart,
-  UtensilsCrossed,
-  Car,
-  Crown,
   MapPin,
   ShieldCheck,
   Lock,
   CheckCircle2,
   X,
-  Ticket,
-  Film,
-  Gamepad2,
-  Target,
-  Flag,
-  Waves,
-  Ship,
-  MoonStar,
-  Trophy,
-  Gem,
-  Compass,
 } from 'lucide-react';
 import type { LanguageCode } from '../data/phase1Data';
 import {
@@ -43,6 +21,7 @@ import {
   type BasetProgramTab,
 } from './BasetBenefitsHeaderNav';
 import { BASIT_OFFICIAL_LOGO_PNG } from './BasitBrandMark';
+import { REAL_ICON_IMAGES } from '../data/realisticIcons';
 import familyPerksDatesHeroImg from '../assets/images/family_perks_dates_hero_1797107220982.jpg';
 
 interface BasetFamilyEntertainmentViewProps {
@@ -73,8 +52,8 @@ interface FamilyTileDef {
   id: FamilyTileId;
   labelAr: string;
   labelEn: string;
-  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
-  iconBoxClass: string;
+  photo: string;
+  contain?: boolean;
   matchKinds?: EntertainmentIconKind[];
   jumpTab?: BasetProgramTab;
 }
@@ -84,116 +63,102 @@ const TEN_FAMILY_TILES: FamilyTileDef[] = [
     id: 'gifts',
     labelAr: 'هدايا ومفاجآت',
     labelEn: 'Gifts & Surprises',
-    icon: Gift,
-    iconBoxClass: 'bg-[linear-gradient(135deg,#FF9F1C,#F59E0B)] text-white',
+    photo: REAL_ICON_IMAGES.rewardsGift,
+    contain: true,
     jumpTab: 'baset_food_benefits',
   },
   {
     id: 'discounts',
     labelAr: 'خصومات حصرية',
     labelEn: 'Exclusive Discounts',
-    icon: Percent,
-    iconBoxClass: 'bg-[linear-gradient(135deg,#EF4444,#DC2626)] text-white',
+    photo: REAL_ICON_IMAGES.coupons,
     jumpTab: 'baset_food_benefits',
   },
   {
     id: 'cinema_theater',
     labelAr: 'سينما ومسرح',
     labelEn: 'Cinema & Theater',
-    icon: Clapperboard,
-    iconBoxClass: 'bg-[linear-gradient(135deg,#334155,#0F172A)] text-white',
+    photo: REAL_ICON_IMAGES.cinema,
     matchKinds: ['circus', 'cinema'],
   },
   {
     id: 'parks_tickets',
     labelAr: 'حدائق وبارك وتذاكر ترفيهية',
     labelEn: 'Parks & Tickets',
-    icon: Palmtree,
-    iconBoxClass: 'bg-[linear-gradient(135deg,#10B981,#059669)] text-white',
+    photo: REAL_ICON_IMAGES.aquaPark,
     matchKinds: ['park_egypt', 'paintball', 'water_park', 'talent'],
   },
   {
     id: 'travel_holidays',
     labelAr: 'السفر والرحلات والعطلات',
     labelEn: 'Travel & Holidays',
-    icon: Plane,
-    iconBoxClass: 'bg-[linear-gradient(135deg,#38BDF8,#0284C7)] text-white',
+    photo: REAL_ICON_IMAGES.events,
     matchKinds: ['honeymoon', 'hajj_umrah', 'nile_cruise'],
   },
   {
     id: 'tourism_trips',
     labelAr: 'رحلات سياحية',
     labelEn: 'Tourism Trips',
-    icon: Umbrella,
-    iconBoxClass: 'bg-[linear-gradient(135deg,#FF3BCF,#D000A8)] text-white',
+    photo: REAL_ICON_IMAGES.circus,
     matchKinds: ['resort', 'chalets', 'trips'],
   },
   {
     id: 'spa_beauty',
     labelAr: 'سبا وتجميل',
     labelEn: 'Spa & Beauty',
-    icon: Sparkles,
-    iconBoxClass: 'bg-[linear-gradient(135deg,#A855F7,#750068)] text-white',
+    photo: REAL_ICON_IMAGES.spa,
     matchKinds: ['spa', 'salt'],
   },
   {
     id: 'shopping',
     labelAr: 'تسوق وأزياء',
     labelEn: 'Shopping',
-    icon: ShoppingCart,
-    iconBoxClass: 'bg-[linear-gradient(135deg,#FB7185,#E11D48)] text-white',
+    photo: REAL_ICON_IMAGES.marketplace,
     jumpTab: 'baset_food_benefits',
   },
   {
     id: 'restaurants',
     labelAr: 'مطاعم وكافيهات',
     labelEn: 'Restaurants & Cafes',
-    icon: UtensilsCrossed,
-    iconBoxClass: 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white',
+    photo: REAL_ICON_IMAGES.alAin,
     jumpTab: 'baset_food_benefits',
   },
   {
     id: 'transport',
     labelAr: 'خدمات ومواصلات',
     labelEn: 'Services & Transit',
-    icon: Car,
-    iconBoxClass: 'bg-[linear-gradient(135deg,#FFD966,#F5B335)] text-[#250027]',
+    photo: REAL_ICON_IMAGES.rally,
     matchKinds: ['rally_racing', 'trips'],
   },
 ];
 
-function render3DCategoryIcon(kind: EntertainmentIconKind) {
+function getCategoryPhoto(kind: EntertainmentIconKind): { src: string; contain?: boolean } {
   switch (kind) {
     case 'circus':
-      return <Ticket className="w-4 h-4 text-[#68005F]" strokeWidth={2.2} />;
+      return { src: REAL_ICON_IMAGES.circus };
     case 'cinema':
-      return <Film className="w-4 h-4 text-[#68005F]" strokeWidth={2.2} />;
+      return { src: REAL_ICON_IMAGES.cinema };
     case 'park_egypt':
-      return <Gamepad2 className="w-4 h-4 text-[#68005F]" strokeWidth={2.2} />;
-    case 'paintball':
-      return <Target className="w-4 h-4 text-[#68005F]" strokeWidth={2.2} />;
-    case 'rally_racing':
-      return <Flag className="w-4 h-4 text-[#68005F]" strokeWidth={2.2} />;
     case 'water_park':
-      return <Waves className="w-4 h-4 text-[#D000A8]" strokeWidth={2.2} />;
-    case 'nile_cruise':
-      return <Ship className="w-4 h-4 text-[#68005F]" strokeWidth={2.2} />;
-    case 'honeymoon':
-      return <Plane className="w-4 h-4 text-[#68005F]" strokeWidth={2.2} />;
-    case 'hajj_umrah':
-      return <MoonStar className="w-4 h-4 text-[#9B0087]" strokeWidth={2.2} />;
-    case 'talent':
-      return <Trophy className="w-4 h-4 text-[#68005F]" strokeWidth={2.2} />;
-    case 'resort':
-      return <Palmtree className="w-4 h-4 text-[#68005F]" strokeWidth={2.2} />;
-    case 'spa':
-      return <Sparkles className="w-4 h-4 text-[#D000A8]" strokeWidth={2.2} />;
-    case 'salt':
-      return <Gem className="w-4 h-4 text-[#68005F]" strokeWidth={2.2} />;
-    case 'trips':
-      return <Compass className="w-4 h-4 text-[#9B0087]" strokeWidth={2.2} />;
     case 'chalets':
-      return <Waves className="w-4 h-4 text-[#D000A8]" strokeWidth={2.2} />;
+      return { src: REAL_ICON_IMAGES.aquaPark };
+    case 'paintball':
+    case 'rally_racing':
+      return { src: REAL_ICON_IMAGES.rally };
+    case 'nile_cruise':
+    case 'trips':
+    case 'honeymoon':
+      return { src: REAL_ICON_IMAGES.events };
+    case 'hajj_umrah':
+      return { src: REAL_ICON_IMAGES.charity };
+    case 'talent':
+      return { src: REAL_ICON_IMAGES.rewardsGift, contain: true };
+    case 'resort':
+      return { src: REAL_ICON_IMAGES.alAin };
+    case 'spa':
+      return { src: REAL_ICON_IMAGES.spa };
+    case 'salt':
+      return { src: REAL_ICON_IMAGES.salt };
   }
 }
 
@@ -276,7 +241,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
   };
 
   return (
-    <div className="space-y-3 pb-4 text-[#111111]">
+    <div className="space-y-7 pb-8 text-[#111111]">
       <BasetBenefitsHeaderNav
         lang={lang}
         activeTab="baset_family_entertainment"
@@ -288,97 +253,83 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
         onOpenAccount={onOpenAccount}
       />
 
-      {/* HERO CARD ON PURE WHITE */}
+      {/* FULL-BLEED HERO SHOWCASE — FAMILY PERKS & DATES */}
       <section
         data-no-islamic
-        className="relative overflow-hidden rounded-3xl border border-[#D000A8]/25 shadow-xs bg-white text-[#111111]"
+        className="relative -mx-4 sm:mx-0 overflow-hidden sm:rounded-[28px] shadow-[0_18px_38px_-14px_rgba(74,0,79,0.28)] bg-[#38003C]"
       >
-        <div className="px-3.5 pt-3 pb-2 flex items-center justify-between gap-2">
-          <div className="text-start space-y-0.5">
-            <h1 className="text-base leading-tight font-black text-[#68005F]">
-              {isRtl ? 'شريكك باسط.. باسط ملك إيديك!' : 'Your Partner BASIT.. In Your Hands!'}
-            </h1>
-            <p className="text-[11px] font-bold text-[#111111]">
-              {isRtl ? 'مع كل طلب .. كارت المزايا' : 'With Every Order .. Benefits Card'}
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center shrink-0">
-            <div data-no-islamic className="basit-icon-frame-3d w-11 h-11 overflow-hidden p-0.5">
-              <img
-                src={BASIT_OFFICIAL_LOGO_PNG}
-                alt="BASIT"
-                className="w-full h-full object-contain rounded-full"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="relative overflow-hidden border-t border-[#D000A8]/15">
+        <div className="relative h-[230px] sm:h-[260px] w-full overflow-hidden">
           <img
             src={familyPerksDatesHeroImg}
             alt={isRtl ? 'عائلة باسط وكارت المزايا وتمور الواحات' : 'BASIT Family Perks & Premium Dates'}
             loading="eager"
             decoding="async"
-            className="w-full h-[142px] object-cover object-center block"
+            className="w-full h-full object-cover object-center"
           />
+          <div aria-hidden="true" className="absolute inset-0 basit-scrim-plum" />
 
-          <button
-            type="button"
-            onClick={() => onNavigateTab('baset_food_benefits')}
-            className="absolute bottom-2 start-2 px-2.5 py-1 rounded-full bg-white/95 border border-[#D000A8]/35 text-[#68005F] shadow-sm text-[10px] font-black cursor-pointer"
-          >
-            {isRtl ? 'علينا تمور 700 جم' : 'Free Dates 700g'}
-          </button>
+          <div className="absolute top-4 inset-x-4 flex items-center justify-between">
+            <img
+              src={BASIT_OFFICIAL_LOGO_PNG}
+              alt="BASIT"
+              className="w-10 h-10 object-contain drop-shadow-md"
+            />
+            <span className="text-[11px] font-black text-[#FFD966]">
+              {isRtl ? 'تمور 700 جم · خصم 10%' : 'Free 700g Dates · 10% OFF'}
+            </span>
+          </div>
 
-          <button
-            type="button"
-            onClick={() => onNavigateTab('baset_food_benefits')}
-            className="absolute bottom-2 end-2 px-2.5 py-1 rounded-full bg-white/95 border border-[#D000A8]/35 text-[#68005F] shadow-sm text-[10px] font-black cursor-pointer"
-          >
-            {isRtl ? 'خصم 10%' : '10% OFF'}
-          </button>
-        </div>
-
-        <div className="px-3 py-2 flex justify-center bg-white">
-          <button
-            type="button"
-            onClick={() => onNavigateTab('baset_card')}
-            className="px-4 py-1.5 rounded-full basit-glass-btn-primary text-white text-xs font-black shadow-xs cursor-pointer"
-          >
-            {isRtl ? 'عرض وتفعيل كارت المزايا' : 'Open Benefits Card'}
-          </button>
+          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-3 text-white">
+            <div className="space-y-1 min-w-0">
+              <h1 className="text-lg sm:text-xl leading-tight font-black text-white">
+                {isRtl ? 'شريكك باسط.. باسط ملك إيديك!' : 'Your Partner BASIT.. In Your Hands!'}
+              </h1>
+              <p className="text-xs font-semibold text-white/90">
+                {isRtl ? 'مع كل طلب .. كارت المزايا العائلي' : 'With every order .. Family Benefits Card'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigateTab('baset_card')}
+              className="min-h-[42px] px-4 py-2 rounded-full bg-gradient-to-r from-[#F5B335] to-[#FFD966] text-[#38003C] text-xs font-black shadow-md shrink-0 cursor-pointer active:scale-95 transition-transform"
+            >
+              {isRtl ? 'تفعيل الكارت' : 'Activate Card'}
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* SECTION TITLE */}
-      <div className="flex items-center justify-between px-1 pt-0.5">
-        <h2 className="text-xs font-black text-[#68005F]">
-          {isRtl ? 'مميزات .. لك ولأسرتك' : 'Benefits .. For You & Your Family'}
-        </h2>
-      </div>
+      {/* HORIZONTAL CAROUSEL — INTERACTIVE CATEGORY FILTER TILES (NO TINY 5-COL CLONES) */}
+      <section className="space-y-3">
+        <div className="flex items-center justify-between px-0.5">
+          <h2 className="text-base font-black text-[#68005F]">
+            {isRtl ? 'مميزات .. لك ولأسرتك' : 'Benefits .. For You & Your Family'}
+          </h2>
+        </div>
 
-      {/* GRID: 2 Rows x 5 Columns = 10 Small 3D Icons Directly on White */}
-      <section className="rounded-3xl bg-white border border-[#D000A8]/20 p-2.5 shadow-xs">
-        <div className="grid grid-cols-5 gap-1.5">
+        <div className="-mx-4 sm:mx-0 px-4 sm:px-0 flex gap-3.5 overflow-x-auto pb-2 snap-x snap-mandatory scrollbar-none touch-pan-x">
           {TEN_FAMILY_TILES.map((tile) => {
-            const Icon = tile.icon;
             const isSelected = selectedTileId === tile.id;
             return (
               <button
                 key={tile.id}
                 type="button"
                 onClick={() => handleTileClick(tile)}
-                className="min-h-[72px] px-0.5 py-1 flex flex-col items-center justify-start gap-1.5 text-center transition-all cursor-pointer active:scale-95"
+                className={`group min-h-[56px] px-4 py-2.5 rounded-2xl shrink-0 snap-start flex items-center gap-3 transition-all cursor-pointer active:scale-95 ${
+                  isSelected
+                    ? 'basit-glass-btn-primary text-white shadow-md'
+                    : 'bg-white text-[#111111] shadow-[0_10px_24px_-12px_rgba(74,0,79,0.14)]'
+                }`}
               >
-                <div
-                  className={`basit-icon-frame-3d w-10 h-10 flex items-center justify-center shrink-0 ${
-                    isSelected ? 'ring-2 ring-[#D000A8]' : ''
+                <img
+                  src={tile.photo}
+                  alt={isRtl ? tile.labelAr : tile.labelEn}
+                  referrerPolicy="no-referrer"
+                  className={`w-9 h-9 shrink-0 basit-joy-icon ${
+                    tile.contain ? 'object-contain' : 'object-cover rounded-xl'
                   }`}
-                >
-                  <Icon className="w-4.5 h-4.5 text-[#68005F]" strokeWidth={2.2} />
-                </div>
-                <span className={`text-[9px] font-black leading-[1.15] line-clamp-2 ${isSelected ? 'text-[#68005F]' : 'text-[#111111]'}`}>
+                />
+                <span className="text-xs font-black whitespace-nowrap">
                   {isRtl ? tile.labelAr : tile.labelEn}
                 </span>
               </button>
@@ -387,34 +338,38 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
         </div>
       </section>
 
-      {/* COMPACT CROWN CARD ON MILKY WHITE */}
+      {/* CROWN HIGHLIGHT BENTO CARD */}
       <button
         type="button"
         onClick={() => onNavigateTab('baset_card')}
-        className="w-full text-start rounded-2xl bg-white border border-[#D000A8]/25 px-3.5 py-2.5 text-[#111111] shadow-xs flex items-center justify-between gap-2.5 cursor-pointer active:scale-[0.99] transition-transform"
+        className="basit-bento-card w-full text-start p-5 flex items-center justify-between gap-4 cursor-pointer group"
       >
-        <div className="basit-icon-frame-3d w-10 h-10 flex items-center justify-center shrink-0">
-          <Crown className="w-5 h-5 text-[#68005F]" strokeWidth={2.2} />
-        </div>
-
-        <div className="min-w-0 flex-1 space-y-0.5">
-          <div className="text-xs font-black text-[#68005F] leading-tight">
-            {isRtl
-              ? 'باسط ملك إيديك .. و 7 مميزات في أسرتك'
-              : 'BASIT In Your Hands .. 7 Family Perks'}
-          </div>
-          <div className="text-[10.5px] font-semibold text-[#111111] leading-snug">
-            {isRtl
-              ? 'من خلال كارت باسط المفضّل · مع باسط حياتك أسهل وأجمل'
-              : 'Via your favorite BASIT Card · Making life easier & brighter'}
+        <div className="flex items-center gap-4 min-w-0">
+          <img
+            src={REAL_ICON_IMAGES.rewardsGift}
+            alt={isRtl ? 'باسط ملك إيديك' : 'BASIT In Your Hands'}
+            referrerPolicy="no-referrer"
+            className="w-13 h-13 object-contain shrink-0 basit-joy-icon basit-joy-float"
+          />
+          <div className="min-w-0 space-y-0.5">
+            <div className="text-xs sm:text-sm font-black text-[#68005F] leading-tight">
+              {isRtl
+                ? 'باسط ملك إيديك .. و 7 مميزات في أسرتك'
+                : 'BASIT In Your Hands .. 7 Family Perks'}
+            </div>
+            <div className="text-[11px] font-semibold text-[#111111]/80 leading-snug">
+              {isRtl
+                ? 'من خلال كارت باسط المفضّل · مع باسط حياتك أسهل وأجمل'
+                : 'Via your favorite BASIT Card · Making life easier & brighter'}
+            </div>
           </div>
         </div>
       </button>
 
-      {/* INTERACTIVE FILTERED PARTNER OFFERS (Opens on Tile Click or Browsing) */}
-      <section ref={partnersShelfRef} className="space-y-2.5 pt-1">
-        <div className="flex items-center justify-between px-1">
-          <h2 className="text-xs font-black text-[#68005F]">
+      {/* ASYMMETRIC BENTO PARTNER OFFERS (FULL-BLEED VISUAL CARDS) */}
+      <section ref={partnersShelfRef} className="space-y-4">
+        <div className="flex items-center justify-between px-0.5">
+          <h2 className="text-base font-black text-[#68005F]">
             {selectedTileId === 'all'
               ? isRtl
                 ? 'الشركاء والوجهات المتاحة بالحجز الفوري'
@@ -427,50 +382,46 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
             <button
               type="button"
               onClick={() => setSelectedTileId('all')}
-              className="text-[11px] font-black text-[#9B0087] underline cursor-pointer"
+              className="text-xs font-black text-[#D000A8] hover:text-[#68005F] cursor-pointer"
             >
               {isRtl ? 'عرض الكل' : 'Show All'}
             </button>
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5">
-          {visiblePartners.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setSelectedCategory(cat)}
-              className="group rounded-2xl bg-white border border-[#D000A8]/20 shadow-xs overflow-hidden text-start cursor-pointer hover:border-[#D000A8] transition-all flex flex-col justify-between"
-            >
-              <div>
-                <div className="relative h-[88px] w-full bg-white overflow-hidden">
-                  <img
-                    src={cat.imageUrl}
-                    alt={isRtl ? cat.titleAr : cat.titleEn}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="basit-icon-frame-3d absolute bottom-1.5 start-1.5 w-6 h-6 flex items-center justify-center">
-                    {render3DCategoryIcon(cat.iconKind)}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+          {visiblePartners.map((cat, idx) => {
+            const isHeroSpan = idx === 0 && visiblePartners.length > 2;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`group relative overflow-hidden rounded-[26px] text-start cursor-pointer active:scale-[0.985] transition-all shadow-[0_16px_32px_-14px_rgba(74,0,79,0.24)] ${
+                  isHeroSpan
+                    ? 'col-span-2 lg:col-span-2 min-h-[200px]'
+                    : 'col-span-1 min-h-[168px]'
+                }`}
+              >
+                <img
+                  src={cat.imageUrl}
+                  alt={isRtl ? cat.titleAr : cat.titleEn}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                />
+                <div aria-hidden="true" className="absolute inset-0 basit-scrim-plum" />
+                <div className="absolute inset-x-0 bottom-0 p-4 text-white space-y-1">
+                  <div className="flex items-center gap-1.5 text-[10.5px] font-black text-[#FFD966]">
+                    <span>{isRtl ? cat.discountBadgeAr : cat.discountBadgeEn}</span>
                   </div>
-                </div>
-                <div className="p-2.5 space-y-0.5">
-                  <h3 className="text-[11.5px] font-black text-[#68005F] leading-snug line-clamp-1">
+                  <h3 className="text-sm font-black leading-snug text-white line-clamp-1">
                     {isRtl ? cat.titleAr : cat.titleEn}
                   </h3>
-                  <p className="text-[10px] font-bold text-[#111111] line-clamp-1">
-                    {isRtl ? cat.discountBadgeAr : cat.discountBadgeEn}
-                  </p>
                 </div>
-              </div>
-              <div className="px-2.5 pb-2.5">
-                <span className="block w-full text-center py-1 rounded-full basit-glass-btn-primary text-white text-[10px] font-black">
-                  {isRtl ? 'احجز الآن' : 'Book Now'}
-                </span>
-              </div>
-            </button>
-          ))}
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -487,9 +438,18 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="basit-icon-frame-3d w-9 h-9 flex items-center justify-center shrink-0">
-                  {render3DCategoryIcon(selectedCategory.iconKind)}
-                </div>
+                {(() => {
+                  const media = getCategoryPhoto(selectedCategory.iconKind);
+                  return (
+                    <img
+                      src={media.src}
+                      alt={isRtl ? selectedCategory.titleAr : selectedCategory.titleEn}
+                      className={`w-10 h-10 shrink-0 ${
+                        media.contain ? 'object-contain' : 'object-cover rounded-xl'
+                      }`}
+                    />
+                  );
+                })()}
                 <div className="min-w-0">
                   <h3 className="text-base font-black text-[#68005F] leading-snug">
                     {isRtl ? selectedCategory.titleAr : selectedCategory.titleEn}
