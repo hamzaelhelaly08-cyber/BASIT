@@ -178,7 +178,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                 className={`px-3.5 py-2 rounded-xl text-xs font-black cursor-pointer ${
                   subTab === id
                     ? 'basit-glass-btn-primary text-white'
-                    : 'bg-[#FAF9FB] text-[#111111] border border-[#D000A8]/20 hover:border-[#68005F]'
+                    : 'bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/20 hover:border-[#68005F]'
                 }`}
               >
                 {label}
@@ -187,7 +187,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
           </div>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/25 text-xs text-[#111111] flex items-start gap-2.5 font-bold">
+        <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/25 text-xs text-[#111111] flex items-start gap-2.5 font-bold">
           <AlertTriangle className="w-4 h-4 text-[#68005F] shrink-0 mt-0.5" />
           <span>
             {isRtl
@@ -218,7 +218,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                 {approvedOpportunities.map((opp) => (
                   <div
                     key={opp.oppId}
-                    className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-2.5 text-xs"
+                    className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-2.5 text-xs"
                   >
                     <div className="flex items-center justify-between">
                       <span className="px-2.5 py-0.5 rounded-full basit-glass-btn-primary text-white font-bold text-[10px]">
@@ -273,7 +273,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                 <select
                   value={oppKind}
                   onChange={(e) => setOppKind(e.target.value as OpportunityKind)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
                 >
                   <option value="commercial_site">{isRtl ? 'موقع أو مطبخ أو مصنع متاح للتشغيل' : 'Commercial Site / Factory / Kitchen'}</option>
                   <option value="project_expertise">{isRtl ? 'مشروع أو فريق خبرة يبحث عن موقع/شريك' : 'Operational Project / Expertise'}</option>
@@ -288,7 +288,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder={isRtl ? 'مثال: نقطة تجهيز ومطعم بمنطقة المصانع ببدر' : 'Title'}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
                 />
               </div>
 
@@ -299,7 +299,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                   required
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
                 />
               </div>
 
@@ -311,7 +311,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder={isRtl ? 'بدر / العاشر / القاهرة / الدوحة / مسقط / لندن' : 'City'}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
                 />
               </div>
 
@@ -325,7 +325,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                   min={1}
                   value={costEGP}
                   onChange={(e) => setCostEGP(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
                 />
               </div>
 
@@ -337,7 +337,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                   minLength={10}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] resize-none"
                 />
               </div>
 
@@ -352,7 +352,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                   value={commercialTerms}
                   onChange={(e) => setCommercialTerms(e.target.value)}
                   placeholder={isRtl ? 'وضّح الإيجار أو نسبة الانتفاع والمدة والالتزامات...' : 'Rental / revenue-share terms and duration...'}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] resize-none"
                 />
               </div>
 
@@ -375,7 +375,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                 {myOpportunities.map((o) => (
                   <div
                     key={o.oppId}
-                    className="p-3 rounded-xl bg-[#FAF9FB] flex items-center justify-between text-xs border border-[#D000A8]/18"
+                    className="p-3 rounded-xl bg-[#FFFFFF] flex items-center justify-between text-xs border border-[#D000A8]/18"
                   >
                     <span className="font-bold text-[#111111]">{o.title}</span>
                     <span className="font-extrabold text-[#68005F]">{o.approvalStatus}</span>
@@ -403,7 +403,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
             {myProposalsAsOwner.map((p) => (
               <div
                 key={p.proposalId}
-                className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-2 text-xs"
+                className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-2 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-black text-[#68005F]">
@@ -454,7 +454,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
             {myProposalsAsProposer.map((p) => (
               <div
                 key={p.proposalId}
-                className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 flex items-center justify-between text-xs"
+                className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 flex items-center justify-between text-xs"
               >
                 <div>
                   <div className="font-bold text-[#68005F]">
@@ -542,7 +542,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                   max={95}
                   value={proposerPct}
                   onChange={(e) => setProposerPct(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
                 />
               </div>
               <div>
@@ -553,7 +553,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                   max={95}
                   value={siteOwnerPct}
                   onChange={(e) => setSiteOwnerPct(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
                 />
               </div>
               <div>
@@ -562,7 +562,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                   type="number"
                   disabled
                   value={platformPct}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] opacity-75"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] opacity-75"
                 />
               </div>
             </div>
@@ -579,7 +579,7 @@ export const FaydOpportunitiesUsufructView: React.FC<FaydOpportunitiesUsufructVi
                 minLength={10}
                 value={termsSummary}
                 onChange={(e) => setTermsSummary(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] resize-none"
+                className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] resize-none"
               />
             </div>
             <div className="flex justify-end gap-2">

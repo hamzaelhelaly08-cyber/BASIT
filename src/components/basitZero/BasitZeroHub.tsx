@@ -116,13 +116,13 @@ export const BasitZeroHub: React.FC<BasitZeroHubProps> = ({
           <button
             type="button"
             onClick={onBackHome}
-            className="min-h-[38px] px-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#111111] text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[#68005F] transition-colors"
+            className="min-h-[38px] px-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[#111111] text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[#68005F] transition-colors"
           >
             <ArrowRight className="w-3.5 h-3.5 text-[#68005F]" />
             <span>الرئيسية (باسط)</span>
           </button>
 
-          <div className="flex items-center gap-2 text-xs font-bold bg-[#FAF9F6] px-2.5 py-1 rounded-xl border border-[#D000A8]/25">
+          <div className="flex items-center gap-2 text-xs font-bold bg-[#FFFFFF] px-2.5 py-1 rounded-xl border border-[#D000A8]/25">
             <span className="text-[#68005F] font-black">0% عمولة على الطلبات</span>
             <span aria-hidden="true" className="text-[#D000A8]/35">·</span>
             <button

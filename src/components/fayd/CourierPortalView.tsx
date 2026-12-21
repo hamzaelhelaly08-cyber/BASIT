@@ -149,7 +149,7 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
               value={zoneInput}
               onChange={(e) => setZoneInput(e.target.value)}
               placeholder={myCourierProfile.zone}
-              className="px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-xs w-36 text-[#111111]"
+              className="px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-xs w-36 text-[#111111]"
             />
             <button
               type="button"
@@ -157,7 +157,7 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
               className={`px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer ${
                 myCourierProfile.isOnline
                   ? 'bg-emerald-600 text-white'
-                  : 'bg-[#FAF9FB] text-[#111111] border border-[#D000A8]/20 hover:border-[#68005F]'
+                  : 'bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/20 hover:border-[#68005F]'
               }`}
             >
               <Power className="w-3.5 h-3.5" />
@@ -171,7 +171,7 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-          <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18">
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18">
             <div className="text-[#111111] font-bold flex items-center gap-1.5">
               <Wallet className="w-3.5 h-3.5 text-[#68005F]" />
               <span>{isRtl ? 'محفظة مستحقات المندوب' : 'Courier Wallet'}</span>
@@ -181,7 +181,7 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18">
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18">
             <div className="text-[#111111] font-bold flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#68005F]" />
               <span>{isRtl ? 'شحنات مكتملة' : 'Completed Trips'}</span>
@@ -191,7 +191,7 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 col-span-2 sm:col-span-1">
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 col-span-2 sm:col-span-1">
             <div className="text-[#111111] font-bold">
               {isRtl ? 'المهام المسندة لي حالياً' : 'My Assigned Tasks'}
             </div>
@@ -217,7 +217,7 @@ export const CourierPortalView: React.FC<CourierPortalViewProps> = ({
             {myAssignedDeliveries.map((del) => (
               <div
                 key={del.deliveryId}
-                className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-3 text-xs"
+                className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-3 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>

@@ -86,7 +86,7 @@ export const AuthLoginModal: React.FC<AuthLoginModalProps> = ({
         </div>
 
         {message && (
-          <div className="mt-4 p-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-xs font-bold flex items-center gap-2">
+          <div className="mt-4 p-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-xs font-bold flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{message}</span>
           </div>
@@ -135,7 +135,7 @@ export const AuthLoginModal: React.FC<AuthLoginModalProps> = ({
               />
             </div>
 
-            <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/18 text-[11px] text-[#111111] leading-relaxed">
+            <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 text-[11px] text-[#111111] leading-relaxed">
               <span className="font-bold text-[#68005F] block mb-0.5">ضوابط الأمان الإلزامية:</span>
               صلاحيات الأمان وإدارة المستخدمين وإيقاف وتفعيل الحسابات محصورة حصرياً بمدير العمليات <strong className="text-[#68005F]">م/ مصطفى شعبان</strong>.
             </div>
@@ -190,7 +190,7 @@ export const AuthLoginModal: React.FC<AuthLoginModalProps> = ({
               <button
                 type="button"
                 onClick={() => setIsChangingPassword(false)}
-                className="px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#111111] font-bold text-xs cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[#111111] font-bold text-xs cursor-pointer"
               >
                 إلغاء
               </button>

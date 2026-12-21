@@ -39,7 +39,7 @@ interface BasitZeroRegisterViewProps {
 }
 
 const VERIFICATION_LABELS: Record<BzVerificationStatus, { label: string; cls: string }> = {
-  pending_review: { label: 'قيد المراجعة الأولية', cls: 'bg-[#FAF9FB] border border-[#D000A8]/25 text-[#68005F]' },
+  pending_review: { label: 'قيد المراجعة الأولية', cls: 'bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F]' },
   in_review: { label: 'جاري المراجعة والتدقيق', cls: 'bg-white border border-[#D000A8]/25 text-[#68005F]' },
   needs_info: { label: 'مطلوب استكمال مستندات', cls: 'bg-amber-50 border border-amber-200 text-amber-800' },
   approved: { label: 'معتمد ومنشور للعملاء', cls: 'bg-emerald-50 border border-emerald-200 text-emerald-800' },
@@ -336,7 +336,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
             {myNotifications.slice(0, 4).map((notif) => (
               <div
                 key={notif.notificationId}
-                className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 text-[11px] space-y-0.5"
+                className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 p-2.5 text-[11px] space-y-0.5"
               >
                 <div className="flex items-center justify-between gap-2 font-black text-[#111111]">
                   <span>{notif.titleAr}</span>
@@ -415,7 +415,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                   </div>
                 ) : (
                   rest.reviewNote && (
-                    <div className="text-[11px] text-[#111111] bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 rounded-xl flex items-start gap-1.5">
+                    <div className="text-[11px] text-[#111111] bg-[#FFFFFF] border border-[#D000A8]/18 p-2.5 rounded-xl flex items-start gap-1.5">
                       {rest.verificationStatus === 'approved' ? (
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
                       ) : rest.verificationStatus === 'rejected' ? (
@@ -462,7 +462,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
 
           {/* Progress Bar + Current Step Heading */}
           <div className="space-y-1.5">
-            <div className="h-2 w-full rounded-full bg-[#FAF9F6] border border-[#D000A8]/18 overflow-hidden">
+            <div className="h-2 w-full rounded-full bg-[#FFFFFF] border border-[#D000A8]/18 overflow-hidden">
               <div
                 className="h-full rounded-full bg-[linear-gradient(90deg,#68005F,#D000A8,#F5B335)] transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
@@ -488,7 +488,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                         ? 'basit-glass-btn-primary text-white border-[#D000A8]/30'
                         : completed
                           ? 'bg-[#68005F] text-white border-[#68005F]'
-                          : 'bg-[#FAF9F6] text-[#111111] border-[#D000A8]/20'
+                          : 'bg-[#FFFFFF] text-[#111111] border-[#D000A8]/20'
                     }`}
                   >
                     {n}
@@ -499,7 +499,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
           </div>
 
           {!isAuthenticated && (
-            <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/22 text-xs font-bold text-[#111111] flex items-center justify-between gap-2">
+            <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/22 text-xs font-bold text-[#111111] flex items-center justify-between gap-2">
               <span>بياناتك محفوظة محلياً، وسجّل الدخول بحساب باسط لإرسال الطلب.</span>
               <button
                 type="button"
@@ -696,7 +696,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                 className="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#D000A8]/25 text-[#111111] placeholder:text-[#4A4A4A] text-xs font-bold focus:outline-none focus:border-[#68005F]"
               />
               <div className="flex items-center gap-2">
-                <label className="flex-1 min-h-[42px] px-3 rounded-xl bg-[#FAF9F6] border border-dashed border-[#D000A8]/45 text-[#68005F] text-xs font-black flex items-center justify-center gap-2 cursor-pointer hover:border-[#68005F] transition-colors">
+                <label className="flex-1 min-h-[42px] px-3 rounded-xl bg-[#FFFFFF] border border-dashed border-[#D000A8]/45 text-[#68005F] text-xs font-black flex items-center justify-center gap-2 cursor-pointer hover:border-[#68005F] transition-colors">
                   <ImageIcon className="w-4 h-4" />
                   <span>رفع صورة من الجهاز (يتم ضغطها تلقائياً)</span>
                   <input
@@ -876,7 +876,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
                 </button>
               </div>
               {draft.menuDrafts.map((m, idx) => (
-                <div key={idx} className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 space-y-1.5">
+                <div key={idx} className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 p-2.5 space-y-1.5">
                   <div className="grid grid-cols-[1fr_84px_32px] gap-1.5 items-center">
                     <input
                       type="text"
@@ -961,7 +961,7 @@ export const BasitZeroRegisterView: React.FC<BasitZeroRegisterViewProps> = ({
 
           {/* STEP 10: إرسال الطلب للمراجعة */}
           {draft.step === 10 && (
-            <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/22 p-3.5 space-y-2 text-xs text-[#111111]">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/22 p-3.5 space-y-2 text-xs text-[#111111]">
               <div className="font-black text-[#68005F]">ملخص طلب الانضمام قبل الإرسال</div>
               <div className="flex justify-between gap-2">
                 <span className="text-[#4A4A4A]">المطعم والنشاط</span>

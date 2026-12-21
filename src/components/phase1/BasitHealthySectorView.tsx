@@ -393,7 +393,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
           <div
             data-no-islamic
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[540px] max-h-[86vh] overflow-y-auto rounded-[28px] p-5 bg-[#FAF9F6] shadow-2xl space-y-4 text-[#111111]"
+            className="w-full max-w-[540px] max-h-[86vh] overflow-y-auto rounded-[28px] p-5 bg-[#FFFFFF] shadow-2xl space-y-4 text-[#111111]"
           >
             <div className="flex items-center justify-between gap-2 pb-1">
               <h3 className="text-base font-black text-[#68005F]">
@@ -427,7 +427,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
                       setAllPackagesModalOpen(false);
                       setActiveProgramId(program.id);
                     }}
-                    className="aspect-square w-full overflow-hidden bg-[#FAF9F6] block cursor-pointer"
+                    className="aspect-square w-full overflow-hidden bg-[#FFFFFF] block cursor-pointer"
                   >
                     <img
                       src={program.coverImageUrl}
@@ -488,7 +488,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
           <div
             data-no-islamic
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[540px] max-h-[84vh] overflow-y-auto rounded-[28px] p-5 bg-[#FAF9F6] shadow-2xl space-y-4 text-[#111111]"
+            className="w-full max-w-[540px] max-h-[84vh] overflow-y-auto rounded-[28px] p-5 bg-[#FFFFFF] shadow-2xl space-y-4 text-[#111111]"
           >
             <div className="flex items-center justify-between gap-2 pb-1">
               <h3 className="text-base font-black text-[#68005F]">
@@ -524,7 +524,7 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
                     data-no-islamic
                     className="basit-bento-card flex flex-col justify-between"
                   >
-                    <div className="aspect-[4/3] w-full overflow-hidden bg-[#FAF9F6]">
+                    <div className="aspect-[4/3] w-full overflow-hidden bg-[#FFFFFF]">
                       <img
                         src={product.imageUrl}
                         alt={isRtl ? product.nameAr : product.nameEn}

@@ -89,7 +89,7 @@ export const FullBleedAdvertisingHero: React.FC<FullBleedAdvertisingHeroProps> =
                 <span className="font-black text-xl sm:text-2xl text-[#68005F] tracking-tight">
                   BASIT <span className="text-[#9B0087]">| باسط</span>
                 </span>
-                <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-[#FAF9FB] text-[#68005F] border border-[#D000A8]/22">
+                <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-[#FFFFFF] text-[#68005F] border border-[#D000A8]/22">
                   الذراع الرقمي للشركة الوطنية اللوجستية
                 </span>
               </div>
@@ -99,7 +99,7 @@ export const FullBleedAdvertisingHero: React.FC<FullBleedAdvertisingHeroProps> =
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 bg-[#FAF9FB] px-3 py-2 rounded-2xl border border-[#D000A8]/22 shadow-xs self-end sm:self-auto">
+          <div className="flex flex-wrap items-center gap-1.5 bg-[#FFFFFF] px-3 py-2 rounded-2xl border border-[#D000A8]/22 shadow-xs self-end sm:self-auto">
             <button
               type="button"
               onClick={() => handleBranchClick('EG')}
@@ -160,7 +160,7 @@ export const FullBleedAdvertisingHero: React.FC<FullBleedAdvertisingHeroProps> =
         {/* Main Hero Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 bg-[#FAF9FB] px-4 py-2 rounded-full border border-[#D000A8]/25 shadow-xs">
+            <div className="inline-flex items-center gap-2 bg-[#FFFFFF] px-4 py-2 rounded-full border border-[#D000A8]/25 shadow-xs">
               <OfficialCountryFlag country={selectedBranch} className="w-5 h-3.5" />
               <span className="text-xs font-black text-[#68005F] tracking-wide">
                 {selectedBranch === 'EG'
@@ -207,7 +207,7 @@ export const FullBleedAdvertisingHero: React.FC<FullBleedAdvertisingHeroProps> =
 
           {/* Service Guide Rail */}
           <div className="lg:col-span-5">
-            <div className="bg-[#FAF9FB] p-4 rounded-3xl border border-[#D000A8]/20 shadow-xs space-y-2">
+            <div className="bg-[#FFFFFF] p-4 rounded-3xl border border-[#D000A8]/20 shadow-xs space-y-2">
               <div className="flex items-center justify-between px-2 pb-2 border-b border-[#D000A8]/15">
                 <span className="text-xs font-black text-[#68005F] flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
@@ -233,7 +233,7 @@ export const FullBleedAdvertisingHero: React.FC<FullBleedAdvertisingHeroProps> =
                         <span className="text-xs font-extrabold text-[#111111] truncate">
                           {srv.label}
                         </span>
-                        <span className="text-[10px] font-black bg-[#FAF9FB] border border-[#D000A8]/20 text-[#68005F] px-2 py-0.5 rounded-lg shrink-0 hidden sm:inline">
+                        <span className="text-[10px] font-black bg-[#FFFFFF] border border-[#D000A8]/20 text-[#68005F] px-2 py-0.5 rounded-lg shrink-0 hidden sm:inline">
                           {srv.badge}
                         </span>
                       </div>

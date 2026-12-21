@@ -78,7 +78,7 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
   };
 
   return (
-    <div className="space-y-10 pb-12 bg-[#FAF9F6] text-[#111111]" dir={isRtl ? 'rtl' : 'ltr'}>
+    <div className="space-y-10 pb-12 bg-[#FFFFFF] text-[#111111]" dir={isRtl ? 'rtl' : 'ltr'}>
       {/* 1. DESTINATIONS: MANUAL FINGER-SWIPEABLE PROMOTIONAL CARDS (UMRAH, FRIDAY OFFERS, OFFICIAL CARD, FAMILY FUN) */}
       <section className="space-y-3.5">
         <div className="space-y-0.5 px-1">
@@ -97,7 +97,7 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('offers')}
-            className="basit-swipe-card relative w-[86%] sm:w-[62%] lg:w-[46%] shrink-0 snap-center aspect-[2/1] min-h-[178px] rounded-[26px] overflow-hidden text-start cursor-pointer group active:scale-[0.985] transition-transform duration-200 shadow-[0_18px_38px_-14px_rgba(74,0,79,0.3)] border-2 border-[#C88C16]/60 bg-gradient-to-b from-[#FAF2FA] via-white to-[#F3E2F4]"
+            className="basit-swipe-card relative w-[86%] sm:w-[62%] lg:w-[46%] shrink-0 snap-center aspect-[2/1] min-h-[178px] rounded-[26px] overflow-hidden text-start cursor-pointer group active:scale-[0.985] transition-transform duration-200 shadow-[0_18px_38px_-14px_rgba(74,0,79,0.3)] border-2 border-[#C88C16]/60 bg-gradient-to-b from-[#FFFFFF] via-white to-[#FFFFFF]"
           >
             <img
               src={BASIT_UMRAH_YEAR_ROUND_POSTER_ASSET}
@@ -144,7 +144,7 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
             onClick={() => onNavigate('card')}
             className="basit-swipe-card basit-bento-card w-[80%] sm:w-[54%] lg:w-[38%] shrink-0 snap-center overflow-hidden flex flex-col text-start cursor-pointer group"
           >
-            <div className="aspect-[16/9] w-full bg-[#F5F5F5] overflow-hidden flex-1">
+            <div className="aspect-[16/9] w-full bg-[#FFFFFF] overflow-hidden flex-1">
               <img
                 src={BASIT_OFFICIAL_CARD_ASSET}
                 alt={isRtl ? 'كارت باسط الرسمي للمزايا' : 'Official BASIT Benefits Card'}

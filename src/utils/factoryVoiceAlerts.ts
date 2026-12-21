@@ -1,4 +1,8 @@
 import type { LanguageCode } from '../data/phase1Data';
+import {
+  playEgyptianNarratorVoice,
+  stopEgyptianNarratorVoice,
+} from '../services/narratorVoiceService';
 
 export interface FactoryShiftScheduleItem {
   shiftId: 'shift_morning' | 'shift_midday' | 'shift_night';
@@ -184,12 +188,7 @@ export function playFactoryDispatchChime(): void {
 }
 
 export function stopFactoryVoiceAlert(): void {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-  try {
-    window.speechSynthesis.cancel();
-  } catch {
-    // ignore speech cancel errors
-  }
+  stopEgyptianNarratorVoice();
 }
 
 export function buildFactoryVoiceAnnouncementText(params: {
@@ -203,24 +202,24 @@ export function buildFactoryVoiceAnnouncementText(params: {
   const isRtl = params.lang === 'ar';
   if (params.customMessage && params.customMessage.trim().length > 0) {
     return isRtl
-      ? `تنبيه فوري من منظومة باسط للمصانع: ${params.customMessage.trim()}`
-      : `BASIT Factory Urgent Alert: ${params.customMessage.trim()}`;
+      ? `سيداتنا وسادتنا، إعلان رسمي من منظومة باسط لإعاشة المصانع: ${params.customMessage.trim()}`
+      : `Ladies and gentlemen, an official announcement from BASIT Factory Operations: ${params.customMessage.trim()}`;
   }
 
   if (isRtl) {
     const gatePart = params.gateOrFactory ? ` عبر ${params.gateOrFactory}` : '';
-    const countPart = params.mealCount ? `، إجمالي ${params.mealCount} وجبة ساخنة` : '';
+    const countPart = params.mealCount ? `، بإجمالي ${params.mealCount} وجبة ساخنة` : '';
     const timePart = params.deliveryTime ? ` الساعة ${params.deliveryTime}` : '';
-    return `تنبيه فوري من منظومة باسط لإعاشة المصانع: اقترب موعد تسليم وجبات ${params.shiftName}${timePart}${gatePart}${countPart}. يرجى التوجه لاستلام الوجبات الساخنة ومراجعة مطابقة التغليف الحراري.`;
+    return `سيداتنا وسادتنا، تنبيه رسمي من منظومة باسط لإعاشة المصانع. نحيطكم علماً باقتراب موعد تسليم وجبات ${params.shiftName}${timePart}${gatePart}${countPart}. يرجى التكرم بالتوجه إلى بوابة الاستلام ومراجعة مطابقة التغليف الحراري. شكراً لحسن تعاونكم.`;
   }
 
   const gatePart = params.gateOrFactory ? ` at ${params.gateOrFactory}` : '';
   const countPart = params.mealCount ? `, ${params.mealCount} hot meals` : '';
   const timePart = params.deliveryTime ? ` at ${params.deliveryTime}` : '';
-  return `Instant dispatch alert from BASIT Factory System: ${params.shiftName} meal delivery${timePart}${gatePart}${countPart}. Please proceed to receiving to inspect sealed HACCP thermal packs.`;
+  return `Ladies and gentlemen, an official notice from BASIT Factory Operations. ${params.shiftName} meal delivery${timePart}${gatePart}${countPart} is arriving shortly. Kindly proceed to the receiving gate to inspect the sealed HACCP thermal packs. Thank you.`;
 }
 
-/** Plays dispatch chime + speaks clear Arabic/English factory delivery voice alert */
+/** Plays airport-style dispatch chime + speaks via the real Egyptian female academic narrator voice */
 export function triggerFactoryVoiceAnnouncement(params: {
   lang: LanguageCode;
   message: string;
@@ -235,46 +234,14 @@ export function triggerFactoryVoiceAnnouncement(params: {
 
   playFactoryDispatchChime();
 
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    params.onEnd?.();
-    return { chimePlayed: true, speechStarted: false };
-  }
+  window.setTimeout(() => {
+    void playEgyptianNarratorVoice({
+      text: params.message,
+      lang: params.lang,
+      onStart: params.onStart,
+      onEnd: params.onEnd,
+    });
+  }, 260);
 
-  try {
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(params.message);
-    const voices = window.speechSynthesis.getVoices();
-    const isArabic = params.lang === 'ar' || /[\u0600-\u06FF]/.test(params.message);
-    const targetPrefix = isArabic ? 'ar' : 'en';
-    const preferredVoice =
-      voices.find((v) => v.lang.toLowerCase().startsWith(isArabic ? 'ar-eg' : 'en-us')) ||
-      voices.find((v) => v.lang.toLowerCase().startsWith(targetPrefix));
-
-    if (preferredVoice) {
-      utterance.voice = preferredVoice;
-      utterance.lang = preferredVoice.lang;
-    } else {
-      utterance.lang = isArabic ? 'ar-EG' : 'en-US';
-    }
-    utterance.rate = isArabic ? 0.96 : 1.0;
-    utterance.pitch = 1.02;
-    utterance.volume = 1.0;
-
-    utterance.onstart = () => params.onStart?.();
-    utterance.onend = () => params.onEnd?.();
-    utterance.onerror = () => params.onEnd?.();
-
-    window.setTimeout(() => {
-      try {
-        window.speechSynthesis.speak(utterance);
-      } catch {
-        params.onEnd?.();
-      }
-    }, 240);
-
-    return { chimePlayed: true, speechStarted: true };
-  } catch {
-    params.onEnd?.();
-    return { chimePlayed: true, speechStarted: false };
-  }
+  return { chimePlayed: true, speechStarted: true };
 }

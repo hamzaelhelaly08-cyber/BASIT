@@ -280,7 +280,7 @@ export const SplashScreenView: React.FC<SplashScreenViewProps> = ({
             </div>
           </div>
 
-          <div className="relative w-full max-w-[356px] aspect-[16/9] rounded-[22px] bg-[#F5F5F5] shadow-[0_20px_50px_rgba(0,0,0,0.55),0_0_28px_rgba(255,59,207,0.45)] overflow-hidden basit-anim-card-wrap">
+          <div className="relative w-full max-w-[356px] aspect-[16/9] rounded-[22px] bg-[#FFFFFF] shadow-[0_20px_50px_rgba(0,0,0,0.55),0_0_28px_rgba(255,59,207,0.45)] overflow-hidden basit-anim-card-wrap">
             <img
               src={BASIT_WELCOME_SPLASH_IMAGE_SRC}
               alt="كارت باسط الرسمي للمزايا — شريكك في التميز"

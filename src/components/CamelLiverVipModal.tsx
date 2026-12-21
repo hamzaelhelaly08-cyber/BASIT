@@ -178,10 +178,10 @@ export const CamelLiverVipModal: React.FC<CamelLiverVipModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-      <div className="w-full max-w-3xl bg-white rounded-3xl border border-[#D000A8]/25 text-[#111111] shadow-2xl overflow-hidden my-auto flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-0 sm:p-5 overflow-hidden">
+      <div className="w-full max-w-3xl bg-white h-dvh sm:h-auto sm:max-h-[92dvh] rounded-none sm:rounded-3xl border-0 sm:border sm:border-[#D000A8]/25 text-[#111111] shadow-2xl overflow-hidden my-auto flex flex-col">
         {/* Top Hero Image Banner (Untinted Photo + White Caption Header) */}
-        <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-[#FAF9F6] shrink-0">
+        <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-[#FFFFFF] shrink-0">
           <img
             src="/assets/catering/camel_liver_tray.jpg"
             alt="طاسة الكبدة الجملي والسجق البلدي"
@@ -202,7 +202,7 @@ export const CamelLiverVipModal: React.FC<CamelLiverVipModalProps> = ({
         </div>
 
         <div className="px-5 sm:px-6 pt-4 pb-3 border-b border-[#D000A8]/18 bg-white shrink-0">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[11px] font-black mb-1.5">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[11px] font-black mb-1.5">
             <Flame className="w-3.5 h-3.5 text-[#68005F] fill-current" />
             <span>ركن الجملي VIP — إرسال فوري لصاحب المنصة</span>
           </span>
@@ -220,7 +220,7 @@ export const CamelLiverVipModal: React.FC<CamelLiverVipModalProps> = ({
           {!confirmedOrderId ? (
             <form onSubmit={handleBookTable} className="space-y-4">
               {!firebaseUser?.emailVerified && (
-                <div className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/22 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/22 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-bold text-[#111111] flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-[#68005F]" />
                     سجّل دخولك بجوجل لإرسال طلبك مباشرةً لصندوق إشعارات واعتماد المالك
@@ -252,7 +252,7 @@ export const CamelLiverVipModal: React.FC<CamelLiverVipModalProps> = ({
                         className={`p-3.5 rounded-2xl border-2 transition-all cursor-pointer text-center relative ${
                           active
                             ? 'basit-glass-btn-primary text-white border-[#F5B335] shadow-lg'
-                            : 'bg-[#FAF9F6] border-[#D000A8]/22 text-[#111111] hover:border-[#68005F]'
+                            : 'bg-[#FFFFFF] border-[#D000A8]/22 text-[#111111] hover:border-[#68005F]'
                         }`}
                       >
                         {opt.badgeAr && (
@@ -279,14 +279,14 @@ export const CamelLiverVipModal: React.FC<CamelLiverVipModalProps> = ({
                 </div>
 
                 {/* Quantity & Subtotal */}
-                <div className="mt-3 p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/22 flex items-center justify-between">
+                <div className="mt-3 p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/22 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <span className="text-xs font-black text-[#111111]">عدد الصواني:</span>
                     <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-[#D000A8]/25">
                       <button
                         type="button"
                         onClick={() => setQty((q) => Math.max(1, q - 1))}
-                        className="w-7 h-7 rounded-lg bg-[#FAF9F6] hover:bg-white border border-[#D000A8]/20 text-[#68005F] flex items-center justify-center cursor-pointer"
+                        className="w-7 h-7 rounded-lg bg-[#FFFFFF] hover:bg-white border border-[#D000A8]/20 text-[#68005F] flex items-center justify-center cursor-pointer"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
@@ -294,7 +294,7 @@ export const CamelLiverVipModal: React.FC<CamelLiverVipModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setQty((q) => Math.min(20, q + 1))}
-                        className="w-7 h-7 rounded-lg bg-[#FAF9F6] hover:bg-white border border-[#D000A8]/20 text-[#68005F] flex items-center justify-center cursor-pointer"
+                        className="w-7 h-7 rounded-lg bg-[#FFFFFF] hover:bg-white border border-[#D000A8]/20 text-[#68005F] flex items-center justify-center cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -326,7 +326,7 @@ export const CamelLiverVipModal: React.FC<CamelLiverVipModalProps> = ({
                         className={`p-2.5 rounded-xl border text-right transition-all cursor-pointer ${
                           selected
                             ? 'basit-glass-btn-primary text-white border-[#F5B335] shadow-sm'
-                            : 'bg-[#FAF9F6] border-[#D000A8]/20 text-[#111111] hover:border-[#68005F]'
+                            : 'bg-[#FFFFFF] border-[#D000A8]/20 text-[#111111] hover:border-[#68005F]'
                         }`}
                       >
                         <span className="font-black text-[11px] block">{gw.labelAr}</span>
@@ -422,7 +422,7 @@ export const CamelLiverVipModal: React.FC<CamelLiverVipModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleOpenCamelInvoice()}
-                    className="py-3 px-4 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/25 hover:border-[#68005F] text-[#68005F] font-black text-xs shadow-xs transition-all cursor-pointer flex items-center gap-1.5"
+                    className="py-3 px-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/25 hover:border-[#68005F] text-[#68005F] font-black text-xs shadow-xs transition-all cursor-pointer flex items-center gap-1.5"
                   >
                     <FileText className="w-4 h-4" />
                     <span>فاتورة الصنف PDF</span>
@@ -439,7 +439,7 @@ export const CamelLiverVipModal: React.FC<CamelLiverVipModalProps> = ({
               </div>
             </form>
           ) : (
-            <div className="p-6 text-center space-y-4 bg-[#FAF9F6] rounded-3xl border border-[#D000A8]/25">
+            <div className="p-6 text-center space-y-4 bg-[#FFFFFF] rounded-3xl border border-[#D000A8]/25">
               <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-600 flex items-center justify-center mx-auto shadow-xs">
                 <CheckCircle2 className="w-8 h-8" />
               </div>

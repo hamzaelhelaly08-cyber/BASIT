@@ -177,7 +177,7 @@ export const LogisticsComplementaryServicesView: React.FC<
               : 'Request custom commercial proposals (RFQ) across our 7 core hospitality and logistics pillars directly managed through BASIT Central Operations.'}
           </p>
         </div>
-        <div className="lg:col-span-5 min-h-[220px] bg-[#FAF9F6]">
+        <div className="lg:col-span-5 min-h-[220px] bg-[#FFFFFF]">
           <img
             src={LUXURY_OPEN_BUFFET_IMG}
             alt={isRtl ? 'خدمات الضيافة والبوفيه المفتوح والمؤتمرات والوطنية اللوجستية' : 'Luxury Open Buffet, Hospitality and Logistics'}
@@ -371,7 +371,7 @@ export const LogisticsComplementaryServicesView: React.FC<
             {myInquiries.map((inq) => (
               <div
                 key={inq.inquiryId}
-                className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 flex flex-wrap items-center justify-between gap-2"
+                className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 flex flex-wrap items-center justify-between gap-2"
               >
                 <div>
                   <div className="font-black text-[#111111]">
@@ -404,7 +404,7 @@ export const LogisticsComplementaryServicesView: React.FC<
           </div>
         </div>
         <div className="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-[#D000A8]/22 bg-[#FAF9F6]">
+          <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-[#D000A8]/22 bg-[#FFFFFF]">
             <img
               src={PARTNERS_PORTFOLIO_BOARD_IMG}
               alt={isRtl ? 'شعارات الشركات والمؤسسات الشريكة — سابقة الأعمال' : 'Partner Corporate Logos Board'}
@@ -415,7 +415,7 @@ export const LogisticsComplementaryServicesView: React.FC<
             {CORPORATE_PORTFOLIO_SECTORS.map((sec) => (
               <div
                 key={sec.id}
-                className="p-4 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 space-y-2.5"
+                className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-2.5"
               >
                 <div className="flex items-center gap-3">
                   <Service3DIcon iconKey={sec.iconKey} size="md" />

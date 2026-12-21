@@ -40,7 +40,7 @@ export const InteractivePaymentModal: React.FC<InteractivePaymentModalProps> = (
   return (
     <div className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
       <div
-        className="w-full max-w-3xl bg-[#FAF9F6] rounded-t-[32px] sm:rounded-[32px] shadow-2xl border border-[#D000A8]/25 overflow-hidden flex flex-col max-h-[94vh] sm:max-h-[90vh]"
+        className="w-full max-w-3xl bg-[#FFFFFF] rounded-t-[32px] sm:rounded-[32px] shadow-2xl border border-[#D000A8]/25 overflow-hidden flex flex-col max-h-[94vh] sm:max-h-[90vh]"
         dir={isRtl ? 'rtl' : 'ltr'}
       >
         {/* Modal Top Bar Close Handle */}
@@ -54,7 +54,7 @@ export const InteractivePaymentModal: React.FC<InteractivePaymentModalProps> = (
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-[#FAF9F6] hover:bg-white border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer transition-colors"
+            className="w-8 h-8 rounded-full bg-[#FFFFFF] hover:bg-white border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer transition-colors"
             aria-label="Close"
           >
             <X className="w-4 h-4" />

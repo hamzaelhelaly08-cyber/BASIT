@@ -15,6 +15,7 @@ interface SmartVoiceMicButtonProps {
   onAssistantResponse?: (resp: GeminiAssistantResponse) => void;
   onError?: (msg: string) => void;
   compact?: boolean;
+  iconOnly?: boolean;
   labelAr?: string;
 }
 
@@ -50,6 +51,7 @@ export const SmartVoiceMicButton: React.FC<SmartVoiceMicButtonProps> = ({
   onAssistantResponse,
   onError,
   compact = false,
+  iconOnly = false,
   labelAr = 'المايك الاحترافي (إدخال صوتي ذكي)',
 }) => {
   const [recording, setRecording] = useState(false);
@@ -341,43 +343,77 @@ export const SmartVoiceMicButton: React.FC<SmartVoiceMicButtonProps> = ({
 
   return (
     <div className="space-y-1.5 min-w-0">
-      <div className="flex items-center gap-1.5">
-        <button
-          type="button"
-          onClick={toggleRecording}
-          disabled={processing}
-          className={`min-h-[38px] px-3 py-1.5 rounded-xl font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition-all shadow-xs ${
-            recording
-              ? 'bg-rose-600 text-white animate-pulse border-2 border-[#FFD966]'
-              : 'basit-glass-btn-primary text-white hover:brightness-105'
-          } ${compact ? 'w-auto' : 'flex-1'} disabled:opacity-60`}
-        >
-          {processing ? (
-            <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-          ) : recording ? (
-            <Square className="w-3.5 h-3.5 shrink-0 fill-current" />
-          ) : (
-            <Mic className="w-4 h-4 shrink-0" />
-          )}
-          <span className="leading-snug text-center">
-            {processing
-              ? 'جاري التحليل الذكي...'
-              : recording
-                ? `إيقاف وإرسال (${mm}:${ss})`
-                : labelAr}
-          </span>
-        </button>
-
-        {!compact && (
+      <div className={`flex items-center ${iconOnly ? 'justify-center gap-3' : 'gap-1.5'}`}>
+        <div className={iconOnly ? 'flex flex-col items-center gap-1' : 'flex-1 min-w-0 flex'}>
           <button
             type="button"
-            onClick={() => setShowTextFallback((v) => !v)}
-            title="إملاء / أمر كتابي سريع للمساعد الذكي"
-            aria-label="إملاء أو أمر كتابي سريع للمساعد الذكي"
-            className="min-h-[38px] min-w-[38px] rounded-xl bg-white border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer hover:bg-[#FAF9F6] shrink-0"
+            onClick={toggleRecording}
+            disabled={processing}
+            title={labelAr}
+            aria-label={labelAr}
+            className={
+              iconOnly
+                ? `w-11 h-11 rounded-full flex items-center justify-center cursor-pointer transition-all shadow-sm active:scale-95 disabled:opacity-60 ${
+                    recording
+                      ? 'bg-rose-600 text-white animate-pulse border-2 border-[#FFD966]'
+                      : 'basit-glass-btn-primary text-white hover:brightness-105'
+                  }`
+                : `min-h-[38px] px-3 py-1.5 rounded-xl font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition-all shadow-xs ${
+                    recording
+                      ? 'bg-rose-600 text-white animate-pulse border-2 border-[#FFD966]'
+                      : 'basit-glass-btn-primary text-white hover:brightness-105'
+                  } ${compact ? 'w-auto' : 'flex-1'} disabled:opacity-60`
+            }
           >
-            <Keyboard className="w-4 h-4" />
+            {processing ? (
+              <Loader2 className="w-4.5 h-4.5 animate-spin shrink-0" />
+            ) : recording ? (
+              <Square className="w-4 h-4 shrink-0 fill-current" />
+            ) : (
+              <Mic className="w-4.5 h-4.5 shrink-0" />
+            )}
+            {!iconOnly && (
+              <span className="leading-snug text-center">
+                {processing
+                  ? 'جاري التحليل الذكي...'
+                  : recording
+                    ? `إيقاف وإرسال (${mm}:${ss})`
+                    : labelAr}
+              </span>
+            )}
           </button>
+          {iconOnly && (
+            <span className="text-[10px] font-black text-[#4A004F] leading-none whitespace-nowrap">
+              {processing ? 'تحليل...' : recording ? `${mm}:${ss}` : 'مايك ذكي'}
+            </span>
+          )}
+        </div>
+
+        {!compact && (
+          <div className={iconOnly ? 'flex flex-col items-center gap-1' : 'shrink-0'}>
+            <button
+              type="button"
+              onClick={() => setShowTextFallback((v) => !v)}
+              title="إملاء / أمر كتابي سريع للمساعد الذكي"
+              aria-label="إملاء أو أمر كتابي سريع للمساعد الذكي"
+              className={
+                iconOnly
+                  ? `w-11 h-11 rounded-full border flex items-center justify-center cursor-pointer transition-all active:scale-95 ${
+                      showTextFallback
+                        ? 'bg-[#68005F] text-white border-[#68005F]'
+                        : 'bg-[#FFFFFF] border-[#D000A8]/30 text-[#68005F] hover:border-[#68005F]'
+                    }`
+                  : 'min-h-[38px] min-w-[38px] rounded-xl bg-white border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer hover:bg-[#FFFFFF] shrink-0'
+              }
+            >
+              <Keyboard className="w-4.5 h-4.5" />
+            </button>
+            {iconOnly && (
+              <span className="text-[10px] font-black text-[#4A004F] leading-none whitespace-nowrap">
+                كتابة
+              </span>
+            )}
+          </div>
         )}
       </div>
 
@@ -402,13 +438,13 @@ export const SmartVoiceMicButton: React.FC<SmartVoiceMicButtonProps> = ({
       )}
 
       {statusHint && !lastTranscript && (
-        <div className="px-2.5 py-1 rounded-lg bg-[#FAF9F6] border border-[#D000A8]/22 text-[10px] font-bold text-[#111111] leading-snug">
+        <div className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#D000A8]/22 text-[10px] font-bold text-[#111111] leading-snug">
           {statusHint}
         </div>
       )}
 
       {lastTranscript && (
-        <div className="px-2.5 py-1.5 rounded-lg bg-[#FAF9F6] border border-[#D000A8]/22 text-[10px] font-bold text-[#111111] flex items-start gap-1.5 break-words">
+        <div className="px-2.5 py-1.5 rounded-lg bg-[#FFFFFF] border border-[#D000A8]/22 text-[10px] font-bold text-[#111111] flex items-start gap-1.5 break-words">
           <Sparkles className="w-3.5 h-3.5 text-[#68005F] shrink-0 mt-0.5" />
           <span className="min-w-0">الأمر المُلتقط: «{lastTranscript}»</span>
         </div>

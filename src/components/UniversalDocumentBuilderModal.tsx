@@ -5,7 +5,6 @@ import {
   Receipt,
   Plus,
   Trash2,
-  QrCode,
   Edit3,
   Eye,
   CheckCircle2,
@@ -15,6 +14,9 @@ import {
   Maximize2,
   Minimize2,
   Sparkles,
+  FileText,
+  Truck,
+  ShieldCheck,
 } from 'lucide-react';
 import { BASIT_OFFICIAL_LOGO_PNG } from './BasitBrandMark';
 import { RealQrCode } from './RealQrCode';
@@ -77,7 +79,7 @@ export const UniversalDocumentBuilderModal: React.FC<
   onAddAuditLog,
 }) => {
   const [docType, setDocType] = useState<UniversalDocType>(initialType);
-  const [fitToScreen, setFitToScreen] = useState(true);
+  const [zoomMultiplier, setZoomMultiplier] = useState<number>(1);
   const [isEditing, setIsEditing] = useState(false);
   const [geminiModalOpen, setGeminiModalOpen] = useState(false);
   const [isExportingPdf, setIsExportingPdf] = useState(false);
@@ -372,110 +374,156 @@ export const UniversalDocumentBuilderModal: React.FC<
     },
   };
 
+  const docMeta: Record<
+    UniversalDocType,
+    { labelAr: string; Icon: React.FC<{ className?: string }> }
+  > = {
+    quotation: { labelAr: 'عرض سعر', Icon: FileText },
+    delivery_statement: { labelAr: 'تشغيل', Icon: Truck },
+    commercial_invoice: { labelAr: 'فاتورة', Icon: Receipt },
+    e_invoice: { labelAr: 'ETA', Icon: ShieldCheck },
+  };
+
   return (
-    <div className="fixed inset-0 z-50 bg-black/45 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-      <div className="w-full max-w-5xl bg-white rounded-3xl border border-[#D000A8]/25 shadow-2xl flex flex-col max-h-[94vh] overflow-hidden my-auto">
-        {/* Top Control Bar */}
-        <div className="p-3 sm:p-4 bg-[#FAF9F6] text-[#111111] border-b border-[#D000A8]/20 flex flex-wrap items-center justify-between gap-3 print:hidden">
-          <div className="flex items-center gap-3">
-            <div className="basit-icon-frame-3d w-10 h-10 rounded-2xl text-[#68005F] flex items-center justify-center">
-              <Receipt className="w-5 h-5" />
+    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-md flex items-center justify-center p-0 sm:p-4 overflow-hidden">
+      <div className="w-full max-w-5xl bg-[#FFFFFF] h-dvh sm:h-auto sm:max-h-[96dvh] rounded-none sm:rounded-[26px] border-0 sm:border sm:border-[#D000A8]/22 shadow-2xl flex flex-col overflow-hidden">
+        {/* Compact Header Title + Close Circle */}
+        <div className="px-3.5 pt-3 pb-2 bg-[#FFFFFF] border-b border-[#D000A8]/12 flex items-center justify-between gap-2.5 print:hidden">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#4A004F] via-[#9B0087] to-[#D000A8] text-white border border-[#F5B335] flex items-center justify-center shrink-0 shadow-xs">
+              <Receipt className="w-4.5 h-4.5" />
             </div>
-            <div>
-              <h3 className="font-black text-sm sm:text-base text-[#68005F]">
-                منظومة إنشاء وتنزيل عروض الأسعار والفواتير PDF
+            <div className="min-w-0">
+              <h3 className="font-black text-[13px] sm:text-sm text-[#4A004F] truncate leading-tight">
+                منشئ عروض الأسعار والفواتير
               </h3>
-              <p className="text-[11px] font-semibold text-[#111111]">
-                معاينة A4 RTL · تصدير ملف PDF حقيقي · طباعة متعددة الصفحات
+              <p className="text-[10.5px] font-bold text-[#111111]/65 truncate tabular-nums">
+                {docNumber} · A4 PDF · {itemPages.length} صفحة
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="إغلاق"
+            title="إغلاق"
+            className="w-10 h-10 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 hover:border-[#68005F] text-[#4A004F] flex items-center justify-center transition-all cursor-pointer shrink-0 active:scale-95"
+          >
+            <X className="w-4.5 h-4.5" />
+          </button>
+        </div>
+
+        {/* Circular Icon Action Dock (Single clean row, zero stacked pill clutter) */}
+        <div className="px-2.5 sm:px-5 py-2.5 bg-[#FFFFFF] border-b border-[#D000A8]/12 print:hidden">
+          <div className="grid grid-cols-5 gap-1.5 max-w-[460px] mx-auto">
             <button
               type="button"
               onClick={() => setGeminiModalOpen(true)}
-              className="px-3 py-2 rounded-xl text-xs font-black basit-glass-btn-primary text-white flex items-center gap-1.5 cursor-pointer shadow-xs"
+              aria-label="مساعد Gemini الصوتي"
+              title="مساعد Gemini الصوتي"
+              className="flex flex-col items-center gap-1 cursor-pointer group active:scale-95 transition-transform focus:outline-none"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>مساعد Gemini الصوتي</span>
+              <span className="w-11 h-11 rounded-full basit-glass-btn-primary text-white flex items-center justify-center shadow-xs group-focus-visible:ring-2 group-focus-visible:ring-[#D000A8]/50">
+                <Sparkles className="w-4.5 h-4.5 text-[#FFD966]" />
+              </span>
+              <span className="text-[10px] font-black text-[#4A004F] leading-none">
+                Gemini
+              </span>
             </button>
 
-            {!isLandscapeMenu && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => setFitToScreen((p) => !p)}
-                  className="px-3 py-2 rounded-xl text-xs font-extrabold bg-white border border-[#D000A8]/25 text-[#111111] hover:border-[#68005F] transition-all flex items-center gap-1.5 cursor-pointer"
-                >
-                  {fitToScreen ? (
-                    <Maximize2 className="w-3.5 h-3.5 text-[#68005F]" />
-                  ) : (
-                    <Minimize2 className="w-3.5 h-3.5 text-[#68005F]" />
-                  )}
-                  <span>{fitToScreen ? 'حجم 100%' : 'ملائمة الشاشة'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsEditing((p) => !p)}
-                  className={`px-3 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer ${
-                    isEditing
-                      ? 'basit-glass-btn-primary text-white'
-                      : 'bg-white border border-[#D000A8]/25 text-[#111111] hover:border-[#68005F]'
-                  }`}
-                >
-                  {isEditing ? (
-                    <>
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>معاينة عرض السعر</span>
-                    </>
-                  ) : (
-                    <>
-                      <Edit3 className="w-3.5 h-3.5 text-[#68005F]" />
-                      <span>تعديل البنود والبيانات</span>
-                    </>
-                  )}
-                </button>
-              </>
-            )}
+            <button
+              type="button"
+              onClick={() =>
+                setZoomMultiplier((prev) => (prev < 1.3 ? 1.5 : prev < 1.85 ? 2 : 1))
+              }
+              aria-label={zoomMultiplier > 1.02 ? 'ملاءمة الشاشة' : 'تكبير الفاتورة'}
+              title={zoomMultiplier > 1.02 ? 'ملاءمة الشاشة' : 'تكبير الفاتورة'}
+              className="flex flex-col items-center gap-1 cursor-pointer group active:scale-95 transition-transform focus:outline-none"
+            >
+              <span
+                className={`w-11 h-11 rounded-full border flex items-center justify-center transition-colors group-focus-visible:ring-2 group-focus-visible:ring-[#D000A8]/50 ${
+                  zoomMultiplier > 1.02
+                    ? 'bg-[#68005F] border-[#68005F] text-white'
+                    : 'bg-[#FFFFFF] border-[#D000A8]/35 text-[#68005F]'
+                }`}
+              >
+                {zoomMultiplier > 1.02 ? (
+                  <Minimize2 className="w-4.5 h-4.5" />
+                ) : (
+                  <Maximize2 className="w-4.5 h-4.5" />
+                )}
+              </span>
+              <span className="text-[10px] font-black text-[#4A004F] leading-none tabular-nums">
+                {zoomMultiplier > 1.02 ? `${Math.round(zoomMultiplier * 100)}%` : 'تكبير'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsEditing((p) => !p)}
+              aria-label={isEditing ? 'معاينة الوثيقة' : 'تعديل البنود والبيانات'}
+              title={isEditing ? 'معاينة الوثيقة' : 'تعديل البنود والبيانات'}
+              className="flex flex-col items-center gap-1 cursor-pointer group active:scale-95 transition-transform focus:outline-none"
+            >
+              <span
+                className={`w-11 h-11 rounded-full border flex items-center justify-center transition-colors group-focus-visible:ring-2 group-focus-visible:ring-[#D000A8]/50 ${
+                  isEditing
+                    ? 'basit-glass-btn-primary text-white border-transparent'
+                    : 'bg-[#FFFFFF] border-[#D000A8]/35 text-[#68005F]'
+                }`}
+              >
+                {isEditing ? (
+                  <Eye className="w-4.5 h-4.5" />
+                ) : (
+                  <Edit3 className="w-4.5 h-4.5" />
+                )}
+              </span>
+              <span className="text-[10px] font-black text-[#4A004F] leading-none">
+                {isEditing ? 'معاينة' : 'تعديل'}
+              </span>
+            </button>
 
             <button
               type="button"
               onClick={handleDownloadPDF}
               disabled={isExportingPdf}
-              className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer shadow-md"
+              aria-label="تنزيل PDF"
+              title="تنزيل PDF"
+              className="flex flex-col items-center gap-1 cursor-pointer disabled:opacity-60 group active:scale-95 transition-transform focus:outline-none"
             >
-              {isExportingPdf ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              ) : (
-                <Download className="w-3.5 h-3.5" />
-              )}
-              <span>{isExportingPdf ? 'جاري التحميل...' : 'تنزيل PDF'}</span>
+              <span className="w-11 h-11 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-300/60 flex items-center justify-center shadow-xs group-focus-visible:ring-2 group-focus-visible:ring-emerald-400">
+                {isExportingPdf ? (
+                  <Loader2 className="w-4.5 h-4.5 animate-spin" />
+                ) : (
+                  <Download className="w-4.5 h-4.5" />
+                )}
+              </span>
+              <span className="text-[10px] font-black text-emerald-700 leading-none">
+                PDF
+              </span>
             </button>
 
             <button
               type="button"
               onClick={handlePrint}
-              className="px-4 py-2 rounded-xl basit-glass-btn-primary text-white text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer"
+              aria-label="طباعة A4"
+              title="طباعة A4"
+              className="flex flex-col items-center gap-1 cursor-pointer group active:scale-95 transition-transform focus:outline-none"
             >
-              <Printer className="w-3.5 h-3.5" />
-              <span>طباعة A4</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="إغلاق"
-              className="w-9 h-9 rounded-full bg-white border border-[#D000A8]/25 hover:border-[#68005F] text-[#111111] flex items-center justify-center transition-all cursor-pointer"
-            >
-              <X className="w-4 h-4" />
+              <span className="w-11 h-11 rounded-full bg-[#4A004F] hover:bg-[#68005F] text-white border border-[#F5B335]/80 flex items-center justify-center shadow-xs group-focus-visible:ring-2 group-focus-visible:ring-[#D000A8]/50">
+                <Printer className="w-4.5 h-4.5" />
+              </span>
+              <span className="text-[10px] font-black text-[#4A004F] leading-none">
+                طباعة
+              </span>
             </button>
           </div>
         </div>
 
-        {/* Document Type Selector Ribbon */}
-        <div className="px-4 sm:px-6 py-2.5 bg-white border-b border-[#D000A8]/15 flex flex-wrap items-center justify-between gap-2 text-xs font-bold print:hidden">
-          <div className="flex items-center gap-1.5 overflow-x-auto">
+        {/* Circular Document Type Selector (4 crisp even circles — zero horizontal scrollbar!) */}
+        <div className="px-3 sm:px-5 py-2.5 bg-[#FFFFFF] border-b border-[#D000A8]/12 print:hidden space-y-2.5">
+          <div className="grid grid-cols-4 gap-2 max-w-[420px] mx-auto">
             {(
               [
                 'quotation',
@@ -483,54 +531,79 @@ export const UniversalDocumentBuilderModal: React.FC<
                 'commercial_invoice',
                 'e_invoice',
               ] as UniversalDocType[]
-            ).map((type) => (
-              <button
-                key={type}
-                type="button"
-                onClick={() => {
-                  setDocType(type);
-                  setPdfFeedback(null);
-                  setIsEditing(false);
-                  setDocNumber(
-                    `${
-                      type === 'quotation'
-                        ? 'QUOT'
-                        : type === 'e_invoice'
-                        ? 'ETA'
-                        : 'DOC'
-                    }-2026-${Math.floor(100 + Math.random() * 899)}`
-                  );
-                }}
-                className={`px-3.5 py-1.5 rounded-xl transition-all cursor-pointer whitespace-nowrap ${
-                  docType === type
-                    ? 'basit-glass-btn-primary text-white shadow-xs'
-                    : 'bg-[#FAF9F6] border border-[#D000A8]/20 text-[#111111] hover:border-[#68005F]'
-                }`}
-              >
-                {titles[type].badge}
-              </button>
-            ))}
+            ).map((type) => {
+              const { labelAr, Icon } = docMeta[type];
+              const isActive = docType === type;
+              return (
+                <button
+                  key={type}
+                  type="button"
+                  onClick={() => {
+                    setDocType(type);
+                    setPdfFeedback(null);
+                    setIsEditing(false);
+                    setDocNumber(
+                      `${
+                        type === 'quotation'
+                          ? 'QUOT'
+                          : type === 'e_invoice'
+                          ? 'ETA'
+                          : 'DOC'
+                      }-2026-${Math.floor(100 + Math.random() * 899)}`
+                    );
+                  }}
+                  aria-pressed={isActive}
+                  className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform"
+                >
+                  <span
+                    className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all ${
+                      isActive
+                        ? 'basit-glass-btn-primary text-white border-transparent shadow-sm scale-105'
+                        : 'bg-[#FFFFFF] border-[#D000A8]/25 text-[#68005F] hover:border-[#D000A8]'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
+                  </span>
+                  <span
+                    className={`text-[10px] leading-none whitespace-nowrap ${
+                      isActive ? 'font-black text-[#68005F]' : 'font-bold text-[#111111]/75'
+                    }`}
+                  >
+                    {labelAr}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           {isEditing && (
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="w-56">
-                <SmartVoiceMicButton
-                  context={`doc_builder_${docType}`}
-                  mode="assistant"
-                  labelAr="إملاء فاتورة أو بند بالمايك"
-                  onParsed={() => {}}
-                  onAssistantResponse={applyGeminiActionToBuilder}
-                  onError={(msg) => setPdfFeedback({ type: 'error', text: msg })}
-                />
-              </div>
+            <div className="pt-2 border-t border-[#D000A8]/10 flex items-start justify-center gap-4">
+              <SmartVoiceMicButton
+                context={`doc_builder_${docType}`}
+                mode="assistant"
+                iconOnly
+                labelAr="إملاء فاتورة أو بند بالمايك"
+                onParsed={() => {}}
+                onAssistantResponse={applyGeminiActionToBuilder}
+                onError={(msg) => setPdfFeedback({ type: 'error', text: msg })}
+              />
+
               <button
                 type="button"
                 onClick={handleAddItem}
-                className="px-3 py-1.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] font-extrabold flex items-center gap-1 cursor-pointer hover:border-[#68005F]"
+                aria-label="إضافة بند جديد"
+                title="إضافة بند جديد"
+                className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform shrink-0"
               >
-                <Plus className="w-3.5 h-3.5" />
-                <span>إضافة بند للاختبار ({items.length})</span>
+                <span className="relative w-11 h-11 rounded-full bg-[#FFFFFF] border border-[#D000A8]/35 text-[#68005F] hover:border-[#68005F] flex items-center justify-center">
+                  <Plus className="w-5 h-5" />
+                  <span className="absolute -top-1 -end-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#D000A8] text-white text-[9.5px] font-black flex items-center justify-center tabular-nums border border-white">
+                    {items.length}
+                  </span>
+                </span>
+                <span className="text-[10px] font-black text-[#4A004F] leading-none whitespace-nowrap">
+                  إضافة بند
+                </span>
               </button>
             </div>
           )}
@@ -565,7 +638,7 @@ export const UniversalDocumentBuilderModal: React.FC<
         {/* Paginated A4 Sheets Viewport */}
         <div
           dir={isRtl ? 'rtl' : 'ltr'}
-          className="flex-1 overflow-y-auto p-3 sm:p-6 bg-[#FAF9F6] space-y-5"
+          className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-none px-1.5 py-2.5 sm:p-5 bg-[#FFFFFF] space-y-4 pb-safe"
         >
           {itemPages.map((pageRows, pageIndex) => {
             const isFirstPage = pageIndex === 0;
@@ -576,14 +649,15 @@ export const UniversalDocumentBuilderModal: React.FC<
               <ResponsiveA4SheetScaler
                 key={`ub-a4-scale-${pageIndex}`}
                 targetWidthPx={794}
-                fitToScreen={fitToScreen}
+                zoomMultiplier={zoomMultiplier}
+                onZoomMultiplierChange={setZoomMultiplier}
               >
                 <div
                   ref={(el) => {
                     pageRefs.current[pageIndex] = el;
                   }}
                   dir="rtl"
-                  className="ce-a4-page w-[794px] bg-white text-slate-900 px-8 py-7 shadow-2xl border border-slate-300 flex flex-col justify-between space-y-4"
+                  className="ce-a4-page w-[794px] bg-white text-slate-900 px-8 py-7 shadow-lg border border-slate-200 flex flex-col justify-between space-y-4"
                   style={{ minHeight: '1120px', fontFamily: 'Cairo, sans-serif' }}
                 >
                   <div className="space-y-4">
@@ -621,8 +695,14 @@ export const UniversalDocumentBuilderModal: React.FC<
                       </div>
 
                       <div className="flex items-center gap-3 shrink-0">
-                        <div className="w-11 h-11 rounded-lg bg-white p-1 border border-[#CBD5E1]">
-                          <QrCode className="w-full h-full text-[#16365C]" />
+                        <div className="w-12 h-12 rounded-lg bg-white p-1 border border-[#CBD5E1] flex items-center justify-center overflow-hidden">
+                          <RealQrCode
+                            value={`BASIT|${docType}|${docNumber}|${docDate}|${grandTotal}`}
+                            size={40}
+                            darkColor="#16365C"
+                            lightColor="#FFFFFF"
+                            alt={`QR ${docNumber}`}
+                          />
                         </div>
                         <div className="text-left text-[11px] leading-relaxed">
                           <div className="font-mono font-black text-[#16365C]">{docNumber}</div>
@@ -691,7 +771,7 @@ export const UniversalDocumentBuilderModal: React.FC<
                         </div>
                       </div>
 
-                      <div className="p-3.5 rounded-xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-white">
+                      <div className="p-3.5 rounded-xl border border-slate-200 grid grid-cols-2 gap-3 text-xs bg-white">
                         <div>
                           <span className="text-[10px] text-slate-500 font-bold block">
                             الجهة المستفيدة / العميل:
@@ -871,8 +951,8 @@ export const UniversalDocumentBuilderModal: React.FC<
                   {/* Totals & Signatures on Last Page */}
                   {isLastPage && (
                     <div className="ce-keep-together space-y-5">
-                      <div className="flex flex-col sm:flex-row justify-between items-start gap-4 pt-3 border-t border-slate-200">
-                        <div className="w-full sm:w-1/2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+                      <div className="flex flex-row justify-between items-start gap-4 pt-3 border-t border-slate-200">
+                        <div className="w-[54%] p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
                           <span className="font-bold text-slate-800 block">
                             ملاحظات وشروط التوريد:
                           </span>
@@ -888,7 +968,7 @@ export const UniversalDocumentBuilderModal: React.FC<
                           )}
                         </div>
 
-                        <div className="w-full sm:w-2/5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5 tabular-nums">
+                        <div className="w-[42%] p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5 tabular-nums">
                           <div className="flex justify-between">
                             <span className="text-slate-600">إجمالي البنود:</span>
                             <span className="font-bold text-slate-900">

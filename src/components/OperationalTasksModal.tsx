@@ -166,13 +166,13 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 backdrop-blur-md animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 bg-black/45 backdrop-blur-md animate-in fade-in duration-200 overflow-hidden">
       <div
-        className="w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-[#D000A8]/25 overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-2xl bg-white h-dvh sm:h-auto sm:max-h-[90dvh] rounded-none sm:rounded-3xl shadow-2xl border-0 sm:border sm:border-[#D000A8]/25 overflow-hidden flex flex-col"
         dir={isRtl ? 'rtl' : 'ltr'}
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-[#D000A8]/15 flex items-center justify-between bg-[#FAF9FB]">
+        <div className="p-4 sm:p-5 border-b border-[#D000A8]/15 flex items-center justify-between bg-[#FFFFFF]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl basit-icon-frame-3d bg-white text-[#68005F] flex items-center justify-center">
               <ClipboardList className="w-5 h-5" />
@@ -208,7 +208,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
           {/* Add New Task Form */}
           <form
             onSubmit={handleAddTask}
-            className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 space-y-3"
+            className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-3"
           >
             <div className="flex items-center justify-between flex-wrap gap-2">
               <h5 className="font-bold text-xs text-[#68005F] flex items-center gap-1.5">
@@ -291,7 +291,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
             </div>
 
             {tasks.length === 0 ? (
-              <div className="p-8 text-center rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/15 text-[#4A4A4A] text-xs">
+              <div className="p-8 text-center rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 text-[#4A4A4A] text-xs">
                 {isRtl
                   ? 'لا توجد مهام تشغيلية حالياً. أضف مهمتك الأولى بالأعلى.'
                   : 'No operational tasks yet.'}
@@ -305,7 +305,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                       key={task.id}
                       className={`p-3.5 rounded-2xl border transition-all flex items-start gap-3 ${
                         isCompleted
-                          ? 'bg-[#FAF9FB] border-[#D000A8]/15 opacity-70'
+                          ? 'bg-[#FFFFFF] border-[#D000A8]/15 opacity-70'
                           : 'bg-white border-[#D000A8]/20 hover:border-[#68005F] shadow-xs'
                       }`}
                     >
@@ -362,7 +362,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-[#D000A8]/15 bg-[#FAF9FB] flex items-center justify-between text-xs">
+        <div className="p-4 border-t border-[#D000A8]/15 bg-[#FFFFFF] flex items-center justify-between text-xs">
           <span className="text-[#4A4A4A] text-[11px]">
             {isRtl ? 'إدارة المهام التشغيلية المحلية — باسط' : 'BASIT Local Operational Task Manager'}
           </span>
@@ -415,7 +415,7 @@ export const OperationalTasksModal: React.FC<OperationalTasksModalProps> = ({
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#FAF9FB] text-xs font-semibold text-[#111111] border border-[#D000A8]/18">
+              <div className="p-3 rounded-xl bg-[#FFFFFF] text-xs font-semibold text-[#111111] border border-[#D000A8]/18">
                 "{confirmModal.task.title}"
               </div>
 

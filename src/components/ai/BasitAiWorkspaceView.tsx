@@ -36,6 +36,7 @@ import {
   type StudioDecisionPresetId,
   type StudioSemanticMatch,
 } from '../../services/geminiStudioService';
+import { NARRATOR_VOICE_LABELS } from '../../services/narratorVoiceService';
 import { Basit3DShowcaseView } from './Basit3DShowcaseView';
 
 export type AiStudioTabId = 'chat' | 'voice' | 'transcribe' | 'search' | 'decide' | '3d';
@@ -62,7 +63,7 @@ const CHAT_PRESETS: { id: StudioChatPresetId; ar: string; en: string }[] = [
   { id: 'healthy', ar: 'باسط هيلثي', en: 'Healthy' },
 ];
 
-const LIVE_VOICES = ['Zephyr', 'Kore', 'Puck', 'Aoede', 'Charon', 'Fenrir', 'Orus'] as const;
+const LIVE_VOICES = ['Kore', 'Aoede', 'Leda', 'Zephyr', 'Puck', 'Charon', 'Fenrir', 'Orus'] as const;
 
 const DECISION_SAMPLES: Record<StudioDecisionPresetId, { ar: string; en: string }> = {
   catering_rfq: {
@@ -286,7 +287,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
   // =========================================================================
   // TAB 2: Live Bidirectional Voice (gemini-4-live)
   // =========================================================================
-  const [liveVoiceName, setLiveVoiceName] = useState<(typeof LIVE_VOICES)[number]>('Zephyr');
+  const [liveVoiceName, setLiveVoiceName] = useState<(typeof LIVE_VOICES)[number]>('Kore');
   const [voiceConnected, setVoiceConnected] = useState(false);
   const [voiceConnecting, setVoiceConnecting] = useState(false);
   const [voiceStatusMsg, setVoiceStatusMsg] = useState<string>('');
@@ -427,7 +428,9 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
           setVoiceConnecting(false);
           setVoiceConnected(true);
           setVoiceStatusMsg(
-            isRtl ? `متصل الآن بصوت ${liveVoiceName} — تحدث مباشرة` : `Connected (${liveVoiceName}) — Speak now`
+            isRtl
+              ? `متصل الآن بصوت ${NARRATOR_VOICE_LABELS[liveVoiceName].ar} — تحدثي أو تحدث مباشرة`
+              : `Connected (${NARRATOR_VOICE_LABELS[liveVoiceName].en}) — Speak now`
           );
 
           const source = micCtx.createMediaStreamSource(stream);
@@ -803,7 +806,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                 className={`min-h-[42px] px-2 py-1.5 rounded-xl text-[11px] font-black flex items-center justify-center gap-1.5 cursor-pointer transition-all text-center leading-tight ${
                   active
                     ? 'basit-glass-btn-primary text-white shadow-sm'
-                    : 'bg-[#FAF9F6] border border-[#D000A8]/20 text-[#111111] hover:border-[#68005F]'
+                    : 'bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] hover:border-[#68005F]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -820,7 +823,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
       {activeTab === 'chat' && (
         <section className="rounded-2xl bg-white border border-[#D000A8]/22 overflow-hidden shadow-sm flex flex-col">
           {/* Controls bar */}
-          <div className="p-3 bg-[#FAF9F6] border-b border-[#D000A8]/15 space-y-2">
+          <div className="p-3 bg-[#FFFFFF] border-b border-[#D000A8]/15 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 flex-wrap">
                 <button
@@ -889,7 +892,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
           </div>
 
           {/* Messages */}
-          <div ref={chatFeedRef} className="h-[320px] overflow-y-auto p-3.5 space-y-2.5 bg-[#FAF9F6]">
+          <div ref={chatFeedRef} className="h-[320px] overflow-y-auto p-3.5 space-y-2.5 bg-[#FFFFFF]">
             {chatMessages.map((msg) => (
               <div
                 key={msg.id}
@@ -945,7 +948,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                   ? 'اسأل عن التموين، باسط زيرو، التصدير أو البرامج...'
                   : 'Ask about catering, BASIT ZERO, export, or plans...'
               }
-              className="flex-1 min-w-0 min-h-[42px] px-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:outline-none focus:border-[#68005F]"
+              className="flex-1 min-w-0 min-h-[42px] px-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:outline-none focus:border-[#68005F]"
             />
             <button
               type="submit"
@@ -992,10 +995,10 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                   className={`px-2.5 py-1 rounded-lg text-[10.5px] font-black cursor-pointer disabled:opacity-60 ${
                     liveVoiceName === v
                       ? 'basit-glass-btn-primary text-white'
-                      : 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/20'
+                      : 'bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/20'
                   }`}
                 >
-                  {v}
+                  {isRtl ? NARRATOR_VOICE_LABELS[v].ar : NARRATOR_VOICE_LABELS[v].en}
                 </button>
               ))}
             </div>
@@ -1030,7 +1033,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
           </button>
 
           {voiceStatusMsg && (
-            <div className="text-[11px] font-bold text-[#68005F] bg-[#FAF9F6] border border-[#D000A8]/25 rounded-xl px-3 py-2">
+            <div className="text-[11px] font-bold text-[#68005F] bg-[#FFFFFF] border border-[#D000A8]/25 rounded-xl px-3 py-2">
               {voiceStatusMsg}
             </div>
           )}
@@ -1076,7 +1079,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
             </form>
           )}
 
-          <div className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/18 p-3 min-h-[140px] max-h-[240px] overflow-y-auto space-y-2">
+          <div className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 p-3 min-h-[140px] max-h-[240px] overflow-y-auto space-y-2">
             {voiceCaptions.length === 0 ? (
               <p className="text-[11px] text-[#4A4A4A] text-center py-6">
                 {isRtl
@@ -1149,14 +1152,14 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                     void navigator.clipboard.writeText(liveTransText);
                     onShowToast?.(isRtl ? 'تم نسخ النص المفرّغ.' : 'Transcript copied.');
                   }}
-                  className="min-h-[42px] px-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-xs font-black flex items-center gap-1 cursor-pointer"
+                  className="min-h-[42px] px-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-xs font-black flex items-center gap-1 cursor-pointer"
                 >
                   <Copy className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
 
-            <div className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/18 p-3 min-h-[90px] max-h-[160px] overflow-y-auto text-xs leading-relaxed text-[#111111]">
+            <div className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 p-3 min-h-[90px] max-h-[160px] overflow-y-auto text-xs leading-relaxed text-[#111111]">
               {liveTransText || (
                 <span className="text-[#4A4A4A]">
                   {isRtl ? 'ابدأ الإملاء ليتم تفريغ كلماتك لحظياً...' : 'Start live mic to stream real-time transcription...'}
@@ -1185,7 +1188,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                 className={`px-2.5 py-1 rounded-lg text-[10.5px] font-black cursor-pointer ${
                   fileTransMode === 'verbatim'
                     ? 'basit-glass-btn-primary text-white'
-                    : 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/20'
+                    : 'bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/20'
                 }`}
               >
                 {isRtl ? 'تفريغ حرفي' : 'Verbatim'}
@@ -1196,7 +1199,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                 className={`px-2.5 py-1 rounded-lg text-[10.5px] font-black cursor-pointer ${
                   fileTransMode === 'summary'
                     ? 'basit-glass-btn-primary text-white'
-                    : 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/20'
+                    : 'bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/20'
                 }`}
               >
                 {isRtl ? 'تفريغ + ملخص بنود' : 'Verbatim + Summary'}
@@ -1204,7 +1207,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
             </div>
 
             <div className="grid grid-cols-2 gap-2">
-              <label className="min-h-[42px] px-3 rounded-xl bg-[#FAF9F6] hover:border-[#68005F] border border-[#D000A8]/25 text-[#111111] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer text-center leading-tight">
+              <label className="min-h-[42px] px-3 rounded-xl bg-[#FFFFFF] hover:border-[#68005F] border border-[#D000A8]/25 text-[#111111] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer text-center leading-tight">
                 <Upload className="w-4 h-4 text-[#68005F] shrink-0" />
                 <span>{isRtl ? 'رفع ملف صوتي' : 'Upload Audio'}</span>
                 <input
@@ -1262,7 +1265,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
             )}
 
             {fileTransResult && (
-              <div className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/22 p-3 space-y-2">
+              <div className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/22 p-3 space-y-2">
                 <div className="flex items-center justify-between text-[10.5px] font-black text-[#68005F]">
                   <span>{isRtl ? 'نتيجة التفريغ:' : 'Transcription Output:'}</span>
                   <button
@@ -1314,11 +1317,11 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                     ? 'مثال: عايز افتح مطبخ منزلي أو تصدير برتقال لأوروبا...'
                     : 'e.g., open a home kitchen or ship oranges to Europe...'
                 }
-                className="flex-1 min-w-0 min-h-[42px] px-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:outline-none focus:border-[#68005F]"
+                className="flex-1 min-w-0 min-h-[42px] px-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:outline-none focus:border-[#68005F]"
               />
               <label
                 title={isRtl ? 'إرفاق صورة للبحث' : 'Attach image'}
-                className="w-[42px] h-[42px] rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer shrink-0 hover:border-[#68005F]"
+                className="w-[42px] h-[42px] rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer shrink-0 hover:border-[#68005F]"
               >
                 <ImagePlus className="w-4 h-4" />
                 <input
@@ -1344,7 +1347,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
             </div>
 
             {searchImagePreview && (
-              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/20 p-2">
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 p-2">
                 <div className="flex items-center gap-2">
                   <img
                     src={searchImagePreview}
@@ -1396,7 +1399,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                 return (
                   <div
                     key={item.id}
-                    className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/20 p-3 space-y-1.5"
+                    className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 p-3 space-y-1.5"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
@@ -1464,7 +1467,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                 className={`py-1.5 px-2 rounded-xl text-[10.5px] font-black cursor-pointer ${
                   decidePreset === opt.id
                     ? 'basit-glass-btn-primary text-white'
-                    : 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/20'
+                    : 'bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/20'
                 }`}
               >
                 {isRtl ? opt.ar : opt.en}
@@ -1477,7 +1480,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
             value={decideInput}
             onChange={(e) => setDecideInput(e.target.value)}
             placeholder={isRtl ? 'اكتب تفاصيل الطلب هنا لتقييمه...' : 'Paste request details to score & classify...'}
-            className="w-full rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 p-3 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:outline-none focus:border-[#68005F]"
+            className="w-full rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 p-3 text-xs font-bold text-[#111111] placeholder:text-[#4A4A4A] focus:outline-none focus:border-[#68005F]"
           />
 
           <button
@@ -1541,7 +1544,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                     : 'General';
 
                 return (
-                  <div key={key} className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/20 p-3 space-y-2">
+                  <div key={key} className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 p-3 space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-[11.5px] font-black text-[#68005F] leading-snug">
                         {questionTitle}

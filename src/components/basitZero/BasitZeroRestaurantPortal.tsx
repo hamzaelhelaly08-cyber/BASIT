@@ -143,7 +143,7 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
         </select>
 
         {portal && (
-          <span className="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black">
+          <span className="px-2.5 py-1 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black">
             صلاحيتك: {portal.callerRole}
           </span>
         )}
@@ -166,7 +166,7 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
               className={`min-h-[44px] rounded-xl text-[11px] font-black flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors ${
                 tab === t.id
                   ? 'basit-glass-btn-primary text-white'
-                  : 'bg-[#FAF9F6] text-[#111111] hover:text-[#68005F]'
+                  : 'bg-[#FFFFFF] text-[#111111] hover:text-[#68005F]'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -254,12 +254,12 @@ export const BasitZeroRestaurantPortal: React.FC<BasitZeroRestaurantPortalProps>
                           {ord.deliveryZone} — {ord.deliveryAddress}
                         </div>
                       </div>
-                      <span className="px-2 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black">
+                      <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black">
                         {ord.status}
                       </span>
                     </div>
 
-                    <div className="text-xs bg-[#FAF9F6] border border-[#D000A8]/18 text-[#111111] p-2.5 rounded-xl">
+                    <div className="text-xs bg-[#FFFFFF] border border-[#D000A8]/18 text-[#111111] p-2.5 rounded-xl">
                       {ord.itemsSummary}
                     </div>
 

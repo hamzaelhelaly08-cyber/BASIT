@@ -418,7 +418,7 @@ export const OffersZoneView: React.FC<OffersZoneViewProps> = ({
                 {FRIDAY_EXCLUSIVE_OFFER_META.items.map((item, idx) => (
                   <div
                     key={item.id}
-                    className="group p-4 rounded-2xl bg-[#FAF9F6] flex items-center gap-3.5 transition-transform duration-200 hover:-translate-y-0.5"
+                    className="group p-4 rounded-2xl bg-[#FFFFFF] flex items-center gap-3.5 transition-transform duration-200 hover:-translate-y-0.5"
                   >
                     <img
                       src={bundleThumbImages[idx % bundleThumbImages.length]}
@@ -621,7 +621,7 @@ export const OffersZoneView: React.FC<OffersZoneViewProps> = ({
                 type="button"
                 onClick={() => setFridayBookingOpen(false)}
                 aria-label={isRtl ? 'إغلاق' : 'Close'}
-                className="w-10 h-10 rounded-xl bg-[#FAF9F6] text-[#68005F] flex items-center justify-center cursor-pointer shrink-0"
+                className="w-10 h-10 rounded-xl bg-[#FFFFFF] text-[#68005F] flex items-center justify-center cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -635,7 +635,7 @@ export const OffersZoneView: React.FC<OffersZoneViewProps> = ({
               />
             </div>
 
-            <ul className="space-y-2 text-xs text-[#111111] bg-[#FAF9F6] rounded-2xl p-3.5">
+            <ul className="space-y-2 text-xs text-[#111111] bg-[#FFFFFF] rounded-2xl p-3.5">
               {FRIDAY_EXCLUSIVE_OFFER_META.items.map((item) => (
                 <li key={item.id} className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#68005F] shrink-0 mt-0.5" />
@@ -660,7 +660,7 @@ export const OffersZoneView: React.FC<OffersZoneViewProps> = ({
                   value={claimNote}
                   onChange={(e) => setClaimNote(e.target.value)}
                   placeholder={isRtl ? 'مثال: تسليم يوم الجمعة — العاشر من رمضان' : 'e.g. Friday pickup'}
-                  className="min-h-[44px] w-full px-3 rounded-xl bg-[#FAF9F6] text-xs focus:outline-none"
+                  className="min-h-[44px] w-full px-3 rounded-xl bg-[#FFFFFF] text-xs focus:outline-none"
                 />
               </div>
             )}
@@ -705,7 +705,7 @@ export const OffersZoneView: React.FC<OffersZoneViewProps> = ({
                     onEnableFridayReminder();
                     setFridayBookingOpen(false);
                   }}
-                  className="min-h-[42px] w-full rounded-full bg-[#FAF9F6] text-[#68005F] text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
+                  className="min-h-[42px] w-full rounded-full bg-[#FFFFFF] text-[#68005F] text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Bell className="w-4 h-4 text-[#D000A8]" />
                   <span>{isRtl ? 'إضافة تذكير أسبوعي كل يوم جمعة' : 'Remind Me Every Friday'}</span>
@@ -740,7 +740,7 @@ export const OffersZoneView: React.FC<OffersZoneViewProps> = ({
                 type="button"
                 onClick={() => setSelectedPartner(null)}
                 aria-label={isRtl ? 'إغلاق' : 'Close'}
-                className="w-9 h-9 rounded-xl bg-[#FAF9F6] text-[#68005F] flex items-center justify-center cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-[#FFFFFF] text-[#68005F] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -809,7 +809,7 @@ export const OffersZoneView: React.FC<OffersZoneViewProps> = ({
                 type="button"
                 onClick={() => setSelectedFoodOffer(null)}
                 aria-label={isRtl ? 'إغلاق' : 'Close'}
-                className="w-9 h-9 rounded-xl bg-[#FAF9F6] text-[#68005F] flex items-center justify-center cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-[#FFFFFF] text-[#68005F] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -823,7 +823,7 @@ export const OffersZoneView: React.FC<OffersZoneViewProps> = ({
               />
             </div>
 
-            <ul className="space-y-1.5 text-xs text-[#111111] bg-[#FAF9F6] rounded-2xl p-3.5">
+            <ul className="space-y-1.5 text-xs text-[#111111] bg-[#FFFFFF] rounded-2xl p-3.5">
               {(isRtl ? selectedFoodOffer.contentsAr : selectedFoodOffer.contentsEn).map((line) => (
                 <li key={line} className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#68005F] shrink-0 mt-0.5" />

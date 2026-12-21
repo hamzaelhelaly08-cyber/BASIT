@@ -273,7 +273,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
 
         {/* Full-Bleed Dedicated Kitchen Hero Bento Card */}
         <div className="basit-bento-card overflow-hidden">
-          <div className="relative aspect-[16/9] md:aspect-[21/9] bg-[#FAF9F6] overflow-hidden">
+          <div className="relative aspect-[16/9] md:aspect-[21/9] bg-[#FFFFFF] overflow-hidden">
             <img
               src={activeKitchen.imageUrl}
               alt={isRtl ? activeKitchen.nameAr : activeKitchen.nameEn}
@@ -347,7 +347,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
             </div>
           </div>
 
-          <div className="px-4 sm:px-6 py-2.5 bg-[#FAF9F6] flex items-center justify-between gap-2 text-[11px] font-bold text-[#4A4A4A]">
+          <div className="px-4 sm:px-6 py-2.5 bg-[#FFFFFF] flex items-center justify-between gap-2 text-[11px] font-bold text-[#4A4A4A]">
             <div className="flex items-center gap-1.5 min-w-0">
               <Info className="w-3.5 h-3.5 text-[#68005F] shrink-0" strokeWidth={1.85} />
               <span className="truncate">{t.illustrativePhotoNote}</span>
@@ -363,7 +363,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
           {/* Kitchen Core Bento Info Grid */}
           <div className="p-4 sm:p-6 space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div className="p-4 rounded-2xl bg-[#FAF9F6] space-y-1.5">
+              <div className="p-4 rounded-2xl bg-[#FFFFFF] space-y-1.5">
                 <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold text-[#68005F]">
                   <span className="flex items-center gap-1.5">
                     <MapPin className="w-4 h-4 shrink-0" strokeWidth={1.85} />
@@ -380,7 +380,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAF9F6] space-y-1.5">
+              <div className="p-4 rounded-2xl bg-[#FFFFFF] space-y-1.5">
                 <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold text-[#68005F]">
                   <span className="flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 shrink-0" strokeWidth={1.85} />
@@ -412,7 +412,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                 {(isRtl ? activeKitchen.servicesAr : activeKitchen.servicesEn).map((srv, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm text-[#111111] font-semibold bg-[#FAF9F6] rounded-2xl p-3"
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-[#111111] font-semibold bg-[#FFFFFF] rounded-2xl p-3"
                   >
                     <CheckCircle2
                       className="w-4 h-4 text-[#68005F] shrink-0 mt-0.5"
@@ -432,7 +432,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                   (cat, idx) => (
                     <span
                       key={idx}
-                      className="px-3.5 py-1.5 rounded-full bg-[#FAF9F6] text-[#111111] text-xs font-bold whitespace-nowrap shrink-0"
+                      className="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] text-[#111111] text-xs font-bold whitespace-nowrap shrink-0"
                     >
                       {cat}
                     </span>
@@ -477,7 +477,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                           : `Central Kitchen: ${activeKitchen.codeNameEn}\nLocation: ${activeKitchen.locationEn}`
                       )
                     }
-                    className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#FAF9F6] hover:bg-[#F3EEF4] text-xs font-extrabold text-[#111111] flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#FFFFFF] hover:bg-[#F3EEF4] text-xs font-extrabold text-[#111111] flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <ClipboardList className="w-4 h-4 text-[#68005F]" strokeWidth={1.85} />
                     <span>{isRtl ? 'مهام التشغيل والمتابعة' : 'Operational Tasks'}</span>
@@ -540,7 +540,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                   type="button"
                   onClick={() => setDetailDishQuery('')}
                   aria-label={isRtl ? 'مسح البحث' : 'Clear search'}
-                  className="absolute top-1/2 -translate-y-1/2 end-2.5 w-8 h-8 rounded-full bg-[#FAF9F6] flex items-center justify-center text-[#68005F] cursor-pointer"
+                  className="absolute top-1/2 -translate-y-1/2 end-2.5 w-8 h-8 rounded-full bg-[#FFFFFF] flex items-center justify-center text-[#68005F] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -571,7 +571,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                   className="group basit-bento-card overflow-hidden flex flex-col justify-between"
                 >
                   <div>
-                    <div className="aspect-[4/3] w-full overflow-hidden bg-[#FAF9F6]">
+                    <div className="aspect-[4/3] w-full overflow-hidden bg-[#FFFFFF]">
                       <img
                         src={item.dishImageUrl || activeKitchen.imageUrl}
                         alt={isRtl ? item.nameAr : item.nameEn}
@@ -676,7 +676,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="min-h-[40px] px-3.5 py-1.5 rounded-full bg-[#FAF9F6] hover:bg-[#F3EEF4] text-[11px] font-extrabold text-[#68005F] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                className="min-h-[40px] px-3.5 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#F3EEF4] text-[11px] font-extrabold text-[#68005F] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" strokeWidth={2.1} />
                 <span>{isRtl ? 'إعادة ضبط' : 'Reset'}</span>
@@ -687,7 +687,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
               onClick={() => setFiltersExpanded((prev) => !prev)}
               aria-expanded={filtersExpanded}
               aria-label={isRtl ? 'تبديل الفلاتر' : 'Toggle filters'}
-              className="w-10 h-10 rounded-full bg-[#FAF9F6] hover:bg-[#F3EEF4] flex items-center justify-center text-[#68005F] cursor-pointer transition-colors"
+              className="w-10 h-10 rounded-full bg-[#FFFFFF] hover:bg-[#F3EEF4] flex items-center justify-center text-[#68005F] cursor-pointer transition-colors"
             >
               {filtersExpanded ? (
                 <ChevronUp className="w-4 h-4" />
@@ -713,7 +713,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                 ? 'ابحث باسم المطبخ، المحافظة، المنطقة، أو الصنف...'
                 : 'Search by kitchen, governorate, area, or dish...'
             }
-            className="w-full min-h-[46px] ps-11 pe-11 py-2.5 rounded-2xl bg-[#FAF9F6] outline-none text-xs font-bold text-[#111111] placeholder:text-[#6B7280]"
+            className="w-full min-h-[46px] ps-11 pe-11 py-2.5 rounded-2xl bg-[#FFFFFF] outline-none text-xs font-bold text-[#111111] placeholder:text-[#6B7280]"
           />
           {searchQuery && (
             <button
@@ -742,7 +742,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                   className={`min-h-[40px] px-4 py-1.5 rounded-full text-[11px] font-extrabold whitespace-nowrap shrink-0 transition-all cursor-pointer tabular-nums ${
                     selectedGov === 'all'
                       ? 'basit-glass-btn-primary text-white shadow-xs'
-                      : 'bg-[#FAF9F6] text-[#111111] hover:bg-[#F3EEF4]'
+                      : 'bg-[#FFFFFF] text-[#111111] hover:bg-[#F3EEF4]'
                   }`}
                 >
                   {isRtl ? `الكل (${govCounts.all})` : `All (${govCounts.all})`}
@@ -758,7 +758,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                       className={`min-h-[40px] px-4 py-1.5 rounded-full text-[11px] font-extrabold whitespace-nowrap shrink-0 transition-all cursor-pointer tabular-nums ${
                         isActive
                           ? 'basit-glass-btn-primary text-white shadow-xs'
-                          : 'bg-[#FAF9F6] text-[#111111] hover:bg-[#F3EEF4]'
+                          : 'bg-[#FFFFFF] text-[#111111] hover:bg-[#F3EEF4]'
                       }`}
                     >
                       {isRtl ? `${gov.labelAr} (${count})` : `${gov.labelEn} (${count})`}
@@ -781,7 +781,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                   className={`min-h-[40px] px-4 py-1.5 rounded-full text-[11px] font-extrabold whitespace-nowrap shrink-0 transition-all cursor-pointer tabular-nums ${
                     selectedMealType === 'all'
                       ? 'basit-glass-btn-primary text-white shadow-xs'
-                      : 'bg-[#FAF9F6] text-[#111111] hover:bg-[#F3EEF4]'
+                      : 'bg-[#FFFFFF] text-[#111111] hover:bg-[#F3EEF4]'
                   }`}
                 >
                   {isRtl
@@ -799,7 +799,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                       className={`min-h-[40px] px-4 py-1.5 rounded-full text-[11px] font-extrabold whitespace-nowrap shrink-0 transition-all cursor-pointer tabular-nums ${
                         isActive
                           ? 'basit-glass-btn-primary text-white shadow-xs'
-                          : 'bg-[#FAF9F6] text-[#111111] hover:bg-[#F3EEF4]'
+                          : 'bg-[#FFFFFF] text-[#111111] hover:bg-[#F3EEF4]'
                       }`}
                     >
                       {isRtl ? `${mt.labelAr} (${count})` : `${mt.labelEn} (${count})`}
@@ -817,7 +817,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                 className={`min-h-[44px] px-4 py-2 rounded-2xl text-xs font-extrabold inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                   onlyDirectPriced
                     ? 'basit-glass-btn-primary text-white shadow-xs'
-                    : 'bg-[#FAF9F6] text-[#111111] hover:bg-[#F3EEF4]'
+                    : 'bg-[#FFFFFF] text-[#111111] hover:bg-[#F3EEF4]'
                 }`}
               >
                 <Flame
@@ -838,7 +838,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as KitchenSortOption)}
                   aria-label={isRtl ? 'ترتيب المطابخ' : 'Sort kitchens'}
-                  className="w-full min-h-[44px] ps-9 pe-3 py-2 rounded-2xl bg-[#FAF9F6] outline-none text-xs font-extrabold text-[#111111] cursor-pointer"
+                  className="w-full min-h-[44px] ps-9 pe-3 py-2 rounded-2xl bg-[#FFFFFF] outline-none text-xs font-extrabold text-[#111111] cursor-pointer"
                 >
                   <option value="default">
                     {isRtl ? 'الترتيب: الافتراضي' : 'Sort: Default'}
@@ -899,7 +899,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
               >
                 {/* Full-Bleed Kitchen Hero Media with Deep Plum Scrim */}
                 <div
-                  className={`relative w-full bg-[#FAF9F6] overflow-hidden ${
+                  className={`relative w-full bg-[#FFFFFF] overflow-hidden ${
                     isFeaturedLead ? 'aspect-[16/9] md:aspect-[21/9]' : 'aspect-[16/10]'
                   }`}
                 >
@@ -984,7 +984,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
                             className={`px-3 py-1 rounded-full text-[11px] font-extrabold whitespace-nowrap shrink-0 ${
                               isHighlighted
                                 ? 'bg-[#68005F] text-white'
-                                : 'bg-[#FAF9F6] text-[#68005F]'
+                                : 'bg-[#FFFFFF] text-[#68005F]'
                             }`}
                           >
                             {isRtl ? entry.labelAr : entry.labelEn}
@@ -995,7 +995,7 @@ export const Phase1KitchensView: React.FC<Phase1KitchensViewProps> = ({
 
                     {/* Matched Dish Snippets when search matches dishes */}
                     {normalizedQuery && matchedDishes.length > 0 && (
-                      <div className="rounded-2xl bg-[#FAF9F6] p-3 space-y-2">
+                      <div className="rounded-2xl bg-[#FFFFFF] p-3 space-y-2">
                         <div className="text-[11px] font-black text-[#68005F]">
                           {isRtl
                             ? `الأصناف المطابقة للبحث (${matchedDishes.length})`

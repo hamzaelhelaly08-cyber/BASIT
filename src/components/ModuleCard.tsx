@@ -36,10 +36,10 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
       case 'warning':
         return 'text-amber-900 bg-amber-50 border-amber-300';
       case 'info':
-        return 'text-[#68005F] bg-[#FAF9FB] border-[#D000A8]/25';
+        return 'text-[#68005F] bg-[#FFFFFF] border-[#D000A8]/25';
       case 'neutral':
       default:
-        return 'text-[#111111] bg-[#FAF9FB] border-[#D000A8]/20';
+        return 'text-[#111111] bg-[#FFFFFF] border-[#D000A8]/20';
     }
   };
 
@@ -56,7 +56,7 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
       className={`group relative flex flex-col justify-between rounded-2xl p-5 transition-all duration-200 text-start cursor-pointer border select-none ${
         isAuthorized
           ? 'bg-white border-[#D000A8]/20 shadow-xs hover:border-[#68005F] hover:shadow-lg hover:shadow-[#D000A8]/15 hover:-translate-y-1'
-          : 'bg-[#FAF9FB] border-[#D000A8]/15 opacity-85 hover:opacity-100 hover:border-[#68005F]/50'
+          : 'bg-[#FFFFFF] border-[#D000A8]/15 opacity-85 hover:opacity-100 hover:border-[#68005F]/50'
       }`}
     >
       {/* Top Header Row of Card */}

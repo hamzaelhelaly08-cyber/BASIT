@@ -94,10 +94,28 @@ export interface SmartAlertItem {
   isUnread?: boolean;
 }
 
+export interface FloatingMealBannerItem {
+  id: string;
+  sourceType: 'meal_slot' | 'custom_reminder' | 'factory_delivery' | 'test';
+  slotId?: 'breakfast' | 'lunch' | 'dinner';
+  reminderId?: string;
+  titleAr: string;
+  titleEn: string;
+  bodyAr: string;
+  bodyEn: string;
+  timeLabel: string;
+  badgeAr: string;
+  badgeEn: string;
+  targetRoute: ExtendedAppRoute;
+  createdAtMs: number;
+  isSnoozeWakeup?: boolean;
+}
+
 const LS_SETTINGS_KEY = 'basit_meal_reminder_settings_v1';
 const LS_REMINDERS_KEY = 'basit_smart_reminders_v1';
 const LS_DISMISSED_KEY = 'basit_smart_dismissed_alerts_v1';
 const LS_FIRED_KEY = 'basit_smart_fired_alerts_v1';
+const LS_SNOOZED_MEALS_KEY = 'basit_smart_snoozed_meals_v1';
 
 export const DEFAULT_MEAL_REMINDER_SETTINGS: MealReminderSettings = {
   enabled: true,
@@ -285,6 +303,57 @@ export function markAlertKeyFired(key: string): void {
   } catch {
     // ignore
   }
+}
+
+export function readSnoozedMealAlerts(): Record<string, number> {
+  try {
+    const raw = window.localStorage.getItem(LS_SNOOZED_MEALS_KEY);
+    const parsed = raw ? (JSON.parse(raw) as Record<string, number>) : {};
+    if (!parsed || typeof parsed !== 'object') return {};
+    const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+    const pruned: Record<string, number> = {};
+    for (const [k, v] of Object.entries(parsed)) {
+      if (typeof v === 'number' && Number.isFinite(v) && v > cutoff) {
+        pruned[k] = v;
+      }
+    }
+    return pruned;
+  } catch {
+    return {};
+  }
+}
+
+export function writeSnoozedMealAlerts(map: Record<string, number>): void {
+  try {
+    window.localStorage.setItem(LS_SNOOZED_MEALS_KEY, JSON.stringify(map));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function snoozeMealAlertMap(
+  current: Record<string, number>,
+  alertId: string,
+  minutes: number
+): Record<string, number> {
+  const safeMins = clampInt(minutes, 1, 240, 15);
+  const next: Record<string, number> = {
+    ...current,
+    [alertId]: Date.now() + safeMins * 60 * 1000,
+  };
+  writeSnoozedMealAlerts(next);
+  return next;
+}
+
+export function clearSnoozedMealAlertMap(
+  current: Record<string, number>,
+  alertId: string
+): Record<string, number> {
+  if (!(alertId in current)) return current;
+  const next = { ...current };
+  delete next[alertId];
+  writeSnoozedMealAlerts(next);
+  return next;
 }
 
 export async function loadMealReminderSettings(): Promise<MealReminderSettings> {

@@ -443,10 +443,10 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="relative min-h-dvh w-full bg-[#FAF9F6] text-[#111111] overflow-x-clip pb-24 selection:bg-[#D000A8] selection:text-white"
+      className="relative min-h-dvh w-full bg-[#FFFFFF] text-[#111111] overflow-x-clip pb-24 selection:bg-[#D000A8] selection:text-white"
     >
       {/* 1. OFFICIAL TOP APP BAR */}
-      <header className="relative z-20 px-4 pt-[max(10px,env(safe-area-inset-top))] pb-2 flex items-center justify-between gap-2 bg-[#FAF9F6] border-b border-[#D000A8]/15">
+      <header className="relative z-20 px-4 pt-[max(10px,env(safe-area-inset-top))] pb-2 flex items-center justify-between gap-2 bg-[#FFFFFF] border-b border-[#D000A8]/15">
         {/* Start side: Profile + Subtle Return to BASIT */}
         <div className="flex items-center gap-1.5 shrink-0">
           <button
@@ -563,7 +563,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
               title={isRtl ? 'افتح منظومة مساعد التصدير' : 'Open Export Assistant'}
             >
               {/* Phone Top Bar */}
-              <div className="bg-[#FAF9F6] px-2 pt-2 pb-1.5 flex items-center justify-between border-b border-[#D000A8]/18">
+              <div className="bg-[#FFFFFF] px-2 pt-2 pb-1.5 flex items-center justify-between border-b border-[#D000A8]/18">
                 <img src={GNH_OFFICIAL_LOGO_SRC} alt="GNH" className="w-7 h-5 object-contain" />
                 <div className="w-6 h-1.5 rounded-full bg-[#D000A8]/20" />
                 <span className="text-[7px] font-black text-[#68005F]">GNH</span>
@@ -574,13 +574,13 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
                 <div className="text-[8px] font-black text-[#68005F] leading-tight">
                   {isRtl ? 'منظومة مساعد التصدير' : 'Export Assistant'}
                 </div>
-                <div className="mt-1 inline-block px-1.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[6.5px] font-black">
+                <div className="mt-1 inline-block px-1.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[6.5px] font-black">
                   {isRtl ? 'الحاصلات الزراعية' : 'Fresh Produce'}
                 </div>
               </div>
 
               {/* Phone 3 Quick Icons + Crop Thumbnails */}
-              <div className="flex-1 bg-[#FAF9F6] text-[#111111] p-1.5 flex flex-col justify-between">
+              <div className="flex-1 bg-[#FFFFFF] text-[#111111] p-1.5 flex flex-col justify-between">
                 <div className="grid grid-cols-3 gap-1 text-center">
                   <div className="rounded-md bg-white border border-[#D000A8]/20 p-1 shadow-2xs">
                     <ShieldCheck className="w-3 h-3 text-[#68005F] mx-auto" />
@@ -650,7 +650,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
               </div>
 
               {/* Bottom Half: Milky White Label Strip */}
-              <div className="h-[42%] w-full bg-[#FAF9F6] px-3 py-1.5 flex flex-col justify-center items-center text-center">
+              <div className="h-[42%] w-full bg-[#FFFFFF] px-3 py-1.5 flex flex-col justify-center items-center text-center">
                 <span className="text-[11px] font-black leading-tight text-[#68005F]">
                   {isRtl ? 'بطاقة مصدر معتمد' : 'Certified Exporter Card'}
                 </span>
@@ -694,7 +694,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
             <div className="relative w-[74px] h-[70px] shrink-0 flex items-center justify-center">
               <div className="basit-icon-frame-3d w-16 h-16 rounded-full flex flex-col items-center justify-center text-[#68005F]">
                 <Headset className="w-7 h-7" strokeWidth={2} />
-                <span className="mt-0.5 px-1.5 py-[1px] rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[7px] font-black">
+                <span className="mt-0.5 px-1.5 py-[1px] rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[7px] font-black">
                   GNH REP
                 </span>
               </div>
@@ -894,7 +894,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
                 onClick={() => setActiveModal('packaging')}
                 className="w-[138px] shrink-0 rounded-2xl bg-white border border-[#D000A8]/22 hover:border-[#68005F] overflow-hidden text-start cursor-pointer active:scale-95 transition-all shadow-sm"
               >
-                <div className="h-[84px] w-full overflow-hidden bg-[#FAF9F6]">
+                <div className="h-[84px] w-full overflow-hidden bg-[#FFFFFF]">
                   <img
                     src={crop.image}
                     alt={isRtl ? crop.titleAr : crop.titleEn}
@@ -994,7 +994,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
             className="w-full max-w-[430px] max-h-[86dvh] rounded-t-[26px] sm:rounded-[26px] bg-white border-t-2 sm:border-2 border-[#D000A8]/25 shadow-2xl flex flex-col overflow-hidden text-[#111111]"
           >
             {/* Modal Header */}
-            <div className="px-4 py-3 border-b border-[#D000A8]/18 bg-[#FAF9F6] flex items-center justify-between gap-2 shrink-0">
+            <div className="px-4 py-3 border-b border-[#D000A8]/18 bg-[#FFFFFF] flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2 min-w-0">
                 <img src={GNH_OFFICIAL_LOGO_SRC} alt="GNH" className="w-8 h-6 object-contain shrink-0" />
                 <h3 className="text-sm font-black text-[#68005F] truncate">
@@ -1026,7 +1026,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
               {/* 1. EXPORT REP / AGRONOMY REQUEST WORKSPACE */}
               {(activeModal === 'rep' || activeModal === 'agronomy') && (
                 <div className="space-y-3">
-                  <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 p-3 space-y-1.5">
+                  <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 p-3 space-y-1.5">
                     <div className="text-xs font-black text-[#68005F]">
                       {activeModal === 'rep'
                         ? isRtl
@@ -1141,7 +1141,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
               {/* 2. EXPORT ASSISTANT & FOB/CIF CALCULATOR */}
               {activeModal === 'assistant' && (
                 <div className="space-y-3">
-                  <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 p-3 space-y-2.5">
+                  <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 p-3 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-black text-[#68005F]">
                         {isRtl ? 'حاسبة تكلفة التصدير والرمز الجمركي (HS Code)' : 'FOB/CIF Estimator & HS Code Lookup'}
@@ -1268,7 +1268,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
               {/* 3. GLOBAL LOGISTICS & COLD CHAIN */}
               {activeModal === 'logistics' && (
                 <div className="space-y-3">
-                  <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 p-3 space-y-2">
+                  <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 p-3 space-y-2">
                     <h4 className="text-xs font-black text-[#68005F]">
                       {isRtl ? 'خطوط الشحن البحري المبرد والجوي المباشر من مصر' : 'Direct Cold-Chain Sea & Air Corridors from Egypt'}
                     </h4>
@@ -1316,7 +1316,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
                     {GNH_PACKAGING_CATALOG.map((crop) => (
                       <div
                         key={crop.id}
-                        className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 p-2.5 flex items-center gap-3 shadow-xs"
+                        className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 p-2.5 flex items-center gap-3 shadow-xs"
                       >
                         <img
                           src={crop.image}
@@ -1353,7 +1353,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
               {/* 4B. OFFICIAL EXPORT PRICE LIST (Section #12) */}
               {activeModal === 'price_list' && (
                 <div className="space-y-3">
-                  <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 p-3 space-y-2">
+                  <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 p-3 space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-black text-[#68005F]">
                         {isRtl ? 'أسعار التصدير الاسترشادية المعتمدة (FOB مصر)' : 'Reference Export Price List (FOB Egypt)'}
@@ -1377,7 +1377,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
                       return (
                         <div
                           key={crop.id}
-                          className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 p-3 space-y-2"
+                          className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 p-3 space-y-2"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
@@ -1455,7 +1455,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
                           }
                           className={`w-full p-2.5 rounded-xl border text-start flex items-center justify-between gap-2 cursor-pointer transition-colors ${
                             checked
-                              ? 'bg-[#FAF9F6] border-[#68005F] text-[#68005F]'
+                              ? 'bg-[#FFFFFF] border-[#68005F] text-[#68005F]'
                               : 'bg-white border-[#D000A8]/20 text-[#111111]'
                           }`}
                         >
@@ -1492,7 +1492,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
               {/* 6. EGYPTIAN AGRO EXPORT CALENDAR & PORTS */}
               {activeModal === 'egypt_export' && (
                 <div className="space-y-3">
-                  <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 p-3 space-y-2">
+                  <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 p-3 space-y-2">
                     <div className="flex items-center gap-2 text-xs font-black text-[#68005F]">
                       <Calendar className="w-4 h-4" />
                       <span>{isRtl ? 'تقويم مواسم التصدير الزراعي المصري' : 'Egyptian Agricultural Export Calendar'}</span>
@@ -1510,7 +1510,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
                               <span>{row.ports}</span>
                             </div>
                           </div>
-                          <span className="px-2 py-0.5 rounded-md bg-[#FAF9F6] border border-[#D000A8]/25 text-[10px] font-black text-[#68005F]">
+                          <span className="px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#D000A8]/25 text-[10px] font-black text-[#68005F]">
                             {row.months}
                           </span>
                         </div>
@@ -1543,7 +1543,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
                         <span className="text-[#68005F] font-black tabular-nums">{issuedMemberCode}</span>
                       </div>
                     </div>
-                    <div className="bg-[#FAF9F6] border-t border-[#D000A8]/18 px-4 py-2 text-[#68005F] flex items-center justify-between text-xs font-black">
+                    <div className="bg-[#FFFFFF] border-t border-[#D000A8]/18 px-4 py-2 text-[#68005F] flex items-center justify-between text-xs font-black">
                       <span>{isRtl ? 'بطاقة مصدر معتمد' : 'Export Membership Card'}</span>
                       <CreditCard className="w-4 h-4" />
                     </div>
@@ -1588,7 +1588,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
               {activeModal === 'cart' && (
                 <div className="space-y-3">
                   {quoteCart.length === 0 ? (
-                    <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 p-5 text-center space-y-2">
+                    <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 p-5 text-center space-y-2">
                       <p className="text-xs font-bold text-[#111111]">
                         {isRtl ? 'سلة التصدير فارغة حالياً' : 'Your export RFQ cart is empty'}
                       </p>
@@ -1606,7 +1606,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
                         {quoteCart.map((item) => (
                           <div
                             key={item.cropId}
-                            className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/20 p-2.5 flex items-center justify-between gap-2"
+                            className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 p-2.5 flex items-center justify-between gap-2"
                           >
                             <div className="flex items-center gap-2 min-w-0">
                               <img
@@ -1657,7 +1657,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
                         ))}
                       </div>
 
-                      <div className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 p-3 flex items-center justify-between text-xs font-black">
+                      <div className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 p-3 flex items-center justify-between text-xs font-black">
                         <span className="text-[#111111]">{isRtl ? `الإجمالي التقديري (${totalCartTons} طن FOB)` : `Est. Total (${totalCartTons}T FOB)`}</span>
                         <span className="text-base text-[#68005F] tabular-nums">
                           ${totalCartFob.toLocaleString('en-US')}
@@ -1707,7 +1707,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
               {/* 9. LIVE EXPORT NOTIFICATIONS */}
               {activeModal === 'notifications' && (
                 <div className="space-y-2.5">
-                  <div className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/22 p-3 space-y-1">
+                  <div className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/22 p-3 space-y-1">
                     <div className="flex items-center gap-1.5 text-xs font-black text-[#68005F]">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>{isRtl ? 'موسم تصدير الفراولة والموالح نشط الآن' : 'Strawberries & Citrus Season Live'}</span>
@@ -1718,7 +1718,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
                         : 'Agronomy & MRL lab inspection slots open for partner packhouses across Egypt.'}
                     </p>
                   </div>
-                  <div className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/22 p-3 space-y-1">
+                  <div className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/22 p-3 space-y-1">
                     <div className="text-xs font-black text-[#68005F]">
                       {isRtl ? 'حاويات 40ft Reefer متاحة أسبوعياً' : 'Weekly 40ft Reefer Sailings'}
                     </div>

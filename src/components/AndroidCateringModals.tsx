@@ -267,7 +267,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
         >
           <div className="w-full max-w-[406px] max-h-[90vh] overflow-y-auto rounded-[28px] bg-white border border-[#D000A8]/25 text-[#111111] shadow-2xl">
             {/* Header */}
-            <div className="sticky top-0 z-10 px-4 py-3.5 bg-[#FAF9F6] border-b border-[#D000A8]/18 flex items-center justify-between gap-2">
+            <div className="sticky top-0 z-10 px-4 py-3.5 bg-[#FFFFFF] border-b border-[#D000A8]/18 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div
                   className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
@@ -359,7 +359,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
               ) : (
                 <form onSubmit={handleSubmitModal} className="space-y-3 text-xs">
                   {activeModal === 'kitchen_partner_apply' && (
-                    <div className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/22 text-[#111111] flex items-center justify-between gap-2">
+                    <div className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/22 text-[#111111] flex items-center justify-between gap-2">
                       <div className="space-y-0.5">
                         <div className="text-[11px] font-black text-[#68005F] flex items-center gap-1.5">
                           <ShieldCheck className="w-4 h-4 text-[#68005F]" />
@@ -644,7 +644,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                   )}
 
                   {activeModal === 'quote_tasting' && (
-                    <label className="flex items-center gap-2.5 p-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/22 cursor-pointer">
+                    <label className="flex items-center gap-2.5 p-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/22 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={includeTasting}
@@ -697,7 +697,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                         </select>
                       </div>
                       <div className="flex items-end">
-                        <label className="w-full min-h-[44px] px-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/22 flex items-center gap-2 cursor-pointer">
+                        <label className="w-full min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/22 flex items-center gap-2 cursor-pointer">
                           <input
                             type="checkbox"
                             checked={hasHaccpCert}
@@ -779,7 +779,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
           className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-2.5"
         >
           <div className="w-full max-w-[406px] max-h-[90vh] overflow-y-auto rounded-[28px] bg-white border border-[#D000A8]/25 text-[#111111] shadow-2xl">
-            <div className="relative h-44 w-full overflow-hidden bg-[#FAF9F6]">
+            <div className="relative h-44 w-full overflow-hidden bg-[#FFFFFF]">
               <img
                 src={selectedMenu.imageUrl}
                 alt={isRtl ? selectedMenu.titleAr : selectedMenu.titleEn}
@@ -797,7 +797,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
             </div>
 
             <div className="px-4 pt-3.5 pb-2 border-b border-[#D000A8]/15 bg-white">
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black mb-1">
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black mb-1">
                 #{selectedMenu.order} · {isRtl ? selectedMenu.clientTierNoteAr : selectedMenu.clientTierNoteEn}
               </span>
               <h3 className="text-base font-black text-[#68005F]">
@@ -807,7 +807,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
 
             <div className="p-4 space-y-4">
               {isGuestMode && (
-                <div className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/22 flex items-center justify-between gap-2">
+                <div className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/22 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-xs font-black text-[#111111]">
                     <Lock className="w-4 h-4 text-[#68005F] shrink-0" />
                     <span>
@@ -838,7 +838,7 @@ export const AndroidCateringModals: React.FC<AndroidCateringModalsProps> = ({
                 {(isRtl ? selectedMenu.sampleDishesAr : selectedMenu.sampleDishesEn).map((dish, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 flex items-center justify-between gap-2"
+                    className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 flex items-center justify-between gap-2"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <UtensilsCrossed className="w-4 h-4 text-[#68005F] shrink-0" />

@@ -112,7 +112,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
 
         {/* Client Selector Pills or Locked Tenant Badge */}
         {isLockedToTenant ? (
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/25 text-[#68005F] text-xs font-bold">
+          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-xs font-bold">
             <Lock className="w-3.5 h-3.5 text-[#68005F] shrink-0" />
             <span>{isRtl ? `بوابة مستقلة مشفرة: ${selectedTenant.nameAr}` : `Encrypted Tenant Space: ${selectedTenant.nameEn}`}</span>
           </div>
@@ -153,7 +153,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
 
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-[#FAF9FB] text-[#68005F] border border-[#D000A8]/25 font-bold">
+                  <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-[#FFFFFF] text-[#68005F] border border-[#D000A8]/25 font-bold">
                     {selectedTenant.code}
                   </span>
                   <span className="text-xs bg-emerald-50 border border-emerald-300 text-emerald-800 px-2 py-0.5 rounded font-semibold">
@@ -172,7 +172,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
             </div>
 
             {/* Quick Tenant Contract Status */}
-            <div className="flex items-center gap-3 bg-[#FAF9FB] p-3 rounded-xl border border-[#D000A8]/20 shrink-0">
+            <div className="flex items-center gap-3 bg-[#FFFFFF] p-3 rounded-xl border border-[#D000A8]/20 shrink-0">
               <div>
                 <div className="text-[10px] text-[#4A4A4A]">
                   {isRtl ? 'المفوض المعتمد' : 'Authorized Lead'}
@@ -198,7 +198,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
         </div>
 
         {/* Portal Internal Sub-Navigation */}
-        <div className="border-b border-[#D000A8]/18 bg-[#FAF9FB] px-4 sm:px-6 flex items-center gap-2 overflow-x-auto text-xs font-bold">
+        <div className="border-b border-[#D000A8]/18 bg-[#FFFFFF] px-4 sm:px-6 flex items-center gap-2 overflow-x-auto text-xs font-bold">
           <button
             onClick={() => setActiveTab('services')}
             className={`py-3 px-3 border-b-2 transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
@@ -284,7 +284,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
                       أسعار بيع التجزئة المعتمدة وعروض التوريد للكنتين والماركت
                     </p>
                   </div>
-                  <span className="text-xs bg-[#FAF9FB] border border-[#D000A8]/20 text-[#68005F] font-bold px-2.5 py-1 rounded-xl">
+                  <span className="text-xs bg-[#FFFFFF] border border-[#D000A8]/20 text-[#68005F] font-bold px-2.5 py-1 rounded-xl">
                     142 صنف متاح
                   </span>
                 </div>
@@ -298,7 +298,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
                     { name: 'وجبة نصف دجاجة مشوية مجهزة للتسخين', category: 'وجبات Ready-to-Heat', price: '110 ج.م', offer: 'مغلفة مفرغة' },
                     { name: 'شنطة تمور فاخرة 1 كجم سيوة', category: 'عروض موسمية', price: '85 ج.م', offer: 'خصم العقد الساري' },
                   ].map((item, idx) => (
-                    <div key={idx} className="p-3.5 rounded-xl border border-[#D000A8]/18 bg-[#FAF9FB] flex flex-col justify-between space-y-2">
+                    <div key={idx} className="p-3.5 rounded-xl border border-[#D000A8]/18 bg-[#FFFFFF] flex flex-col justify-between space-y-2">
                       <div>
                         <div className="flex items-center justify-between text-[10px]">
                           <span className="text-[#4A4A4A] font-bold">{item.category}</span>
@@ -338,7 +338,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {selectedTenant.menuTiers.map((tier, idx) => (
-                    <div key={idx} className="p-4 rounded-xl border border-[#D000A8]/18 bg-[#FAF9FB] space-y-2">
+                    <div key={idx} className="p-4 rounded-xl border border-[#D000A8]/18 bg-[#FFFFFF] space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-black text-[#68005F]">{tier}</span>
                         <span className="text-[10px] text-[#68005F] font-bold bg-white border border-[#D000A8]/20 px-2 py-0.5 rounded">
@@ -378,7 +378,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({
               { id: 'DEL-882', batch: 'وجبات غداء المرضى والطاقم', time: '12:30 م', temp: '+71.8° م', status: 'في مرحلة التسليم الآن', chef: 'شيف عصام' },
               { id: 'DEL-883', batch: 'وجبات وردية المساء', time: '18:00 م', temp: 'قيد التحميل المبرد', status: 'مجدول بمطبخ بدر', chef: 'شيف يحيى' },
             ].map((del, i) => (
-              <div key={i} className="p-3.5 rounded-xl border border-[#D000A8]/18 bg-[#FAF9FB] flex items-center justify-between">
+              <div key={i} className="p-3.5 rounded-xl border border-[#D000A8]/18 bg-[#FFFFFF] flex items-center justify-between">
                 <div>
                   <div className="font-extrabold text-[#111111] flex items-center gap-2">
                     <span>{del.batch}</span>

@@ -36,7 +36,7 @@ interface BasitZeroReportsDisputesViewProps {
 }
 
 const REPORT_STATUS_LABELS: Record<BzReportReconciliationStatus, { label: string; cls: string }> = {
-  open_for_review: { label: 'مفتوح للمراجعة (12 ساعة)', cls: 'bg-[#FAF9FB] border border-[#D000A8]/25 text-[#68005F]' },
+  open_for_review: { label: 'مفتوح للمراجعة (12 ساعة)', cls: 'bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F]' },
   reconciled_confirmed: { label: 'تمت المطابقة والتأكيد', cls: 'bg-emerald-50 border border-emerald-200 text-emerald-800' },
   disputed: { label: 'مُعترض عليه / قيد التدقيق', cls: 'bg-rose-50 border border-rose-200 text-rose-800' },
   under_review: { label: 'قيد المراجعة الإدارية', cls: 'bg-amber-50 border border-amber-200 text-amber-800' },
@@ -47,7 +47,7 @@ const DISPUTE_STATUS_LABELS: Record<BzDisputeStatus, { label: string; cls: strin
   open: { label: 'مفتوح', cls: 'bg-rose-50 border border-rose-200 text-rose-800' },
   under_review: { label: 'قيد المراجعة', cls: 'bg-amber-50 border border-amber-200 text-amber-800' },
   resolved_restaurant: { label: 'حُسم لصالح المطعم', cls: 'bg-emerald-50 border border-emerald-200 text-emerald-800' },
-  resolved_customer: { label: 'حُسم لصالح العميل', cls: 'bg-[#FAF9FB] border border-[#D000A8]/25 text-[#68005F]' },
+  resolved_customer: { label: 'حُسم لصالح العميل', cls: 'bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F]' },
   closed: { label: 'مغلق', cls: 'bg-white border border-neutral-200 text-[#111111]' },
 };
 
@@ -172,7 +172,7 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
                         <span dir="ltr" className="text-[#68005F]">{portal.dailyReport.reviewWindowEndsAt.slice(0, 16).replace('T', ' ')}</span>
                       </span>
                     </div>
-                    <p className="text-[10.5px] text-[#111111] bg-[#FAF9F6] border border-[#D000A8]/18 p-2 rounded-xl">
+                    <p className="text-[10.5px] text-[#111111] bg-[#FFFFFF] border border-[#D000A8]/18 p-2 rounded-xl">
                       نافذة الـ 12 ساعة مخصصة لتنظيم المراجعة اليومية فقط ولا تُسقط حق التصحيح أو الاعتراض أو الحقوق القانونية لأي طرف.
                     </p>
                   </div>
@@ -442,7 +442,7 @@ export const BasitZeroReportsDisputesView: React.FC<BasitZeroReportsDisputesView
                     </div>
                   )}
                   {dsp.resolutionNote && (
-                    <div className="p-2 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[11px] font-bold text-[#68005F]">
+                    <div className="p-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[11px] font-bold text-[#68005F]">
                       قرار الإدارة: {dsp.resolutionNote}
                     </div>
                   )}

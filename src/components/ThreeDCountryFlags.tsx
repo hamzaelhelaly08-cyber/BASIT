@@ -104,7 +104,7 @@ export const ThreeDCountryFlags: React.FC<ThreeDCountryFlagsProps> = ({
           </div>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#FAF9FB] border border-[#D000A8]/25 text-[#68005F] text-[11px] font-black shadow-2xs">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[11px] font-black shadow-2xs">
           <span>{isRtl ? 'مصر نشطة · QA / OM / GB في انتظار الافتتاح' : 'EG Active · QA / OM / GB Awaiting'}</span>
         </span>
       </div>

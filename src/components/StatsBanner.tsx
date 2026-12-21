@@ -33,10 +33,10 @@ export const StatsBanner: React.FC<StatsBannerProps> = ({
               <div className="w-8 h-8 rounded-xl basit-icon-frame-3d bg-white text-[#68005F] flex items-center justify-center">
                 <Award className="w-4 h-4" />
               </div>
-              <span className="text-xs font-bold tracking-wider uppercase text-[#68005F] bg-[#FAF9FB] border border-[#D000A8]/20 px-2.5 py-0.5 rounded-lg">
+              <span className="text-xs font-bold tracking-wider uppercase text-[#68005F] bg-[#FFFFFF] border border-[#D000A8]/20 px-2.5 py-0.5 rounded-lg">
                 {isRtl ? 'الشركة الوطنية اللوجستية' : 'National Logistics Corporation'}
               </span>
-              <span className="text-xs bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] font-semibold px-2 py-0.5 rounded-lg">
+              <span className="text-xs bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] font-semibold px-2 py-0.5 rounded-lg">
                 ISO 22000 & HACCP
               </span>
             </div>
@@ -53,7 +53,7 @@ export const StatsBanner: React.FC<StatsBannerProps> = ({
           </div>
 
           {/* Quick RBAC indicator status */}
-          <div className="bg-[#FAF9FB] rounded-xl p-3 border border-[#D000A8]/20 flex items-center gap-4 shrink-0">
+          <div className="bg-[#FFFFFF] rounded-xl p-3 border border-[#D000A8]/20 flex items-center gap-4 shrink-0">
             <div>
               <div className="text-[11px] text-[#68005F] font-bold">
                 {isRtl ? 'صلاحياتك الحالية' : 'Current RBAC Scope'}

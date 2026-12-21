@@ -164,7 +164,7 @@ export const FaydDeliveryPartnerView: React.FC<FaydDeliveryPartnerViewProps> = (
               required
               value={pickupLocation}
               onChange={(e) => setPickupLocation(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
             />
           </div>
 
@@ -178,7 +178,7 @@ export const FaydDeliveryPartnerView: React.FC<FaydDeliveryPartnerViewProps> = (
               value={dropoffLocation}
               onChange={(e) => setDropoffLocation(e.target.value)}
               placeholder={isRtl ? 'المنطقة والشارع واسم المستلم...' : 'Destination address...'}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
             />
           </div>
 
@@ -191,7 +191,7 @@ export const FaydDeliveryPartnerView: React.FC<FaydDeliveryPartnerViewProps> = (
               value={packageNote}
               onChange={(e) => setPackageNote(e.target.value)}
               placeholder={isRtl ? 'مثال: 20 وجبة ساخنة / كراتين تبريد / توريد مصنع' : 'Hot meals / chilled boxes'}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
             />
           </div>
 
@@ -206,11 +206,11 @@ export const FaydDeliveryPartnerView: React.FC<FaydDeliveryPartnerViewProps> = (
               min={commissionRule.minDeliveryFeeEGP}
               value={baseFee}
               onChange={(e) => setBaseFee(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
             />
           </div>
 
-          <div className="md:col-span-2 p-3.5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-2">
+          <div className="md:col-span-2 p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-2">
             <div className="text-[#111111] font-bold">
               {isRtl
                 ? `الرسوم النهائية بعد خصم الباقة: ${computedFee} ج.م (حصة المندوب ${courierShare} ج.م · حصة باسط ${platformFee} ج.م)`
@@ -242,7 +242,7 @@ export const FaydDeliveryPartnerView: React.FC<FaydDeliveryPartnerViewProps> = (
             {myDeliveryRequests.map((del) => (
               <div
                 key={del.deliveryId}
-                className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
               >
                 <div className="space-y-1">
                   <div className="font-mono text-[10px] text-[#4A4A4A]">{del.deliveryId}</div>

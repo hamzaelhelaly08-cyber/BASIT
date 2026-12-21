@@ -53,7 +53,7 @@ export const AboutBasitModal: React.FC<AboutBasitModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={isRtl ? 'إغلاق' : 'Close'}
-            className="min-h-[44px] min-w-[44px] rounded-xl bg-[#FAF9F6] hover:bg-white border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer shrink-0"
+            className="min-h-[44px] min-w-[44px] rounded-xl bg-[#FFFFFF] hover:bg-white border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -91,7 +91,7 @@ export const AboutBasitModal: React.FC<AboutBasitModalProps> = ({
         </button>
 
         {/* App Installation Section (PWA + Android Capacitor Readiness) */}
-        <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/22 p-4 space-y-3">
+        <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/22 p-4 space-y-3">
           <div className="flex items-center gap-2 text-xs font-black text-[#68005F]">
             <Smartphone className="w-4 h-4 text-[#68005F]" />
             <span>{isRtl ? 'تثبيت تطبيق BASIT على الهاتف' : 'Install BASIT App on Mobile'}</span>

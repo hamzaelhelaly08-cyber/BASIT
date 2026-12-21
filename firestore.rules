@@ -1021,7 +1021,7 @@ service cloud.firestore {
 
     function isValidMealReminderSettings(data) {
       return data.keys().hasAll(['uid', 'enabled', 'browserPushEnabled', 'leadMinutesBefore', 'cateringLeadHours', 'breakfastEnabled', 'breakfastTime', 'lunchEnabled', 'lunchTime', 'dinnerEnabled', 'dinnerTime', 'updatedAt'])
-        && data.keys().hasOnly(['uid', 'enabled', 'browserPushEnabled', 'leadMinutesBefore', 'cateringLeadHours', 'breakfastEnabled', 'breakfastTime', 'lunchEnabled', 'lunchTime', 'dinnerEnabled', 'dinnerTime', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'enabled', 'browserPushEnabled', 'leadMinutesBefore', 'cateringLeadHours', 'breakfastEnabled', 'breakfastTime', 'lunchEnabled', 'lunchTime', 'dinnerEnabled', 'dinnerTime', 'factoryVoiceAlertsEnabled', 'factoryLeadMinutesBefore', 'updatedAt'])
         && isValidId(data.uid)
         && data.enabled is bool
         && data.browserPushEnabled is bool
@@ -1033,6 +1033,8 @@ service cloud.firestore {
         && isValidString(data.lunchTime, 4, 8) && data.lunchTime.matches('^[0-2][0-9]:[0-5][0-9]$')
         && data.dinnerEnabled is bool
         && isValidString(data.dinnerTime, 4, 8) && data.dinnerTime.matches('^[0-2][0-9]:[0-5][0-9]$')
+        && (!('factoryVoiceAlertsEnabled' in data) || data.factoryVoiceAlertsEnabled is bool)
+        && (!('factoryLeadMinutesBefore' in data) || (data.factoryLeadMinutesBefore is number && data.factoryLeadMinutesBefore >= 5 && data.factoryLeadMinutesBefore <= 120))
         && data.updatedAt is timestamp;
     }
 

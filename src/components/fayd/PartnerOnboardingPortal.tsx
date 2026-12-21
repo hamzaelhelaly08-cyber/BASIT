@@ -272,7 +272,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
           </div>
 
           {user && userProfile && (
-            <div className="px-3.5 py-2 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 text-xs">
+            <div className="px-3.5 py-2 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 text-xs">
               <div className="text-[10px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'حالة حسابك الحالي في المنصة:' : 'Current Account Status:'}
               </div>
@@ -295,7 +295,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                 className={`min-h-[44px] p-4 rounded-2xl border text-start transition-all cursor-pointer flex flex-col justify-between gap-2.5 ${
                   active
                     ? 'bg-white border-2 border-[#68005F] ring-2 ring-[#D000A8]/25 shadow-md'
-                    : 'bg-[#FAF9FB] border-[#D000A8]/18 hover:border-[#68005F] hover:bg-white'
+                    : 'bg-[#FFFFFF] border-[#D000A8]/18 hover:border-[#68005F] hover:bg-white'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -326,7 +326,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
 
         {/* Customer Account Track vs Business/Courier Onboarding Form */}
         {accountKind === 'customer' ? (
-          <div className="p-5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 space-y-4 text-xs">
+          <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-4 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-[#68005F]" />
@@ -378,7 +378,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-[#D000A8]/15 text-xs">
-            <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-2 bg-[#FAF9FB] border border-[#D000A8]/18 px-4 py-2.5 rounded-xl">
+            <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-2 bg-[#FFFFFF] border border-[#D000A8]/18 px-4 py-2.5 rounded-xl">
               <span className="font-black text-[#68005F]">
                 {accountKind === 'factory_company'
                   ? isRtl ? 'نموذج طلب فتح مساحة عمل مصنع / شركة' : 'Factory / Company Workspace Application'
@@ -422,7 +422,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                 value={businessName}
                 onChange={(e) => setBusinessName(e.target.value)}
                 placeholder={isRtl ? 'مثال: مصنع النيل للأغذية / مطاعم العين' : 'Entity or Courier Name'}
-                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] outline-none"
+                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] outline-none"
               />
             </div>
 
@@ -438,7 +438,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                   setEntityType(normalized.entityType);
                   setTargetRole(normalized.targetRole);
                 }}
-                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] focus:border-[#68005F] outline-none"
+                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] focus:border-[#68005F] outline-none"
               >
                 {(
                   [
@@ -469,7 +469,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                 required
                 value={contactName}
                 onChange={(e) => setContactName(e.target.value)}
-                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] focus:border-[#68005F] outline-none"
+                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] focus:border-[#68005F] outline-none"
               />
             </div>
 
@@ -485,7 +485,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="010XXXXXXXX"
-                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] outline-none tabular-nums"
+                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] outline-none tabular-nums"
               />
             </div>
 
@@ -499,7 +499,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder={isRtl ? 'العاشر من رمضان / بدر / القاهرة / الدوحة / مسقط / لندن' : 'Cairo / Doha / Muscat / London'}
-                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] outline-none"
+                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] outline-none"
               />
             </div>
 
@@ -513,7 +513,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                 value={commercialRegRef}
                 onChange={(e) => setCommercialRegRef(e.target.value)}
                 placeholder={isRtl ? 'مثال: CR-19132 أو الرقم القومي للمندوب' : 'Registry or National ID'}
-                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] outline-none tabular-nums"
+                className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] placeholder:text-[#4A4A4A] focus:border-[#68005F] outline-none tabular-nums"
               />
             </div>
 
@@ -532,7 +532,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                       className={`min-h-[44px] p-3.5 rounded-2xl border text-start transition-all cursor-pointer space-y-1 ${
                         isSel
                           ? 'border-[#68005F] bg-white ring-2 ring-[#D000A8]/25 shadow-sm'
-                          : 'border-[#D000A8]/20 bg-[#FAF9FB] hover:border-[#68005F]'
+                          : 'border-[#D000A8]/20 bg-[#FFFFFF] hover:border-[#68005F]'
                       }`}
                     >
                       <div className="font-black text-[#68005F]">
@@ -553,7 +553,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
             </div>
 
             {requiresComplianceGates && (
-              <div className="md:col-span-2 p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/25 space-y-2">
+              <div className="md:col-span-2 p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/25 space-y-2">
                 <div className="font-black text-[#68005F] flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-[#68005F]" />
                   <span>
@@ -605,7 +605,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
                 rows={2}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] focus:border-[#68005F] outline-none resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] focus:border-[#68005F] outline-none resize-none"
               />
             </div>
 
@@ -644,7 +644,7 @@ export const PartnerOnboardingPortal: React.FC<PartnerOnboardingPortalProps> = (
               {myApplications.map((app) => (
                 <div
                   key={app.appId}
-                  className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-2 text-xs"
+                  className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-2 text-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>

@@ -431,8 +431,8 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
       dir={isRtl ? 'rtl' : 'ltr'}
       className={
         isFullscreen
-          ? 'fixed inset-0 z-50 w-screen h-dvh bg-[#FAF9F6] flex flex-col overflow-hidden'
-          : 'relative w-full h-[500px] sm:h-[540px] rounded-2xl overflow-hidden border border-[#D000A8]/25 bg-[#FAF9F6] shadow-md'
+          ? 'fixed inset-0 z-50 w-screen h-dvh bg-[#FFFFFF] flex flex-col overflow-hidden'
+          : 'relative w-full h-[500px] sm:h-[540px] rounded-2xl overflow-hidden border border-[#D000A8]/25 bg-[#FFFFFF] shadow-md'
       }
     >
       {/* Top minimal overlay badge (No backdrop-filter over WebGL!) */}
@@ -461,7 +461,7 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
       <div ref={mountRef} className="w-full h-full flex-1 cursor-grab active:cursor-grabbing" />
 
       {webglError && (
-        <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#FAF9F6] p-6 text-center">
+        <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#FFFFFF] p-6 text-center">
           <div className="max-w-xs space-y-2 rounded-2xl bg-white border border-[#D000A8]/22 p-5 shadow-sm">
             <p className="text-sm font-black text-[#68005F]">
               {isRtl ? 'تعذر تهيئة العرض ثلاثي الأبعاد' : '3D WebGL Renderer Unavailable'}
@@ -486,7 +486,7 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
                   className={`px-2.5 py-1.5 rounded-xl text-[10.5px] font-black whitespace-nowrap cursor-pointer transition-colors ${
                     active
                       ? 'basit-glass-btn-primary text-white'
-                      : 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/20 hover:border-[#68005F]'
+                      : 'bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/20 hover:border-[#68005F]'
                   }`}
                 >
                   {isRtl ? opt.titleAr : opt.titleEn}
@@ -504,7 +504,7 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
               className={`w-8 h-8 rounded-xl border flex items-center justify-center cursor-pointer ${
                 autoOrbit
                   ? 'basit-glass-btn-primary border-[#F5B335] text-white'
-                  : 'bg-[#FAF9F6] border-[#D000A8]/25 text-[#68005F]'
+                  : 'bg-[#FFFFFF] border-[#D000A8]/25 text-[#68005F]'
               }`}
             >
               <RotateCw className="w-3.5 h-3.5" />
@@ -514,7 +514,7 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
               type="button"
               onClick={() => setDockExpanded((v) => !v)}
               aria-label={isRtl ? 'خيارات العرض والمواد' : 'Scene options'}
-              className="h-8 px-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black flex items-center gap-1 cursor-pointer"
+              className="h-8 px-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black flex items-center gap-1 cursor-pointer"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               {dockExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
@@ -536,7 +536,7 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
                     className={`px-2 py-1 rounded-lg text-[10px] font-black cursor-pointer ${
                       cameraPreset === preset.id
                         ? 'basit-glass-btn-primary text-white'
-                        : 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/20'
+                        : 'bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/20'
                     }`}
                   >
                     {isRtl ? preset.labelAr : preset.labelEn}
@@ -554,7 +554,7 @@ export const Basit3DShowcaseView: React.FC<Basit3DShowcaseViewProps> = ({ isRtl 
                     title={isRtl ? fin.labelAr : fin.labelEn}
                     className={`px-2 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer border ${
                       finishId === fin.id
-                        ? 'border-[#68005F] bg-[#FAF9F6] text-[#68005F]'
+                        ? 'border-[#68005F] bg-[#FFFFFF] text-[#68005F]'
                         : 'border-[#D000A8]/20 bg-white text-[#111111]'
                     }`}
                   >

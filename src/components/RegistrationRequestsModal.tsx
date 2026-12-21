@@ -61,11 +61,11 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
   const pendingCount = requests.filter(r => r.status === 'بانتظار المراجعة').length;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200">
-      <div className="w-full max-w-5xl rounded-3xl bg-white border border-[#D000A8]/25 shadow-2xl flex flex-col max-h-[92vh] text-[#111111] overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-6 bg-black/50 backdrop-blur-md overflow-hidden animate-in fade-in duration-200">
+      <div className="w-full max-w-5xl h-dvh sm:h-auto sm:max-h-[92dvh] rounded-none sm:rounded-3xl bg-white border-0 sm:border sm:border-[#D000A8]/25 shadow-2xl flex flex-col text-[#111111] overflow-hidden">
         
         {/* Header */}
-        <div className="p-6 bg-[#FAF9FB] border-b border-[#D000A8]/20 flex items-center justify-between">
+        <div className="px-4 py-3 sm:p-6 bg-[#FFFFFF] border-b border-[#D000A8]/20 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3">
             <div className="basit-icon-frame-3d w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-[#68005F] shrink-0">
               <UserPlus className="w-6 h-6 text-[#68005F]" />
@@ -97,7 +97,7 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
         <div className="grid grid-cols-1 md:grid-cols-12 flex-1 overflow-hidden min-h-[460px]">
           
           {/* Requests List (4 cols) */}
-          <div className="md:col-span-4 bg-[#FAF9FB] border-b md:border-b-0 md:border-l border-[#D000A8]/15 p-4 overflow-y-auto space-y-2">
+          <div className="md:col-span-4 bg-[#FFFFFF] border-b md:border-b-0 md:border-l border-[#D000A8]/15 p-4 overflow-y-auto space-y-2">
             <h3 className="text-xs font-bold text-[#68005F] mb-2">قائمة الطلبات الواردة</h3>
             {requests.map((req) => {
               const isSelected = selectedRequest?.id === req.id;
@@ -140,7 +140,7 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
               <div className="space-y-5">
                 
                 {/* Applicant Summary */}
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#FAF9FB] p-4 rounded-2xl border border-[#D000A8]/20">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#FFFFFF] p-4 rounded-2xl border border-[#D000A8]/20">
                   <div>
                     <h3 className="text-base font-black text-[#68005F]">{selectedRequest.companyName}</h3>
                     <p className="text-xs text-[#9B0087] font-bold mt-0.5">{selectedRequest.industryType}</p>
@@ -163,13 +163,13 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
 
                 {/* Contact Person Details */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div className="bg-[#FAF9FB] p-3.5 rounded-xl border border-[#D000A8]/15 space-y-1">
+                  <div className="bg-[#FFFFFF] p-3.5 rounded-xl border border-[#D000A8]/15 space-y-1">
                     <span className="text-[#4A4A4A] font-semibold block">المفوض ومقدم الطلب</span>
                     <span className="font-bold text-[#68005F] text-sm">{selectedRequest.fullName}</span>
                     <span className="text-[#111111] block">{selectedRequest.jobTitle}</span>
                   </div>
 
-                  <div className="bg-[#FAF9FB] p-3.5 rounded-xl border border-[#D000A8]/15 space-y-1">
+                  <div className="bg-[#FFFFFF] p-3.5 rounded-xl border border-[#D000A8]/15 space-y-1">
                     <span className="text-[#4A4A4A] font-semibold block">بيانات الاتصال المؤسسي</span>
                     <div className="flex items-center gap-1.5 text-[#111111] font-medium">
                       <Phone className="w-3.5 h-3.5 text-[#68005F]" />
@@ -183,7 +183,7 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
                 </div>
 
                 {/* Purpose of Account */}
-                <div className="bg-[#FAF9FB] p-4 rounded-xl border border-[#D000A8]/15 space-y-1 text-xs">
+                <div className="bg-[#FFFFFF] p-4 rounded-xl border border-[#D000A8]/15 space-y-1 text-xs">
                   <span className="text-[#68005F] font-bold block">الغرض من طلب الحساب والاحتياجات التوريدية</span>
                   <p className="text-[#111111] leading-relaxed font-medium">
                     {selectedRequest.requestReason}
@@ -198,7 +198,7 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
 
                 {/* Status-specific actions */}
                 {selectedRequest.status === 'بانتظار المراجعة' ? (
-                  <div className="bg-[#FAF9FB] p-4 rounded-2xl border border-[#D000A8]/25 space-y-4">
+                  <div className="bg-[#FFFFFF] p-4 rounded-2xl border border-[#D000A8]/25 space-y-4">
                     <div className="flex items-center justify-between border-b border-[#D000A8]/15 pb-2">
                       <h4 className="text-xs font-black text-[#68005F] flex items-center gap-2">
                         <ShieldCheck className="w-4 h-4 text-[#68005F]" />
@@ -217,7 +217,7 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
                           <button
                             type="button"
                             onClick={handleCopyPassword}
-                            className="px-2.5 py-1 rounded bg-[#FAF9FB] hover:bg-white border border-[#D000A8]/20 text-[#68005F] text-xs font-bold flex items-center gap-1 self-start sm:self-auto cursor-pointer"
+                            className="px-2.5 py-1 rounded bg-[#FFFFFF] hover:bg-white border border-[#D000A8]/20 text-[#68005F] text-xs font-bold flex items-center gap-1 self-start sm:self-auto cursor-pointer"
                           >
                             <Copy className="w-3.5 h-3.5" />
                             <span>{copiedPass ? 'تم النسخ!' : 'نسخ'}</span>
@@ -316,7 +316,7 @@ export const RegistrationRequestsModal: React.FC<RegistrationRequestsModalProps>
 
                   </div>
                 ) : (
-                  <div className="p-4 bg-[#FAF9FB] rounded-2xl border border-[#D000A8]/20 space-y-2 text-xs">
+                  <div className="p-4 bg-[#FFFFFF] rounded-2xl border border-[#D000A8]/20 space-y-2 text-xs">
                     <div className="flex items-center gap-2 text-emerald-700 font-bold">
                       <CheckCircle2 className="w-4 h-4" />
                       <span>تم اتخاذ القرار في هذا الطلب بواسطة: {selectedRequest.reviewedBy || 'م/ مصطفى شعبان'}</span>

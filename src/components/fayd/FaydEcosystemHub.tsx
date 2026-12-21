@@ -144,7 +144,7 @@ export const FaydEcosystemHub: React.FC<FaydEcosystemHubProps> = ({
               <button
                 type="button"
                 onClick={() => eco.signOutAccount()}
-                className="p-1.5 rounded-lg bg-[#FAF9FB] border border-[#D000A8]/15 text-[#111111] hover:text-rose-600 cursor-pointer"
+                className="p-1.5 rounded-lg bg-[#FFFFFF] border border-[#D000A8]/15 text-[#111111] hover:text-rose-600 cursor-pointer"
                 title={isRtl ? 'تسجيل الخروج' : 'Sign Out'}
               >
                 <LogOut className="w-3.5 h-3.5" />

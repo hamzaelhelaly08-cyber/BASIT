@@ -487,7 +487,7 @@ export const BasetFamilyEntertainmentView: React.FC<BasetFamilyEntertainmentView
               {isRtl ? selectedCategory.summaryAr : selectedCategory.summaryEn}
             </p>
 
-            <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 p-3 space-y-1">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 p-3 space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-black text-[#68005F]">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{isRtl ? 'شروط الاستفادة:' : 'Terms:'}</span>

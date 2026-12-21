@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { onAuthStateChanged } from 'firebase/auth';
 import { CheckCircle2 } from 'lucide-react';
@@ -76,12 +76,14 @@ import { OrdersHubView } from './components/OrdersHubView';
 import { GeminiAssistantModal } from './components/GeminiAssistantModal';
 import { BasitDailyRewardsView } from './components/rewards/BasitDailyRewardsView';
 import { SmartNotificationsCenterView } from './components/SmartNotificationsCenterView';
+import { MealReminderFloatingBanner } from './components/MealReminderFloatingBanner';
 import { OffersZoneView } from './components/OffersZoneView';
 import { FRIDAY_EXCLUSIVE_OFFER_META } from './data/basetBenefitsData';
 import { fetchDailyRewardsState } from './services/dailyRewardsService';
 import {
   addMinutesToHHMM,
   buildSmartAlertsFeed,
+  clearSnoozedMealAlertMap,
   computeDailyMealSlots,
   computeMinutesUntilReminder,
   createSmartReminder,
@@ -99,10 +101,13 @@ import {
   readDismissedSmartAlertIds,
   readLocalReminderSettings,
   readLocalSmartReminders,
+  readSnoozedMealAlerts,
   requestBrowserPushPermission,
   saveMealReminderSettings,
+  snoozeMealAlertMap,
   updateSmartReminderStatus,
   writeDismissedSmartAlertIds,
+  type FloatingMealBannerItem,
   type MealReminderSettings,
   type SmartCateringReminder,
 } from './services/smartNotificationsService';
@@ -262,6 +267,11 @@ export default function App() {
     NotificationPermission | 'unsupported'
   >(() => getBrowserPushPermissionState());
   const [reminderTickNow, setReminderTickNow] = useState<number>(() => Date.now());
+  const [snoozedMealMap, setSnoozedMealMap] = useState<Record<string, number>>(() =>
+    readSnoozedMealAlerts()
+  );
+  const [activeMealBanners, setActiveMealBanners] = useState<FloatingMealBannerItem[]>([]);
+  const shownBannerIdsRef = useRef<Set<string>>(new Set());
 
   const currencyLabel = useMemo(() => {
     const matched = SUPPORTED_COUNTRIES.find((c) => c.code === country);
@@ -488,61 +498,147 @@ export default function App() {
     [smartAlerts, rewardsState?.userSummary.unreadNotificationsCount]
   );
 
-  // Live 30s ticker for due meal slots and upcoming scheduled catering reminders
+  const enqueueMealBanner = useCallback((item: FloatingMealBannerItem, forceReplace = false) => {
+    setActiveMealBanners((prev) => {
+      const exists = prev.some((x) => x.id === item.id);
+      if (exists && !forceReplace) return prev;
+      if (forceReplace) {
+        return [item, ...prev.filter((x) => x.id !== item.id)];
+      }
+      return [...prev, item];
+    });
+  }, []);
+
+  // Live 30s ticker for due meal slots, snooze wake-ups, and upcoming scheduled catering reminders
   useEffect(() => {
     const checkDueReminders = () => {
       const now = new Date();
-      setReminderTickNow(now.getTime());
+      const nowMs = now.getTime();
+      setReminderTickNow(nowMs);
       const todayKey = getTodayDateStr(now);
+
+      let nextSnoozeMap = snoozedMealMap;
+      let snoozeMapChanged = false;
 
       const slots = computeDailyMealSlots(reminderSettings, now);
       for (const slot of slots) {
         if (!slot.isDueNow) continue;
         const alertId = `meal_${slot.slotId}_${todayKey}`;
         if (dismissedAlertIds.includes(alertId)) continue;
+
+        const snoozeUntil = nextSnoozeMap[alertId];
+        if (snoozeUntil && snoozeUntil > nowMs) continue;
+
+        const isSnoozeWakeup = Boolean(snoozeUntil && snoozeUntil <= nowMs);
+        if (isSnoozeWakeup) {
+          nextSnoozeMap = clearSnoozedMealAlertMap(nextSnoozeMap, alertId);
+          snoozeMapChanged = true;
+          shownBannerIdsRef.current.delete(alertId);
+        }
+
+        const titleAr = slot.labelAr;
+        const titleEn = slot.labelEn;
+        const bodyAr = `اقترب موعد الوجبة (${slot.time}) — يمكنك التأكيد الفوري أو التأجيل الآن.`;
+        const bodyEn = `Meal window (${slot.time}) is coming up — confirm now or snooze.`;
+
+        if (!shownBannerIdsRef.current.has(alertId)) {
+          shownBannerIdsRef.current.add(alertId);
+          enqueueMealBanner(
+            {
+              id: alertId,
+              sourceType: 'meal_slot',
+              slotId: slot.slotId,
+              titleAr,
+              titleEn,
+              bodyAr,
+              bodyEn,
+              timeLabel: slot.time,
+              badgeAr: 'تذكير الوجبة اليومية',
+              badgeEn: 'Daily Meal Reminder',
+              targetRoute: slot.targetRoute,
+              createdAtMs: nowMs,
+              isSnoozeWakeup,
+            },
+            isSnoozeWakeup
+          );
+        }
+
         const fireKey = `meal_${slot.slotId}_${todayKey}_${slot.time}`;
-        if (hasFiredAlertKey(fireKey)) continue;
-        markAlertKeyFired(fireKey);
-        const title = lang === 'ar' ? slot.labelAr : slot.labelEn;
-        const body =
-          lang === 'ar'
-            ? `اقترب موعد الوجبة (${slot.time}) — يمكنك الطلب الآن من باسط.`
-            : `Meal window (${slot.time}) is coming up — order now on BASIT.`;
-        showToast(`${title} (${slot.time})`);
-        if (reminderSettings.browserPushEnabled) {
-          dispatchBrowserNotification(title, body);
+        if (isSnoozeWakeup || !hasFiredAlertKey(fireKey)) {
+          markAlertKeyFired(fireKey);
+          if (reminderSettings.browserPushEnabled) {
+            dispatchBrowserNotification(
+              lang === 'ar' ? titleAr : titleEn,
+              lang === 'ar' ? bodyAr : bodyEn
+            );
+          }
         }
       }
 
       for (const rem of customReminders) {
-        if (rem.status !== 'active') continue;
+        if (rem.status !== 'active' && rem.status !== 'snoozed') continue;
         const mins = computeMinutesUntilReminder(rem, now);
         const leadWindow =
           rem.kind === 'catering_order' || rem.kind === 'factory_shift'
             ? reminderSettings.cateringLeadHours * 60
             : reminderSettings.leadMinutesBefore;
         if (mins > leadWindow || mins < -60) continue;
-        const fireKey = `custom_${rem.reminderId}_${rem.repeatDaily ? todayKey : rem.scheduledDate}_${rem.scheduledTime}`;
-        if (hasFiredAlertKey(fireKey)) continue;
-        markAlertKeyFired(fireKey);
-        const title = lang === 'ar' ? rem.titleAr : rem.titleEn;
-        const body =
-          rem.notes ||
-          (lang === 'ar'
-            ? `موعد مجدول الساعة ${rem.scheduledTime}`
-            : `Scheduled at ${rem.scheduledTime}`);
-        showToast(`${title} · ${rem.scheduledTime}`);
-        if (rem.kind === 'factory_shift' && reminderSettings.factoryVoiceAlertsEnabled) {
-          const spoken = buildFactoryVoiceAnnouncementText({
-            lang,
-            shiftName: title,
-            deliveryTime: rem.scheduledTime,
-            customMessage: rem.notes || undefined,
-          });
-          triggerFactoryVoiceAnnouncement({ lang, message: spoken });
+
+        const alertId = `custom_${rem.reminderId}`;
+        if (dismissedAlertIds.includes(alertId) || dismissedAlertIds.includes(rem.reminderId)) continue;
+
+        const snoozeUntil = nextSnoozeMap[alertId];
+        if (snoozeUntil && snoozeUntil > nowMs) continue;
+
+        const isSnoozeWakeup = Boolean(snoozeUntil && snoozeUntil <= nowMs);
+        if (isSnoozeWakeup) {
+          nextSnoozeMap = clearSnoozedMealAlertMap(nextSnoozeMap, alertId);
+          snoozeMapChanged = true;
+          shownBannerIdsRef.current.delete(alertId);
         }
-        if (reminderSettings.browserPushEnabled) {
-          dispatchBrowserNotification(title, body);
+
+        const bodyAr = rem.notes || `موعد مجدول الساعة ${rem.scheduledTime} — أكّد الاستلام أو أجّل التنبيه.`;
+        const bodyEn = rem.notes || `Scheduled at ${rem.scheduledTime} — confirm or snooze.`;
+
+        if (!shownBannerIdsRef.current.has(alertId)) {
+          shownBannerIdsRef.current.add(alertId);
+          enqueueMealBanner(
+            {
+              id: alertId,
+              sourceType: 'custom_reminder',
+              reminderId: rem.reminderId,
+              titleAr: rem.titleAr,
+              titleEn: rem.titleEn,
+              bodyAr,
+              bodyEn,
+              timeLabel: rem.scheduledTime,
+              badgeAr: rem.kind === 'factory_shift' ? 'وردية المصنع' : 'تذكير مجدول',
+              badgeEn: rem.kind === 'factory_shift' ? 'Factory Shift' : 'Scheduled Reminder',
+              targetRoute: rem.targetRoute,
+              createdAtMs: nowMs,
+              isSnoozeWakeup,
+            },
+            isSnoozeWakeup
+          );
+        }
+
+        const fireKey = `custom_${rem.reminderId}_${rem.repeatDaily ? todayKey : rem.scheduledDate}_${rem.scheduledTime}`;
+        if (isSnoozeWakeup || !hasFiredAlertKey(fireKey)) {
+          markAlertKeyFired(fireKey);
+          const title = lang === 'ar' ? rem.titleAr : rem.titleEn;
+          const body = lang === 'ar' ? bodyAr : bodyEn;
+          if (rem.kind === 'factory_shift' && reminderSettings.factoryVoiceAlertsEnabled) {
+            const spoken = buildFactoryVoiceAnnouncementText({
+              lang,
+              shiftName: title,
+              deliveryTime: rem.scheduledTime,
+              customMessage: rem.notes || undefined,
+            });
+            triggerFactoryVoiceAnnouncement({ lang, message: spoken });
+          }
+          if (reminderSettings.browserPushEnabled) {
+            dispatchBrowserNotification(title, body);
+          }
         }
       }
 
@@ -555,34 +651,66 @@ export default function App() {
           if (!shift.isDueNow) continue;
           const alertId = `factory_${shift.shiftId}_${todayKey}`;
           if (dismissedAlertIds.includes(alertId)) continue;
+
+          const snoozeUntil = nextSnoozeMap[alertId];
+          if (snoozeUntil && snoozeUntil > nowMs) continue;
+
+          const isSnoozeWakeup = Boolean(snoozeUntil && snoozeUntil <= nowMs);
+          if (isSnoozeWakeup) {
+            nextSnoozeMap = clearSnoozedMealAlertMap(nextSnoozeMap, alertId);
+            snoozeMapChanged = true;
+            shownBannerIdsRef.current.delete(alertId);
+          }
+
+          if (!shownBannerIdsRef.current.has(alertId)) {
+            shownBannerIdsRef.current.add(alertId);
+            enqueueMealBanner(
+              {
+                id: alertId,
+                sourceType: 'factory_delivery',
+                titleAr: `تسليم وجبات المصانع: ${shift.nameAr}`,
+                titleEn: `Factory Meal Delivery: ${shift.nameEn}`,
+                bodyAr: `${shift.defaultGateAr} — ${shift.focusAr}`,
+                bodyEn: `${shift.defaultGateEn} — Delivery window due now`,
+                timeLabel: shift.deliveryTime,
+                badgeAr: 'تنبيه تسليم المصانع',
+                badgeEn: 'Factory Delivery Alert',
+                targetRoute: 'factory',
+                createdAtMs: nowMs,
+                isSnoozeWakeup,
+              },
+              isSnoozeWakeup
+            );
+          }
+
           const fireKey = `factory_shift_${shift.shiftId}_${todayKey}_${shift.deliveryTime}`;
-          if (hasFiredAlertKey(fireKey)) continue;
-          markAlertKeyFired(fireKey);
-          const shiftName = lang === 'ar' ? shift.nameAr : shift.nameEn;
-          const gateName = lang === 'ar' ? shift.defaultGateAr : shift.defaultGateEn;
-          const spoken = buildFactoryVoiceAnnouncementText({
-            lang,
-            shiftName,
-            deliveryTime: shift.deliveryTime,
-            gateOrFactory: gateName,
-          });
-          showToast(
-            lang === 'ar'
-              ? `تنبيه تسليم المصانع: ${shift.nameAr} (${shift.deliveryTime})`
-              : `Factory Meal Delivery: ${shift.nameEn} (${shift.deliveryTime})`
-          );
-          triggerFactoryVoiceAnnouncement({ lang, message: spoken });
-          if (reminderSettings.browserPushEnabled) {
-            dispatchBrowserNotification(shiftName, spoken);
+          if (isSnoozeWakeup || !hasFiredAlertKey(fireKey)) {
+            markAlertKeyFired(fireKey);
+            const shiftName = lang === 'ar' ? shift.nameAr : shift.nameEn;
+            const gateName = lang === 'ar' ? shift.defaultGateAr : shift.defaultGateEn;
+            const spoken = buildFactoryVoiceAnnouncementText({
+              lang,
+              shiftName,
+              deliveryTime: shift.deliveryTime,
+              gateOrFactory: gateName,
+            });
+            triggerFactoryVoiceAnnouncement({ lang, message: spoken });
+            if (reminderSettings.browserPushEnabled) {
+              dispatchBrowserNotification(shiftName, spoken);
+            }
           }
         }
+      }
+
+      if (snoozeMapChanged) {
+        setSnoozedMealMap(nextSnoozeMap);
       }
     };
 
     checkDueReminders();
     const timer = window.setInterval(checkDueReminders, 30000);
     return () => window.clearInterval(timer);
-  }, [reminderSettings, customReminders, dismissedAlertIds, lang, showToast]);
+  }, [reminderSettings, customReminders, dismissedAlertIds, snoozedMealMap, lang, enqueueMealBanner]);
 
   const handleSendFactoryVoiceAlert = useCallback(
     async (payload: {
@@ -911,10 +1039,10 @@ export default function App() {
       )}
       <div
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
-        className="basit-islamic-theme w-full bg-[#FAF9F6] min-h-dvh flex flex-col"
+        className="basit-islamic-theme w-full bg-[#FFFFFF] min-h-dvh flex flex-col"
       >
         <div
-          className="relative w-full max-w-[1180px] mx-auto bg-[#FAF9F6] text-[#111111] flex flex-col overflow-x-clip min-h-dvh"
+          className="relative w-full max-w-[1180px] mx-auto bg-[#FFFFFF] text-[#111111] flex flex-col overflow-x-clip min-h-dvh"
         >
           {activeRoute !== 'home' && activeRoute !== 'auth_gate' && activeRoute !== 'gnh_export' && (
             <MobileHeader
@@ -1069,22 +1197,41 @@ export default function App() {
                   }
                 }}
                 onTestSmartAlert={() => {
-                  const title =
-                    lang === 'ar'
-                      ? 'تنبيه باسط الذكي: موعد وجبتك القادم'
-                      : 'BASIT Smart Alert: Next Meal Reminder';
-                  const body =
-                    lang === 'ar'
-                      ? 'نظام الإشعارات اليومية يعمل بنجاح — تذكير بمواعيد الوجبات وطلبات الإعاشة.'
-                      : 'Daily smart reminders are active for your meals and catering orders.';
-                  showToast(title);
+                  const now = new Date();
+                  const hh = String(now.getHours()).padStart(2, '0');
+                  const mm = String(now.getMinutes()).padStart(2, '0');
+                  const testId = `meal_test_${Date.now()}`;
+                  const titleAr = 'تذكير وجبة الغداء اليومية';
+                  const titleEn = 'Daily Lunch Meal Reminder';
+                  const bodyAr = 'حان موعد تأكيد وجبتك اليومية من مطبخ باسط — يمكنك التأكيد الفوري أو التأجيل.';
+                  const bodyEn = 'Time to confirm your daily BASIT meal — confirm now or snooze.';
+                  enqueueMealBanner(
+                    {
+                      id: testId,
+                      sourceType: 'test',
+                      slotId: 'lunch',
+                      titleAr,
+                      titleEn,
+                      bodyAr,
+                      bodyEn,
+                      timeLabel: `${hh}:${mm}`,
+                      badgeAr: 'تنبيه وجبة تجريبي',
+                      badgeEn: 'Meal Alert Preview',
+                      targetRoute: 'menus',
+                      createdAtMs: now.getTime(),
+                    },
+                    true
+                  );
                   triggerFactoryVoiceAnnouncement({
                     lang,
-                    message: body,
+                    message: lang === 'ar' ? bodyAr : bodyEn,
                     forceSpeak: true,
                   });
                   if (browserPushState === 'granted') {
-                    dispatchBrowserNotification(title, body);
+                    dispatchBrowserNotification(
+                      lang === 'ar' ? titleAr : titleEn,
+                      lang === 'ar' ? bodyAr : bodyEn
+                    );
                   }
                 }}
                 onSendFactoryVoiceAlert={handleSendFactoryVoiceAlert}
@@ -1709,9 +1856,89 @@ export default function App() {
           onShowToast={showToast}
         />
 
-          {/* Toast Notification (Positioned safely below header inside 430px shell) */}
+          {/* Floating Top Daily Meal Reminder Banner (Confirm Now / Snooze) */}
+          {!showSplash && !replayingWelcome && activeMealBanners.length > 0 && (
+            <MealReminderFloatingBanner
+              items={activeMealBanners}
+              lang={lang}
+              onConfirm={(item) => {
+                setActiveMealBanners((prev) => prev.filter((x) => x.id !== item.id));
+                setSnoozedMealMap((prev) => clearSnoozedMealAlertMap(prev, item.id));
+
+                if (item.sourceType === 'custom_reminder' && item.reminderId) {
+                  void updateSmartReminderStatus(item.reminderId, 'completed').then((updated) => {
+                    setCustomReminders(updated);
+                  });
+                } else if (item.sourceType === 'meal_slot' || item.sourceType === 'factory_delivery') {
+                  setDismissedAlertIds((prev) => {
+                    const next = Array.from(new Set([...prev, item.id]));
+                    writeDismissedSmartAlertIds(next);
+                    return next;
+                  });
+                }
+
+                showToast(
+                  lang === 'ar'
+                    ? `تم تأكيد «${item.titleAr}» بنجاح.`
+                    : `Confirmed "${item.titleEn}".`
+                );
+              }}
+              onSnooze={(item, minutes) => {
+                setActiveMealBanners((prev) => prev.filter((x) => x.id !== item.id));
+
+                if (item.sourceType === 'test') {
+                  showToast(
+                    lang === 'ar'
+                      ? `تم تأجيل التنبيه التجريبي ${minutes} دقيقة (تذكير فوري للمعاينة).`
+                      : `Preview snoozed (${minutes}m).`
+                  );
+                  return;
+                }
+
+                if (item.sourceType === 'custom_reminder' && item.reminderId) {
+                  const target = customReminders.find((r) => r.reminderId === item.reminderId);
+                  const nextTime = target
+                    ? addMinutesToHHMM(target.scheduledTime, minutes)
+                    : undefined;
+                  void updateSmartReminderStatus(item.reminderId, 'snoozed', nextTime).then(
+                    (updated) => setCustomReminders(updated)
+                  );
+                }
+
+                setSnoozedMealMap((prev) => snoozeMealAlertMap(prev, item.id, minutes));
+                const minsLabel =
+                  minutes >= 60
+                    ? lang === 'ar'
+                      ? 'ساعة واحدة'
+                      : '1 hour'
+                    : lang === 'ar'
+                      ? `${minutes} دقيقة`
+                      : `${minutes} minutes`;
+                showToast(
+                  lang === 'ar'
+                    ? `تم تأجيل «${item.titleAr}» لمدة ${minsLabel}.`
+                    : `Snoozed "${item.titleEn}" for ${minsLabel}.`
+                );
+              }}
+              onDismiss={(item) => {
+                setActiveMealBanners((prev) => prev.filter((x) => x.id !== item.id));
+              }}
+              onOpenRoute={(route, item) => {
+                setActiveMealBanners((prev) => prev.filter((x) => x.id !== item.id));
+                navigateTo(route);
+              }}
+            />
+          )}
+
+          {/* Toast Notification (Positioned safely below header or floating meal banner) */}
           {toastMsg && (
-            <div className="fixed top-[calc(4rem+env(safe-area-inset-top,0px))] inset-x-0 mx-auto max-w-[406px] px-3 z-50 pointer-events-none">
+            <div
+              className={`fixed inset-x-0 mx-auto max-w-[406px] px-3 z-50 pointer-events-none transition-all ${
+                !showSplash && !replayingWelcome && activeMealBanners.length > 0
+                  ? 'top-[calc(11.5rem+env(safe-area-inset-top,0px))]'
+                  : 'top-[calc(4rem+env(safe-area-inset-top,0px))]'
+              }`}
+            >
               <div className="pointer-events-auto rounded-2xl bg-white text-[#111111] px-4 py-3 shadow-[0_12px_28px_-8px_rgba(208,0,168,0.28)] border border-[#D000A8]/45 flex items-center gap-2.5 text-xs font-bold">
                 <CheckCircle2 className="w-4 h-4 shrink-0 text-[#D000A8]" />
                 <span>{toastMsg}</span>

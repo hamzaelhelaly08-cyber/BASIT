@@ -55,7 +55,7 @@ export const AccessDeniedModal: React.FC<AccessDeniedModalProps> = ({
         </div>
 
         {/* Explanation text */}
-        <div className="bg-[#FAF9F6] rounded-xl p-4 border border-[#D000A8]/18 text-xs text-[#111111] space-y-2 mb-4 leading-relaxed">
+        <div className="bg-[#FFFFFF] rounded-xl p-4 border border-[#D000A8]/18 text-xs text-[#111111] space-y-2 mb-4 leading-relaxed">
           <p>
             {isRtl
               ? `عفواً، لا يمتلك حسابك الحالي (${currentRole.titleAr}) تصريح الوصول إلى هذا القسم الإداري الحساس. وفقاً لسياسة سرية الإدارة بالشركة الوطنية اللوجستية، لا تظهر الحسابات، المخزون، تكاليف الوجبات، أو البيانات التشغيلية المركزية إلا للأقسام المفوضة.`
@@ -72,7 +72,7 @@ export const AccessDeniedModal: React.FC<AccessDeniedModalProps> = ({
             {allowedRoleObjects.map((role) => (
               <span
                 key={role.id}
-                className="text-xs px-2.5 py-1 rounded-lg bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/20 flex items-center gap-1.5 font-bold"
+                className="text-xs px-2.5 py-1 rounded-lg bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/20 flex items-center gap-1.5 font-bold"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#68005F]" />
                 <span>{isRtl ? role.titleAr : role.titleEn}</span>
@@ -94,7 +94,7 @@ export const AccessDeniedModal: React.FC<AccessDeniedModalProps> = ({
           </button>
           <button
             onClick={onClose}
-            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 hover:border-[#68005F] text-[#111111] font-semibold text-xs transition-colors cursor-pointer"
+            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 hover:border-[#68005F] text-[#111111] font-semibold text-xs transition-colors cursor-pointer"
           >
             {isRtl ? 'إلغاء وفهمت ذلك' : 'Cancel'}
           </button>

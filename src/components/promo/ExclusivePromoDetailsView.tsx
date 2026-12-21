@@ -185,7 +185,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
       dir={isRtl ? 'rtl' : 'ltr'}
       className="fixed inset-0 z-[65] flex justify-center bg-black/45 backdrop-blur-md overflow-y-auto"
     >
-      <div className="relative w-full max-w-[430px] min-h-dvh bg-[#FAF9F6] text-[#111111] shadow-2xl sm:border-x sm:border-[#D000A8]/25 flex flex-col">
+      <div className="relative w-full max-w-[430px] min-h-dvh bg-[#FFFFFF] text-[#111111] shadow-2xl sm:border-x sm:border-[#D000A8]/25 flex flex-col">
         {/* Sticky Compact Mobile Top Bar (56px) */}
         <header
           className="sticky top-0 z-30 h-[56px] px-3 bg-white border-b border-[#D000A8]/20 text-[#111111] flex items-center justify-between gap-2 shadow-xs"
@@ -194,7 +194,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
             type="button"
             onClick={onBack}
             aria-label={isRtl ? 'العودة' : 'Back'}
-            className="w-11 h-11 rounded-full bg-[#FAF9F6] hover:bg-white border border-[#D000A8]/25 hover:border-[#68005F] flex items-center justify-center cursor-pointer transition-colors shrink-0"
+            className="w-11 h-11 rounded-full bg-[#FFFFFF] hover:bg-white border border-[#D000A8]/25 hover:border-[#68005F] flex items-center justify-center cursor-pointer transition-colors shrink-0"
           >
             <BackIcon className="w-5 h-5 text-[#68005F]" />
           </button>
@@ -240,13 +240,13 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                 </div>
               </div>
 
-              <span className="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[11px] font-black text-[#68005F]">
+              <span className="px-2.5 py-1 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[11px] font-black text-[#68005F]">
                 {isRtl ? 'عرض حصري' : 'Exclusive'}
               </span>
             </div>
 
             {/* #2 Largest Visual Element After BASIT Logo: Giant 10% Discount Centerpiece */}
-            <div className="rounded-[20px] px-4 py-3 bg-[#FAF9F6] border border-[#D000A8]/25 text-center shadow-xs">
+            <div className="rounded-[20px] px-4 py-3 bg-[#FFFFFF] border border-[#D000A8]/25 text-center shadow-xs">
               <div className="flex items-center justify-center gap-3 leading-none">
                 <span className="text-[46px] font-black text-[#68005F] tabular-nums">
                   {EXCLUSIVE_PROMO_DISCOUNT_PCT}%
@@ -279,7 +279,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
             </div>
 
             {/* Beneficiary Notice */}
-            <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 px-3 py-2.5 flex items-start gap-2.5">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 px-3 py-2.5 flex items-start gap-2.5">
               <Building2 className="w-4.5 h-4.5 text-[#68005F] shrink-0 mt-0.5" />
               <p className="text-xs font-bold leading-relaxed text-[#111111]">
                 {isRtl ? EXCLUSIVE_PROMO_BENEFICIARY_AR : EXCLUSIVE_PROMO_BENEFICIARY_EN}
@@ -359,7 +359,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                   <button
                     type="button"
                     onClick={onOpenAuthGate}
-                    className="w-full min-h-[46px] rounded-xl bg-[#FAF9F6] hover:bg-white border border-[#D000A8]/25 hover:border-[#68005F] text-[#68005F] text-xs font-black flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    className="w-full min-h-[46px] rounded-xl bg-[#FFFFFF] hover:bg-white border border-[#D000A8]/25 hover:border-[#68005F] text-[#68005F] text-xs font-black flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     <UserRound className="w-4 h-4" />
                     <span>
@@ -390,7 +390,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                 </div>
               </div>
 
-              <div className="rounded-2xl p-3.5 bg-[#FAF9F6] border border-[#D000A8]/20 space-y-2 text-xs">
+              <div className="rounded-2xl p-3.5 bg-[#FFFFFF] border border-[#D000A8]/20 space-y-2 text-xs">
                 <div className="flex justify-between font-bold">
                   <span className="text-[#4A4A4A]">
                     {isRtl ? 'صاحب الطلب:' : 'Customer:'}
@@ -427,7 +427,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                 <button
                   type="button"
                   onClick={() => setConfirmedOrder(null)}
-                  className="min-h-[46px] rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 hover:border-[#68005F] text-xs font-black text-[#111111] cursor-pointer"
+                  className="min-h-[46px] rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 hover:border-[#68005F] text-xs font-black text-[#111111] cursor-pointer"
                 >
                   {isRtl ? 'طلب كمية أخرى' : 'New Order'}
                 </button>
@@ -505,7 +505,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                               onClick={() => handleAdjustQty(product.id, -1)}
                               disabled={qty === 0}
                               aria-label={isRtl ? 'إنقاص الكمية' : 'Decrease quantity'}
-                              className="w-11 h-11 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center disabled:opacity-40 cursor-pointer active:scale-95 transition-transform"
+                              className="w-11 h-11 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center disabled:opacity-40 cursor-pointer active:scale-95 transition-transform"
                             >
                               <Minus className="w-4 h-4" />
                             </button>
@@ -569,7 +569,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                   </div>
 
                   {/* Summary Totals */}
-                  <div className="rounded-2xl p-3 bg-[#FAF9F6] border border-[#D000A8]/20 space-y-1.5 text-xs">
+                  <div className="rounded-2xl p-3 bg-[#FFFFFF] border border-[#D000A8]/20 space-y-1.5 text-xs">
                     <div className="flex justify-between">
                       <span className="font-bold text-[#111111]">
                         {isRtl ? 'إجمالي القطع المختارة:' : 'Selected Units:'}
@@ -643,7 +643,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                         type="text"
                         readOnly
                         value={eligibility.entityName || EXCLUSIVE_PROMO_COMPANY_AR}
-                        className="w-full min-h-[42px] px-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/20 text-xs font-black text-[#68005F]"
+                        className="w-full min-h-[42px] px-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-xs font-black text-[#68005F]"
                       />
                     </div>
 
@@ -714,7 +714,7 @@ export const ExclusivePromoDetailsView: React.FC<ExclusivePromoDetailsViewProps>
                 {pastOrders.slice(0, 3).map((ord) => (
                   <div
                     key={ord.orderId}
-                    className="rounded-xl p-2.5 bg-[#FAF9F6] border border-[#D000A8]/18 flex items-center justify-between gap-2 text-xs"
+                    className="rounded-xl p-2.5 bg-[#FFFFFF] border border-[#D000A8]/18 flex items-center justify-between gap-2 text-xs"
                   >
                     <div className="min-w-0">
                       <div className="font-black text-[#111111] truncate" dir="ltr">

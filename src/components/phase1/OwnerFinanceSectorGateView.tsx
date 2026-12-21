@@ -19,6 +19,12 @@ import {
   RefreshCw,
   Sparkles,
   Receipt,
+  Home,
+  Share2,
+  Check,
+  Clock,
+  BadgeDollarSign,
+  X,
 } from 'lucide-react';
 import ownerFinanceHeroImg from '../../assets/images/sector_owner_finance_1795835811089.jpg';
 import { REAL_ICON_IMAGES } from '../../data/realisticIcons';
@@ -635,7 +641,7 @@ export const OwnerFinanceSectorGateView: React.FC<
     <div className="space-y-5 pb-8">
       {/* Executive Security Header (Untinted photo above milky white caption) */}
       <section className="rounded-[24px] overflow-hidden bg-white border border-[#D000A8]/22 shadow-sm">
-        <div className="h-44 sm:h-52 w-full overflow-hidden bg-[#FAF9F6]">
+        <div className="h-44 sm:h-52 w-full overflow-hidden bg-[#FFFFFF]">
           <img
             src={ownerFinanceHeroImg}
             alt={isRtl ? 'إدارة المالك والتحكم' : 'Owner Control Portal'}
@@ -683,59 +689,103 @@ export const OwnerFinanceSectorGateView: React.FC<
                 </p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2.5 pt-3 border-t border-[#D000A8]/15">
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 pt-3 border-t border-[#D000A8]/12">
               {onOpenAiStudio && (
                 <button
                   type="button"
                   onClick={onOpenAiStudio}
-                  className="min-h-[44px] px-4 py-2.5 rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  aria-label={isRtl ? 'استوديو باسط الذكي والـ 3D' : 'Smart AI & 3D Studio'}
+                  className="flex flex-col items-center gap-1.5 cursor-pointer group active:scale-95 transition-transform"
                 >
-                  <Sparkles className="w-4 h-4 text-[#FFD966]" />
-                  <span>{isRtl ? 'استوديو باسط الذكي والـ 3D الكامل' : 'Open Smart AI & 3D Studio'}</span>
+                  <span className="w-14 h-14 rounded-full bg-[#FFFFFF] border-2 border-[#D000A8]/35 group-hover:border-[#D000A8] shadow-sm flex items-center justify-center p-2 overflow-hidden">
+                    <img
+                      src={REAL_ICON_IMAGES.aiStudio}
+                      alt="AI Studio"
+                      className="w-full h-full object-contain"
+                    />
+                  </span>
+                  <span className="text-[10.5px] font-black text-[#4A004F] text-center leading-tight">
+                    {isRtl ? 'استوديو AI' : 'AI Studio'}
+                  </span>
                 </button>
               )}
+
               <button
                 type="button"
                 onClick={handleExportExcel}
-                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
+                aria-label={isRtl ? 'تصدير Excel' : 'Export Excel'}
+                className="flex flex-col items-center gap-1.5 cursor-pointer group active:scale-95 transition-transform"
               >
-                <FileSpreadsheet className="w-4 h-4 text-white" />
-                <span>{isRtl ? 'تصدير التقارير المالية والتشغيلية Excel (CSV)' : 'Export Excel Report'}</span>
+                <span className="w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-emerald-200 shadow-sm flex items-center justify-center">
+                  <FileSpreadsheet className="w-6 h-6" />
+                </span>
+                <span className="text-[10.5px] font-black text-emerald-700 text-center leading-tight">
+                  {isRtl ? 'Excel' : 'Excel'}
+                </span>
               </button>
+
               <button
                 type="button"
                 onClick={() => onOpenPrintableReport?.()}
-                className="min-h-[44px] px-4 py-2.5 rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
+                aria-label={isRtl ? 'الترويسة والفاتورة التجارية PDF' : 'Invoice PDF'}
+                className="flex flex-col items-center gap-1.5 cursor-pointer group active:scale-95 transition-transform"
               >
-                <FileText className="w-4 h-4 text-white" />
-                <span>{isRtl ? 'الترويسة والفاتورة التجارية PDF' : 'Commercial Invoice & Letterhead PDF'}</span>
+                <span className="w-14 h-14 rounded-full basit-glass-btn-primary text-white shadow-sm flex items-center justify-center">
+                  <FileText className="w-6 h-6" />
+                </span>
+                <span className="text-[10.5px] font-black text-[#4A004F] text-center leading-tight">
+                  {isRtl ? 'فاتورة PDF' : 'PDF Invoice'}
+                </span>
               </button>
+
               {onOpenDocBuilder && (
                 <button
                   type="button"
                   onClick={onOpenDocBuilder}
-                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FAF9F6] hover:border-[#68005F] border border-[#D000A8]/25 text-[#68005F] text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  aria-label={isRtl ? 'منشئ الدفاتر والفواتير الضريبية' : 'Ledgers & Tax Invoices'}
+                  className="flex flex-col items-center gap-1.5 cursor-pointer group active:scale-95 transition-transform"
                 >
-                  <Receipt className="w-4 h-4 text-[#68005F]" />
-                  <span>{isRtl ? 'منشئ الدفاتر والفواتير الضريبية' : 'Ledgers & Tax Invoices'}</span>
+                  <span className="w-14 h-14 rounded-full bg-[#FFFFFF] border-2 border-[#D000A8]/35 group-hover:border-[#68005F] text-[#68005F] shadow-sm flex items-center justify-center">
+                    <Receipt className="w-6 h-6" />
+                  </span>
+                  <span className="text-[10.5px] font-black text-[#4A004F] text-center leading-tight">
+                    {isRtl ? 'الفواتير' : 'Builder'}
+                  </span>
                 </button>
               )}
+
               {onOpenRewardsAdmin && (
                 <button
                   type="button"
                   onClick={onOpenRewardsAdmin}
-                  className="min-h-[44px] px-4 py-2.5 rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  aria-label={isRtl ? 'إدارة عجلة الجوائز والميزانية' : 'Rewards Admin'}
+                  className="flex flex-col items-center gap-1.5 cursor-pointer group active:scale-95 transition-transform"
                 >
-                  <Gift className="w-4 h-4 text-[#FFD966]" />
-                  <span>{isRtl ? 'إدارة عجلة الجوائز والميزانية' : 'Daily Rewards Admin'}</span>
+                  <span className="w-14 h-14 rounded-full bg-[#FFFFFF] border-2 border-[#F5B335]/70 group-hover:border-[#D000A8] shadow-sm flex items-center justify-center p-2 overflow-hidden">
+                    <img
+                      src={REAL_ICON_IMAGES.rewardsGift}
+                      alt="Rewards"
+                      className="w-full h-full object-contain"
+                    />
+                  </span>
+                  <span className="text-[10.5px] font-black text-[#4A004F] text-center leading-tight">
+                    {isRtl ? 'الجوائز' : 'Rewards'}
+                  </span>
                 </button>
               )}
+
               <button
                 type="button"
                 onClick={onBackHome}
-                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white hover:border-[#68005F] border border-[#D000A8]/25 text-xs font-bold text-[#111111] cursor-pointer"
+                aria-label={isRtl ? 'العودة للرئيسية' : 'Back Home'}
+                className="flex flex-col items-center gap-1.5 cursor-pointer group active:scale-95 transition-transform"
               >
-                {isRtl ? 'العودة للرئيسية' : 'Back Home'}
+                <span className="w-14 h-14 rounded-full bg-[#FFFFFF] border-2 border-[#68005F]/22 group-hover:border-[#68005F] text-[#68005F] shadow-sm flex items-center justify-center">
+                  <Home className="w-6 h-6" />
+                </span>
+                <span className="text-[10.5px] font-black text-[#4A004F] text-center leading-tight">
+                  {isRtl ? 'الرئيسية' : 'Home'}
+                </span>
               </button>
             </div>
           </section>
@@ -747,38 +797,44 @@ export const OwnerFinanceSectorGateView: React.FC<
                 <img
                   src={REAL_ICON_IMAGES.aiStudio}
                   alt="Owner Smart Studio"
-                  className="w-11 h-11 object-contain shrink-0"
+                  className="w-11 h-11 object-contain shrink-0 rounded-full border border-[#D000A8]/20 p-1 bg-white"
                 />
                 <div className="min-w-0">
                   <h3 className="text-sm font-black text-[#68005F]">
                     {isRtl
-                      ? 'استوديو المالك الذكي والـ 3D — متاح دائماً للمسؤول وحاملي الكارت المفعّل'
-                      : 'Owner Smart AI & 3D Studio — Always Active for Admin'}
+                      ? 'استوديو المالك الذكي والـ 3D'
+                      : 'Owner Smart AI & 3D Studio'}
                   </h3>
-                  <p className="text-[11px] font-medium text-[#111111] leading-snug">
+                  <p className="text-[11px] font-medium text-[#111111]/75 leading-snug">
                     {isRtl
-                      ? 'نُقل الاستوديو الذكي بالكامل هنا لخصوصية الإدارة: محادثة ذكية، صوت حي، عرض 3D، وإملاء الفواتير.'
-                      : 'Smart AI Studio is secured here for Admin: AI Chat, Live Voice, 3D Showcase, and Voice Invoices.'}
+                      ? 'محادثة ذكية، صوت حي، عرض 3D، وإملاء الفواتير مباشرة.'
+                      : 'AI Chat, Live Voice, 3D Showcase & Voice Invoices.'}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+            <div className="flex flex-wrap items-start justify-around gap-3 pt-1">
               {onOpenAiStudio && (
                 <button
                   type="button"
                   onClick={onOpenAiStudio}
-                  className="min-h-[44px] px-4 py-2 rounded-xl basit-glass-btn-primary text-white text-xs font-black flex items-center justify-center gap-2 shadow-sm cursor-pointer hover:brightness-105 sm:col-span-2"
+                  aria-label={isRtl ? 'دخول الاستوديو الذكي الكامل والـ 3D' : 'Open Smart AI Studio'}
+                  className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform"
                 >
-                  <Sparkles className="w-4 h-4 text-[#FFD966]" />
-                  <span>{isRtl ? 'دخول الاستوديو الذكي الكامل والـ 3D' : 'Launch Full Smart AI & 3D Studio'}</span>
+                  <span className="w-11 h-11 rounded-full basit-glass-btn-primary text-white flex items-center justify-center shadow-sm">
+                    <Sparkles className="w-5 h-5 text-[#FFD966]" />
+                  </span>
+                  <span className="text-[10px] font-black text-[#4A004F]">
+                    {isRtl ? 'استوديو 3D' : '3D Studio'}
+                  </span>
                 </button>
               )}
 
               <SmartVoiceMicButton
                 context="owner_finance_studio"
                 mode="assistant"
+                iconOnly
                 labelAr="تحدث بالمايك لإنشاء فاتورة أو مستند"
                 onParsed={() => {}}
                 onAssistantResponse={(res) => {
@@ -792,10 +848,15 @@ export const OwnerFinanceSectorGateView: React.FC<
                 <button
                   type="button"
                   onClick={onOpenGeminiAssistant}
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/35 text-[#68005F] text-xs font-black flex items-center justify-center gap-2 shadow-xs cursor-pointer hover:border-[#68005F]"
+                  aria-label={isRtl ? 'فتح مساعد Gemini السريع' : 'Open Gemini Copilot'}
+                  className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform"
                 >
-                  <Sparkles className="w-4 h-4 text-[#D000A8]" />
-                  <span>{isRtl ? 'فتح مساعد Gemini السريع' : 'Open Quick Gemini Copilot'}</span>
+                  <span className="w-11 h-11 rounded-full bg-[#FFFFFF] border border-[#D000A8]/35 text-[#D000A8] flex items-center justify-center shadow-xs hover:border-[#68005F]">
+                    <Sparkles className="w-5 h-5" />
+                  </span>
+                  <span className="text-[10px] font-black text-[#4A004F]">
+                    {isRtl ? 'مساعد Gemini' : 'Gemini'}
+                  </span>
                 </button>
               )}
             </div>
@@ -821,7 +882,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                   </p>
                 </div>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black shrink-0 tabular-nums">
+              <span className="px-2.5 py-1 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black shrink-0 tabular-nums">
                 {codes.length}
               </span>
             </div>
@@ -908,7 +969,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                   {isRtl ? 'جاري تحميل رموز التفعيل...' : 'Loading activation codes...'}
                 </div>
               ) : codes.length === 0 ? (
-                <div className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-dashed border-[#D000A8]/25 text-center text-xs font-bold text-[#111111]">
+                <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-dashed border-[#D000A8]/25 text-center text-xs font-bold text-[#111111]">
                   {isRtl
                     ? 'لم تُصدر رموز تفعيل بعد. اضغط "إصدار رمز تفعيل جديد" أعلاه لإنشاء أول رمز.'
                     : 'No activation codes yet.'}
@@ -919,8 +980,8 @@ export const OwnerFinanceSectorGateView: React.FC<
                     key={item.codeId}
                     className={`rounded-2xl p-3.5 border space-y-2.5 ${
                       item.active
-                        ? 'bg-[#FAF9F6] border-[#D000A8]/22'
-                        : 'bg-[#FAF9F6] border-[#D000A8]/15 opacity-75'
+                        ? 'bg-[#FFFFFF] border-[#D000A8]/22'
+                        : 'bg-[#FFFFFF] border-[#D000A8]/15 opacity-75'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -960,40 +1021,65 @@ export const OwnerFinanceSectorGateView: React.FC<
                       </div>
                     )}
 
-                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                    <div className="flex items-center justify-end gap-3 pt-1">
                       <button
                         type="button"
                         onClick={() => void handleCopyCode(item, false)}
-                        className="min-h-[44px] px-3 rounded-xl basit-glass-btn-primary text-white text-[11px] font-black flex items-center gap-1.5 cursor-pointer"
+                        aria-label={isRtl ? 'نسخ الرمز' : 'Copy Code'}
+                        title={isRtl ? 'نسخ الرمز' : 'Copy Code'}
+                        className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform"
                       >
-                        <Copy className="w-3.5 h-3.5 text-white" />
-                        <span>{isRtl ? 'نسخ الرمز' : 'Copy Code'}</span>
+                        <span className="w-10 h-10 rounded-full basit-glass-btn-primary text-white flex items-center justify-center shadow-xs">
+                          <Copy className="w-4 h-4" />
+                        </span>
+                        <span className="text-[9.5px] font-black text-[#4A004F]">
+                          {isRtl ? 'نسخ' : 'Copy'}
+                        </span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => void handleCopyCode(item, true)}
-                        className="min-h-[44px] px-3 rounded-xl bg-white hover:border-[#68005F] border border-[#D000A8]/25 text-[#68005F] text-[11px] font-black cursor-pointer"
+                        aria-label={isRtl ? 'نسخ رسالة الدعوة' : 'Copy Invite'}
+                        title={isRtl ? 'نسخ رسالة الدعوة' : 'Copy Invite'}
+                        className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform"
                       >
-                        {isRtl ? 'نسخ رسالة الدعوة' : 'Copy Invite'}
+                        <span className="w-10 h-10 rounded-full bg-[#FFFFFF] hover:border-[#68005F] border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center">
+                          <Share2 className="w-4 h-4" />
+                        </span>
+                        <span className="text-[9.5px] font-black text-[#4A004F]">
+                          {isRtl ? 'دعوة' : 'Invite'}
+                        </span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => void handleToggleCode(item)}
                         aria-label={item.active ? 'تعطيل الرمز' : 'تفعيل الرمز'}
-                        className="min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-white hover:border-[#68005F] border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer"
+                        title={item.active ? 'تعطيل الرمز' : 'تفعيل الرمز'}
+                        className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform"
                       >
-                        <Power className="w-4 h-4" />
+                        <span className="w-10 h-10 rounded-full bg-[#FFFFFF] hover:border-[#68005F] border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center">
+                          <Power className="w-4 h-4" />
+                        </span>
+                        <span className="text-[9.5px] font-black text-[#4A004F]">
+                          {item.active ? (isRtl ? 'إيقاف' : 'Pause') : isRtl ? 'تفعيل' : 'Enable'}
+                        </span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => void handleDeleteCode(item)}
                         aria-label="حذف الرمز"
-                        className="min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 flex items-center justify-center cursor-pointer"
+                        title="حذف الرمز"
+                        className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <span className="w-10 h-10 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 flex items-center justify-center">
+                          <Trash2 className="w-4 h-4" />
+                        </span>
+                        <span className="text-[9.5px] font-black text-rose-700">
+                          {isRtl ? 'حذف' : 'Delete'}
+                        </span>
                       </button>
                     </div>
                   </div>
@@ -1086,7 +1172,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                 </h3>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black tabular-nums">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black tabular-nums">
                   {clientRequests.length}
                 </span>
                 <button
@@ -1094,7 +1180,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                   onClick={() => void loadCodes()}
                   disabled={codesLoading}
                   aria-label={isRtl ? 'تحديث الطلبات الواردة' : 'Refresh incoming requests'}
-                  className="min-h-[34px] min-w-[34px] rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer disabled:opacity-50"
+                  className="min-h-[34px] min-w-[34px] rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${codesLoading ? 'animate-spin' : ''}`} />
                 </button>
@@ -1116,7 +1202,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                 {clientRequests.map((reqItem) => (
                   <div
                     key={reqItem.id}
-                    className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 space-y-2 text-xs"
+                    className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-2 text-xs"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 space-y-0.5">
@@ -1145,7 +1231,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex items-center justify-end gap-3 pt-1">
                       <button
                         type="button"
                         onClick={() =>
@@ -1155,9 +1241,13 @@ export const OwnerFinanceSectorGateView: React.FC<
                             'جارٍ مراجعة البيانات وتجهيز عرض السعر التعاقدي من الإدارة.'
                           )
                         }
-                        className="min-h-[38px] px-2.5 rounded-lg bg-white border border-[#D000A8]/25 text-[#68005F] text-[11px] font-black cursor-pointer"
+                        aria-label="قيد المراجعة"
+                        className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform"
                       >
-                        قيد المراجعة
+                        <span className="w-10 h-10 rounded-full bg-white border border-[#D000A8]/28 text-[#68005F] flex items-center justify-center">
+                          <Clock className="w-4 h-4" />
+                        </span>
+                        <span className="text-[9.5px] font-black text-[#68005F]">مراجعة</span>
                       </button>
                       <button
                         type="button"
@@ -1168,9 +1258,13 @@ export const OwnerFinanceSectorGateView: React.FC<
                             'تم إعداد التسعير وجارٍ الاعتماد النهائي للتشغيل.'
                           )
                         }
-                        className="min-h-[38px] px-2.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 text-[11px] font-black cursor-pointer"
+                        aria-label="اعتماد السعر"
+                        className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform"
                       >
-                        اعتماد السعر
+                        <span className="w-10 h-10 rounded-full bg-amber-50 border border-amber-300 text-amber-800 flex items-center justify-center">
+                          <BadgeDollarSign className="w-4 h-4" />
+                        </span>
+                        <span className="text-[9.5px] font-black text-amber-800">تسعير</span>
                       </button>
                       <button
                         type="button"
@@ -1181,9 +1275,13 @@ export const OwnerFinanceSectorGateView: React.FC<
                             'تم اعتماد التعاقد وتفعيل المنشأة في منصة باسط.'
                           )
                         }
-                        className="min-h-[38px] px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-black cursor-pointer"
+                        aria-label="اعتماد التعاقد"
+                        className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform"
                       >
-                        اعتماد التعاقد ✓
+                        <span className="w-10 h-10 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-xs">
+                          <Check className="w-4 h-4" />
+                        </span>
+                        <span className="text-[9.5px] font-black text-emerald-700">اعتماد</span>
                       </button>
                     </div>
                   </div>
@@ -1211,7 +1309,7 @@ export const OwnerFinanceSectorGateView: React.FC<
                 {offerClaims.map((cl) => (
                   <div
                     key={cl.claimId}
-                    className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 space-y-1.5 text-xs"
+                    className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-1.5 text-xs"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-black text-[#111111]">
@@ -1225,20 +1323,28 @@ export const OwnerFinanceSectorGateView: React.FC<
                       {cl.requestedQtyOrScope}
                     </div>
                     {cl.status === 'pending_review' && (
-                      <div className="flex gap-1.5 pt-1">
+                      <div className="flex items-center justify-end gap-3 pt-1">
                         <button
                           type="button"
                           onClick={() => void handleDecideOfferClaim(cl.claimId, 'approved')}
-                          className="min-h-[36px] px-3 rounded-lg bg-emerald-600 text-white text-[11px] font-black cursor-pointer"
+                          aria-label="اعتماد العرض"
+                          className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform"
                         >
-                          اعتماد العرض
+                          <span className="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-xs">
+                            <Check className="w-4 h-4" />
+                          </span>
+                          <span className="text-[9.5px] font-black text-emerald-700">اعتماد</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => void handleDecideOfferClaim(cl.claimId, 'rejected')}
-                          className="min-h-[36px] px-3 rounded-lg bg-rose-50 border border-rose-300 text-rose-700 text-[11px] font-black cursor-pointer"
+                          aria-label="رفض"
+                          className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform"
                         >
-                          رفض
+                          <span className="w-9 h-9 rounded-full bg-rose-50 border border-rose-300 text-rose-700 flex items-center justify-center">
+                            <X className="w-4 h-4" />
+                          </span>
+                          <span className="text-[9.5px] font-black text-rose-700">رفض</span>
                         </button>
                       </div>
                     )}

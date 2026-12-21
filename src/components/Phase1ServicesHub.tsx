@@ -445,7 +445,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
             className={`min-h-[48px] px-2 py-2 rounded-xl text-[11px] font-black leading-tight text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
               clientFlowTab === 'join_client'
                 ? 'basit-glass-btn-primary text-white shadow-sm'
-                : 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/20 hover:border-[#68005F]'
+                : 'bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/20 hover:border-[#68005F]'
             }`}
           >
             <UserPlus
@@ -463,7 +463,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
             className={`min-h-[48px] px-2 py-2 rounded-xl text-[11px] font-black leading-tight text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
               clientFlowTab === 'pending_review'
                 ? 'basit-glass-btn-primary text-white shadow-sm'
-                : 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/20 hover:border-[#68005F]'
+                : 'bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/20 hover:border-[#68005F]'
             }`}
           >
             <ClipboardCheck
@@ -481,7 +481,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
             className={`min-h-[48px] px-2 py-2 rounded-xl text-[11px] font-black leading-tight text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
               clientFlowTab === 'active_portal'
                 ? 'basit-glass-btn-primary text-white shadow-sm'
-                : 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/20 hover:border-[#68005F]'
+                : 'bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/20 hover:border-[#68005F]'
             }`}
           >
             <Building2
@@ -525,7 +525,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                   type="button"
                   onClick={() => void loadTrackingStatus()}
                   aria-label={isRtl ? 'تحديث الحالة' : 'Refresh'}
-                  className="min-h-[44px] min-w-[44px] rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 flex items-center justify-center cursor-pointer hover:border-[#68005F]"
+                  className="min-h-[44px] min-w-[44px] rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 flex items-center justify-center cursor-pointer hover:border-[#68005F]"
                 >
                   <RefreshCw
                     className={`w-4 h-4 text-[#68005F] ${
@@ -607,7 +607,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                           ? 'bg-emerald-50 text-emerald-800 border border-emerald-300'
                           : ent.approvalStatus === 'rejected'
                             ? 'bg-rose-50 text-rose-800 border border-rose-300'
-                            : 'bg-[#FAF9F6] text-[#68005F] border border-[#D000A8]/25'
+                            : 'bg-[#FFFFFF] text-[#68005F] border border-[#D000A8]/25'
                       }`}
                     >
                       {statusText}
@@ -670,7 +670,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                               ? 'bg-emerald-50 text-emerald-800 border border-emerald-300'
                               : reqItem.status === 'مرفوض'
                                 ? 'bg-rose-50 text-rose-800 border border-rose-300'
-                                : 'bg-[#FAF9F6] text-[#68005F] border border-[#D000A8]/25'
+                                : 'bg-[#FFFFFF] text-[#68005F] border border-[#D000A8]/25'
                           }`}
                         >
                           {reqItem.status}
@@ -689,7 +689,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                                   ? reqItem.status === 'مرفوض' && idx === 3
                                     ? 'bg-rose-600 text-white border-rose-400'
                                     : 'basit-glass-btn-primary text-white border-[#D000A8]'
-                                  : 'bg-[#FAF9F6] text-[#4A4A4A] border-[#D000A8]/20'
+                                  : 'bg-[#FFFFFF] text-[#4A4A4A] border-[#D000A8]/20'
                               }`}
                             >
                               {idx + 1}. {lbl}
@@ -699,7 +699,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                       </div>
 
                       {reqItem.reviewNote && (
-                        <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/20 text-xs font-medium text-[#111111]">
+                        <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-xs font-medium text-[#111111]">
                           {reqItem.reviewNote}
                         </div>
                       )}
@@ -792,7 +792,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
               <button
                 type="button"
                 onClick={() => setIsReviewingBeforeSend(false)}
-                className="min-h-[44px] px-4 py-2 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-xs font-extrabold text-[#111111] flex items-center gap-1.5 cursor-pointer hover:border-[#68005F]"
+                className="min-h-[44px] px-4 py-2 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-xs font-extrabold text-[#111111] flex items-center gap-1.5 cursor-pointer hover:border-[#68005F]"
               >
                 <Edit3 className="w-3.5 h-3.5 text-[#68005F]" />
                 <span>{isRtl ? 'تعديل البيانات' : 'Edit Fields'}</span>
@@ -800,13 +800,13 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18">
+              <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18">
                 <div className="text-[#68005F] font-bold">
                   {isRtl ? 'الجهة / المطبخ' : 'Organization / Kitchen'}
                 </div>
                 <div className="font-black text-[#111111] mt-0.5">{orgName}</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18">
+              <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18">
                 <div className="text-[#68005F] font-bold">
                   {isRtl ? 'المسؤول والهاتف' : 'Contact & Phone'}
                 </div>
@@ -814,7 +814,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                   {contactName} · <span dir="ltr" className="tabular-nums">{selectedCountryObj.dialCode} {phone}</span>
                 </div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18">
+              <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18">
                 <div className="text-[#68005F] font-bold">
                   {isRtl ? 'نطاق الخدمة' : 'Service Scope'}
                 </div>
@@ -826,7 +826,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                     : serviceCat}
                 </div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18">
+              <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18">
                 <div className="text-[#68005F] font-bold">
                   {isRtl ? 'الكمية / المطبخ' : 'Capacity / Kitchen'}
                 </div>
@@ -903,7 +903,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                   className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-black flex items-center gap-1.5 cursor-pointer border transition-colors ${
                     isTestSampleMode
                       ? 'basit-glass-btn-primary text-white border-[#D000A8]'
-                      : 'bg-[#FAF9F6] text-[#68005F] border-[#D000A8]/25 hover:border-[#68005F]'
+                      : 'bg-[#FFFFFF] text-[#68005F] border-[#D000A8]/25 hover:border-[#68005F]'
                   }`}
                 >
                   <FlaskConical className="w-4 h-4" />
@@ -922,7 +922,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
 
             {/* Test Sample Scheduling Block */}
             {formType === 'quotation' && isTestSampleMode && (
-              <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/22 space-y-3">
+              <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/22 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-black text-[#68005F]">
                   <CalendarClock className="w-4 h-4" />
                   <span>
@@ -968,7 +968,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
             )}
 
             {cartItems.length > 0 && formType === 'quotation' && (
-              <div className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/22 text-xs text-[#111111] space-y-1">
+              <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/22 text-xs text-[#111111] space-y-1">
                 <div className="font-black text-[#68005F]">
                   {isRtl
                     ? `سيتم إرفاق بنود سلة الطلبات الحالية (${cartItems.length} أصناف):`
@@ -1028,7 +1028,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                   {isRtl ? 'رقم الهاتف *' : 'Phone Number *'}
                 </label>
                 <div className="flex items-center rounded-xl bg-white border border-[#D000A8]/25 focus-within:border-[#68005F] overflow-hidden">
-                  <div className="px-3 py-2.5 bg-[#FAF9F6] border-e border-[#D000A8]/20 flex items-center gap-1.5 shrink-0">
+                  <div className="px-3 py-2.5 bg-[#FFFFFF] border-e border-[#D000A8]/20 flex items-center gap-1.5 shrink-0">
                     <OfficialCountryFlag country={selectedCountryObj.code} className="w-5 h-3.5" />
                     <span className="text-xs font-mono font-bold text-[#111111] tabular-nums" dir="ltr">
                       {selectedCountryObj.dialCode}
@@ -1132,7 +1132,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
 
             {/* Mandatory Supplier / Kitchen Compliance Gates */}
             {formType === 'join_kitchen' && (
-              <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/22 space-y-3 text-xs">
+              <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/22 space-y-3 text-xs">
                 <div className="space-y-1.5">
                   <label className="block font-black text-[#68005F]">
                     {isRtl
@@ -1236,7 +1236,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
               {rfqSubmissions.slice(0, 5).map((r) => (
                 <div
                   key={r.id}
-                  className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-2 text-xs"
+                  className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-2 text-xs"
                 >
                   <div>
                     <span dir="ltr" className="font-mono font-black text-[#68005F] me-2 tabular-nums">
@@ -1329,7 +1329,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                     className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer ${
                       invoiceTab === tab.id
                         ? 'basit-glass-btn-primary text-white'
-                        : 'bg-[#FAF9F6] border border-[#D000A8]/25 text-[#111111] hover:border-[#68005F]'
+                        : 'bg-[#FFFFFF] border border-[#D000A8]/25 text-[#111111] hover:border-[#68005F]'
                     }`}
                   >
                     {isRtl ? tab.ar : tab.en}
@@ -1337,7 +1337,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                 ))}
               </div>
 
-              <div className="p-6 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/22 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/22 flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 <ShieldAlert className="w-8 h-8 text-[#68005F] shrink-0" />
                 <div className="space-y-1">
                   <div className="text-sm font-black text-[#68005F]">
@@ -1412,7 +1412,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
         </div>
 
         {activeSection === 'service_gifts' && (
-          <div className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 text-xs font-semibold text-[#111111] leading-relaxed">
+          <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 text-xs font-semibold text-[#111111] leading-relaxed">
             {isRtl
               ? 'تشمل فئة بطاقات الهدايا: الهدايا المؤسسية، منتجات البن المحمص، العسل الطبيعي، العطارة المختارة، والتمور الفاخرة. الأسعار والتوافر لكل باقة: بانتظار اعتماد البيانات.'
               : 'Gift Cards include corporate gift boxes, coffee, natural honey, spices, and premium dates. Final package pricing: Awaiting Data Approval.'}
@@ -1452,7 +1452,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
             <select
               value={selectedLocationFilter}
               onChange={(e) => setSelectedLocationFilter(e.target.value)}
-              className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-xs font-bold text-[#111111] focus:outline-none focus:border-[#68005F]"
+              className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-xs font-bold text-[#111111] focus:outline-none focus:border-[#68005F]"
             >
               <option value="all">{isRtl ? 'كل المناطق والمطابخ' : 'All Kitchens & Locations'}</option>
               {THREE_CENTRAL_KITCHENS.map((k) => (
@@ -1465,7 +1465,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
             <select
               value={fulfillmentFilter}
               onChange={(e) => setFulfillmentFilter(e.target.value as 'all' | 'delivery' | 'pickup')}
-              className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-xs font-bold text-[#111111] focus:outline-none focus:border-[#68005F]"
+              className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-xs font-bold text-[#111111] focus:outline-none focus:border-[#68005F]"
             >
               <option value="all">{isRtl ? 'الكل (توصيل واستلام)' : 'Delivery & Pickup'}</option>
               <option value="delivery">{isRtl ? 'التوصيل للموقع' : 'Site Delivery'}</option>
@@ -1475,7 +1475,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'default' | 'most_ordered' | 'nearest')}
-              className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-xs font-bold text-[#111111] focus:outline-none focus:border-[#68005F]"
+              className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-xs font-bold text-[#111111] focus:outline-none focus:border-[#68005F]"
             >
               <option value="default">{isRtl ? 'الترتيب الافتراضي' : 'Default Sort'}</option>
               <option value="most_ordered">{isRtl ? 'الأكثر طلباً' : 'Most Ordered'}</option>
@@ -1491,7 +1491,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
             className={`min-h-[44px] shrink-0 px-3.5 py-2 rounded-full text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer ${
               selectedCategory === 'all'
                 ? 'basit-glass-btn-primary text-white'
-                : 'bg-[#FAF9F6] border border-[#D000A8]/25 text-[#111111] hover:border-[#68005F]'
+                : 'bg-[#FFFFFF] border border-[#D000A8]/25 text-[#111111] hover:border-[#68005F]'
             }`}
           >
             {isRtl ? 'كل التصنيفات' : 'All Categories'}
@@ -1504,7 +1504,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
               className={`min-h-[44px] shrink-0 px-3.5 py-2 rounded-full text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer ${
                 selectedCategory === cat.id
                   ? 'basit-glass-btn-primary text-white'
-                  : 'bg-[#FAF9F6] border border-[#D000A8]/25 text-[#111111] hover:border-[#68005F]'
+                  : 'bg-[#FFFFFF] border border-[#D000A8]/25 text-[#111111] hover:border-[#68005F]'
               }`}
             >
               {isRtl ? cat.ar : cat.en}
@@ -1544,7 +1544,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
             >
               <div>
                 {item.dishImageUrl && (
-                  <div className="aspect-[16/9] w-full overflow-hidden bg-[#FAF9F6]">
+                  <div className="aspect-[16/9] w-full overflow-hidden bg-[#FFFFFF]">
                     <img
                       src={item.dishImageUrl}
                       alt={isRtl ? item.nameAr : item.nameEn}
@@ -1559,7 +1559,7 @@ export const Phase1ServicesHub: React.FC<Phase1ServicesHubProps> = ({
                     <h4 className="text-sm font-black text-[#68005F]">
                       {isRtl ? item.nameAr : item.nameEn}
                     </h4>
-                    <span className="text-[10px] font-bold text-[#68005F] bg-[#FAF9F6] border border-[#D000A8]/25 px-2.5 py-0.5 rounded-full shrink-0">
+                    <span className="text-[10px] font-bold text-[#68005F] bg-[#FFFFFF] border border-[#D000A8]/25 px-2.5 py-0.5 rounded-full shrink-0">
                       {t.awaitingApproval}
                     </span>
                   </div>

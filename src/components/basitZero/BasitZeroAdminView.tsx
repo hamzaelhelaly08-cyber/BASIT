@@ -81,7 +81,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
               الفصل المالي والمحاسبي الصارم (3 دفاتر منفصلة تماماً)
             </div>
             <div className="grid grid-cols-1 gap-2 text-xs">
-              <div className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 flex items-center justify-between">
+              <div className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 p-2.5 flex items-center justify-between">
                 <div>
                   <div className="font-black text-[#68005F]">
                     1. مبيعات الطلبات المباشرة للمطاعم (Direct GMV)
@@ -95,7 +95,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 flex items-center justify-between">
+              <div className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 p-2.5 flex items-center justify-between">
                 <div>
                   <div className="font-black text-[#68005F]">
                     2. إيرادات ومصروفات خدمات BASIT ZERO
@@ -110,7 +110,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 flex items-center justify-between gap-2">
+              <div className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 p-2.5 flex items-center justify-between gap-2">
                 <div>
                   <div className="font-black text-[#68005F]">
                     3. حسابات توريد الإعاشة والشركات الأساسية في باسط
@@ -184,7 +184,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
                           {rest.ownerName} · {rest.city} · ترخيص {rest.licenseRef}
                         </div>
                       </div>
-                      <span className="px-2 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black">
+                      <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black">
                         {rest.verificationStatus}
                       </span>
                     </div>
@@ -259,7 +259,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
                           {dsp.restaurantNameAr} — {dsp.reason}
                         </div>
                       </div>
-                      <span className="px-2 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black h-fit">
+                      <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black h-fit">
                         {dsp.status}
                       </span>
                     </div>
@@ -373,7 +373,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
                         {c.restaurantNameAr} · {c.budgetEGP} ج.م · فاتورة {c.invoiceNumber}
                       </div>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black h-fit">
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black h-fit">
                       {c.approvalStatus}
                     </span>
                   </div>
@@ -404,7 +404,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
                           onToast(err instanceof Error ? err.message : 'تعذر إيقاف الحملة.');
                         }
                       }}
-                      className="min-h-[34px] px-3 rounded-lg bg-[#FAF9F6] border border-[#D000A8]/25 text-[#111111] text-[11px] font-black cursor-pointer"
+                      className="min-h-[34px] px-3 rounded-lg bg-[#FFFFFF] border border-[#D000A8]/25 text-[#111111] text-[11px] font-black cursor-pointer"
                     >
                       إيقاف
                     </button>
@@ -422,7 +422,7 @@ export const BasitZeroAdminView: React.FC<BasitZeroAdminViewProps> = ({
                         {bc.restaurantNameAr} · {bc.monthlyMealsTarget} وجبة/شهر · {bc.contractValueEGP} ج.م
                       </div>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black h-fit">
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black h-fit">
                       {bc.contractStatus}
                     </span>
                   </div>

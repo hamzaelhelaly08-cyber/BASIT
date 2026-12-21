@@ -275,7 +275,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
           type="button"
           onClick={onBackHome}
           aria-label={isRtl ? 'الرجوع' : 'Back'}
-          className="min-h-[42px] min-w-[42px] rounded-2xl bg-[#FAF9F6] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+          className="min-h-[42px] min-w-[42px] rounded-2xl bg-[#FFFFFF] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
         >
           <BackIcon className="w-4 h-4 text-[#68005F]" />
         </button>
@@ -287,10 +287,10 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
         <span
           className={`px-3 py-1 rounded-full text-[11px] font-black shrink-0 ${
             cardLoading
-              ? 'bg-[#FAF9F6] text-[#111111]'
+              ? 'bg-[#FFFFFF] text-[#111111]'
               : cardActivated
                 ? 'bg-emerald-50 text-emerald-700'
-                : 'bg-[#FAF9F6] text-[#68005F]'
+                : 'bg-[#FFFFFF] text-[#68005F]'
           }`}
         >
           {cardLoading
@@ -320,7 +320,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
             style={{
               transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
             }}
-            className="relative aspect-[16/9] w-full rounded-[28px] overflow-hidden shadow-[0_20px_42px_-12px_rgba(74,0,79,0.24)] bg-[#F5F5F5] transition-transform duration-200 ease-out"
+            className="relative aspect-[16/9] w-full rounded-[28px] overflow-hidden shadow-[0_20px_42px_-12px_rgba(74,0,79,0.24)] bg-[#FFFFFF] transition-transform duration-200 ease-out"
           >
             <img
               src={BASIT_OFFICIAL_CARD_ASSET}
@@ -377,7 +377,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
               type="button"
               onClick={() => setBarcodeModalOpen(true)}
               aria-label={isRtl ? 'عرض تفاصيل الباركود' : 'Show QR Details'}
-              className="min-h-[48px] min-w-[48px] rounded-2xl bg-[#FAF9F6] p-1.5 flex items-center justify-center shrink-0 cursor-pointer active:scale-95 transition-transform"
+              className="min-h-[48px] min-w-[48px] rounded-2xl bg-[#FFFFFF] p-1.5 flex items-center justify-center shrink-0 cursor-pointer active:scale-95 transition-transform"
             >
               <VerifiedCardQrImg payload={displayedQrPayload} sizeClass="w-11 h-11" />
             </button>
@@ -401,7 +401,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
                 type="button"
                 onClick={handleCopyCardNumber}
                 aria-label={isRtl ? 'نسخ رقم الكارت' : 'Copy Card Number'}
-                className="min-h-[40px] min-w-[40px] rounded-xl bg-[#FAF9F6] flex items-center justify-center text-[#68005F] cursor-pointer active:scale-95 transition-transform"
+                className="min-h-[40px] min-w-[40px] rounded-xl bg-[#FFFFFF] flex items-center justify-center text-[#68005F] cursor-pointer active:scale-95 transition-transform"
               >
                 <Copy className="w-4 h-4" />
               </button>
@@ -424,19 +424,19 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
 
             <ul className="space-y-3 text-xs font-black text-[#111111]">
               <li className="flex items-center gap-3">
-                <span className="w-7 h-7 rounded-xl bg-[#FAF9F6] text-[#68005F] flex items-center justify-center shrink-0">
+                <span className="w-7 h-7 rounded-xl bg-[#FFFFFF] text-[#68005F] flex items-center justify-center shrink-0">
                   <CheckCircle2 className="w-4 h-4" strokeWidth={2.4} />
                 </span>
                 <span>{isRtl ? 'خصومات حصرية تصل إلى 10%' : 'Exclusive discounts up to 10%'}</span>
               </li>
               <li className="flex items-center gap-3">
-                <span className="w-7 h-7 rounded-xl bg-[#FAF9F6] text-[#68005F] flex items-center justify-center shrink-0">
+                <span className="w-7 h-7 rounded-xl bg-[#FFFFFF] text-[#68005F] flex items-center justify-center shrink-0">
                   <CheckCircle2 className="w-4 h-4" strokeWidth={2.4} />
                 </span>
                 <span>{isRtl ? 'عروض خاصة على الترفيه والسفر' : 'Special leisure & travel offers'}</span>
               </li>
               <li className="flex items-center gap-3">
-                <span className="w-7 h-7 rounded-xl bg-[#FAF9F6] text-[#68005F] flex items-center justify-center shrink-0">
+                <span className="w-7 h-7 rounded-xl bg-[#FFFFFF] text-[#68005F] flex items-center justify-center shrink-0">
                   <CheckCircle2 className="w-4 h-4" strokeWidth={2.4} />
                 </span>
                 <span>{isRtl ? 'مفاجآت وهدايا مميزة' : 'Exclusive seasonal gifts & surprises'}</span>
@@ -486,7 +486,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <section className="lg:col-span-5 basit-bento-card p-5 space-y-4">
           <div className="flex items-center gap-3">
-            <span className="w-10 h-10 rounded-2xl bg-[#FAF9F6] text-[#68005F] flex items-center justify-center shrink-0">
+            <span className="w-10 h-10 rounded-2xl bg-[#FFFFFF] text-[#68005F] flex items-center justify-center shrink-0">
               <Sparkles className="w-5 h-5" />
             </span>
             <div>
@@ -502,7 +502,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="p-3.5 rounded-2xl bg-[#FAF9F6] text-center space-y-0.5">
+            <div className="p-3.5 rounded-2xl bg-[#FFFFFF] text-center space-y-0.5">
               <div className="text-[11px] font-bold text-[#111111]/80">
                 {isRtl ? 'نقاط المكافآت' : 'Reward Points'}
               </div>
@@ -510,7 +510,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
                 {rewardPoints} {isRtl ? 'نقطة' : 'pts'}
               </div>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#FAF9F6] text-center space-y-0.5">
+            <div className="p-3.5 rounded-2xl bg-[#FFFFFF] text-center space-y-0.5">
               <div className="text-[11px] font-bold text-[#111111]/80">
                 {isRtl ? 'كاش باك ترويجي' : 'Promo Cashback'}
               </div>
@@ -536,7 +536,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
         {cardActivated && card ? (
           <section className="lg:col-span-7 basit-bento-card text-[#111111] p-5 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-[#FAF9F6] text-[#68005F] flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-2xl bg-[#FFFFFF] text-[#68005F] flex items-center justify-center shrink-0">
                 <BadgeCheck className="w-5 h-5" />
               </div>
               <div>
@@ -553,7 +553,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenAiStudio}
-                className="w-full p-4 rounded-2xl bg-[#FAF9F6] hover:bg-[#FAF9F6]/80 flex items-center justify-between gap-3 text-start cursor-pointer transition-all"
+                className="w-full p-4 rounded-2xl bg-[#FFFFFF] hover:bg-[#FAF9F6]/80 flex items-center justify-between gap-3 text-start cursor-pointer transition-all"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <img
@@ -580,7 +580,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
               type="button"
               disabled={submitting}
               onClick={() => void handleDeactivate()}
-              className="w-full min-h-[44px] rounded-2xl bg-[#FAF9F6] text-xs font-bold text-[#111111] cursor-pointer hover:bg-[#FAF9F6]/70 transition-colors"
+              className="w-full min-h-[44px] rounded-2xl bg-[#FFFFFF] text-xs font-bold text-[#111111] cursor-pointer hover:bg-[#FAF9F6]/70 transition-colors"
             >
               {isRtl ? 'إلغاء ربط الكارت على هذا الجهاز' : 'Deactivate Card on This Session'}
             </button>
@@ -613,7 +613,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
                     value={holderName}
                     onChange={(e) => setHolderName(e.target.value)}
                     placeholder={isRtl ? 'الاسم الكامل لصاحب الكارت *' : 'Card Holder Full Name *'}
-                    className="min-h-[46px] w-full ps-10 pe-3.5 rounded-2xl bg-[#FAF9F6] text-[#111111] placeholder:text-[#737373] focus:outline-none focus:ring-2 focus:ring-[#D000A8]/35"
+                    className="min-h-[46px] w-full ps-10 pe-3.5 rounded-2xl bg-[#FFFFFF] text-[#111111] placeholder:text-[#737373] focus:outline-none focus:ring-2 focus:ring-[#D000A8]/35"
                   />
                 </div>
 
@@ -627,7 +627,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="010XXXXXXXX"
                     dir="ltr"
-                    className="min-h-[46px] w-full ps-10 pe-3.5 rounded-2xl bg-[#FAF9F6] text-[#111111] placeholder:text-[#737373] focus:outline-none focus:ring-2 focus:ring-[#D000A8]/35"
+                    className="min-h-[46px] w-full ps-10 pe-3.5 rounded-2xl bg-[#FFFFFF] text-[#111111] placeholder:text-[#737373] focus:outline-none focus:ring-2 focus:ring-[#D000A8]/35"
                   />
                 </div>
 
@@ -638,7 +638,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
                     value={entityName}
                     onChange={(e) => setEntityName(e.target.value)}
                     placeholder={isRtl ? 'جهة العمل / الشركة المتعاقدة (أو عائلي)' : 'Employer / Contracted Entity'}
-                    className="min-h-[46px] w-full ps-10 pe-3.5 rounded-2xl bg-[#FAF9F6] text-[#111111] placeholder:text-[#737373] focus:outline-none focus:ring-2 focus:ring-[#D000A8]/35"
+                    className="min-h-[46px] w-full ps-10 pe-3.5 rounded-2xl bg-[#FFFFFF] text-[#111111] placeholder:text-[#737373] focus:outline-none focus:ring-2 focus:ring-[#D000A8]/35"
                   />
                 </div>
 
@@ -657,7 +657,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
                         : 'Activation code: BST-XXXX-XXXX'
                   }
                   dir="ltr"
-                  className="min-h-[46px] w-full px-3.5 rounded-2xl bg-[#FAF9F6] font-mono font-bold text-[#111111] placeholder:text-[#737373] focus:outline-none focus:ring-2 focus:ring-[#D000A8]/35"
+                  className="min-h-[46px] w-full px-3.5 rounded-2xl bg-[#FFFFFF] font-mono font-bold text-[#111111] placeholder:text-[#737373] focus:outline-none focus:ring-2 focus:ring-[#D000A8]/35"
                 />
 
                 <label className="flex items-start gap-2.5 cursor-pointer pt-1">
@@ -703,7 +703,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
             {redemptions.slice(0, 6).map((r) => (
               <div
                 key={r.redemptionId}
-                className="p-3 rounded-2xl bg-[#FAF9F6] flex items-center justify-between gap-2.5 text-xs"
+                className="p-3 rounded-2xl bg-[#FFFFFF] flex items-center justify-between gap-2.5 text-xs"
               >
                 <div className="min-w-0">
                   <div className="font-black text-[#111111] leading-snug">{r.offerTitle}</div>
@@ -739,7 +739,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
                 type="button"
                 onClick={() => setBarcodeModalOpen(false)}
                 aria-label={isRtl ? 'إغلاق' : 'Close'}
-                className="min-h-[38px] min-w-[38px] rounded-xl bg-[#FAF9F6] text-[#68005F] flex items-center justify-center cursor-pointer"
+                className="min-h-[38px] min-w-[38px] rounded-xl bg-[#FFFFFF] text-[#68005F] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -771,7 +771,7 @@ export const BasetCardShowcaseView: React.FC<BasetCardShowcaseViewProps> = ({
               </>
             ) : (
               <>
-                <div className="mx-auto w-44 h-44 rounded-2xl bg-[#FAF9F6] flex flex-col items-center justify-center gap-2.5 p-4">
+                <div className="mx-auto w-44 h-44 rounded-2xl bg-[#FFFFFF] flex flex-col items-center justify-center gap-2.5 p-4">
                   <Lock className="w-10 h-10 text-[#68005F]" />
                   <p className="text-xs font-black text-[#111111] leading-snug">
                     {isRtl ? 'الباركود غير متاح قبل التفعيل' : 'QR Locked Until Activation'}

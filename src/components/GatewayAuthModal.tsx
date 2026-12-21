@@ -159,7 +159,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
                 onGuestAccess();
                 onClose();
               }}
-              className="group p-4 sm:p-5 rounded-2xl border border-[#D000A8]/22 hover:border-[#68005F] bg-[#FAF9FB] hover:bg-white cursor-pointer transition-all flex items-center justify-between shadow-xs hover:shadow-md"
+              className="group p-4 sm:p-5 rounded-2xl border border-[#D000A8]/22 hover:border-[#68005F] bg-[#FFFFFF] hover:bg-white cursor-pointer transition-all flex items-center justify-between shadow-xs hover:shadow-md"
             >
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-2xl basit-icon-frame-3d bg-white text-[#68005F] flex items-center justify-center font-bold shrink-0 group-hover:scale-105 transition-transform">
@@ -185,7 +185,7 @@ export const GatewayAuthModal: React.FC<GatewayAuthModalProps> = ({
             {/* Option 2: Create New Account */}
             <div
               onClick={() => setAuthMode('register')}
-              className="group p-4 sm:p-5 rounded-2xl border border-[#D000A8]/22 hover:border-[#68005F] bg-[#FAF9FB] hover:bg-white cursor-pointer transition-all flex items-center justify-between shadow-xs hover:shadow-md"
+              className="group p-4 sm:p-5 rounded-2xl border border-[#D000A8]/22 hover:border-[#68005F] bg-[#FFFFFF] hover:bg-white cursor-pointer transition-all flex items-center justify-between shadow-xs hover:shadow-md"
             >
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-2xl basit-icon-frame-3d bg-white text-[#68005F] flex items-center justify-center font-bold shrink-0 group-hover:scale-105 transition-transform">

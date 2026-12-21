@@ -45,7 +45,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
     if (!isGreen) return null;
     return (
       <span
-        className={`inline-flex items-center justify-center gap-1.5 min-h-[42px] rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 px-3.5 py-2 text-[11px] font-black text-[#68005F] whitespace-nowrap ${className}`}
+        className={`inline-flex items-center justify-center gap-1.5 min-h-[42px] rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 px-3.5 py-2 text-[11px] font-black text-[#68005F] whitespace-nowrap ${className}`}
       >
         <CheckCircle2 className="w-4 h-4 shrink-0 text-[#68005F]" />
         <span>{isRtl ? 'التطبيق مثبّت' : 'Installed'}</span>
@@ -134,7 +134,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
               <button
                 type="button"
                 onClick={() => setShowInstallGuide(false)}
-                className="min-h-[44px] min-w-[44px] rounded-xl bg-[#FAF9F6] hover:bg-white border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer shrink-0"
+                className="min-h-[44px] min-w-[44px] rounded-xl bg-[#FFFFFF] hover:bg-white border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer shrink-0"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />
@@ -155,7 +155,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             )}
 
             {isInIframe && (
-              <div className="p-3.5 rounded-2xl bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/25 space-y-2.5">
+              <div className="p-3.5 rounded-2xl bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/25 space-y-2.5">
                 <div className="flex items-start gap-2 text-xs font-black text-[#68005F]">
                   <Smartphone className="w-4 h-4 shrink-0 mt-0.5 text-[#68005F]" />
                   <span>
@@ -242,7 +242,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                       : 'Select "Install App" (WebAPK) rather than "Create Shortcut" for a standalone app icon.'}
                   </p>
                 </div>
-                <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/22 text-[11px] leading-relaxed text-[#111111] space-y-1">
+                <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/22 text-[11px] leading-relaxed text-[#111111] space-y-1">
                   <div className="font-black text-[#68005F]">
                     {isRtl
                       ? 'لماذا قد تظهر علامة المتصفح (الويب) على الأيقونة؟'
@@ -254,7 +254,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                       : 'Installing from an auth-gated preview URL (e.g. ais-dev or protected Vercel preview) or choosing "Create Shortcut" creates a browser shortcut. Open the public production URL directly in Chrome, remove any old shortcut, and choose "Install App".'}
                   </p>
                 </div>
-                <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/22 flex items-center gap-2 text-[11px] font-bold text-[#111111]">
+                <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/22 flex items-center gap-2 text-[11px] font-bold text-[#111111]">
                   <ShieldCheck className="w-4 h-4 shrink-0 text-[#68005F]" />
                   <span>
                     {isRtl

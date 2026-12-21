@@ -27,7 +27,7 @@ export const SectorMediaImage: React.FC<SectorMediaImageProps> = ({
 
   return (
     <div
-      className={`relative w-full overflow-hidden bg-[#FAF9F6] ${aspectClass} ${className}`}
+      className={`relative w-full overflow-hidden bg-[#FFFFFF] ${aspectClass} ${className}`}
     >
       {!hasError ? (
         <img
@@ -39,7 +39,7 @@ export const SectorMediaImage: React.FC<SectorMediaImageProps> = ({
           className={`w-full h-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} transition-transform duration-300 group-hover:scale-[1.03]`}
         />
       ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center gap-2 p-4 bg-[#FAF9F6] text-center">
+        <div className="w-full h-full flex flex-col items-center justify-center gap-2 p-4 bg-[#FFFFFF] text-center">
           <SectorIcon name={iconName} className="w-11 h-11" />
           <span className="text-xs font-bold text-[#111111]">{fallbackTitle}</span>
         </div>

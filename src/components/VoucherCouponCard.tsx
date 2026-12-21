@@ -193,7 +193,7 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
     available: {
       labelAr: 'متاح للاستخدام',
       labelEn: 'Available',
-      cls: 'bg-[#FAF9F6] text-[#68005F] border border-[#D000A8]/35',
+      cls: 'bg-[#FFFFFF] text-[#68005F] border border-[#D000A8]/35',
       icon: <CheckCircle2 className="w-3.5 h-3.5" />,
     },
     used: {
@@ -249,7 +249,7 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
 
         {/* Pre-Expiry Warning Strip */}
         {couponState.status === 'available' && (
-          <div className="mt-2.5 px-2.5 py-1 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/20 flex items-center gap-1.5 text-[10px] font-bold text-[#111111]">
+          <div className="mt-2.5 px-2.5 py-1 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 flex items-center gap-1.5 text-[10px] font-bold text-[#111111]">
             <AlertTriangle className="w-3.5 h-3.5 text-[#68005F] shrink-0" />
             <span>
               {isRtl
@@ -274,7 +274,7 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
                 className="mt-1 px-3 py-2 min-h-[40px] rounded-xl bg-white border border-[#D000A8]/35 text-[#111111] placeholder:text-[#737373] text-xs font-black w-48 focus:outline-none focus:border-[#D000A8]"
               />
             ) : (
-              <div className="inline-block mt-1 px-3 py-1 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-xs sm:text-sm font-black">
+              <div className="inline-block mt-1 px-3 py-1 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-xs sm:text-sm font-black">
                 {customDiscountInput.trim() ||
                   (isRtl
                     ? coupon.defaultDiscountLabelAr
@@ -303,7 +303,7 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
       </div>
 
       {/* Bottom Voucher Perforated Body */}
-      <div className="p-3.5 sm:p-4 bg-[#FAF9F6] flex-1 flex flex-col justify-between gap-3 border-t-2 border-dashed border-[#D000A8]/25">
+      <div className="p-3.5 sm:p-4 bg-[#FFFFFF] flex-1 flex flex-col justify-between gap-3 border-t-2 border-dashed border-[#D000A8]/25">
         <div className="flex items-center justify-between gap-3">
           <div className="flex-1 min-w-0">
             <span className="text-[10px] font-bold text-[#68005F] block">
@@ -390,7 +390,7 @@ export const VoucherCouponCard: React.FC<VoucherCouponCardProps> = ({
             </div>
 
             {feedbackNotice && (
-              <div className="px-3 py-2 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[11px] font-bold text-[#68005F]">
+              <div className="px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[11px] font-bold text-[#68005F]">
                 {feedbackNotice}
               </div>
             )}

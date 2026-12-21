@@ -85,7 +85,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
           />
 
           {/* Frameless Mobile-Native BASIT Card Showcase */}
-          <div className="relative w-full aspect-[16/9] rounded-[22px] bg-[#F5F5F5] shadow-[0_24px_60px_rgba(56,0,60,0.45),0_0_28px_rgba(245,179,53,0.3)] overflow-hidden">
+          <div className="relative w-full aspect-[16/9] rounded-[22px] bg-[#FFFFFF] shadow-[0_24px_60px_rgba(56,0,60,0.45),0_0_28px_rgba(245,179,53,0.3)] overflow-hidden">
             <img
               src={BASIT_OFFICIAL_CARD_ASSET}
               alt="كارت باسط الرسمي المعتمد — شريكك في التميز"

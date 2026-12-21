@@ -145,7 +145,7 @@ export const MenusHubView: React.FC<MenusHubViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectMenu(menu)}
-                      className="min-h-[44px] px-3 rounded-2xl bg-[#FAF9F6] hover:bg-[#FAF9F6]/80 text-[#111111] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      className="min-h-[44px] px-3 rounded-2xl bg-[#FFFFFF] hover:bg-[#FAF9F6]/80 text-[#111111] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                     >
                       <Eye className="w-4 h-4 text-[#68005F]" />
                       <span>{isRtl ? 'تفاصيل المنيو' : 'View Dishes'}</span>

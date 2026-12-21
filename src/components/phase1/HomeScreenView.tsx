@@ -24,7 +24,7 @@ export const HomeScreenView: React.FC<HomeScreenViewProps> = ({
       {/* 1. Primary Focal Hero Showcase (Untinted photo on top + crisp white caption below) */}
       <section aria-label="الواجهة الرئيسية لمنصة باسط">
         <div className="rounded-3xl overflow-hidden bg-white border border-[#D000A8]/25 shadow-sm">
-          <div className="relative h-52 sm:h-64 w-full bg-[#FAF9F6] overflow-hidden">
+          <div className="relative h-52 sm:h-64 w-full bg-[#FFFFFF] overflow-hidden">
             <img
               src={heroSector.imageUrl}
               alt="خدمات الإعاشة والضيافة من الشركة الوطنية اللوجستية"

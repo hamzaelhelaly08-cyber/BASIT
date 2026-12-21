@@ -559,7 +559,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
             </h2>
           </div>
 
-          <div className="px-4 py-2 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 text-xs">
+          <div className="px-4 py-2 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 text-xs">
             <span className="text-[#111111]">
               {isRtl ? 'إجمالي إيرادات المنصة المقيدة: ' : 'Platform Revenue: '}
             </span>
@@ -582,7 +582,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
           ].map(([label, val]) => (
             <div
               key={String(label)}
-              className="p-2.5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18"
+              className="p-2.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18"
             >
               <div className="text-[#111111] font-bold">{label}</div>
               <div className="font-black text-sm text-[#68005F] tabular-nums">{val}</div>
@@ -664,7 +664,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
               filteredApplications.map((app) => (
                 <div
                   key={app.appId}
-                  className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-2 text-xs"
+                  className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-2 text-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -763,7 +763,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 {allUsers.map((usr) => (
                   <div
                     key={usr.uid}
-                    className="p-3.5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-2 text-xs"
+                    className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-2 text-xs"
                   >
                     <div>
                       <div className="font-black text-[#68005F]">
@@ -807,7 +807,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
             {allOpportunities.map((opp) => (
               <div
                 key={opp.oppId}
-                className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-2 text-xs"
+                className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-2 text-xs"
               >
                 <div>
                   <div className="font-black text-[#68005F]">
@@ -894,7 +894,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
               return (
                 <div
                   key={ten.tenantId}
-                  className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-3 text-xs"
+                  className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-3 text-xs"
                 >
                   {(expiryState.isExpired || expiryState.isExpiringSoon) && (
                     <div
@@ -1077,7 +1077,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
             {allDeliveries.map((del) => (
               <div
                 key={del.deliveryId}
-                className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-2 text-xs"
+                className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-2 text-xs"
               >
                 <div>
                   <div className="font-bold text-[#68005F]">
@@ -1144,7 +1144,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 .map((ord) => (
                   <div
                     key={ord.orderId}
-                    className="p-3 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/15 flex items-center justify-between text-xs text-[#111111]"
+                    className="p-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/15 flex items-center justify-between text-xs text-[#111111]"
                   >
                     <span>
                       {ord.orderId} · {ord.itemsSummary} ({ord.platformCommissionEGP} ج.م عمولة)
@@ -1254,12 +1254,12 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 value={benVenueName}
                 onChange={(e) => setBenVenueName(e.target.value)}
                 placeholder={isRtl ? 'اسم المكان / الشريك الترفيهي *' : 'Venue / Partner Name *'}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <select
                 value={benCategory}
                 onChange={(e) => setBenCategory(e.target.value as EntertainmentCategory)}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 font-bold text-[#111111]"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 font-bold text-[#111111]"
               >
                 <option value="circus">{isRtl ? 'سيرك وعروض' : 'Circus'}</option>
                 <option value="amusement_park">{isRtl ? 'ملاهي ومدن ألعاب' : 'Amusement Park'}</option>
@@ -1277,12 +1277,12 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 value={benApprovedText}
                 onChange={(e) => setBenApprovedText(e.target.value)}
                 placeholder={isRtl ? 'نص الميزة/الخصم المعتمد فعلياً *' : 'Approved Benefit Text *'}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <select
                 value={benScope}
                 onChange={(e) => setBenScope(e.target.value as 'public' | 'contracted_entity' | 'employee_tier')}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 font-bold text-[#111111]"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 font-bold text-[#111111]"
               >
                 <option value="employee_tier">{isRtl ? 'مخصص للعاملين بالجهات المتعاقدة' : 'Employee Tier Only'}</option>
                 <option value="contracted_entity">{isRtl ? 'مخصص للجهات المتعاقدة' : 'Contracted Entities'}</option>
@@ -1293,7 +1293,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 value={benTenantsCsv}
                 onChange={(e) => setBenTenantsCsv(e.target.value)}
                 placeholder={isRtl ? 'معرفات الجهات المستحقة CSV (اختياري)' : 'Eligible Tenant IDs CSV'}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <input
                 type="url"
@@ -1301,26 +1301,26 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 value={benImageUrl}
                 onChange={(e) => setBenImageUrl(e.target.value)}
                 placeholder={isRtl ? 'رابط صورة الميزة (اختياري)' : 'Image URL (optional)'}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <input
                 type="date"
                 value={benValidFrom}
                 onChange={(e) => setBenValidFrom(e.target.value)}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <input
                 type="date"
                 value={benValidTo}
                 onChange={(e) => setBenValidTo(e.target.value)}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <input
                 type="text"
                 value={benTerms}
                 onChange={(e) => setBenTerms(e.target.value)}
                 placeholder={isRtl ? 'الشروط والضوابط المعتمدة' : 'Terms & Conditions'}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
             </div>
             <textarea
@@ -1328,7 +1328,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
               value={benDesc}
               onChange={(e) => setBenDesc(e.target.value)}
               placeholder={isRtl ? 'وصف الوجهة الترفيهية وتفاصيل الاستفادة' : 'Description'}
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+              className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
             />
             <button type="submit" className="px-5 py-2.5 rounded-xl basit-glass-btn-primary text-white font-black cursor-pointer">
               {editingBenefitId
@@ -1346,7 +1346,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
               {isRtl ? `المزايا المسجلة (${allEntertainmentBenefits.length}) وطلبات الحجز (${allBenefitBookings.length})` : 'Published Benefits & Booking Queue'}
             </h4>
             {allEntertainmentBenefits.map((b) => (
-              <div key={b.benefitId} className="p-3 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/15 flex flex-wrap items-center justify-between gap-2">
+              <div key={b.benefitId} className="p-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/15 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span className="font-black text-[#68005F]">{b.venueName}</span>
                   <span className="mx-2 text-[#9B0087] font-bold">[{b.category} · {b.eligibilityScope}]</span>
@@ -1406,7 +1406,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
               </div>
             ))}
             {allBenefitBookings.map((bk) => (
-              <div key={bk.bookingId} className="p-3 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/15 flex flex-wrap items-center justify-between gap-2">
+              <div key={bk.bookingId} className="p-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/15 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div className="font-black text-[#68005F]">{bk.userName} — {bk.venueName}</div>
                   <div className="text-[11px] text-[#111111]">{bk.bookingId} · {bk.requestedDate} · {bk.peopleCount} {isRtl ? 'أفراد' : 'guests'} · {bk.status}</div>
@@ -1520,14 +1520,14 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 value={chrTitleAr}
                 onChange={(e) => setChrTitleAr(e.target.value)}
                 placeholder={isRtl ? 'عنوان المبادرة بالعربي *' : 'Arabic Title *'}
-                className="px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <input
                 type="text"
                 value={chrTitleEn}
                 onChange={(e) => setChrTitleEn(e.target.value)}
                 placeholder={isRtl ? 'عنوان المبادرة بالإنجليزي' : 'English Title'}
-                className="px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <input
                 type="text"
@@ -1536,7 +1536,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 value={chrEntity}
                 onChange={(e) => setChrEntity(e.target.value)}
                 placeholder={isRtl ? 'الجهة المنفذة المعتمدة *' : 'Executing Entity *'}
-                className="px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <input
                 type="text"
@@ -1544,7 +1544,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 value={chrType}
                 onChange={(e) => setChrType(e.target.value)}
                 placeholder={isRtl ? 'نوع المساهمة (إطعام/توزيع)' : 'Type'}
-                className="px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <input
                 type="number"
@@ -1552,7 +1552,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 value={chrGoal}
                 onChange={(e) => setChrGoal(e.target.value)}
                 placeholder={isRtl ? 'المستهدف' : 'Target Goal'}
-                className="px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <input
                 type="text"
@@ -1561,7 +1561,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 value={chrMechanism}
                 onChange={(e) => setChrMechanism(e.target.value)}
                 placeholder={isRtl ? 'آلية التنفيذ والتوثيق الميداني *' : 'Execution Mechanism *'}
-                className="px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <button type="submit" className="sm:col-span-3 px-4 py-2.5 rounded-xl basit-glass-btn-primary text-white font-black cursor-pointer">
                 {editingInitiativeId
@@ -1580,7 +1580,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                   {isRtl ? `المبادرات الخيرية المسجلة (${allCharityInitiatives.length})` : `Charity Initiatives (${allCharityInitiatives.length})`}
                 </div>
                 {allCharityInitiatives.map((init) => (
-                  <div key={init.initiativeId} className="p-3 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/15 flex flex-wrap items-center justify-between gap-2">
+                  <div key={init.initiativeId} className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <div className="font-black text-[#68005F]">
                         {isRtl ? init.titleAr : init.titleEn} — {init.executingEntity}
@@ -1656,7 +1656,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
             {allCharityContributions.map((c) => {
               const relatedInit = allCharityInitiatives.find((i) => i.initiativeId === c.initiativeId);
               return (
-                <div key={c.contributionId} className="p-3 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/15 flex flex-wrap items-center justify-between gap-2">
+                <div key={c.contributionId} className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="font-black text-[#68005F]">{c.contributorName} — {c.initiativeTitle} ({c.pledgeAmountEGP} ج.م)</div>
                     <div className="text-[11px] text-[#111111]">{c.contributionId} · {c.status}</div>
@@ -1715,7 +1715,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                   onToast(err instanceof Error ? err.message : isRtl ? 'تعذر حفظ المرجعية الشرعية.' : 'Failed to save Kaffarah rule.');
                 }
               }}
-              className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18"
+              className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18"
             >
               <label className="sm:col-span-3 flex items-center gap-2 font-black text-[#111111] cursor-pointer">
                 <input type="checkbox" checked={kafApproved} onChange={(e) => setKafApproved(e.target.checked)} />
@@ -1770,7 +1770,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
             </form>
 
             {allKaffarahOrders.map((ord) => (
-              <div key={ord.orderId} className="p-3 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/15 flex flex-wrap items-center justify-between gap-2">
+              <div key={ord.orderId} className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div className="font-black text-[#68005F]">
                     {ord.orderId} — {ord.donorName} ({ord.kaffarahCount} / {ord.totalMeals} وجبة)
@@ -1827,7 +1827,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
               <span>{isRtl ? `طلبات الخدمات المكملة واللوجستيات (${allLogisticsInquiries.length})` : `Complementary Logistics Inquiries (${allLogisticsInquiries.length})`}</span>
             </h3>
             {allLogisticsInquiries.map((inq) => (
-              <div key={inq.inquiryId} className="p-3.5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/15 flex flex-wrap items-center justify-between gap-2">
+              <div key={inq.inquiryId} className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div className="font-black text-[#68005F]">{inq.organizationName} ({inq.serviceKey}) — {inq.guestCount} فرد</div>
                   <div className="text-[11px] text-[#111111]">{inq.contactName} · {inq.phone} · {inq.city} · {inq.eventDate} · Status: {inq.status}</div>
@@ -1858,7 +1858,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
               <span>{isRtl ? `بلاغات وملاحظات الجهات على الإعاشة والمزايا (${allCateringFeedback.length})` : `Catering & Benefit Feedback (${allCateringFeedback.length})`}</span>
             </h3>
             {allCateringFeedback.map((fb) => (
-              <div key={fb.feedbackId} className="p-3.5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/15 space-y-2">
+              <div key={fb.feedbackId} className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-black text-[#68005F]">{fb.subject} ({fb.tenantId} · {fb.category})</span>
                   <span className="font-bold text-[#9B0087]">{fb.status}</span>
@@ -1971,7 +1971,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                     setAdEligibleTenants('');
                     setAdTerms('');
                   }}
-                  className="px-3 py-1 rounded-lg bg-[#FAF9FB] border border-[#D000A8]/20 text-[#68005F] font-bold cursor-pointer"
+                  className="px-3 py-1 rounded-lg bg-[#FFFFFF] border border-[#D000A8]/20 text-[#68005F] font-bold cursor-pointer"
                 >
                   {isRtl ? 'إلغاء التعديل' : 'Cancel Edit'}
                 </button>
@@ -1982,7 +1982,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
               <select
                 value={adCategory}
                 onChange={(e) => setAdCategory(e.target.value as 'food' | 'shopping' | 'factory_merchant')}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] font-bold"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] font-bold"
               >
                 <option value="food">{isRtl ? 'بطاقة الإعاشة والضيافة (Food)' : 'Catering & Dining Card'}</option>
                 <option value="shopping">{isRtl ? 'بطاقة الترفيه والمزايا / السوق' : 'Benefits & Shopping Card'}</option>
@@ -1991,7 +1991,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
               <select
                 value={adCountry}
                 onChange={(e) => setAdCountry(e.target.value as CountryCode)}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] font-bold"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] font-bold"
               >
                 <option value="EG">مصر — EG (النشط حالياً)</option>
                 <option value="QA">دولة قطر — QA (في انتظار الافتتاح)</option>
@@ -2001,7 +2001,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
               <select
                 value={adScope}
                 onChange={(e) => setAdScope(e.target.value as 'public' | 'contracted_entity' | 'employee_tier')}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] font-bold"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] font-bold"
               >
                 <option value="public">{isRtl ? 'نطاق عام للجميع' : 'Public'}</option>
                 <option value="contracted_entity">{isRtl ? 'مخصص للجهات المتعاقدة' : 'Contracted Entities'}</option>
@@ -2012,7 +2012,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 value={adBadgeAr}
                 onChange={(e) => setAdBadgeAr(e.target.value)}
                 placeholder={isRtl ? 'شارة العرض بالعربي' : 'Arabic Badge'}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <input
                 type="text"
@@ -2021,7 +2021,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 value={adTitleAr}
                 onChange={(e) => setAdTitleAr(e.target.value)}
                 placeholder={isRtl ? 'عنوان العرض بالعربي *' : 'Arabic Title *'}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <input
                 type="text"
@@ -2030,33 +2030,33 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 value={adTitleEn}
                 onChange={(e) => setAdTitleEn(e.target.value)}
                 placeholder={isRtl ? 'عنوان العرض بالإنجليزي *' : 'English Title *'}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <input
                 type="date"
                 value={adValidFrom}
                 onChange={(e) => setAdValidFrom(e.target.value)}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <input
                 type="date"
                 value={adValidTo}
                 onChange={(e) => setAdValidTo(e.target.value)}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <input
                 type="text"
                 value={adEligibleTenants}
                 onChange={(e) => setAdEligibleTenants(e.target.value)}
                 placeholder={isRtl ? 'معرفات الجهات المستحقة CSV (اختياري)' : 'Eligible Tenants CSV'}
-                className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <input
                 type="text"
                 value={adTerms}
                 onChange={(e) => setAdTerms(e.target.value)}
                 placeholder={isRtl ? 'شروط الاستحقاق والصلاحية' : 'Offer Terms'}
-                className="sm:col-span-2 px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="sm:col-span-2 px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
               <div className="flex gap-2">
                 <input
@@ -2065,7 +2065,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                   value={adCtaAr}
                   onChange={(e) => setAdCtaAr(e.target.value)}
                   placeholder="زر الإجراء"
-                  className="flex-1 px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                  className="flex-1 px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
                 />
                 <button
                   type="submit"
@@ -2084,7 +2084,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
             {allOffersAds.map((off) => (
               <div
                 key={off.offerId}
-                className="p-3 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/15 flex flex-wrap items-center justify-between gap-2"
+                className="p-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/15 flex flex-wrap items-center justify-between gap-2"
               >
                 <div>
                   <span className="font-black text-[#111111]">{isRtl ? off.titleAr : off.titleEn}</span>
@@ -2183,7 +2183,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
               <span>{isRtl ? 'سياسات تفعيل العملاء والدول واللغة' : 'Customer Activation & Localization Policies'}</span>
             </h3>
 
-            <label className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] font-black cursor-pointer">
+            <label className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] font-black cursor-pointer">
               <input
                 type="checkbox"
                 checked={autoActivateCustomers}
@@ -2203,7 +2203,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 <select
                   value={defaultCountrySetting}
                   onChange={(e) => setDefaultCountrySetting(e.target.value as CountryCode)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
                 >
                   <option value="EG">EG — مصر (السوق النشط)</option>
                   <option value="QA">QA — دولة قطر (في انتظار الافتتاح)</option>
@@ -2216,7 +2216,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 <select
                   value={defaultLangSetting}
                   onChange={(e) => setDefaultLangSetting(e.target.value as 'ar' | 'en')}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
                 >
                   <option value="ar">العربية (RTL)</option>
                   <option value="en">English (LTR)</option>
@@ -2229,7 +2229,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                   dir="ltr"
                   value={enabledCountriesCsv}
                   onChange={(e) => setEnabledCountriesCsv(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] font-mono"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] font-mono"
                 />
               </div>
             </div>
@@ -2264,7 +2264,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 return (
                   <div
                     key={gw.providerId}
-                    className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 space-y-2.5"
+                    className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-2.5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-black text-[#68005F]">{gw.displayName}</span>
@@ -2326,7 +2326,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
             </div>
 
             {channelReadiness && (
-              <div className="p-3 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] flex flex-wrap gap-4 text-[11px] font-bold">
+              <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] flex flex-wrap gap-4 text-[11px] font-bold">
                 <span className="inline-flex items-center gap-1">
                   <span>Firestore Alerts:</span>
                   {channelReadiness.inAppFirestore ? (
@@ -2342,7 +2342,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
             )}
 
             {/* Executable Payment API & Webhook Test Console */}
-            <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/25 space-y-3">
+            <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/25 space-y-3">
               <div className="font-black text-[#68005F]">
                 {isRtl ? 'اختبار خادم الدفع الفعلي وWebhooks (/api/payments/*)' : 'Live Express Payment & Webhook Tester'}
               </div>
@@ -2475,7 +2475,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
           {allProposals.map((p) => (
             <div
               key={p.proposalId}
-              className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 flex flex-wrap items-center justify-between gap-3 text-xs"
+              className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 flex flex-wrap items-center justify-between gap-3 text-xs"
             >
               <div>
                 <div className="font-black text-[#68005F]">
@@ -2561,7 +2561,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                     max={60}
                     value={orderCommPct}
                     onChange={(e) => setOrderCommPct(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
                   />
                 </div>
                 <div>
@@ -2572,7 +2572,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                     max={80}
                     value={deliveryPlatPct}
                     onChange={(e) => setDeliveryPlatPct(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
                   />
                 </div>
                 <div>
@@ -2583,7 +2583,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                     max={50}
                     value={usufructPlatPct}
                     onChange={(e) => setUsufructPlatPct(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
                   />
                 </div>
                 <div>
@@ -2593,7 +2593,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                     min={10}
                     value={minDeliveryFee}
                     onChange={(e) => setMinDeliveryFee(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
                   />
                 </div>
               </div>
@@ -2625,7 +2625,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                     setPlanDisc(String(found.deliveryDiscountPct));
                   }
                 }}
-                className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               >
                 {subscriptionPlans.map((p) => (
                   <option key={p.planId} value={p.planId}>
@@ -2641,7 +2641,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                     min={0}
                     value={planFee}
                     onChange={(e) => setPlanFee(e.target.value)}
-                    className="w-full px-2.5 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                    className="w-full px-2.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
                   />
                 </div>
                 <div>
@@ -2652,7 +2652,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                     max={60}
                     value={planComm}
                     onChange={(e) => setPlanComm(e.target.value)}
-                    className="w-full px-2.5 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                    className="w-full px-2.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
                   />
                 </div>
                 <div>
@@ -2663,7 +2663,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                     max={100}
                     value={planDisc}
                     onChange={(e) => setPlanDisc(e.target.value)}
-                    className="w-full px-2.5 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                    className="w-full px-2.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
                   />
                 </div>
               </div>
@@ -2684,7 +2684,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
             {allLedgerEntries.map((entry) => (
               <div
                 key={entry.entryId}
-                className="p-3 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/15 text-[#111111] flex flex-wrap items-center justify-between gap-2 text-xs"
+                className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 text-[#111111] flex flex-wrap items-center justify-between gap-2 text-xs"
               >
                 <div>
                   <span className="font-bold text-[#68005F]">{entry.sourceType}</span> · {entry.referenceId}
@@ -2717,7 +2717,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
               <h3 className="text-base font-black text-[#68005F] flex items-center gap-2">
                 <History className="w-5 h-5 text-[#68005F]" />
                 <span>{isRtl ? 'سجل الحوكمة والتدقيق والعمليات' : 'Security & Operational Audit Log'}</span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#FAF9FB] border border-[#D000A8]/25 text-[#68005F] font-black text-xs">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] font-black text-xs">
                   {liveAuditLogs.length}
                 </span>
               </h3>
@@ -2755,7 +2755,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 <button
                   type="button"
                   onClick={handleRestoreAuditLogs}
-                  className="px-3.5 py-2 rounded-xl bg-[#FAF9FB] hover:bg-white border border-[#D000A8]/20 text-[#68005F] text-xs font-black cursor-pointer transition-colors"
+                  className="px-3.5 py-2 rounded-xl bg-[#FFFFFF] hover:bg-white border border-[#D000A8]/20 text-[#68005F] text-xs font-black cursor-pointer transition-colors"
                 >
                   <span>{isRtl ? 'استعادة الافتراضي' : 'Restore'}</span>
                 </button>
@@ -2773,7 +2773,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
 
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3.5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20">
+            <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20">
               <span className="text-[11px] text-[#4A4A4A] block">{isRtl ? 'إجمالي السجلات' : 'Total Logs'}</span>
               <span className="text-lg font-black text-[#68005F] tabular-nums">{liveAuditLogs.length}</span>
             </div>
@@ -2783,7 +2783,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
                 {liveAuditLogs.length > 0 ? (isRtl ? 'نشط ومحدث' : 'Active & Live') : (isRtl ? 'تم التفريغ' : 'Cleared')}
               </span>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20">
+            <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20">
               <span className="text-[11px] text-[#9B0087] block">{isRtl ? 'المصدر الأمني' : 'Security Source'}</span>
               <span className="text-xs font-black text-[#68005F]">INITIAL_AUDIT_LOGS</span>
             </div>
@@ -2796,7 +2796,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
           {/* Logs List in Tab */}
           <div className="space-y-2.5 max-h-96 overflow-y-auto text-xs">
             {liveAuditLogs.length === 0 ? (
-              <div className="p-8 text-center bg-[#FAF9FB] rounded-2xl border border-dashed border-[#D000A8]/25 space-y-2">
+              <div className="p-8 text-center bg-[#FFFFFF] rounded-2xl border border-dashed border-[#D000A8]/25 space-y-2">
                 <p className="text-[#4A4A4A] font-bold">{isRtl ? 'تم مسح سجل التدقيق وتنظيف الحالة بنجاح.' : 'Audit logs have been cleared.'}</p>
                 <button
                   type="button"
@@ -2810,7 +2810,7 @@ export const CentralAdminGovernanceView: React.FC<CentralAdminGovernanceViewProp
               liveAuditLogs.map((l) => (
                 <div
                   key={l.id}
-                  className="p-3.5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">

@@ -640,7 +640,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
     return (
       <div
         dir={isRtl ? 'rtl' : 'ltr'}
-        className="min-h-dvh w-full bg-[#FAF9F6] text-[#111111] pb-[calc(64px+24px+env(safe-area-inset-bottom,0px))]"
+        className="min-h-dvh w-full bg-[#FFFFFF] text-[#111111] pb-[calc(64px+24px+env(safe-area-inset-bottom,0px))]"
       >
         {/* COMPACT MILKY WHITE HEADER */}
         <header className="bg-white border-b border-[#D000A8]/18 px-5 pt-4 pb-4 flex items-center justify-between">
@@ -844,13 +844,13 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
 
               {activeSheet === 'profile' && (
                 <div className="space-y-2 text-xs">
-                  <div className="p-3 rounded-xl bg-[#FAF9F6] border border-neutral-200">
+                  <div className="p-3 rounded-xl bg-[#FFFFFF] border border-neutral-200">
                     <div className="text-[10px] font-bold text-[#68005F]">
                       {isRtl ? 'الاسم المسجل' : 'Full Name'}
                     </div>
                     <div className="font-black text-sm text-[#111111]">{activeDisplayName}</div>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#FAF9F6] border border-neutral-200">
+                  <div className="p-3 rounded-xl bg-[#FFFFFF] border border-neutral-200">
                     <div className="text-[10px] font-bold text-[#68005F]">
                       {isRtl ? 'حالة الحساب وكارت المزايا' : 'Account & Card Status'}
                     </div>
@@ -884,7 +884,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
               {activeSheet === 'orders' && (
                 <div className="space-y-2 text-xs">
                   {redemptions.length === 0 ? (
-                    <div className="p-4 rounded-xl bg-[#FAF9F6] border border-neutral-200 text-center space-y-1">
+                    <div className="p-4 rounded-xl bg-[#FFFFFF] border border-neutral-200 text-center space-y-1">
                       <div className="font-black text-[#111111]">
                         {isRtl ? 'لا توجد حجوزات أو استخدامات مسجلة بعد' : 'No redemptions recorded yet'}
                       </div>
@@ -898,7 +898,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                     redemptions.slice(0, 8).map((r) => (
                       <div
                         key={r.redemptionId}
-                        className="p-2.5 rounded-xl bg-[#FAF9F6] border border-neutral-200 flex items-center justify-between gap-2"
+                        className="p-2.5 rounded-xl bg-[#FFFFFF] border border-neutral-200 flex items-center justify-between gap-2"
                       >
                         <div>
                           <div className="font-black text-[#111111]">{r.offerTitle}</div>
@@ -921,7 +921,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                     {addresses.map((addr, idx) => (
                       <div
                         key={`${addr}-${idx}`}
-                        className="p-2.5 rounded-xl bg-[#FAF9F6] border border-neutral-200 flex items-center justify-between gap-2"
+                        className="p-2.5 rounded-xl bg-[#FFFFFF] border border-neutral-200 flex items-center justify-between gap-2"
                       >
                         <span className="font-bold leading-snug text-[#111111]">{addr}</span>
                         <button
@@ -967,7 +967,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                   {rewardNotifications.slice(0, 8).map((notif) => (
                     <div
                       key={notif.notifId}
-                      className="p-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 space-y-1"
+                      className="p-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 space-y-1"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-black text-[#68005F]">
@@ -984,7 +984,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                       </p>
                     </div>
                   ))}
-                  <div className="p-3 rounded-xl bg-[#FAF9F6] border border-neutral-200 space-y-1">
+                  <div className="p-3 rounded-xl bg-[#FFFFFF] border border-neutral-200 space-y-1">
                     <div className="font-black text-[#68005F]">
                       {isRtl ? 'عرض التمور والمزايا مفعل الآن' : 'Seasonal Dates & Card Perks Live'}
                     </div>
@@ -999,7 +999,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
 
               {activeSheet === 'support' && (
                 <div className="space-y-2.5 text-xs">
-                  <div className="p-3 rounded-xl bg-[#FAF9F6] border border-neutral-200 space-y-1">
+                  <div className="p-3 rounded-xl bg-[#FFFFFF] border border-neutral-200 space-y-1">
                     <div className="font-black text-[#68005F]">
                       {isRtl ? 'مركز خدمة عملاء باسط — الشركة الوطنية اللوجستية' : 'BASIT Member Care Center'}
                     </div>
@@ -1032,7 +1032,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
                     <button
                       type="button"
                       onClick={onToggleLang}
-                      className="w-full min-h-[44px] px-4 rounded-xl bg-[#FAF9F6] border border-neutral-200 font-black text-[#111111] flex items-center justify-between cursor-pointer"
+                      className="w-full min-h-[44px] px-4 rounded-xl bg-[#FFFFFF] border border-neutral-200 font-black text-[#111111] flex items-center justify-between cursor-pointer"
                     >
                       <span>{isRtl ? 'لغة التطبيق' : 'App Language'}</span>
                       <span className="text-[#68005F]">
@@ -1062,7 +1062,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="min-h-dvh w-full bg-[#FAF9F6] text-[#111111] flex flex-col justify-center px-5 pt-5 pb-[calc(64px+24px+env(safe-area-inset-bottom,0px))]"
+      className="min-h-dvh w-full bg-[#FFFFFF] text-[#111111] flex flex-col justify-center px-5 pt-5 pb-[calc(64px+24px+env(safe-area-inset-bottom,0px))]"
     >
       <div className="w-full max-w-[374px] mx-auto bg-white border border-[#D000A8]/25 shadow-[0_12px_32px_-12px_rgba(74,0,79,0.14)] rounded-[24px] p-5 space-y-4">
         {/* Clean Brand Logo + Welcome BASIT Header */}
@@ -1382,7 +1382,7 @@ export const Phase1LoginView: React.FC<Phase1LoginViewProps> = ({
           <div className="space-y-3.5">
             <div
               dir={isRtl ? 'rtl' : 'ltr'}
-              className="px-3 py-2 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[11.5px] font-semibold text-[#111111] text-center leading-relaxed"
+              className="px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[11.5px] font-semibold text-[#111111] text-center leading-relaxed"
             >
               {isRtl
                 ? 'رمز التفعيل الموحد من المالك يمنحك دخولاً فورياً ويُفعّل كارت باسط (خصم 10%) تلقائياً.'

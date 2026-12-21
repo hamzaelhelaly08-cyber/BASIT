@@ -294,7 +294,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
         id: 'umrah_year_round',
         kind: 'full_poster',
         posterFit: 'contain',
-        posterBg: 'bg-gradient-to-b from-[#FAF2FA] via-[#FFFFFF] to-[#F3E2F4]',
+        posterBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#FFFFFF] to-[#FFFFFF]',
         tagAr: 'عمرة طوال العام',
         tagEn: 'Year-Round Umrah',
         titleAr: 'عمرة طوال العام مع تطبيق باسط لعملائه المتعاقدين',
@@ -438,7 +438,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
         subEn: 'Front & back · Instant activation',
         image: BASIT_OFFICIAL_CARD_ASSET,
         fitMode: 'contain',
-        bgTone: 'bg-[#FAF5FA]',
+        bgTone: 'bg-[#FFFFFF]',
         onClick: () => onNavigateSection('baset_card'),
       },
       {
@@ -875,7 +875,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
 
       <div className="pt-4 pb-10 space-y-7 sm:space-y-9">
         {/* 2. GOLD-PLUM EDGED SEARCH BAR + ACCOUNT CONTEXT SELECTOR */}
-        <section className="relative px-4 sm:px-7 flex flex-col items-center">
+        <section className="relative z-30 px-4 sm:px-7 flex flex-col items-center">
           <div className="w-full max-w-[720px] flex items-center gap-2.5 h-12 px-4 rounded-2xl bg-white border-[1.5px] border-[#C88C16]/55 shadow-[0_8px_24px_-12px_rgba(104,0,95,0.18)] focus-within:border-[#D000A8] transition-colors">
             <Search className="w-4.5 h-4.5 text-[#4A004F] shrink-0" />
             <input
@@ -903,11 +903,11 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
             )}
           </div>
 
-          <div className="relative -mt-1.5 z-10">
+          <div className="relative -mt-1.5 z-30">
             <button
               type="button"
               onClick={() => setAccountMenuOpen((prev) => !prev)}
-              className="min-h-[34px] px-4 py-1 rounded-b-2xl rounded-t-lg bg-[#F5EDF3] border border-[#C88C16]/35 shadow-xs text-[11px] font-black text-[#4A004F] inline-flex items-center gap-2 cursor-pointer hover:bg-[#EFE2EC] transition-colors"
+              className="min-h-[34px] px-4 py-1 rounded-b-2xl rounded-t-lg bg-[#FFFFFF] border border-[#C88C16]/35 shadow-xs text-[11px] font-black text-[#4A004F] inline-flex items-center gap-2 cursor-pointer hover:bg-[#EFE2EC] transition-colors"
             >
               <Building2 className="w-3.5 h-3.5 text-[#68005F] shrink-0" />
               <span className="truncate max-w-[230px]">{activeAccountLabel}</span>
@@ -919,7 +919,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
             {accountMenuOpen && (
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="absolute top-10 start-1/2 -translate-x-1/2 z-40 w-[260px] rounded-2xl bg-white border border-[#C88C16]/35 shadow-[0_18px_42px_-12px_rgba(74,0,79,0.28)] p-2 space-y-1 text-start"
+                className="absolute top-10 left-1/2 -translate-x-1/2 z-40 w-[260px] max-w-[calc(100vw-24px)] rounded-2xl bg-white border border-[#C88C16]/35 shadow-[0_18px_42px_-12px_rgba(74,0,79,0.28)] p-2 space-y-1 text-start"
               >
                 <button
                   type="button"
@@ -1212,7 +1212,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                       draggable={false}
                       referrerPolicy="no-referrer"
                       className={`w-full h-full select-none pointer-events-none transition-transform duration-500 group-hover:scale-105 ${
-                        isContain ? 'object-contain p-2 bg-[#FAF5FA]' : 'object-cover object-center'
+                        isContain ? 'object-contain p-2 bg-[#FFFFFF]' : 'object-cover object-center'
                       }`}
                     />
                     <div
@@ -1294,10 +1294,10 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigateSection('healthy')}
-            className="group w-full rounded-2xl bg-gradient-to-l from-[#FFFFFF] via-[#FDFBF8] to-[#FBF5F9] border border-[#C88C16]/40 hover:border-[#D000A8]/60 shadow-[0_10px_28px_-14px_rgba(104,0,95,0.18)] overflow-hidden flex items-center justify-between gap-3 sm:gap-5 px-3 sm:px-5 py-2.5 text-start cursor-pointer transition-all hover:-translate-y-0.5 active:scale-[0.99]"
+            className="group w-full rounded-2xl bg-gradient-to-l from-[#FFFFFF] via-[#FFFFFF] to-[#FFFFFF] border border-[#C88C16]/40 hover:border-[#D000A8]/60 shadow-[0_10px_28px_-14px_rgba(104,0,95,0.18)] overflow-hidden flex items-center justify-between gap-3 sm:gap-5 px-3 sm:px-5 py-2.5 text-start cursor-pointer transition-all hover:-translate-y-0.5 active:scale-[0.99]"
           >
             <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-              <div className="w-20 h-15 sm:w-24 sm:h-17 rounded-xl overflow-hidden shrink-0 shadow-xs bg-[#FAF9F6]">
+              <div className="w-20 h-15 sm:w-24 sm:h-17 rounded-xl overflow-hidden shrink-0 shadow-xs bg-[#FFFFFF]">
                 <img
                   src={healthyProgramImg}
                   alt={isRtl ? 'باقات وبرامج هيلثي اليومية' : 'Daily Healthy Programs'}
@@ -1334,7 +1334,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
           <div
             dir={isRtl ? 'rtl' : 'ltr'}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[460px] max-h-[84dvh] rounded-t-[28px] sm:rounded-[28px] bg-[#FAF9F6] shadow-2xl flex flex-col overflow-hidden text-[#111111]"
+            className="w-full max-w-[460px] max-h-[84dvh] rounded-t-[28px] sm:rounded-[28px] bg-[#FFFFFF] shadow-2xl flex flex-col overflow-hidden text-[#111111]"
           >
             <div className="px-5 py-4 border-b border-[#68005F]/8 flex items-center justify-between gap-2 bg-white">
               <div className="flex items-center gap-3">
@@ -1363,7 +1363,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
               </button>
             </div>
 
-            <div className="p-4 overflow-y-auto grid grid-cols-1 gap-2.5 bg-[#FAF9F6]">
+            <div className="p-4 overflow-y-auto grid grid-cols-1 gap-2.5 bg-[#FFFFFF]">
               {searchDirectory.map((item) => (
                 <button
                   key={item.id}

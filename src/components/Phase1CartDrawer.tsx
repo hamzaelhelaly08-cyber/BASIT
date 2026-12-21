@@ -152,7 +152,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[430px] bg-[#FAF9F6] h-full shadow-2xl border-x border-[#D000A8]/25 flex flex-col pt-safe overflow-x-hidden text-[#111111]"
+        className="w-full max-w-[430px] bg-[#FFFFFF] h-full shadow-2xl border-x border-[#D000A8]/25 flex flex-col pt-safe overflow-x-hidden text-[#111111]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -186,7 +186,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
         </div>
 
         {/* Cart Items */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#FAF9F6]">
+        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#FFFFFF]">
           {items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center p-8 space-y-4">
               <img
@@ -265,14 +265,14 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
                         {(item.approvedPrice * item.quantity).toLocaleString()} {currencyLabel}
                       </span>
                     ) : (
-                      <span className="text-[11px] font-bold text-[#68005F] bg-[#FAF9F6] px-2.5 py-1 rounded-full border border-[#D000A8]/25">
+                      <span className="text-[11px] font-bold text-[#68005F] bg-[#FFFFFF] px-2.5 py-1 rounded-full border border-[#D000A8]/25">
                         {t.awaitingApproval}
                       </span>
                     )}
                   </div>
 
                   {/* Mobile Quantity Steppers ("− 1 +") */}
-                  <div className="flex items-center gap-1 bg-[#FAF9F6] border border-[#D000A8]/25 p-1 rounded-full">
+                  <div className="flex items-center gap-1 bg-[#FFFFFF] border border-[#D000A8]/25 p-1 rounded-full">
                     <button
                       type="button"
                       onClick={() => onUpdateQty(item.id, -1)}
@@ -303,14 +303,14 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
         {items.length > 0 && (
           <div className="p-4 sm:p-5 pb-[calc(1rem+env(safe-area-inset-bottom))] bg-white border-t border-[#D000A8]/20 space-y-3">
             {hasUnapprovedItems && (
-              <div className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 flex items-start gap-2 text-[11px] font-bold text-[#111111]">
+              <div className="p-2.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 flex items-start gap-2 text-[11px] font-bold text-[#111111]">
                 <AlertCircle className="w-4 h-4 text-[#68005F] shrink-0 mt-0.5" />
                 <span>{t.cartUnapprovedNote}</span>
               </div>
             )}
 
             {/* Total Pill */}
-            <div className="px-3.5 py-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 text-xs space-y-1.5">
+            <div className="px-3.5 py-2.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 text-xs space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-[#111111]">{t.cartSubtotal}</span>
                 <span className="text-sm font-black text-[#68005F] tabular-nums" dir="ltr">
@@ -387,7 +387,7 @@ export const Phase1CartDrawer: React.FC<Phase1CartDrawerProps> = ({
             </div>
 
             {couponOpen && (
-              <div className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/25 flex items-center gap-2">
+              <div className="p-2.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/25 flex items-center gap-2">
                 <input
                   type="text"
                   value={couponCode}

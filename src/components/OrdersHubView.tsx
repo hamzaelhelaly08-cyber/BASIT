@@ -89,13 +89,13 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
         </div>
 
         <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/15 p-2">
+          <div className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/15 p-2">
             <div className="text-base font-black text-[#68005F] tabular-nums">{cartQty}</div>
             <div className="text-[10px] font-bold text-[#111111] leading-snug">
               {isRtl ? 'وجبات السلة' : 'Cart Meals'}
             </div>
           </div>
-          <div className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/15 p-2">
+          <div className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/15 p-2">
             <div className="text-base font-black text-[#68005F] tabular-nums">
               {rfqSubmissions.length}
             </div>
@@ -103,7 +103,7 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
               {isRtl ? 'طلبات التعاقد' : 'Contracts'}
             </div>
           </div>
-          <div className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/15 p-2">
+          <div className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/15 p-2">
             <div className="text-base font-black text-[#68005F] tabular-nums">
               {redemptions.length}
             </div>
@@ -136,7 +136,7 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('notifications')}
-          className="w-full min-h-[40px] px-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 hover:border-[#D000A8] text-[#68005F] text-[11px] font-black flex items-center justify-between gap-2 cursor-pointer"
+          className="w-full min-h-[40px] px-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 hover:border-[#D000A8] text-[#68005F] text-[11px] font-black flex items-center justify-between gap-2 cursor-pointer"
         >
           <span className="flex items-center gap-1.5">
             <BellRing className="w-4 h-4 text-[#D000A8] shrink-0" />
@@ -193,7 +193,7 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
           </div>
 
           {cartItems.length === 0 ? (
-            <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 p-4 text-center space-y-2.5">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 p-4 text-center space-y-2.5">
               <p className="text-xs font-bold text-[#111111]">
                 {isRtl
                   ? 'سلتك فارغة حالياً — تصفح الوجبات والمنيوهات أو البرامج الصحية.'
@@ -222,7 +222,7 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
               {cartItems.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 p-2.5 flex items-center gap-2.5"
+                  className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 p-2.5 flex items-center gap-2.5"
                 >
                   {item.imageUrl && (
                     <img
@@ -292,7 +292,7 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('basit_zero')}
-              className="w-full min-h-[42px] px-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/35 text-[#68005F] text-xs font-black flex items-center justify-between cursor-pointer"
+              className="w-full min-h-[42px] px-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/35 text-[#68005F] text-xs font-black flex items-center justify-between cursor-pointer"
             >
               <span>
                 {isRtl
@@ -323,7 +323,7 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
           </div>
 
           {rfqSubmissions.length === 0 ? (
-            <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 p-3.5 text-center space-y-2">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 p-3.5 text-center space-y-2">
               <p className="text-xs font-bold text-[#111111]">
                 {isRtl
                   ? 'لا توجد طلبات تعاقد مسجلة في الجلسة الحالية.'
@@ -342,7 +342,7 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
               {rfqSubmissions.slice(0, 10).map((rfq) => (
                 <div
                   key={rfq.id}
-                  className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 p-3 space-y-1.5"
+                  className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 p-3 space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-black text-[#111111] leading-snug">
@@ -391,7 +391,7 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
           </div>
 
           {redemptions.length === 0 ? (
-            <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 p-3.5 text-center space-y-2">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 p-3.5 text-center space-y-2">
               <p className="text-xs font-bold text-[#111111]">
                 {isRtl
                   ? 'لم تستخدم عروض الكارت بعد — تصفح العروض واحصل على خصم 10%.'
@@ -410,7 +410,7 @@ export const OrdersHubView: React.FC<OrdersHubViewProps> = ({
               {redemptions.slice(0, 8).map((r) => (
                 <div
                   key={r.redemptionId}
-                  className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 p-2.5 flex items-center justify-between gap-2"
+                  className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 p-2.5 flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
                     <div className="text-xs font-black text-[#111111] leading-snug">{r.offerTitle}</div>

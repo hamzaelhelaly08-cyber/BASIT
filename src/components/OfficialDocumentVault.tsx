@@ -207,7 +207,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs uppercase tracking-widest font-bold px-2.5 py-0.5 rounded-lg bg-[#FAF9FB] text-[#68005F] border border-[#D000A8]/25">
+              <span className="text-xs uppercase tracking-widest font-bold px-2.5 py-0.5 rounded-lg bg-[#FFFFFF] text-[#68005F] border border-[#D000A8]/25">
                 خزينة الأمان والوثائق الرسمية
               </span>
               <span className="text-xs px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300 flex items-center gap-1 font-semibold">
@@ -249,7 +249,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[680px]">
         
         {/* Left Column (Slots & Preconfigured Documents 1 to 7) - 4 cols */}
-        <div className="lg:col-span-4 bg-[#FAF9FB] border-b lg:border-b-0 lg:border-l border-[#D000A8]/15 p-4 space-y-4">
+        <div className="lg:col-span-4 bg-[#FFFFFF] border-b lg:border-b-0 lg:border-l border-[#D000A8]/15 p-4 space-y-4">
           
           {/* Search & Filter Bar */}
           <div className="space-y-2">
@@ -377,7 +377,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
           <div className="lg:col-span-8 p-4 sm:p-6 flex flex-col justify-between space-y-4 bg-white">
             
             {/* Action Bar Above Viewport */}
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-[#FAF9FB] p-3 rounded-2xl border border-[#D000A8]/20">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-[#FFFFFF] p-3 rounded-2xl border border-[#D000A8]/20">
               
               {/* Document Info */}
               <div className="flex items-center gap-2">
@@ -516,7 +516,13 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
             </div>
 
             {/* Document Interactive Viewport Canvas */}
-            <div className="relative flex-1 bg-[#FAF9FB] rounded-2xl border border-[#D000A8]/20 overflow-hidden flex items-center justify-center p-4 min-h-[420px]">
+            <div
+              className={`relative flex-1 bg-[#FFFFFF] rounded-2xl border border-[#D000A8]/20 scrollbar-none p-2.5 sm:p-4 min-h-[380px] sm:min-h-[420px] ${
+                zoomLevel > 1.02 || rotationAngle % 180 !== 0
+                  ? 'overflow-auto touch-pan-x touch-pan-y flex items-start justify-center'
+                  : 'overflow-hidden flex items-center justify-center'
+              }`}
+            >
               
               {/* Grid / Scanner Background Texture */}
               <div 
@@ -537,9 +543,10 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
 
               {/* The Rendered Document Sheet Container */}
               <div 
-                className="transition-all duration-200 shadow-2xl relative bg-white text-[#111111] p-6 sm:p-8 rounded-lg max-w-lg w-full min-h-[380px] flex flex-col justify-between border-4 border-[#D000A8]/20 select-none"
+                className="transition-all duration-200 shadow-lg relative bg-white text-[#111111] p-4 sm:p-8 rounded-lg max-w-lg w-full min-h-[340px] sm:min-h-[380px] flex flex-col justify-between border-2 border-[#D000A8]/20 select-none shrink-0"
                 style={{
                   transform: `scale(${zoomLevel}) rotate(${rotationAngle}deg)`,
+                  transformOrigin: zoomLevel > 1.02 ? 'top center' : 'center center',
                   filter: getFilterStyle()
                 }}
               >
@@ -567,7 +574,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                   </div>
 
                   <div className="text-end">
-                    <span className="text-[9px] font-bold px-2 py-0.5 bg-[#FAF9FB] border border-[#D000A8]/25 text-[#68005F] rounded">
+                    <span className="text-[9px] font-bold px-2 py-0.5 bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] rounded">
                       خانة رقم {selectedDoc.slotNumber}
                     </span>
                     <p className="text-[10px] text-[#4A4A4A] font-mono mt-1">
@@ -586,7 +593,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                     {selectedDoc.ocrExtractedText || 'المستند بانتظار رفع الأصل وفحصه بالماسح الضوئي لاعتماد البيانات وتدقيق الرموز الرسمية.'}
                   </p>
 
-                  <div className="bg-[#FAF9FB] border border-[#D000A8]/18 p-2.5 rounded-lg text-[10px] text-[#111111] space-y-1">
+                  <div className="bg-[#FFFFFF] border border-[#D000A8]/18 p-2.5 rounded-lg text-[10px] text-[#111111] space-y-1">
                     <div className="flex justify-between">
                       <span className="font-bold">تاريخ الإصدار:</span>
                       <span>{selectedDoc.issueDate || 'بانتظار مراجعة الأصل'}</span>
@@ -627,7 +634,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               
               {/* OCR Status */}
-              <div className="bg-[#FAF9FB] p-3 rounded-xl border border-[#D000A8]/20 space-y-1">
+              <div className="bg-[#FFFFFF] p-3 rounded-xl border border-[#D000A8]/20 space-y-1">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-[#111111] flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-[#68005F]" />
@@ -649,7 +656,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
               </div>
 
               {/* Status & Clearance */}
-              <div className="bg-[#FAF9FB] p-3 rounded-xl border border-[#D000A8]/20 flex items-center justify-between">
+              <div className="bg-[#FFFFFF] p-3 rounded-xl border border-[#D000A8]/20 flex items-center justify-between">
                 <div>
                   <span className="text-[10px] text-[#4A4A4A] block">حالة الفهرسة</span>
                   <span className={`text-xs font-bold ${
@@ -664,7 +671,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
               </div>
 
               {/* Document Number */}
-              <div className="bg-[#FAF9FB] p-3 rounded-xl border border-[#D000A8]/20 flex items-center justify-between">
+              <div className="bg-[#FFFFFF] p-3 rounded-xl border border-[#D000A8]/20 flex items-center justify-between">
                 <div>
                   <span className="text-[10px] text-[#4A4A4A] block">رقم القيد / المستند</span>
                   <span className="text-xs font-bold text-[#111111] font-mono">
@@ -712,7 +719,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                   value={editForm.documentNumber}
                   onChange={(e) => setEditForm({ ...editForm, documentNumber: e.target.value })}
                   placeholder="مثال: 104523 أو بانتظار فحص الأصل"
-                  className="w-full bg-[#FAF9FB] border border-[#D000A8]/20 rounded-xl p-2.5 text-[#111111] focus:outline-none focus:border-[#68005F]"
+                  className="w-full bg-[#FFFFFF] border border-[#D000A8]/20 rounded-xl p-2.5 text-[#111111] focus:outline-none focus:border-[#68005F]"
                 />
               </div>
 
@@ -722,7 +729,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                   type="text"
                   value={editForm.issuingAuthority}
                   onChange={(e) => setEditForm({ ...editForm, issuingAuthority: e.target.value })}
-                  className="w-full bg-[#FAF9FB] border border-[#D000A8]/20 rounded-xl p-2.5 text-[#111111] focus:outline-none focus:border-[#68005F]"
+                  className="w-full bg-[#FFFFFF] border border-[#D000A8]/20 rounded-xl p-2.5 text-[#111111] focus:outline-none focus:border-[#68005F]"
                 />
               </div>
 
@@ -734,7 +741,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                     value={editForm.issueDate}
                     onChange={(e) => setEditForm({ ...editForm, issueDate: e.target.value })}
                     placeholder="YYYY-MM-DD"
-                    className="w-full bg-[#FAF9FB] border border-[#D000A8]/20 rounded-xl p-2.5 text-[#111111] focus:outline-none focus:border-[#68005F]"
+                    className="w-full bg-[#FFFFFF] border border-[#D000A8]/20 rounded-xl p-2.5 text-[#111111] focus:outline-none focus:border-[#68005F]"
                   />
                 </div>
                 <div>
@@ -744,7 +751,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                     value={editForm.expiryDate}
                     onChange={(e) => setEditForm({ ...editForm, expiryDate: e.target.value })}
                     placeholder="ساري / تاريخ"
-                    className="w-full bg-[#FAF9FB] border border-[#D000A8]/20 rounded-xl p-2.5 text-[#111111] focus:outline-none focus:border-[#68005F]"
+                    className="w-full bg-[#FFFFFF] border border-[#D000A8]/20 rounded-xl p-2.5 text-[#111111] focus:outline-none focus:border-[#68005F]"
                   />
                 </div>
               </div>
@@ -754,7 +761,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
                 <select
                   value={editForm.reviewStatus}
                   onChange={(e) => setEditForm({ ...editForm, reviewStatus: e.target.value as any })}
-                  className="w-full bg-[#FAF9FB] border border-[#D000A8]/20 rounded-xl p-2.5 text-[#111111] focus:outline-none focus:border-[#68005F]"
+                  className="w-full bg-[#FFFFFF] border border-[#D000A8]/20 rounded-xl p-2.5 text-[#111111] focus:outline-none focus:border-[#68005F]"
                 >
                   <option value="معتمد ومفهرس">معتمد ومفهرس</option>
                   <option value="بانتظار الفحص والمراجعة">بانتظار الفحص والمراجعة</option>
@@ -804,19 +811,19 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
               <div className="grid grid-cols-3 gap-2">
                 <button
                   onClick={() => handleGenerateShareLink(24)}
-                  className="p-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 hover:border-[#68005F] text-xs font-bold text-[#111111] text-center cursor-pointer"
+                  className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 hover:border-[#68005F] text-xs font-bold text-[#111111] text-center cursor-pointer"
                 >
                   24 ساعة
                 </button>
                 <button
                   onClick={() => handleGenerateShareLink(48)}
-                  className="p-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 hover:border-[#68005F] text-xs font-bold text-[#111111] text-center cursor-pointer"
+                  className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 hover:border-[#68005F] text-xs font-bold text-[#111111] text-center cursor-pointer"
                 >
                   48 ساعة
                 </button>
                 <button
                   onClick={() => handleGenerateShareLink(168)}
-                  className="p-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 hover:border-[#68005F] text-xs font-bold text-[#111111] text-center cursor-pointer"
+                  className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 hover:border-[#68005F] text-xs font-bold text-[#111111] text-center cursor-pointer"
                 >
                   7 أيام
                 </button>
@@ -824,7 +831,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
             </div>
 
             {generatedShareLink && (
-              <div className="bg-[#FAF9FB] border border-[#D000A8]/25 rounded-xl p-3 space-y-2">
+              <div className="bg-[#FFFFFF] border border-[#D000A8]/25 rounded-xl p-3 space-y-2">
                 <div className="flex items-center justify-between text-[11px] text-[#4A4A4A]">
                   <span>صالح حتى: {generatedShareLink.expiresAt}</span>
                   <span className="text-emerald-700 font-bold">مشفر بـ Token</span>
@@ -868,7 +875,7 @@ export const OfficialDocumentVault: React.FC<OfficialDocumentVaultProps> = ({
               </button>
             </div>
 
-            <div className="p-6 border-2 border-dashed border-[#D000A8]/35 rounded-2xl bg-[#FAF9FB] text-center space-y-3">
+            <div className="p-6 border-2 border-dashed border-[#D000A8]/35 rounded-2xl bg-[#FFFFFF] text-center space-y-3">
               <div className="w-12 h-12 mx-auto rounded-2xl basit-icon-frame-3d bg-white text-[#68005F] flex items-center justify-center">
                 <Upload className="w-6 h-6" />
               </div>

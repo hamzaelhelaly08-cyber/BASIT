@@ -35,7 +35,7 @@ export const MobileGeometricNotchBar: React.FC<MobileGeometricNotchBarProps> = (
 
     <div
       aria-hidden="true"
-      className="relative flex items-center justify-center gap-2 px-5 py-1.5 rounded-full bg-[#FAF9FB] border border-[#D000A8]/25 shadow-xs"
+      className="relative flex items-center justify-center gap-2 px-5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 shadow-xs"
     >
       <span className="w-8 h-1 rounded-full bg-[#68005F]/25" />
       <span className="w-2 h-2 rounded-full bg-gradient-to-br from-[#68005F] via-[#D000A8] to-[#F5B335]" />

@@ -173,7 +173,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
     <>
       <nav
         aria-label={isRtl ? 'شريط التنقل السفلي' : 'Bottom Tab Bar'}
-        className="sticky bottom-0 shrink-0 w-full z-40 bg-white/96 backdrop-blur-xl border-t border-[#68005F]/10 shadow-[0_-8px_26px_-14px_rgba(74,0,79,0.16)] pb-[env(safe-area-inset-bottom,0px)]"
+        className="sticky bottom-0 shrink-0 w-full z-40 bg-[#FFFFFF] border-t border-[#68005F]/10 shadow-[0_-8px_26px_-14px_rgba(74,0,79,0.16)] pb-[env(safe-area-inset-bottom,0px)]"
       >
         <div className="max-w-[740px] mx-auto grid grid-cols-5 h-[62px] w-full px-1 sm:px-3 items-center gap-0.5">
           {NAV_TABS.map((tab) => {
@@ -229,7 +229,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[460px] max-h-[82dvh] rounded-t-[28px] sm:rounded-[28px] bg-[#FAF9F6] shadow-2xl flex flex-col overflow-hidden text-[#111111]"
+            className="w-full max-w-[460px] max-h-[82dvh] rounded-t-[28px] sm:rounded-[28px] bg-[#FFFFFF] shadow-2xl flex flex-col overflow-hidden text-[#111111]"
           >
             <div className="px-5 py-4 border-b border-[#68005F]/10 bg-white flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
@@ -247,7 +247,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
                 type="button"
                 onClick={() => setMoreOpen(false)}
                 aria-label={isRtl ? 'إغلاق' : 'Close'}
-                className="w-9 h-9 rounded-full bg-[#FAF9F6] text-[#68005F] flex items-center justify-center cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#FFFFFF] border border-[#68005F]/12 text-[#68005F] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4.5 h-4.5" />
               </button>

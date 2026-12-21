@@ -92,7 +92,7 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
 
       {/* Urgent Humanitarian Relief Video & Official Red Crescent Channels */}
       <section className="rounded-[28px] bg-white border border-[#D000A8]/25 shadow-sm text-[#111111] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        <div className="lg:col-span-7 bg-[#FAF9F6] relative flex items-center justify-center">
+        <div className="lg:col-span-7 bg-[#FFFFFF] relative flex items-center justify-center">
           {videoFailed || !CHARITY_GAZA_RELIEF_VIDEO ? (
             <img
               src={charityReliefConvoyImg}
@@ -107,7 +107,7 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
               preload="metadata"
               poster={charityReliefConvoyImg}
               onError={() => setVideoFailed(true)}
-              className="w-full h-full max-h-[420px] object-contain bg-[#FAF9F6]"
+              className="w-full h-full max-h-[420px] object-contain bg-[#FFFFFF]"
             >
               <source
                 src={CHARITY_GAZA_RELIEF_VIDEO}
@@ -141,7 +141,7 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
             </p>
           </div>
 
-          <div className="space-y-2.5 p-4 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 text-xs text-[#111111]">
+          <div className="space-y-2.5 p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 text-xs text-[#111111]">
             <div className="font-black text-[#68005F]">
               {isRtl ? 'قنوات المساهمة الرسمية بالحملة:' : 'Official Campaign Channels:'}
             </div>
@@ -168,7 +168,7 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
       {/* Real Field Distribution Visuals */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="rounded-[24px] overflow-hidden bg-white border border-[#D000A8]/22 shadow-sm text-[#111111] flex flex-col">
-          <div className="aspect-[16/10] overflow-hidden bg-[#FAF9F6]">
+          <div className="aspect-[16/10] overflow-hidden bg-[#FFFFFF]">
             <img
               src={CHARITY_CARAVAN_CARTONS_IMG}
               alt={isRtl ? 'قافلة الخير وتوزيع إمدادات وشنط رمضان' : 'Charity Caravan & Relief Packs'}
@@ -191,7 +191,7 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
         </div>
 
         <div className="rounded-[24px] overflow-hidden bg-white border border-[#D000A8]/22 shadow-sm text-[#111111] flex flex-col">
-          <div className="aspect-[16/10] overflow-hidden bg-[#FAF9F6]">
+          <div className="aspect-[16/10] overflow-hidden bg-[#FFFFFF]">
             <img
               src={COMMUNITY_SEASONAL_EID_IMG}
               alt={isRtl ? 'توزيع شنط رمضان وكحك العيد ولحوم مزارع الفرافرة والوادي' : 'Community Ramadan, Eid Kahk & Farafra Farm Meat Distribution'}
@@ -240,7 +240,7 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
             >
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="px-2.5 py-1 rounded-lg bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[11px] font-black">
+                  <span className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[11px] font-black">
                     {init.contributionType}
                   </span>
                   <span className="text-[11px] font-bold text-[#4A4A4A]">
@@ -257,7 +257,7 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
                 </p>
 
                 {/* Honest DB stats only */}
-                <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 text-center text-xs">
+                <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 text-center text-xs">
                   <div>
                     <div className="text-[10px] text-[#4A4A4A]">
                       {isRtl ? 'المستهدف' : 'Goal'}
@@ -343,7 +343,7 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
             {myContributions.map((c) => (
               <div
                 key={c.contributionId}
-                className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 flex flex-wrap items-center justify-between gap-2"
+                className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 flex flex-wrap items-center justify-between gap-2"
               >
                 <div>
                   <div className="font-black text-[#111111]">{c.initiativeTitle}</div>
@@ -447,7 +447,7 @@ export const CharityGoodDeedsView: React.FC<CharityGoodDeedsViewProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedInitiative(null)}
-                className="px-4 py-2 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#111111] font-bold cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[#111111] font-bold cursor-pointer"
               >
                 {isRtl ? 'إلغاء' : 'Cancel'}
               </button>

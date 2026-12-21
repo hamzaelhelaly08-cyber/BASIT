@@ -203,7 +203,7 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
       <div className="rounded-3xl bg-white border border-[#D000A8]/22 text-[#111111] p-4 space-y-2 shadow-sm">
         <div className="flex items-center justify-between gap-2">
           <span className="font-latin text-xs font-black tracking-wider text-[#68005F]">BASIT GROW SUITE</span>
-          <span className="px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black">
+          <span className="px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black">
             تجربة أساسية مجانية 90 يوماً
           </span>
         </div>
@@ -212,7 +212,7 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
           التشغيل الأساسي وطلبات العملاء بعمولة 0% مجاناً لمدة 90 يوماً. أي خدمة إضافية في BASIT GROW لا تتفعل ولا تصدر لها فاتورة إلا بموافقة صريحة ومسبقة من المطعم.
         </p>
         {activeRest && (
-          <div className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/18 px-3 py-2 text-[11px] font-bold flex items-center justify-between">
+          <div className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 px-3 py-2 text-[11px] font-bold flex items-center justify-between">
             <span className="text-[#111111]">فترة تجربة {activeRest.nameAr} تنتهي:</span>
             <span dir="ltr" className="text-[#68005F]">{activeRest.trialEndsAt.slice(0, 10)} (تلقائي: معطل)</span>
           </div>
@@ -271,7 +271,7 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
                     </h4>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[10.5px] font-black text-[#68005F] tabular-nums shrink-0">
+                <span className="px-2.5 py-1 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[10.5px] font-black text-[#68005F] tabular-nums shrink-0">
                   {prog.priceEGP} ج.م / {prog.durationDays} يوم
                 </span>
               </div>
@@ -281,7 +281,7 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
               </p>
 
               {prog.criteriaAr && (
-                <div className="rounded-xl bg-[#FAF9F6] border border-[#D000A8]/18 p-2 text-[10.5px] font-bold text-[#68005F]">
+                <div className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 p-2 text-[10.5px] font-bold text-[#68005F]">
                   {prog.criteriaAr}
                 </div>
               )}
@@ -321,13 +321,13 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedProgram(null)}
-                className="w-8 h-8 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#111111] flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#111111] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 p-3 space-y-1.5 text-xs">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 p-3 space-y-1.5 text-xs">
               <div className="flex justify-between">
                 <span className="text-[#4A4A4A]">المطعم المستفيد</span>
                 <span className="font-black text-[#111111]">{activeRest?.nameAr}</span>
@@ -366,7 +366,7 @@ export const BasitZeroGrowView: React.FC<BasitZeroGrowViewProps> = ({
               </div>
             )}
 
-            <label className="flex items-start gap-2.5 p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 text-[11px] font-bold text-[#111111] cursor-pointer">
+            <label className="flex items-start gap-2.5 p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[11px] font-bold text-[#111111] cursor-pointer">
               <input
                 type="checkbox"
                 checked={consentAccepted}

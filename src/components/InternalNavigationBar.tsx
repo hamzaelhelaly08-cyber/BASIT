@@ -87,7 +87,7 @@ export const InternalNavigationBar: React.FC<InternalNavigationBarProps> = ({
       </div>
 
       {/* Middle: Active View Breadcrumb Indicator */}
-      <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/18 text-xs">
+      <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 text-xs">
         <span className="w-2 h-2 rounded-full bg-emerald-500" />
         <span className="text-[#4A4A4A]">{isRtl ? 'الموقع الحالي:' : 'Current View:'}</span>
         <span className="font-bold text-[#68005F]">{isRtl ? currentViewTitleAr : currentViewTitleEn}</span>
@@ -96,7 +96,7 @@ export const InternalNavigationBar: React.FC<InternalNavigationBarProps> = ({
       {/* Right Zone: User Profile Badge, Install PWA, Theme & Lang */}
       <div className="flex items-center gap-2">
         {/* User Identity Pill */}
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-xs">
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-xs">
           <div className="w-6 h-6 rounded-full basit-icon-frame-3d bg-white text-[#68005F] font-black text-[10px] flex items-center justify-center shrink-0">
             {activeAccount?.avatarText || currentRole.avatarText}
           </div>

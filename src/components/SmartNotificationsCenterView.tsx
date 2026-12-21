@@ -223,19 +223,19 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
 
           {/* Summary Bento Metrics */}
           <div className="grid grid-cols-3 gap-3 text-center">
-            <div className="rounded-2xl bg-[#FAF9F6] p-3">
+            <div className="rounded-2xl bg-[#FFFFFF] p-3">
               <div className="text-lg font-black text-[#68005F] tabular-nums">{alerts.length}</div>
               <div className="text-[11px] font-bold text-[#111111] leading-snug">
                 {isRtl ? 'تنبيهات نشطة' : 'Active Alerts'}
               </div>
             </div>
-            <div className="rounded-2xl bg-[#FAF9F6] p-3">
+            <div className="rounded-2xl bg-[#FFFFFF] p-3">
               <div className="text-lg font-black text-[#D000A8] tabular-nums">{urgentCount}</div>
               <div className="text-[11px] font-bold text-[#111111] leading-snug">
                 {isRtl ? 'مواعيد قريبة الآن' : 'Due Soon'}
               </div>
             </div>
-            <div className="rounded-2xl bg-[#FAF9F6] p-3">
+            <div className="rounded-2xl bg-[#FFFFFF] p-3">
               <div className="text-lg font-black text-[#68005F] tabular-nums">
                 {activeCustomCount}
               </div>
@@ -277,7 +277,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
               <button
                 type="button"
                 onClick={onTestSmartAlert}
-                className="min-h-[38px] px-3.5 rounded-full bg-[#FAF9F6] text-[#68005F] text-[11px] font-black inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[38px] px-3.5 rounded-full bg-[#FFFFFF] text-[#68005F] text-[11px] font-black inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Volume2 className="w-4 h-4 text-[#D000A8]" />
                 <span>{isRtl ? 'تجربة تنبيه صوتي' : 'Test Voice Alert'}</span>
@@ -286,7 +286,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
           </div>
 
           {!isAuthenticated && (
-            <div className="rounded-2xl bg-[#FAF9F6] px-4 py-3 flex items-center justify-between gap-2.5">
+            <div className="rounded-2xl bg-[#FFFFFF] px-4 py-3 flex items-center justify-between gap-2.5">
               <span className="text-[11px] font-bold text-[#111111] leading-snug">
                 {isRtl
                   ? 'تُحفظ تذكيراتك محلياً الآن — سجّل الدخول لمزامنتها عبر الأجهزة.'
@@ -396,7 +396,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
               className={`min-h-[44px] px-2.5 rounded-2xl text-xs font-black cursor-pointer transition-all text-center ${
                 active
                   ? 'basit-glass-btn-primary text-white shadow-xs'
-                  : 'bg-[#FAF9F6] text-[#111111] hover:text-[#68005F]'
+                  : 'bg-[#FFFFFF] text-[#111111] hover:text-[#68005F]'
               }`}
             >
               {isRtl ? tab.labelAr : tab.labelEn}
@@ -434,7 +434,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
                 <button
                   type="button"
                   onClick={() => setActiveTab('catering')}
-                  className="min-h-[42px] px-5 rounded-full bg-[#FAF9F6] text-[#68005F] text-xs font-black cursor-pointer"
+                  className="min-h-[42px] px-5 rounded-full bg-[#FFFFFF] text-[#68005F] text-xs font-black cursor-pointer"
                 >
                   {isRtl ? 'جدولة طلب إعاشة' : 'Schedule Order'}
                 </button>
@@ -461,7 +461,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
                           className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-black inline-flex items-center gap-1 ${
                             isUrgent
                               ? 'bg-[#D000A8]/12 text-[#9B0087]'
-                              : 'bg-[#FAF9F6] text-[#68005F]'
+                              : 'bg-[#FFFFFF] text-[#68005F]'
                           }`}
                         >
                           <Clock className="w-3 h-3" />
@@ -473,7 +473,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
                             type="button"
                             onClick={() => onDismissAlert(alert.id)}
                             aria-label={isRtl ? 'إخفاء التنبيه' : 'Dismiss'}
-                            className="w-7 h-7 rounded-full bg-[#FAF9F6] text-[#4A4A4A] hover:text-[#111111] flex items-center justify-center cursor-pointer"
+                            className="w-7 h-7 rounded-full bg-[#FFFFFF] text-[#4A4A4A] hover:text-[#111111] flex items-center justify-center cursor-pointer"
                           >
                             <X className="w-3.5 h-3.5" />
                           </button>
@@ -503,7 +503,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
                         })
                       }
                       aria-label={isRtl ? 'تشغيل التنبيه صوتياً' : 'Play voice alert'}
-                      className="min-h-[36px] px-3 rounded-full bg-[#FAF9F6] text-[#68005F] text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
+                      className="min-h-[36px] px-3 rounded-full bg-[#FFFFFF] text-[#68005F] text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Volume2 className="w-3.5 h-3.5 text-[#D000A8]" />
                       <span>{isRtl ? 'قراءة صوتية' : 'Speak'}</span>
@@ -514,7 +514,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
                         <button
                           type="button"
                           onClick={() => void onSnoozeReminder(alert.reminderId!, 30)}
-                          className="min-h-[36px] px-3 rounded-full bg-[#FAF9F6] text-[#111111] text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
+                          className="min-h-[36px] px-3 rounded-full bg-[#FFFFFF] text-[#111111] text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
                         >
                           <AlarmClockPlus className="w-3.5 h-3.5 text-[#D000A8]" />
                           <span>{isRtl ? 'تأجيل 30د' : 'Snooze 30m'}</span>
@@ -541,7 +541,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
                               alert.notifStatus === 'new' ? 'read' : 'processed'
                             )
                           }
-                          className="min-h-[36px] px-3 rounded-full bg-[#FAF9F6] text-[#68005F] text-[11px] font-black cursor-pointer"
+                          className="min-h-[36px] px-3 rounded-full bg-[#FFFFFF] text-[#68005F] text-[11px] font-black cursor-pointer"
                         >
                           {alert.notifStatus === 'new'
                             ? isRtl
@@ -601,7 +601,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
               className={`px-4 py-2 rounded-full text-xs font-black cursor-pointer transition-colors shrink-0 ${
                 draftSettings.enabled
                   ? 'basit-glass-btn-primary text-white'
-                  : 'bg-[#FAF9F6] text-[#111111]'
+                  : 'bg-[#FFFFFF] text-[#111111]'
               }`}
             >
               {draftSettings.enabled
@@ -616,7 +616,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Lead Minutes Before Meals */}
-            <div className="rounded-2xl bg-[#FAF9F6] p-4 space-y-2.5">
+            <div className="rounded-2xl bg-[#FFFFFF] p-4 space-y-2.5">
               <div className="text-xs font-black text-[#68005F]">
                 {isRtl ? 'التنبيه قبل موعد الوجبة بـ:' : 'Remind me before meal by:'}
               </div>
@@ -644,7 +644,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
             </div>
 
             {/* Factory Delivery Voice Pre-Alert Lead */}
-            <div className="rounded-2xl bg-[#FAF9F6] p-4 space-y-2.5">
+            <div className="rounded-2xl bg-[#FFFFFF] p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-black text-[#68005F]">
                   {isRtl
@@ -734,7 +734,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
               return (
                 <div
                   key={slot.id}
-                  className="rounded-2xl bg-[#FAF9F6] p-4 flex flex-col justify-between gap-3"
+                  className="rounded-2xl bg-[#FFFFFF] p-4 flex flex-col justify-between gap-3"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-1.5">
@@ -790,7 +790,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
           </div>
 
           {/* Catering Pre-Alert Lead Hours */}
-          <div className="rounded-2xl bg-[#FAF9F6] p-4 space-y-2.5">
+          <div className="rounded-2xl bg-[#FFFFFF] p-4 space-y-2.5">
             <div className="text-xs font-black text-[#68005F]">
               {isRtl
                 ? 'مهلة التنبيه المسبق لطلبات الإعاشة والتعاقدات:'
@@ -901,7 +901,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
                   key={preset.titleEn}
                   type="button"
                   onClick={() => applyPreset(preset)}
-                  className="min-h-[40px] px-3.5 py-2 rounded-full bg-[#FAF9F6] text-[#68005F] text-xs font-black whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 cursor-pointer hover:bg-[#FAF9F6]/80"
+                  className="min-h-[40px] px-3.5 py-2 rounded-full bg-[#FFFFFF] text-[#68005F] text-xs font-black whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 cursor-pointer hover:bg-[#FAF9F6]/80"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-[#D000A8]" />
                   <span>{isRtl ? preset.titleAr : preset.titleEn}</span>
@@ -924,7 +924,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
                       ? 'مثال: استلام 200 وجبة غداء لمصنع النيل'
                       : 'e.g. Receive 200 lunch boxes for Nile Plant'
                   }
-                  className="w-full h-11 px-3.5 rounded-2xl bg-[#FAF9F6] text-xs font-bold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#D000A8]/35"
+                  className="w-full h-11 px-3.5 rounded-2xl bg-[#FFFFFF] text-xs font-bold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#D000A8]/35"
                 />
               </div>
 
@@ -936,7 +936,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
                   <select
                     value={remKind}
                     onChange={(e) => setRemKind(e.target.value as SmartReminderKind)}
-                    className="w-full h-11 px-3 rounded-2xl bg-[#FAF9F6] text-xs font-bold text-[#111111] focus:outline-none"
+                    className="w-full h-11 px-3 rounded-2xl bg-[#FFFFFF] text-xs font-bold text-[#111111] focus:outline-none"
                   >
                     <option value="catering_order">
                       {isRtl ? 'طلب إعاشة قادم' : 'Catering Order'}
@@ -958,7 +958,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
                   <select
                     value={remTargetRoute}
                     onChange={(e) => setRemTargetRoute(e.target.value as ExtendedAppRoute)}
-                    className="w-full h-11 px-3 rounded-2xl bg-[#FAF9F6] text-xs font-bold text-[#111111] focus:outline-none"
+                    className="w-full h-11 px-3 rounded-2xl bg-[#FFFFFF] text-xs font-bold text-[#111111] focus:outline-none"
                   >
                     <option value="orders">{isRtl ? 'طلباتي' : 'My Orders'}</option>
                     <option value="factory">{isRtl ? 'نظام المصانع' : 'Factory System'}</option>
@@ -983,7 +983,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
                     value={remDate}
                     onChange={(e) => setRemDate(e.target.value)}
                     disabled={remRepeatDaily}
-                    className="w-full h-11 px-3 rounded-2xl bg-[#FAF9F6] text-xs font-bold text-[#111111] disabled:opacity-50 focus:outline-none"
+                    className="w-full h-11 px-3 rounded-2xl bg-[#FFFFFF] text-xs font-bold text-[#111111] disabled:opacity-50 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -994,7 +994,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
                     type="time"
                     value={remTime}
                     onChange={(e) => setRemTime(e.target.value)}
-                    className="w-full h-11 px-3 rounded-2xl bg-[#FAF9F6] text-xs font-bold text-[#111111] focus:outline-none"
+                    className="w-full h-11 px-3 rounded-2xl bg-[#FFFFFF] text-xs font-bold text-[#111111] focus:outline-none"
                   />
                 </div>
               </div>
@@ -1010,11 +1010,11 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
                   placeholder={
                     isRtl ? 'اسم المطبخ المركزي أو تفاصيل التوصيل...' : 'Kitchen or delivery notes...'
                   }
-                  className="w-full h-11 px-3.5 rounded-2xl bg-[#FAF9F6] text-xs font-bold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#D000A8]/35"
+                  className="w-full h-11 px-3.5 rounded-2xl bg-[#FFFFFF] text-xs font-bold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#D000A8]/35"
                 />
               </div>
 
-              <label className="flex items-center justify-between gap-2 rounded-2xl bg-[#FAF9F6] px-4 py-3 cursor-pointer">
+              <label className="flex items-center justify-between gap-2 rounded-2xl bg-[#FFFFFF] px-4 py-3 cursor-pointer">
                 <div className="flex items-center gap-2 text-xs font-black text-[#111111]">
                   <Repeat className="w-4 h-4 text-[#D000A8]" />
                   <span>{isRtl ? 'تكرار التذكير يومياً بنفس الساعة' : 'Repeat daily at this time'}</span>
@@ -1072,7 +1072,7 @@ export const SmartNotificationsCenterView: React.FC<SmartNotificationsCenterView
                   return (
                     <div
                       key={rem.reminderId}
-                      className={`rounded-2xl p-3.5 space-y-2.5 bg-[#FAF9F6] ${
+                      className={`rounded-2xl p-3.5 space-y-2.5 bg-[#FFFFFF] ${
                         done ? 'opacity-65' : ''
                       }`}
                     >

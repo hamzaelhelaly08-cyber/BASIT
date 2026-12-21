@@ -1082,6 +1082,8 @@
         "lunchTime": { "type": "string", "minLength": 4, "maxLength": 8, "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
         "dinnerEnabled": { "type": "boolean" },
         "dinnerTime": { "type": "string", "minLength": 4, "maxLength": 8, "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "factoryVoiceAlertsEnabled": { "type": "boolean" },
+        "factoryLeadMinutesBefore": { "type": "number" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["uid", "enabled", "browserPushEnabled", "leadMinutesBefore", "cateringLeadHours", "breakfastEnabled", "breakfastTime", "lunchEnabled", "lunchTime", "dinnerEnabled", "dinnerTime", "updatedAt"]

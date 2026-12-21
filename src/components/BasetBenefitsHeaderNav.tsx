@@ -82,10 +82,10 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
           onClick={() => onNavigateTab('baset_card')}
           className={`min-h-[38px] px-3 py-1.5 rounded-xl text-[11px] font-black flex items-center gap-1.5 cursor-pointer transition-all max-w-full ${
             cardLoading
-              ? 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/25'
+              ? 'bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/25'
               : cardActivated
                 ? 'bg-emerald-50 text-emerald-700 border border-emerald-400 shadow-xs'
-                : 'bg-[#FAF9F6] text-[#68005F] border border-[#D000A8]/35 hover:border-[#D000A8]'
+                : 'bg-[#FFFFFF] text-[#68005F] border border-[#D000A8]/35 hover:border-[#D000A8]'
           }`}
         >
           {cardActivated ? (
@@ -126,7 +126,7 @@ export const BasetBenefitsHeaderNav: React.FC<BasetBenefitsHeaderNavProps> = ({
               onClick={() => onNavigateTab(tab.id)}
               className={`min-h-[44px] px-1 py-1.5 rounded-xl text-[10.5px] font-black flex flex-col items-center justify-center gap-1 cursor-pointer transition-all min-w-0 leading-tight text-center ${
                 active
-                  ? 'bg-[#FAF9F6] text-[#68005F]'
+                  ? 'bg-[#FFFFFF] text-[#68005F]'
                   : 'text-[#111111] hover:bg-[#FAF9F6]'
               }`}
             >

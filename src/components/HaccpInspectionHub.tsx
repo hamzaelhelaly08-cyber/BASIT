@@ -75,7 +75,7 @@ export const HaccpInspectionHub: React.FC<HaccpInspectionHubProps> = ({
 
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-widest px-2.5 py-0.5 rounded bg-[#FAF9FB] text-[#68005F] border border-[#D000A8]/25">
+                <span className="text-xs font-bold uppercase tracking-widest px-2.5 py-0.5 rounded bg-[#FFFFFF] text-[#68005F] border border-[#D000A8]/25">
                   منظومة سلامة الغذاء ومراقبة الجودة
                 </span>
                 <span className="text-xs bg-white text-[#111111] border border-[#D000A8]/20 px-2 py-0.5 rounded font-mono">
@@ -180,7 +180,7 @@ export const HaccpInspectionHub: React.FC<HaccpInspectionHubProps> = ({
             <div
               key={item.id}
               onClick={() => handleToggleCheck(item.id)}
-              className="p-3 rounded-xl border border-[#D000A8]/18 hover:border-[#68005F] bg-[#FAF9FB] flex items-center justify-between gap-3 cursor-pointer transition-all"
+              className="p-3 rounded-xl border border-[#D000A8]/18 hover:border-[#68005F] bg-[#FFFFFF] flex items-center justify-between gap-3 cursor-pointer transition-all"
             >
               <div className="flex items-center gap-3">
                 <div className={`w-6 h-6 rounded-lg flex items-center justify-center bg-white border ${

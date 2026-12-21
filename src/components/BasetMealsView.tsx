@@ -119,7 +119,7 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
                   ? cat.id === 'emergency'
                     ? 'bg-[#DC2626] text-white shadow-sm'
                     : 'basit-glass-btn-primary text-white shadow-sm'
-                  : 'bg-[#FAF9F6] text-[#111111] hover:text-[#68005F]'
+                  : 'bg-[#FFFFFF] text-[#111111] hover:text-[#68005F]'
               }`}
             >
               <img
@@ -162,7 +162,7 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
             </div>
             <div className="lg:col-span-6 p-4 sm:p-5 flex flex-col justify-between gap-4">
               <div className="grid grid-cols-2 gap-3 text-xs font-black text-[#111111]">
-                <div className="p-3 rounded-2xl bg-[#FAF9F6] flex items-center gap-2.5">
+                <div className="p-3 rounded-2xl bg-[#FFFFFF] flex items-center gap-2.5">
                   <img
                     src={REAL_ICON_IMAGES.basitMeals}
                     alt={isRtl ? 'عبوات إغاثة معقمة' : 'Sealed Packs'}
@@ -170,7 +170,7 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
                   />
                   <span>{isRtl ? 'عبوات إغاثة معقمة' : 'Sealed Packs'}</span>
                 </div>
-                <div className="p-3 rounded-2xl bg-[#FAF9F6] flex items-center gap-2.5">
+                <div className="p-3 rounded-2xl bg-[#FFFFFF] flex items-center gap-2.5">
                   <img
                     src={REAL_ICON_IMAGES.chefKitchen}
                     alt={isRtl ? '5 مطابخ مركزية' : '5 Kitchens'}
@@ -178,7 +178,7 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
                   />
                   <span>{isRtl ? '5 مطابخ مركزية' : '5 Kitchens'}</span>
                 </div>
-                <div className="p-3 rounded-2xl bg-[#FAF9F6] flex items-center gap-2.5">
+                <div className="p-3 rounded-2xl bg-[#FFFFFF] flex items-center gap-2.5">
                   <img
                     src={REAL_ICON_IMAGES.corporateContract}
                     alt="ADIB"
@@ -186,7 +186,7 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
                   />
                   <span className="tabular-nums text-[11px]">ADIB: 200000584581</span>
                 </div>
-                <div className="p-3 rounded-2xl bg-[#FAF9F6] flex items-center gap-2.5">
+                <div className="p-3 rounded-2xl bg-[#FFFFFF] flex items-center gap-2.5">
                   <img
                     src={REAL_ICON_IMAGES.cashback}
                     alt="Vodafone Cash"
@@ -213,7 +213,7 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
       {activeCategory === 'emergency' && (
         <div className="basit-bento-card p-5 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center text-xs font-black text-[#111111]">
-            <div className="p-4 rounded-2xl bg-[#FAF9F6] flex flex-col items-center gap-2">
+            <div className="p-4 rounded-2xl bg-[#FFFFFF] flex flex-col items-center gap-2">
               <img
                 src={REAL_ICON_IMAGES.emergency}
                 alt={isRtl ? 'استجابة 24/7' : '24/7 Dispatch'}
@@ -221,7 +221,7 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
               />
               <span>{isRtl ? 'استجابة 24/7' : '24/7 Dispatch'}</span>
             </div>
-            <div className="p-4 rounded-2xl bg-[#FAF9F6] flex flex-col items-center gap-2">
+            <div className="p-4 rounded-2xl bg-[#FFFFFF] flex flex-col items-center gap-2">
               <img
                 src={REAL_ICON_IMAGES.basitMeals}
                 alt={isRtl ? '50–5,000+ وجبة' : '50–5,000+ Meals'}
@@ -229,7 +229,7 @@ export const BasetMealsView: React.FC<BasetMealsViewProps> = ({
               />
               <span>{isRtl ? '50–5,000+ وجبة' : '50–5,000+ Meals'}</span>
             </div>
-            <div className="p-4 rounded-2xl bg-[#FAF9F6] flex flex-col items-center gap-2">
+            <div className="p-4 rounded-2xl bg-[#FFFFFF] flex flex-col items-center gap-2">
               <img
                 src={REAL_ICON_IMAGES.deliveryVan}
                 alt={isRtl ? 'كافة المحافظات' : 'Nationwide'}

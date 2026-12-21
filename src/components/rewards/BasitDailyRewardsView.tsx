@@ -415,7 +415,7 @@ export const BasitDailyRewardsView: React.FC<BasitDailyRewardsViewProps> = ({
 
         {/* Balance + Daily Countdown Strip */}
         <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 p-2">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 p-2">
             <div className="text-sm font-black text-[#68005F] tabular-nums">
               {stateData?.userSummary.pointsBalance ?? 0}
             </div>
@@ -423,7 +423,7 @@ export const BasitDailyRewardsView: React.FC<BasitDailyRewardsViewProps> = ({
               {isRtl ? 'نقاط كارت باسط' : 'Card Points'}
             </div>
           </div>
-          <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 p-2">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 p-2">
             <div className="text-sm font-black text-emerald-700 tabular-nums">
               {stateData?.userSummary.activeCashbackEgp ?? 0} {isRtl ? 'ج.م' : 'EGP'}
             </div>
@@ -431,7 +431,7 @@ export const BasitDailyRewardsView: React.FC<BasitDailyRewardsViewProps> = ({
               {isRtl ? 'كاش باك ترويجي' : 'Promo Cashback'}
             </div>
           </div>
-          <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 p-2">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 p-2">
             <div className="text-xs font-black text-[#111111] font-mono tabular-nums flex items-center justify-center gap-1" dir="ltr">
               <Clock className="w-3 h-3 text-[#9B0087] shrink-0" />
               <span>{stateData?.canSpinToday ? 'READY' : countdownText}</span>
@@ -768,7 +768,7 @@ export const BasitDailyRewardsView: React.FC<BasitDailyRewardsViewProps> = ({
 
             {/* WINNING BOX INTERACTIVE STAGE ("اضغط على الهدية لاكتشاف جائزتك") */}
             {(phase === 'ready_to_open' || phase === 'opening') && (
-              <div className="w-full rounded-2xl bg-[#FAF9F6] border-2 border-[#D000A8] p-4 flex flex-col items-center text-center space-y-2.5 animate-fade-in">
+              <div className="w-full rounded-2xl bg-[#FFFFFF] border-2 border-[#D000A8] p-4 flex flex-col items-center text-center space-y-2.5 animate-fade-in">
                 <p className="text-xs font-black text-[#68005F]">
                   {isRtl
                     ? '🎉 توقفت العجلة! اضغط على الهدية لاكتشاف جائزتك'
@@ -804,7 +804,7 @@ export const BasitDailyRewardsView: React.FC<BasitDailyRewardsViewProps> = ({
 
             {/* Status Message Strip Below Wheel */}
             {stateData?.blockedReasonAr && phase === 'idle' && (
-              <div className="w-full rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/25 px-3.5 py-2.5 text-center space-y-1">
+              <div className="w-full rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/25 px-3.5 py-2.5 text-center space-y-1">
                 <p className="text-xs font-black text-[#68005F]">
                   {isRtl ? stateData.blockedReasonAr : stateData.blockedReasonEn}
                 </p>
@@ -833,7 +833,7 @@ export const BasitDailyRewardsView: React.FC<BasitDailyRewardsViewProps> = ({
               {(stateData?.prizeCatalog || []).map((tier) => (
                 <div
                   key={tier.tierId}
-                  className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 flex items-center gap-2.5"
+                  className="p-2.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 flex items-center gap-2.5"
                 >
                   <div className="basit-icon-frame-3d w-11 h-11 overflow-hidden shrink-0">
                     <img
@@ -911,7 +911,7 @@ export const BasitDailyRewardsView: React.FC<BasitDailyRewardsViewProps> = ({
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5">
-                  <div className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 space-y-1">
+                  <div className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-1">
                     <div className="text-[11px] font-bold text-[#111111]">
                       {isRtl ? 'نقاط العجلة المضافة' : 'Wheel Points'}
                     </div>
@@ -928,7 +928,7 @@ export const BasitDailyRewardsView: React.FC<BasitDailyRewardsViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 space-y-1">
+                  <div className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-1">
                     <div className="text-[11px] font-bold text-[#111111]">
                       {isRtl ? 'كاش باك ترويجي للطلبات' : 'Promo Order Credit'}
                     </div>
@@ -967,7 +967,7 @@ export const BasitDailyRewardsView: React.FC<BasitDailyRewardsViewProps> = ({
                           key={v.voucherId}
                           className={`p-3 rounded-2xl border space-y-2 ${
                             active
-                              ? 'bg-[#FAF9F6] border-[#D000A8]/35'
+                              ? 'bg-[#FFFFFF] border-[#D000A8]/35'
                               : 'bg-gray-50 border-gray-200 opacity-75'
                           }`}
                         >
@@ -1053,7 +1053,7 @@ export const BasitDailyRewardsView: React.FC<BasitDailyRewardsViewProps> = ({
                     {stateData!.userSummary.ledger.slice(0, 12).map((entry) => (
                       <div
                         key={entry.entryId}
-                        className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/15 flex items-center justify-between gap-2 text-xs"
+                        className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/15 flex items-center justify-between gap-2 text-xs"
                       >
                         <div className="min-w-0">
                           <div className="font-bold text-[#111111] leading-snug">{entry.titleAr}</div>
@@ -1088,7 +1088,7 @@ export const BasitDailyRewardsView: React.FC<BasitDailyRewardsViewProps> = ({
               {isRtl ? 'تفضيلات التنبيهات والأصوات' : 'Notification & Sound Settings'}
             </h3>
 
-            <div className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15">
+            <div className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15">
               <div className="flex items-center gap-2.5">
                 {muted ? (
                   <VolumeX className="w-4 h-4 text-rose-600" />
@@ -1108,7 +1108,7 @@ export const BasitDailyRewardsView: React.FC<BasitDailyRewardsViewProps> = ({
               </button>
             </div>
 
-            <div className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15">
+            <div className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15">
               <div className="flex items-center gap-2.5 min-w-0">
                 <BellRing className="w-4 h-4 text-[#68005F] shrink-0" />
                 <div className="min-w-0">
@@ -1160,7 +1160,7 @@ export const BasitDailyRewardsView: React.FC<BasitDailyRewardsViewProps> = ({
                     key={n.notifId}
                     className={`p-3 rounded-2xl border space-y-1 ${
                       n.read
-                        ? 'bg-[#FAF9F6] border-[#D000A8]/15'
+                        ? 'bg-[#FFFFFF] border-[#D000A8]/15'
                         : 'bg-white border-[#D000A8]/55 shadow-xs'
                     }`}
                   >
@@ -1231,7 +1231,7 @@ export const BasitDailyRewardsView: React.FC<BasitDailyRewardsViewProps> = ({
                 />
               </div>
 
-              <span className="px-3 py-1 rounded-full bg-[#FAF9F6] border border-[#D000A8]/35 text-[#68005F] text-[11px] font-black">
+              <span className="px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#D000A8]/35 text-[#68005F] text-[11px] font-black">
                 {isRtl ? 'تهانينا! فزت بجائزة اليوم' : 'CONGRATULATIONS!'}
               </span>
 
@@ -1245,7 +1245,7 @@ export const BasitDailyRewardsView: React.FC<BasitDailyRewardsViewProps> = ({
             </div>
 
             {revealResult.voucher && (
-              <div className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/25 space-y-2">
+              <div className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/25 space-y-2">
                 <div className="text-[10.5px] font-bold text-[#111111]">
                   {isRtl ? 'كود القسيمة الشخصي (استخدام واحد)' : 'Personal Single-Use Code'}
                 </div>
@@ -1280,13 +1280,13 @@ export const BasitDailyRewardsView: React.FC<BasitDailyRewardsViewProps> = ({
             )}
 
             <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/20">
+              <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20">
                 <div className="text-[10px] text-[#4A4A4A]">{isRtl ? 'رصيد النقاط' : 'Points'}</div>
                 <div className="font-black text-[#68005F] tabular-nums">
                   {revealResult.pointsBalance} {isRtl ? 'نقطة' : 'pts'}
                 </div>
               </div>
-              <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/20">
+              <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20">
                 <div className="text-[10px] text-[#4A4A4A]">{isRtl ? 'الكاش باك' : 'Cashback'}</div>
                 <div className="font-black text-emerald-700 tabular-nums">
                   {revealResult.activeCashbackEgp} {isRtl ? 'ج.م' : 'EGP'}

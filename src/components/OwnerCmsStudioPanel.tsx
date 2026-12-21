@@ -558,7 +558,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
   return (
     <section className="rounded-3xl bg-white border border-[#D000A8]/25 shadow-sm overflow-hidden">
       {/* Studio Header */}
-      <div className="bg-[#FAF9FB] border-b border-[#D000A8]/15 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-[#FFFFFF] border-b border-[#D000A8]/15 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-2xl basit-icon-frame-3d bg-white text-[#68005F] flex items-center justify-center shrink-0">
             <Crown className="w-5 h-5" />
@@ -581,7 +581,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
       </div>
 
       {/* Studio Tabs */}
-      <div className="p-3 bg-[#FAF9FB] border-b border-[#D000A8]/15 flex items-center gap-2 overflow-x-auto">
+      <div className="p-3 bg-[#FFFFFF] border-b border-[#D000A8]/15 flex items-center gap-2 overflow-x-auto">
         {(
           [
             {
@@ -657,7 +657,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
               </h3>
 
               {allVipOrders.length === 0 ? (
-                <div className="p-6 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 text-center text-xs text-[#4A4A4A]">
+                <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 text-center text-xs text-[#4A4A4A]">
                   لا توجد طلبات مباشرة مسجلة بعد — أي طلب جديد سيظهر هنا وفي جرس الإشعارات فوراً.
                 </div>
               ) : (
@@ -665,7 +665,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   {allVipOrders.map((ord) => (
                     <div
                       key={ord.orderId}
-                      className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-3"
+                      className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-3"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div>
@@ -768,7 +768,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
               </h3>
 
               {allBenefitBookings.length === 0 ? (
-                <div className="p-6 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 text-center text-xs text-[#4A4A4A]">
+                <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 text-center text-xs text-[#4A4A4A]">
                   لا توجد طلبات تحقق موظفين بعد.
                 </div>
               ) : (
@@ -776,7 +776,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   {allBenefitBookings.map((bk) => (
                     <div
                       key={bk.bookingId}
-                      className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-2.5"
+                      className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-2.5"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
@@ -847,7 +847,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
             {/* Add New Menu Item */}
             <form
               onSubmit={handleAddCustomMenu}
-              className="p-4 sm:p-5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 space-y-3"
+              className="p-4 sm:p-5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-3"
             >
               <h3 className="text-sm font-black text-[#68005F] flex items-center gap-2">
                 <Plus className="w-4 h-4 text-[#68005F]" />
@@ -937,7 +937,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                 {menuList.map((item, idx) => (
                   <div
                     key={item.id}
-                    className="p-3 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 grid grid-cols-1 md:grid-cols-12 gap-2 items-center text-xs"
+                    className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 grid grid-cols-1 md:grid-cols-12 gap-2 items-center text-xs"
                   >
                     <input
                       type="text"
@@ -1010,7 +1010,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
         {activeTab === 'colors' && (
           <div className="space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 space-y-2">
+              <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-2">
                 <label className="text-xs font-black text-[#68005F] block">
                   اللون الرئيسي للمنصة (--basit-purple)
                 </label>
@@ -1031,7 +1031,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 space-y-2">
+              <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-2">
                 <label className="text-xs font-black text-[#68005F] block">
                   اللون الثانوي الداعم (--basit-yellow)
                 </label>
@@ -1094,7 +1094,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                 type="text"
                 value={heroBadge}
                 onChange={(e) => setHeroBadge(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] font-bold"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] font-bold"
               />
             </div>
             <div className="space-y-1.5">
@@ -1105,7 +1105,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                 type="text"
                 value={heroTitle}
                 onChange={(e) => setHeroTitle(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] font-black text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] font-black text-sm"
               />
             </div>
             <div className="space-y-1.5">
@@ -1116,7 +1116,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                 rows={3}
                 value={heroSubtitle}
                 onChange={(e) => setHeroSubtitle(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111]"
               />
             </div>
 
@@ -1154,7 +1154,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                 return (
                   <div
                     key={slot.key}
-                    className="p-3 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 flex items-center justify-between gap-3"
+                    className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 flex items-center justify-between gap-3"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <Service3DIcon iconKey={chosen} size="sm" />
@@ -1195,7 +1195,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
         {/* TAB 6: OWNER-ONLY RBAC DESIGNATIONS */}
         {activeTab === 'rbac' && (
           <div className="space-y-5">
-            <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 space-y-1.5">
+            <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-black text-[#68005F]">
                 <ShieldCheck className="w-4 h-4 text-[#68005F]" />
                 <span>صلاحية مالك المنصة الحصرية — تعيين 1 إلى 2 من المديرين والمعتمدين</span>
@@ -1207,7 +1207,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* BASIT Designated Admins */}
-              <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 space-y-3">
+              <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-3">
                 <div>
                   <h3 className="text-sm font-black text-[#68005F]">
                     1. مديرو منصة باسط المعينون
@@ -1279,7 +1279,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
         {/* TAB 7: SERVER ACTIVE SESSIONS, ROLE ASSIGNMENT & IMMEDIATE REVOCATION */}
         {activeTab === 'sessions' && (
           <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20">
               <div>
                 <h3 className="text-sm font-black text-[#68005F]">
                   إدارة الجلسات النشطة وسحب الصلاحية الفوري على الخادم
@@ -1316,7 +1316,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   {executiveStatuses.map((ex) => (
                     <div
                       key={ex.username}
-                      className="p-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/18 text-xs space-y-1"
+                      className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 text-xs space-y-1"
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span className="font-black text-[#68005F]">
@@ -1347,7 +1347,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                 <select
                   value={execTargetUsername}
                   onChange={(e) => setExecTargetUsername(e.target.value)}
-                  className="px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 font-bold text-[#111111]"
+                  className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 font-bold text-[#111111]"
                 >
                   <option value="hamza">حمزة الهلالي (المالك والمشرف العام — BASIT Super Admin)</option>
                 </select>
@@ -1361,7 +1361,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   placeholder="كلمة مرور جديدة قوية (8+ أحرف)"
                   isRtl={true}
                   wrapperClassName="md:col-span-2"
-                  inputClassName="w-full h-11 px-3 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 font-mono text-[#111111]"
+                  inputClassName="w-full h-11 px-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 font-mono text-[#111111]"
                 />
                 <button
                   type="submit"
@@ -1376,7 +1376,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
             {/* Assign Server Role on Active Sessions */}
             <form
               onSubmit={handleServerAssignRole}
-              className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 grid grid-cols-1 md:grid-cols-4 gap-2.5 text-xs"
+              className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 grid grid-cols-1 md:grid-cols-4 gap-2.5 text-xs"
             >
               <input
                 type="email"
@@ -1420,7 +1420,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                       className="px-3 py-1.5 rounded-xl bg-white border border-[#D000A8]/20 text-xs flex items-center gap-2 text-[#111111]"
                     >
                       <span dir="ltr" className="font-mono font-bold">{em}</span>
-                      <span className="px-2 py-0.5 rounded-full bg-[#FAF9FB] border border-[#D000A8]/20 text-[#68005F] font-black text-[10px]">
+                      <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#D000A8]/20 text-[#68005F] font-black text-[10px]">
                         {roleVal}
                       </span>
                       <button
@@ -1452,7 +1452,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
               </div>
 
               {activeSessions.length === 0 ? (
-                <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 text-xs text-[#4A4A4A]">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 text-xs text-[#4A4A4A]">
                   لا توجد جلسات خادم مسجلة في الذاكرة الحالية سوى جلستك أو جلسات قيد الفتح.
                 </div>
               ) : (
@@ -1460,7 +1460,7 @@ export const OwnerCmsStudioPanel: React.FC<OwnerCmsStudioPanelProps> = ({
                   {activeSessions.map((sess) => (
                     <div
                       key={sess.sessionPrefix + sess.email}
-                      className="p-3.5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-3 text-xs"
+                      className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-3 text-xs"
                     >
                       <div className="space-y-0.5">
                         <div className="flex flex-wrap items-center gap-2">

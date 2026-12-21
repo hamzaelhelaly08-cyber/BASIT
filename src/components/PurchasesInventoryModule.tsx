@@ -184,7 +184,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
         <div className="space-y-3">
           <form
             onSubmit={handleSubmitInvoice}
-            className="rounded-2xl border border-[#D000A8]/25 bg-[#FAF9FB] p-3 space-y-2.5"
+            className="rounded-2xl border border-[#D000A8]/25 bg-[#FFFFFF] p-3 space-y-2.5"
           >
             <div className="text-xs font-black text-[#68005F]">
               إصدار فاتورة مشتريات جديدة (تحديث فوري للمخزون)
@@ -319,7 +319,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
 
           <div className="space-y-2">
             {purchaseInvoices.length === 0 ? (
-              <div className="p-4 text-center rounded-xl border border-dashed border-[#D000A8]/25 bg-[#FAF9FB] text-xs font-bold text-[#4A4A4A]">
+              <div className="p-4 text-center rounded-xl border border-dashed border-[#D000A8]/25 bg-[#FFFFFF] text-xs font-bold text-[#4A4A4A]">
                 لا توجد فواتير مشتريات مسجلة بعد.
               </div>
             ) : (
@@ -364,7 +364,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
         <div className="space-y-3">
           <form
             onSubmit={handleSubmitReturn}
-            className="rounded-2xl border border-[#D000A8]/25 bg-[#FAF9FB] p-3 space-y-2.5"
+            className="rounded-2xl border border-[#D000A8]/25 bg-[#FFFFFF] p-3 space-y-2.5"
           >
             <div className="text-xs font-black text-[#68005F]">
               تسجيل مرتجع مشتريات وتعديل أرصدة المخزون والمورد
@@ -458,7 +458,7 @@ export const PurchasesInventoryModule: React.FC<PurchasesInventoryModuleProps> =
         <div className="space-y-3">
           <form
             onSubmit={handleSubmitPayment}
-            className="rounded-2xl border border-[#D000A8]/25 bg-[#FAF9FB] p-3 space-y-2.5"
+            className="rounded-2xl border border-[#D000A8]/25 bg-[#FFFFFF] p-3 space-y-2.5"
           >
             <div className="text-xs font-black text-[#68005F]">
               تسجيل مدفوعات الموردين وتحصيلات العملاء (مربوط بدفتر الأستاذ العام)

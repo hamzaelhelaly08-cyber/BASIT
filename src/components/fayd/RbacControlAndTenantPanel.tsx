@@ -327,7 +327,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
         <button
           type="button"
           onClick={() => void loadAllGovernance()}
-          className="px-4 py-2 rounded-full bg-[#FAF9FB] border border-[#D000A8]/25 hover:border-[#68005F] text-[#68005F] text-xs font-black flex items-center gap-1.5 shadow-xs cursor-pointer"
+          className="px-4 py-2 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 hover:border-[#68005F] text-[#68005F] text-xs font-black flex items-center gap-1.5 shadow-xs cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           <span>{isRtl ? 'تحديث البيانات' : 'Refresh'}</span>
@@ -335,7 +335,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
       </div>
 
       {/* Sub-Tabs */}
-      <div className="p-3 bg-[#FAF9FB] border-b border-[#D000A8]/15 flex items-center gap-2 overflow-x-auto">
+      <div className="p-3 bg-[#FFFFFF] border-b border-[#D000A8]/15 flex items-center gap-2 overflow-x-auto">
         {[
           {
             id: 'approvals' as const,
@@ -385,7 +385,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
         {subTab === 'approvals' && (
           <div className="space-y-4">
             {pendingApprovals.length === 0 ? (
-              <div className="p-6 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 text-center space-y-1.5">
+              <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 text-center space-y-1.5">
                 <CheckCircle2 className="w-7 h-7 text-emerald-600 mx-auto" />
                 <p className="text-xs font-black text-[#68005F]">
                   {isRtl
@@ -406,7 +406,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                   return (
                     <div
                       key={acct.uid}
-                      className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 space-y-3"
+                      className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-3"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="space-y-0.5">
@@ -522,7 +522,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
         {subTab === 'users' && (
           <div className="space-y-3">
             {users.length === 0 ? (
-              <div className="p-6 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 text-center text-xs font-bold text-[#4A4A4A]">
+              <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 text-center text-xs font-bold text-[#4A4A4A]">
                 {isRtl
                   ? 'لا توجد حسابات مسجلة بكلمة مرور بعد. عند تسجيل العملاء والشركات سيظهرون هنا لإدارتهم.'
                   : 'No registered password accounts yet.'}
@@ -535,7 +535,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                 return (
                   <div
                     key={u.uid}
-                    className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-3"
+                    className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-3"
                   >
                     <div className="space-y-1 min-w-[220px]">
                       <div className="flex flex-wrap items-center gap-2">
@@ -629,7 +629,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
         {/* TAB 3: 10-ROLE PERMISSION MATRIX */}
         {subTab === 'matrix' && (
           <div className="space-y-4">
-            <div className="p-3.5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="font-bold text-[#111111]">
                 {isSuperAdmin
                   ? isRtl
@@ -673,7 +673,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
               })}
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-3">
+            <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h4 className="text-sm font-black text-[#68005F]">
@@ -736,7 +736,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
         {/* TAB 4: IMMUTABLE AUDIT LOGS */}
         {subTab === 'audit' && (
           <div className="space-y-4">
-            <div className="p-3.5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-3">
+            <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-xs font-bold text-[#111111]">
                 <Lock className="w-4 h-4 text-[#68005F] shrink-0" />
                 <span>
@@ -775,7 +775,7 @@ export const MasterRbacAndGovernancePanel: React.FC<MasterRbacAndGovernancePanel
                         ? 'bg-rose-50 border-rose-300'
                         : log.severity === 'warning'
                           ? 'bg-amber-50 border-amber-300'
-                          : 'bg-[#FAF9FB] border-[#D000A8]/18'
+                          : 'bg-[#FFFFFF] border-[#D000A8]/18'
                     }`}
                   >
                     <div className="space-y-0.5">
@@ -1046,7 +1046,7 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
           type="button"
           disabled={busy}
           onClick={() => void handleTestCrossTenantIsolation()}
-          className="px-4 py-2 rounded-full bg-[#FAF9FB] border border-[#D000A8]/25 hover:border-[#68005F] text-[#68005F] text-xs font-black flex items-center gap-1.5 cursor-pointer"
+          className="px-4 py-2 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 hover:border-[#68005F] text-[#68005F] text-xs font-black flex items-center gap-1.5 cursor-pointer"
         >
           <Lock className="w-3.5 h-3.5 text-[#68005F]" />
           <span>{isRtl ? 'اختبار عزل الجهات' : 'Verify Isolation'}</span>
@@ -1062,7 +1062,7 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
 
         {/* Contracted Kitchens */}
         {!isKitchen && (
-          <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-2">
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-2">
             <h4 className="text-xs font-black text-[#68005F]">
               {isRtl
                 ? `المطابخ المركزية المتعاقدة والمعتمدة لجهتكم فقط (${contractedKitchens.length})`
@@ -1085,7 +1085,7 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
         {canPlaceOrders && contractedKitchens.length > 0 && (
           <form
             onSubmit={handlePlaceScopedOrder}
-            className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-3"
+            className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-3"
           >
             <h4 className="text-xs font-black text-[#68005F] flex items-center gap-1.5">
               <ClipboardList className="w-4 h-4 text-[#68005F]" />
@@ -1150,7 +1150,7 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
               {orders.map((ord) => (
                 <div
                   key={ord.orderId}
-                  className="p-3 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-2 text-xs"
+                  className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 flex flex-wrap items-center justify-between gap-2 text-xs"
                 >
                   <div>
                     <span className="font-mono font-black text-[#68005F]">
@@ -1174,7 +1174,7 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
         {canInviteMembers && (
           <form
             onSubmit={handleInviteMember}
-            className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-3"
+            className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-3"
           >
             <h4 className="text-xs font-black text-[#68005F] flex items-center gap-1.5">
               <UserPlus className="w-4 h-4 text-[#68005F]" />
@@ -1264,7 +1264,7 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
             {members.map((m) => (
               <div
                 key={m.uid}
-                className="p-3 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 flex items-center justify-between gap-2 text-xs"
+                className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 flex items-center justify-between gap-2 text-xs"
               >
                 <div className="min-w-0">
                   <div className="font-black text-[#111111] truncate">
@@ -1310,7 +1310,7 @@ export const TenantManagerWorkspacePanel: React.FC<TenantManagerWorkspacePanelPr
               invitations.map((inv) => (
                 <div
                   key={inv.inviteId}
-                  className="p-3 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 flex items-center justify-between gap-2 text-xs"
+                  className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 flex items-center justify-between gap-2 text-xs"
                 >
                   <div className="min-w-0">
                     <div className="font-black text-[#111111] truncate">

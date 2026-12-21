@@ -175,7 +175,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
               <button
                 type="button"
                 onClick={onBack}
-                className="w-10 h-10 rounded-2xl bg-[#FAF9F6] hover:bg-white border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer transition-colors shrink-0"
+                className="w-10 h-10 rounded-2xl bg-[#FFFFFF] hover:bg-white border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer transition-colors shrink-0"
                 aria-label={isRtl ? 'رجوع' : 'Back'}
               >
                 {isRtl ? <ArrowRight className="w-5 h-5" /> : <ArrowLeft className="w-5 h-5" />}
@@ -202,7 +202,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
           </div>
 
           {payableAmount > 0 && (
-            <div className="px-4 py-2 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/22 text-end">
+            <div className="px-4 py-2 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/22 text-end">
               <span className="text-[10px] text-[#4A4A4A] block font-bold">
                 {isRtl ? 'المبلغ المطلوب سداده:' : 'Payable Amount:'}
               </span>
@@ -235,7 +235,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
             </p>
           </div>
 
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/22 max-w-md mx-auto space-y-2.5 text-xs text-start">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/22 max-w-md mx-auto space-y-2.5 text-xs text-start">
             <div className="flex items-center justify-between pb-2 border-b border-[#D000A8]/15">
               <span className="text-[#4A4A4A]">{isRtl ? 'رقم الطلب:' : 'Order ID:'}</span>
               <span className="font-mono font-black text-[#111111]">{activeOrderRef}</span>
@@ -284,7 +284,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
               className={`min-h-[44px] px-4 py-2 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all ${
                 category === 'retail'
                   ? 'basit-glass-btn-primary text-white shadow-sm border border-[#F5B335]'
-                  : 'bg-[#FAF9F6] text-[#111111] hover:text-[#68005F]'
+                  : 'bg-[#FFFFFF] text-[#111111] hover:text-[#68005F]'
               }`}
             >
               <Smartphone className="w-4 h-4" />
@@ -300,7 +300,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
               className={`min-h-[44px] px-4 py-2 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all ${
                 category === 'corporate'
                   ? 'basit-glass-btn-primary text-white shadow-sm border border-[#F5B335]'
-                  : 'bg-[#FAF9F6] text-[#111111] hover:text-[#68005F]'
+                  : 'bg-[#FFFFFF] text-[#111111] hover:text-[#68005F]'
               }`}
             >
               <Building className="w-4 h-4" />
@@ -434,7 +434,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                       <div className="w-10 h-7"><MeezaLogo /></div>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded-full bg-[#FAF9F6] text-[#68005F] border border-[#D000A8]/25 text-[10px] font-black">
+                      <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] text-[#68005F] border border-[#D000A8]/25 text-[10px] font-black">
                         3D Secure
                       </span>
                       {selectedMethod === 'cards' && (
@@ -469,7 +469,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                       <Banknote className="w-6 h-6" />
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded-full bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/22 text-[10px] font-black">
+                      <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/22 text-[10px] font-black">
                         {isRtl ? 'عند الاستلام' : 'On Delivery'}
                       </span>
                       {selectedMethod === 'cash_on_delivery' && (
@@ -508,7 +508,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                       </span>
                     </div>
 
-                    <div className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/22 flex flex-wrap items-center justify-between gap-2">
+                    <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/22 flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <span className="text-[10px] font-bold text-[#4A4A4A] block">
                           {isRtl ? 'عنوان الدفع اللحظي (IPA):' : 'Instant Payment Address (IPA):'}
@@ -606,7 +606,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
 
                 {selectedMethod === 'fawry' && (
                   <div className="space-y-3.5">
-                    <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 flex flex-wrap items-center justify-between gap-3">
+                    <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 flex flex-wrap items-center justify-between gap-3">
                       <div>
                         <span className="text-[11px] font-bold text-[#68005F] block">
                           {isRtl ? 'كود السداد بمنافذ فوري باي (صالح 72 ساعة):' : 'Fawry Payment Code (Valid 72h):'}
@@ -701,7 +701,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                 )}
 
                 {selectedMethod === 'cash_on_delivery' && (
-                  <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 space-y-1 text-xs">
+                  <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-1 text-xs">
                     <div className="font-black text-[#68005F] flex items-center gap-1.5">
                       <AlertCircle className="w-4 h-4" />
                       <span>{isRtl ? 'تأكيد السداد عند استلام الوجبات' : 'Cash Payment on Delivery'}</span>
@@ -769,7 +769,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                       <FileText className="w-6 h-6" />
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black">
+                      <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black">
                         {isRtl ? 'عقد الشركات' : 'B2B Contract'}
                       </span>
                       {selectedMethod === 'corporate_ledger' && (
@@ -850,7 +850,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                           className={`p-2 rounded-xl border flex items-center gap-2 cursor-pointer transition-all ${
                             selectedBankKey === b.key
                               ? 'basit-glass-btn-primary text-white font-black shadow-xs border-transparent'
-                              : 'border-[#D000A8]/25 bg-[#FAF9F6] text-[#111111] hover:border-[#68005F]'
+                              : 'border-[#D000A8]/25 bg-[#FFFFFF] text-[#111111] hover:border-[#68005F]'
                           }`}
                         >
                           <div data-no-islamic className="w-8 h-5 shrink-0 bg-white rounded p-0.5 flex items-center justify-center">
@@ -862,7 +862,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                     </div>
 
                     {/* Bank Details Card with Instant Copy Buttons */}
-                    <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 space-y-3 text-xs">
+                    <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-3 text-xs">
                       <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#D000A8]/15">
                         <span className="font-bold text-[#68005F]">{isRtl ? 'اسم المستفيد:' : 'Beneficiary:'}</span>
                         <span className="font-black text-[#111111]">{activeBank.beneficiary}</span>
@@ -927,7 +927,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                 )}
 
                 {selectedMethod === 'corporate_ledger' && (
-                  <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 space-y-2 text-xs">
+                  <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-2 text-xs">
                     <div className="font-black text-[#68005F] flex items-center gap-1.5">
                       <ShieldCheck className="w-4 h-4" />
                       <span>{isRtl ? 'نظام المحاسبة والتسوية الآجلة للشركات' : 'Corporate Contract Billing'}</span>
@@ -941,7 +941,7 @@ export const PaymentMethodsHubView: React.FC<PaymentMethodsHubViewProps> = ({
                 )}
 
                 {selectedMethod === 'payroll_deduction' && (
-                  <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-rose-300 space-y-3 text-xs">
+                  <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-rose-300 space-y-3 text-xs">
                     <div className="font-black text-rose-800 flex items-center gap-1.5">
                       <Receipt className="w-4 h-4 text-[#68005F]" />
                       <span>{isRtl ? 'اعتماد الخصم من الراتب لموظفي H-A-B-E' : 'H-A-B-E Payroll Deduction Approval'}</span>

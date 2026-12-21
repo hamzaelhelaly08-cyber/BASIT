@@ -147,7 +147,7 @@ export const KaffarahView: React.FC<KaffarahViewProps> = ({
               <span>{isRtl ? 'المرجعية الشرعية والتسعير المعتمد' : 'Approved Sharia Authority & Pricing'}</span>
             </div>
 
-            <div className="space-y-2.5 p-4 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20">
+            <div className="space-y-2.5 p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20">
               <div>
                 <span className="text-[#4A4A4A] block">
                   {isRtl ? 'الجهة / المرجعية الشرعية:' : 'Sharia Authority:'}
@@ -249,7 +249,7 @@ export const KaffarahView: React.FC<KaffarahViewProps> = ({
                   className="w-full px-3 py-2.5 rounded-xl bg-white text-[#111111] border border-[#D000A8]/25 focus:border-[#68005F] focus:outline-none"
                 />
               </div>
-              <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/20">
+              <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20">
                 <span className="block text-[10px] text-[#4A4A4A]">
                   {isRtl ? 'إجمالي الوجبات' : 'Total Meals'}
                 </span>
@@ -257,7 +257,7 @@ export const KaffarahView: React.FC<KaffarahViewProps> = ({
                   {calculatedMeals} {isRtl ? 'وجبة' : 'meals'}
                 </span>
               </div>
-              <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25">
+              <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25">
                 <span className="block text-[10px] text-[#4A4A4A]">
                   {isRtl ? 'الإجمالي المعتمد' : 'Total Cost'}
                 </span>
@@ -310,7 +310,7 @@ export const KaffarahView: React.FC<KaffarahViewProps> = ({
             {myKaffarahOrders.map((ord) => (
               <div
                 key={ord.orderId}
-                className="p-4 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 flex flex-wrap items-center justify-between gap-2"
+                className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 flex flex-wrap items-center justify-between gap-2"
               >
                 <div>
                   <div className="font-black text-[#111111]">

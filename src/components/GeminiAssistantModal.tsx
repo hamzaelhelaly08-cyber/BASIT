@@ -16,6 +16,10 @@ import {
   runGeminiVoiceAssistant,
   type GeminiAssistantResponse,
 } from '../services/aiAssistantService';
+import {
+  playEgyptianNarratorVoice,
+  stopEgyptianNarratorVoice,
+} from '../services/narratorVoiceService';
 import type { LanguageCode } from '../data/phase1Data';
 
 interface ChatMessage {
@@ -64,8 +68,8 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
       id: 'welcome',
       role: 'model',
       text: isRtl
-        ? 'أهلاً بك في مساعد باسط الذكي. اضغط على المايك وتحدث صوتياً أو اكتب طلبك لإنشاء الفواتير التجارية وبوالص الشحن، تعديل البنود، أو التوجيه الفوري لأقسام باسط.'
-        : 'Welcome to the BASIT Smart Assistant. Tap the mic to speak or type to draft Commercial Invoices, update items, or navigate across BASIT services.',
+        ? 'أهلاً وسهلاً بحضرتك في مساعد باسط الذكي. يسعدني خدمتك، اضغط على المايك وتحدث أو اكتب طلبك لإعداد الفواتير التجارية وبوالص الشحن وتعديل البنود والتوجيه الفوري لأقسام باسط.'
+        : 'Welcome to the BASIT Smart Assistant. It is my pleasure to assist you—tap the mic to speak or type to draft Commercial Invoices, update items, or navigate across BASIT services.',
     },
   ]);
   const [input, setInput] = useState('');
@@ -74,7 +78,10 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      stopEgyptianNarratorVoice();
+      return;
+    }
     scrollRef.current?.scrollTo({
       top: scrollRef.current.scrollHeight,
       behavior: 'smooth',
@@ -82,18 +89,11 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
   }, [messages, isOpen]);
 
   const speakArabicOrEnglish = (text: string) => {
-    if (!speakReplies || typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      return;
-    }
-    try {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text.slice(0, 320));
-      utterance.lang = isRtl ? 'ar-EG' : 'en-US';
-      utterance.rate = 1.02;
-      window.speechSynthesis.speak(utterance);
-    } catch {
-      // ignore speech synthesis restrictions
-    }
+    if (!speakReplies) return;
+    void playEgyptianNarratorVoice({
+      text: text.slice(0, 480),
+      lang: isRtl ? 'ar' : 'en',
+    });
   };
 
   const handleAssistantSuccess = (userText: string, resp: GeminiAssistantResponse) => {
@@ -178,7 +178,7 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
         className="w-full max-w-[430px] h-[86dvh] sm:h-[640px] rounded-t-3xl sm:rounded-3xl bg-white border border-[#D000A8]/25 shadow-2xl flex flex-col overflow-hidden text-[#111111]"
       >
         {/* Header */}
-        <div className="px-4 py-3 bg-[#FAF9F6] border-b border-[#D000A8]/18 flex items-center justify-between gap-2 shrink-0">
+        <div className="px-4 py-3 bg-[#FFFFFF] border-b border-[#D000A8]/18 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-9 h-9 rounded-xl basit-icon-frame-3d text-[#68005F] flex items-center justify-center shrink-0">
               <Sparkles className="w-5 h-5" />
@@ -209,8 +209,8 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
             <button
               type="button"
               onClick={() => {
-                if (speakReplies && typeof window !== 'undefined' && 'speechSynthesis' in window) {
-                  window.speechSynthesis.cancel();
+                if (speakReplies) {
+                  stopEgyptianNarratorVoice();
                 }
                 setSpeakReplies((v) => !v);
               }}
@@ -236,7 +236,7 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
         </div>
 
         {/* Conversation Feed */}
-        <div ref={scrollRef} className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[#FAF9F6]">
+        <div ref={scrollRef} className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[#FFFFFF]">
           {messages.map((msg) => (
             <div
               key={msg.id}
@@ -290,7 +290,7 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
         </div>
 
         {/* Quick Prompts */}
-        <div className="px-3 py-2 bg-[#FAF9F6] border-t border-[#D000A8]/15 flex items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0">
+        <div className="px-3 py-2 bg-[#FFFFFF] border-t border-[#D000A8]/15 flex items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0">
           {suggestions.map((s) => (
             <button
               key={s}
@@ -332,7 +332,7 @@ export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({
                   ? 'اكتب أمرك هنا للمساعد الذكي (فاتورة، عرض سعر، استفسار)...'
                   : 'Ask the smart assistant or request an invoice...'
               }
-              className="flex-1 min-w-0 min-h-[40px] px-3 rounded-xl bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/25 text-xs font-bold placeholder:text-[#4A4A4A] focus:outline-none focus:border-[#68005F]"
+              className="flex-1 min-w-0 min-h-[40px] px-3 rounded-xl bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/25 text-xs font-bold placeholder:text-[#4A4A4A] focus:outline-none focus:border-[#68005F]"
             />
             <button
               type="submit"

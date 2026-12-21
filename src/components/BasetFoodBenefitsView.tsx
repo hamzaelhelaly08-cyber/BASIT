@@ -540,7 +540,7 @@ export const BasetFoodBenefitsView: React.FC<BasetFoodBenefitsViewProps> = ({
               />
             </div>
 
-            <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 p-3.5 space-y-2">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 p-3.5 space-y-2">
               <div className="text-xs font-black text-[#68005F]">
                 {isRtl ? 'محتويات العرض المعتمدة:' : 'Included Package Details:'}
               </div>

@@ -262,7 +262,7 @@ export const ClientWorkspaceTabs: React.FC<ClientWorkspaceTabsProps> = ({
                     </div>
                   </div>
                   <div className="text-end shrink-0">
-                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#68005F]/30 text-[#68005F] text-[10px] font-black">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#68005F]/30 text-[#68005F] text-[10px] font-black">
                       {rfq.status}
                     </span>
                     <div className="text-[10px] font-mono text-[#4A4A4A] mt-0.5" dir="ltr">

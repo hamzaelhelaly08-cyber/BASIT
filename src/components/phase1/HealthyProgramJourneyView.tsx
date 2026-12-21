@@ -110,7 +110,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
           </div>
         )}
 
-        <div className="aspect-[4/3] w-full overflow-hidden bg-[#FAF9F6]">
+        <div className="aspect-[4/3] w-full overflow-hidden bg-[#FFFFFF]">
           <img
             src={program.coverImageUrl}
             alt={isRtl ? program.nameAr : program.nameEn}
@@ -149,7 +149,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
               className={`min-h-[60px] p-2.5 rounded-[14px] text-start transition-all cursor-pointer border ${
                 billingCycle === 'weekly'
                   ? 'basit-glass-btn-primary text-white shadow-sm'
-                  : 'bg-[#FAF9F6] border-[#D000A8]/25 text-[#111111] hover:border-[#68005F]'
+                  : 'bg-[#FFFFFF] border-[#D000A8]/25 text-[#111111] hover:border-[#68005F]'
               }`}
             >
               <div className={`text-[10px] font-bold ${billingCycle === 'weekly' ? 'text-white/90' : 'text-[#4A4A4A]'}`}>
@@ -166,7 +166,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
               className={`min-h-[60px] p-2.5 rounded-[14px] text-start transition-all cursor-pointer border ${
                 billingCycle === 'monthly'
                   ? 'basit-glass-btn-primary text-white shadow-sm'
-                  : 'bg-[#FAF9F6] border-[#D000A8]/25 text-[#111111] hover:border-[#68005F]'
+                  : 'bg-[#FFFFFF] border-[#D000A8]/25 text-[#111111] hover:border-[#68005F]'
               }`}
             >
               <div className={`text-[10px] font-bold ${billingCycle === 'monthly' ? 'text-white/90' : 'text-[#4A4A4A]'}`}>
@@ -251,7 +251,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
           </div>
         </div>
 
-        <div className="w-full h-2.5 rounded-full bg-[#FAF9F6] border border-[#D000A8]/20 overflow-hidden p-0.5">
+        <div className="w-full h-2.5 rounded-full bg-[#FFFFFF] border border-[#D000A8]/20 overflow-hidden p-0.5">
           <div
             className="h-full rounded-full bg-[linear-gradient(90deg,#68005F_0%,#D000A8_55%,#F5B335_100%)] transition-all duration-500 ease-out"
             style={{ width: `${commitmentPercent === 0 ? 0 : Math.max(commitmentPercent, 8)}%` }}
@@ -259,7 +259,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
         </div>
 
         <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 flex items-center justify-between gap-1.5">
+          <div className="rounded-[12px] bg-[#FFFFFF] border border-[#D000A8]/18 p-2.5 flex items-center justify-between gap-1.5">
             <div>
               <div className="text-[10px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'نسبة الالتزام' : 'Commitment'}
@@ -271,7 +271,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
             <Sparkles className="w-4 h-4 text-[#68005F] shrink-0" />
           </div>
 
-          <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 flex items-center justify-between gap-1.5">
+          <div className="rounded-[12px] bg-[#FFFFFF] border border-[#D000A8]/18 p-2.5 flex items-center justify-between gap-1.5">
             <div>
               <div className="text-[10px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'الأيام النشطة' : 'Active Days'}
@@ -283,7 +283,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
             <CheckCircle2 className="w-4 h-4 text-[#D000A8] shrink-0" />
           </div>
 
-          <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 flex items-center justify-between gap-1.5">
+          <div className="rounded-[12px] bg-[#FFFFFF] border border-[#D000A8]/18 p-2.5 flex items-center justify-between gap-1.5">
             <div>
               <div className="text-[10px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'السعرات اليومية' : 'Calories'}
@@ -296,7 +296,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
             <Flame className="w-4 h-4 text-[#68005F] shrink-0" />
           </div>
 
-          <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 flex items-center justify-between gap-1.5">
+          <div className="rounded-[12px] bg-[#FFFFFF] border border-[#D000A8]/18 p-2.5 flex items-center justify-between gap-1.5">
             <div>
               <div className="text-[10px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'البروتين اليومي' : 'Protein'}
@@ -337,7 +337,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
                     : 'border-[#D000A8]/20 shadow-xs'
                 }`}
               >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[#FAF9F6]">
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#FFFFFF]">
                   <img
                     src={day.imageUrl}
                     alt={isRtl ? day.mealNameAr : day.mealNameEn}
@@ -377,7 +377,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
         data-no-islamic
         className="rounded-[18px] p-0 overflow-hidden bg-white border border-[#D000A8]/30 shadow-sm"
       >
-        <div className="aspect-[16/10] w-full overflow-hidden bg-[#FAF9F6]">
+        <div className="aspect-[16/10] w-full overflow-hidden bg-[#FFFFFF]">
           <img
             src={selectedDay.imageUrl}
             alt={isRtl ? selectedDay.mealNameAr : selectedDay.mealNameEn}
@@ -399,7 +399,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
           </h3>
 
           <div className="grid grid-cols-4 gap-1.5 text-center">
-            <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/20 p-2">
+            <div className="rounded-[12px] bg-[#FFFFFF] border border-[#D000A8]/20 p-2">
               <div className="text-[9.5px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'السعرات' : 'Calories'}
               </div>
@@ -409,7 +409,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
               <div className="text-[9px] text-[#4A4A4A]">kcal</div>
             </div>
 
-            <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/20 p-2">
+            <div className="rounded-[12px] bg-[#FFFFFF] border border-[#D000A8]/20 p-2">
               <div className="text-[9.5px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'البروتين' : 'Protein'}
               </div>
@@ -419,7 +419,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
               <div className="text-[9px] text-[#4A4A4A]">{isRtl ? 'صافي' : 'Lean'}</div>
             </div>
 
-            <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/20 p-2">
+            <div className="rounded-[12px] bg-[#FFFFFF] border border-[#D000A8]/20 p-2">
               <div className="text-[9.5px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'الكارب' : 'Carbs'}
               </div>
@@ -429,7 +429,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
               <div className="text-[9px] text-[#4A4A4A]">{isRtl ? 'نقي' : 'Clean'}</div>
             </div>
 
-            <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/20 p-2">
+            <div className="rounded-[12px] bg-[#FFFFFF] border border-[#D000A8]/20 p-2">
               <div className="text-[9.5px] font-bold text-[#4A4A4A]">
                 {isRtl ? 'الدهون' : 'Fats'}
               </div>
@@ -440,7 +440,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
             </div>
           </div>
 
-          <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/18 p-3 space-y-1.5">
+          <div className="rounded-[12px] bg-[#FFFFFF] border border-[#D000A8]/18 p-3 space-y-1.5">
             <h4 className="text-xs font-black text-[#68005F]">
               {isRtl ? 'الفوائد الغذائية' : 'Benefits'}
             </h4>
@@ -455,7 +455,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
           </div>
 
           <div className="space-y-2">
-            <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 space-y-1">
+            <div className="rounded-[12px] bg-[#FFFFFF] border border-[#D000A8]/18 p-2.5 space-y-1">
               <div className="text-[11px] font-black text-[#68005F] flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{isRtl ? 'ملاحظات غذائية' : 'Nutrition Notes'}</span>
@@ -465,7 +465,7 @@ export const HealthyProgramJourneyView: React.FC<HealthyProgramJourneyViewProps>
               </p>
             </div>
 
-            <div className="rounded-[12px] bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 space-y-1">
+            <div className="rounded-[12px] bg-[#FFFFFF] border border-[#D000A8]/18 p-2.5 space-y-1">
               <div className="text-[11px] font-black text-[#68005F] flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" />
                 <span>{isRtl ? 'الاستخدام الموصى به' : 'Recommended Usage'}</span>

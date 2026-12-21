@@ -161,7 +161,7 @@ export const VisitorContactView: React.FC<VisitorContactViewProps> = ({
           {THREE_CENTRAL_KITCHENS.map((k) => (
             <div
               key={k.id}
-              className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 flex items-center gap-2.5"
+              className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 flex items-center gap-2.5"
             >
               {k.id === 'bait_al_eila' ? (
                 <BaitAlEilaBrandLogo className="w-10 h-10 shrink-0" />

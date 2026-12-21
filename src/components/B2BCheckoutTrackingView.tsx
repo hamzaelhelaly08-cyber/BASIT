@@ -239,7 +239,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                 <MapPin className="w-4 h-4 text-[#68005F]" />
                 <span>{isRtl ? 'تحديد الموقع (Pin Location)' : 'Select Delivery Zone Pin'}</span>
               </label>
-              <div className="rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 p-3 space-y-2.5">
+              <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 p-3 space-y-2.5">
                 <div className="flex flex-wrap gap-1.5">
                   {B2B_MAP_PINS.map((pin) => {
                     const active = pin.id === selectedPinId;
@@ -382,7 +382,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
               </div>
             </div>
 
-            <label className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 cursor-pointer">
+            <label className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 cursor-pointer">
               <input
                 type="checkbox"
                 checked={createCorporateAccount}
@@ -430,7 +430,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
             </div>
 
             {cartItems.length === 0 ? (
-              <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 text-xs font-bold text-[#111111] text-center space-y-3">
+              <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 text-xs font-bold text-[#111111] text-center space-y-3">
                 <p>
                   {isRtl
                     ? 'قائمة التوريد فارغة — أضف وجبات من المنيوهات أو استكمل نموذج التعاقد المباشر للمنشأة.'
@@ -449,7 +449,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                 {cartItems.map((item) => (
                   <div
                     key={item.id}
-                    className="p-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/15 flex items-center justify-between gap-2 text-xs"
+                    className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/15 flex items-center justify-between gap-2 text-xs"
                   >
                     <div className="min-w-0">
                       <div className="font-black text-[#111111] leading-snug">
@@ -567,7 +567,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                 </div>
 
                 {/* Tracker Tab Toggle */}
-                <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18">
+                <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18">
                   <button
                     type="button"
                     onClick={() => setTrackerTab('pipeline')}
@@ -610,7 +610,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                               ? 'bg-white border-2 border-[#68005F] ring-2 ring-[#D000A8]/20 shadow-xs'
                               : completed
                                 ? 'bg-white border-[#D000A8]/30'
-                                : 'bg-[#FAF9FB] border-[#D000A8]/15 opacity-80'
+                                : 'bg-[#FFFFFF] border-[#D000A8]/15 opacity-80'
                           }`}
                         >
                           <div className="flex items-center justify-between">
@@ -641,7 +641,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                   /* Interactive Real-Time Delivery Status Charts & Telemetry */
                   <div className="space-y-4">
                     {/* Overall Completion Gauge */}
-                    <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/22 space-y-3">
+                    <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/22 space-y-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <Activity className="w-5 h-5 text-[#68005F]" />
@@ -670,7 +670,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                       {TRACKING_STAGES.map((st, i) => {
                         const pct = i < activeOrder.stageIndex ? 100 : i === activeOrder.stageIndex ? 65 : 0;
                         return (
-                          <div key={st.id} className="p-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/15 space-y-1">
+                          <div key={st.id} className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/15 space-y-1">
                             <div className="flex items-center justify-between text-[11px] font-bold">
                               <span className="text-[#111111]">{isRtl ? st.labelAr : st.labelEn}</span>
                               <span className="text-[#68005F] tabular-nums" dir="ltr">{pct}%</span>
@@ -688,7 +688,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
 
                     {/* Order-Derived Operational Summary Grid */}
                     <div className="grid grid-cols-2 gap-2.5">
-                      <div className="p-3 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-1">
+                      <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-1">
                         <div className="flex items-center gap-1.5 text-[#68005F] text-[11px] font-bold">
                           <Truck className="w-3.5 h-3.5" />
                           <span>{isRtl ? 'المرحلة الحالية' : 'Current Stage'}</span>
@@ -700,7 +700,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                         </div>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-1">
+                      <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-1">
                         <div className="flex items-center gap-1.5 text-[#68005F] text-[11px] font-bold">
                           <MapPin className="w-3.5 h-3.5" />
                           <span>{isRtl ? 'نوع الموقع والمنطقة' : 'Facility & Zone'}</span>
@@ -716,7 +716,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                         </div>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-1">
+                      <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-1">
                         <div className="flex items-center gap-1.5 text-[#68005F] text-[11px] font-bold">
                           <TrendingUp className="w-3.5 h-3.5" />
                           <span>{isRtl ? 'كمية الوجبات والأصناف' : 'Meals & Line Items'}</span>
@@ -728,7 +728,7 @@ export const B2BCheckoutTrackingView: React.FC<B2BCheckoutTrackingViewProps> = (
                         </div>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-1">
+                      <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-1">
                         <div className="flex items-center gap-1.5 text-[#68005F] text-[11px] font-bold">
                           <Clock className="w-3.5 h-3.5" />
                           <span>{isRtl ? 'قيمة الأمر وتوقيت التسجيل' : 'Order Value & Time'}</span>

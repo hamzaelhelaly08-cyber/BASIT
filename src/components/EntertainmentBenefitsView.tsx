@@ -423,7 +423,7 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
                       <h3 className="text-base font-black text-[#68005F]">
                         {b.venueName}
                       </h3>
-                      <span className="shrink-0 px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black">
+                      <span className="shrink-0 px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black">
                         {b.eligibilityScope === 'public'
                           ? isRtl ? 'عام' : 'Public'
                           : b.eligibilityScope === 'employee_tier'
@@ -432,7 +432,7 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
                       </span>
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/15 text-xs font-black text-[#68005F]">
+                    <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/15 text-xs font-black text-[#68005F]">
                       {b.approvedBenefitText}
                     </div>
                     <p className="text-xs text-[#111111] leading-relaxed">
@@ -527,7 +527,7 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
             return (
               <div
                 key={venue.id}
-                className="rounded-2xl overflow-hidden bg-[#FAF9F6] border border-[#D000A8]/15 text-[#111111] flex flex-col justify-between"
+                className="rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#D000A8]/15 text-[#111111] flex flex-col justify-between"
               >
                 <div>
                   <div className="relative h-[112px] w-full overflow-hidden bg-white">
@@ -658,7 +658,7 @@ export const EntertainmentBenefitsView: React.FC<EntertainmentBenefitsViewProps>
             {filteredBookings.map((bk) => (
               <div
                 key={bk.bookingId}
-                className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 flex flex-wrap items-center justify-between gap-2 text-xs"
+                className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 flex flex-wrap items-center justify-between gap-2 text-xs"
               >
                 <div>
                   <div className="font-black text-[#111111]">{bk.venueName}</div>

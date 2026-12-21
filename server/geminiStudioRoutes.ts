@@ -830,6 +830,123 @@ export function mountGeminiStudioRoutes(app: Express): void {
       });
     }
   });
+
+  // -------------------------------------------------------------------------
+  // 8. Egyptian Female Academic Official Narrator TTS (gemini-3.8-flash-lite-tts)
+  // -------------------------------------------------------------------------
+  const ttsCache = new Map<string, { audioBase64: string; mimeType: string; createdAt: number }>();
+  const TTS_CACHE_MAX = 40;
+  const TTS_CACHE_TTL_MS = 30 * 60 * 1000;
+
+  app.post('/api/ai-studio/tts', async (req: Request, res: Response) => {
+    try {
+      const body = req.body as {
+        text?: string;
+        lang?: 'ar' | 'en';
+        voice?: string;
+      };
+      const rawText = typeof body?.text === 'string' ? body.text.trim() : '';
+      if (!rawText) {
+        res.status(400).json({
+          ok: false,
+          messageAr: 'يرجى إرسال نص للقراءة الصوتية.',
+          messageEn: 'Please provide text for speech synthesis.',
+        });
+        return;
+      }
+
+      const text = rawText.slice(0, 600);
+      const isArabic =
+        body?.lang === 'ar' ||
+        (body?.lang !== 'en' && /[\u0600-\u06FF]/.test(text));
+      const language = isArabic ? 'ar-EG' : 'en-US';
+      const requestedVoice = typeof body?.voice === 'string' ? body.voice.trim() : 'Kore';
+      const voice = ALLOWED_LIVE_VOICES.has(requestedVoice) ? requestedVoice : 'Kore';
+
+      const cacheKey = `${language}|${voice}|${text}`;
+      const cached = ttsCache.get(cacheKey);
+      if (cached && Date.now() - cached.createdAt < TTS_CACHE_TTL_MS) {
+        res.json({
+          ok: true,
+          audioBase64: cached.audioBase64,
+          mimeType: cached.mimeType,
+          voice,
+          language,
+          cached: true,
+        });
+        return;
+      }
+
+      const style = isArabic
+        ? 'Authentic Egyptian female voice, calm, dignified, warm and crystal-clear formal academic Egyptian Arabic delivery, exactly like an official airline flight attendant or Cairo International Airport public information announcer. Measured steady pace, refined Egyptian articulation, polite authoritative hospitality tone, natural breathing, crisp pauses at punctuation, zero robotic inflection.'
+        : 'Poised, warm Egyptian female international airline flight attendant and Cairo International Airport information announcer voice. Clear formal academic pronunciation, calm steady pace, refined polite hospitality authority, natural cadence.';
+
+      const audioAi = getAudioAi();
+      const interaction = await audioAi.interactions.create({
+        model: 'gemini-3.8-flash-lite-tts',
+        input: [
+          {
+            type: 'text',
+            text,
+            annotations: [
+              {
+                type: 'speech_metadata',
+                style,
+              },
+            ],
+          },
+        ],
+        response_format: { type: 'audio' },
+        generation_config: {
+          speech_config: [
+            {
+              language,
+              voice,
+            },
+          ],
+        },
+        store: false,
+      });
+
+      const audio = interaction.output_audio;
+      if (!audio?.data) {
+        res.status(502).json({
+          ok: false,
+          messageAr: 'تعذر توليد الصوت حالياً، يرجى المحاولة مرة أخرى.',
+          messageEn: 'Unable to synthesize audio right now. Please try again.',
+        });
+        return;
+      }
+
+      const mimeType = audio.mime_type || 'audio/wav';
+      if (ttsCache.size >= TTS_CACHE_MAX) {
+        const oldestKey = ttsCache.keys().next().value;
+        if (oldestKey) ttsCache.delete(oldestKey);
+      }
+      ttsCache.set(cacheKey, {
+        audioBase64: audio.data,
+        mimeType,
+        createdAt: Date.now(),
+      });
+
+      res.json({
+        ok: true,
+        audioBase64: audio.data,
+        mimeType,
+        voice,
+        language,
+        cached: false,
+      });
+    } catch (err) {
+      const { status, message, publicMessage } = getErrorStatusAndMessage(err);
+      console.error('[api/ai-studio/tts] error:', status, message);
+      res.status(status).json({
+        ok: false,
+        messageAr: `تعذر تشغيل الراوي الصوتي: ${publicMessage}`,
+        messageEn: 'Unable to synthesize narrator voice right now. Please try again.',
+      });
+    }
+  });
 }
 
 // =========================================================================
@@ -861,8 +978,8 @@ export function attachGeminiLiveWebSockets(server: HttpServer): void {
     const reqUrl = new URL(request.url || '/', 'http://localhost');
     const isVoiceMode = reqUrl.pathname === '/ws/live-voice';
     const lang = reqUrl.searchParams.get('lang') === 'en' ? 'en' : 'ar';
-    const requestedVoice = reqUrl.searchParams.get('voice') || 'Zephyr';
-    const voiceName = ALLOWED_LIVE_VOICES.has(requestedVoice) ? requestedVoice : 'Zephyr';
+    const requestedVoice = reqUrl.searchParams.get('voice') || 'Kore';
+    const voiceName = ALLOWED_LIVE_VOICES.has(requestedVoice) ? requestedVoice : 'Kore';
 
     let session: Awaited<ReturnType<ReturnType<typeof getLiveAi>['live']['connect']>> | null = null;
     let closed = false;
@@ -887,8 +1004,8 @@ export function attachGeminiLiveWebSockets(server: HttpServer): void {
       if (isVoiceMode) {
         const systemText =
           lang === 'ar'
-            ? 'أنت المساعد الصوتي التفاعلي لمنصة باسط (BASIT) للإعاشة والضيافة ونمو المطاعم وتصدير حصاد النيل الأخضر. تحدث بعربية طبيعية دافئة وموجزة وواضحة.'
-            : 'You are the interactive voice assistant for BASIT Hospitality, Central Kitchens, BASIT ZERO startup growth, and Green Nile Harvest export. Speak naturally and concisely.';
+            ? 'أنتِ المذيعة والمرشدة الصوتية الرسمية لمنصة باسط (BASIT) للإعاشة والضيافة ونمو المطاعم وتصدير حصاد النيل الأخضر. تحدثي بصوت أنثوي مصري حقيقي دافئ ووقور وبأسلوب أكاديمي رسمي راقٍ يشبه مذيعات الاستعلامات والمضيفات في مطار القاهرة الدولي: نطق عربي سليم بروح مصرية مهذبة، إيقاع هادئ ومتزن، ترحيب لبق، وإجابات موجزة وواضحة.'
+            : 'You are the official Egyptian female voice host and announcer for BASIT Hospitality, Central Kitchens, BASIT ZERO startup growth, and Green Nile Harvest export. Speak in a poised, warm, formal academic Egyptian hospitality style like a Cairo International Airport information announcer or senior flight attendant: calm, articulate, courteous, and concise.';
 
         session = await liveAi.live.connect({
           model: 'gemini-4-live',

@@ -665,7 +665,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
               if (onOpenAuthGate && isGuestMode) onOpenAuthGate();
               else onNavigateSection('login');
             }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF9FB] hover:border-[#68005F] border border-[#D000A8]/25 text-[11px] font-bold text-[#111111] cursor-pointer max-w-[165px] truncate transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:border-[#68005F] border border-[#D000A8]/25 text-[11px] font-bold text-[#111111] cursor-pointer max-w-[165px] truncate transition-colors"
             title={loggedInEmail || (isRtl ? 'الحساب' : 'Account')}
           >
             <OfficialCountryFlag country={selectedCountryObj.code} className="w-4 h-3 rounded-[2px] shrink-0" />
@@ -754,7 +754,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                       sortedFirestoreNotifications.map((n) => (
                         <div
                           key={n.notifId}
-                          className="p-2.5 rounded-xl border border-[#D000A8]/18 bg-[#FAF9FB] text-xs space-y-1.5"
+                          className="p-2.5 rounded-xl border border-[#D000A8]/18 bg-[#FFFFFF] text-xs space-y-1.5"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <button
@@ -817,7 +817,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                     visibleFallbackNotifications.map((n) => (
                       <div
                         key={n.id}
-                        className="p-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/18 text-xs space-y-1"
+                        className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 text-xs space-y-1"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <button
@@ -863,7 +863,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
       {/* Main Navigation Drawer (Glossy Metallic White Canvas) */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 max-w-[430px] w-full mx-auto z-50 bg-[#FAF9FB] text-[#111111] overflow-y-auto overflow-x-hidden pt-safe"
+          className="fixed inset-0 max-w-[430px] w-full mx-auto z-50 bg-[#FFFFFF] text-[#111111] overflow-y-auto overflow-x-hidden pt-safe"
           role="dialog"
           aria-modal="true"
           aria-label={isRtl ? 'القائمة الرئيسية — باسط' : 'BASIT Main Menu'}
@@ -929,7 +929,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                       className={`min-h-[40px] px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-between gap-1.5 cursor-pointer transition-all ${
                         active
                           ? 'basit-glass-btn-primary text-white shadow-xs'
-                          : 'bg-[#FAF9FB] text-[#111111] border border-[#D000A8]/18'
+                          : 'bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/18'
                       }`}
                     >
                       <span className="flex items-center gap-1.5 min-w-0">
@@ -947,7 +947,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
             <section className="relative rounded-3xl overflow-hidden bg-white border border-[#D000A8]/22 p-4 shadow-sm text-[#111111] space-y-3">
               <div className="relative z-10 flex flex-col gap-4">
                 <div className="space-y-2">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF9FB] border border-[#D000A8]/25 text-[#68005F] text-xs font-black">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-xs font-black">
                     <CreditCard className="w-4 h-4 text-[#68005F]" />
                     <span>{isRtl ? 'بطاقة باسط المعتمدة' : 'BASIT Official Card'}</span>
                   </div>
@@ -963,7 +963,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                   </p>
                 </div>
 
-                <div className="w-full rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 p-3.5 space-y-3">
+                <div className="w-full rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 p-3.5 space-y-3">
                   {/* Frameless Mobile-Native BASIT Card */}
                   <button
                     type="button"
@@ -971,7 +971,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
                       setDrawerOpen(false);
                       onNavigateSection('baset_card');
                     }}
-                    className="relative w-full aspect-[16/9] rounded-[18px] bg-[#F5F5F5] shadow-md overflow-hidden cursor-pointer group active:scale-98 transition-all"
+                    className="relative w-full aspect-[16/9] rounded-[18px] bg-[#FFFFFF] shadow-md overflow-hidden cursor-pointer group active:scale-98 transition-all"
                   >
                     <img
                       src={BASIT_OFFICIAL_CARD_ASSET}
@@ -1279,7 +1279,7 @@ export const Phase1TopBar: React.FC<Phase1TopBarProps> = ({
               </button>
             </div>
 
-            <div className="px-4 py-2.5 bg-[#FAF9FB] border-b border-[#D000A8]/15 flex flex-wrap items-center gap-1.5">
+            <div className="px-4 py-2.5 bg-[#FFFFFF] border-b border-[#D000A8]/15 flex flex-wrap items-center gap-1.5">
               {scopeOptions.map((opt) => {
                 const active = searchScope === opt.id;
                 return (

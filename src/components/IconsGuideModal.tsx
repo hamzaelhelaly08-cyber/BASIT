@@ -113,13 +113,13 @@ export const IconsGuideModal: React.FC<IconsGuideModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-[#FAF9F6] border border-[#D000A8]/25 shadow-2xl"
+        className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-[#FFFFFF] border border-[#D000A8]/25 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
         <div className="p-4 sm:p-5 bg-white border-b border-[#D000A8]/20 flex items-center justify-between gap-3">
           <div>
-            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black mb-1">
+            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[10px] font-black mb-1">
               {isRtl ? 'دليل الاستخدام السريع' : 'Quick Walkthrough'}
             </span>
             <h2 className="text-base sm:text-xl font-black text-[#68005F]">
@@ -134,7 +134,7 @@ export const IconsGuideModal: React.FC<IconsGuideModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="min-w-[44px] min-h-[44px] rounded-full bg-[#FAF9F6] border border-[#D000A8]/25 hover:border-[#68005F] text-[#111111] flex items-center justify-center cursor-pointer shrink-0 transition-colors"
+            className="min-w-[44px] min-h-[44px] rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 hover:border-[#68005F] text-[#111111] flex items-center justify-center cursor-pointer shrink-0 transition-colors"
             aria-label={isRtl ? 'إغلاق الدليل' : 'Close guide'}
           >
             <X className="w-5 h-5" />
@@ -189,7 +189,7 @@ export const IconsGuideModal: React.FC<IconsGuideModalProps> = ({
                   key={c.code}
                   className={`p-1.5 rounded-full border-2 ${
                     c.code === country
-                      ? 'border-[#68005F] bg-[#FAF9F6]'
+                      ? 'border-[#68005F] bg-[#FFFFFF]'
                       : 'border-[#D000A8]/20 bg-white'
                   }`}
                 >
@@ -217,7 +217,7 @@ export const IconsGuideModal: React.FC<IconsGuideModalProps> = ({
               ))}
             </div>
 
-            <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/20 flex items-center gap-2 text-xs font-bold text-[#111111]">
+            <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 flex items-center gap-2 text-xs font-bold text-[#111111]">
               <Lightbulb className="w-4 h-4 text-[#68005F] shrink-0" />
               <span>
                 {isRtl

@@ -302,7 +302,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 hover:border-[#68005F] text-[#111111] font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 hover:border-[#68005F] text-[#111111] font-semibold cursor-pointer"
             >
               {isRtl ? 'إلغاء' : 'Cancel'}
             </button>

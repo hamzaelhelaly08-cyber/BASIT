@@ -71,7 +71,7 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
           >
             <div>
               {/* Full-Bleed Edge-to-Edge Service Photography */}
-              <div className="w-full aspect-[4/3] bg-[#FAF9F6] overflow-hidden">
+              <div className="w-full aspect-[4/3] bg-[#FFFFFF] overflow-hidden">
                 <img
                   src={svc.imageUrl}
                   alt={svc.titleAr}
@@ -103,7 +103,7 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
                   e.stopPropagation();
                   setSelectedService(svc);
                 }}
-                className="w-full min-h-[38px] px-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-[11px] font-black inline-flex items-center justify-center gap-1 cursor-pointer hover:bg-[#68005F] hover:text-white transition-colors"
+                className="w-full min-h-[38px] px-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[11px] font-black inline-flex items-center justify-center gap-1 cursor-pointer hover:bg-[#68005F] hover:text-white transition-colors"
               >
                 <span>اعرف المزيد</span>
                 <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
@@ -137,14 +137,14 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
                 type="button"
                 onClick={() => setSelectedService(null)}
                 aria-label="إغلاق"
-                className="min-h-[40px] min-w-[40px] rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#111111] flex items-center justify-center cursor-pointer shrink-0"
+                className="min-h-[40px] min-w-[40px] rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[#111111] flex items-center justify-center cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Full Service Image Container */}
-            <div className="w-full aspect-[4/3] rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 overflow-hidden">
+            <div className="w-full aspect-[4/3] rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 overflow-hidden">
               <img
                 src={selectedService.imageUrl}
                 alt={selectedService.titleAr}
@@ -157,7 +157,7 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
             </div>
 
             {/* Simple Clear Explanation */}
-            <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 p-3 space-y-1">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 p-3 space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-black text-[#68005F]">
                 <Info className="w-4 h-4 shrink-0" />
                 <span>نبذة عن الخدمة</span>
@@ -168,7 +168,7 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
             </div>
 
             {/* What the Restaurant Gains */}
-            <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 p-3 space-y-1.5">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 p-3 space-y-1.5">
               <div className="flex items-center gap-1.5 text-xs font-black text-[#68005F]">
                 <Gift className="w-4 h-4 shrink-0" />
                 <span>ما الذي سيستفيده المطعم؟</span>
@@ -181,7 +181,7 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
             </div>
 
             {/* What the Restaurant Must Provide/Commit */}
-            <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 p-3 space-y-1.5">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 p-3 space-y-1.5">
               <div className="flex items-center gap-1.5 text-xs font-black text-[#68005F]">
                 <ClipboardCheck className="w-4 h-4 shrink-0" />
                 <span>ما الذي يحتاج المطعم إلى تقديمه أو الالتزام به؟</span>
@@ -194,7 +194,7 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
             </div>
 
             {/* How to Activate / Benefit */}
-            <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 p-3 space-y-1">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 p-3 space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-black text-[#68005F]">
                 <FileCheck2 className="w-4 h-4 text-[#68005F] shrink-0" />
                 <span>طريقة الاستفادة من الخدمة</span>
@@ -205,7 +205,7 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
             </div>
 
             {/* Free vs Optional Paid Clarity */}
-            <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 p-3 space-y-1">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 p-3 space-y-1">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-black text-[#68005F]">
                   هل الخدمة مجانية أم مدفوعة؟
@@ -277,13 +277,13 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
                 type="button"
                 onClick={() => setShowRightsModal(false)}
                 aria-label="إغلاق"
-                className="min-h-[40px] min-w-[40px] rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#111111] flex items-center justify-center cursor-pointer shrink-0"
+                className="min-h-[40px] min-w-[40px] rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[#111111] flex items-center justify-center cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 p-3 text-[11.5px] font-bold text-[#68005F] leading-relaxed">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 p-3 text-[11.5px] font-bold text-[#68005F] leading-relaxed">
               نموذج العمل المعتمد في باسط زيرو قائم على الشفافية الكاملة وحماية دخل المطعم بنسبة 100%:
             </div>
 
@@ -291,7 +291,7 @@ export const BasitZeroServicesSection: React.FC<BasitZeroServicesSectionProps> =
               {BASIT_ZERO_RESTAURANT_RIGHTS.map((rule, idx) => (
                 <li
                   key={idx}
-                  className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 p-3 flex items-start gap-2.5 text-xs font-bold text-[#111111] leading-relaxed"
+                  className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 p-3 flex items-start gap-2.5 text-xs font-bold text-[#111111] leading-relaxed"
                 >
                   <CheckCircle2 className="w-4 h-4 text-[#68005F] shrink-0 mt-0.5" />
                   <span>{rule}</span>

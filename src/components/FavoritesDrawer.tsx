@@ -68,7 +68,7 @@ export const FavoritesDrawer: React.FC<FavoritesDrawerProps> = ({
         </div>
 
         {/* Favorites List */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#FAF9FB]">
+        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#FFFFFF]">
           {items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center p-8 space-y-3">
               <div className="w-20 h-20 rounded-[22px] basit-icon-frame-3d bg-white text-[#68005F] flex items-center justify-center">

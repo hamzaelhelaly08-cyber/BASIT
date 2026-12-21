@@ -528,7 +528,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
             type="button"
             onClick={() => void loadPortalOverview(tenant.tenantId)}
             aria-label={isRtl ? 'تحديث البيانات' : 'Refresh'}
-            className="min-h-[44px] min-w-[44px] rounded-xl bg-[#FAF9F6] hover:border-[#68005F] border border-[#D000A8]/25 flex items-center justify-center cursor-pointer shrink-0"
+            className="min-h-[44px] min-w-[44px] rounded-xl bg-[#FFFFFF] hover:border-[#68005F] border border-[#D000A8]/25 flex items-center justify-center cursor-pointer shrink-0"
           >
             <RefreshCw className="w-4 h-4 text-[#68005F]" />
           </button>
@@ -561,7 +561,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
 
         {/* Live Real KPI Row */}
         <div className="grid grid-cols-3 gap-2 pt-1">
-          <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 text-center">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 p-2.5 text-center">
             <div className="text-base font-black text-[#68005F] tabular-nums">
               {summary.active}/{summary.total}
             </div>
@@ -569,7 +569,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
               {isRtl ? 'كروت مفعّلة' : 'Active Cards'}
             </div>
           </div>
-          <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 text-center">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 p-2.5 text-center">
             <div className="text-base font-black text-[#68005F] tabular-nums">
               {contractedKitchens.length}
             </div>
@@ -577,7 +577,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
               {isRtl ? 'مطابخ متعاقدة' : 'Kitchens'}
             </div>
           </div>
-          <div className="rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 p-2.5 text-center">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 p-2.5 text-center">
             <div className="text-base font-black text-[#68005F] tabular-nums">
               {orders.length + offerClaims.length}
             </div>
@@ -616,7 +616,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
               className={`min-h-[44px] px-2 py-2 rounded-xl text-[11px] font-black flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                 isActive
                   ? 'basit-glass-btn-primary text-white shadow-sm'
-                  : 'bg-[#FAF9F6] text-[#111111] border border-[#D000A8]/20 hover:border-[#68005F]'
+                  : 'bg-[#FFFFFF] text-[#111111] border border-[#D000A8]/20 hover:border-[#68005F]'
               }`}
             >
               <Icon
@@ -659,7 +659,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                 return (
                   <div
                     key={offer.id}
-                    className="rounded-2xl border border-[#D000A8]/18 bg-[#FAF9F6] overflow-hidden"
+                    className="rounded-2xl border border-[#D000A8]/18 bg-[#FFFFFF] overflow-hidden"
                   >
                     <div className="flex items-stretch">
                       <img
@@ -769,7 +769,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
               {FAMILY_ENTERTAINMENT_CATEGORIES.slice(0, 6).map((ent) => (
                 <div
                   key={ent.id}
-                  className="rounded-2xl border border-[#D000A8]/18 bg-[#FAF9F6] overflow-hidden flex flex-col justify-between"
+                  className="rounded-2xl border border-[#D000A8]/18 bg-[#FFFFFF] overflow-hidden flex flex-col justify-between"
                 >
                   <div>
                     <img
@@ -855,7 +855,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
               {offerClaims.map((cl) => (
                 <div
                   key={cl.claimId}
-                  className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 space-y-1 text-xs"
+                  className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-1 text-xs"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-black text-[#111111]">
@@ -912,7 +912,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
             </div>
 
             {contractedKitchens.length === 0 ? (
-              <div className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 text-xs font-bold text-[#111111]">
+              <div className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 text-xs font-bold text-[#111111]">
                 {isRtl
                   ? 'لم يتم ربط مطبخ مركزي بعقد المنشأة بعد.'
                   : 'No contracted central kitchen linked yet.'}
@@ -1071,7 +1071,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
 
             {/* Existing Tenant Accounts List */}
             {members.length === 0 ? (
-              <div className="p-3 rounded-2xl bg-[#FAF9F6] border border-dashed border-[#D000A8]/25 text-center text-xs font-bold text-[#111111]">
+              <div className="p-3 rounded-2xl bg-[#FFFFFF] border border-dashed border-[#D000A8]/25 text-center text-xs font-bold text-[#111111]">
                 {isRtl
                   ? 'لا يوجد حسابات مسجلة حتى الآن — استخدم نموذج الدعوة أعلاه لإضافة فريقك.'
                   : 'No registered staff accounts yet.'}
@@ -1081,7 +1081,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                 {members.map((m) => (
                   <div
                     key={m.uid}
-                    className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 space-y-2"
+                    className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="min-w-0">
@@ -1192,7 +1192,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
               {filteredUpdates.map((upd) => (
                 <div
                   key={upd.updateId}
-                  className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/18 space-y-1"
+                  className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-1"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <h4 className="text-xs font-black text-[#68005F]">
@@ -1285,7 +1285,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
           </div>
 
           {filteredRoster.length === 0 ? (
-            <div className="p-6 rounded-2xl bg-[#FAF9F6] border border-dashed border-[#D000A8]/25 text-center text-xs font-bold text-[#4A4A4A]">
+            <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-dashed border-[#D000A8]/25 text-center text-xs font-bold text-[#4A4A4A]">
               {isRtl
                 ? 'لا توجد أسماء مطابقة لخيارات البحث الحالية.'
                 : 'No matching roster entries found.'}
@@ -1297,7 +1297,7 @@ export const ActiveContractedClientPortal: React.FC<ActiveContractedClientPortal
                 return (
                   <div
                     key={entry.rosterId}
-                    className={`p-3 rounded-2xl border space-y-1.5 bg-[#FAF9F6] ${
+                    className={`p-3 rounded-2xl border space-y-1.5 bg-[#FFFFFF] ${
                       isActive
                         ? 'border-emerald-300'
                         : 'border-[#D000A8]/20'

@@ -707,7 +707,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
   const [docType, setDocType] = useState<PrintableDocType>(initialType);
   const [isPreviewExpanded, setIsPreviewExpanded] = useState(true);
   const [isEditMode, setIsEditMode] = useState(false);
-  const [fitToScreen, setFitToScreen] = useState(true);
+  const [zoomMultiplier, setZoomMultiplier] = useState<number>(1);
   const [includeExtendedTestRows, setIncludeExtendedTestRows] = useState(false);
   const [isExportingPdf, setIsExportingPdf] = useState(false);
   const [geminiModalOpen, setGeminiModalOpen] = useState(false);
@@ -1197,30 +1197,171 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
   const amountWords = `${numberToEnglishWords(accountingTotals.grandTotal)} ${currencyWordsLabel(activeState.accounting.currency)} ONLY.`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-1.5 sm:p-4 bg-black/45 backdrop-blur-md overflow-y-auto">
-      <div className="w-full max-w-6xl rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/25 shadow-2xl flex flex-col max-h-[96vh] text-[#111111] overflow-hidden">
-        {/* Controls Toolbar */}
-        <div className="p-2.5 sm:p-4 border-b border-[#D000A8]/20 flex flex-wrap items-center justify-between gap-2 bg-white print:hidden">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="text-[11px] font-mono font-bold text-[#68005F] truncate">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 bg-black/45 backdrop-blur-md overflow-hidden">
+      <div className="w-full max-w-6xl h-dvh sm:h-auto sm:max-h-[96dvh] rounded-none sm:rounded-2xl bg-[#FFFFFF] border-0 sm:border sm:border-[#D000A8]/25 shadow-2xl flex flex-col text-[#111111] overflow-hidden">
+        {/* Compact Header Title + Close Circle */}
+        <div className="px-3.5 pt-3 pb-2 border-b border-[#D000A8]/12 flex items-center justify-between gap-2.5 bg-[#FFFFFF] print:hidden">
+          <div className="min-w-0">
+            <span className="block text-[10.5px] font-mono font-black text-[#D000A8] truncate">
               {doc.documentNumber}
             </span>
-            <span className="text-xs sm:text-sm font-black text-[#111111] truncate">
+            <span className="block text-[13px] sm:text-sm font-black text-[#4A004F] truncate leading-tight">
               معاينة وتعديل وحسابات المستند (A4)
             </span>
           </div>
 
-          {/* Template Switcher */}
-          <div className="flex items-center gap-1 bg-[#FAF9F6] border border-[#D000A8]/20 p-1 rounded-xl text-[11px] font-bold overflow-x-auto max-w-full">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="إغلاق"
+            title="إغلاق"
+            className="w-10 h-10 rounded-full bg-[#FFFFFF] text-[#4A004F] hover:border-[#68005F] border border-[#D000A8]/25 flex items-center justify-center cursor-pointer shrink-0 active:scale-95"
+          >
+            <X className="w-4.5 h-4.5" />
+          </button>
+        </div>
+
+        {/* Circular Icon Action Dock */}
+        <div className="px-2 sm:px-4 py-2.5 border-b border-[#D000A8]/12 bg-[#FFFFFF] print:hidden">
+          <div className="grid grid-cols-7 gap-1 max-w-[540px] mx-auto">
+            <button
+              type="button"
+              onClick={() => setGeminiModalOpen(true)}
+              aria-label="مساعد Gemini الصوتي"
+              title="مساعد Gemini الصوتي"
+              className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform"
+            >
+              <span className="w-10 h-10 rounded-full basit-glass-btn-primary text-white flex items-center justify-center shadow-xs">
+                <Sparkles className="w-4 h-4 text-[#FFD966]" />
+              </span>
+              <span className="text-[9.5px] font-black text-[#4A004F] leading-none">Gemini</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsEditMode((p) => !p)}
+              aria-label={isEditMode ? 'إغلاق التعديل' : 'تعديل الحسابات'}
+              title={isEditMode ? 'إغلاق التعديل' : 'تعديل الحسابات'}
+              className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform"
+            >
+              <span
+                className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors ${
+                  isEditMode
+                    ? 'basit-glass-btn-primary text-white border-transparent'
+                    : 'bg-[#FFFFFF] border-[#D000A8]/30 text-[#68005F]'
+                }`}
+              >
+                <Pencil className="w-4 h-4" />
+              </span>
+              <span className="text-[9.5px] font-black text-[#4A004F] leading-none">
+                {isEditMode ? 'حفظ' : 'تعديل'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                setZoomMultiplier((prev) => (prev < 1.3 ? 1.5 : prev < 1.85 ? 2 : 1))
+              }
+              aria-label={zoomMultiplier > 1.02 ? 'ملاءمة الشاشة' : 'تكبير الفاتورة'}
+              title={zoomMultiplier > 1.02 ? 'ملاءمة الشاشة' : 'تكبير الفاتورة'}
+              className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform focus:outline-none group"
+            >
+              <span
+                className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors group-focus-visible:ring-2 group-focus-visible:ring-[#D000A8]/50 ${
+                  zoomMultiplier > 1.02
+                    ? 'bg-[#68005F] border-[#68005F] text-white'
+                    : 'bg-[#FFFFFF] border-[#D000A8]/30 text-[#68005F]'
+                }`}
+              >
+                {zoomMultiplier > 1.02 ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+              </span>
+              <span className="text-[9.5px] font-black text-[#4A004F] leading-none tabular-nums">
+                {zoomMultiplier > 1.02 ? `${Math.round(zoomMultiplier * 100)}%` : 'تكبير'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIncludeExtendedTestRows((p) => !p)}
+              aria-label="تعدد الصفحات"
+              title="تعدد الصفحات"
+              className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform"
+            >
+              <span
+                className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors ${
+                  includeExtendedTestRows
+                    ? 'basit-glass-btn-primary text-white border-transparent'
+                    : 'bg-[#FFFFFF] border-[#D000A8]/30 text-[#68005F]'
+                }`}
+              >
+                <Layers className="w-4 h-4" />
+              </span>
+              <span className="text-[9.5px] font-black text-[#4A004F] leading-none tabular-nums">
+                {includeExtendedTestRows ? `${itemPages.length} ص` : 'صفحات'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsPreviewExpanded((p) => !p)}
+              aria-label="إظهار أو إخفاء المعاينة"
+              title="إظهار أو إخفاء المعاينة"
+              className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform"
+            >
+              <span
+                className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors ${
+                  isPreviewExpanded
+                    ? 'bg-[#FFFFFF] border-[#D000A8]/30 text-[#68005F]'
+                    : 'bg-[#68005F] border-[#68005F] text-white'
+                }`}
+              >
+                <Eye className="w-4 h-4" />
+              </span>
+              <span className="text-[9.5px] font-black text-[#4A004F] leading-none">معاينة</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleDownloadPdf}
+              disabled={isExportingPdf}
+              aria-label="تنزيل PDF"
+              title="تنزيل PDF"
+              className="flex flex-col items-center gap-1 cursor-pointer disabled:opacity-60 active:scale-95 transition-transform"
+            >
+              <span className="w-10 h-10 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-300/60 flex items-center justify-center shadow-xs">
+                {isExportingPdf ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+              </span>
+              <span className="text-[9.5px] font-black text-emerald-700 leading-none">PDF</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handlePrint}
+              aria-label="طباعة A4"
+              title="طباعة A4"
+              className="flex flex-col items-center gap-1 cursor-pointer active:scale-95 transition-transform"
+            >
+              <span className="w-10 h-10 rounded-full bg-[#4A004F] hover:bg-[#68005F] text-white border border-[#F5B335]/80 flex items-center justify-center shadow-xs">
+                <Printer className="w-4 h-4" />
+              </span>
+              <span className="text-[9.5px] font-black text-[#4A004F] leading-none">طباعة</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Scrollbar-Free Template Switcher Strip */}
+        <div className="px-3 py-2 border-b border-[#D000A8]/12 bg-[#FFFFFF] print:hidden">
+          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
             {(
               [
-                ['commercial_invoice', 'فاتورة تجارية (Invoice)'],
-                ['quotation', 'عرض سعر رسمي'],
+                ['commercial_invoice', 'فاتورة تجارية'],
+                ['quotation', 'عرض سعر'],
                 ['operations_order', 'أمر تشغيل'],
-                ['haccp_certificate', 'تقرير HACCP'],
-                ['test_sample', 'إذن عينة TEST'],
-                ['menu_catalog', 'كتالوج المنيوهات'],
-                ['charity_delegation', 'شهادة إطعام'],
+                ['haccp_certificate', 'HACCP'],
+                ['test_sample', 'عينة TEST'],
+                ['menu_catalog', 'المنيوهات'],
+                ['charity_delegation', 'إطعام'],
               ] as [PrintableDocType, string][]
             ).map(([key, label]) => (
               <button
@@ -1230,98 +1371,15 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                   setDocType(key);
                   setPdfFeedback(null);
                 }}
-                className={`px-2.5 py-1.5 rounded-lg transition-all whitespace-nowrap cursor-pointer ${
+                className={`px-3 py-1.5 rounded-full text-[11px] font-black transition-all whitespace-nowrap shrink-0 cursor-pointer border ${
                   docType === key
-                    ? 'basit-glass-btn-primary text-white shadow-xs'
-                    : 'text-[#111111] hover:bg-white hover:text-[#68005F]'
+                    ? 'basit-glass-btn-primary text-white border-transparent shadow-xs'
+                    : 'bg-[#FFFFFF] border-[#D000A8]/22 text-[#4A004F] hover:border-[#68005F]'
                 }`}
               >
                 {label}
               </button>
             ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setGeminiModalOpen(true)}
-              className="px-3 py-1.5 rounded-xl basit-glass-btn-primary text-white font-black text-[11px] flex items-center gap-1.5 cursor-pointer shadow-md"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>مساعد Gemini الصوتي</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsEditMode((p) => !p)}
-              className={`px-3 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1.5 cursor-pointer border transition-all ${
-                isEditMode
-                  ? 'basit-glass-btn-primary text-white shadow-md border-transparent'
-                  : 'bg-[#FAF9F6] border-[#D000A8]/25 text-[#68005F] hover:border-[#68005F]'
-              }`}
-            >
-              <Pencil className="w-3.5 h-3.5" />
-              <span>{isEditMode ? 'إغلاق التعديل ✓' : 'تعديل وإنشاء الحسابات'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setFitToScreen((p) => !p)}
-              className="px-2.5 py-1.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#111111] font-bold text-[11px] flex items-center gap-1 cursor-pointer hover:border-[#68005F]"
-              title="تبديل ملاءمة الورقة مع شاشة الموبايل"
-            >
-              {fitToScreen ? <Maximize2 className="w-3.5 h-3.5 text-[#68005F]" /> : <Minimize2 className="w-3.5 h-3.5 text-[#68005F]" />}
-              <span>{fitToScreen ? 'حجم 100%' : 'ملائمة الشاشة'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIncludeExtendedTestRows((p) => !p)}
-              className={`px-2.5 py-1.5 rounded-xl font-bold text-[11px] flex items-center gap-1 cursor-pointer border ${
-                includeExtendedTestRows
-                  ? 'basit-glass-btn-primary text-white border-transparent'
-                  : 'bg-[#FAF9F6] border-[#D000A8]/25 text-[#111111] hover:border-[#68005F]'
-              }`}
-            >
-              <Layers className={`w-3.5 h-3.5 ${includeExtendedTestRows ? 'text-white' : 'text-[#68005F]'}`} />
-              <span>{includeExtendedTestRows ? `${itemPages.length} صفحة` : 'تعدد الصفحات'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleDownloadPdf}
-              disabled={isExportingPdf}
-              className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-60 font-black text-[11px] flex items-center gap-1.5 shadow-md cursor-pointer"
-            >
-              {isExportingPdf ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
-              <span>{isExportingPdf ? 'جاري التجهيز...' : 'PDF'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handlePrint}
-              className="px-3.5 py-1.5 rounded-xl basit-glass-btn-primary text-white font-black text-[11px] flex items-center gap-1.5 shadow-md cursor-pointer"
-            >
-              <Printer className="w-3.5 h-3.5 text-white" />
-              <span>طباعة A4</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsPreviewExpanded((p) => !p)}
-              className="px-2.5 py-1.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 hover:border-[#68005F] text-[#68005F] font-bold text-[11px] flex items-center gap-1 cursor-pointer"
-            >
-              <Eye className="w-3.5 h-3.5" />
-            </button>
-
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="إغلاق"
-              className="p-1.5 rounded-xl bg-[#FAF9F6] text-[#111111] hover:border-[#68005F] border border-[#D000A8]/25 cursor-pointer"
-            >
-              <X className="w-4.5 h-4.5" />
-            </button>
           </div>
         </div>
 
@@ -1353,7 +1411,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
         )}
 
         {/* Main Scrollable Content: Interactive Edit Panel + Scaled A4 Sheets */}
-        <div className="flex-1 overflow-y-auto bg-[#FAF9F6]">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-none bg-[#FFFFFF] pb-safe">
           {isEditMode && (
             <div
               dir="rtl"
@@ -1388,7 +1446,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                   <button
                     type="button"
                     onClick={handleRecalculateAll}
-                    className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 hover:border-[#68005F] text-[#68005F] text-xs font-black flex items-center gap-1.5 cursor-pointer"
+                    className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 hover:border-[#68005F] text-[#68005F] text-xs font-black flex items-center gap-1.5 cursor-pointer"
                   >
                     <Calculator className="w-3.5 h-3.5" />
                     <span>احتساب الإجمالي</span>
@@ -1405,7 +1463,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                     <button
                       type="button"
                       onClick={handleResetCurrentTemplate}
-                      className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#111111] text-xs font-bold flex items-center gap-1.5 cursor-pointer hover:border-[#68005F]"
+                      className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[#111111] text-xs font-bold flex items-center gap-1.5 cursor-pointer hover:border-[#68005F]"
                     >
                       <RotateCcw className="w-3.5 h-3.5 text-[#68005F]" />
                       <span>الافتراضي</span>
@@ -1564,7 +1622,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                   {activeState.doc.items.map((item, idx) => (
                     <div
                       key={`edit-row-${idx}`}
-                      className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#D000A8]/20 grid grid-cols-1 md:grid-cols-12 gap-2 items-center text-xs"
+                      className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 grid grid-cols-1 md:grid-cols-12 gap-2 items-center text-xs"
                     >
                       <div className="md:col-span-2 space-y-1">
                         <span className="text-[10px] font-bold text-[#4A4A4A]">العلامات / HS Code</span>
@@ -1653,7 +1711,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
               </div>
 
               {/* Financial & Banking Controls */}
-              <div className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/20 space-y-2.5 text-xs">
+              <div className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-2.5 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label className="inline-flex items-center gap-2 font-black text-[#111111] cursor-pointer">
                     <input
@@ -1780,7 +1838,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                   <button
                     type="button"
                     onClick={handleAddNote}
-                    className="px-2 py-1 rounded-lg bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] font-bold flex items-center gap-1 cursor-pointer hover:border-[#68005F]"
+                    className="px-2 py-1 rounded-lg bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] font-bold flex items-center gap-1 cursor-pointer hover:border-[#68005F]"
                   >
                     <Plus className="w-3 h-3" />
                     <span>إضافة</span>
@@ -1810,7 +1868,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
           {/* Paginated A4 Canvas Area — Responsive Auto-Scaled on Mobile so Columns NEVER Crush or Overlap */}
           <div
             data-no-islamic="true"
-            className={`p-2 sm:p-6 space-y-5 ${!isPreviewExpanded ? 'hidden' : ''}`}
+            className={`px-1.5 py-2.5 sm:p-6 space-y-5 ${!isPreviewExpanded ? 'hidden' : ''}`}
           >
             {itemPages.map((pageRows, pageIndex) => {
               const isFirstPage = pageIndex === 0;
@@ -1821,14 +1879,15 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                 <ResponsiveA4SheetScaler
                   key={`a4-page-scale-${pageIndex}`}
                   targetWidthPx={794}
-                  fitToScreen={fitToScreen}
+                  zoomMultiplier={zoomMultiplier}
+                  onZoomMultiplierChange={setZoomMultiplier}
                 >
                   <div
                     ref={(el) => {
                       pageRefs.current[pageIndex] = el;
                     }}
                     dir="ltr"
-                    className="ce-a4-page w-[794px] bg-white text-slate-900 px-8 py-7 shadow-2xl border border-slate-300 relative flex flex-col justify-between"
+                    className="ce-a4-page w-[794px] bg-white text-slate-900 px-8 py-7 shadow-lg border border-slate-200 relative flex flex-col justify-between"
                     style={{ minHeight: '1120px', fontFamily: 'Cairo, sans-serif' }}
                   >
                     <div>
@@ -2133,7 +2192,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
                                   </span>
                                 </div>
                               </div>
-                              <div className="px-3 py-1.5 bg-[#FAFAFA] border-t border-[#CBD5E1] text-[10px] font-bold text-slate-800">
+                              <div className="px-3 py-1.5 bg-[#FFFFFF] border-t border-[#CBD5E1] text-[10px] font-bold text-slate-800">
                                 <span className="font-black text-[#16365C]">SAY:</span> {amountWords}
                               </div>
                             </div>

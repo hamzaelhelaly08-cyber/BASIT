@@ -104,13 +104,13 @@ export const ModuleDetailModal: React.FC<ModuleDetailModalProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/45 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-6 bg-black/45 backdrop-blur-md overflow-hidden animate-in fade-in duration-200">
       <div 
-        className="w-full max-w-5xl my-auto rounded-3xl bg-white border border-[#D000A8]/25 shadow-2xl text-[#111111] overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-5xl my-auto h-dvh sm:h-auto sm:max-h-[90dvh] rounded-none sm:rounded-3xl bg-white border-0 sm:border sm:border-[#D000A8]/25 shadow-2xl text-[#111111] overflow-hidden flex flex-col"
         role="dialog"
       >
         {/* Modal Top Header */}
-        <div className="p-4 sm:p-6 border-b border-[#D000A8]/15 bg-[#FAF9FB] flex items-center justify-between gap-4">
+        <div className="px-3.5 py-3 sm:p-6 border-b border-[#D000A8]/15 bg-[#FFFFFF] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-2xl basit-icon-frame-3d bg-white text-[#68005F] flex items-center justify-center font-black text-lg">
               #{String(module.number).padStart(2, '0')}
@@ -173,7 +173,7 @@ export const ModuleDetailModal: React.FC<ModuleDetailModalProps> = ({
             <div className="space-y-5">
               
               {/* Header Bar with '+ إضافة مشروع جديد' */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FAF9FB] p-4 rounded-2xl border border-[#D000A8]/18">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FFFFFF] p-4 rounded-2xl border border-[#D000A8]/18">
                 <div>
                   <h3 className="text-sm font-extrabold text-[#68005F]">
                     {isRtl ? 'إدارة فرص التعاقد والمشاريع الإنشائية والتوريدية' : 'Contract Opportunities & Bids'}
@@ -229,7 +229,7 @@ export const ModuleDetailModal: React.FC<ModuleDetailModalProps> = ({
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-[10px] font-bold text-[#68005F] bg-[#FAF9FB] border border-[#D000A8]/20 px-2 py-0.5 rounded">
+                            <span className="text-[10px] font-bold text-[#68005F] bg-[#FFFFFF] border border-[#D000A8]/20 px-2 py-0.5 rounded">
                               {prospect.industry}
                             </span>
                             <span className="text-[10px] font-mono text-[#4A4A4A]">
@@ -311,7 +311,7 @@ export const ModuleDetailModal: React.FC<ModuleDetailModalProps> = ({
           {/* Module 1: Central Kitchens */}
           {module.id === 'central_kitchens' && (
             <div className="space-y-6">
-              <div className="flex flex-wrap gap-2 p-1.5 bg-[#FAF9FB] border border-[#D000A8]/18 rounded-xl">
+              <div className="flex flex-wrap gap-2 p-1.5 bg-[#FFFFFF] border border-[#D000A8]/18 rounded-xl">
                 {KITCHENS_DATA.map((k, idx) => (
                   <button
                     key={k.id}
@@ -331,7 +331,7 @@ export const ModuleDetailModal: React.FC<ModuleDetailModalProps> = ({
                 const k = KITCHENS_DATA[selectedKitchenIndex];
                 const pct = Math.round((k.currentToday / k.capacityMeals) * 100);
                 return (
-                  <div className="rounded-2xl border border-[#D000A8]/20 p-5 space-y-5 bg-[#FAF9FB]">
+                  <div className="rounded-2xl border border-[#D000A8]/20 p-5 space-y-5 bg-[#FFFFFF]">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
                         <div className="flex items-center gap-2 text-xs text-[#111111]">
@@ -361,7 +361,7 @@ export const ModuleDetailModal: React.FC<ModuleDetailModalProps> = ({
                         <span>حجم الإنتاج اليومي مقابل الطاقة القصوى</span>
                         <span className="text-[#68005F] tabular-nums">{k.currentToday.toLocaleString()} / {k.capacityMeals.toLocaleString()} وجبة ({pct}%)</span>
                       </div>
-                      <div className="w-full h-3 bg-[#FAF9FB] border border-[#D000A8]/15 rounded-full overflow-hidden">
+                      <div className="w-full h-3 bg-[#FFFFFF] border border-[#D000A8]/15 rounded-full overflow-hidden">
                         <div 
                           className="h-full bg-gradient-to-r from-[#68005F] to-[#D000A8] rounded-full transition-all duration-500"
                           style={{ width: `${pct}%` }}
@@ -411,7 +411,7 @@ export const ModuleDetailModal: React.FC<ModuleDetailModalProps> = ({
                   >
                     <div className="flex items-start justify-between">
                       <div>
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#FAF9FB] border border-[#D000A8]/25 text-[#68005F]">
+                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F]">
                           {t.code}
                         </span>
                         <h4 className="text-sm font-extrabold text-[#68005F] mt-1">
@@ -479,7 +479,7 @@ export const ModuleDetailModal: React.FC<ModuleDetailModalProps> = ({
           {/* Module 17: User Management & RBAC */}
           {module.id === 'users_permissions' && (
             <div className="space-y-4">
-              <div className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/25 text-xs text-[#111111] flex items-center gap-3">
+              <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/25 text-xs text-[#111111] flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl basit-icon-frame-3d bg-white text-[#68005F] flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
@@ -489,9 +489,49 @@ export const ModuleDetailModal: React.FC<ModuleDetailModalProps> = ({
                 </div>
               </div>
 
-              <div className="border border-[#D000A8]/20 rounded-2xl overflow-x-auto text-xs bg-white">
-                <table className="w-full min-w-[520px] text-start divide-y divide-[#D000A8]/15">
-                  <thead className="bg-[#FAF9FB] font-bold text-[#68005F]">
+              {/* Native mobile stacked cards — zero horizontal table clipping */}
+              <div className="md:hidden space-y-2.5 text-xs">
+                <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/25 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-black text-[#68005F]">م/ مصطفى شعبان</span>
+                    <span className="px-2 py-0.5 rounded-full basit-glass-btn-primary text-white text-[10px] font-bold shrink-0">حساب الحوكمة الأعلى</span>
+                  </div>
+                  <p className="text-[#111111] font-medium">مدير العمليات (المسؤول الأعلى 100%)</p>
+                  <p className="font-mono text-[11px] text-[#4A4A4A]">mostafa.shaaban</p>
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-black text-[#111111]">مستر / أحمد ديب</span>
+                    <span className="font-mono text-[11px] text-[#4A4A4A]">ahmed.deeb</span>
+                  </div>
+                  <p className="text-[#111111]">مدير مفوض لإدارة التشغيل والمحتوى والعملاء</p>
+                  <button
+                    onClick={() => handleSimulateAction('تحديث صلاحيات مستر أحمد ديب', 'تم تجديد تفويض إدارة الواجهات والتشغيل')}
+                    className="w-full min-h-[38px] rounded-xl bg-white border border-[#D000A8]/25 text-[#68005F] font-bold text-[11px] cursor-pointer active:scale-[0.98]"
+                  >
+                    تعديل التفويض
+                  </button>
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-black text-[#111111]">المدير المالي</span>
+                    <span className="font-mono text-[11px] text-[#4A4A4A]">cfo.finance</span>
+                  </div>
+                  <p className="text-[#111111]">الإشراف المالي والحسابات والمشتريات</p>
+                  <button
+                    onClick={() => handleSimulateAction('إعادة تعيين كلمة مرور المدير المالي', 'تم إرسال رمز مؤقت')}
+                    className="w-full min-h-[38px] rounded-xl bg-white border border-[#D000A8]/25 text-[#68005F] font-bold text-[11px] cursor-pointer active:scale-[0.98]"
+                  >
+                    إعادة تعيين
+                  </button>
+                </div>
+              </div>
+
+              <div className="hidden md:block border border-[#D000A8]/20 rounded-2xl overflow-hidden text-xs bg-white">
+                <table className="w-full text-start divide-y divide-[#D000A8]/15">
+                  <thead className="bg-[#FFFFFF] font-bold text-[#68005F]">
                     <tr>
                       <th className="p-3 text-start">المستخدم</th>
                       <th className="p-3 text-start">الدور والمسؤولية</th>
@@ -500,7 +540,7 @@ export const ModuleDetailModal: React.FC<ModuleDetailModalProps> = ({
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#D000A8]/12 text-[#111111]">
-                    <tr className="bg-[#FAF9FB] font-bold">
+                    <tr className="bg-[#FFFFFF] font-bold">
                       <td className="p-3 text-[#68005F]">م/ مصطفى شعبان</td>
                       <td className="p-3">مدير العمليات (المسؤول الأعلى 100%)</td>
                       <td className="p-3 font-mono">mostafa.shaaban</td>
@@ -542,7 +582,7 @@ export const ModuleDetailModal: React.FC<ModuleDetailModalProps> = ({
 
           {/* Module 10 & 18: Catering Supply Settlement & Financial Accounting Summary */}
           {(module.id === 'inventory_procurement' || module.id === 'reports_analytics') && (
-            <div className="p-5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20 space-y-3">
+            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20 space-y-3">
               <div className="flex items-center gap-2 text-sm font-black text-[#68005F]">
                 <TrendingUp className="w-4 h-4 text-[#68005F]" />
                 <span>
@@ -570,7 +610,7 @@ export const ModuleDetailModal: React.FC<ModuleDetailModalProps> = ({
             'reports_analytics'
           ].includes(module.id) && (
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-2">
+              <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-2">
                 <div className="text-xs font-bold text-[#9B0087] uppercase">
                   وحدة العمليات المباشرة
                 </div>
@@ -595,7 +635,7 @@ export const ModuleDetailModal: React.FC<ModuleDetailModalProps> = ({
                 )}
               </div>
 
-              <div className="p-4 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/18 flex flex-wrap gap-2">
+              <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 flex flex-wrap gap-2">
                 <button
                   onClick={() => handleSimulateAction(`اعتماد وتحديث ${module.titleAr}`, 'تم حفظ وتحديث السجلات المركزية')}
                   className="px-4 py-2 rounded-xl basit-glass-btn-primary text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer"
@@ -617,7 +657,7 @@ export const ModuleDetailModal: React.FC<ModuleDetailModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 border-t border-[#D000A8]/15 bg-[#FAF9FB] flex items-center justify-between text-xs text-[#111111]">
+        <div className="p-4 border-t border-[#D000A8]/15 bg-[#FFFFFF] flex items-center justify-between text-xs text-[#111111]">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
             <span>

@@ -194,7 +194,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                     value={loginInput}
                     onChange={(e) => setLoginInput(e.target.value)}
                     placeholder="mostafa.shaaban"
-                    className="w-full pr-10 pl-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] placeholder-[#4A4A4A] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#68005F]"
+                    className="w-full pr-10 pl-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] placeholder-[#4A4A4A] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#68005F]"
                   />
                 </div>
               </div>
@@ -220,7 +220,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                   placeholder="••••••••••••"
                   showLockIcon={true}
                   isRtl={isRtl}
-                  inputClassName="w-full h-11 ps-10 pe-3.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] placeholder-[#4A4A4A] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#68005F]"
+                  inputClassName="w-full h-11 ps-10 pe-3.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] placeholder-[#4A4A4A] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#68005F]"
                 />
               </div>
 
@@ -252,7 +252,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
 
             </form>
 
-            <div className="p-3 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 text-[11px] font-bold text-[#111111] text-right">
+            <div className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 text-[11px] font-bold text-[#111111] text-right">
               {isRtl
                 ? 'تنويه أمني: تم إلغاء كافة كلمات المرور الافتراضية الثابتة من الواجهة وفق سياسة الوطنية اللوجستية المالية.'
                 : 'Security Policy: Static demo credentials have been disabled.'}
@@ -320,7 +320,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="••••••••••••"
                   isRtl={isRtl}
-                  inputClassName="w-full h-11 px-3.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#68005F]"
+                  inputClassName="w-full h-11 px-3.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#68005F]"
                 />
               </div>
 
@@ -335,7 +335,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••••••"
                   isRtl={isRtl}
-                  inputClassName="w-full h-11 px-3.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#68005F]"
+                  inputClassName="w-full h-11 px-3.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#68005F]"
                 />
               </div>
 
@@ -401,7 +401,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                     value={forgotEmail}
                     onChange={(e) => setForgotEmail(e.target.value)}
                     placeholder="user@company.com"
-                    className="w-full px-3 py-2.5 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#68005F]"
+                    className="w-full px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#68005F]"
                   />
                 </div>
 
@@ -473,7 +473,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                       value={regFullName}
                       onChange={(e) => setRegFullName(e.target.value)}
                       placeholder="أحمد علي"
-                      className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold"
                     />
                   </div>
 
@@ -487,7 +487,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                       value={regCompanyName}
                       onChange={(e) => setRegCompanyName(e.target.value)}
                       placeholder="شركة الصناعات المتقدمة"
-                      className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold"
                     />
                   </div>
                 </div>
@@ -503,7 +503,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                       value={regEmail}
                       onChange={(e) => setRegEmail(e.target.value)}
                       placeholder="procure@factory.eg"
-                      className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold"
                     />
                   </div>
 
@@ -517,7 +517,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                       value={regPhone}
                       onChange={(e) => setRegPhone(e.target.value)}
                       placeholder="010XXXXXXXX"
-                      className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold"
                     />
                   </div>
                 </div>
@@ -530,7 +530,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                     <select
                       value={regIndustry}
                       onChange={(e) => setRegIndustry(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold"
                     >
                       <option value="مصانع وقطاع صناعي">مصانع وقطاع صناعي</option>
                       <option value="مستشفيات ورعاية صحية">مستشفيات ورعاية صحية</option>
@@ -549,7 +549,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                       value={regCity}
                       onChange={(e) => setRegCity(e.target.value)}
                       placeholder="العاشر من رمضان"
-                      className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold"
                     />
                   </div>
                 </div>
@@ -563,7 +563,7 @@ export const EnterpriseLoginModal: React.FC<EnterpriseLoginModalProps> = ({
                     value={regReason}
                     onChange={(e) => setRegReason(e.target.value)}
                     placeholder="طلب توريد 450 وجبة غداء ساخنة لورديات المصنع..."
-                    className="w-full px-3 py-2 rounded-xl bg-[#FAF9FB] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold"
+                    className="w-full px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 text-[#111111] text-xs font-semibold"
                   />
                 </div>
 

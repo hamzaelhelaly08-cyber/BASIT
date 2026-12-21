@@ -233,7 +233,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs uppercase tracking-widest font-black px-2.5 py-0.5 rounded-full bg-[#FAF9FB] text-[#68005F] border border-[#D000A8]/25">
+              <span className="text-xs uppercase tracking-widest font-black px-2.5 py-0.5 rounded-full bg-[#FFFFFF] text-[#68005F] border border-[#D000A8]/25">
                 محرك التنبؤ الذكي واحتياجات التوريد
               </span>
               <span className="text-xs text-[#4A4A4A] font-bold hidden sm:inline">
@@ -260,7 +260,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
           {onClose && (
             <button
               onClick={onClose}
-              className="p-2.5 rounded-xl bg-[#FAF9FB] hover:bg-white border border-[#D000A8]/20 text-[#4A4A4A] hover:text-[#68005F] transition-all cursor-pointer shrink-0"
+              className="p-2.5 rounded-xl bg-[#FFFFFF] hover:bg-white border border-[#D000A8]/20 text-[#4A4A4A] hover:text-[#68005F] transition-all cursor-pointer shrink-0"
               title="إغلاق"
             >
               <X className="w-5 h-5" />
@@ -270,7 +270,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
       </div>
 
       {/* Control Strip & What-if Scenario Modifiers */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/20">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/20">
         
         {/* Tenant Filter (4 cols) */}
         <div className="md:col-span-4 space-y-1.5 min-w-0">
@@ -459,7 +459,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
             </div>
 
             {/* Chart Type Toggle */}
-            <div className="flex items-center gap-1 bg-[#FAF9FB] p-1 rounded-xl border border-[#D000A8]/20">
+            <div className="flex items-center gap-1 bg-[#FFFFFF] p-1 rounded-xl border border-[#D000A8]/20">
               <button
                 onClick={() => setChartType('bar')}
                 className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
@@ -538,7 +538,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
           </div>
 
           {/* Ramadan Alert Banner */}
-          <div className="p-3.5 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/25 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
               <Sparkles className="w-4 h-4 text-[#68005F] shrink-0" />
               <p className="text-[#111111] leading-relaxed">
@@ -616,7 +616,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
                     <span className="text-[#111111] font-bold">{client.name}</span>
                     <span className="font-mono font-bold text-[#68005F]">{client.share}%</span>
                   </div>
-                  <div className="w-full bg-[#FAF9FB] rounded-full h-2 overflow-hidden border border-[#D000A8]/15">
+                  <div className="w-full bg-[#FFFFFF] rounded-full h-2 overflow-hidden border border-[#D000A8]/15">
                     <div 
                       className="h-full rounded-full transition-all duration-500" 
                       style={{ width: `${client.share}%`, backgroundColor: client.color }} 
@@ -632,7 +632,7 @@ export const RawMaterialsForecastingHub: React.FC<RawMaterialsForecastingHubProp
       </div>
 
       {/* Procurement Action Center & Strategic Decision Support */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-[#FAF9FB] border border-[#D000A8]/25 space-y-4">
+      <div className="p-5 sm:p-6 rounded-3xl bg-[#FFFFFF] border border-[#D000A8]/25 space-y-4">
         
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5 min-w-0">

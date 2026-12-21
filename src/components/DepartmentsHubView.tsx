@@ -99,7 +99,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
               <span>العودة للرئيسية</span>
             </button>
           )}
-          <span className="px-3.5 py-1.5 rounded-xl bg-[#FAF9FB] text-xs font-bold border border-[#D000A8]/22 text-[#68005F]">
+          <span className="px-3.5 py-1.5 rounded-xl bg-[#FFFFFF] text-xs font-bold border border-[#D000A8]/22 text-[#68005F]">
             6 إدارات مستقلة
           </span>
           <span className="px-3.5 py-1.5 rounded-xl bg-white border border-[#D000A8]/30 text-[#68005F] text-xs font-black">
@@ -125,8 +125,8 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
               <div className="flex items-center justify-between">
                 <span className={`font-mono font-black text-xs px-2 py-0.5 rounded-md ${
                   isSelected
-                    ? 'bg-[#FAF9FB] border border-[#68005F]/35 text-[#68005F]'
-                    : 'bg-[#FAF9FB] border border-[#D000A8]/18 text-[#9B0087]'
+                    ? 'bg-[#FFFFFF] border border-[#68005F]/35 text-[#68005F]'
+                    : 'bg-[#FFFFFF] border border-[#D000A8]/18 text-[#9B0087]'
                 }`}>
                   {dept.number}
                 </span>
@@ -163,7 +163,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
             </div>
           </div>
 
-          <div className="p-3 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 text-xs text-right">
+          <div className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 text-xs text-right">
             <span className="text-[10px] text-[#4A4A4A] block">المسؤول والمشرف العام:</span>
             <span className="font-black text-[#111111]">{activeDept.leadOfficerAr}</span>
           </div>
@@ -172,7 +172,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
         {/* Dept Metrics */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {activeDept.metrics.map((m, idx) => (
-            <div key={idx} className="p-4 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 text-center">
+            <div key={idx} className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 text-center">
               <span className="text-2xl font-black text-[#68005F] block">{m.value}</span>
               <span className="text-xs font-bold text-[#111111] mt-1 block">{m.labelAr}</span>
             </div>
@@ -186,7 +186,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {activeDept.scopeListAr.map((scope, idx) => (
-              <div key={idx} className="p-3 rounded-2xl bg-[#FAF9FB] border border-[#D000A8]/18 flex items-center gap-2.5 text-xs text-[#111111]">
+              <div key={idx} className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/18 flex items-center gap-2.5 text-xs text-[#111111]">
                 <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
                 <span>{scope}</span>
               </div>
@@ -196,7 +196,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
 
         {/* SPECIAL SUB-PANEL FOR DEPARTMENT 01: CENTRAL KITCHENS DETAILS */}
         {activeDept.id === 'dept_01' && (
-          <div className="p-5 rounded-3xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-4">
+          <div className="p-5 rounded-3xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-4">
             <h4 className="font-black text-sm text-[#68005F] flex items-center gap-2">
               <UtensilsCrossed className="w-4 h-4 text-[#68005F]" />
               <span>المطابخ المركزية الخمسة المعتمدة:</span>
@@ -218,7 +218,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
               <div className="p-4 rounded-2xl bg-white border border-[#D000A8]/30 shadow-xs space-y-2 relative overflow-hidden">
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <h5 className="font-black text-[#68005F]">2. مطبخ ومركز العين (مدينة بدر)</h5>
-                  <span className="text-[10px] text-[#68005F] font-bold bg-[#FAF9FB] border border-[#D000A8]/25 px-2 py-0.5 rounded">المقر الرئيسي</span>
+                  <span className="text-[10px] text-[#68005F] font-bold bg-[#FFFFFF] border border-[#D000A8]/25 px-2 py-0.5 rounded">المقر الرئيسي</span>
                 </div>
                 <p className="text-[11px] text-[#111111]">
                   الموقع: مدينة بدر — المقر الرئيسي للتشغيل · تغذية المصانع وركن الكبدة الجملي VIP
@@ -249,7 +249,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
               <div className="p-4 rounded-2xl bg-white border border-[#D000A8]/18 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <h5 className="font-black text-[#68005F]">4. مطبخ زادي</h5>
-                  <span className="text-[10px] text-[#68005F] font-bold bg-[#FAF9FB] border border-[#D000A8]/20 px-2 py-0.5 rounded">الشيخ زايد</span>
+                  <span className="text-[10px] text-[#68005F] font-bold bg-[#FFFFFF] border border-[#D000A8]/20 px-2 py-0.5 rounded">الشيخ زايد</span>
                 </div>
                 <p className="text-[11px] text-[#111111]">
                   الموقع: الشيخ زايد — غرب القاهرة · وجبات الشركات والمجمعات الإدارية والضيافة الفاخرة وفق معايير HACCP.
@@ -272,7 +272,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
 
         {/* SPECIAL SUB-PANEL FOR DEPARTMENT 04: AGRICULTURAL & MEDJOOL/BARHI/WADI/FARAFRA DATES */}
         {activeDept.id === 'dept_04' && (
-          <div className="p-5 rounded-3xl bg-[#FAF9FB] border border-[#D000A8]/18 space-y-4">
+          <div className="p-5 rounded-3xl bg-[#FFFFFF] border border-[#D000A8]/18 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h4 className="font-black text-sm text-[#68005F] flex items-center gap-2">
                 <Sprout className="w-4 h-4 text-[#68005F]" />
@@ -329,7 +329,7 @@ export const DepartmentsHubView: React.FC<DepartmentsHubViewProps> = ({
 
         {/* SPECIAL SUB-PANEL FOR DEPARTMENT 06: AI DEMAND FORECASTING & SEASONAL CONSUMPTION */}
         {activeDept.id === 'dept_06' && (
-          <div className="p-5 sm:p-6 rounded-3xl bg-[#FAF9FB] border border-[#D000A8]/22 space-y-4 shadow-xs">
+          <div className="p-5 sm:p-6 rounded-3xl bg-[#FFFFFF] border border-[#D000A8]/22 space-y-4 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <img

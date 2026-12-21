@@ -216,7 +216,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
 
         {/* KPI Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-          <div className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15">
+          <div className="p-2.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15">
             <div className="text-base font-black text-[#68005F] tabular-nums">
               {m.todaySpinsCount} / {m.totalSpinsAllTime}
             </div>
@@ -224,7 +224,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
               {isRtl ? 'لفات اليوم / الإجمالي' : 'Today / Total Spins'}
             </div>
           </div>
-          <div className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15">
+          <div className="p-2.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15">
             <div className="text-base font-black text-emerald-700 tabular-nums">
               {m.activeVouchersCount} / {m.usedVouchersCount}
             </div>
@@ -232,7 +232,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
               {isRtl ? 'قسائم نشطة / مستخدمة' : 'Active / Used Vouchers'}
             </div>
           </div>
-          <div className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15">
+          <div className="p-2.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15">
             <div className="text-base font-black text-[#111111] tabular-nums">
               {m.totalPointsIssued.toLocaleString()}
             </div>
@@ -240,7 +240,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
               {isRtl ? 'إجمالي النقاط الممنوحة' : 'Points Issued'}
             </div>
           </div>
-          <div className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15">
+          <div className="p-2.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15">
             <div className="text-base font-black text-rose-700 tabular-nums">
               {m.expiredVouchersCount} / {m.reversedCount}
             </div>
@@ -252,7 +252,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
 
         {/* Budget Utilization Bars */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 space-y-1.5">
+          <div className="p-2.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 space-y-1.5">
             <div className="flex items-center justify-between text-[11px] font-black">
               <span className="text-[#111111]">{isRtl ? 'الميزانية اليومية' : 'Daily Budget'}</span>
               <span className="text-[#68005F] tabular-nums">
@@ -269,7 +269,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
             </div>
           </div>
 
-          <div className="p-2.5 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 space-y-1.5">
+          <div className="p-2.5 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 space-y-1.5">
             <div className="flex items-center justify-between text-[11px] font-black">
               <span className="text-[#111111]">{isRtl ? 'الميزانية الشهرية' : 'Monthly Budget'}</span>
               <span className="text-[#68005F] tabular-nums">
@@ -474,7 +474,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
                   key={tier.tierId}
                   className={`p-3 rounded-2xl border space-y-2 ${
                     tier.enabled
-                      ? 'bg-[#FAF9F6] border-[#D000A8]/20'
+                      ? 'bg-[#FFFFFF] border-[#D000A8]/20'
                       : 'bg-gray-50 border-gray-200 opacity-70'
                   }`}
                 >
@@ -694,7 +694,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
             overview.vouchers.map((v) => (
               <div
                 key={v.voucherId}
-                className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 flex items-center justify-between gap-2 text-xs"
+                className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 flex items-center justify-between gap-2 text-xs"
               >
                 <div className="min-w-0 space-y-0.5">
                   <div className="font-mono font-black text-[#68005F]" dir="ltr">
@@ -734,7 +734,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
             overview.recentSpins.map((s) => (
               <div
                 key={s.spinId}
-                className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 flex items-center justify-between gap-2 text-xs"
+                className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 flex items-center justify-between gap-2 text-xs"
               >
                 <div className="min-w-0 space-y-0.5">
                   <div className="font-black text-[#68005F] truncate">{s.titleAr}</div>
@@ -770,7 +770,7 @@ export const DailyRewardsAdminPanel: React.FC<DailyRewardsAdminPanelProps> = ({
             overview.auditLogs.map((log) => (
               <div
                 key={log.auditId}
-                className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/15 space-y-1 text-xs"
+                className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/15 space-y-1 text-xs"
               >
                 <div className="font-black text-[#68005F]">{log.actionAr}</div>
                 <div className="text-[11px] text-[#111111]">{log.detailsAr}</div>

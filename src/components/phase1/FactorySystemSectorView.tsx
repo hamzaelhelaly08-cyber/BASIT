@@ -188,7 +188,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
             <button
               type="button"
               onClick={() => onSelectMenu(workersMenu)}
-              className="min-h-[44px] px-4 py-2 rounded-full bg-[#FAF9F6] hover:bg-[#FAF9F6]/80 text-[#111111] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[44px] px-4 py-2 rounded-full bg-[#FFFFFF] hover:bg-[#FAF9F6]/80 text-[#111111] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <span>{isRtl ? 'استعراض منيو العمالة' : 'View Workforce Menu'}</span>
             </button>
@@ -259,7 +259,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
             className={`min-h-[46px] px-3 py-2 rounded-2xl text-xs sm:text-sm font-black transition-all cursor-pointer text-center leading-tight ${
               activeTab === tab.id
                 ? 'basit-glass-btn-primary text-white shadow-xs'
-                : 'bg-[#FAF9F6] text-[#111111] hover:text-[#68005F]'
+                : 'bg-[#FFFFFF] text-[#111111] hover:text-[#68005F]'
             }`}
           >
             {tab.label}
@@ -276,7 +276,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
                 key={pack.id}
                 className="basit-bento-card flex flex-col justify-between"
               >
-                <div className="aspect-[16/10] bg-[#FAF9F6] overflow-hidden">
+                <div className="aspect-[16/10] bg-[#FFFFFF] overflow-hidden">
                   <img
                     src={pack.imageUrl}
                     alt={isRtl ? pack.nameAr : pack.nameEn}
@@ -341,7 +341,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
             </div>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-semibold text-[#111111]">
               {workersMenu.sampleDishesAr.map((dish) => (
-                <li key={dish} className="p-3 rounded-2xl bg-[#FAF9F6] flex items-center gap-2.5">
+                <li key={dish} className="p-3 rounded-2xl bg-[#FFFFFF] flex items-center gap-2.5">
                   <ShieldCheck className="w-4 h-4 text-[#68005F] shrink-0" />
                   <span>{dish}</span>
                 </li>
@@ -442,7 +442,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
                         className={`px-2.5 py-1 rounded-full text-[10.5px] font-black tabular-nums ${
                           shift.isDueNow
                             ? 'bg-[#D000A8]/12 text-[#9B0087]'
-                            : 'bg-[#FAF9F6] text-[#68005F]'
+                            : 'bg-[#FFFFFF] text-[#68005F]'
                         }`}
                       >
                         {isRtl
@@ -464,7 +464,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
                   </div>
 
                   <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2 rounded-2xl bg-[#FAF9F6] px-3 py-2">
+                    <div className="flex items-center justify-between gap-2 rounded-2xl bg-[#FFFFFF] px-3 py-2">
                       <label className="text-[11px] font-bold text-[#68005F]">
                         {isRtl ? 'تعديل ساعة التسليم' : 'Delivery Time'}
                       </label>
@@ -536,7 +536,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
                   setSelectedShiftId(e.target.value as FactoryShiftScheduleItem['shiftId'])
                 }
                 aria-label={isRtl ? 'الوردية' : 'Shift'}
-                className="min-h-[44px] px-3 rounded-2xl bg-[#FAF9F6] text-xs font-black text-[#111111] focus:outline-none"
+                className="min-h-[44px] px-3 rounded-2xl bg-[#FFFFFF] text-xs font-black text-[#111111] focus:outline-none"
               >
                 {shiftCountdowns.map((s) => (
                   <option key={s.shiftId} value={s.shiftId}>
@@ -550,7 +550,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
                 value={plantGateInput}
                 onChange={(e) => setPlantGateInput(e.target.value)}
                 placeholder={isRtl ? 'اسم المصنع / بوابة الاستلام' : 'Plant / Receiving Gate'}
-                className="min-h-[44px] px-3.5 rounded-2xl bg-[#FAF9F6] text-xs font-bold text-[#111111] placeholder:text-[#737373] focus:outline-none"
+                className="min-h-[44px] px-3.5 rounded-2xl bg-[#FFFFFF] text-xs font-bold text-[#111111] placeholder:text-[#737373] focus:outline-none"
               />
 
               <input
@@ -558,7 +558,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
                 value={mealCountInput}
                 onChange={(e) => setMealCountInput(e.target.value)}
                 placeholder={isRtl ? 'عدد الوجبات (مثال: 350)' : 'Meal count (e.g. 350)'}
-                className="min-h-[44px] px-3.5 rounded-2xl bg-[#FAF9F6] text-xs font-bold text-[#111111] placeholder:text-[#737373] focus:outline-none"
+                className="min-h-[44px] px-3.5 rounded-2xl bg-[#FFFFFF] text-xs font-bold text-[#111111] placeholder:text-[#737373] focus:outline-none"
               />
 
               <button
@@ -578,7 +578,7 @@ export const FactorySystemSectorView: React.FC<FactorySystemSectorViewProps> = (
                     ? 'رسالة صوتية إضافية اختيارية (مثال: سيارة التوريد وصلت بوابة 3)...'
                     : 'Optional custom spoken note (e.g. Delivery truck arrived at Gate 3)...'
                 }
-                className="sm:col-span-2 lg:col-span-4 min-h-[44px] px-3.5 rounded-2xl bg-[#FAF9F6] text-xs font-bold text-[#111111] placeholder:text-[#737373] focus:outline-none"
+                className="sm:col-span-2 lg:col-span-4 min-h-[44px] px-3.5 rounded-2xl bg-[#FFFFFF] text-xs font-bold text-[#111111] placeholder:text-[#737373] focus:outline-none"
               />
             </form>
           </section>

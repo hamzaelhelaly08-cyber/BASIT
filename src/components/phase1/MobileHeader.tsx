@@ -60,7 +60,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
   const displayTitle = isRtl ? titleAr : titleEn || titleAr;
 
   return (
-    <header className="sticky top-0 z-30 pt-[max(10px,env(safe-area-inset-top))] transition-colors bg-white/90 backdrop-blur-xl border-b border-[#68005F]/8 shadow-[0_6px_24px_-14px_rgba(74,0,79,0.12)]">
+    <header className="sticky top-0 z-30 pt-[max(10px,env(safe-area-inset-top))] transition-colors bg-[#FFFFFF] border-b border-[#68005F]/8 shadow-[0_6px_24px_-14px_rgba(74,0,79,0.12)]">
       <div className="w-full h-[54px] px-4 sm:px-6 flex items-center justify-between gap-2">
         {isRoot ? (
           <>

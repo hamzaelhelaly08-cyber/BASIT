@@ -52,7 +52,7 @@ export const ExclusivePromoWelcomeModal: React.FC<ExclusivePromoWelcomeModalProp
         className="relative w-full max-w-[412px] max-h-[92dvh] overflow-y-auto rounded-[28px] border border-[#D000A8]/25 bg-white text-[#111111] shadow-2xl"
       >
         {/* Clean White Top Header with BASIT Logo & Giant 10% Badge */}
-        <div className="relative px-4 pt-4 pb-5 rounded-b-[28px] bg-[#FAF9F6] border-b border-[#D000A8]/18 text-[#111111]">
+        <div className="relative px-4 pt-4 pb-5 rounded-b-[28px] bg-[#FFFFFF] border-b border-[#D000A8]/18 text-[#111111]">
           {/* Close Button (>=44px touch target) */}
           <button
             type="button"
@@ -112,7 +112,7 @@ export const ExclusivePromoWelcomeModal: React.FC<ExclusivePromoWelcomeModalProp
         {/* Body Content */}
         <div className="p-4 space-y-3.5">
           {/* Attached Promotional Visual — Unaltered, Clean Frame */}
-          <div className="rounded-[20px] overflow-hidden border border-[#D000A8]/22 bg-[#FAF9F6] shadow-xs">
+          <div className="rounded-[20px] overflow-hidden border border-[#D000A8]/22 bg-[#FFFFFF] shadow-xs">
             <img
               src={EXCLUSIVE_PROMO_AD_IMAGE}
               alt={
@@ -126,7 +126,7 @@ export const ExclusivePromoWelcomeModal: React.FC<ExclusivePromoWelcomeModalProp
           </div>
 
           {/* Beneficiary Attribution Card */}
-          <div className="rounded-[18px] px-3.5 py-2.5 bg-[#FAF9F6] border border-[#D000A8]/22 flex items-start gap-2.5">
+          <div className="rounded-[18px] px-3.5 py-2.5 bg-[#FFFFFF] border border-[#D000A8]/22 flex items-start gap-2.5">
             <span className="w-9 h-9 rounded-xl basit-icon-frame-3d text-[#68005F] flex items-center justify-center shrink-0 mt-0.5">
               <Building2 className="w-4.5 h-4.5" />
             </span>
@@ -136,7 +136,7 @@ export const ExclusivePromoWelcomeModal: React.FC<ExclusivePromoWelcomeModalProp
           </div>
 
           {/* 3 Featured Products Clear Listing */}
-          <div className="rounded-[20px] p-3 bg-[#FAF9F6] border border-[#D000A8]/22 space-y-2">
+          <div className="rounded-[20px] p-3 bg-[#FFFFFF] border border-[#D000A8]/22 space-y-2">
             <div className="text-xs font-black text-[#68005F]">
               {isRtl ? 'المنتجات المشمولة في العرض الحصري:' : 'Featured Exclusive Products:'}
             </div>
@@ -162,7 +162,7 @@ export const ExclusivePromoWelcomeModal: React.FC<ExclusivePromoWelcomeModalProp
             className={`rounded-[16px] px-3 py-2.5 border flex items-center gap-2.5 text-xs ${
               eligibility.isEligible
                 ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
-                : 'bg-[#FAF9F6] border-[#D000A8]/22 text-[#111111]'
+                : 'bg-[#FFFFFF] border-[#D000A8]/22 text-[#111111]'
             }`}
           >
             {eligibility.isEligible ? (
@@ -188,7 +188,7 @@ export const ExclusivePromoWelcomeModal: React.FC<ExclusivePromoWelcomeModalProp
           <button
             type="button"
             onClick={onClose}
-            className="w-full min-h-[44px] rounded-xl text-xs font-bold text-[#111111] bg-[#FAF9F6] hover:bg-white border border-[#D000A8]/25 transition-colors cursor-pointer"
+            className="w-full min-h-[44px] rounded-xl text-xs font-bold text-[#111111] bg-[#FFFFFF] hover:bg-white border border-[#D000A8]/25 transition-colors cursor-pointer"
           >
             {isRtl ? 'إغلاق والانتقال للتطبيق' : 'Close & Continue to App'}
           </button>

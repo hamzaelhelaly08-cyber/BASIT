@@ -43,7 +43,7 @@ export const SectorDetailView: React.FC<SectorDetailViewProps> = ({
       {/* Standalone Sector Hero Banner */}
       <section aria-label={sector.titleAr}>
         <div className="rounded-[24px] overflow-hidden bg-white border border-[#D000A8]/25 shadow-sm">
-          <div className="w-full h-52 sm:h-64 bg-[#FAF9F6]">
+          <div className="w-full h-52 sm:h-64 bg-[#FFFFFF]">
             <SectorMediaImage
               src={sector.imageUrl}
               alt={sector.imageAltAr}
@@ -239,7 +239,7 @@ export const SectorDetailView: React.FC<SectorDetailViewProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('sectors')}
-          className="min-h-[48px] px-4 py-3 rounded-2xl bg-[#FAF9F6] border border-[#D000A8]/25 text-[#68005F] text-xs font-extrabold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          className="min-h-[48px] px-4 py-3 rounded-2xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-xs font-extrabold flex items-center justify-center gap-2 transition-colors cursor-pointer"
         >
           <LayoutGrid className="w-4 h-4 shrink-0" strokeWidth={1.85} />
           <span>جميع القطاعات</span>

@@ -114,7 +114,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
               <span className="font-black text-base sm:text-xl tracking-tight text-[#68005F] whitespace-nowrap">
                 CATERING <span className="text-[#9B0087]">EGYPT</span>
               </span>
-              <span className="hidden sm:inline-block text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded bg-[#FAF9FB] text-[#68005F] border border-[#D000A8]/25">
+              <span className="hidden sm:inline-block text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded bg-[#FFFFFF] text-[#68005F] border border-[#D000A8]/25">
                 الوطنية اللوجستية
               </span>
             </div>
@@ -125,7 +125,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
         </div>
 
         {/* Zone 2: Navigation View Switcher (Desktop & Tablet) */}
-        <div className="hidden lg:flex items-center gap-1 bg-[#FAF9FB] p-1 rounded-xl border border-[#D000A8]/20 text-xs font-bold">
+        <div className="hidden lg:flex items-center gap-1 bg-[#FFFFFF] p-1 rounded-xl border border-[#D000A8]/20 text-xs font-bold">
           <button
             onClick={() => onChangeView('public')}
             className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
@@ -309,7 +309,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
                           }}
                           className={`w-full flex items-start gap-3 p-2.5 rounded-xl text-start transition-all cursor-pointer ${
                             isSelected 
-                              ? 'bg-[#FAF9FB] border border-[#68005F]' 
+                              ? 'bg-[#FFFFFF] border border-[#68005F]' 
                               : 'hover:bg-[#FAF9FB] border border-transparent'
                           }`}
                         >
@@ -385,7 +385,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
 
       {/* Category Pills (Visible when in Admin view) */}
       {currentView === 'admin' && (
-        <div className="bg-[#FAF9FB] border-t border-[#D000A8]/15 px-4 sm:px-6 lg:px-8 py-2 overflow-x-auto">
+        <div className="bg-[#FFFFFF] border-t border-[#D000A8]/15 px-4 sm:px-6 lg:px-8 py-2 overflow-x-auto">
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
             <div className="flex items-center gap-1.5 min-w-max">
               {categories.map((cat) => {
