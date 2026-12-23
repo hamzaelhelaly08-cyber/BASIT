@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import type { User } from 'firebase/auth';
 import { onAuthStateChanged } from 'firebase/auth';
 import { CheckCircle2 } from 'lucide-react';
@@ -2097,6 +2098,7 @@ export default function App() {
           )}
         </div>
       </div>
+      <Analytics />
     </OwnerCmsProvider>
   );
 }
