@@ -29,6 +29,7 @@ import {
   HealthyProgramJourneyView,
   type SubscriptionBillingCycle,
 } from './HealthyProgramJourneyView';
+import { WorkerCalorieCalculator } from './WorkerCalorieCalculator';
 
 interface BasitHealthySectorViewProps {
   lang: LanguageCode;
@@ -233,6 +234,14 @@ export const BasitHealthySectorView: React.FC<BasitHealthySectorViewProps> = ({
               </span>
             </button>
           </div>
+
+          {/* Interactive Worker Daily Calorie & Macro Calculator */}
+          <WorkerCalorieCalculator
+            lang={lang}
+            currencyLabel={currencyLabel}
+            onSelectProgram={(programId) => setActiveProgramId(programId)}
+            onRequestQuote={onRequestHealthyQuote}
+          />
 
           {/* 2. Main Packages Horizontal Edge-to-Edge Strip + View All */}
           <section className="space-y-3">
