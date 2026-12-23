@@ -19,6 +19,7 @@ import sevenStarBuffetImg from '../../assets/images/basit_catering_buffet_179584
 import chefToqueFactoryImg from '../../assets/images/chef_toque_factory_card_1797267472429.jpg';
 import factorySystemImg from '../../assets/images/sector_factory_system_1795835811281.jpg';
 import businessSectorImg from '../../assets/images/sector_basit_business_1795835809972.jpg';
+import { GnhExportAppIcon } from '../GnhExportAppIcon';
 
 const GNH_OFFICIAL_BANNER_IMG = '/assets/aistudio/Gemini_Generated_Image_nqu3ubnqu3ubnqu3_49b644c0.jpeg';
 
@@ -427,6 +428,9 @@ export const SectorsHubView: React.FC<SectorsHubViewProps> = ({
               className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
             />
             <div aria-hidden="true" className="absolute inset-0 basit-scrim-plum" />
+            <div className="absolute top-2.5 end-2.5 drop-shadow-[0_6px_12px_rgba(3,40,28,0.55)]">
+              <GnhExportAppIcon size={48} showCaption={false} />
+            </div>
             <div className="absolute inset-x-0 bottom-0 p-4 text-white space-y-0.5">
               <h3 className="text-xs sm:text-sm font-black text-white truncate">
                 {isRtl ? 'حصاد النيل الأخضر' : 'Green Nile Harvest'}

@@ -5,21 +5,75 @@ import {
   UserRound,
   ArrowLeft,
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
   ChevronDown,
   Building2,
   X,
   Menu,
   ShoppingCart,
+  ChefHat,
+  Handshake,
+  Leaf,
+  Factory,
+  ClipboardList,
+  CreditCard,
+  CookingPot,
+  Heart,
+  FileCheck2,
 } from 'lucide-react';
+
+const Clock247Icon: React.FC<{ className?: string; strokeWidth?: number }> = ({
+  className = '',
+  strokeWidth = 2.25,
+}) => (
+  <svg
+    viewBox="0 0 28 28"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    className={className}
+  >
+    {/* Subtle clock dial tint */}
+    <circle cx="14" cy="14" r="10.2" fill="currentColor" fillOpacity="0.1" />
+    {/* Continuous 24/7 clockwise arrow arc */}
+    <path
+      d="M17.2 4.3A10.2 10.2 0 1 1 6.7 7.0"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+    />
+    {/* Clockwise arrow tip */}
+    <path
+      d="M14.2 1.9L17.9 4.2L15.4 7.3"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    {/* Minimal clock dial ticks (6 & 9 o'clock) */}
+    <line x1="14" y1="21.9" x2="14" y2="23.2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    <line x1="4.8" y1="14" x2="6.1" y2="14" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    <line x1="21.9" y1="14" x2="23.2" y2="14" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    {/* Crisp bold 24/7 label inside the clock face */}
+    <text
+      x="14"
+      y="16.9"
+      textAnchor="middle"
+      fill="currentColor"
+      fontSize="7.6"
+      fontWeight="900"
+      fontFamily="Plus Jakarta Sans, system-ui, -apple-system, sans-serif"
+      letterSpacing="-0.45"
+    >
+      24/7
+    </text>
+  </svg>
+);
 import type { LanguageCode, CentralKitchenId } from '../data/phase1Data';
 import type { SmartAlertItem } from '../services/smartNotificationsService';
 import { BASIT_OFFICIAL_LOGO_PNG } from './BasitBrandMark';
 import type { AndroidModalType } from './AndroidCateringModals';
 import {
   BASET_ENTERTAINMENT_HERO_ASSET,
-  BASIT_FRIDAY_EXCLUSIVE_OFFER_ASSET,
   BASIT_OFFICIAL_CARD_ASSET,
   BASIT_UMRAH_YEAR_ROUND_POSTER_ASSET,
 } from '../data/basetBenefitsData';
@@ -28,18 +82,15 @@ import {
   GNH_OFFICIAL_EMBLEM,
   REAL_ICON_IMAGES,
 } from '../data/realisticIcons';
+import { GnhExportAppIcon } from './GnhExportAppIcon';
 
 import promoFactoryCateringImg from '../assets/images/promo_factory_catering_campaign_1797683206322.jpg';
 import promoSportsNutritionImg from '../assets/images/promo_sports_nutrition_campaign_1797683207019.jpg';
 import promoHospitalityBuffetImg from '../assets/images/promo_hospitality_buffet_campaign_1797683207852.jpg';
 import promoAgriExportImg from '../assets/images/promo_agri_export_campaign_1797683208617.jpg';
-import healthyProgramImg from '../assets/images/program_fit_life_1797153734494.jpg';
-import cateringVipImg from '../assets/images/catering_vip_spread_1794513442775.jpg';
-import sevenStarBuffetImg from '../assets/images/basit_catering_buffet_1795841338773.jpg';
-import chefToqueFactoryImg from '../assets/images/chef_toque_factory_card_1797267472429.jpg';
-import factorySystemImg from '../assets/images/sector_factory_system_1795835811281.jpg';
 
-const GNH_OFFICIAL_BANNER_IMG = '/assets/aistudio/Gemini_Generated_Image_nqu3ubnqu3ubnqu3_49b644c0.jpeg';
+const BASIT_FRIDAY_BANNER_SRC =
+  '/assets/aistudio/basit_friday_offers_banner_transparent.png';
 
 interface Phase1HomeViewProps {
   lang: LanguageCode;
@@ -126,11 +177,12 @@ function useManualSwipeCarousel(itemCount: number) {
     };
   }, []);
 
-  const findClosestIndex = useCallback(() => {
+  const applyCoverflowTransforms = useCallback(() => {
     const container = scrollerRef.current;
     if (!container) return 0;
     const containerRect = container.getBoundingClientRect();
     const containerCenter = containerRect.left + containerRect.width / 2;
+    const halfWidth = Math.max(180, containerRect.width * 0.62);
 
     let closestIdx = 0;
     let minDist = Number.POSITIVE_INFINITY;
@@ -139,6 +191,19 @@ function useManualSwipeCarousel(itemCount: number) {
       if (!el) continue;
       const rect = el.getBoundingClientRect();
       const cardCenter = rect.left + rect.width / 2;
+      const rawOffset = (cardCenter - containerCenter) / halfWidth;
+      const clamped = Math.max(-1.35, Math.min(1.35, rawOffset));
+      const absOff = Math.abs(clamped);
+
+      // Subtle, buttery-smooth 3D rotating deck angle responding live to finger swipe
+      const rotateY = -clamped * 18;
+      const scale = Math.max(0.84, 1 - absOff * 0.12);
+      const opacity = Math.max(0.68, 1 - absOff * 0.24);
+      const translateZ = -absOff * 36;
+      el.style.transform = `perspective(920px) translateZ(${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      el.style.opacity = opacity.toFixed(2);
+      el.style.zIndex = String(Math.round((1.5 - Math.min(1.5, absOff)) * 10));
+
       const dist = Math.abs(cardCenter - containerCenter);
       if (dist < minDist) {
         minDist = dist;
@@ -148,14 +213,25 @@ function useManualSwipeCarousel(itemCount: number) {
     return closestIdx;
   }, [itemCount]);
 
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      applyCoverflowTransforms();
+    });
+    window.addEventListener('resize', applyCoverflowTransforms);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener('resize', applyCoverflowTransforms);
+    };
+  }, [applyCoverflowTransforms]);
+
   const handleScroll = useCallback(() => {
     if (scrollRafRef.current !== null) return;
     scrollRafRef.current = window.requestAnimationFrame(() => {
       scrollRafRef.current = null;
-      const closestIdx = findClosestIndex();
+      const closestIdx = applyCoverflowTransforms();
       setActiveIdx((prev) => (prev === closestIdx ? prev : closestIdx));
     });
-  }, [findClosestIndex]);
+  }, [applyCoverflowTransforms]);
 
   const scrollToIndex = useCallback(
     (idx: number) => {
@@ -240,7 +316,7 @@ function useManualSwipeCarousel(itemCount: number) {
     if (container) {
       delete container.dataset.dragging;
       if (moved) {
-        const nearest = findClosestIndex();
+        const nearest = applyCoverflowTransforms();
         scrollToIndex(nearest);
       }
     }
@@ -291,10 +367,25 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
   const promoCampaigns: PromoCampaignCard[] = useMemo(
     () => [
       {
+        id: 'friday_offers_hero',
+        kind: 'full_poster',
+        posterFit: 'contain',
+        posterBg: 'bg-transparent',
+        titleAr: 'عروض الجمعة — اغتنم الفرصة الآن',
+        titleEn: 'Friday Offers — Grab Yours Now',
+        subAr: 'خصومات ومزايا حصرية متجددة كل جمعة',
+        subEn: 'Exclusive bundles refreshed every Friday',
+        ctaAr: 'اغتنم الفرصة الآن',
+        ctaEn: 'Explore Offers',
+        ctaTone: 'gold',
+        image: BASIT_FRIDAY_BANNER_SRC,
+        onClick: () => onNavigateSection('offers'),
+      },
+      {
         id: 'umrah_year_round',
         kind: 'full_poster',
         posterFit: 'contain',
-        posterBg: 'bg-gradient-to-b from-[#FFFFFF] via-[#FFFFFF] to-[#FFFFFF]',
+        posterBg: 'bg-[#FFFFFF]',
         tagAr: 'عمرة طوال العام',
         tagEn: 'Year-Round Umrah',
         titleAr: 'عمرة طوال العام مع تطبيق باسط لعملائه المتعاقدين',
@@ -306,6 +397,53 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
         ctaTone: 'magenta',
         image: BASIT_UMRAH_YEAR_ROUND_POSTER_ASSET,
         onClick: () => onNavigateSection('offers'),
+      },
+      {
+        id: 'sports_academies',
+        kind: 'photo',
+        tagAr: 'لاعبي الكورة والرياضيين',
+        tagEn: 'Football & Athletes',
+        titleAr: 'برامج تغذية اللاعبين والأكاديميات المعتمدة',
+        titleEn: 'Athlete Nutrition & Club Catering',
+        subAr: 'وجبات محسوبة البروتين والسعرات يومياً',
+        subEn: 'Macro-calibrated menus for teams & clubs',
+        ctaAr: 'استكشف البرامج',
+        ctaEn: 'Explore Plans',
+        ctaTone: 'gold',
+        image: promoSportsNutritionImg,
+        onClick: () => onNavigateSection('healthy'),
+      },
+      {
+        id: 'basit_card_benefits',
+        kind: 'full_poster',
+        posterFit: 'contain',
+        posterBg: 'bg-[#FFFFFF]',
+        tagAr: 'كارت باسط للمزايا',
+        tagEn: 'BASIT Benefits Card',
+        titleAr: 'كارت باسط للمزايا والخصومات الرسمية',
+        titleEn: 'Official BASIT Benefits Card',
+        subAr: 'مزايا غذائية وترفيهية وخصومات فورية للموظفين والأسر',
+        subEn: 'Food, family leisure & instant employee perks',
+        ctaAr: 'تفعيل واستكشاف الكارت',
+        ctaEn: 'Open BASIT Card',
+        ctaTone: 'magenta',
+        image: BASIT_OFFICIAL_CARD_ASSET,
+        onClick: () => onNavigateSection('baset_card'),
+      },
+      {
+        id: 'family_entertainment_perk',
+        kind: 'photo',
+        tagAr: 'مزايا الترفيه والرحلات',
+        tagEn: 'Entertainment & Trips',
+        titleAr: 'عالم ترفيه العائلة · سيرك · سينما · مصايف',
+        titleEn: 'Family Leisure · Circus · Cinema · Resorts',
+        subAr: 'مزايا وخصومات خاصة لحاملي كارت باسط',
+        subEn: 'Special perks for BASIT cardholders',
+        ctaAr: 'تصفح المزايا',
+        ctaEn: 'Browse Perks',
+        ctaTone: 'gold',
+        image: BASET_ENTERTAINMENT_HERO_ASSET,
+        onClick: () => onNavigateSection('entertainment'),
       },
       {
         id: 'factory_supply',
@@ -341,36 +479,6 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
         onClick: () => onNavigateSection('menus'),
       },
       {
-        id: 'sports_academies',
-        kind: 'photo',
-        tagAr: 'الملاعب والأكاديميات الرياضية',
-        tagEn: 'Sports & Academies',
-        titleAr: 'برامج تغذية اللاعبين والأكاديميات المعتمدة',
-        titleEn: 'Athlete Nutrition & Club Catering',
-        subAr: 'وجبات محسوبة البروتين والسعرات يومياً',
-        subEn: 'Macro-calibrated menus for teams & clubs',
-        ctaAr: 'استكشف البرامج',
-        ctaEn: 'Explore Plans',
-        ctaTone: 'gold',
-        image: promoSportsNutritionImg,
-        onClick: () => onNavigateSection('healthy'),
-      },
-      {
-        id: 'friday_exclusive',
-        kind: 'full_poster',
-        posterFit: 'cover',
-        posterBg: 'bg-[#38003C]',
-        titleAr: 'عرض الجمعة الحصري في جميع الفعاليات',
-        titleEn: 'Exclusive Friday Event Bundle',
-        subAr: 'تصفح العروض الحصرية المتجددة كل يوم جمعة',
-        subEn: 'Exclusive bundles refreshed every Friday',
-        ctaAr: 'تصفح عروض الجمعة',
-        ctaEn: 'Friday Offers',
-        ctaTone: 'gold',
-        image: BASIT_FRIDAY_EXCLUSIVE_OFFER_ASSET,
-        onClick: () => onNavigateSection('offers'),
-      },
-      {
         id: 'gnh_export',
         kind: 'photo',
         tagAr: 'حصاد النيل الأخضر',
@@ -389,116 +497,112 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
     [onNavigateSection, onOpenCateringModal]
   );
 
-  const destinationCards: DestinationPromoCard[] = useMemo(
+  const coreHomeIcons = useMemo(
     () => [
       {
-        id: 'dest_factories',
-        tagAr: 'إعاشة وتوريد',
-        tagEn: 'Catering & Supply',
-        titleAr: 'توريد المصانع والهيئات',
-        titleEn: 'Factory & Corp Supply',
-        subAr: 'وجبات تعاقدية يومية ومطابخ مركزية معتمدة',
-        subEn: 'Daily contract meals & central kitchens',
-        image: factorySystemImg,
-        emblem: REAL_ICON_IMAGES.factory,
-        onClick: () => onNavigateSection('central_kitchens'),
-      },
-      {
-        id: 'dest_entertainment',
-        tagAr: 'بهجة وترفيه',
-        tagEn: 'Family Leisure',
-        titleAr: 'عالم ترفيه العائلة والرحلات',
-        titleEn: 'Family Entertainment & Trips',
-        subAr: 'سيرك · سينما · بارك إيجيبت · مصايف وعمرة',
-        subEn: 'Circus · Cinema · Theme Parks · Resorts',
-        image: BASET_ENTERTAINMENT_HERO_ASSET,
-        emblem: REAL_ICON_IMAGES.circus,
-        onClick: () => onNavigateSection('entertainment'),
-      },
-      {
-        id: 'dest_healthy',
-        tagAr: 'تغذية متوازنة',
-        tagEn: 'Balanced Plans',
-        titleAr: 'برامج باسط هيلثي',
-        titleEn: 'BASIT Healthy Programs',
-        subAr: 'وجبات محسوبة السعرات للموظفين والرياضيين',
-        subEn: 'Calorie-counted plans for staff & athletes',
-        image: healthyProgramImg,
-        emblem: REAL_ICON_IMAGES.basitHealthy,
-        emblemContain: true,
-        onClick: () => onNavigateSection('healthy'),
-      },
-      {
-        id: 'dest_card',
-        tagAr: 'كارت المزايا الرسمي',
-        tagEn: 'Official Member Card',
-        titleAr: 'كارت باسط للمزايا والخصومات',
-        titleEn: 'Official BASIT Benefits Card',
-        subAr: 'الوجه والظهر · تفعيل ومتابعة فورية',
-        subEn: 'Front & back · Instant activation',
-        image: BASIT_OFFICIAL_CARD_ASSET,
-        fitMode: 'contain',
-        bgTone: 'bg-[#FFFFFF]',
-        onClick: () => onNavigateSection('baset_card'),
-      },
-      {
-        id: 'dest_hospitality',
-        tagAr: 'بوفيهات 5 نجوم',
-        tagEn: '5-Star Buffets',
-        titleAr: 'تنظيم الضيافة والمؤتمرات والمنيوهات',
-        titleEn: 'Hospitality, Buffets & Menus',
-        subAr: 'حفلات، مؤتمرات، قاعات، وبوفيهات فاخرة',
-        subEn: 'Conferences, galas & tailored menus',
-        image: cateringVipImg,
-        emblem: REAL_ICON_IMAGES.proCateringBuffet,
-        emblemContain: true,
-        onClick: () => onNavigateSection('menus'),
-      },
-      {
-        id: 'dest_export',
-        tagAr: 'حصاد النيل الأخضر',
-        tagEn: 'Green Nile Harvest',
-        titleAr: 'تصدير الحاصلات الزراعية',
-        titleEn: 'Agricultural Export',
-        subAr: 'أعلى معايير الجودة للتصدير من مصر',
-        subEn: 'Export-grade supervision from Egypt',
-        image: GNH_OFFICIAL_BANNER_IMG,
-        emblem: GNH_OFFICIAL_EMBLEM,
-        emblemContain: true,
-        onClick: () => onNavigateSection('gnh_export'),
-      },
-      {
-        id: 'dest_zero',
-        tagAr: 'عمولة 0%',
-        tagEn: '0% Commission',
-        titleAr: 'باسط زيرو للمطاعم الناشئة',
-        titleEn: 'BASIT ZERO Restaurant Growth',
-        subAr: 'استشارات، تشغيل وتوريد لنمو مطعمك',
-        subEn: 'Growth & supply for emerging kitchens',
-        image: chefToqueFactoryImg,
-        emblem: BASIT_ZERO_OFFICIAL_EMBLEM,
-        emblemContain: true,
+        id: 'core_startup_restaurants',
+        Icon: ChefHat,
+        colorClass: 'text-[#68005F]',
+        fillClass: 'fill-[#68005F]/12',
+        labelAr: 'تطوير المطاعم',
+        labelEn: 'Restaurant Growth',
         onClick: () => onNavigateSection('basit_zero'),
       },
       {
-        id: 'dest_meals',
-        tagAr: 'إطعام وإغاثة',
-        tagEn: 'Meals & Charity',
-        titleAr: 'وجبات باسط والخير اليومية',
-        titleEn: 'BASIT Meals & Charity',
-        subAr: 'وجبات ساخنة ومبادرات إطعام متواصلة',
-        subEn: 'Hot meal boxes & daily relief programs',
-        image: sevenStarBuffetImg,
-        emblem: REAL_ICON_IMAGES.basitMeals,
-        emblemContain: true,
+        id: 'core_agri_export',
+        Icon: Handshake,
+        colorClass: 'text-[#065F46]',
+        fillClass: 'fill-[#065F46]/12',
+        labelAr: 'استشارات وتصدير',
+        labelEn: 'Export & Advisory',
+        onClick: () => onNavigateSection('gnh_export'),
+      },
+      {
+        id: 'core_healthy',
+        Icon: Leaf,
+        colorClass: 'text-[#16A34A]',
+        fillClass: 'fill-[#16A34A]/18',
+        labelAr: 'باقات الهيلثي',
+        labelEn: 'Healthy Plans',
+        onClick: () => onNavigateSection('healthy'),
+      },
+      {
+        id: 'core_factory_supply',
+        Icon: Factory,
+        colorClass: 'text-[#68005F]',
+        fillClass: 'fill-[#68005F]/12',
+        labelAr: 'باقات توريد للشركات',
+        labelEn: 'Corporate Supply',
+        onClick: () => onNavigateSection('factory'),
+      },
+      {
+        id: 'core_meal_menu_order',
+        Icon: ClipboardList,
+        colorClass: 'text-[#7E22CE]',
+        fillClass: 'fill-[#7E22CE]/12',
+        labelAr: 'طلب منيو توريد',
+        labelEn: 'Order Supply Menu',
+        onClick: () => onNavigateSection('menus'),
+      },
+      {
+        id: 'core_emergency_meals',
+        Icon: Clock247Icon,
+        colorClass: 'text-[#DC2626]',
+        fillClass: '',
+        labelAr: 'وجبات طارئة',
+        labelEn: 'Emergency Meals',
+        onClick: () =>
+          onOpenCateringModal
+            ? onOpenCateringModal('emergency_catering')
+            : onNavigateSection('baset_meals'),
+      },
+      {
+        id: 'core_activate_card',
+        Icon: CreditCard,
+        colorClass: 'text-[#68005F]',
+        fillClass: 'fill-[#68005F]/14',
+        labelAr: 'كارت باسط',
+        labelEn: 'BASIT Card',
+        onClick: () => onNavigateSection('baset_card'),
+      },
+      {
+        id: 'core_apply_kitchen',
+        Icon: CookingPot,
+        colorClass: 'text-[#475569]',
+        fillClass: 'fill-[#475569]/12',
+        labelAr: 'قدم مطبخ مركزي',
+        labelEn: 'Join as Kitchen',
+        onClick: () =>
+          onOpenCateringModal
+            ? onOpenCateringModal('kitchen_partner_apply')
+            : onNavigateSection('join_kitchen'),
+      },
+      {
+        id: 'core_charity_menu',
+        Icon: Heart,
+        colorClass: 'text-[#D000A8]',
+        fillClass: 'fill-[#D000A8]/85',
+        labelAr: 'منيو أعمال الخير',
+        labelEn: 'Charity Menu',
         onClick: () => onNavigateSection('baset_meals'),
       },
+      {
+        id: 'core_quote_tasting',
+        Icon: FileCheck2,
+        colorClass: 'text-[#68005F]',
+        fillClass: 'fill-[#68005F]/12',
+        labelAr: 'طلب عرض سعر وتيست',
+        labelEn: 'Quote & Tasting',
+        onClick: () =>
+          onOpenCateringModal
+            ? onOpenCateringModal('quote_tasting')
+            : onNavigateSection('quotation'),
+      },
     ],
-    [onNavigateSection]
+    [onNavigateSection, onOpenCateringModal]
   );
 
   const promoCarousel = useManualSwipeCarousel(promoCampaigns.length);
-  const destCarousel = useManualSwipeCarousel(destinationCards.length);
 
   const searchDirectory = useMemo(
     () => [
@@ -1000,14 +1104,18 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                     className="w-full min-h-[48px] px-3 py-2 rounded-2xl hover:bg-[#FAF9F6] text-start flex items-center justify-between gap-2.5 cursor-pointer transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <img
-                        src={res.image}
-                        alt={isRtl ? res.titleAr : res.titleEn}
-                        referrerPolicy="no-referrer"
-                        className={`w-10 h-10 shrink-0 basit-joy-icon ${
-                          res.contain ? 'object-contain' : 'object-cover rounded-xl'
-                        }`}
-                      />
+                      {res.id === 'gnh_export' ? (
+                        <GnhExportAppIcon size={40} showCaption={false} />
+                      ) : (
+                        <img
+                          src={res.image}
+                          alt={isRtl ? res.titleAr : res.titleEn}
+                          referrerPolicy="no-referrer"
+                          className={`w-10 h-10 shrink-0 basit-joy-icon ${
+                            res.contain ? 'object-contain' : 'object-cover rounded-xl'
+                          }`}
+                        />
+                      )}
                       <span className="text-xs font-black text-[#111111] leading-snug">
                         {isRtl ? res.titleAr : res.titleEn}
                       </span>
@@ -1020,43 +1128,11 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
           )}
         </section>
 
-        {/* 3. OFFERS & CAMPAIGNS — 100% MANUAL FINGER-SWIPE PROMOTIONAL CAROUSEL */}
+        {/* 2. TOP INTERACTIVE 3D FINGER-ROTATABLE PROMO CARD DECK */}
         <section
-          aria-label={isRtl ? 'العروض والمزايا الحصرية' : 'Exclusive Offers & Campaigns'}
-          className="space-y-3.5"
+          aria-label={isRtl ? 'الكروت الإعلانية والمزايا التفاعلية' : 'Interactive Promo & Perks Deck'}
+          className="pt-0.5"
         >
-          <div className="px-4 sm:px-7 flex items-center justify-between gap-3">
-            <div className="space-y-0.5">
-              <h2 className="text-base sm:text-lg font-black text-[#111111]">
-                {isRtl ? 'العروض والمزايا الحصرية' : 'Exclusive Offers & Campaigns'}
-              </h2>
-              <p className="text-[11px] font-bold text-[#68005F]/75">
-                {isRtl ? 'اسحب بإصبعك يميناً ويساراً لتصفح الكروت' : 'Swipe left or right to browse offer cards'}
-              </p>
-            </div>
-
-            <div className="flex items-center gap-1.5 shrink-0" dir="ltr">
-              <button
-                type="button"
-                onClick={() => promoCarousel.scrollToIndex(promoCarousel.activeIdx - 1)}
-                aria-label={isRtl ? 'العرض السابق' : 'Previous offer'}
-                className="w-8 h-8 rounded-full bg-white text-[#68005F] shadow-xs border border-[#68005F]/15 flex items-center justify-center cursor-pointer hover:bg-[#FAF6FA] active:scale-95 transition-transform"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <span className="w-5 h-1.5 rounded-full bg-[#68005F]" aria-hidden="true" />
-              <button
-                type="button"
-                onClick={() => promoCarousel.scrollToIndex(promoCarousel.activeIdx + 1)}
-                aria-label={isRtl ? 'العرض التالي' : 'Next offer'}
-                className="w-8 h-8 rounded-full bg-white text-[#68005F] shadow-xs border border-[#68005F]/15 flex items-center justify-center cursor-pointer hover:bg-[#FAF6FA] active:scale-95 transition-transform"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* Native finger-swipeable horizontal scroll-snap track with mathematically centered peeking side cards */}
           <div
             ref={promoCarousel.scrollerRef}
             onScroll={promoCarousel.handleScroll}
@@ -1068,10 +1144,11 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
             onMouseMove={promoCarousel.onMouseMove}
             onMouseUp={promoCarousel.onMouseEnd}
             onMouseLeave={promoCarousel.onMouseEnd}
-            className="basit-swipe-track basit-promo-track scrollbar-none flex items-stretch gap-3 sm:gap-4 py-2 cursor-grab active:cursor-grabbing"
+            className="basit-swipe-track basit-promo-track scrollbar-none flex items-stretch gap-2.5 sm:gap-4 py-2 cursor-grab active:cursor-grabbing"
           >
             {promoCampaigns.map((card, idx) => {
               const isActive = idx === promoCarousel.activeIdx;
+              const isTransparentHero = card.id === 'friday_offers_hero';
               return (
                 <button
                   key={card.id}
@@ -1088,253 +1165,63 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
                     card.onClick();
                   }}
                   aria-label={isRtl ? card.titleAr : card.titleEn}
-                  className={`basit-swipe-card basit-promo-card relative shrink-0 snap-center aspect-[2/1] min-h-[176px] sm:min-h-[248px] rounded-[24px] overflow-hidden border-2 transition-transform duration-200 ease-out cursor-pointer ${
-                    isActive
-                      ? 'border-[#C88C16]/75 shadow-[0_20px_44px_-14px_rgba(104,0,95,0.34)] scale-100 opacity-100'
-                      : 'border-[#C88C16]/30 shadow-md scale-[0.95] opacity-85'
+                  style={{ willChange: 'transform, opacity' }}
+                  className={`basit-swipe-card basit-promo-card relative shrink-0 snap-center aspect-[2/1] min-h-[168px] sm:min-h-[238px] rounded-[22px] overflow-hidden cursor-pointer ${
+                    isTransparentHero
+                      ? 'bg-transparent border-0 shadow-none'
+                      : 'border border-[#C88C16]/45 shadow-[0_16px_34px_-14px_rgba(104,0,95,0.28)] bg-[#FFFFFF]'
                   }`}
                 >
                   {renderCampaignVisual(card, isActive)}
-                  {isActive && (
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-y-0 w-1/3 bg-[linear-gradient(90deg,transparent,rgba(255,217,102,0.26),rgba(255,255,255,0.2),transparent)] basit-gold-gleam"
-                    />
-                  )}
                 </button>
-              );
-            })}
-          </div>
-
-          {/* Centered Carousel Dots */}
-          <div className="flex items-center justify-center gap-2 pt-0.5">
-            {promoCampaigns.map((c, idx) => {
-              const active = idx === promoCarousel.activeIdx;
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => promoCarousel.scrollToIndex(idx)}
-                  aria-label={isRtl ? c.titleAr : c.titleEn}
-                  className={`rounded-full transition-all cursor-pointer ${
-                    active
-                      ? 'w-3.5 h-3.5 bg-[#68005F] ring-2 ring-[#C88C16]/70 ring-offset-2'
-                      : 'w-2.5 h-2.5 bg-[#C5AFC0] hover:bg-[#9B0087]'
-                  }`}
-                />
               );
             })}
           </div>
         </section>
 
-        {/* 4. DESTINATIONS & CORE SECTORS — MANUAL FINGER-SWIPE PROMOTIONAL CARDS CAROUSEL */}
+        {/* 3. PRIMARY APP IDENTITY: COMPACT FRAMELESS FLAT BOLD 4+4+2 CORE ICONS */}
         <section
-          aria-label={isRtl ? 'الوجهات والقطاعات الرئيسية' : 'Destinations & Core Sectors'}
-          className="space-y-3.5"
+          aria-label={isRtl ? 'الأيقونات الأساسية لتطبيق باسط' : 'BASIT Core App Services'}
+          className="px-3 sm:px-7 pt-1 pb-2"
         >
-          <div className="px-4 sm:px-7 flex items-center justify-between gap-3">
-            <div className="space-y-0.5 min-w-0">
-              <h2 className="text-base sm:text-lg font-black text-[#111111]">
-                {isRtl ? 'الوجهات والقطاعات الرئيسية' : 'Destinations & Core Sectors'}
-              </h2>
-              <p className="text-[11px] font-bold text-[#68005F]/75">
-                {isRtl ? 'اسحب بإصبعك لتصفح وجهات باسط' : 'Swipe manually across BASIT destinations'}
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => onNavigateSection('sectors')}
-                className="text-xs font-black text-[#68005F] hover:text-[#D000A8] inline-flex items-center gap-1 cursor-pointer"
-              >
-                <span>{isRtl ? 'الكل' : 'All'}</span>
-                <NavArrow className="w-3.5 h-3.5" />
-              </button>
-              <div className="hidden sm:flex items-center gap-1" dir="ltr">
-                <button
-                  type="button"
-                  onClick={() => destCarousel.scrollToIndex(destCarousel.activeIdx - 1)}
-                  aria-label={isRtl ? 'الوجهة السابقة' : 'Previous destination'}
-                  className="w-8 h-8 rounded-full bg-white text-[#68005F] shadow-xs border border-[#68005F]/15 flex items-center justify-center cursor-pointer hover:bg-[#FAF6FA] active:scale-95 transition-transform"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => destCarousel.scrollToIndex(destCarousel.activeIdx + 1)}
-                  aria-label={isRtl ? 'الوجهة التالية' : 'Next destination'}
-                  className="w-8 h-8 rounded-full bg-white text-[#68005F] shadow-xs border border-[#68005F]/15 flex items-center justify-center cursor-pointer hover:bg-[#FAF6FA] active:scale-95 transition-transform"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div
-            ref={destCarousel.scrollerRef}
-            onScroll={destCarousel.handleScroll}
-            onTouchStart={destCarousel.onTouchStart}
-            onTouchMove={destCarousel.onTouchMove}
-            onTouchEnd={destCarousel.onTouchEnd}
-            onTouchCancel={destCarousel.onTouchEnd}
-            onMouseDown={destCarousel.onMouseDown}
-            onMouseMove={destCarousel.onMouseMove}
-            onMouseUp={destCarousel.onMouseEnd}
-            onMouseLeave={destCarousel.onMouseEnd}
-            className="basit-swipe-track scrollbar-none flex items-stretch gap-3.5 sm:gap-4 px-4 sm:px-7 scroll-px-4 sm:scroll-px-7 py-2 cursor-grab active:cursor-grabbing"
-          >
-            {destinationCards.map((dest, idx) => {
-              const isActive = idx === destCarousel.activeIdx;
-              const isContain = dest.fitMode === 'contain';
+          <div className="grid grid-cols-4 gap-x-2 gap-y-4 sm:gap-x-4 sm:gap-y-5 bg-[#FFFFFF]">
+            {coreHomeIcons.map((item, idx) => {
+              const IconComp = item.Icon;
+              const positionClass =
+                idx === 8 ? 'col-start-2' : idx === 9 ? 'col-start-3' : '';
               return (
                 <button
-                  key={dest.id}
-                  ref={(el) => {
-                    destCarousel.cardRefs.current[idx] = el;
-                  }}
+                  key={item.id}
                   type="button"
-                  onClick={() => {
-                    if (destCarousel.didDrag()) return;
-                    dest.onClick();
-                  }}
-                  className={`basit-swipe-card group relative w-[78%] sm:w-[44%] lg:w-[31%] max-w-[360px] shrink-0 snap-center sm:snap-start rounded-[24px] overflow-hidden text-start cursor-pointer transition-transform duration-200 ease-out active:scale-[0.985] ${
-                    isActive
-                      ? 'shadow-[0_18px_36px_-14px_rgba(104,0,95,0.32)] ring-2 ring-[#C88C16]/55'
-                      : 'shadow-[0_12px_26px_-14px_rgba(104,0,95,0.2)]'
-                  } ${dest.bgTone || 'bg-[#38003C]'}`}
+                  onClick={item.onClick}
+                  style={{ animationDelay: `${idx * 28}ms` }}
+                  aria-label={isRtl ? item.labelAr : item.labelEn}
+                  className={`basit-icon-pop-in group flex flex-col items-center justify-start gap-1.5 bg-transparent border-0 shadow-none p-1 cursor-pointer active:scale-[0.86] transition-transform duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D000A8]/50 rounded-xl ${positionClass}`}
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden">
-                    <img
-                      src={dest.image}
-                      alt={isRtl ? dest.titleAr : dest.titleEn}
-                      draggable={false}
-                      referrerPolicy="no-referrer"
-                      className={`w-full h-full select-none pointer-events-none transition-transform duration-500 group-hover:scale-105 ${
-                        isContain ? 'object-contain p-2 bg-[#FFFFFF]' : 'object-cover object-center'
-                      }`}
-                    />
-                    <div
-                      aria-hidden="true"
-                      className={`absolute inset-0 ${
-                        isContain
-                          ? 'bg-gradient-to-t from-[#38003C]/90 via-[#38003C]/18 to-transparent'
-                          : 'basit-scrim-plum'
-                      }`}
-                    />
-
-                    {/* Top Tag */}
-                    <div className="absolute top-3 start-3">
-                      <span className="px-3 py-1 rounded-full bg-[#68005F]/88 backdrop-blur-md border border-[#FFD966]/70 text-[#FFD966] text-[10px] font-black shadow-sm">
-                        {isRtl ? dest.tagAr : dest.tagEn}
-                      </span>
-                    </div>
-
-                    {/* Optional Circular Realistic Emblem */}
-                    {dest.emblem && (
-                      <div className="absolute top-3 end-3 w-11 h-11 rounded-full p-[2px] bg-gradient-to-br from-[#F5B335] via-[#9B0087] to-[#68005F] shadow-md">
-                        <div className="w-full h-full rounded-full overflow-hidden bg-white flex items-center justify-center">
-                          <img
-                            src={dest.emblem}
-                            alt=""
-                            draggable={false}
-                            referrerPolicy="no-referrer"
-                            className={`w-full h-full select-none pointer-events-none ${
-                              dest.emblemContain ? 'object-contain p-1' : 'object-cover'
-                            }`}
-                          />
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Bottom Copy Overlay */}
-                    <div className="absolute inset-x-0 bottom-0 p-4 text-white flex items-end justify-between gap-2.5">
-                      <div className="min-w-0 space-y-0.5">
-                        <h3 className="text-[14px] sm:text-[15px] font-black text-white leading-snug line-clamp-1">
-                          {isRtl ? dest.titleAr : dest.titleEn}
-                        </h3>
-                        <p className="text-[10.5px] font-semibold text-white/90 line-clamp-1">
-                          {isRtl ? dest.subAr : dest.subEn}
-                        </p>
-                      </div>
-                      <span className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md text-[#FFD966] flex items-center justify-center shrink-0">
-                        <NavArrow className="w-4 h-4" />
-                      </span>
-                    </div>
-                  </div>
+                  <IconComp
+                    strokeWidth={2.25}
+                    className={`w-7 h-7 sm:w-8 sm:h-8 shrink-0 ${item.colorClass} ${item.fillClass} group-hover:scale-110 group-hover:-translate-y-0.5 transition-transform duration-200`}
+                  />
+                  <span className="text-[10.5px] sm:text-[11.5px] font-extrabold text-[#111111] leading-[1.2] text-center max-w-[84px]">
+                    {isRtl ? item.labelAr : item.labelEn}
+                  </span>
                 </button>
               );
             })}
           </div>
-
-          {/* Dots for Destinations Carousel */}
-          <div className="flex items-center justify-center gap-1.5 pt-0.5">
-            {destinationCards.map((d, idx) => {
-              const active = idx === destCarousel.activeIdx;
-              return (
-                <button
-                  key={d.id}
-                  type="button"
-                  onClick={() => destCarousel.scrollToIndex(idx)}
-                  aria-label={isRtl ? d.titleAr : d.titleEn}
-                  className={`rounded-full transition-all cursor-pointer ${
-                    active
-                      ? 'w-5 h-2 bg-[#68005F] ring-1 ring-[#C88C16]/70'
-                      : 'w-2 h-2 bg-[#C5AFC0] hover:bg-[#9B0087]'
-                  }`}
-                />
-              );
-            })}
-          </div>
-        </section>
-
-        {/* 5. SLIM PROMOTIONAL BANNER BELOW */}
-        <section className="px-4 sm:px-7">
-          <button
-            type="button"
-            onClick={() => onNavigateSection('healthy')}
-            className="group w-full rounded-2xl bg-gradient-to-l from-[#FFFFFF] via-[#FFFFFF] to-[#FFFFFF] border border-[#C88C16]/40 hover:border-[#D000A8]/60 shadow-[0_10px_28px_-14px_rgba(104,0,95,0.18)] overflow-hidden flex items-center justify-between gap-3 sm:gap-5 px-3 sm:px-5 py-2.5 text-start cursor-pointer transition-all hover:-translate-y-0.5 active:scale-[0.99]"
-          >
-            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-              <div className="w-20 h-15 sm:w-24 sm:h-17 rounded-xl overflow-hidden shrink-0 shadow-xs bg-[#FFFFFF]">
-                <img
-                  src={healthyProgramImg}
-                  alt={isRtl ? 'باقات وبرامج هيلثي اليومية' : 'Daily Healthy Programs'}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="min-w-0 space-y-0.5">
-                <h3 className="text-[13px] sm:text-base font-black text-[#111111] truncate group-hover:text-[#68005F]">
-                  {isRtl ? 'باقات وبرامج هيلثي اليومية' : 'Daily Healthy Meal Plans'}
-                </h3>
-                <p className="text-[10.5px] sm:text-xs font-semibold text-[#555555] line-clamp-1">
-                  {isRtl
-                    ? 'وجبات محسوبة السعرات للموظفين والمدارس'
-                    : 'Calorie-counted plans for staff & schools'}
-                </p>
-              </div>
-            </div>
-
-            <span className="min-h-[40px] px-4 sm:px-5 py-2 rounded-full bg-gradient-to-r from-[#8C006C] to-[#B0007C] border border-[#FFD966]/70 text-white text-[11px] sm:text-xs font-black inline-flex items-center gap-1.5 shadow-sm shrink-0 whitespace-nowrap group-hover:brightness-105">
-              <span>{isRtl ? 'تصفح الباقات' : 'Browse Plans'}</span>
-              <NavArrow className="w-3.5 h-3.5 text-[#FFD966]" />
-            </span>
-          </button>
         </section>
       </div>
 
       {/* HAMBURGER EXTRA DESTINATIONS DRAWER */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="basit-backdrop-in fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
           onClick={() => setDrawerOpen(false)}
         >
           <div
             dir={isRtl ? 'rtl' : 'ltr'}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[460px] max-h-[84dvh] rounded-t-[28px] sm:rounded-[28px] bg-[#FFFFFF] shadow-2xl flex flex-col overflow-hidden text-[#111111]"
+            className="basit-sheet-up w-full max-w-[460px] max-h-[84dvh] rounded-t-[28px] sm:rounded-[28px] bg-[#FFFFFF] shadow-2xl flex flex-col overflow-hidden text-[#111111]"
           >
             <div className="px-5 py-4 border-b border-[#68005F]/8 flex items-center justify-between gap-2 bg-white">
               <div className="flex items-center gap-3">
@@ -1364,15 +1251,16 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
             </div>
 
             <div className="p-4 overflow-y-auto grid grid-cols-1 gap-2.5 bg-[#FFFFFF]">
-              {searchDirectory.map((item) => (
+              {searchDirectory.map((item, idx) => (
                 <button
                   key={item.id}
                   type="button"
+                  style={{ animationDelay: `${idx * 24}ms` }}
                   onClick={() => {
                     setDrawerOpen(false);
                     item.onClick();
                   }}
-                  className="w-full min-h-[54px] px-4 py-2.5 rounded-2xl bg-white hover:bg-white/80 shadow-[0_8px_20px_-10px_rgba(74,0,79,0.10)] flex items-center justify-between gap-3 text-start cursor-pointer transition-transform active:scale-[0.985]"
+                  className="basit-stagger-in w-full min-h-[54px] px-4 py-2.5 rounded-2xl bg-white hover:bg-white/80 shadow-[0_8px_20px_-10px_rgba(74,0,79,0.10)] flex items-center justify-between gap-3 text-start cursor-pointer transition-transform duration-150 active:scale-[0.975]"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <img

@@ -1,5 +1,4 @@
 import React, { useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { LanguageCode, CentralKitchenId } from '../data/phase1Data';
 
 export interface PurePhotoSlide {
@@ -66,12 +65,6 @@ export const ContinuousPhotoStrip: React.FC<ContinuousPhotoStripProps> = ({
     setTimeout(() => setDidMove(false), 50);
   };
 
-  const scrollByStep = (dir: 'prev' | 'next') => {
-    if (!scrollerRef.current) return;
-    const px = dir === 'next' ? (isRtl ? -280 : 280) : isRtl ? 280 : -280;
-    scrollerRef.current.scrollBy({ left: px, behavior: 'smooth' });
-  };
-
   return (
     <section className="space-y-3">
       {/* Clean Standalone Section Title + 1-line Subtitle OUTSIDE photo frames */}
@@ -83,25 +76,6 @@ export const ContinuousPhotoStrip: React.FC<ContinuousPhotoStripProps> = ({
           <p className="text-xs font-medium text-[#111111]">
             {isRtl ? subtitleAr : subtitleEn}
           </p>
-        </div>
-
-        <div className="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onClick={() => scrollByStep('prev')}
-            className="w-9 h-9 rounded-xl bg-white border border-[#D000A8]/22 hover:border-[#68005F] text-[#68005F] flex items-center justify-center shadow-xs cursor-pointer transition-colors"
-            aria-label="Scroll Previous"
-          >
-            {isRtl ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollByStep('next')}
-            className="w-9 h-9 rounded-xl bg-white border border-[#D000A8]/22 hover:border-[#68005F] text-[#68005F] flex items-center justify-center shadow-xs cursor-pointer transition-colors"
-            aria-label="Scroll Next"
-          >
-            {isRtl ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-          </button>
         </div>
       </div>
 

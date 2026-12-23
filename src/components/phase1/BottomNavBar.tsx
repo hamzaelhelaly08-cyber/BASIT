@@ -89,6 +89,13 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
   const isRtl = lang === 'ar';
   const NavArrow = isRtl ? ArrowLeft : ArrowRight;
   const [moreOpen, setMoreOpen] = useState(false);
+  const activeTabIndex = Math.max(
+    0,
+    NAV_TABS.findIndex((t) => t.matchRoutes.includes(activeRoute))
+  );
+  const indicatorTransform = isRtl
+    ? `translate3d(${-activeTabIndex * 100}%, 0, 0)`
+    : `translate3d(${activeTabIndex * 100}%, 0, 0)`;
 
   const moreItems: {
     route: ExtendedAppRoute;
@@ -175,7 +182,20 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
         aria-label={isRtl ? 'شريط التنقل السفلي' : 'Bottom Tab Bar'}
         className="sticky bottom-0 shrink-0 w-full z-40 bg-[#FFFFFF] border-t border-[#68005F]/10 shadow-[0_-8px_26px_-14px_rgba(74,0,79,0.16)] pb-[env(safe-area-inset-bottom,0px)]"
       >
-        <div className="max-w-[740px] mx-auto grid grid-cols-5 h-[62px] w-full px-1 sm:px-3 items-center gap-0.5">
+        <div className="relative max-w-[740px] mx-auto grid grid-cols-5 h-[62px] w-full px-1 sm:px-3 items-center gap-0.5">
+          {/* Smooth sliding top active indicator bar (RTL & LTR aware) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-1 sm:inset-x-3 top-0 h-[3px] overflow-hidden"
+          >
+            <div
+              style={{ transform: indicatorTransform }}
+              className="basit-nav-indicator w-1/5 h-full flex justify-center"
+            >
+              <span className="w-9 h-full rounded-b-full bg-gradient-to-r from-[#8C006C] via-[#D000A8] to-[#F5B335] shadow-[0_2px_10px_rgba(208,0,168,0.45)]" />
+            </div>
+          </div>
+
           {NAV_TABS.map((tab) => {
             const isActive = tab.matchRoutes.includes(activeRoute);
             const Icon = tab.Icon;
@@ -193,28 +213,23 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
                   }
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className="relative h-[54px] min-w-[44px] flex flex-col items-center justify-center gap-1 px-1 transition-all cursor-pointer active:scale-95"
+                className="relative h-[54px] min-w-[44px] flex flex-col items-center justify-center gap-1 px-1 transition-all duration-150 cursor-pointer active:scale-[0.88]"
               >
                 <span
-                  className={`flex items-center justify-center transition-transform duration-200 ${
-                    isActive ? 'text-[#8C006C] -translate-y-0.5 scale-110' : 'text-[#4A004F]/75'
+                  key={isActive ? `${tab.id}-active` : `${tab.id}-idle`}
+                  className={`flex items-center justify-center transition-colors duration-200 ${
+                    isActive ? 'text-[#8C006C] basit-nav-icon-active' : 'text-[#4A004F]/70'
                   }`}
                 >
                   <Icon className="w-[21px] h-[21px]" strokeWidth={isActive ? 2.4 : 1.9} />
                 </span>
                 <span
-                  className={`text-[10px] sm:text-[10.5px] leading-none whitespace-nowrap truncate max-w-full ${
+                  className={`text-[10px] sm:text-[10.5px] leading-none whitespace-nowrap truncate max-w-full transition-colors duration-200 ${
                     isActive ? 'font-black text-[#68005F]' : 'font-bold text-[#333333]'
                   }`}
                 >
                   {isRtl ? tab.labelAr : tab.labelEn}
                 </span>
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-0 w-8 h-[2.5px] rounded-full bg-gradient-to-r from-[#8C006C] via-[#D000A8] to-[#F5B335]"
-                  />
-                )}
               </button>
             );
           })}
@@ -225,11 +240,11 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
         <div
           dir={isRtl ? 'rtl' : 'ltr'}
           onClick={() => setMoreOpen(false)}
-          className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="basit-backdrop-in fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[460px] max-h-[82dvh] rounded-t-[28px] sm:rounded-[28px] bg-[#FFFFFF] shadow-2xl flex flex-col overflow-hidden text-[#111111]"
+            className="basit-sheet-up w-full max-w-[460px] max-h-[82dvh] rounded-t-[28px] sm:rounded-[28px] bg-[#FFFFFF] shadow-2xl flex flex-col overflow-hidden text-[#111111]"
           >
             <div className="px-5 py-4 border-b border-[#68005F]/10 bg-white flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
@@ -254,15 +269,16 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             </div>
 
             <div className="p-4 space-y-2.5 overflow-y-auto">
-              {moreItems.map((item) => (
+              {moreItems.map((item, idx) => (
                 <button
                   key={item.route}
                   type="button"
+                  style={{ animationDelay: `${idx * 32}ms` }}
                   onClick={() => {
                     setMoreOpen(false);
                     onNavigate(item.route);
                   }}
-                  className="w-full min-h-[58px] px-3.5 py-2.5 rounded-2xl bg-white border border-[#8C006C]/15 hover:border-[#D000A8]/50 flex items-center justify-between gap-3 text-start cursor-pointer transition-all active:scale-[0.985]"
+                  className="basit-stagger-in group w-full min-h-[58px] px-3.5 py-2.5 rounded-2xl bg-white border border-[#8C006C]/15 hover:border-[#D000A8]/50 flex items-center justify-between gap-3 text-start cursor-pointer transition-all duration-150 active:scale-[0.975]"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <img

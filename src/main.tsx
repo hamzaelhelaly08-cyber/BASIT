@@ -16,7 +16,15 @@ import './index.css';
 
 if (import.meta.env.PROD) {
   // Register Service Worker in production builds for offline caching & standalone WebAPK installability
-  registerSW({ immediate: true });
+  const updateSW = registerSW({
+    immediate: true,
+    onNeedRefresh() {
+      void updateSW(true);
+    },
+    onOfflineReady() {
+      // App shell cached locally for offline startup
+    },
+  });
 } else if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
   // Unregister any stale dev-dist/sw.js workers so dev previews always load fresh code
   void navigator.serviceWorker

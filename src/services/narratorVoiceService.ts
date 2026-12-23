@@ -122,7 +122,7 @@ export async function playEgyptianNarratorVoice(
     (params.lang !== 'en' && /[\u0600-\u06FF]/.test(cleanText));
   const langKey: 'ar' | 'en' = isArabic ? 'ar' : 'en';
   const voice = params.voice || NARRATOR_VOICE_DEFAULT;
-  const cacheKey = `${langKey}|${voice}|${cleanText}`;
+  const cacheKey = `v2|${langKey}|${voice}|${cleanText}`;
 
   let objectUrl = clientAudioUrlCache.get(cacheKey);
 

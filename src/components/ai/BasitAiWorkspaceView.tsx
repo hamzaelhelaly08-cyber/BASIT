@@ -189,7 +189,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
   // =========================================================================
   // TAB 1: Streaming Chatbot
   // =========================================================================
-  const [chatModel, setChatModel] = useState<StudioChatModelId>('gemini-3.5-flash-lite');
+  const [chatModel, setChatModel] = useState<StudioChatModelId>('gemini-helium');
   const [chatPreset, setChatPreset] = useState<StudioChatPresetId>('general');
   const [chatInput, setChatInput] = useState('');
   const [lastFailedPrompt, setLastFailedPrompt] = useState<string | null>(null);
@@ -501,6 +501,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
   // =========================================================================
   const [liveTransActive, setLiveTransActive] = useState(false);
   const [liveTransText, setLiveTransText] = useState('');
+  const [liveInterimText, setLiveInterimText] = useState('');
   const [transError, setTransError] = useState<string | null>(null);
   const [fileTransLoading, setFileTransLoading] = useState(false);
   const [fileTransMode, setFileTransMode] = useState<'verbatim' | 'summary'>('verbatim');
@@ -539,6 +540,7 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
       transMicCtxRef.current = null;
     }
     setLiveTransActive(false);
+    setLiveInterimText('');
   };
 
   const startLiveTranscribe = async () => {
@@ -580,7 +582,10 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
           };
           source.connect(processor);
           processor.connect(micCtx.destination);
+        } else if (msg.type === 'interim_transcript' && typeof msg.text === 'string') {
+          setLiveInterimText(msg.text);
         } else if (msg.type === 'transcript' && typeof msg.text === 'string') {
+          setLiveInterimText('');
           setLiveTransText((prev) => `${prev}${prev && !prev.endsWith(' ') ? ' ' : ''}${msg.text}`);
         } else if (msg.type === 'error' && typeof msg.message === 'string') {
           setTransError(msg.message);
@@ -702,12 +707,15 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [searchImagePreview, setSearchImagePreview] = useState<string | null>(null);
   const [searchImageMime, setSearchImageMime] = useState<string>('image/jpeg');
+  const [searchAudioBase64, setSearchAudioBase64] = useState<string | null>(null);
+  const [searchAudioMime, setSearchAudioMime] = useState<string>('audio/webm');
+  const [searchAudioName, setSearchAudioName] = useState<string>('');
   const [searchLoading, setSearchLoading] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [searchResults, setSearchResults] = useState<StudioSemanticMatch[]>([]);
 
   const handleRunSemanticSearch = async () => {
-    if ((!searchQuery.trim() && !searchImagePreview) || searchLoading) return;
+    if ((!searchQuery.trim() && !searchImagePreview && !searchAudioBase64) || searchLoading) return;
     setSearchLoading(true);
     setSearchError(null);
     try {
@@ -715,6 +723,8 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
         query: searchQuery.trim() || undefined,
         imageBase64: searchImagePreview || undefined,
         mimeType: searchImageMime,
+        audioBase64: searchAudioBase64 || undefined,
+        audioMimeType: searchAudioMime,
       });
       setSearchResults(res.results);
     } catch (err) {
@@ -836,6 +846,17 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                   }`}
                 >
                   {isRtl ? 'رد فوري سريع' : 'Fast Instant'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setChatModel('gemini-helium')}
+                  className={`px-2.5 py-1.5 rounded-lg text-[10.5px] font-black cursor-pointer transition-colors ${
+                    chatModel === 'gemini-helium'
+                      ? 'basit-glass-btn-primary text-white'
+                      : 'bg-white text-[#111111] border border-[#D000A8]/20'
+                  }`}
+                >
+                  {isRtl ? 'عام ومتوازن' : 'General Smart'}
                 </button>
                 <button
                   type="button"
@@ -1160,7 +1181,17 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
             </div>
 
             <div className="rounded-xl bg-[#FFFFFF] border border-[#D000A8]/18 p-3 min-h-[90px] max-h-[160px] overflow-y-auto text-xs leading-relaxed text-[#111111]">
-              {liveTransText || (
+              {liveTransText || liveInterimText ? (
+                <>
+                  <span>{liveTransText}</span>
+                  {liveInterimText && (
+                    <span className="text-[#68005F]/65 italic">
+                      {liveTransText ? ' ' : ''}
+                      {liveInterimText}
+                    </span>
+                  )}
+                </>
+              ) : (
                 <span className="text-[#4A4A4A]">
                   {isRtl ? 'ابدأ الإملاء ليتم تفريغ كلماتك لحظياً...' : 'Start live mic to stream real-time transcription...'}
                 </span>
@@ -1298,8 +1329,8 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
             </h3>
             <p className="text-[10.5px] text-[#111111] leading-snug">
               {isRtl
-                ? 'ابحث بالمعنى أو ارفع صورة وجبة/منتج للعثور على أقرب خدمة أو قطاع في باسط'
-                : 'Search by intent or attach an image to find matching BASIT sectors'}
+                ? 'ابحث بالمعنى أو ارفع صورة أو مقطعاً صوتياً للعثور على أقرب خدمة أو قطاع في باسط'
+                : 'Search by intent, image, or audio clip to find matching BASIT sectors'}
             </p>
           </div>
 
@@ -1344,6 +1375,32 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
                   }}
                 />
               </label>
+              <label
+                title={isRtl ? 'إرفاق مقطع صوتي للبحث' : 'Attach audio clip'}
+                className="w-[42px] h-[42px] rounded-xl bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer shrink-0 hover:border-[#68005F]"
+              >
+                <FileAudio className="w-4 h-4" />
+                <input
+                  type="file"
+                  accept="audio/*"
+                  className="hidden"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    e.currentTarget.value = '';
+                    if (!f) return;
+                    setSearchAudioMime(f.type || 'audio/webm');
+                    setSearchAudioName(f.name);
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                      if (typeof reader.result === 'string') setSearchAudioBase64(reader.result);
+                    };
+                    reader.onerror = () => {
+                      setSearchError(isRtl ? 'تعذر قراءة الملف الصوتي المرفق.' : 'Unable to read attached audio clip.');
+                    };
+                    reader.readAsDataURL(f);
+                  }}
+                />
+              </label>
             </div>
 
             {searchImagePreview && (
@@ -1368,10 +1425,33 @@ export const BasitAiWorkspaceView: React.FC<BasitAiWorkspaceViewProps> = ({
               </div>
             )}
 
+            {searchAudioBase64 && (
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#FFFFFF] border border-[#D000A8]/20 p-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="w-9 h-9 rounded-lg bg-[#68005F]/8 text-[#68005F] flex items-center justify-center shrink-0">
+                    <FileAudio className="w-4 h-4" />
+                  </span>
+                  <span className="text-[11px] font-bold text-[#111111] truncate">
+                    {searchAudioName || (isRtl ? 'مقطع صوتي مرفق للبحث' : 'Attached audio query')}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchAudioBase64(null);
+                    setSearchAudioName('');
+                  }}
+                  className="w-7 h-7 rounded-lg bg-white border border-[#D000A8]/25 text-[#68005F] flex items-center justify-center cursor-pointer shrink-0"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
+
             <button
               type="button"
               onClick={() => void handleRunSemanticSearch()}
-              disabled={searchLoading || (!searchQuery.trim() && !searchImagePreview)}
+              disabled={searchLoading || (!searchQuery.trim() && !searchImagePreview && !searchAudioBase64)}
               className="w-full min-h-[42px] rounded-xl basit-glass-btn-primary text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {searchLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}

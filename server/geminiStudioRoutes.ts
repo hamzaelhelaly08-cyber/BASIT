@@ -113,7 +113,7 @@ function getErrorStatusAndMessage(err: unknown): { status: number; message: stri
 // =========================================================================
 // 1. Multi-Turn Streaming Chatbot State & System Presets
 // =========================================================================
-const ALLOWED_CHAT_MODELS = new Set(['gemini-4-hydrogen', 'gemini-3.5-flash-lite']);
+const ALLOWED_CHAT_MODELS = new Set(['gemini-helium', 'gemini-4-hydrogen', 'gemini-3.5-flash-lite']);
 const validInteractionIds: string[] = [];
 const validInteractionIdSet = new Set<string>();
 
@@ -466,12 +466,12 @@ export function mountGeminiStudioRoutes(app: Express): void {
         return;
       }
 
-      const requestedModel = typeof body.model === 'string' ? body.model.trim() : 'gemini-3.5-flash-lite';
+      const requestedModel = typeof body.model === 'string' ? body.model.trim() : 'gemini-helium';
       if (!ALLOWED_CHAT_MODELS.has(requestedModel)) {
         res.status(400).json({
           ok: false,
-          messageAr: 'وضع المحادثة المحدد غير مدعوم، يرجى اختيار الوضع السريع أو المتعمق.',
-          messageEn: 'Selected chat mode is not supported. Choose Fast or Deep Balanced mode.',
+          messageAr: 'وضع المحادثة المحدد غير مدعوم، يرجى اختيار الوضع السريع أو العام أو المتعمق.',
+          messageEn: 'Selected chat mode is not supported. Choose Fast, General, or Deep mode.',
         });
         return;
       }
@@ -543,7 +543,9 @@ export function mountGeminiStudioRoutes(app: Express): void {
           model: activeModel,
           input: inputPayload,
           system_instruction: systemInstruction,
-          ...(activeModel === 'gemini-4-hydrogen' ? { generation_config: { thinking_level: 'low' } } : {}),
+          ...(activeModel === 'gemini-4-hydrogen' || activeModel === 'gemini-helium'
+            ? { generation_config: { thinking_level: 'low' } }
+            : {}),
           ...(usePrevId ? { previous_interaction_id: usePrevId } : {}),
           stream: true,
           store: true,
@@ -584,7 +586,7 @@ export function mountGeminiStudioRoutes(app: Express): void {
             ? (primaryErr as { status: number }).status
             : 0;
         const canFallbackToFast =
-          requestedModel === 'gemini-4-hydrogen' &&
+          (requestedModel === 'gemini-4-hydrogen' || requestedModel === 'gemini-helium') &&
           !clientClosed &&
           (statusCode === 503 ||
             statusCode === 429 ||
@@ -673,6 +675,8 @@ export function mountGeminiStudioRoutes(app: Express): void {
         query?: unknown;
         imageBase64?: unknown;
         mimeType?: unknown;
+        audioBase64?: unknown;
+        audioMimeType?: unknown;
       };
 
       const query = typeof body.query === 'string' ? body.query.trim() : '';
@@ -681,12 +685,17 @@ export function mountGeminiStudioRoutes(app: Express): void {
         typeof body.mimeType === 'string' && body.mimeType.startsWith('image/')
           ? body.mimeType.trim()
           : 'image/jpeg';
+      const audioBase64Raw = typeof body.audioBase64 === 'string' ? body.audioBase64.trim() : '';
+      const audioMimeType =
+        typeof body.audioMimeType === 'string' && body.audioMimeType.startsWith('audio/')
+          ? body.audioMimeType.split(';')[0].trim()
+          : 'audio/webm';
 
-      if (!query && !imageBase64Raw) {
+      if (!query && !imageBase64Raw && !audioBase64Raw) {
         res.status(400).json({
           ok: false,
-          messageAr: 'يرجى كتابة عبارة بحث أو إرفاق صورة للبحث الدلالي.',
-          messageEn: 'Provide a search query or an image.',
+          messageAr: 'يرجى كتابة عبارة بحث أو إرفاق صورة أو مقطع صوتي للبحث الدلالي.',
+          messageEn: 'Provide a search query, image, or audio clip.',
         });
         return;
       }
@@ -697,6 +706,12 @@ export function mountGeminiStudioRoutes(app: Express): void {
         return;
       }
 
+      const cleanAudioBase64 = audioBase64Raw.replace(/^data:[^;]+;base64,/, '');
+      if (cleanAudioBase64.length > 10 * 1024 * 1024) {
+        res.status(413).json({ ok: false, messageAr: 'حجم الملف الصوتي كبير جداً.', messageEn: 'Audio payload too large.' });
+        return;
+      }
+
       const queryParts: Array<string | { inlineData: { mimeType: string; data: string } }> = [];
       if (query) queryParts.push(query);
       if (cleanImageBase64) {
@@ -704,6 +719,14 @@ export function mountGeminiStudioRoutes(app: Express): void {
           inlineData: {
             mimeType,
             data: cleanImageBase64,
+          },
+        });
+      }
+      if (cleanAudioBase64) {
+        queryParts.push({
+          inlineData: {
+            mimeType: audioMimeType,
+            data: cleanAudioBase64,
           },
         });
       }
@@ -739,6 +762,7 @@ export function mountGeminiStudioRoutes(app: Express): void {
 
       res.json({
         ok: true,
+        model: 'gemini-embedding-2',
         results: ranked,
       });
     } catch (err: unknown) {
@@ -803,21 +827,25 @@ export function mountGeminiStudioRoutes(app: Express): void {
         ],
       });
 
-      const steps = Array.isArray(interaction.steps) ? interaction.steps : [];
-      const transcriptParts: string[] = [];
-      for (const step of steps) {
-        if (step.type === 'model_output' && Array.isArray(step.content)) {
-          for (const item of step.content) {
-            if (item && typeof item === 'object' && item.type === 'text' && typeof item.text === 'string') {
-              transcriptParts.push(item.text);
+      let transcript = typeof interaction.output_text === 'string' ? interaction.output_text.trim() : '';
+      if (!transcript) {
+        const steps = Array.isArray(interaction.steps) ? interaction.steps : [];
+        const transcriptParts: string[] = [];
+        for (const step of steps) {
+          if (step.type === 'model_output' && Array.isArray(step.content)) {
+            for (const item of step.content) {
+              if (item && typeof item === 'object' && item.type === 'text' && typeof item.text === 'string') {
+                transcriptParts.push(item.text);
+              }
             }
           }
         }
+        transcript = transcriptParts.join('\n').trim();
       }
-      const transcript = transcriptParts.join('\n').trim();
 
       res.json({
         ok: true,
+        model: 'gemini-3.5-transcribe',
         transcript,
       });
     } catch (err: unknown) {
@@ -855,7 +883,11 @@ export function mountGeminiStudioRoutes(app: Express): void {
         return;
       }
 
-      const text = rawText.slice(0, 600);
+      const rawNormalized = rawText.slice(0, 600);
+      const text = rawNormalized.replace(
+        /(?<![\u0621-\u064A])([وفبلك]?)(باسط)(?![\u0621-\u064A\u064B-\u065F])/g,
+        '$1بَاسِّطْ'
+      );
       const isArabic =
         body?.lang === 'ar' ||
         (body?.lang !== 'en' && /[\u0600-\u06FF]/.test(text));
@@ -863,7 +895,7 @@ export function mountGeminiStudioRoutes(app: Express): void {
       const requestedVoice = typeof body?.voice === 'string' ? body.voice.trim() : 'Kore';
       const voice = ALLOWED_LIVE_VOICES.has(requestedVoice) ? requestedVoice : 'Kore';
 
-      const cacheKey = `${language}|${voice}|${text}`;
+      const cacheKey = `v2|${language}|${voice}|${text}`;
       const cached = ttsCache.get(cacheKey);
       if (cached && Date.now() - cached.createdAt < TTS_CACHE_TTL_MS) {
         res.json({
@@ -877,9 +909,12 @@ export function mountGeminiStudioRoutes(app: Express): void {
         return;
       }
 
+      const pronunciationRule =
+        'CRITICAL BRAND PRONUNCIATION: Always pronounce the Arabic brand name "بَاسِّطْ" (and English "BASIT") accurately as "BAAS-sit" (IPA: /ˈbæːs.sɪtˤ/ or /ˈbaːs.sɪtˤ/): start with بَا, followed by a light, doubled/stressed Seen سِّ with clear shadda and short kasra, ending cleanly on final طْ with NO trailing vowel or "ta marbuta". NEVER pronounce it as "باصطة", "باسطة", "basta", or "pasta", and NEVER replace the light س with a heavy ص.';
+
       const style = isArabic
-        ? 'Authentic Egyptian female voice, calm, dignified, warm and crystal-clear formal academic Egyptian Arabic delivery, exactly like an official airline flight attendant or Cairo International Airport public information announcer. Measured steady pace, refined Egyptian articulation, polite authoritative hospitality tone, natural breathing, crisp pauses at punctuation, zero robotic inflection.'
-        : 'Poised, warm Egyptian female international airline flight attendant and Cairo International Airport information announcer voice. Clear formal academic pronunciation, calm steady pace, refined polite hospitality authority, natural cadence.';
+        ? `Authentic Egyptian female voice, calm, dignified, warm and crystal-clear formal academic Egyptian Arabic delivery, exactly like an official airline flight attendant or Cairo International Airport public information announcer. Measured steady pace, refined Egyptian articulation, polite authoritative hospitality tone, natural breathing, crisp pauses at punctuation, zero robotic inflection. ${pronunciationRule}`
+        : `Poised, warm Egyptian female international airline flight attendant and Cairo International Airport information announcer voice. Clear formal academic pronunciation, calm steady pace, refined polite hospitality authority, natural cadence. ${pronunciationRule}`;
 
       const audioAi = getAudioAi();
       const interaction = await audioAi.interactions.create({
@@ -1004,8 +1039,8 @@ export function attachGeminiLiveWebSockets(server: HttpServer): void {
       if (isVoiceMode) {
         const systemText =
           lang === 'ar'
-            ? 'أنتِ المذيعة والمرشدة الصوتية الرسمية لمنصة باسط (BASIT) للإعاشة والضيافة ونمو المطاعم وتصدير حصاد النيل الأخضر. تحدثي بصوت أنثوي مصري حقيقي دافئ ووقور وبأسلوب أكاديمي رسمي راقٍ يشبه مذيعات الاستعلامات والمضيفات في مطار القاهرة الدولي: نطق عربي سليم بروح مصرية مهذبة، إيقاع هادئ ومتزن، ترحيب لبق، وإجابات موجزة وواضحة.'
-            : 'You are the official Egyptian female voice host and announcer for BASIT Hospitality, Central Kitchens, BASIT ZERO startup growth, and Green Nile Harvest export. Speak in a poised, warm, formal academic Egyptian hospitality style like a Cairo International Airport information announcer or senior flight attendant: calm, articulate, courteous, and concise.';
+            ? 'أنتِ المذيعة والمرشدة الصوتية الرسمية لمنصة بَاسِّطْ (BASIT) للإعاشة والضيافة ونمو المطاعم وتصدير حصاد النيل الأخضر. تحدثي بصوت أنثوي مصري حقيقي دافئ ووقور وبأسلوب أكاديمي رسمي راقٍ يشبه مذيعات الاستعلامات والمضيفات في مطار القاهرة الدولي: نطق عربي سليم بروح مصرية مهذبة، إيقاع هادئ ومتزن، ترحيب لبق، وإجابات موجزة وواضحة. قاعدة نطق إلزامية لاسم العلامة: انطقي دائماً كلمة «بَاسِّطْ» بسين خفيفة مشددة ومكسورة (سِّ) مع شدة واضحة على السين وتسكين حرف الطاء في النهاية (BAAS-sit)، وإياكِ نطقها «باصطة» أو بصاد مفخمة أو إضافة تاء مربوطة/ألف في الآخر.'
+            : 'You are the official Egyptian female voice host and announcer for BASIT (بَاسِّطْ) Hospitality, Central Kitchens, BASIT ZERO startup growth, and Green Nile Harvest export. Speak in a poised, warm, formal academic Egyptian hospitality style like a Cairo International Airport information announcer or senior flight attendant: calm, articulate, courteous, and concise. CRITICAL PRONUNCIATION: Always pronounce the brand name "BASIT" / "بَاسِّطْ" as "BAAS-sit" (light doubled /s/ with strong shadda on Seen سِّ and short /i/, ending cleanly on final /t/ طْ with no trailing vowel). Never say "basta", "pasta", or "باصطة".';
 
         session = await liveAi.live.connect({
           model: 'gemini-4-live',
@@ -1107,6 +1142,12 @@ export function attachGeminiLiveWebSockets(server: HttpServer): void {
               const sc = msg.serverContent;
               if (!sc) return;
 
+              if (sc.interimInputTranscription?.text) {
+                sendWsJson(clientWs, {
+                  type: 'interim_transcript',
+                  text: sc.interimInputTranscription.text,
+                });
+              }
               if (sc.inputTranscription?.text) {
                 sendWsJson(clientWs, {
                   type: 'transcript',

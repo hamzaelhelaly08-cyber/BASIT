@@ -1,7 +1,7 @@
 // server.ts
 import "dotenv/config";
 import express from "express";
-import crypto2 from "crypto";
+import crypto3 from "crypto";
 import fs2 from "fs";
 import path2 from "path";
 import { fileURLToPath } from "url";
@@ -226,254 +226,9 @@ var EXECUTIVE_ACCOUNTS = [
     fullNameEn: "Hamza Elhelaly",
     canonicalRole: "super_admin",
     tenantId: "",
-    canApproveHabe: true,
     envInitialPasswordKey: "ADMIN_HAMZA_INITIAL_PASSWORD"
-  },
-  {
-    uid: "exec_ahmed_adly",
-    username: "ahmed.adly",
-    usernameAliases: ["@ahmed.adly", "ahmed_adly", "hb-024"],
-    email: "ahmed.adly@basit-catering.local",
-    phone: "+201274799290",
-    fullNameAr: "\u0645\u0639\u062A\u0645\u062F \u0631\u0648\u0627\u062A\u0628 \u0648\u0625\u062F\u0627\u0631\u0629 H-A-B-E",
-    fullNameEn: "H-A-B-E HR & Payroll Approver",
-    canonicalRole: "client_owner",
-    employeeCode: "HB-024",
-    tenantId: "tenant_client_habe",
-    canApproveHabe: true,
-    envInitialPasswordKey: "ADMIN_ADLY_INITIAL_PASSWORD"
-  },
-  {
-    uid: "exec_ahmed_wahid",
-    username: "ahmed.wahid",
-    usernameAliases: ["@ahmed.wahid", "ahmed.wahed", "@ahmed.wahed", "ahmed_wahid", "hb-025"],
-    email: "ahmed.wahid@basit-catering.local",
-    phone: "+201103611414",
-    fullNameAr: "\u0645\u0639\u062A\u0645\u062F \u0631\u0648\u0627\u062A\u0628 \u0648\u0625\u062F\u0627\u0631\u0629 H-A-B-E",
-    fullNameEn: "H-A-B-E HR & Payroll Approver",
-    canonicalRole: "client_owner",
-    employeeCode: "HB-025",
-    tenantId: "tenant_client_habe",
-    canApproveHabe: true,
-    envInitialPasswordKey: "ADMIN_WAHID_INITIAL_PASSWORD"
   }
 ];
-var EXECUTIVE_HABE_APPROVER_EMAILS = EXECUTIVE_ACCOUNTS.filter((e) => e.canApproveHabe).map(
-  (e) => e.email.toLowerCase()
-);
-
-// src/data/habeDirectoryCore.ts
-var HABE_CORPORATE_SHEET_30 = [
-  { id: "hb_001", code: "HB-001", username: "@adel.bichara", nameEn: "Adel Bichara", nameAr: "\u0639\u0627\u062F\u0644 \u0628\u0646\u064A\u0627\u0645\u064A\u0646 \u062F\u064A\u0645\u062A\u0631\u064A \u0628\u0634\u0627\u0631\u0629", department: "Higher Management", departmentAr: "\u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0639\u0644\u064A\u0627", jobTitle: "Managing Partner", compNumber: "01103664555", sourceGroup: "corporate_sheet" },
-  { id: "hb_002", code: "HB-002", username: "@noha.ghanem", nameEn: "Noha Ghanem", nameAr: "\u0646\u0647\u0649 \u063A\u0627\u0646\u0645", department: "Higher Management", departmentAr: "\u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0639\u0644\u064A\u0627", jobTitle: "General Manager", compNumber: "01287162556", sourceGroup: "corporate_sheet" },
-  { id: "hb_003", code: "HB-003", username: "@hatem.fattah", nameEn: "Hatem Abou Bakr Mohamed Abdel Fattah", nameAr: "\u062D\u0627\u062A\u0645 \u0623\u0628\u0648 \u0628\u0643\u0631 \u0645\u062D\u0645\u062F \u0639\u0628\u062F \u0627\u0644\u0641\u062A\u0627\u062D", department: "Finance", departmentAr: "\u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0645\u0627\u0644\u064A\u0629", jobTitle: "Financial Manager", compNumber: "01279081113", sourceGroup: "corporate_sheet" },
-  { id: "hb_004", code: "HB-004", username: "@haytham.ibrahem", nameEn: "Haytham Hosny Abbas Ibrahem", nameAr: "\u0647\u064A\u062B\u0645 \u062D\u0633\u0646\u064A \u0639\u0628\u0627\u0633 \u0625\u0628\u0631\u0627\u0647\u064A\u0645", department: "Finance", departmentAr: "\u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0645\u0627\u0644\u064A\u0629", jobTitle: "Accounting Manager", compNumber: "01287162565", sourceGroup: "corporate_sheet" },
-  { id: "hb_005", code: "HB-005", username: "@hossam.ahmed", nameEn: "Hossam Mohamed Ahmed Mohamed", nameAr: "\u062D\u0633\u0627\u0645 \u0645\u062D\u0645\u062F \u0623\u062D\u0645\u062F \u0645\u062D\u0645\u062F", department: "Finance", departmentAr: "\u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0645\u0627\u0644\u064A\u0629", jobTitle: "Accountant", compNumber: "01204168664", sourceGroup: "corporate_sheet" },
-  { id: "hb_006", code: "HB-006", username: "@mohamed.tohamy", nameEn: "Mohamed Hassan Mohamed Tohamy", nameAr: "\u0645\u062D\u0645\u062F \u062D\u0633\u0646 \u0645\u062D\u0645\u062F \u062A\u0647\u0627\u0645\u064A", department: "Finance", departmentAr: "\u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0645\u0627\u0644\u064A\u0629", jobTitle: "Accountant", compNumber: "01279109994", sourceGroup: "corporate_sheet" },
-  { id: "hb_007", code: "HB-007", username: "@abdelrahman.hatem", nameEn: "Abdel Rahman Hatem Mohamed Mohamed", nameAr: "\u0639\u0628\u062F \u0627\u0644\u0631\u062D\u0645\u0646 \u062D\u0627\u062A\u0645 \u0645\u062D\u0645\u062F \u0645\u062D\u0645\u062F", department: "Finance", departmentAr: "\u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0645\u0627\u0644\u064A\u0629", jobTitle: "Treasurer", compNumber: "01287162575", sourceGroup: "corporate_sheet" },
-  { id: "hb_008", code: "HB-008", username: "@mohamed.refaat", nameEn: "Mohamed Refaat sayed ahmed", nameAr: "\u0645\u062D\u0645\u062F \u0631\u0641\u0639\u062A \u0633\u064A\u062F \u0623\u062D\u0645\u062F", department: "Finance", departmentAr: "\u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0645\u0627\u0644\u064A\u0629", jobTitle: "Accountant", compNumber: "01273334536", sourceGroup: "corporate_sheet" },
-  { id: "hb_009", code: "HB-009", username: "@abdelrahman.morsy", nameEn: "Abdel Rahman Mohamed El Morsy", nameAr: "\u0639\u0628\u062F \u0627\u0644\u0631\u062D\u0645\u0646 \u0645\u062D\u0645\u062F \u0627\u0644\u0645\u0631\u0633\u064A", department: "Finance", departmentAr: "\u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0645\u0627\u0644\u064A\u0629", jobTitle: "Accountant", compNumber: "01149882219", sourceGroup: "corporate_sheet" },
-  { id: "hb_010", code: "HB-010", username: "@ahmed.zakaria", nameEn: "Ahmed Zakaria Gamal", nameAr: "\u0623\u062D\u0645\u062F \u0632\u0643\u0631\u064A\u0627 \u062C\u0645\u0627\u0644", department: "Sales", departmentAr: "\u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A", jobTitle: "Area Sales Manager", compNumber: "01272775463", sourceGroup: "corporate_sheet" },
-  { id: "hb_011", code: "HB-011", username: "@mostafa.atef", nameEn: "Mostafa Atef Abdel Fattah", nameAr: "\u0645\u0635\u0637\u0641\u0649 \u0639\u0627\u0637\u0641 \u0639\u0628\u062F \u0627\u0644\u0641\u062A\u0627\u062D", department: "Sales", departmentAr: "\u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A", jobTitle: "Area sales manager", compNumber: "01102452225", sourceGroup: "corporate_sheet" },
-  { id: "hb_012", code: "HB-012", username: "@ahmed.badeaa", nameEn: "Ahmed Saied Abdelbadeaa", nameAr: "\u0623\u062D\u0645\u062F \u0633\u0639\u064A\u062F \u0639\u0628\u062F \u0627\u0644\u0628\u062F\u064A\u0639", department: "Sales", departmentAr: "\u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A", jobTitle: "Area sales manager", compNumber: "01155548766", sourceGroup: "corporate_sheet" },
-  { id: "hb_013", code: "HB-013", username: "@nadine.mostafa", nameEn: "Nadine Mohamed Mostafa", nameAr: "\u0646\u0627\u062F\u064A\u0646 \u0645\u062D\u0645\u062F \u0645\u0635\u0637\u0641\u0649", department: "Sales", departmentAr: "\u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A", jobTitle: "Sales Coordinator", compNumber: "01050130494", sourceGroup: "corporate_sheet" },
-  { id: "hb_014", code: "HB-014", username: "@mariam.mohamed", nameEn: "Mariam Mohamed", nameAr: "\u0645\u0631\u064A\u0645 \u0645\u062D\u0645\u062F", department: "Sales", departmentAr: "\u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A", jobTitle: "Marketing Specialist", compNumber: "01102382226", sourceGroup: "corporate_sheet" },
-  { id: "hb_015", code: "HB-015", username: "@ahmed.saeed", nameEn: "Ahmed Saeed Ahmed", nameAr: "\u0623\u062D\u0645\u062F \u0633\u0639\u064A\u062F \u0623\u062D\u0645\u062F", department: "Sales", departmentAr: "\u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A", jobTitle: "Area sales manager", compNumber: "01288074334", sourceGroup: "corporate_sheet" },
-  { id: "hb_016", code: "HB-016", username: "@antoine.monier", nameEn: "Antoine Sameh Monier", nameAr: "\u0623\u0646\u0637\u0648\u0627\u0646 \u0633\u0627\u0645\u062D \u0645\u0646\u064A\u0631", department: "Sales", departmentAr: "\u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A", jobTitle: "Area Sales Manager", compNumber: "01228572578", sourceGroup: "corporate_sheet" },
-  { id: "hb_017", code: "HB-017", username: "@diana.rizkallah", nameEn: "Diana Bassem Berty Rizkallah", nameAr: "\u062F\u064A\u0627\u0646\u0627 \u0628\u0627\u0633\u0645 \u0628\u0631\u062A\u064A \u0631\u0632\u0642 \u0627\u0644\u0644\u0647", department: "Sales", departmentAr: "\u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A", jobTitle: "Business development manager", compNumber: "01272772590", sourceGroup: "corporate_sheet" },
-  { id: "hb_018", code: "HB-018", username: "@mohamed.ashraf", nameEn: "Mohamed Ashraf", nameAr: "\u0645\u062D\u0645\u062F \u0623\u0634\u0631\u0641", department: "Sales", departmentAr: "\u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A", jobTitle: "Area Sales Manager", compNumber: "01159488000", sourceGroup: "corporate_sheet" },
-  { id: "hb_019", code: "HB-019", username: "@monica.aziz", nameEn: "Monica Emad Aziz", nameAr: "\u0645\u0648\u0646\u064A\u0643\u0627 \u0639\u0645\u0627\u062F \u0639\u0632\u064A\u0632", department: "Purchases", departmentAr: "\u0627\u0644\u0645\u0634\u062A\u0631\u064A\u0627\u062A \u0648\u0633\u0644\u0627\u0633\u0644 \u0627\u0644\u0625\u0645\u062F\u0627\u062F", jobTitle: "Senior Supply Chain Leader", compNumber: "01204168082", sourceGroup: "corporate_sheet" },
-  { id: "hb_020", code: "HB-020", username: "@ayman.fanous", nameEn: "Ayman Fathy Azmy Fanous", nameAr: "\u0623\u064A\u0645\u0646 \u0641\u062A\u062D\u064A \u0639\u0632\u0645\u064A \u0641\u0627\u0646\u0648\u0633", department: "Purchases", departmentAr: "\u0627\u0644\u0645\u0634\u062A\u0631\u064A\u0627\u062A \u0648\u0633\u0644\u0627\u0633\u0644 \u0627\u0644\u0625\u0645\u062F\u0627\u062F", jobTitle: "Senior Procurement Leader", compNumber: "01103751744", sourceGroup: "corporate_sheet" },
-  { id: "hb_021", code: "HB-021", username: "@may.kamal", nameEn: "May Kamal", nameAr: "\u0645\u064A \u0643\u0645\u0627\u0644", department: "Purchases", departmentAr: "\u0627\u0644\u0645\u0634\u062A\u0631\u064A\u0627\u062A \u0648\u0633\u0644\u0627\u0633\u0644 \u0627\u0644\u0625\u0645\u062F\u0627\u062F", jobTitle: "Supply Chain Leader", compNumber: "01019993429", sourceGroup: "corporate_sheet" },
-  { id: "hb_022", code: "HB-022", username: "@rayan.kamal", nameEn: "Rayan Arafat Kamal", nameAr: "\u0631\u064A\u0627\u0646 \u0639\u0631\u0641\u0627\u062A \u0643\u0645\u0627\u0644", department: "Q.C", departmentAr: "\u0636\u0628\u0637 \u0627\u0644\u062C\u0648\u062F\u0629 \u0648\u0627\u0644\u0645\u0639\u0645\u0644", jobTitle: "Q.C&Lab Manager", compNumber: "01103042996", sourceGroup: "corporate_sheet" },
-  { id: "hb_023", code: "HB-023", username: "@khaled.ela", nameEn: "khaled Mostafa Ela", nameAr: "\u062E\u0627\u0644\u062F \u0645\u0635\u0637\u0641\u0649 \u0639\u0644\u0627\u0621", department: "Q.C", departmentAr: "\u0636\u0628\u0637 \u0627\u0644\u062C\u0648\u062F\u0629 \u0648\u0627\u0644\u0645\u0639\u0645\u0644", jobTitle: "Technical Manager", compNumber: "01287162528", sourceGroup: "corporate_sheet" },
-  { id: "hb_024", code: "HB-024", username: "@ahmed.adly", nameEn: "Ahmed Adly Fouad Mohamed", nameAr: "\u0623\u062D\u0645\u062F \u0639\u062F\u0644\u064A \u0641\u0624\u0627\u062F \u0645\u062D\u0645\u062F", department: "Administrative Affairs", departmentAr: "\u0627\u0644\u0634\u0624\u0648\u0646 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629 \u0648\u0627\u0644\u0645\u0648\u0627\u0631\u062F \u0627\u0644\u0628\u0634\u0631\u064A\u0629", jobTitle: "HR Manager", compNumber: "01274799290", sourceGroup: "corporate_sheet" },
-  { id: "hb_025", code: "HB-025", username: "@ahmed.wahed", nameEn: "Ahmed Wahed Mahmoud", nameAr: "\u0623\u062D\u0645\u062F \u0648\u062D\u064A\u062F \u0645\u062D\u0645\u0648\u062F", department: "Administrative Affairs", departmentAr: "\u0627\u0644\u0634\u0624\u0648\u0646 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629 \u0648\u0627\u0644\u0645\u0648\u0627\u0631\u062F \u0627\u0644\u0628\u0634\u0631\u064A\u0629", jobTitle: "HR Specialist", compNumber: "01103611414", sourceGroup: "corporate_sheet" },
-  { id: "hb_026", code: "HB-026", username: "@rania.rageb", nameEn: "Rania Rageb", nameAr: "\u0631\u0627\u0646\u064A\u0627 \u0631\u062C\u0628", department: "Administrative Affairs", departmentAr: "\u0627\u0644\u0634\u0624\u0648\u0646 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629 \u0648\u0627\u0644\u0645\u0648\u0627\u0631\u062F \u0627\u0644\u0628\u0634\u0631\u064A\u0629", jobTitle: "Talent Acquisition", compNumber: "01103042995", sourceGroup: "corporate_sheet" },
-  { id: "hb_027", code: "HB-027", username: "@abdelhamed.shehata", nameEn: "Abdelhamed Mohamed Shehata", nameAr: "\u0639\u0628\u062F \u0627\u0644\u062D\u0645\u064A\u062F \u0645\u062D\u0645\u062F \u0634\u062D\u0627\u062A\u0629", department: "storehouse", departmentAr: "\u0627\u0644\u0645\u062E\u0627\u0632\u0646", jobTitle: "Warehouse Manager", compNumber: "01288073398", sourceGroup: "corporate_sheet" },
-  { id: "hb_028", code: "HB-028", username: "@amr.elsayed", nameEn: "Amr Elsayed Sayed", nameAr: "\u0639\u0645\u0631\u0648 \u0627\u0644\u0633\u064A\u062F \u0633\u064A\u062F", department: "Collections Department", departmentAr: "\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u062A\u062D\u0635\u064A\u0644", jobTitle: "Collector", compNumber: "01103673600", sourceGroup: "corporate_sheet" },
-  { id: "hb_029", code: "HB-029", username: "@salah.omar", nameEn: "Salah Eldin Omar", nameAr: "\u0635\u0644\u0627\u062D \u0627\u0644\u062F\u064A\u0646 \u0639\u0645\u0631", department: "Collections Department", departmentAr: "\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u062A\u062D\u0635\u064A\u0644", jobTitle: "Collector", compNumber: "01019993647", sourceGroup: "corporate_sheet" },
-  { id: "hb_030", code: "HB-030", username: "@gamal.abdelnasser", nameEn: "Gamal Abdel Nasser Abdel Hamid", nameAr: "\u062C\u0645\u0627\u0644 \u0639\u0628\u062F \u0627\u0644\u0646\u0627\u0635\u0631 \u0639\u0628\u062F \u0627\u0644\u062D\u0645\u064A\u062F", department: "Collections Department", departmentAr: "\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u062A\u062D\u0635\u064A\u0644", jobTitle: "Collection Manager", compNumber: "01019993576", sourceGroup: "corporate_sheet" }
-];
-var PLANT_SEED_TOP_29 = [
-  { code: "GER-001", nameAr: "\u0645/ \u0633\u0627\u0645\u062D \u0642\u0627\u0633\u0645 \u0627\u0644\u0634\u0646\u0627\u0648\u064A", departmentAr: "\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0639\u0645\u0644\u064A\u0627\u062A \u0648\u0627\u0644\u062A\u0634\u063A\u064A\u0644", shift: "\u0648\u0631\u062F\u064A\u0629 \u0635\u0628\u0627\u062D\u064A\u0629", jobTitle: "\u0645\u062F\u064A\u0631 \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0627\u0644\u0645\u0648\u0627\u0631\u062F \u0627\u0644\u0628\u0634\u0631\u064A\u0629", phone: "01198765432" },
-  { code: "GER-002", nameAr: "\u0645/ \u062A\u0627\u0645\u0631 \u0639\u0628\u062F \u0627\u0644\u0639\u0627\u0644 \u0645\u0628\u0631\u0648\u0643", departmentAr: "\u0642\u0633\u0645 \u0627\u0644\u0623\u0641\u0631\u0627\u0646 \u0627\u0644\u062F\u0648\u0627\u0631\u0629 \u0648\u0627\u0644\u0643\u0644\u0646\u0643\u0631", shift: "\u0648\u0631\u062F\u064A\u0629 \u0635\u0628\u0627\u062D\u064A\u0629", jobTitle: "\u0631\u0626\u064A\u0633 \u0645\u0647\u0646\u062F\u0633\u064A \u0627\u0644\u0623\u0641\u0631\u0627\u0646", phone: "01011223341" },
-  { code: "GER-003", nameAr: "\u0623\u062D\u0645\u062F \u0635\u0627\u0628\u0631 \u0627\u0644\u062F\u0633\u0648\u0642\u064A", departmentAr: "\u0642\u0633\u0645 \u0627\u0644\u0623\u0641\u0631\u0627\u0646 \u0627\u0644\u062F\u0648\u0627\u0631\u0629 \u0648\u0627\u0644\u0643\u0644\u0646\u0643\u0631", shift: "\u0648\u0631\u062F\u064A\u0629 \u0635\u0628\u0627\u062D\u064A\u0629", jobTitle: "\u0645\u0634\u0631\u0641 \u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0641\u0631\u0646 \u0631\u0642\u0645 1", phone: "01011223342" },
-  { code: "GER-004", nameAr: "\u0645\u062D\u0645\u0648\u062F \u062C\u0627\u062F \u0627\u0644\u0643\u0631\u064A\u0645 \u0639\u0644\u064A", departmentAr: "\u0642\u0633\u0645 \u0627\u0644\u0623\u0641\u0631\u0627\u0646 \u0627\u0644\u062F\u0648\u0627\u0631\u0629 \u0648\u0627\u0644\u0643\u0644\u0646\u0643\u0631", shift: "\u0648\u0631\u062F\u064A\u0629 \u0645\u0633\u0627\u0626\u064A\u0629", jobTitle: "\u0641\u0646\u064A \u062A\u062D\u0643\u0645 \u062D\u0631\u0627\u0631\u064A", phone: "01011223343" },
-  { code: "GER-005", nameAr: "\u0631\u0645\u0636\u0627\u0646 \u062D\u0633\u0646\u064A \u0627\u0644\u0628\u0634\u0628\u064A\u0634\u064A", departmentAr: "\u0642\u0633\u0645 \u0627\u0644\u0623\u0641\u0631\u0627\u0646 \u0627\u0644\u062F\u0648\u0627\u0631\u0629 \u0648\u0627\u0644\u0643\u0644\u0646\u0643\u0631", shift: "\u0648\u0631\u062F\u064A\u0629 \u0644\u064A\u0644\u064A\u0629", jobTitle: "\u0645\u0634\u063A\u0644 \u0631\u0627\u0641\u0639\u0629 \u0627\u0644\u0643\u0644\u0646\u0643\u0631", phone: "01011223344" },
-  { code: "GER-006", nameAr: "\u0639\u0644\u0627\u0621 \u0625\u0633\u0645\u0627\u0639\u064A\u0644 \u0627\u0644\u0637\u0648\u062E\u064A", departmentAr: "\u0642\u0633\u0645 \u0627\u0644\u0623\u0641\u0631\u0627\u0646 \u0627\u0644\u062F\u0648\u0627\u0631\u0629 \u0648\u0627\u0644\u0643\u0644\u0646\u0643\u0631", shift: "\u0648\u0631\u062F\u064A\u0629 \u0635\u0628\u0627\u062D\u064A\u0629", jobTitle: "\u0641\u0646\u064A \u0635\u064A\u0627\u0646\u0629 \u062D\u0631\u0627\u0631\u064A\u0627\u062A", phone: "01011223345" },
-  { code: "GER-007", nameAr: "\u0633\u064A\u062F \u0639\u0628\u062F \u0627\u0644\u0641\u062A\u0627\u062D \u0645\u0631\u0633\u064A", departmentAr: "\u0642\u0633\u0645 \u0627\u0644\u0623\u0641\u0631\u0627\u0646 \u0627\u0644\u062F\u0648\u0627\u0631\u0629 \u0648\u0627\u0644\u0643\u0644\u0646\u0643\u0631", shift: "\u0648\u0631\u062F\u064A\u0629 \u0645\u0633\u0627\u0626\u064A\u0629", jobTitle: "\u0645\u0633\u0627\u0639\u062F \u0645\u0634\u063A\u0644 \u0623\u0641\u0631\u0627\u0646", phone: "01011223346" },
-  { code: "GER-008", nameAr: "\u0625\u0628\u0631\u0627\u0647\u064A\u0645 \u0634\u0648\u0642\u064A \u0631\u0636\u0648\u0627\u0646", departmentAr: "\u0642\u0633\u0645 \u0637\u0648\u0627\u062D\u064A\u0646 \u0627\u0644\u0623\u0633\u0645\u0646\u062A", shift: "\u0648\u0631\u062F\u064A\u0629 \u0635\u0628\u0627\u062D\u064A\u0629", jobTitle: "\u0645\u0634\u0631\u0641 \u0637\u0648\u0627\u062D\u064A\u0646 \u0627\u0644\u062E\u0627\u0645", phone: "01011223347" },
-  { code: "GER-009", nameAr: "\u0648\u0644\u064A\u062F \u0639\u0628\u062F \u0627\u0644\u0648\u0647\u0627\u0628 \u0631\u0634\u0627\u062F", departmentAr: "\u0642\u0633\u0645 \u0637\u0648\u0627\u062D\u064A\u0646 \u0627\u0644\u0623\u0633\u0645\u0646\u062A", shift: "\u0648\u0631\u062F\u064A\u0629 \u0645\u0633\u0627\u0626\u064A\u0629", jobTitle: "\u0641\u0646\u064A \u0637\u0648\u0627\u062D\u064A\u0646 \u0623\u0633\u0645\u0646\u062A \u0628\u0648\u0631\u062A\u0644\u0627\u0646\u062F\u064A", phone: "01011223348" },
-  { code: "GER-010", nameAr: "\u062D\u0633\u0646 \u0645\u062A\u0648\u0644\u064A \u0627\u0644\u0634\u0631\u0642\u0627\u0648\u064A", departmentAr: "\u0642\u0633\u0645 \u0637\u0648\u0627\u062D\u064A\u0646 \u0627\u0644\u0623\u0633\u0645\u0646\u062A", shift: "\u0648\u0631\u062F\u064A\u0629 \u0644\u064A\u0644\u064A\u0629", jobTitle: "\u0645\u0634\u063A\u0644 \u0633\u064A\u0648\u0631 \u0646\u0642\u0644 \u0627\u0644\u062D\u062C\u0631 \u0627\u0644\u062C\u064A\u0631\u064A", phone: "01011223349" },
-  { code: "GER-011", nameAr: "\u0645/ \u062E\u0627\u0644\u062F \u0639\u0628\u062F \u0627\u0644\u0645\u0646\u0639\u0645 \u062F\u0631\u0648\u064A\u0634", departmentAr: "\u0627\u0644\u0635\u064A\u0627\u0646\u0629 \u0627\u0644\u0645\u064A\u0643\u0627\u0646\u064A\u0643\u064A\u0629 \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629", shift: "\u0648\u0631\u062F\u064A\u0629 \u0635\u0628\u0627\u062D\u064A\u0629", jobTitle: "\u0645\u062F\u064A\u0631 \u0627\u0644\u0635\u064A\u0627\u0646\u0629 \u0627\u0644\u0645\u0631\u0643\u0632\u064A\u0629", phone: "01011223350" },
-  { code: "GER-012", nameAr: "\u0637\u0627\u0631\u0642 \u0645\u0635\u0637\u0641\u0649 \u0627\u0644\u0628\u0646\u062F\u0627\u0631\u064A", departmentAr: "\u0627\u0644\u0635\u064A\u0627\u0646\u0629 \u0627\u0644\u0645\u064A\u0643\u0627\u0646\u064A\u0643\u064A\u0629 \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629", shift: "\u0648\u0631\u062F\u064A\u0629 \u0635\u0628\u0627\u062D\u064A\u0629", jobTitle: "\u0645\u0647\u0646\u062F\u0633 \u0643\u0647\u0631\u0628\u0627\u0621 \u062C\u0647\u062F \u0645\u062A\u0648\u0633\u0637", phone: "01011223351" },
-  { code: "GER-013", nameAr: "\u0639\u0635\u0627\u0645 \u0645\u062C\u062F\u064A \u0627\u0644\u0646\u062C\u0627\u0631", departmentAr: "\u0627\u0644\u0635\u064A\u0627\u0646\u0629 \u0627\u0644\u0645\u064A\u0643\u0627\u0646\u064A\u0643\u064A\u0629 \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629", shift: "\u0648\u0631\u062F\u064A\u0629 \u0635\u0628\u0627\u062D\u064A\u0629", jobTitle: "\u0641\u0646\u064A \u0645\u064A\u0643\u0627\u0646\u064A\u0643\u0627 \u0647\u064A\u062F\u0631\u0648\u0644\u064A\u0643", phone: "01011223352" },
-  { code: "GER-014", nameAr: "\u0633\u0627\u0645\u062D \u0644\u0637\u0641\u064A \u0627\u0644\u0628\u062D\u064A\u0631\u064A", departmentAr: "\u0627\u0644\u0635\u064A\u0627\u0646\u0629 \u0627\u0644\u0645\u064A\u0643\u0627\u0646\u064A\u0643\u064A\u0629 \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629", shift: "\u0648\u0631\u062F\u064A\u0629 \u0645\u0633\u0627\u0626\u064A\u0629", jobTitle: "\u0641\u0646\u064A \u0644\u062D\u0627\u0645 \u0636\u063A\u0637 \u0639\u0627\u0644\u064A", phone: "01011223353" },
-  { code: "GER-015", nameAr: "\u0645\u062F\u062D\u062A \u0633\u0645\u064A\u0631 \u0632\u0643\u0631\u064A\u0627", departmentAr: "\u0627\u0644\u0635\u064A\u0627\u0646\u0629 \u0627\u0644\u0645\u064A\u0643\u0627\u0646\u064A\u0643\u064A\u0629 \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629", shift: "\u0648\u0631\u062F\u064A\u0629 \u0644\u064A\u0644\u064A\u0629", jobTitle: "\u0641\u0646\u064A \u0623\u062C\u0647\u0632\u0629 \u0642\u064A\u0627\u0633 \u0648\u062A\u062D\u0643\u0645 PLC", phone: "01011223354" },
-  { code: "GER-016", nameAr: "\u0647\u0627\u0646\u064A \u0641\u0631\u064A\u062F \u063A\u0628\u0627\u0634\u064A", departmentAr: "\u0627\u0644\u0635\u064A\u0627\u0646\u0629 \u0627\u0644\u0645\u064A\u0643\u0627\u0646\u064A\u0643\u064A\u0629 \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629", shift: "\u0648\u0631\u062F\u064A\u0629 \u0635\u0628\u0627\u062D\u064A\u0629", jobTitle: "\u0641\u0646\u064A \u062A\u0632\u064A\u064A\u062A \u0648\u062A\u0634\u062D\u064A\u0645 \u062A\u0631\u0648\u0633", phone: "01011223355" },
-  { code: "GER-017", nameAr: "\u064A\u0627\u0633\u0631 \u0645\u062D\u0645\u062F \u0627\u0644\u062C\u0632\u0627\u0631", departmentAr: "\u0627\u0644\u0635\u064A\u0627\u0646\u0629 \u0627\u0644\u0645\u064A\u0643\u0627\u0646\u064A\u0643\u064A\u0629 \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629", shift: "\u0648\u0631\u062F\u064A\u0629 \u0645\u0633\u0627\u0626\u064A\u0629", jobTitle: "\u0641\u0646\u064A \u062A\u0628\u0631\u064A\u062F \u0648\u062A\u0643\u064A\u064A\u0641 \u0635\u0646\u0627\u0639\u064A", phone: "01011223356" },
-  { code: "GER-018", nameAr: "\u0639\u0645\u0631\u0648 \u0631\u0634\u0627\u062F \u0647\u0646\u062F\u0627\u0648\u064A", departmentAr: "\u0627\u0644\u0635\u064A\u0627\u0646\u0629 \u0627\u0644\u0645\u064A\u0643\u0627\u0646\u064A\u0643\u064A\u0629 \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629", shift: "\u0648\u0631\u062F\u064A\u0629 \u0644\u064A\u0644\u064A\u0629", jobTitle: "\u0641\u0646\u064A \u0637\u0648\u0627\u0631\u0626 \u0635\u064A\u0627\u0646\u0629 \u0644\u064A\u0644\u064A\u0629", phone: "01011223357" },
-  { code: "GER-019", nameAr: "\u0623\u0634\u0631\u0641 \u0639\u0628\u062F \u0627\u0644\u0639\u0632\u064A\u0632 \u0627\u0644\u0641\u064A\u0648\u0645\u064A", departmentAr: "\u0627\u0644\u0644\u0648\u062C\u0633\u062A\u064A\u0627\u062A \u0648\u0645\u062D\u0637\u0629 \u0627\u0644\u062A\u0639\u0628\u0626\u0629", shift: "\u0648\u0631\u062F\u064A\u0629 \u0635\u0628\u0627\u062D\u064A\u0629", jobTitle: "\u0645\u062F\u064A\u0631 \u0645\u062D\u0637\u0629 \u062A\u0639\u0628\u0626\u0629 \u0627\u0644\u0623\u0633\u0645\u0646\u062A \u0627\u0644\u0633\u0627\u0626\u0628 \u0648\u0627\u0644\u0645\u0643\u064A\u0633", phone: "01011223358" },
-  { code: "GER-020", nameAr: "\u0645\u062C\u062F\u064A \u0646\u0628\u064A\u0644 \u0639\u062B\u0645\u0627\u0646", departmentAr: "\u0627\u0644\u0644\u0648\u062C\u0633\u062A\u064A\u0627\u062A \u0648\u0645\u062D\u0637\u0629 \u0627\u0644\u062A\u0639\u0628\u0626\u0629", shift: "\u0648\u0631\u062F\u064A\u0629 \u0635\u0628\u0627\u062D\u064A\u0629", jobTitle: "\u0645\u0634\u0631\u0641 \u0645\u0648\u0627\u0632\u064A\u0646 \u0634\u0627\u062D\u0646\u0627\u062A \u0627\u0644\u062A\u0635\u062F\u064A\u0631", phone: "01011223359" },
-  { code: "GER-021", nameAr: "\u0646\u0628\u064A\u0644 \u062D\u0627\u0645\u062F \u0628\u062F\u0648\u064A", departmentAr: "\u0627\u0644\u0644\u0648\u062C\u0633\u062A\u064A\u0627\u062A \u0648\u0645\u062D\u0637\u0629 \u0627\u0644\u062A\u0639\u0628\u0626\u0629", shift: "\u0648\u0631\u062F\u064A\u0629 \u0645\u0633\u0627\u0626\u064A\u0629", jobTitle: "\u0645\u0634\u063A\u0644 \u0645\u0627\u0643\u064A\u0646\u0629 \u0627\u0644\u062A\u0639\u0628\u0626\u0629 \u0631\u0648\u062A\u0648 \u0628\u0627\u0643\u0631", phone: "01011223360" },
-  { code: "GER-022", nameAr: "\u0635\u0644\u0627\u062D \u0643\u0645\u0627\u0644 \u0627\u0644\u0645\u0646\u0634\u0627\u0648\u064A", departmentAr: "\u0627\u0644\u0644\u0648\u062C\u0633\u062A\u064A\u0627\u062A \u0648\u0645\u062D\u0637\u0629 \u0627\u0644\u062A\u0639\u0628\u0626\u0629", shift: "\u0648\u0631\u062F\u064A\u0629 \u0644\u064A\u0644\u064A\u0629", jobTitle: "\u0633\u0627\u0626\u0642 \u0641\u0648\u0631\u0643\u0644\u0641\u062A \u0634\u062D\u0646 \u0634\u0627\u062D\u0646\u0627\u062A", phone: "01011223361" },
-  { code: "GER-023", nameAr: "\u0639\u0627\u062F\u0644 \u064A\u0648\u0633\u0641 \u0627\u0644\u0628\u0631\u0646\u0633", departmentAr: "\u0627\u0644\u0644\u0648\u062C\u0633\u062A\u064A\u0627\u062A \u0648\u0645\u062D\u0637\u0629 \u0627\u0644\u062A\u0639\u0628\u0626\u0629", shift: "\u0648\u0631\u062F\u064A\u0629 \u0635\u0628\u0627\u062D\u064A\u0629", jobTitle: "\u0623\u0645\u064A\u0646 \u0645\u062E\u0627\u0632\u0646 \u0642\u0637\u0639 \u0627\u0644\u063A\u064A\u0627\u0631", phone: "01011223362" },
-  { code: "GER-024", nameAr: "\u0628\u0627\u0633\u0645 \u0641\u0648\u0632\u064A \u0627\u0644\u062C\u0646\u062F\u064A", departmentAr: "\u0627\u0644\u0644\u0648\u062C\u0633\u062A\u064A\u0627\u062A \u0648\u0645\u062D\u0637\u0629 \u0627\u0644\u062A\u0639\u0628\u0626\u0629", shift: "\u0648\u0631\u062F\u064A\u0629 \u0645\u0633\u0627\u0626\u064A\u0629", jobTitle: "\u0645\u0633\u0624\u0648\u0644 \u0645\u064A\u0632\u0627\u0646 \u0628\u064A\u0644\u062A \u0643\u0648\u0646\u062A\u064A\u0646\u064A\u0648\u0633", phone: "01011223363" },
-  { code: "GER-025", nameAr: "\u0643\u064A\u0645\u064A\u0627\u0626\u064A/ \u0645\u0631\u0648\u0627\u0646 \u0634\u0627\u0643\u0631 \u0632\u064A\u062F\u0627\u0646", departmentAr: "\u0645\u062E\u062A\u0628\u0631 \u0627\u0644\u062C\u0648\u062F\u0629 \u0648\u0627\u0644\u062A\u062D\u0627\u0644\u064A\u0644 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0629", shift: "\u0648\u0631\u062F\u064A\u0629 \u0635\u0628\u0627\u062D\u064A\u0629", jobTitle: "\u0645\u062F\u064A\u0631 \u062A\u0648\u0643\u064A\u062F \u0627\u0644\u062C\u0648\u062F\u0629 \u0648\u0627\u0644\u0645\u062E\u062A\u0628\u0631\u0627\u062A", phone: "01011223364" },
-  { code: "GER-026", nameAr: "\u0643\u064A\u0645\u064A\u0627\u0626\u064A/ \u0625\u0633\u0644\u0627\u0645 \u0646\u0635\u0631 \u0627\u0644\u062F\u064A\u0646", departmentAr: "\u0645\u062E\u062A\u0628\u0631 \u0627\u0644\u062C\u0648\u062F\u0629 \u0648\u0627\u0644\u062A\u062D\u0627\u0644\u064A\u0644 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0629", shift: "\u0648\u0631\u062F\u064A\u0629 \u0635\u0628\u0627\u062D\u064A\u0629", jobTitle: "\u0643\u064A\u0645\u064A\u0627\u0626\u064A \u062A\u062D\u0644\u064A\u0644 \u0639\u064A\u0646\u0627\u062A \u0627\u0644\u0643\u0644\u0646\u0643\u0631 \u0648\u0627\u0644\u062C\u0628\u0633", phone: "01011223365" },
-  { code: "GER-027", nameAr: "\u0623\u062D\u0645\u062F \u0645\u0627\u0647\u0631 \u0627\u0644\u0634\u0631\u0628\u064A\u0646\u064A", departmentAr: "\u0645\u062E\u062A\u0628\u0631 \u0627\u0644\u062C\u0648\u062F\u0629 \u0648\u0627\u0644\u062A\u062D\u0627\u0644\u064A\u0644 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0629", shift: "\u0648\u0631\u062F\u064A\u0629 \u0645\u0633\u0627\u0626\u064A\u0629", jobTitle: "\u0641\u0646\u064A \u0627\u062E\u062A\u0628\u0627\u0631\u0627\u062A \u0645\u0642\u0627\u0648\u0645\u0629 \u0627\u0644\u0636\u063A\u0637 \u0648\u0627\u0644\u0646\u0639\u0648\u0645\u0629", phone: "01011223366" },
-  { code: "GER-028", nameAr: "\u0645/ \u062A\u0627\u0645\u0631 \u0648\u062C\u064A\u0647 \u0633\u0644\u0627\u0645\u0629", departmentAr: "\u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0635\u062D\u0629 \u0627\u0644\u0645\u0647\u0646\u064A\u0629 HSE", shift: "\u0648\u0631\u062F\u064A\u0629 \u0635\u0628\u0627\u062D\u064A\u0629", jobTitle: "\u0645\u062F\u064A\u0631 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0628\u064A\u0626\u0629 \u0648\u0645\u0637\u0627\u0628\u0642\u0629 HACCP", phone: "01011223367" },
-  { code: "GER-029", nameAr: "\u0634\u0631\u064A\u0641 \u0645\u062C\u062F\u064A \u0639\u0628\u062F \u0627\u0644\u0646\u0628\u064A", departmentAr: "\u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0635\u062D\u0629 \u0627\u0644\u0645\u0647\u0646\u064A\u0629 HSE", shift: "\u0648\u0631\u062F\u064A\u0629 \u0645\u0633\u0627\u0626\u064A\u0629", jobTitle: "\u0645\u0641\u062A\u0634 \u0633\u0644\u0627\u0645\u0629 \u0648\u0645\u0637\u0627\u0628\u0642\u0629 \u0628\u064A\u0626\u064A\u0629 \u0628\u0627\u0644\u0645\u0648\u0642\u0639", phone: "01011223368" }
-];
-var FIRST_NAMES = ["\u0645\u062D\u0645\u0648\u062F", "\u0639\u0644\u064A", "\u062D\u0633\u064A\u0646", "\u0633\u0639\u064A\u062F", "\u0645\u0635\u0637\u0641\u0649", "\u0634\u0631\u064A\u0641", "\u0643\u0631\u064A\u0645", "\u064A\u0627\u0633\u064A\u0646", "\u0639\u0644\u0627\u0621", "\u0639\u0627\u0637\u0641", "\u0636\u064A\u0627\u0621", "\u0647\u064A\u062B\u0645", "\u0623\u064A\u0645\u0646", "\u0635\u0644\u0627\u062D"];
-var MID_NAMES = ["\u0639\u0628\u062F \u0627\u0644\u0631\u062D\u0645\u0646", "\u0641\u062A\u062D\u064A", "\u0625\u0633\u0645\u0627\u0639\u064A\u0644", "\u0639\u062B\u0645\u0627\u0646", "\u0627\u0644\u0628\u062F\u0631\u064A", "\u0631\u0645\u0636\u0627\u0646", "\u0634\u0639\u0628\u0627\u0646", "\u0627\u0644\u0633\u064A\u062F", "\u062C\u0644\u0627\u0644", "\u0641\u0627\u0631\u0648\u0642", "\u0645\u0645\u062F\u0648\u062D"];
-var FAMILIES = ["\u0627\u0644\u0645\u0635\u0631\u064A", "\u0627\u0644\u0647\u0644\u0627\u0644\u064A", "\u0627\u0644\u0634\u0646\u0627\u0648\u064A", "\u0627\u0644\u0633\u0648\u064A\u0633\u064A", "\u0627\u0644\u0645\u0646\u0648\u0641\u064A", "\u0627\u0644\u0635\u0639\u064A\u062F\u064A", "\u0627\u0644\u0634\u0631\u0642\u0627\u0648\u064A", "\u0627\u0644\u0628\u062D\u064A\u0631\u064A", "\u0627\u0644\u062F\u0645\u064A\u0627\u0637\u064A", "\u0627\u0644\u062F\u064A\u0628"];
-var PLANT_DEPTS = [
-  "\u062E\u0637 \u0627\u0644\u0625\u0646\u062A\u0627\u062C \u0627\u0644\u0631\u0626\u064A\u0633\u064A 1",
-  "\u0642\u0633\u0645 \u0627\u0644\u0623\u0641\u0631\u0627\u0646 \u0648\u062A\u062C\u0647\u064A\u0632 \u0627\u0644\u062E\u0627\u0645",
-  "\u0642\u0637\u0627\u0639 \u0627\u0644\u0645\u062D\u0627\u062C\u0631 \u0648\u0633\u062D\u0642 \u0627\u0644\u062D\u062C\u0631",
-  "\u0637\u0648\u0627\u062D\u064A\u0646 \u0627\u0644\u0623\u0633\u0645\u0646\u062A \u0648\u0627\u0644\u0633\u064A\u0644\u0648\u0647\u0627\u062A",
-  "\u0627\u0644\u0634\u062D\u0646 \u0648\u0627\u0644\u0646\u0642\u0644 \u0627\u0644\u062F\u0627\u062E\u0644\u064A",
-  "\u0627\u0644\u062E\u062F\u0645\u0627\u062A \u0627\u0644\u0645\u0639\u0627\u0648\u0646\u0629 \u0648\u0627\u0644\u0645\u0631\u0627\u0641\u0642"
-];
-var PLANT_SHIFTS = ["\u0648\u0631\u062F\u064A\u0629 \u0635\u0628\u0627\u062D\u064A\u0629", "\u0648\u0631\u062F\u064A\u0629 \u0645\u0633\u0627\u0626\u064A\u0629", "\u0648\u0631\u062F\u064A\u0629 \u0644\u064A\u0644\u064A\u0629"];
-var PLANT_56_OPS = Array.from({ length: 56 }, (_, i) => {
-  if (i < PLANT_SEED_TOP_29.length) {
-    const g = PLANT_SEED_TOP_29[i];
-    return {
-      id: `hb_ops_${i + 31}`,
-      code: `HB-${String(i + 31).padStart(3, "0")}`,
-      username: `@${g.code.toLowerCase()}`,
-      nameEn: `${g.code} Staff (${g.jobTitle})`,
-      nameAr: g.nameAr,
-      department: "Plant Operations & Production",
-      departmentAr: g.departmentAr,
-      jobTitle: `${g.jobTitle} (${g.shift})`,
-      compNumber: g.phone,
-      sourceGroup: "plant_operations"
-    };
-  }
-  const idx = i - PLANT_SEED_TOP_29.length;
-  const num = idx + 30;
-  const gerCode = `GER-${String(num).padStart(3, "0")}`;
-  const dept = PLANT_DEPTS[idx % PLANT_DEPTS.length];
-  const shift = PLANT_SHIFTS[idx % PLANT_SHIFTS.length];
-  const jobTitle = `\u0641\u0646\u064A \u062A\u0634\u063A\u064A\u0644 ${dept.split(" ")[0]}`;
-  return {
-    id: `hb_ops_${i + 31}`,
-    code: `HB-${String(i + 31).padStart(3, "0")}`,
-    username: `@${gerCode.toLowerCase()}`,
-    nameEn: `${gerCode} Staff (${jobTitle})`,
-    nameAr: `${FIRST_NAMES[idx % FIRST_NAMES.length]} ${MID_NAMES[idx * 3 % MID_NAMES.length]} ${FAMILIES[idx * 7 % FAMILIES.length]}`,
-    department: "Plant Operations & Production",
-    departmentAr: dept,
-    jobTitle: `${jobTitle} (${shift})`,
-    compNumber: `010112233${70 + idx % 30}`,
-    sourceGroup: "plant_operations"
-  };
-});
-var HABE_EGYPT_EMPLOYEES = [
-  ...HABE_CORPORATE_SHEET_30,
-  ...PLANT_56_OPS
-];
-var CORPORATE_HABE_EMPLOYEES = HABE_EGYPT_EMPLOYEES;
-var HABE_PRICE_CATALOG = [
-  // Breakfast (49 EGP)
-  { id: "cbk_01", code: "CBK-01", nameAr: "\u0641\u0648\u0644 \u0628\u0627\u0644\u0632\u064A\u062A \u0648\u0627\u0644\u0637\u062D\u064A\u0646\u0629 + \u062C\u0628\u0646\u0629 \u0628\u0627\u0644\u062E\u0644\u0637\u0629 + 1 \u0628\u064A\u0636\u0629 \u0645\u0633\u0644\u0648\u0642\u0629 + \u0637\u0631\u0634\u064A + 3 \u0623\u0631\u063A\u0641\u0629 \u062E\u0628\u0632 \u0641\u0627\u062E\u0631 \u0643\u0628\u064A\u0631", nameEn: "Corporate Breakfast CBK-01", priceEGP: 49, category: "breakfast" },
-  { id: "cbk_02", code: "CBK-02", nameAr: "\u0641\u0648\u0644 \u0628\u0627\u0644\u0632\u064A\u062A \u0648\u0627\u0644\u0637\u062D\u064A\u0646\u0629 + \u0639\u0644\u0628\u0629 \u0644\u0628\u0646\u0629 \u0628\u0627\u0644\u0632\u0639\u062A\u0631 \u0648\u0627\u0644\u0628\u0642\u062F\u0648\u0646\u0633 + \u0628\u0648\u0631\u0634\u0646 \u0645\u0631\u0628\u0649 + \u0645\u062E\u0644\u0644 + 3 \u0623\u0631\u063A\u0641\u0629 \u062E\u0628\u0632", nameEn: "Corporate Breakfast CBK-02", priceEGP: 49, category: "breakfast" },
-  { id: "cbk_03", code: "CBK-03", nameAr: "\u0641\u0648\u0644 \u0628\u0627\u0644\u0632\u064A\u062A \u0648\u0627\u0644\u0644\u064A\u0645\u0648\u0646 + \u0637\u0627\u062C\u0646 \u0645\u0633\u0642\u0639\u0629 + \u0645\u062E\u0644\u0644 + 3 \u0623\u0631\u063A\u0641\u0629 \u062E\u0628\u0632 \u0641\u0627\u062E\u0631 \u0643\u0628\u064A\u0631", nameEn: "Corporate Breakfast CBK-03", priceEGP: 49, category: "breakfast" },
-  { id: "cbk_04", code: "CBK-04", nameAr: "\u0641\u0648\u0644 \u0628\u0631\u0627\u0626\u062D\u0629 \u0627\u0644\u0632\u0628\u062F\u0629 \u0627\u0644\u0628\u0644\u062F\u064A + \u0637\u0627\u062C\u0646 \u0628\u0637\u0627\u0637\u0633 \u0628\u0648\u0631\u064A\u0647 + \u0645\u062E\u0644\u0644 + 3 \u0623\u0631\u063A\u0641\u0629 \u062E\u0628\u0632 \u0641\u0627\u062E\u0631 \u0643\u0628\u064A\u0631", nameEn: "Corporate Breakfast CBK-04", priceEGP: 49, category: "breakfast" },
-  { id: "cbk_05", code: "CBK-05", nameAr: "\u0641\u0648\u0644 \u0628\u0627\u0644\u0632\u064A\u062A \u0648\u0627\u0644\u0637\u062D\u064A\u0646\u0629 + \u062C\u0628\u0646\u0629 \u0641\u064A\u062A\u0627 + \u062F\u0648\u0645\u062A\u064A \u0628\u0644\u0633 80 \u062C\u0645 + \u0628\u064A\u0636\u0629 \u0645\u0633\u0644\u0648\u0642\u0629 + 3 \u0623\u0631\u063A\u0641\u0629 \u062E\u0628\u0632", nameEn: "Corporate Breakfast CBK-05", priceEGP: 49, category: "breakfast" },
-  // Economy Lunch (92 EGP)
-  { id: "fct_01", code: "FCT-01", nameAr: "\u0641\u0631\u0627\u062E \u0631\u0648\u0633\u062A\u0648 + \u0623\u0631\u0632 \u0623\u0628\u064A\u0636 \u0628\u0627\u0644\u0634\u0639\u0631\u064A\u0629 \u0645\u0641\u0644\u0641\u0644 + \u062A\u0648\u0631\u0644\u064A \u0628\u0627\u0644\u0635\u0644\u0635\u0629 + \u062E\u0628\u0632 + \u0645\u062E\u0644\u0644 + \u0633\u0644\u0637\u0629 \u0628\u062F\u0648\u0646 \u0637\u0645\u0627\u0637\u0645", nameEn: "Roast Chicken Meal", priceEGP: 92, category: "lunch" },
-  { id: "fct_02", code: "FCT-02", nameAr: "\u062F\u0627\u0648\u0648\u062F \u0628\u0627\u0634\u0627 \u0628\u0627\u0644\u0635\u0648\u0635 + \u0623\u0631\u0632 \u0628\u0627\u0644\u0634\u0639\u0631\u064A\u0629 + \u0628\u0637\u0627\u0637\u0633 \u0628\u0635\u0648\u0635 \u0627\u0644\u062F\u0627\u0648\u062F \u0628\u0627\u0634\u0627 + \u062E\u064A\u0627\u0631 + \u062E\u0628\u0632 + \u0645\u062E\u0644\u0644", nameEn: "Dawood Pasha Meatballs", priceEGP: 92, category: "lunch" },
-  { id: "fct_04", code: "FCT-04", nameAr: "120 \u062C\u0645 \u0643\u0641\u062A\u0629 \u0645\u0634\u0648\u064A\u0629 + \u0623\u0631\u0632 \u0628\u0633\u0645\u062A\u064A \u0623\u0635\u0641\u0631 + \u0628\u0637\u0627\u0637\u0633 \u0628\u0648\u0645 \u0641\u0631\u064A\u062A + \u062E\u064A\u0627\u0631 + \u0637\u062D\u064A\u0646\u0629 + \u062E\u0628\u0632", nameEn: "120g Charcoal Kofta", priceEGP: 92, category: "lunch" },
-  { id: "fct_05", code: "FCT-05", nameAr: "120 \u062C\u0645 \u0634\u064A\u0634 \u0639\u0644\u0649 \u0627\u0644\u0641\u062D\u0645 + \u0623\u0631\u0632 \u0628\u0633\u0645\u062A\u064A \u0623\u0635\u0641\u0631 + \u0628\u0637\u0627\u0637\u0633 \u0628\u0648\u0645 \u0641\u0631\u064A\u062A + \u062E\u064A\u0627\u0631 + \u0637\u062D\u064A\u0646\u0629 + \u062E\u0628\u0632", nameEn: "120g Charcoal Shish Tawook", priceEGP: 92, category: "lunch" },
-  { id: "fct_06", code: "FCT-06", nameAr: "\u0641\u0631\u0627\u062E \u0645\u0634\u0648\u064A\u0629 (\u0631\u0628\u0639 \u0635\u062F\u0631 \u0623\u0648 \u0648\u0631\u0643) + \u0623\u0631\u0632 \u0628\u0633\u0645\u062A\u064A \u0623\u0635\u0641\u0631 + \u0628\u0637\u0627\u0637\u0633 \u0628\u0648\u0645 \u0641\u0631\u064A\u062A + \u0637\u062D\u064A\u0646\u0629 + \u062E\u0628\u0632", nameEn: "Charcoal Quarter Chicken", priceEGP: 92, category: "lunch" },
-  // Sahar Meals
-  { id: "shr_01", code: "SHR-01", nameAr: "\u0637\u0627\u062C\u0646 \u0645\u0639\u0643\u0631\u0648\u0646\u0629 \u0633\u0627\u062E\u0646 \u0628\u0635\u0648\u0635 \u0627\u0644\u062C\u0628\u0646 \u0627\u0644\u0634\u064A\u062F\u0631 \u0648\u0627\u0644\u0643\u0628\u062F\u0629 \u0627\u0644\u0628\u0644\u062F\u064A \u0648\u0627\u0644\u0633\u062C\u0642", nameEn: "Sahar Special Pasta Bake", priceEGP: 95, category: "sahar_meals" },
-  { id: "shr_02", code: "SHR-02", nameAr: "\u0645\u0643\u0633 \u062C\u0631\u064A\u0644 \u0627\u0644\u0633\u062D\u0631 (\u0643\u0641\u062A\u0629 \u0627\u0644\u062D\u0627\u062A\u064A + \u0634\u064A\u0634 \u0637\u0627\u0648\u0648\u0642 + \u0645\u062D\u0634\u064A \u0648\u0631\u0642 \u0639\u0646\u0628 + \u0623\u0631\u0632 \u0623\u0635\u0641\u0631)", nameEn: "Sahar Mixed Grill Feast", priceEGP: 125, category: "sahar_meals" },
-  { id: "shr_03", code: "SHR-03", nameAr: "\u0633\u062A\u064A\u0643 \u0644\u062D\u0645 \u0628\u062A\u0644\u0648 \u0645\u0634\u0648\u064A \u0628\u0635\u0648\u0635 \u0627\u0644\u0645\u0634\u0631\u0648\u0645 \u0627\u0644\u062F\u064A\u0645\u064A \u062C\u0644\u0627\u0633 + \u0623\u0631\u0632 \u0623\u0628\u064A\u0636 \u0648\u062E\u0636\u0627\u0631 \u0633\u0648\u062A\u064A\u0647", nameEn: "Sahar Executive Veal Steak", priceEGP: 145, category: "sahar_meals" },
-  // Pastries (37 EGP)
-  { id: "pst_01", code: "PST-01", nameAr: "\u0628\u0627\u062A\u064A\u0647 \u0643\u0628\u064A\u0631 \u062C\u0628\u0646\u0629 \u0631\u0648\u0645\u064A \u0628\u0627\u0644\u062E\u0636\u0627\u0631", nameEn: "Large Puff Pate Roumy", priceEGP: 37, category: "pastries" },
-  { id: "pst_02", code: "PST-02", nameAr: "\u0628\u0627\u062A\u064A\u0647 \u0643\u0628\u064A\u0631 \u062C\u0628\u0646\u0629 \u0648\u0632\u064A\u062A\u0648\u0646", nameEn: "Large Puff Pate Cheese Olives", priceEGP: 37, category: "pastries" },
-  { id: "pst_03", code: "PST-03", nameAr: "\u0643\u0631\u0648\u0627\u0633\u0648\u0646 \u0643\u0628\u064A\u0631 \u0633\u0627\u062F\u0629 \u0628\u0627\u0644\u0632\u0628\u062F\u0629", nameEn: "Large Plain Butter Croissant", priceEGP: 37, category: "pastries" },
-  { id: "pst_04", code: "PST-04", nameAr: "\u0643\u0631\u0648\u0627\u0633\u0648\u0646 \u0643\u0628\u064A\u0631 \u062C\u0628\u0646\u0629 \u0631\u0648\u0645\u064A", nameEn: "Large Roumy Cheese Croissant", priceEGP: 37, category: "pastries" },
-  { id: "pst_05", code: "PST-05", nameAr: "\u0631\u0648\u0644 \u0628\u0627\u062A\u064A\u0647 \u0628\u0627\u0644\u062C\u0628\u0646\u0629 \u0648\u0627\u0644\u062E\u0636\u0627\u0631", nameEn: "Cheese & Vegetable Roll Pastry", priceEGP: 37, category: "pastries" },
-  // Koshary, Pizza, Crepe
-  { id: "ksh_01", code: "K-01", nameAr: "\u0643\u0634\u0631\u064A \u0645\u0635\u0631\u064A \u0645\u0645\u062A\u0627\u0632 (\u062D\u062C\u0645 \u0648\u0633\u0637)", nameEn: "Egyptian Koshary Medium", priceEGP: 40, category: "koshary_pizza_crepe" },
-  { id: "ksh_02", code: "K-02", nameAr: "\u0643\u0634\u0631\u064A \u0645\u0635\u0631\u064A \u0645\u0645\u062A\u0627\u0632 (\u062D\u062C\u0645 \u0643\u0628\u064A\u0631)", nameEn: "Egyptian Koshary Large", priceEGP: 48, category: "koshary_pizza_crepe" },
-  { id: "ksh_03", code: "K-03", nameAr: "\u0643\u0634\u0631\u064A \u0645\u0635\u0631\u064A \u0645\u0645\u062A\u0627\u0632 (\u062D\u062C\u0645 \u0639\u0627\u0626\u0644\u064A / \u062C\u0627\u0645\u0628\u0648)", nameEn: "Egyptian Koshary Jumbo", priceEGP: 58, category: "koshary_pizza_crepe" },
-  { id: "sl_01", code: "SL-01", nameAr: "2 \u0642\u0637\u0639\u0629 \u0628\u064A\u062A\u0632\u0627 (\u0633\u0644\u0627\u064A\u0632) \u0645\u0627\u0631\u062C\u0631\u064A\u062A\u0627", nameEn: "2 Margherita Pizza Slices", priceEGP: 58, category: "koshary_pizza_crepe" },
-  { id: "sl_02", code: "SL-02", nameAr: "2 \u0642\u0637\u0639\u0629 \u0628\u064A\u062A\u0632\u0627 (\u0633\u0644\u0627\u064A\u0632) \u0644\u062D\u0645\u0629 \u0645\u0641\u0631\u0648\u0645\u0629", nameEn: "2 Minced Beef Pizza Slices", priceEGP: 58, category: "koshary_pizza_crepe" },
-  { id: "sl_03", code: "SL-03", nameAr: "2 \u0642\u0637\u0639\u0629 \u0628\u064A\u062A\u0632\u0627 (\u0633\u0644\u0627\u064A\u0632) \u0641\u0631\u0627\u062E", nameEn: "2 Chicken Pizza Slices", priceEGP: 58, category: "koshary_pizza_crepe" },
-  { id: "pz_or_full", code: "PZ-OR", nameAr: "\u0628\u064A\u062A\u0632\u0627 \u0634\u0631\u0642\u064A \u0643\u0627\u0645\u0644\u0629 (\u0641\u0637\u064A\u0631 \u0634\u0631\u0642\u064A \u0645\u062D\u0634\u0648 \u0643\u0627\u0645\u0644)", nameEn: "Full Oriental Stuffed Pizza", priceEGP: 180, category: "koshary_pizza_crepe" },
-  { id: "pz_it_full", code: "PZ-IT", nameAr: "\u0628\u064A\u062A\u0632\u0627 \u0625\u064A\u0637\u0627\u0644\u064A \u0643\u0627\u0645\u0644\u0629 (Whole Italian Pizza)", nameEn: "Full Italian Stone-Baked Pizza", priceEGP: 170, category: "koshary_pizza_crepe" },
-  { id: "crp_01", code: "CRP-01", nameAr: "\u0643\u0631\u064A\u0628 \u0637\u0627\u0632\u062C \u0633\u0627\u062E\u0646 (\u0642\u0637\u0639\u0629 \u0648\u0627\u062D\u062F\u0629 \u0643\u0627\u0645\u0644\u0629)", nameEn: "Fresh Savory Crepe", priceEGP: 80, category: "koshary_pizza_crepe" },
-  // Sandwiches
-  { id: "snd_01", code: "SND-01", nameAr: "\u0633\u0646\u062F\u0648\u062A\u0634 \u0641\u0648\u0644", nameEn: "Foul Sandwich", priceEGP: 12, category: "sandwiches" },
-  { id: "snd_02", code: "SND-02", nameAr: "\u0633\u0646\u062F\u0648\u062A\u0634 \u0637\u0639\u0645\u064A\u0629", nameEn: "Taameya Sandwich", priceEGP: 12, category: "sandwiches" },
-  { id: "snd_03", code: "SND-03", nameAr: "\u0633\u0646\u062F\u0648\u062A\u0634 \u062C\u0628\u0646\u0629", nameEn: "White Cheese Sandwich", priceEGP: 15, category: "sandwiches" },
-  { id: "snd_04", code: "SND-04", nameAr: "\u0633\u0646\u062F\u0648\u062A\u0634 \u062C\u0628\u0646\u0629 \u0628\u0627\u0644\u062E\u0644\u0637\u0629", nameEn: "Spiced Cheese Mix Sandwich", priceEGP: 15, category: "sandwiches" },
-  { id: "snd_05", code: "SND-05", nameAr: "\u0633\u0646\u062F\u0648\u062A\u0634 \u062C\u0628\u0646\u0629 \u0643\u064A\u0631\u064A (\u0641\u064A\u0646\u0648)", nameEn: "Kiri Cheese Sandwich", priceEGP: 15, category: "sandwiches" },
-  { id: "snd_06", code: "SND-06", nameAr: "\u0633\u0646\u062F\u0648\u062A\u0634 \u0644\u0627\u0646\u0634\u0648\u0646 \u062D\u0644\u0648\u0627\u0646\u064A (\u0641\u064A\u0646\u0648)", nameEn: "Beef Luncheon Sandwich", priceEGP: 15, category: "sandwiches" },
-  { id: "snd_07", code: "SND-07", nameAr: "\u0633\u0646\u062F\u0648\u062A\u0634 \u062C\u0628\u0646\u0629 \u0631\u0648\u0645\u064A (\u0641\u064A\u0646\u0648)", nameEn: "Roumy Aged Cheese Sandwich", priceEGP: 15, category: "sandwiches" },
-  { id: "snd_08", code: "SND-08", nameAr: "\u0633\u0646\u062F\u0648\u062A\u0634 \u062D\u0644\u0627\u0648\u0629 \u0628\u0627\u0644\u0642\u0634\u0637\u0629 (\u0641\u064A\u0646\u0648)", nameEn: "Halawa & Cream Sandwich", priceEGP: 15, category: "sandwiches" },
-  { id: "snd_09", code: "SND-09", nameAr: "\u0633\u0646\u062F\u0648\u062A\u0634 \u0628\u0637\u0627\u0637\u0633 \u0645\u0647\u0631\u0648\u0633\u0629", nameEn: "Mashed Potato Sandwich", priceEGP: 15, category: "sandwiches" },
-  { id: "snd_10", code: "SND-10", nameAr: "\u0633\u0646\u062F\u0648\u062A\u0634 \u0628\u0637\u0627\u0637\u0633 \u0635\u0648\u0627\u0628\u0639", nameEn: "French Fries Sandwich", priceEGP: 15, category: "sandwiches" },
-  { id: "snd_11", code: "SND-11", nameAr: "\u0633\u0646\u062F\u0648\u062A\u0634 \u0628\u0637\u0627\u0637\u0633 \u062C\u0645\u0628\u0631\u064A", nameEn: "Spiced Shrimp-Style Potato Sandwich", priceEGP: 15, category: "sandwiches" },
-  { id: "snd_12", code: "SND-12", nameAr: "\u0633\u0646\u062F\u0648\u062A\u0634 \u0628\u0627\u0628\u0627 \u063A\u0646\u0648\u062C", nameEn: "Smoked Baba Ghanoush Sandwich", priceEGP: 15, category: "sandwiches" },
-  { id: "snd_13", code: "SND-13", nameAr: "\u0633\u0646\u062F\u0648\u062A\u0634 \u062A\u0648\u0646\u0629 \u0628\u0627\u0644\u0645\u0627\u064A\u0648\u0646\u064A\u0632 \u0648\u0627\u0644\u0641\u0644\u0641\u0644 (\u0633\u0628\u0627\u064A\u0633\u064A)", nameEn: "Spicy Tuna Mayo Sandwich", priceEGP: 20, category: "sandwiches" },
-  { id: "snd_14", code: "SND-14", nameAr: "\u0633\u0646\u062F\u0648\u062A\u0634 \u0628\u0631\u062C\u0631", nameEn: "Beef Burger Sandwich", priceEGP: 45, category: "sandwiches" },
-  { id: "snd_15", code: "SND-15", nameAr: "\u0643\u0644\u0648\u0628 \u0633\u0627\u0646\u062F\u0648\u062A\u0634", nameEn: "Club Sandwich", priceEGP: 75, category: "sandwiches" },
-  { id: "snd_16", code: "SND-16", nameAr: "\u062A\u0634\u064A\u0632 \u0645\u064A\u0643\u0633 \u0633\u0627\u0646\u062F\u0648\u062A\u0634", nameEn: "Four-Cheese Mix Sandwich", priceEGP: 45, category: "sandwiches" },
-  { id: "snd_17", code: "SND-17", nameAr: "\u0633\u0646\u062F\u0648\u062A\u0634 \u0643\u0641\u062A\u0629 \u0645\u0634\u0648\u064A\u0629", nameEn: "Grilled Kofta Sandwich", priceEGP: 55, category: "sandwiches" },
-  { id: "snd_18", code: "SND-18", nameAr: "\u0633\u0646\u062F\u0648\u062A\u0634 \u0634\u064A\u0634 \u0645\u0634\u0648\u064A", nameEn: "Grilled Shish Tawook Sandwich", priceEGP: 55, category: "sandwiches" },
-  { id: "snd_19", code: "SND-19", nameAr: "\u0633\u0646\u062F\u0648\u062A\u0634 \u0628\u0627\u0646\u064A\u0647", nameEn: "Crispy Chicken Pane Sandwich", priceEGP: 65, category: "sandwiches" },
-  // Drinks & Market (34 SKUs)
-  { id: "drk_01", code: "DRK-01", nameAr: "\u0628\u064A\u0628\u0633\u064A (Pepsi)", nameEn: "Pepsi Can", priceEGP: 15, category: "drinks_snacks" },
-  { id: "drk_02", code: "DRK-02", nameAr: "\u0645\u064A\u0631\u0646\u062F\u0627 \u0628\u0631\u062A\u0642\u0627\u0644 (Mirinda)", nameEn: "Mirinda Orange", priceEGP: 15, category: "drinks_snacks" },
-  { id: "drk_03", code: "DRK-03", nameAr: "\u0633\u0641\u0646 \u0623\u0628 (7UP)", nameEn: "7UP Can", priceEGP: 15, category: "drinks_snacks" },
-  { id: "drk_04", code: "DRK-04", nameAr: "\u0645\u0627\u0648\u0646\u062A\u0646 \u062F\u064A\u0648 (Mountain Dew)", nameEn: "Mountain Dew", priceEGP: 15, category: "drinks_snacks" },
-  { id: "drk_05", code: "DRK-05", nameAr: "\u0628\u064A\u0628\u0633\u064A \u0627\u0644\u0647\u0636\u0628\u0629 (Pepsi El Hadaba)", nameEn: "Pepsi El Hadaba", priceEGP: 10, category: "drinks_snacks" },
-  { id: "drk_06", code: "DRK-06", nameAr: "\u0634\u0648\u064A\u0628\u0633 (Schweppes)", nameEn: "Schweppes Can", priceEGP: 17, category: "drinks_snacks" },
-  { id: "drk_07", code: "DRK-07", nameAr: "\u0641\u064A\u0631\u0648\u0632 \u0634\u0639\u064A\u0631 \u0648\u0641\u0627\u0643\u0647\u0629 (Fayrouz)", nameEn: "Fayrouz Malt Beverage", priceEGP: 20, category: "drinks_snacks" },
-  { id: "drk_08", code: "DRK-08", nameAr: "\u0628\u0631\u064A\u0644 \u0634\u0639\u064A\u0631 \u0643\u0644\u0627\u0633\u064A\u0643 (Birell)", nameEn: "Birell Classic Malt", priceEGP: 20, category: "drinks_snacks" },
-  { id: "drk_09", code: "DRK-09", nameAr: "\u0631\u064A\u062F \u0628\u0648\u0644 \u0637\u0627\u0642\u0629 (Red Bull)", nameEn: "Red Bull Energy", priceEGP: 20, category: "drinks_snacks" },
-  { id: "drk_10", code: "DRK-10", nameAr: "\u0639\u0635\u064A\u0631 \u062C\u0647\u064A\u0646\u0629 \u062A\u0641\u0627\u062D", nameEn: "Juhayna Apple Juice", priceEGP: 10, category: "drinks_snacks" },
-  { id: "drk_11", code: "DRK-11", nameAr: "\u0639\u0635\u064A\u0631 \u062C\u0647\u064A\u0646\u0629 \u0645\u0627\u0646\u062C\u0648", nameEn: "Juhayna Mango Juice", priceEGP: 10, category: "drinks_snacks" },
-  { id: "drk_12", code: "DRK-12", nameAr: "\u0639\u0635\u064A\u0631 \u062C\u0647\u064A\u0646\u0629 \u0628\u0631\u062A\u0642\u0627\u0644", nameEn: "Juhayna Orange Juice", priceEGP: 10, category: "drinks_snacks" },
-  { id: "drk_13", code: "DRK-13", nameAr: "\u0639\u0635\u064A\u0631 \u062C\u0647\u064A\u0646\u0629 \u0643\u0648\u0643\u062A\u064A\u0644", nameEn: "Juhayna Fruit Cocktail", priceEGP: 10, category: "drinks_snacks" },
-  { id: "chp_01", code: "CHP-01", nameAr: "\u0634\u064A\u0628\u0633\u064A \u0628\u0627\u0644\u0645\u0644\u062D", nameEn: "Chipsy Salted", priceEGP: 10, category: "drinks_snacks" },
-  { id: "chp_02", code: "CHP-02", nameAr: "\u0634\u064A\u0628\u0633\u064A \u0628\u0627\u0644\u062C\u0628\u0646\u0629", nameEn: "Chipsy Cheese", priceEGP: 10, category: "drinks_snacks" },
-  { id: "chp_03", code: "CHP-03", nameAr: "\u062A\u0627\u064A\u062C\u0631 \u0634\u064A\u0628\u0633 (\u0645\u0644\u062D)", nameEn: "Tiger Chips Salted", priceEGP: 10, category: "drinks_snacks" },
-  { id: "chp_04", code: "CHP-04", nameAr: "\u062A\u0627\u064A\u062C\u0631 \u0634\u064A\u0628\u0633 (\u062C\u0628\u0646\u0629)", nameEn: "Tiger Chips Cheese", priceEGP: 10, category: "drinks_snacks" },
-  { id: "chp_05", code: "CHP-05", nameAr: "\u062F\u0648\u0631\u064A\u062A\u0648\u0633 \u0646\u0627\u062A\u0634\u0648", nameEn: "Doritos Nacho Cheese", priceEGP: 15, category: "drinks_snacks" },
-  { id: "chp_06", code: "CHP-06", nameAr: "\u062F\u0648\u0631\u064A\u062A\u0648\u0633 \u062D\u0627\u0631 / \u0633\u0648\u064A\u062A \u062A\u0634\u064A\u0644\u064A", nameEn: "Doritos Sweet Chili", priceEGP: 15, category: "drinks_snacks" },
-  { id: "chp_07", code: "CHP-07", nameAr: "\u0634\u064A\u062A\u0648\u0633 \u0645\u0642\u0631\u0645\u0634 (Cheetos)", nameEn: "Cheetos Crunchy", priceEGP: 15, category: "drinks_snacks" },
-  { id: "swt_01", code: "SWT-01", nameAr: "\u0634\u0648\u0643\u0648\u0644\u0627\u062A\u0629 \u062C\u0627\u0644\u0643\u0633\u064A (Galaxy)", nameEn: "Galaxy Milk Chocolate", priceEGP: 15, category: "drinks_snacks" },
-  { id: "swt_02", code: "SWT-02", nameAr: "\u0634\u0648\u0643\u0648\u0644\u0627\u062A\u0629 \u0643\u0627\u062F\u0628\u0648\u0631\u064A / \u062F\u064A\u0644\u0627\u064A\u062A", nameEn: "Cadbury Dairy Milk", priceEGP: 15, category: "drinks_snacks" },
-  { id: "swt_03", code: "SWT-03", nameAr: "\u0641\u0644\u0648\u062A\u0633 2 \u0635\u0627\u0628\u0639 \u0634\u0648\u0643\u0648\u0644\u0627\u062A\u0629", nameEn: "Flutes 2-Finger Chocolate", priceEGP: 15, category: "drinks_snacks" },
-  { id: "swt_04", code: "SWT-04", nameAr: "\u0634\u0648\u0643\u0648\u0644\u0627\u062A\u0629 \u0645\u0648\u0631\u0648 (Moro)", nameEn: "Cadbury Moro Bar", priceEGP: 12, category: "drinks_snacks" },
-  { id: "swt_05", code: "SWT-05", nameAr: "\u0634\u0648\u0643\u0648\u0644\u0627\u062A\u0629 \u0645\u0627\u0646\u062F\u0648\u0644\u064A\u0646 (Mandolin)", nameEn: "Mandolin Chocolate", priceEGP: 10, category: "drinks_snacks" },
-  { id: "swt_06", code: "SWT-06", nameAr: "\u0645\u0627\u0646\u062F\u0648\u0644\u064A\u0646 \u0648\u064A\u0641\u0631 (Mandolin Wafer)", nameEn: "Mandolin Mini Wafer", priceEGP: 5, category: "drinks_snacks" },
-  { id: "swt_07", code: "SWT-07", nameAr: "\u0628\u0633\u0643\u0648\u064A\u062A \u0647\u0627\u0644\u064A (Hally)", nameEn: "Hally Biscuit Pack", priceEGP: 10, category: "drinks_snacks" },
-  { id: "swt_08", code: "SWT-08", nameAr: "\u062F\u0627\u064A\u062C\u0633\u062A\u0641 \u0634\u0648\u0643\u0648\u0644\u0627\u062A\u0629", nameEn: "Digestive Chocolate Biscuit", priceEGP: 10, category: "drinks_snacks" },
-  { id: "swt_09", code: "SWT-09", nameAr: "\u0628\u0633\u0643\u0648\u064A\u062A \u0623\u0648\u0631\u064A\u0648 (Oreo)", nameEn: "Oreo Sandwich Cookies", priceEGP: 10, category: "drinks_snacks" },
-  { id: "swt_10", code: "SWT-10", nameAr: "\u0643\u064A\u0643 \u0647\u0648\u0647\u0648\u0632 (HoHos)", nameEn: "HoHos Rolled Chocolate Cake", priceEGP: 10, category: "drinks_snacks" },
-  { id: "swt_11", code: "SWT-11", nameAr: "\u0628\u0633\u0643\u0648\u064A\u062A \u0628\u064A\u0645\u0628\u0648 (Bimbo)", nameEn: "Bimbo Chocolate Biscuit", priceEGP: 10, category: "drinks_snacks" },
-  { id: "swt_12", code: "SWT-12", nameAr: "\u062F\u0631\u064A\u0648 / \u062A\u0648\u0628\u0648 \u0628\u0631\u0627\u0648\u0646\u064A \u0643\u064A\u0643", nameEn: "Drio / Topo Brownie Cake", priceEGP: 10, category: "drinks_snacks" },
-  { id: "swt_13", code: "SWT-13", nameAr: "\u0644\u0645\u0628\u0627\u062F\u0627 \u0648\u064A\u0641\u0631 (Lambada)", nameEn: "Lambada Crispy Wafer", priceEGP: 10, category: "drinks_snacks" },
-  { id: "swt_14", code: "SWT-14", nameAr: "\u062C\u064A\u0645\u0628\u0648 \u0634\u0648\u0643\u0648 \u0645\u064A\u0643\u0633 / \u0632\u0645\u0632\u0645\u064A\u0629 \u0628\u0633\u0643\u0648\u064A\u062A", nameEn: "Jumbo Choco Mix", priceEGP: 10, category: "drinks_snacks" }
-];
-function findHabeCatalogItem(codeOrId) {
-  const key = String(codeOrId || "").trim().toLowerCase();
-  if (!key) return void 0;
-  return HABE_PRICE_CATALOG.find(
-    (entry) => entry.id.toLowerCase() === key || entry.code.toLowerCase() === key
-  );
-}
 
 // server/basitZeroStore.ts
 import crypto from "crypto";
@@ -594,6 +349,15 @@ function createEmptyBzState() {
 }
 function genBzId(prefix) {
   return `${prefix}_${Date.now().toString(36)}_${crypto.randomBytes(3).toString("hex")}`;
+}
+function sanitizeBzImageRef(raw) {
+  const val = String(raw || "").trim();
+  if (!val) return "";
+  if (/^https?:\/\//i.test(val)) return val.slice(0, 800);
+  if (/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(val) && val.length <= 18e4) {
+    return val;
+  }
+  return "";
 }
 var BasitZeroError = class extends Error {
   constructor(status, code, messageAr) {
@@ -758,7 +522,7 @@ var BasitZeroEngine = class {
       addressAr: addressAr.slice(0, 240),
       hoursText: String(input.hoursText || "10:00 \u0635 - 12:00 \u0635").trim().slice(0, 120),
       licenseRef: licenseRef.slice(0, 120),
-      coverImageUrl: String(input.coverImageUrl || "").trim().slice(0, 400),
+      coverImageUrl: sanitizeBzImageRef(input.coverImageUrl),
       verificationStatus: "pending_review",
       reviewNote: "\u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 \u0637\u0644\u0628 \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0628\u0646\u062C\u0627\u062D \u0648\u0647\u0648 \u0642\u064A\u062F \u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629 \u0642\u0628\u0644 \u0627\u0644\u0646\u0634\u0631 \u0644\u0644\u0639\u0645\u0644\u0627\u0621.",
       isAcceptingOrders: true,
@@ -822,7 +586,7 @@ var BasitZeroEngine = class {
       categoryNameAr: String(p.categoryNameAr || "\u0623\u0637\u0628\u0627\u0642 \u0631\u0626\u064A\u0633\u064A\u0629").trim().slice(0, 80),
       nameAr: String(p.nameAr).trim().slice(0, 140),
       descriptionAr: String(p.descriptionAr || "").trim().slice(0, 400),
-      imageUrl: String(p.imageUrl || "").trim().slice(0, 400),
+      imageUrl: sanitizeBzImageRef(p.imageUrl),
       priceEGP: Math.round(Number(p.priceEGP) * 100) / 100,
       stockQty: 100,
       isAvailable: true,
@@ -870,7 +634,7 @@ var BasitZeroEngine = class {
     const updated = {
       ...this.state.restaurants[idx],
       verificationStatus: status,
-      reviewNote: reviewNote.trim().slice(0, 400) || this.state.restaurants[idx].reviewNote,
+      reviewNote: String(reviewNote || "").trim().slice(0, 400) || this.state.restaurants[idx].reviewNote,
       commissionRatePct: 0,
       updatedAt: nowIso
     };
@@ -1001,7 +765,7 @@ var BasitZeroEngine = class {
         categoryNameAr: String(input.categoryNameAr || this.state.products[idx].categoryNameAr).trim().slice(0, 80),
         nameAr: String(input.nameAr || this.state.products[idx].nameAr).trim().slice(0, 140),
         descriptionAr: input.descriptionAr !== void 0 ? String(input.descriptionAr).trim().slice(0, 400) : this.state.products[idx].descriptionAr,
-        imageUrl: input.imageUrl !== void 0 ? String(input.imageUrl).trim().slice(0, 400) : this.state.products[idx].imageUrl,
+        imageUrl: input.imageUrl !== void 0 ? sanitizeBzImageRef(input.imageUrl) : this.state.products[idx].imageUrl,
         priceEGP: Math.max(1, Number(input.priceEGP || this.state.products[idx].priceEGP)),
         stockQty: input.stockQty !== void 0 ? Math.max(0, Number(input.stockQty)) : this.state.products[idx].stockQty,
         isAvailable: input.isAvailable !== void 0 ? Boolean(input.isAvailable) : this.state.products[idx].isAvailable,
@@ -1019,7 +783,7 @@ var BasitZeroEngine = class {
       categoryNameAr: String(input.categoryNameAr || "\u0623\u0637\u0628\u0627\u0642 \u0631\u0626\u064A\u0633\u064A\u0629").trim().slice(0, 80),
       nameAr: String(input.nameAr || "").trim().slice(0, 140),
       descriptionAr: String(input.descriptionAr || "").trim().slice(0, 400),
-      imageUrl: String(input.imageUrl || "").trim().slice(0, 400),
+      imageUrl: sanitizeBzImageRef(input.imageUrl),
       priceEGP: Math.max(1, Number(input.priceEGP || 0)),
       stockQty: Math.max(0, Number(input.stockQty ?? 100)),
       isAvailable: input.isAvailable !== false,
@@ -1971,6 +1735,2445 @@ function mountBasitZeroRoutes(app, deps) {
   return engine;
 }
 
+// server/geminiStudioRoutes.ts
+import {
+  GoogleGenAI,
+  Modality
+} from "@google/genai";
+import { WebSocketServer, WebSocket } from "ws";
+var STUDIO_HEADERS = { "User-Agent": "aistudio-build" };
+var defaultAiClient = null;
+var decisionsAiClient = null;
+var audioAiClient = null;
+var liveAiClient = null;
+function requireApiKey() {
+  const key = process.env.GEMINI_API_KEY?.trim();
+  if (!key) {
+    const err = new Error("GEMINI_API_KEY is not configured on the server.");
+    err.status = 503;
+    throw err;
+  }
+  return key;
+}
+function getAi() {
+  const apiKey = requireApiKey();
+  if (!defaultAiClient) {
+    defaultAiClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: { headers: STUDIO_HEADERS }
+    });
+  }
+  return defaultAiClient;
+}
+function getDecisionsAi() {
+  const apiKey = requireApiKey();
+  if (!decisionsAiClient) {
+    decisionsAiClient = new GoogleGenAI({
+      apiKey,
+      apiVersion: "v1beta",
+      httpOptions: { headers: STUDIO_HEADERS }
+    });
+  }
+  return decisionsAiClient;
+}
+function getAudioAi() {
+  const apiKey = requireApiKey();
+  if (!audioAiClient) {
+    audioAiClient = new GoogleGenAI({
+      apiKey,
+      apiVersion: "v1beta",
+      httpOptions: { headers: STUDIO_HEADERS }
+    });
+  }
+  return audioAiClient;
+}
+function getLiveAi() {
+  const apiKey = requireApiKey();
+  if (!liveAiClient) {
+    liveAiClient = new GoogleGenAI({
+      apiKey,
+      apiVersion: "v1beta",
+      httpOptions: { headers: STUDIO_HEADERS }
+    });
+  }
+  return liveAiClient;
+}
+function sanitizePublicAiError(raw) {
+  const lower = (raw || "").toLowerCase();
+  if (lower.includes("api_key") || lower.includes("not configured")) {
+    return "\u062E\u062F\u0645\u0629 \u0627\u0644\u0645\u0633\u0627\u0639\u062F \u0627\u0644\u0630\u0643\u064A \u063A\u064A\u0631 \u0645\u0647\u064A\u0623\u0629 \u062D\u0627\u0644\u064A\u0627\u064B \u0639\u0644\u0649 \u0627\u0644\u062E\u0627\u062F\u0645.";
+  }
+  if (lower.includes("503") || lower.includes("high demand") || lower.includes("unavailable") || lower.includes("429") || lower.includes("quota")) {
+    return "\u0627\u0644\u062E\u0627\u062F\u0645 \u0645\u0634\u063A\u0648\u0644 \u0645\u0624\u0642\u062A\u0627\u064B \u0646\u0638\u0631\u0627\u064B \u0644\u0627\u0631\u062A\u0641\u0627\u0639 \u0627\u0644\u0637\u0644\u0628\u060C \u064A\u0631\u062C\u0649 \u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0628\u0639\u062F \u0644\u062D\u0638\u0627\u062A.";
+  }
+  if (lower.includes("timeout") || lower.includes("abort")) {
+    return "\u0627\u0646\u062A\u0647\u062A \u0645\u0647\u0644\u0629 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0627\u0644\u0645\u0624\u0642\u062A\u0629\u060C \u064A\u0631\u062C\u0649 \u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629.";
+  }
+  return (raw || "\u062A\u0639\u0630\u0631 \u062A\u0646\u0641\u064A\u0630 \u0627\u0644\u0637\u0644\u0628 \u0627\u0644\u0630\u0643\u064A \u062D\u0627\u0644\u064A\u0627\u064B.").replace(/gemini-[\w.-]+/gi, "\u0627\u0644\u0645\u0633\u0627\u0639\u062F \u0627\u0644\u0630\u0643\u064A").replace(/GEMINI_API_KEY/gi, "\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u062E\u0627\u062F\u0645").replace(/\bGemini\b/gi, "\u0627\u0644\u0645\u0633\u0627\u0639\u062F \u0627\u0644\u0630\u0643\u064A").replace(/\bDecisions API\b/gi, "\u0645\u062D\u0631\u0643 \u0627\u0644\u062A\u0642\u064A\u064A\u0645").replace(/\bInteractions API\b/gi, "\u0645\u062D\u0631\u0643 \u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0629");
+}
+function getErrorStatusAndMessage(err) {
+  const status = typeof err === "object" && err !== null && "status" in err && typeof err.status === "number" ? err.status : 502;
+  const message = err instanceof Error ? err.message : "Unexpected AI service error";
+  const normalizedStatus = status >= 400 && status < 600 ? status : 502;
+  return {
+    status: normalizedStatus,
+    message,
+    publicMessage: sanitizePublicAiError(message)
+  };
+}
+var ALLOWED_CHAT_MODELS = /* @__PURE__ */ new Set(["gemini-4-hydrogen", "gemini-3.5-flash-lite"]);
+var validInteractionIds = [];
+var validInteractionIdSet = /* @__PURE__ */ new Set();
+function rememberInteractionId(id) {
+  if (!id) return;
+  if (!validInteractionIdSet.has(id)) {
+    validInteractionIdSet.add(id);
+    validInteractionIds.push(id);
+    if (validInteractionIds.length > 1e3) {
+      const oldest = validInteractionIds.shift();
+      if (oldest) validInteractionIdSet.delete(oldest);
+    }
+  }
+}
+function buildChatSystemInstruction(preset, lang) {
+  const langRule = lang === "ar" ? "Respond clearly, concisely, and professionally in Arabic (or match the user language when English is explicitly used)." : "Respond clearly, concisely, and professionally in English.";
+  const core = "You are the BASIT (\u0628\u0627\u0633\u0637) Smart Studio AI Assistant for Wataniya Logistics Financial (\u0627\u0644\u0634\u0631\u0643\u0629 \u0627\u0644\u0648\u0637\u0646\u064A\u0629 \u0627\u0644\u0644\u0648\u062C\u0633\u062A\u064A\u0629). Never invent live database numbers or unverified commitments.";
+  switch (preset) {
+    case "catering":
+      return `${core} ${langRule} Focus on BASIT central kitchens (Al Ain Badr, Hunger Station Nasr City, Bait Al-Eila, Zadi Zayed, Catering Egypt 10th of Ramadan), 8 organized catering menus, HACCP compliance, factory shifts, and B2B RFQs.`;
+    case "basit_zero":
+      return `${core} ${langRule} Focus exclusively on BASIT ZERO (\u0628\u0627\u0633\u0637 \u0632\u064A\u0631\u0648), the 0% commission startup restaurant & home kitchen brand growth program with free onboarding and optional marketing/reporting tools.`;
+    case "export":
+      return `${core} ${langRule} Focus on Green Nile Harvest (\u062D\u0635\u0627\u062F \u0627\u0644\u0646\u064A\u0644 \u0627\u0644\u0623\u062E\u0636\u0631) agricultural export shipments, commercial invoices, ACID/B/L documents, citrus/strawberries/vegetables export grades, and Incoterms.`;
+    case "healthy":
+      return `${core} ${langRule} Focus on BASIT Healthy (\u0628\u0627\u0633\u0637 \u0647\u064A\u0644\u062B\u064A) macro-balanced meal plans, clinical low-sodium hospital nutrition, and sports fitness meal subscriptions.`;
+    default:
+      return `${core} ${langRule} Help customers and partners navigate BASIT Hospitality, Central Kitchens, BASIT Meals, BASIT Healthy, BASIT ZERO (0% commission), Green Nile Harvest export, and BASIT Benefits Card.`;
+  }
+}
+var BASIT_SEMANTIC_CATALOG = [
+  {
+    id: "svc-menus",
+    route: "menus",
+    categoryAr: "\u0627\u0644\u0636\u064A\u0627\u0641\u0629 \u0648\u0627\u0644\u0645\u0646\u064A\u0648\u0647\u0627\u062A",
+    categoryEn: "Hospitality & Menus",
+    titleAr: "\u0627\u0644\u0636\u064A\u0627\u0641\u0629 \u0648\u0627\u0644\u0645\u0624\u062A\u0645\u0631\u0627\u062A \u0648\u0627\u0644\u0645\u0646\u064A\u0648\u0647\u0627\u062A \u0627\u0644\u0645\u0646\u0638\u0645\u0629",
+    titleEn: "VIP Hospitality, Conferences & Catering Menus",
+    summaryAr: "8 \u0645\u0646\u064A\u0648\u0647\u0627\u062A \u0645\u0639\u062A\u0645\u062F\u0629: \u0627\u0644\u0639\u0645\u0627\u0644\u0629\u060C \u0627\u0644\u0645\u0624\u062A\u0645\u0631\u0627\u062A\u060C \u0627\u0644\u0627\u062C\u062A\u0645\u0627\u0639\u0627\u062A\u060C \u0627\u0644\u0623\u0641\u0631\u0627\u062D\u060C \u0627\u0644\u062E\u064A\u0631\u060C \u0627\u0644\u0645\u0633\u062A\u0634\u0641\u064A\u0627\u062A\u060C \u0627\u0644\u0647\u064A\u0644\u062B\u064A\u060C \u0648\u0627\u0644\u0623\u0648\u0628\u0646 \u0628\u0648\u0641\u064A\u0647 5 \u0646\u062C\u0648\u0645.",
+    summaryEn: "8 curated catering menus: staff, conferences, boardrooms, events, relief, hospitals, healthy, and 5-star open buffets.",
+    searchDocument: "Hospitality, conferences, VIP open buffet catering menus, weddings, boardroom executive coffee breaks, 5-star banquets. \u0627\u0644\u0636\u064A\u0627\u0641\u0629 \u0648\u0627\u0644\u0645\u0624\u062A\u0645\u0631\u0627\u062A \u0628\u0648\u0641\u064A\u0647\u0627\u062A \u0645\u0641\u062A\u0648\u062D\u0629 \u0623\u0641\u0631\u0627\u062D \u0648\u0627\u062C\u062A\u0645\u0627\u0639\u0627\u062A \u0648\u0645\u0646\u064A\u0648\u0647\u0627\u062A \u0628\u0627\u0633\u0637."
+  },
+  {
+    id: "svc-kitchens",
+    route: "central_kitchens",
+    categoryAr: "\u0627\u0644\u0645\u0637\u0627\u0628\u062E \u0627\u0644\u0645\u0631\u0643\u0632\u064A\u0629",
+    categoryEn: "Central Kitchens",
+    titleAr: "\u0634\u0628\u0643\u0629 \u0627\u0644\u0645\u0637\u0627\u0628\u062E \u0627\u0644\u0645\u0631\u0643\u0632\u064A\u0629 \u0627\u0644\u0645\u0639\u062A\u0645\u062F\u0629 (HACCP)",
+    titleEn: "HACCP Certified Central Kitchens Network",
+    summaryAr: "5 \u0645\u0637\u0627\u0628\u062E \u0645\u0631\u0643\u0632\u064A\u0629 \u0641\u064A \u0628\u062F\u0631\u060C \u0645\u062F\u064A\u0646\u0629 \u0646\u0635\u0631\u060C \u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F\u060C \u0648\u0627\u0644\u0639\u0627\u0634\u0631 \u0645\u0646 \u0631\u0645\u0636\u0627\u0646 \u0644\u062A\u0648\u0631\u064A\u062F \u0627\u0644\u0648\u062C\u0628\u0627\u062A \u0627\u0644\u064A\u0648\u0645\u064A\u0629 \u0648\u0627\u0646\u0636\u0645\u0627\u0645 \u0627\u0644\u0634\u0631\u0643\u0627\u0621.",
+    summaryEn: "5 central kitchens across Badr, Nasr City, Sheikh Zayed, and 10th of Ramadan for industrial meal supply.",
+    searchDocument: "Central kitchens network Al Ain Badr, Hunger Station Nasr City, Bait Al-Eila, Zadi Sheikh Zayed, Catering Egypt 10th of Ramadan, HACCP food safety kitchen partner. \u0627\u0644\u0645\u0637\u0627\u0628\u062E \u0627\u0644\u0645\u0631\u0643\u0632\u064A\u0629 \u0634\u064A\u0641 \u062A\u0648\u0631\u064A\u062F \u0648\u062C\u0628\u0627\u062A."
+  },
+  {
+    id: "svc-healthy",
+    route: "healthy",
+    categoryAr: "\u0628\u0627\u0633\u0637 \u0647\u064A\u0644\u062B\u064A",
+    categoryEn: "BASIT Healthy",
+    titleAr: "\u0628\u0631\u0627\u0645\u062C \u0627\u0644\u062A\u063A\u0630\u064A\u0629 \u0627\u0644\u0635\u062D\u064A\u0629 \u0648\u0627\u0644\u0645\u0633\u062A\u0634\u0641\u064A\u0627\u062A",
+    titleEn: "BASIT Healthy & Clinical Meal Programs",
+    summaryAr: "\u0648\u062C\u0628\u0627\u062A \u0645\u062D\u0633\u0648\u0628\u0629 \u0627\u0644\u0633\u0639\u0631\u0627\u062A \u0644\u0644\u064A\u0627\u0642\u0629 \u0627\u0644\u0628\u062F\u0646\u064A\u0629\u060C \u0635\u0627\u0644\u0627\u062A \u0627\u0644\u062C\u064A\u0645\u060C \u0648\u0627\u0644\u062A\u063A\u0630\u064A\u0629 \u0627\u0644\u0639\u0644\u0627\u062C\u064A\u0629 \u0645\u0646\u062E\u0641\u0636\u0629 \u0627\u0644\u0635\u0648\u062F\u064A\u0648\u0645 \u0644\u0644\u0645\u0633\u062A\u0634\u0641\u064A\u0627\u062A.",
+    summaryEn: "Calorie-counted fitness meals, gym meal plans, and low-sodium clinical nutrition for hospitals.",
+    searchDocument: "BASIT Healthy, diet fitness gym workout high protein keto low sodium hospital patient clinical meal plans. \u0628\u0627\u0633\u0637 \u0647\u064A\u0644\u062B\u064A \u062F\u0627\u064A\u062A \u0631\u0634\u0627\u0642\u0629 \u062C\u064A\u0645 \u062A\u063A\u0630\u064A\u0629 \u0635\u062D\u064A\u0629 \u0648\u0645\u0633\u062A\u0634\u0641\u064A\u0627\u062A."
+  },
+  {
+    id: "svc-basit-zero",
+    route: "basit_zero",
+    categoryAr: "\u0646\u0645\u0648 \u0627\u0644\u0645\u0637\u0627\u0639\u0645",
+    categoryEn: "Startup Growth",
+    titleAr: "\u0628\u0627\u0633\u0637 \u0632\u064A\u0631\u0648 \u2014 \u0628\u0631\u0646\u0627\u0645\u062C \u0646\u0645\u0648 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0627\u0644\u0646\u0627\u0634\u0626\u0629 (0% \u0639\u0645\u0648\u0644\u0629)",
+    titleEn: "BASIT ZERO \u2014 Startup Restaurant Growth Program",
+    summaryAr: "\u0628\u0631\u0646\u0627\u0645\u062C \u0645\u0633\u062A\u0642\u0644 \u0644\u0646\u0645\u0648 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0627\u0644\u062C\u062F\u064A\u062F\u0629 \u0648\u0627\u0644\u0645\u0637\u0627\u0628\u062E \u0627\u0644\u0645\u0646\u0632\u0644\u064A\u0629 \u0628\u0639\u0645\u0648\u0644\u0629 0% \u0639\u0644\u0649 \u0627\u0644\u0637\u0644\u0628\u0627\u062A\u060C \u0627\u0646\u0636\u0645\u0627\u0645 \u0645\u062C\u0627\u0646\u064A\u060C \u0648\u062A\u0642\u0627\u0631\u064A\u0631 \u064A\u0648\u0645\u064A\u0629.",
+    summaryEn: "Startup restaurant & home kitchen brand growth program featuring 0% commission on orders and free onboarding.",
+    searchDocument: "BASIT ZERO startup restaurant growth program, home kitchens, food brand expansion, 0% commission, free onboarding, analytics. \u0628\u0627\u0633\u0637 \u0632\u064A\u0631\u0648 \u0645\u0637\u0627\u0639\u0645 \u0646\u0627\u0634\u0626\u0629 \u0645\u0637\u0627\u0628\u062E \u0645\u0646\u0632\u0644\u064A\u0629 \u0639\u0645\u0648\u0644\u0629 \u0635\u0641\u0631 \u0646\u0645\u0648."
+  },
+  {
+    id: "svc-gnh-export",
+    route: "gnh_export",
+    categoryAr: "\u0627\u0644\u062A\u0635\u062F\u064A\u0631 \u0627\u0644\u062F\u0648\u0644\u064A",
+    categoryEn: "Agricultural Export",
+    titleAr: "\u062D\u0635\u0627\u062F \u0627\u0644\u0646\u064A\u0644 \u0627\u0644\u0623\u062E\u0636\u0631 \u0644\u0644\u062A\u0635\u062F\u064A\u0631 \u0627\u0644\u0632\u0631\u0627\u0639\u064A",
+    titleEn: "Green Nile Harvest Agricultural Export Hub",
+    summaryAr: "\u062A\u0635\u062F\u064A\u0631 \u0627\u0644\u0645\u0648\u0627\u0644\u062D \u0648\u0627\u0644\u0641\u0631\u0627\u0648\u0644\u0629 \u0648\u0627\u0644\u062E\u0636\u0631\u0648\u0627\u062A \u0627\u0644\u0645\u0635\u0631\u064A\u0629 \u0627\u0644\u0641\u0627\u062E\u0631\u0629 \u0644\u0644\u0623\u0633\u0648\u0627\u0642 \u0627\u0644\u0623\u0648\u0631\u0648\u0628\u064A\u0629 \u0648\u0627\u0644\u062E\u0644\u064A\u062C\u064A\u0629 \u0645\u0639 \u062A\u062C\u0647\u064A\u0632 \u0628\u0648\u0627\u0644\u0635 \u0627\u0644\u0634\u062D\u0646 \u0648\u0627\u0644\u0641\u0648\u0627\u062A\u064A\u0631.",
+    summaryEn: "Exporting premium Egyptian citrus, strawberries, and fresh produce globally with B/L and commercial invoice workflows.",
+    searchDocument: "Green Nile Harvest export, strawberries, navel oranges, citrus, fresh produce, maritime container shipping, CIF FOB commercial invoice ACID B/L. \u062D\u0635\u0627\u062F \u0627\u0644\u0646\u064A\u0644 \u0627\u0644\u0623\u062E\u0636\u0631 \u062A\u0635\u062F\u064A\u0631 \u0645\u0648\u0627\u0644\u062D \u0641\u0631\u0627\u0648\u0644\u0629 \u062E\u0636\u0631\u0648\u0627\u062A \u0634\u062D\u0646 \u0628\u062D\u0631\u064A."
+  },
+  {
+    id: "svc-baset-meals",
+    route: "baset_meals",
+    categoryAr: "\u0627\u0644\u0648\u062C\u0628\u0627\u062A \u0648\u0627\u0644\u0625\u063A\u0627\u062B\u0629",
+    categoryEn: "Daily Meals & Relief",
+    titleAr: "\u0648\u062C\u0628\u0627\u062A \u0628\u0627\u0633\u0637 \u0627\u0644\u064A\u0648\u0645\u064A\u0629 \u0648\u0623\u0639\u0645\u0627\u0644 \u0627\u0644\u062E\u064A\u0631 \u0648\u0627\u0644\u0625\u063A\u0627\u062B\u0629",
+    titleEn: "BASIT Daily Meal Boxes, Charity & Emergency Relief",
+    summaryAr: "\u0639\u0644\u0628 \u0648\u062C\u0628\u0627\u062A \u0645\u064A\u0643\u0631\u0648\u0648\u064A\u0641 \u062C\u0627\u0647\u0632\u0629\u060C \u0645\u0628\u0627\u062F\u0631\u0627\u062A \u0627\u0644\u0625\u0637\u0639\u0627\u0645 \u0627\u0644\u062E\u064A\u0631\u064A\u060C \u0643\u0641\u0627\u0631\u0627\u062A \u0627\u0644\u064A\u0645\u064A\u0646\u060C \u0648\u062A\u062F\u062E\u0644 \u0627\u0644\u0637\u0648\u0627\u0631\u0626 24/7 \u0628\u062C\u0645\u064A\u0639 \u0627\u0644\u0645\u062D\u0627\u0641\u0638\u0627\u062A.",
+    summaryEn: "Fresh microwave-ready boxes, verified charity feeding, Kaffarat Al-Yamin, and 24/7 emergency relief dispatch.",
+    searchDocument: "BASIT meals microwave ready box daily lunch charity feeding kaffarah emergency disaster 24/7 relief. \u0648\u062C\u0628\u0627\u062A \u0628\u0627\u0633\u0637 \u062C\u0627\u0647\u0632\u0629 \u0644\u0644\u062A\u0633\u062E\u064A\u0646 \u0645\u064A\u0643\u0631\u0648\u0648\u064A\u0641 \u0627\u0637\u0639\u0627\u0645 \u062E\u064A\u0631 \u0643\u0641\u0627\u0631\u0627\u062A \u0637\u0648\u0627\u0631\u0626 \u0627\u063A\u0627\u062B\u0629."
+  },
+  {
+    id: "svc-factory",
+    route: "factory",
+    categoryAr: "\u0627\u0644\u0645\u0635\u0627\u0646\u0639 \u0648\u0627\u0644\u0648\u0631\u062F\u064A\u0627\u062A",
+    categoryEn: "Industrial Shifts",
+    titleAr: "\u0646\u0638\u0627\u0645 \u0625\u0639\u0627\u0634\u0629 \u0627\u0644\u0645\u0635\u0627\u0646\u0639 \u0648\u0627\u0644\u0648\u0631\u062F\u064A\u0627\u062A \u0627\u0644\u0635\u0646\u0627\u0639\u064A\u0629",
+    titleEn: "Factory Catering Shifts & Industrial Portals",
+    summaryAr: "\u062A\u0646\u0638\u064A\u0645 \u0648\u0631\u062F\u064A\u0627\u062A \u0627\u0644\u0645\u0635\u0627\u0646\u0639 \u0627\u0644\u062B\u0644\u0627\u062B \u0628\u0627\u0644\u062A\u063A\u0644\u064A\u0641 \u0627\u0644\u062D\u0631\u0627\u0631\u064A \u0641\u064A \u0627\u0644\u0639\u0627\u0634\u0631 \u0648\u0628\u062F\u0631 \u0648\u0623\u0643\u062A\u0648\u0628\u0631\u060C \u0648\u0625\u062F\u0627\u0631\u0629 \u0628\u062F\u0644\u0627\u062A \u0648\u062C\u0628\u0627\u062A \u0627\u0644\u0645\u0648\u0638\u0641\u064A\u0646.",
+    summaryEn: "3-shift thermal meal operations for industrial zones plus employee meal allowance management.",
+    searchDocument: "Factory catering 3 shifts thermal food boxes industrial zones employee payroll meal allowance. \u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0635\u0627\u0646\u0639 \u0648\u0631\u062F\u064A\u0627\u062A \u0639\u0645\u0627\u0644 \u062A\u063A\u0644\u064A\u0641 \u062D\u0631\u0627\u0631\u064A \u0645\u0635\u0627\u0646\u0639 \u0645\u062F\u064A\u0646\u0629 \u0628\u062F\u0631 \u0648\u0627\u0644\u0639\u0627\u0634\u0631."
+  },
+  {
+    id: "svc-business",
+    route: "business",
+    categoryAr: "\u062A\u0639\u0627\u0642\u062F \u0627\u0644\u0634\u0631\u0643\u0627\u062A",
+    categoryEn: "B2B Contracting",
+    titleAr: "\u062A\u0639\u0627\u0642\u062F\u0627\u062A \u0627\u0644\u0634\u0631\u0643\u0627\u062A \u0648\u0637\u0644\u0628\u0627\u062A \u0639\u0631\u0648\u0636 \u0627\u0644\u0623\u0633\u0639\u0627\u0631 (RFQ)",
+    titleEn: "Corporate Client Contracting & Official RFQs",
+    summaryAr: "\u0646\u0645\u0648\u0630\u062C \u0637\u0644\u0628 \u062A\u0633\u0639\u064A\u0631 \u0631\u0633\u0645\u064A \u0644\u0644\u0634\u0631\u0643\u0627\u062A\u060C \u0627\u0644\u0645\u062F\u0627\u0631\u0633\u060C \u0648\u062D\u0642\u0648\u0644 \u0627\u0644\u0628\u062A\u0631\u0648\u0644 \u0648\u0627\u0644\u0645\u0648\u0627\u0642\u0639 \u0627\u0644\u0646\u0627\u0626\u064A\u0629 \u0645\u0639 \u0645\u062A\u0627\u0628\u0639\u0629 \u062D\u0627\u0644\u0629 \u0627\u0644\u0627\u0639\u062A\u0645\u0627\u062F.",
+    summaryEn: "Formal B2B contract proposals and quotation intake for corporates, schools, and remote oil rig camps.",
+    searchDocument: "Corporate client B2B contract RFQ request quotation oil rigs remote sites schools companies pricing proposal. \u062A\u0639\u0627\u0642\u062F \u0634\u0631\u0643\u0627\u062A \u0639\u0631\u0636 \u0633\u0639\u0631 \u0628\u0631\u064A\u0645\u0629 \u0628\u062A\u0631\u0648\u0644 \u0645\u062F\u0627\u0631\u0633 \u0645\u0642\u0631\u0627\u062A."
+  },
+  {
+    id: "svc-card",
+    route: "card",
+    categoryAr: "\u0627\u0644\u0645\u0632\u0627\u064A\u0627 \u0648\u0627\u0644\u0648\u0644\u0627\u0621",
+    categoryEn: "Benefits & Loyalty",
+    titleAr: "\u0643\u0627\u0631\u062A \u0628\u0627\u0633\u0637 \u0644\u0644\u0645\u0632\u0627\u064A\u0627 \u0648\u0627\u0644\u062A\u0631\u0641\u064A\u0647 \u0627\u0644\u0639\u0627\u0626\u0644\u064A",
+    titleEn: "BASIT Benefits Card & Family Entertainment",
+    summaryAr: "\u0628\u0637\u0627\u0642\u0629 \u0645\u0632\u0627\u064A\u0627 \u0648\u062E\u0635\u0648\u0645\u0627\u062A \u0644\u0644\u0639\u0627\u0645\u0644\u064A\u0646 \u0648\u0627\u0644\u0639\u0627\u0626\u0644\u0627\u062A \u0641\u064A \u0627\u0644\u0645\u0637\u0627\u0639\u0645\u060C \u0627\u0644\u0644\u062D\u0648\u0645 \u0627\u0644\u0645\u0648\u0633\u0645\u064A\u0629\u060C \u0627\u0644\u0646\u0648\u0627\u062F\u064A\u060C \u0627\u0644\u0633\u064A\u0631\u0643\u060C \u0648\u0627\u0644\u0631\u062D\u0644\u0627\u062A.",
+    summaryEn: "Employee loyalty card unlocking discounts across partner restaurants, seasonal meat boxes, clubs, and resorts.",
+    searchDocument: "BASIT Card loyalty benefits employee discounts family entertainment circus clubs resorts seasonal food meat packages. \u0643\u0627\u0631\u062A \u0628\u0627\u0633\u0637 \u0645\u0632\u0627\u064A\u0627 \u062E\u0635\u0648\u0645\u0627\u062A \u062A\u0631\u0641\u064A\u0647 \u0639\u0627\u0626\u0644\u064A."
+  }
+];
+var catalogEmbeddingPromise = null;
+var catalogEmbeddingsMap = /* @__PURE__ */ new Map();
+function cosineSimilarity(a, b) {
+  const len = Math.min(a.length, b.length);
+  if (len === 0) return 0;
+  let dot = 0;
+  let normA = 0;
+  let normB = 0;
+  for (let i = 0; i < len; i++) {
+    dot += a[i] * b[i];
+    normA += a[i] * a[i];
+    normB += b[i] * b[i];
+  }
+  const denom = Math.sqrt(normA) * Math.sqrt(normB);
+  return denom > 0 ? dot / denom : 0;
+}
+async function ensureCatalogEmbeddings() {
+  if (catalogEmbeddingsMap.size === BASIT_SEMANTIC_CATALOG.length) {
+    return catalogEmbeddingsMap;
+  }
+  if (!catalogEmbeddingPromise) {
+    catalogEmbeddingPromise = (async () => {
+      const ai = getAi();
+      const response = await ai.models.embedContent({
+        model: "gemini-embedding-2",
+        contents: BASIT_SEMANTIC_CATALOG.map((item) => item.searchDocument)
+      });
+      const embeddings = response.embeddings || [];
+      BASIT_SEMANTIC_CATALOG.forEach((item, idx) => {
+        const vec = embeddings[idx]?.values;
+        if (Array.isArray(vec) && vec.length > 0) {
+          catalogEmbeddingsMap.set(item.id, vec);
+        }
+      });
+      return catalogEmbeddingsMap;
+    })().catch((err) => {
+      catalogEmbeddingPromise = null;
+      throw err;
+    });
+  }
+  return catalogEmbeddingPromise;
+}
+function buildDecisionQuestions(preset) {
+  if (preset === "basit_zero_onboarding") {
+    return {
+      is_complete_brand: {
+        type: "noul",
+        instructions: "Does this BASIT ZERO onboarding request include sufficient business context (brand/kitchen identity, location/menu type, or target launch scope) to evaluate?",
+        criteria: {
+          true_description: "Includes specific business/kitchen identity, cuisine or product type, and city or launch readiness.",
+          false_description: "Missing essential business details or too vague to evaluate."
+        }
+      },
+      business_type: {
+        type: "choice",
+        instructions: "Classify the applicant food business model.",
+        criteria: {
+          cloud_kitchen: "Delivery-only cloud kitchen or dark kitchen",
+          home_kitchen: "Home-based food entrepreneur or small artisan kitchen",
+          new_restaurant: "Newly launched dine-in or quick-service restaurant",
+          other: "Other or unspecified food venture"
+        }
+      },
+      growth_readiness: {
+        type: "score",
+        instructions: "Score the readiness of this startup restaurant for immediate BASIT ZERO onboarding.",
+        criteria: [
+          "Very vague note with missing kitchen type, city, and menu details.",
+          "Basic idea stated but missing operational readiness or menu details.",
+          "Moderate clarity \u2014 core concept known, needs minor follow-up on capacity or location.",
+          "Strong startup application with clear cuisine, target customers, and launch location.",
+          "Launch-ready startup brand with menu line, location, hygiene readiness, and volume goals."
+        ]
+      }
+    };
+  }
+  if (preset === "export_shipment") {
+    return {
+      is_viable_export: {
+        type: "noul",
+        instructions: "Does this Green Nile Harvest inquiry provide concrete export intent (product, destination, or shipment volume)?",
+        criteria: {
+          true_description: "Specifies agricultural product, destination market/port, or container/tonnage volume.",
+          false_description: "Lacks actionable export product or destination details."
+        }
+      },
+      shipment_category: {
+        type: "choice",
+        instructions: "Select the primary export product category requested.",
+        criteria: {
+          citrus_fresh: "Oranges, mandarins, lemons, and fresh citrus",
+          other: "Other agricultural produce or mixed container",
+          strawberries_berries: "Fresh or frozen strawberries and berries",
+          vegetables_frozen: "Potatoes, onions, artichokes, or IQF vegetables"
+        }
+      },
+      documentation_completeness: {
+        type: "score",
+        instructions: "Score how complete the trade specifications (product, tonnage/cartons, Incoterms, destination port) are.",
+        criteria: [
+          "Single word or greeting with no product or shipping specs.",
+          "Product named without quantity, port, or Incoterms.",
+          "Product and rough quantity stated; destination or Incoterms pending.",
+          "Clear product, tonnage/cartons, and target destination market.",
+          "Complete proforma trade specs including product grade, volume, port, and Incoterms."
+        ]
+      }
+    };
+  }
+  return {
+    is_urgent_dispatch: {
+      type: "noul",
+      instructions: "Does this catering or meal supply request indicate time-critical urgency (same-day, 24h emergency, relief, or immediate shift start)?",
+      criteria: {
+        true_description: "Explicitly requests same-day, tomorrow, 24h emergency, disaster relief, or immediate shift start.",
+        false_description: "Standard scheduled inquiry or future planning without immediate urgency."
+      }
+    },
+    service_sector: {
+      type: "choice",
+      instructions: "Classify the request into the best matching BASIT operational sector.",
+      criteria: {
+        charity_relief: "Charity meals, Kaffarat, or 24/7 emergency relief",
+        corporate_events: "Conferences, VIP buffets, meetings, or weddings",
+        factory_shifts: "Industrial plant shifts, oil rigs, or workforce meals",
+        healthy_clinical: "Hospital nutrition, gym/fitness, or calorie-counted meals",
+        other: "General catering inquiry or uncategorized request"
+      }
+    },
+    rfq_clarity_score: {
+      type: "score",
+      instructions: "Evaluate how actionable and complete this catering RFQ is for dispatching a central kitchen quote.",
+      criteria: [
+        "Minimal greeting or unclear request lacking headcount, location, and meal type.",
+        "Mentions catering need only; lacks headcount, location, and schedule.",
+        "Covers core meal type and approximate scale; needs city or delivery frequency.",
+        "Clear sector, approximate meal count, and city or schedule.",
+        "Fully actionable brief with headcount, menu/diet preference, city, and timeline."
+      ]
+    }
+  };
+}
+function mountGeminiStudioRoutes(app) {
+  app.post("/api/ai-studio/chat", async (req, res) => {
+    try {
+      const ai = getAi();
+      const body = req.body || {};
+      const message = typeof body.message === "string" ? body.message.trim() : "";
+      if (!message) {
+        res.status(400).json({ ok: false, messageAr: "\u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0645\u0637\u0644\u0648\u0628\u0629.", messageEn: "Message is required." });
+        return;
+      }
+      if (message.length > 6e3) {
+        res.status(400).json({ ok: false, messageAr: "\u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u062A\u062A\u062C\u0627\u0648\u0632 \u0627\u0644\u062D\u062F \u0627\u0644\u0623\u0642\u0635\u0649.", messageEn: "Message too long." });
+        return;
+      }
+      const requestedModel = typeof body.model === "string" ? body.model.trim() : "gemini-3.5-flash-lite";
+      if (!ALLOWED_CHAT_MODELS.has(requestedModel)) {
+        res.status(400).json({
+          ok: false,
+          messageAr: "\u0648\u0636\u0639 \u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0629 \u0627\u0644\u0645\u062D\u062F\u062F \u063A\u064A\u0631 \u0645\u062F\u0639\u0648\u0645\u060C \u064A\u0631\u062C\u0649 \u0627\u062E\u062A\u064A\u0627\u0631 \u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0633\u0631\u064A\u0639 \u0623\u0648 \u0627\u0644\u0645\u062A\u0639\u0645\u0642.",
+          messageEn: "Selected chat mode is not supported. Choose Fast or Deep Balanced mode."
+        });
+        return;
+      }
+      const lang = body.lang === "en" ? "en" : "ar";
+      const presetRaw = typeof body.preset === "string" ? body.preset : "general";
+      const preset = presetRaw === "catering" || presetRaw === "basit_zero" || presetRaw === "export" || presetRaw === "healthy" ? presetRaw : "general";
+      const prevId = typeof body.previousInteractionId === "string" && validInteractionIdSet.has(body.previousInteractionId.trim()) ? body.previousInteractionId.trim() : void 0;
+      const rawHistory = Array.isArray(body.history) ? body.history.slice(-14) : [];
+      const historySteps = [];
+      for (const item of rawHistory) {
+        if (!item || typeof item !== "object") continue;
+        const role = item.role;
+        const text = item.text;
+        if (typeof text === "string" && text.trim()) {
+          if (role === "user") {
+            historySteps.push({
+              type: "user_input",
+              content: [{ type: "text", text: text.trim().slice(0, 4e3) }]
+            });
+          } else if (role === "model") {
+            historySteps.push({
+              type: "model_output",
+              content: [{ type: "text", text: text.trim().slice(0, 4e3) }]
+            });
+          }
+        }
+      }
+      res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
+      res.setHeader("Cache-Control", "no-cache, no-transform");
+      res.setHeader("Connection", "keep-alive");
+      res.flushHeaders?.();
+      let clientClosed = false;
+      res.on("close", () => {
+        if (!res.writableFinished) {
+          clientClosed = true;
+        }
+      });
+      const writeSse = (event, data) => {
+        if (clientClosed || res.writableEnded) return;
+        res.write(`event: ${event}
+data: ${JSON.stringify(data)}
+
+`);
+      };
+      const systemInstruction = buildChatSystemInstruction(preset, lang);
+      const interactionInput = prevId ? message : historySteps.length > 0 ? [...historySteps, { type: "user_input", content: [{ type: "text", text: message }] }] : message;
+      const streamModelResponse = async (activeModel, usePrevId) => {
+        const inputPayload = usePrevId ? message : historySteps.length > 0 ? [...historySteps, { type: "user_input", content: [{ type: "text", text: message }] }] : message;
+        const stream = await ai.interactions.create({
+          model: activeModel,
+          input: inputPayload,
+          system_instruction: systemInstruction,
+          ...activeModel === "gemini-4-hydrogen" ? { generation_config: { thinking_level: "low" } } : {},
+          ...usePrevId ? { previous_interaction_id: usePrevId } : {},
+          stream: true,
+          store: true
+        });
+        let streamedInteractionId;
+        let receivedTextDelta = false;
+        for await (const event of stream) {
+          if (clientClosed) break;
+          if ((event.event_type === "interaction.created" || event.event_type === "interaction.completed") && event.interaction?.id) {
+            streamedInteractionId = event.interaction.id;
+            rememberInteractionId(streamedInteractionId);
+            writeSse("meta", { interactionId: streamedInteractionId });
+          } else if (event.event_type === "step.delta" && event.delta.type === "text") {
+            if (typeof event.delta.text === "string" && event.delta.text.length > 0) {
+              receivedTextDelta = true;
+              writeSse("delta", { text: event.delta.text });
+            }
+          }
+        }
+        return { interactionId: streamedInteractionId, receivedTextDelta };
+      };
+      let finalInteractionId;
+      try {
+        const primary = await streamModelResponse(requestedModel, prevId);
+        finalInteractionId = primary.interactionId;
+      } catch (primaryErr) {
+        const rawMsg = primaryErr instanceof Error ? primaryErr.message : "";
+        const statusCode = typeof primaryErr === "object" && primaryErr !== null && "status" in primaryErr && typeof primaryErr.status === "number" ? primaryErr.status : 0;
+        const canFallbackToFast = requestedModel === "gemini-4-hydrogen" && !clientClosed && (statusCode === 503 || statusCode === 429 || statusCode === 504 || /503|429|unavailable|high demand|timeout|overloaded/i.test(rawMsg));
+        if (!canFallbackToFast) {
+          throw primaryErr;
+        }
+        console.warn("[api/ai-studio/chat] balanced mode busy, falling back to fast mode:", rawMsg);
+        const fallbackRes = await streamModelResponse("gemini-3.5-flash-lite", void 0);
+        finalInteractionId = fallbackRes.interactionId;
+      }
+      if (!clientClosed && !res.writableEnded) {
+        writeSse("done", { interactionId: finalInteractionId });
+        res.end();
+      }
+    } catch (err) {
+      const { status, message, publicMessage } = getErrorStatusAndMessage(err);
+      console.error("[api/ai-studio/chat] error:", status, message);
+      if (!res.headersSent) {
+        res.status(status).json({
+          ok: false,
+          messageAr: publicMessage,
+          messageEn: "Unable to complete chat response right now. Please try again."
+        });
+      } else if (!res.writableEnded) {
+        res.write(`event: error
+data: ${JSON.stringify({ message: publicMessage })}
+
+`);
+        res.end();
+      }
+    }
+  });
+  app.post("/api/ai-studio/decide", async (req, res) => {
+    try {
+      const decisionsAi = getDecisionsAi();
+      const body = req.body || {};
+      const text = typeof body.text === "string" ? body.text.trim() : "";
+      if (!text) {
+        res.status(400).json({ ok: false, messageAr: "\u0623\u062F\u062E\u0644 \u0646\u0635 \u0627\u0644\u0637\u0644\u0628 \u0644\u0644\u062A\u0642\u064A\u064A\u0645.", messageEn: "Input text is required." });
+        return;
+      }
+      if (text.length > 6e3) {
+        res.status(400).json({ ok: false, messageAr: "\u0627\u0644\u0646\u0635 \u064A\u062A\u062C\u0627\u0648\u0632 \u0627\u0644\u062D\u062F \u0627\u0644\u0645\u0633\u0645\u0648\u062D.", messageEn: "Text too long." });
+        return;
+      }
+      const presetRaw = typeof body.preset === "string" ? body.preset : "catering_rfq";
+      const preset = presetRaw === "basit_zero_onboarding" || presetRaw === "export_shipment" ? presetRaw : "catering_rfq";
+      const questions = buildDecisionQuestions(preset);
+      const response = await decisionsAi.decisions.create({
+        model: "gemini-decision-1",
+        input: text,
+        questions
+      });
+      res.json({
+        ok: true,
+        preset,
+        answers: response.answers || {},
+        promptFeedback: response.prompt_feedback || null,
+        usage: response.usage || null
+      });
+    } catch (err) {
+      const { status, message, publicMessage } = getErrorStatusAndMessage(err);
+      console.error("[api/ai-studio/decide] error:", status, message);
+      res.status(status).json({
+        ok: false,
+        messageAr: `\u062A\u0639\u0630\u0631 \u062A\u0634\u063A\u064A\u0644 \u0645\u062D\u0631\u0643 \u0627\u0644\u062A\u0642\u064A\u064A\u0645 \u0648\u0627\u0644\u0641\u0631\u0632 \u0627\u0644\u0630\u0643\u064A: ${publicMessage}`,
+        messageEn: "Unable to complete request evaluation right now. Please try again."
+      });
+    }
+  });
+  app.post("/api/ai-studio/semantic-search", async (req, res) => {
+    try {
+      const ai = getAi();
+      const body = req.body || {};
+      const query = typeof body.query === "string" ? body.query.trim() : "";
+      const imageBase64Raw = typeof body.imageBase64 === "string" ? body.imageBase64.trim() : "";
+      const mimeType = typeof body.mimeType === "string" && body.mimeType.startsWith("image/") ? body.mimeType.trim() : "image/jpeg";
+      if (!query && !imageBase64Raw) {
+        res.status(400).json({
+          ok: false,
+          messageAr: "\u064A\u0631\u062C\u0649 \u0643\u062A\u0627\u0628\u0629 \u0639\u0628\u0627\u0631\u0629 \u0628\u062D\u062B \u0623\u0648 \u0625\u0631\u0641\u0627\u0642 \u0635\u0648\u0631\u0629 \u0644\u0644\u0628\u062D\u062B \u0627\u0644\u062F\u0644\u0627\u0644\u064A.",
+          messageEn: "Provide a search query or an image."
+        });
+        return;
+      }
+      const cleanImageBase64 = imageBase64Raw.replace(/^data:[^;]+;base64,/, "");
+      if (cleanImageBase64.length > 6 * 1024 * 1024) {
+        res.status(413).json({ ok: false, messageAr: "\u062D\u062C\u0645 \u0627\u0644\u0635\u0648\u0631\u0629 \u0643\u0628\u064A\u0631 \u062C\u062F\u0627\u064B.", messageEn: "Image payload too large." });
+        return;
+      }
+      const queryParts = [];
+      if (query) queryParts.push(query);
+      if (cleanImageBase64) {
+        queryParts.push({
+          inlineData: {
+            mimeType,
+            data: cleanImageBase64
+          }
+        });
+      }
+      const [catalogVectors, queryEmbedRes] = await Promise.all([
+        ensureCatalogEmbeddings(),
+        ai.models.embedContent({
+          model: "gemini-embedding-2",
+          contents: queryParts.length === 1 && typeof queryParts[0] === "string" ? queryParts[0] : queryParts
+        })
+      ]);
+      const queryVector = queryEmbedRes.embeddings?.[0]?.values;
+      if (!Array.isArray(queryVector) || queryVector.length === 0) {
+        throw new Error("Semantic embedding vector was empty");
+      }
+      const ranked = BASIT_SEMANTIC_CATALOG.map((item) => {
+        const docVec = catalogVectors.get(item.id) || [];
+        const score = cosineSimilarity(queryVector, docVec);
+        return {
+          id: item.id,
+          route: item.route,
+          categoryAr: item.categoryAr,
+          categoryEn: item.categoryEn,
+          titleAr: item.titleAr,
+          titleEn: item.titleEn,
+          summaryAr: item.summaryAr,
+          summaryEn: item.summaryEn,
+          similarity: Number(score.toFixed(4))
+        };
+      }).sort((a, b) => b.similarity - a.similarity);
+      res.json({
+        ok: true,
+        results: ranked
+      });
+    } catch (err) {
+      const { status, message, publicMessage } = getErrorStatusAndMessage(err);
+      console.error("[api/ai-studio/semantic-search] error:", status, message);
+      res.status(status).json({
+        ok: false,
+        messageAr: `\u062A\u0639\u0630\u0631 \u0625\u062C\u0631\u0627\u0621 \u0627\u0644\u0628\u062D\u062B \u0627\u0644\u062F\u0644\u0627\u0644\u064A: ${publicMessage}`,
+        messageEn: "Unable to run semantic search right now. Please try again."
+      });
+    }
+  });
+  app.post("/api/ai-studio/transcribe", async (req, res) => {
+    try {
+      const audioAi = getAudioAi();
+      const body = req.body || {};
+      const audioBase64Raw = typeof body.audioBase64 === "string" ? body.audioBase64.trim() : "";
+      if (!audioBase64Raw) {
+        res.status(400).json({ ok: false, messageAr: "\u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0635\u0648\u062A\u064A \u0645\u0637\u0644\u0648\u0628.", messageEn: "Audio data is required." });
+        return;
+      }
+      const cleanBase64 = audioBase64Raw.replace(/^data:[^;]+;base64,/, "");
+      if (cleanBase64.length > 18 * 1024 * 1024) {
+        res.status(413).json({
+          ok: false,
+          messageAr: "\u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0635\u0648\u062A\u064A \u064A\u062A\u062C\u0627\u0648\u0632 \u0627\u0644\u062D\u062F \u0627\u0644\u0623\u0642\u0635\u0649 \u0627\u0644\u0645\u0633\u0645\u0648\u062D.",
+          messageEn: "Audio payload exceeds limit."
+        });
+        return;
+      }
+      const mimeType = typeof body.mimeType === "string" && body.mimeType.startsWith("audio/") ? body.mimeType.split(";")[0].trim() : "audio/webm";
+      const lang = body.lang === "en" ? "en" : "ar";
+      const mode = body.mode === "summary" ? "summary" : "verbatim";
+      const promptText = mode === "summary" ? lang === "ar" ? "\u0641\u0631\u0651\u063A \u0627\u0644\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u0635\u0648\u062A\u064A \u0628\u062F\u0642\u0629 \u062B\u0645 \u0642\u062F\u0651\u0645 \u0645\u0644\u062E\u0635\u0627\u064B \u0645\u0646\u0638\u0645\u0627\u064B \u0644\u0623\u0647\u0645 \u0627\u0644\u0637\u0644\u0628\u0627\u062A \u0623\u0648 \u0627\u0644\u0628\u0646\u0648\u062F \u0627\u0644\u0645\u0630\u0643\u0648\u0631\u0629 \u0628\u0627\u0644\u0639\u0631\u0628\u064A\u0629." : "Transcribe this audio accurately and include a concise bulleted summary of key requests." : lang === "ar" ? "\u0641\u0631\u0651\u063A \u0627\u0644\u0643\u0644\u0627\u0645 \u0627\u0644\u0645\u0646\u0637\u0648\u0642 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u0635\u0648\u062A\u064A \u062D\u0631\u0641\u064A\u0627\u064B \u0628\u062F\u0642\u0629 \u0645\u0639 \u0627\u0644\u062D\u0641\u0627\u0638 \u0639\u0644\u0649 \u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u0634\u0631\u0643\u0627\u062A \u0648\u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0648\u0639\u0644\u0627\u0645\u0627\u062A \u0627\u0644\u062A\u0631\u0642\u064A\u0645." : "Provide an accurate, verbatim transcription with punctuation preserving all numbers and entity names.";
+      const interaction = await audioAi.interactions.create({
+        model: "gemini-3.5-transcribe",
+        store: false,
+        input: [
+          { type: "text", text: promptText },
+          { type: "audio", data: cleanBase64, mime_type: mimeType }
+        ]
+      });
+      const steps = Array.isArray(interaction.steps) ? interaction.steps : [];
+      const transcriptParts = [];
+      for (const step of steps) {
+        if (step.type === "model_output" && Array.isArray(step.content)) {
+          for (const item of step.content) {
+            if (item && typeof item === "object" && item.type === "text" && typeof item.text === "string") {
+              transcriptParts.push(item.text);
+            }
+          }
+        }
+      }
+      const transcript = transcriptParts.join("\n").trim();
+      res.json({
+        ok: true,
+        transcript
+      });
+    } catch (err) {
+      const { status, message, publicMessage } = getErrorStatusAndMessage(err);
+      console.error("[api/ai-studio/transcribe] error:", status, message);
+      res.status(status).json({
+        ok: false,
+        messageAr: `\u062A\u0639\u0630\u0631 \u062A\u0641\u0631\u064A\u063A \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0635\u0648\u062A\u064A: ${publicMessage}`,
+        messageEn: "Unable to transcribe audio right now. Please try again."
+      });
+    }
+  });
+  const ttsCache = /* @__PURE__ */ new Map();
+  const TTS_CACHE_MAX = 40;
+  const TTS_CACHE_TTL_MS = 30 * 60 * 1e3;
+  app.post("/api/ai-studio/tts", async (req, res) => {
+    try {
+      const body = req.body;
+      const rawText = typeof body?.text === "string" ? body.text.trim() : "";
+      if (!rawText) {
+        res.status(400).json({
+          ok: false,
+          messageAr: "\u064A\u0631\u062C\u0649 \u0625\u0631\u0633\u0627\u0644 \u0646\u0635 \u0644\u0644\u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0635\u0648\u062A\u064A\u0629.",
+          messageEn: "Please provide text for speech synthesis."
+        });
+        return;
+      }
+      const text = rawText.slice(0, 600);
+      const isArabic = body?.lang === "ar" || body?.lang !== "en" && /[\u0600-\u06FF]/.test(text);
+      const language = isArabic ? "ar-EG" : "en-US";
+      const requestedVoice = typeof body?.voice === "string" ? body.voice.trim() : "Kore";
+      const voice = ALLOWED_LIVE_VOICES.has(requestedVoice) ? requestedVoice : "Kore";
+      const cacheKey = `${language}|${voice}|${text}`;
+      const cached = ttsCache.get(cacheKey);
+      if (cached && Date.now() - cached.createdAt < TTS_CACHE_TTL_MS) {
+        res.json({
+          ok: true,
+          audioBase64: cached.audioBase64,
+          mimeType: cached.mimeType,
+          voice,
+          language,
+          cached: true
+        });
+        return;
+      }
+      const style = isArabic ? "Authentic Egyptian female voice, calm, dignified, warm and crystal-clear formal academic Egyptian Arabic delivery, exactly like an official airline flight attendant or Cairo International Airport public information announcer. Measured steady pace, refined Egyptian articulation, polite authoritative hospitality tone, natural breathing, crisp pauses at punctuation, zero robotic inflection." : "Poised, warm Egyptian female international airline flight attendant and Cairo International Airport information announcer voice. Clear formal academic pronunciation, calm steady pace, refined polite hospitality authority, natural cadence.";
+      const audioAi = getAudioAi();
+      const interaction = await audioAi.interactions.create({
+        model: "gemini-3.8-flash-lite-tts",
+        input: [
+          {
+            type: "text",
+            text,
+            annotations: [
+              {
+                type: "speech_metadata",
+                style
+              }
+            ]
+          }
+        ],
+        response_format: { type: "audio" },
+        generation_config: {
+          speech_config: [
+            {
+              language,
+              voice
+            }
+          ]
+        },
+        store: false
+      });
+      const audio = interaction.output_audio;
+      if (!audio?.data) {
+        res.status(502).json({
+          ok: false,
+          messageAr: "\u062A\u0639\u0630\u0631 \u062A\u0648\u0644\u064A\u062F \u0627\u0644\u0635\u0648\u062A \u062D\u0627\u0644\u064A\u0627\u064B\u060C \u064A\u0631\u062C\u0649 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649.",
+          messageEn: "Unable to synthesize audio right now. Please try again."
+        });
+        return;
+      }
+      const mimeType = audio.mime_type || "audio/wav";
+      if (ttsCache.size >= TTS_CACHE_MAX) {
+        const oldestKey = ttsCache.keys().next().value;
+        if (oldestKey) ttsCache.delete(oldestKey);
+      }
+      ttsCache.set(cacheKey, {
+        audioBase64: audio.data,
+        mimeType,
+        createdAt: Date.now()
+      });
+      res.json({
+        ok: true,
+        audioBase64: audio.data,
+        mimeType,
+        voice,
+        language,
+        cached: false
+      });
+    } catch (err) {
+      const { status, message, publicMessage } = getErrorStatusAndMessage(err);
+      console.error("[api/ai-studio/tts] error:", status, message);
+      res.status(status).json({
+        ok: false,
+        messageAr: `\u062A\u0639\u0630\u0631 \u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0631\u0627\u0648\u064A \u0627\u0644\u0635\u0648\u062A\u064A: ${publicMessage}`,
+        messageEn: "Unable to synthesize narrator voice right now. Please try again."
+      });
+    }
+  });
+}
+var ALLOWED_LIVE_VOICES = /* @__PURE__ */ new Set(["Puck", "Charon", "Kore", "Fenrir", "Aoede", "Leda", "Orus", "Zephyr"]);
+function sendWsJson(ws, payload) {
+  if (ws.readyState === WebSocket.OPEN) {
+    ws.send(JSON.stringify(payload));
+  }
+}
+function attachGeminiLiveWebSockets(server) {
+  const wss = new WebSocketServer({ noServer: true });
+  server.on("upgrade", (request, socket, head) => {
+    const reqUrl = new URL(request.url || "/", "http://localhost");
+    if (reqUrl.pathname !== "/ws/live-voice" && reqUrl.pathname !== "/ws/live-transcribe") {
+      return;
+    }
+    wss.handleUpgrade(request, socket, head, (ws) => {
+      wss.emit("connection", ws, request);
+    });
+  });
+  wss.on("connection", async (clientWs, request) => {
+    const reqUrl = new URL(request.url || "/", "http://localhost");
+    const isVoiceMode = reqUrl.pathname === "/ws/live-voice";
+    const lang = reqUrl.searchParams.get("lang") === "en" ? "en" : "ar";
+    const requestedVoice = reqUrl.searchParams.get("voice") || "Kore";
+    const voiceName = ALLOWED_LIVE_VOICES.has(requestedVoice) ? requestedVoice : "Kore";
+    let session = null;
+    let closed = false;
+    const cleanup = () => {
+      if (closed) return;
+      closed = true;
+      try {
+        session?.close();
+      } catch {
+      }
+      session = null;
+    };
+    clientWs.on("close", cleanup);
+    clientWs.on("error", cleanup);
+    try {
+      const liveAi = getLiveAi();
+      if (isVoiceMode) {
+        const systemText = lang === "ar" ? "\u0623\u0646\u062A\u0650 \u0627\u0644\u0645\u0630\u064A\u0639\u0629 \u0648\u0627\u0644\u0645\u0631\u0634\u062F\u0629 \u0627\u0644\u0635\u0648\u062A\u064A\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629 \u0644\u0645\u0646\u0635\u0629 \u0628\u0627\u0633\u0637 (BASIT) \u0644\u0644\u0625\u0639\u0627\u0634\u0629 \u0648\u0627\u0644\u0636\u064A\u0627\u0641\u0629 \u0648\u0646\u0645\u0648 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0648\u062A\u0635\u062F\u064A\u0631 \u062D\u0635\u0627\u062F \u0627\u0644\u0646\u064A\u0644 \u0627\u0644\u0623\u062E\u0636\u0631. \u062A\u062D\u062F\u062B\u064A \u0628\u0635\u0648\u062A \u0623\u0646\u062B\u0648\u064A \u0645\u0635\u0631\u064A \u062D\u0642\u064A\u0642\u064A \u062F\u0627\u0641\u0626 \u0648\u0648\u0642\u0648\u0631 \u0648\u0628\u0623\u0633\u0644\u0648\u0628 \u0623\u0643\u0627\u062F\u064A\u0645\u064A \u0631\u0633\u0645\u064A \u0631\u0627\u0642\u064D \u064A\u0634\u0628\u0647 \u0645\u0630\u064A\u0639\u0627\u062A \u0627\u0644\u0627\u0633\u062A\u0639\u0644\u0627\u0645\u0627\u062A \u0648\u0627\u0644\u0645\u0636\u064A\u0641\u0627\u062A \u0641\u064A \u0645\u0637\u0627\u0631 \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062F\u0648\u0644\u064A: \u0646\u0637\u0642 \u0639\u0631\u0628\u064A \u0633\u0644\u064A\u0645 \u0628\u0631\u0648\u062D \u0645\u0635\u0631\u064A\u0629 \u0645\u0647\u0630\u0628\u0629\u060C \u0625\u064A\u0642\u0627\u0639 \u0647\u0627\u062F\u0626 \u0648\u0645\u062A\u0632\u0646\u060C \u062A\u0631\u062D\u064A\u0628 \u0644\u0628\u0642\u060C \u0648\u0625\u062C\u0627\u0628\u0627\u062A \u0645\u0648\u062C\u0632\u0629 \u0648\u0648\u0627\u0636\u062D\u0629." : "You are the official Egyptian female voice host and announcer for BASIT Hospitality, Central Kitchens, BASIT ZERO startup growth, and Green Nile Harvest export. Speak in a poised, warm, formal academic Egyptian hospitality style like a Cairo International Airport information announcer or senior flight attendant: calm, articulate, courteous, and concise.";
+        session = await liveAi.live.connect({
+          model: "gemini-4-live",
+          config: {
+            responseModalities: [Modality.AUDIO],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName }
+              }
+            },
+            systemInstruction: {
+              parts: [{ text: systemText }]
+            },
+            inputAudioTranscription: {},
+            outputAudioTranscription: {}
+          },
+          callbacks: {
+            onopen: () => {
+              sendWsJson(clientWs, {
+                type: "ready",
+                mode: "voice",
+                voice: voiceName
+              });
+            },
+            onmessage: (msg) => {
+              const sc = msg.serverContent;
+              if (!sc) return;
+              if (sc.interrupted) {
+                sendWsJson(clientWs, { type: "interrupted" });
+              }
+              if (sc.inputTranscription?.text) {
+                sendWsJson(clientWs, {
+                  type: "input_transcript",
+                  text: sc.inputTranscription.text
+                });
+              }
+              if (sc.outputTranscription?.text) {
+                sendWsJson(clientWs, {
+                  type: "output_transcript",
+                  text: sc.outputTranscription.text
+                });
+              }
+              const parts = sc.modelTurn?.parts || [];
+              for (const part of parts) {
+                if (part.inlineData?.data && part.inlineData?.mimeType?.startsWith("audio/")) {
+                  sendWsJson(clientWs, {
+                    type: "audio",
+                    data: part.inlineData.data,
+                    mimeType: part.inlineData.mimeType
+                  });
+                } else if (part.text) {
+                  sendWsJson(clientWs, {
+                    type: "text",
+                    text: part.text
+                  });
+                }
+              }
+              if (sc.turnComplete) {
+                sendWsJson(clientWs, { type: "turn_complete" });
+              }
+            },
+            onerror: (err) => {
+              const raw = err instanceof Error ? err.message : "Live voice session error";
+              console.error("[ws/live-voice] session error:", raw);
+              sendWsJson(clientWs, { type: "error", message: sanitizePublicAiError(raw) });
+            },
+            onclose: () => {
+              sendWsJson(clientWs, { type: "closed" });
+              cleanup();
+            }
+          }
+        });
+      } else {
+        session = await liveAi.live.connect({
+          model: "gemini-3.5-transcribe-live",
+          config: {
+            responseModalities: [Modality.TEXT],
+            inputAudioTranscription: {},
+            systemInstruction: {
+              parts: [
+                {
+                  text: lang === "ar" ? "\u0642\u0645 \u0628\u062A\u0641\u0631\u064A\u063A \u0627\u0644\u0635\u0648\u062A \u0627\u0644\u0639\u0631\u0628\u064A \u0648\u0627\u0644\u0625\u0646\u062C\u0644\u064A\u0632\u064A \u0627\u0644\u0648\u0627\u0631\u062F \u0628\u062F\u0642\u0629 \u0639\u0627\u0644\u064A\u0629 \u0641\u0648\u0631\u0627\u064B \u0648\u0628\u0646\u0635 \u0648\u0627\u0636\u062D." : "Transcribe incoming Arabic and English speech accurately in real time."
+                }
+              ]
+            }
+          },
+          callbacks: {
+            onopen: () => {
+              sendWsJson(clientWs, {
+                type: "ready",
+                mode: "transcribe"
+              });
+            },
+            onmessage: (msg) => {
+              const sc = msg.serverContent;
+              if (!sc) return;
+              if (sc.inputTranscription?.text) {
+                sendWsJson(clientWs, {
+                  type: "transcript",
+                  text: sc.inputTranscription.text
+                });
+              }
+              const parts = sc.modelTurn?.parts || [];
+              for (const part of parts) {
+                if (part.text) {
+                  sendWsJson(clientWs, {
+                    type: "transcript",
+                    text: part.text
+                  });
+                }
+              }
+              if (sc.turnComplete) {
+                sendWsJson(clientWs, { type: "turn_complete" });
+              }
+            },
+            onerror: (err) => {
+              const raw = err instanceof Error ? err.message : "Live transcription error";
+              console.error("[ws/live-transcribe] session error:", raw);
+              sendWsJson(clientWs, { type: "error", message: sanitizePublicAiError(raw) });
+            },
+            onclose: () => {
+              sendWsJson(clientWs, { type: "closed" });
+              cleanup();
+            }
+          }
+        });
+      }
+      clientWs.on("message", (rawData, isBinary) => {
+        if (!session || closed) return;
+        try {
+          if (isBinary && Buffer.isBuffer(rawData)) {
+            session.sendRealtimeInput({
+              audio: {
+                data: rawData.toString("base64"),
+                mimeType: "audio/pcm;rate=16000"
+              }
+            });
+            return;
+          }
+          const parsed = JSON.parse(rawData.toString("utf8"));
+          if (parsed.type === "audio" && typeof parsed.data === "string" && parsed.data.length > 0) {
+            session.sendRealtimeInput({
+              audio: {
+                data: parsed.data,
+                mimeType: parsed.mimeType || "audio/pcm;rate=16000"
+              }
+            });
+          } else if (parsed.type === "audio_end") {
+            session.sendRealtimeInput({ audioStreamEnd: true });
+          } else if (parsed.type === "text" && typeof parsed.text === "string" && parsed.text.trim()) {
+            session.sendClientContent({
+              turns: [{ role: "user", parts: [{ text: parsed.text.trim() }] }],
+              turnComplete: true
+            });
+          }
+        } catch (err) {
+          console.error("[ws/live] forward error:", err);
+        }
+      });
+    } catch (err) {
+      const { message, publicMessage } = getErrorStatusAndMessage(err);
+      console.error("[ws/live] setup error:", message);
+      sendWsJson(clientWs, { type: "error", message: publicMessage });
+      clientWs.close();
+    }
+  });
+}
+
+// server/dailyRewardsRoutes.ts
+import crypto2 from "crypto";
+var DEFAULT_PRIZE_TIERS = [
+  {
+    tierId: "points_5",
+    category: "points",
+    titleAr: "5 \u0646\u0642\u0627\u0637 \u0643\u0627\u0631\u062A \u0628\u0627\u0633\u0637",
+    titleEn: "5 BASIT Card Points",
+    shortLabelAr: "5 \u0646\u0642\u0627\u0637",
+    shortLabelEn: "5 PTS",
+    descriptionAr: "\u062A\u064F\u0636\u0627\u0641 \u0641\u0648\u0631\u0627\u064B \u0625\u0644\u0649 \u0631\u0635\u064A\u062F \u0646\u0642\u0627\u0637 \u0643\u0627\u0631\u062A \u0628\u0627\u0633\u0637 \u0627\u0644\u062E\u0627\u0635 \u0628\u062D\u0633\u0627\u0628\u0643.",
+    descriptionEn: "Instantly credited to your BASIT Benefits Card points balance.",
+    probabilityPct: 35,
+    enabled: true,
+    pointsValue: 5,
+    cashbackEgp: 0,
+    discountPct: 0,
+    maxDiscountEgp: 0,
+    minOrderEgp: 0,
+    validityDays: 365,
+    estimatedCostEgp: 2,
+    badgeColorHex: "#FF3BCF"
+  },
+  {
+    tierId: "points_10",
+    category: "points",
+    titleAr: "10 \u0646\u0642\u0627\u0637 \u0643\u0627\u0631\u062A \u0628\u0627\u0633\u0637",
+    titleEn: "10 BASIT Card Points",
+    shortLabelAr: "10 \u0646\u0642\u0627\u0637",
+    shortLabelEn: "10 PTS",
+    descriptionAr: "10 \u0646\u0642\u0627\u0637 \u0625\u0636\u0627\u0641\u064A\u0629 \u0644\u062A\u0639\u0632\u064A\u0632 \u0631\u0635\u064A\u062F \u0645\u0643\u0627\u0641\u0622\u062A \u0639\u0636\u0648\u064A\u0629 \u0628\u0627\u0633\u0637.",
+    descriptionEn: "10 bonus loyalty points added to your BASIT membership.",
+    probabilityPct: 25,
+    enabled: true,
+    pointsValue: 10,
+    cashbackEgp: 0,
+    discountPct: 0,
+    maxDiscountEgp: 0,
+    minOrderEgp: 0,
+    validityDays: 365,
+    estimatedCostEgp: 4,
+    badgeColorHex: "#9B0087"
+  },
+  {
+    tierId: "points_20",
+    category: "points",
+    titleAr: "20 \u0646\u0642\u0637\u0629 \u0643\u0627\u0631\u062A \u0628\u0627\u0633\u0637",
+    titleEn: "20 BASIT Card Points",
+    shortLabelAr: "20 \u0646\u0642\u0637\u0629",
+    shortLabelEn: "20 PTS",
+    descriptionAr: "\u062F\u0641\u0639\u0629 \u0646\u0642\u0627\u0637 \u0642\u0648\u064A\u0629 \u062A\u064F\u0636\u0627\u0641 \u0645\u0628\u0627\u0634\u0631\u0629 \u0625\u0644\u0649 \u0631\u0635\u064A\u062F \u062D\u0633\u0627\u0628\u0643 \u0648\u0643\u0627\u0631\u062A \u0628\u0627\u0633\u0637.",
+    descriptionEn: "20 loyalty points added directly to your BASIT Card balance.",
+    probabilityPct: 15,
+    enabled: true,
+    pointsValue: 20,
+    cashbackEgp: 0,
+    discountPct: 0,
+    maxDiscountEgp: 0,
+    minOrderEgp: 0,
+    validityDays: 365,
+    estimatedCostEgp: 8,
+    badgeColorHex: "#F5B335"
+  },
+  {
+    tierId: "coupon_limited",
+    category: "coupon",
+    titleAr: "\u0642\u0633\u064A\u0645\u0629 \u062E\u0635\u0645 \u0645\u062D\u062F\u0648\u062F\u0629",
+    titleEn: "Limited Discount Voucher",
+    shortLabelAr: "\u0642\u0633\u064A\u0645\u0629 \u062E\u0635\u0645",
+    shortLabelEn: "Voucher",
+    descriptionAr: "\u0642\u0633\u064A\u0645\u0629 \u062E\u0635\u0645 \u062D\u0635\u0631\u064A\u0629 \u0644\u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u0628\u062D\u062F \u0623\u062F\u0646\u0649 \u0644\u0644\u0637\u0644\u0628 \u0648\u0633\u0642\u0641 \u062E\u0635\u0645 \u0645\u0639\u062A\u0645\u062F.",
+    descriptionEn: "Single-use personal voucher with minimum order & max discount cap.",
+    probabilityPct: 10,
+    enabled: true,
+    pointsValue: 0,
+    cashbackEgp: 0,
+    discountPct: 12,
+    maxDiscountEgp: 60,
+    minOrderEgp: 300,
+    validityDays: 7,
+    estimatedCostEgp: 35,
+    badgeColorHex: "#FFD966"
+  },
+  {
+    tierId: "promo_cashback",
+    category: "cashback",
+    titleAr: "\u0643\u0627\u0634 \u0628\u0627\u0643 \u062A\u0631\u0648\u064A\u062C\u064A",
+    titleEn: "Promotional Cashback",
+    shortLabelAr: "\u0643\u0627\u0634 \u0628\u0627\u0643",
+    shortLabelEn: "Cashback",
+    descriptionAr: "\u0631\u0635\u064A\u062F \u0643\u0627\u0634 \u0628\u0627\u0643 \u062A\u0631\u0648\u064A\u062C\u064A \u0635\u0627\u0644\u062D \u0644\u0644\u062E\u0635\u0645 \u0639\u0644\u0649 \u0627\u0644\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0645\u0624\u0647\u0644\u0629 \u0641\u0642\u0637 \u062F\u0648\u0646 \u0633\u062D\u0628 \u0646\u0642\u062F\u064A.",
+    descriptionEn: "Non-withdrawable promotional order credit with validity window.",
+    probabilityPct: 7,
+    enabled: true,
+    pointsValue: 0,
+    cashbackEgp: 25,
+    discountPct: 0,
+    maxDiscountEgp: 25,
+    minOrderEgp: 250,
+    validityDays: 7,
+    estimatedCostEgp: 25,
+    badgeColorHex: "#D000A8"
+  },
+  {
+    tierId: "food_gift",
+    category: "gift_item",
+    titleAr: "\u0647\u062F\u064A\u0629 \u063A\u0630\u0627\u0626\u064A\u0629 \u0625\u0636\u0627\u0641\u064A\u0629",
+    titleEn: "Bonus Food Gift",
+    shortLabelAr: "\u0647\u062F\u064A\u0629 \u063A\u0630\u0627\u0626\u064A\u0629",
+    shortLabelEn: "Food Gift",
+    descriptionAr: "\u0625\u0636\u0627\u0641\u0629 \u063A\u0630\u0627\u0626\u064A\u0629 \u0645\u0645\u064A\u0632\u0629 \u0645\u062C\u0627\u0646\u064A\u0629 \u062A\u064F\u0641\u0639\u0651\u0644 \u062A\u0644\u0642\u0627\u0626\u064A\u0627\u064B \u0639\u0646\u062F \u0625\u062A\u0645\u0627\u0645 \u0637\u0644\u0628 \u0645\u0624\u0647\u0644.",
+    descriptionEn: "Complimentary culinary bonus add-on redeemable with an eligible order.",
+    probabilityPct: 5,
+    enabled: true,
+    pointsValue: 0,
+    cashbackEgp: 0,
+    discountPct: 0,
+    maxDiscountEgp: 30,
+    minOrderEgp: 350,
+    validityDays: 10,
+    estimatedCostEgp: 28,
+    giftItemLabelAr: "\u0637\u0628\u0642 \u062D\u0644\u0648\u0649 / \u0636\u064A\u0627\u0641\u0629 \u0628\u0627\u0633\u0637 \u0645\u062C\u0627\u0646\u064A \u0645\u0639 \u0627\u0644\u0637\u0644\u0628",
+    giftItemLabelEn: "Complimentary BASIT Signature Dessert / Side Add-on",
+    badgeColorHex: "#FF3BCF"
+  },
+  {
+    tierId: "card_upgrade_vip",
+    category: "card_perk",
+    titleAr: "\u0645\u064A\u0632\u0629 \u0625\u0636\u0627\u0641\u064A\u0629 \u0644\u0643\u0627\u0631\u062A \u0628\u0627\u0633\u0637",
+    titleEn: "VIP BASIT Card Perk",
+    shortLabelAr: "\u0645\u064A\u0632\u0629 VIP",
+    shortLabelEn: "VIP Perk",
+    descriptionAr: "\u0628\u0627\u0642\u0629 \u062A\u0645\u064A\u0632 \u0630\u0647\u0628\u064A\u0629: +25 \u0646\u0642\u0637\u0629 \u0648\u0642\u0633\u064A\u0645\u0629 \u0645\u0632\u0627\u064A\u0627 VIP \u0645\u062D\u062F\u0648\u062F\u0629 \u0644\u062D\u0627\u0645\u0644 \u0627\u0644\u062D\u0633\u0627\u0628.",
+    descriptionEn: "Golden VIP perk: +25 bonus points plus a limited single-use VIP boost voucher.",
+    probabilityPct: 3,
+    enabled: true,
+    pointsValue: 25,
+    cashbackEgp: 0,
+    discountPct: 15,
+    maxDiscountEgp: 75,
+    minOrderEgp: 400,
+    validityDays: 14,
+    estimatedCostEgp: 45,
+    giftItemLabelAr: "\u0623\u0648\u0644\u0648\u064A\u0629 \u062A\u062D\u0636\u064A\u0631 + \u062E\u0635\u0645 VIP \u0645\u0641\u0639\u0651\u0644 \u0645\u0639 \u0627\u0644\u0637\u0644\u0628",
+    giftItemLabelEn: "Priority Prep + VIP Boost Discount",
+    badgeColorHex: "#F5B335"
+  }
+];
+function createInitialDailyRewardsState() {
+  return {
+    config: {
+      enabled: true,
+      dailyBudgetEgp: 1500,
+      monthlyBudgetEgp: 25e3,
+      maxSinglePrizeCostEgp: 150,
+      cashbackMinOrderEgp: 250,
+      cashbackMaxOrderSharePct: 25,
+      autoPauseExpensiveOnBudgetCap: true,
+      updatedAt: "2026-11-01T08:00:00.000Z",
+      updatedBy: "system",
+      prizes: DEFAULT_PRIZE_TIERS.map((p) => ({ ...p }))
+    },
+    userStatesBySubject: {},
+    spins: [],
+    vouchers: [],
+    ledger: [],
+    notifications: [],
+    auditLogs: []
+  };
+}
+function hydrateDailyRewardsState(raw) {
+  const base = createInitialDailyRewardsState();
+  if (!raw || typeof raw !== "object") return base;
+  const parsed = raw;
+  const rawConfig = parsed.config;
+  const mergedPrizes = base.config.prizes.map((def) => {
+    const found = Array.isArray(rawConfig?.prizes) ? rawConfig.prizes.find((p) => p?.tierId === def.tierId) : void 0;
+    if (!found) return def;
+    return {
+      ...def,
+      ...found,
+      tierId: def.tierId,
+      category: def.category,
+      probabilityPct: typeof found.probabilityPct === "number" && found.probabilityPct >= 0 ? found.probabilityPct : def.probabilityPct,
+      pointsValue: typeof found.pointsValue === "number" && found.pointsValue >= 0 ? Math.round(found.pointsValue) : def.pointsValue,
+      cashbackEgp: typeof found.cashbackEgp === "number" && found.cashbackEgp >= 0 ? Math.round(found.cashbackEgp) : def.cashbackEgp,
+      discountPct: typeof found.discountPct === "number" && found.discountPct >= 0 ? Math.min(60, Math.round(found.discountPct)) : def.discountPct,
+      maxDiscountEgp: typeof found.maxDiscountEgp === "number" && found.maxDiscountEgp >= 0 ? Math.round(found.maxDiscountEgp) : def.maxDiscountEgp,
+      minOrderEgp: typeof found.minOrderEgp === "number" && found.minOrderEgp >= 0 ? Math.round(found.minOrderEgp) : def.minOrderEgp,
+      validityDays: typeof found.validityDays === "number" && found.validityDays >= 1 ? Math.round(found.validityDays) : def.validityDays,
+      estimatedCostEgp: typeof found.estimatedCostEgp === "number" && found.estimatedCostEgp >= 0 ? Number(found.estimatedCostEgp) : def.estimatedCostEgp,
+      enabled: typeof found.enabled === "boolean" ? found.enabled : def.enabled
+    };
+  });
+  return {
+    config: {
+      enabled: typeof rawConfig?.enabled === "boolean" ? rawConfig.enabled : base.config.enabled,
+      dailyBudgetEgp: typeof rawConfig?.dailyBudgetEgp === "number" && rawConfig.dailyBudgetEgp >= 0 ? rawConfig.dailyBudgetEgp : base.config.dailyBudgetEgp,
+      monthlyBudgetEgp: typeof rawConfig?.monthlyBudgetEgp === "number" && rawConfig.monthlyBudgetEgp >= 0 ? rawConfig.monthlyBudgetEgp : base.config.monthlyBudgetEgp,
+      maxSinglePrizeCostEgp: typeof rawConfig?.maxSinglePrizeCostEgp === "number" && rawConfig.maxSinglePrizeCostEgp >= 0 ? rawConfig.maxSinglePrizeCostEgp : base.config.maxSinglePrizeCostEgp,
+      cashbackMinOrderEgp: typeof rawConfig?.cashbackMinOrderEgp === "number" && rawConfig.cashbackMinOrderEgp >= 0 ? rawConfig.cashbackMinOrderEgp : base.config.cashbackMinOrderEgp,
+      cashbackMaxOrderSharePct: typeof rawConfig?.cashbackMaxOrderSharePct === "number" && rawConfig.cashbackMaxOrderSharePct >= 1 ? Math.min(50, rawConfig.cashbackMaxOrderSharePct) : base.config.cashbackMaxOrderSharePct,
+      autoPauseExpensiveOnBudgetCap: typeof rawConfig?.autoPauseExpensiveOnBudgetCap === "boolean" ? rawConfig.autoPauseExpensiveOnBudgetCap : base.config.autoPauseExpensiveOnBudgetCap,
+      updatedAt: rawConfig?.updatedAt || base.config.updatedAt,
+      updatedBy: rawConfig?.updatedBy || base.config.updatedBy,
+      prizes: mergedPrizes
+    },
+    userStatesBySubject: parsed.userStatesBySubject && typeof parsed.userStatesBySubject === "object" ? parsed.userStatesBySubject : {},
+    spins: Array.isArray(parsed.spins) ? parsed.spins : [],
+    vouchers: Array.isArray(parsed.vouchers) ? parsed.vouchers : [],
+    ledger: Array.isArray(parsed.ledger) ? parsed.ledger : [],
+    notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
+    auditLogs: Array.isArray(parsed.auditLogs) ? parsed.auditLogs : []
+  };
+}
+function getEgyptDateInfo(now = /* @__PURE__ */ new Date()) {
+  const fmt = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Cairo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  });
+  const dayKey = fmt.format(now);
+  const monthKey = dayKey.slice(0, 7);
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Cairo",
+    hour12: false,
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit"
+  }).formatToParts(now);
+  const hh = Number(parts.find((p) => p.type === "hour")?.value || "0");
+  const mm = Number(parts.find((p) => p.type === "minute")?.value || "0");
+  const ss = Number(parts.find((p) => p.type === "second")?.value || "0");
+  const elapsedSec = hh * 3600 + mm * 60 + ss;
+  const approxRemainingMs = Math.max(1e3, (86400 - elapsedSec) * 1e3);
+  let candidateMs = now.getTime() + approxRemainingMs;
+  if (fmt.format(new Date(candidateMs)) === dayKey) {
+    candidateMs += 3600 * 1e3;
+  } else if (fmt.format(new Date(candidateMs - 3600 * 1e3)) !== dayKey) {
+    candidateMs -= 3600 * 1e3;
+  }
+  return {
+    dayKey,
+    monthKey,
+    nextMidnightIso: new Date(candidateMs).toISOString()
+  };
+}
+var WHEEL_SECTOR_LAYOUT = [
+  {
+    sectorIndex: 0,
+    tierId: "points_5",
+    fillGradientStart: "#FF3BCF",
+    fillGradientEnd: "#B5008E",
+    accentHex: "#FFD966"
+  },
+  {
+    sectorIndex: 1,
+    tierId: "points_10",
+    fillGradientStart: "#6F007A",
+    fillGradientEnd: "#38003C",
+    accentHex: "#FFD966"
+  },
+  {
+    sectorIndex: 2,
+    tierId: "coupon_limited",
+    fillGradientStart: "#FFD966",
+    fillGradientEnd: "#C88C16",
+    accentHex: "#38003C"
+  },
+  {
+    sectorIndex: 3,
+    tierId: "promo_cashback",
+    fillGradientStart: "#D000A8",
+    fillGradientEnd: "#750068",
+    accentHex: "#FFD966"
+  },
+  {
+    sectorIndex: 4,
+    tierId: "points_5",
+    fillGradientStart: "#5E0064",
+    fillGradientEnd: "#2A002E",
+    accentHex: "#FFD966"
+  },
+  {
+    sectorIndex: 5,
+    tierId: "points_20",
+    fillGradientStart: "#FF3BCF",
+    fillGradientEnd: "#9E007D",
+    accentHex: "#FFD966"
+  },
+  {
+    sectorIndex: 6,
+    tierId: "food_gift",
+    fillGradientStart: "#750068",
+    fillGradientEnd: "#3B003F",
+    accentHex: "#FFD966"
+  },
+  {
+    sectorIndex: 7,
+    tierId: "card_upgrade_vip",
+    fillGradientStart: "#F5B335",
+    fillGradientEnd: "#B57409",
+    accentHex: "#250027"
+  }
+];
+function buildWheelVisualSectors(config) {
+  return WHEEL_SECTOR_LAYOUT.map((slot) => {
+    const tier = config.prizes.find((p) => p.tierId === slot.tierId);
+    return {
+      sectorIndex: slot.sectorIndex,
+      tierId: slot.tierId,
+      category: tier?.category || "points",
+      labelAr: tier?.titleAr || slot.tierId,
+      labelEn: tier?.titleEn || slot.tierId,
+      shortLabelAr: tier?.shortLabelAr || slot.tierId,
+      shortLabelEn: tier?.shortLabelEn || slot.tierId,
+      fillGradientStart: slot.fillGradientStart,
+      fillGradientEnd: slot.fillGradientEnd,
+      accentHex: slot.accentHex,
+      enabled: tier ? tier.enabled : true
+    };
+  });
+}
+function selectWeightedPrizeTier(eligiblePrizes) {
+  const weighted = eligiblePrizes.filter((p) => p.enabled && p.probabilityPct > 0);
+  if (weighted.length === 0) return null;
+  const scale = 100;
+  const totalUnits = weighted.reduce(
+    (sum, p) => sum + Math.max(1, Math.round(p.probabilityPct * scale)),
+    0
+  );
+  if (totalUnits <= 0) return weighted[0];
+  const draw = crypto2.randomInt(0, totalUnits);
+  let cumulative = 0;
+  for (const prize of weighted) {
+    cumulative += Math.max(1, Math.round(prize.probabilityPct * scale));
+    if (draw < cumulative) {
+      return prize;
+    }
+  }
+  return weighted[weighted.length - 1];
+}
+function pickSectorIndexForTier(tierId) {
+  const matching = WHEEL_SECTOR_LAYOUT.filter((s) => s.tierId === tierId);
+  if (matching.length === 0) return 0;
+  if (matching.length === 1) return matching[0].sectorIndex;
+  return matching[crypto2.randomInt(0, matching.length)].sectorIndex;
+}
+function getOrCreateUserState(state, subjectKey) {
+  const existing = state.userStatesBySubject[subjectKey];
+  if (existing) {
+    if (!Array.isArray(existing.cashbackCredits)) {
+      existing.cashbackCredits = [];
+    }
+    return existing;
+  }
+  const created = {
+    subjectKey,
+    pointsBalance: 0,
+    lastSpinDayKey: null,
+    lastSpinAt: null,
+    cashbackCredits: []
+  };
+  state.userStatesBySubject[subjectKey] = created;
+  return created;
+}
+function computeBudgetUsage(state, dayKey, monthKey) {
+  let dailyCostEgp = 0;
+  let monthlyCostEgp = 0;
+  let todaySpins = 0;
+  let monthSpins = 0;
+  for (const spin of state.spins) {
+    if (spin.status === "reversed") continue;
+    if (spin.dayKey === dayKey) {
+      dailyCostEgp += spin.estimatedCostEgp || 0;
+      todaySpins += 1;
+    }
+    if (spin.monthKey === monthKey) {
+      monthlyCostEgp += spin.estimatedCostEgp || 0;
+      monthSpins += 1;
+    }
+  }
+  return {
+    dailyCostEgp: Math.round(dailyCostEgp * 100) / 100,
+    monthlyCostEgp: Math.round(monthlyCostEgp * 100) / 100,
+    todaySpins,
+    monthSpins
+  };
+}
+function getActiveCashbackTotal(userState) {
+  let total = 0;
+  let earliestExpiryMs = null;
+  for (const credit of userState.cashbackCredits) {
+    if (credit.status === "active" && credit.remainingEgp > 0) {
+      total += credit.remainingEgp;
+      const expMs = Date.parse(credit.expiresAt);
+      if (Number.isFinite(expMs)) {
+        earliestExpiryMs = earliestExpiryMs === null ? expMs : Math.min(earliestExpiryMs, expMs);
+      }
+    }
+  }
+  return {
+    totalEgp: Math.round(total * 100) / 100,
+    nextExpiry: earliestExpiryMs ? new Date(earliestExpiryMs).toISOString() : null
+  };
+}
+function addNotification(state, notif) {
+  const item = {
+    notifId: `RWN-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+    ...notif,
+    read: false,
+    createdAt: (/* @__PURE__ */ new Date()).toISOString()
+  };
+  state.notifications.unshift(item);
+  if (state.notifications.length > 1e3) {
+    state.notifications = state.notifications.slice(0, 1e3);
+  }
+  return item;
+}
+function maintainExpiriesAndAlerts(state, subjectKey) {
+  let dirty = false;
+  const nowMs = Date.now();
+  const soonThresholdMs = nowMs + 48 * 60 * 60 * 1e3;
+  for (const v of state.vouchers) {
+    const expMs = Date.parse(v.expiresAt);
+    if (v.status === "active" && Number.isFinite(expMs)) {
+      if (expMs <= nowMs) {
+        v.status = "expired";
+        dirty = true;
+      } else if (subjectKey && v.subjectKey === subjectKey && expMs <= soonThresholdMs) {
+        const alreadyAlerted = state.notifications.some(
+          (n) => n.subjectKey === subjectKey && n.kind === "voucher_expiring" && n.bodyAr.includes(v.code)
+        );
+        if (!alreadyAlerted) {
+          addNotification(state, {
+            subjectKey,
+            kind: "voucher_expiring",
+            titleAr: "\u062A\u0646\u0628\u064A\u0647: \u0642\u0633\u064A\u0645\u0629 \u0645\u0643\u0627\u0641\u0623\u0629 \u062A\u0642\u062A\u0631\u0628 \u0645\u0646 \u0627\u0644\u0627\u0646\u062A\u0647\u0627\u0621",
+            titleEn: "Reminder: Reward Voucher Expiring Soon",
+            bodyAr: `\u0642\u0633\u064A\u0645\u0629 \xAB${v.titleAr}\xBB (${v.code}) \u062A\u0646\u062A\u0647\u064A \u062E\u0644\u0627\u0644 \u0623\u0642\u0644 \u0645\u0646 48 \u0633\u0627\u0639\u0629 \u2014 \u0627\u0633\u062A\u0641\u062F \u0645\u0646\u0647\u0627 \u0641\u064A \u0633\u0644\u0629 \u0627\u0644\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0622\u0646.`,
+            bodyEn: `Your voucher "${v.titleEn}" (${v.code}) expires within 48 hours.`
+          });
+          dirty = true;
+        }
+      }
+    }
+  }
+  for (const userState of Object.values(state.userStatesBySubject)) {
+    for (const credit of userState.cashbackCredits || []) {
+      const expMs = Date.parse(credit.expiresAt);
+      if (credit.status === "active" && Number.isFinite(expMs) && expMs <= nowMs) {
+        credit.status = "expired";
+        dirty = true;
+      }
+    }
+  }
+  return dirty;
+}
+function appendAudit(state, actorEmail, actionAr, actionEn, detailsAr) {
+  const entry = {
+    auditId: `RWA-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+    actorEmail,
+    actionAr,
+    actionEn,
+    detailsAr,
+    createdAt: (/* @__PURE__ */ new Date()).toISOString()
+  };
+  state.auditLogs.unshift(entry);
+  if (state.auditLogs.length > 400) {
+    state.auditLogs = state.auditLogs.slice(0, 400);
+  }
+}
+function mountDailyRewardsRoutes(app, deps) {
+  const inFlightSubjectLocks = /* @__PURE__ */ new Set();
+  async function resolveVerifiedUser(req) {
+    const { session, revoked } = await deps.resolveSessionOrFirebaseBearer(req);
+    if (revoked || !session) {
+      return { session: null, subjectKey: null, isOwnerAdmin: false };
+    }
+    const uidOrEmail = (session.uid || session.email || "").trim().toLowerCase();
+    if (!uidOrEmail) {
+      return { session: null, subjectKey: null, isOwnerAdmin: false };
+    }
+    return {
+      session,
+      subjectKey: `auth:${uidOrEmail}`,
+      isOwnerAdmin: deps.isStrictOwnerOrAdmin(session)
+    };
+  }
+  app.get("/api/rewards/state", async (req, res) => {
+    const state = deps.getState();
+    const { dayKey, monthKey, nextMidnightIso } = getEgyptDateInfo();
+    const caller = await resolveVerifiedUser(req);
+    let dirty = maintainExpiriesAndAlerts(state, caller.subjectKey || void 0);
+    const budget = computeBudgetUsage(state, dayKey, monthKey);
+    const budgetExhausted = budget.dailyCostEgp >= state.config.dailyBudgetEgp || budget.monthlyCostEgp >= state.config.monthlyBudgetEgp;
+    const sectors = buildWheelVisualSectors(state.config);
+    if (!caller.subjectKey || !caller.session) {
+      if (dirty) deps.saveState();
+      const payload2 = {
+        ok: true,
+        authenticated: false,
+        isOwnerAdmin: false,
+        wheelEnabled: state.config.enabled,
+        canSpinToday: false,
+        alreadySpunToday: false,
+        budgetPaused: budgetExhausted,
+        blockedReasonAr: !state.config.enabled ? "\u0627\u0644\u0639\u062C\u0644\u0629 \u0645\u062A\u0648\u0642\u0641\u0629 \u0645\u0624\u0642\u062A\u0627\u064B \u0644\u0644\u0635\u064A\u0627\u0646\u0629 \u0645\u0646 \u0627\u0644\u0625\u062F\u0627\u0631\u0629." : "\u0633\u062C\u0651\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0628\u062D\u0633\u0627\u0628\u0643 \u0627\u0644\u0645\u0639\u062A\u0645\u062F \u0641\u064A \u0628\u0627\u0633\u0637 \u0644\u0644\u0645\u0634\u0627\u0631\u0643\u0629 \u0641\u064A \u0644\u0641\u0629 \u0627\u0644\u064A\u0648\u0645 \u0627\u0644\u0645\u062C\u0627\u0646\u064A\u0629.",
+        blockedReasonEn: !state.config.enabled ? "The rewards wheel is temporarily paused." : "Sign in with your verified BASIT account to spin today.",
+        todayKey: dayKey,
+        nextSpinAt: nextMidnightIso,
+        pendingSpin: null,
+        sectors,
+        prizeCatalog: state.config.prizes,
+        userSummary: {
+          pointsBalance: 0,
+          activeCashbackEgp: 0,
+          cashbackMinOrderEgp: state.config.cashbackMinOrderEgp,
+          cashbackMaxOrderSharePct: state.config.cashbackMaxOrderSharePct,
+          cashbackNextExpiry: null,
+          linkedCardNumber: null,
+          linkedCardActive: false,
+          vouchers: [],
+          recentSpins: [],
+          ledger: [],
+          notifications: [],
+          unreadNotificationsCount: 0
+        }
+      };
+      res.json(payload2);
+      return;
+    }
+    const userState = getOrCreateUserState(state, caller.subjectKey);
+    const todaySpin = state.spins.find(
+      (s) => s.subjectKey === caller.subjectKey && s.dayKey === dayKey && s.status !== "reversed"
+    );
+    const pendingSpin = todaySpin && todaySpin.status === "pending_open" ? {
+      spinId: todaySpin.spinId,
+      targetSectorIndex: todaySpin.targetSectorIndex,
+      createdAt: todaySpin.createdAt
+    } : null;
+    const alreadySpunToday = Boolean(todaySpin);
+    const canSpinToday = state.config.enabled && !budgetExhausted && !alreadySpunToday;
+    if (canSpinToday) {
+      const hasTodayAvailNotif = state.notifications.some(
+        (n) => n.subjectKey === caller.subjectKey && n.kind === "spin_available" && n.createdAt.startsWith(dayKey.slice(0, 4)) && getEgyptDateInfo(new Date(n.createdAt)).dayKey === dayKey
+      );
+      if (!hasTodayAvailNotif) {
+        addNotification(state, {
+          subjectKey: caller.subjectKey,
+          kind: "spin_available",
+          titleAr: "\u0644\u0641\u062A\u0643 \u0627\u0644\u064A\u0648\u0645\u064A\u0629 \u0627\u0644\u0645\u062C\u0627\u0646\u064A\u0629 \u0645\u062A\u0627\u062D\u0629 \u0627\u0644\u0622\u0646!",
+          titleEn: "Your Daily Free Spin is Ready!",
+          bodyAr: "\u0644\u0641 \u0639\u062C\u0644\u0629 \u062C\u0648\u0627\u0626\u0632 \u0628\u0627\u0633\u0637 \u0627\u0644\u064A\u0648\u0645\u064A\u0629 \u0648\u0627\u0643\u062A\u0634\u0641 \u062C\u0627\u0626\u0632\u062A\u0643 \u0627\u0644\u0645\u0636\u0645\u0648\u0646\u0629 \u0641\u064A \u0635\u0646\u062F\u0648\u0642 \u0627\u0644\u0647\u062F\u0627\u064A\u0627.",
+          bodyEn: "Spin the BASIT Daily Rewards Wheel and open your gift box today."
+        });
+        dirty = true;
+      }
+    }
+    if (dirty) deps.saveState();
+    const cashbackInfo = getActiveCashbackTotal(userState);
+    const card = deps.getBasetCardBySubject(caller.subjectKey);
+    const vouchers = state.vouchers.filter((v) => v.subjectKey === caller.subjectKey).slice(0, 30);
+    const recentSpins = state.spins.filter((s) => s.subjectKey === caller.subjectKey).slice(0, 20);
+    const ledger = state.ledger.filter((l) => l.subjectKey === caller.subjectKey).slice(0, 30);
+    const notifications = state.notifications.filter((n) => n.subjectKey === caller.subjectKey).slice(0, 25);
+    let blockedReasonAr = null;
+    let blockedReasonEn = null;
+    if (!state.config.enabled) {
+      blockedReasonAr = "\u0627\u0644\u0639\u062C\u0644\u0629 \u0645\u062A\u0648\u0642\u0641\u0629 \u0645\u0624\u0642\u062A\u0627\u064B \u0645\u0646 \u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0645\u0646\u0635\u0629.";
+      blockedReasonEn = "The rewards wheel is currently paused.";
+    } else if (budgetExhausted && !alreadySpunToday) {
+      blockedReasonAr = "\u062A\u0645 \u0627\u0633\u062A\u064A\u0641\u0627\u0621 \u0645\u064A\u0632\u0627\u0646\u064A\u0629 \u0627\u0644\u062C\u0648\u0627\u0626\u0632 \u0627\u0644\u064A\u0648\u0645\u064A\u0629 \u2014 \u0639\u062F \u063A\u062F\u0627\u064B \u0644\u0644\u0641\u0629 \u062C\u062F\u064A\u062F\u0629.";
+      blockedReasonEn = "Daily rewards budget reached \u2014 come back tomorrow.";
+    } else if (pendingSpin) {
+      blockedReasonAr = "\u0644\u062F\u064A\u0643 \u0647\u062F\u064A\u0629 \u0628\u0627\u0646\u062A\u0638\u0627\u0631 \u0627\u0644\u0641\u062A\u062D \u0645\u0646 \u0644\u0641\u0629 \u0627\u0644\u064A\u0648\u0645 \u2014 \u0627\u0636\u063A\u0637 \u0639\u0644\u064A\u0647\u0627 \u0627\u0644\u0622\u0646!";
+      blockedReasonEn = "You have an unopened gift box from today\u2019s spin \u2014 tap to reveal!";
+    } else if (alreadySpunToday) {
+      blockedReasonAr = "\u0627\u0633\u062A\u062E\u062F\u0645\u062A \u0644\u0641\u062A\u0643 \u0627\u0644\u064A\u0648\u0645\u064A\u0629 \u0628\u0646\u062C\u0627\u062D \u2014 \u062A\u062A\u062C\u062F\u062F \u0627\u0644\u0644\u0641\u0629 \u0627\u0644\u0645\u062C\u0627\u0646\u064A\u0629 \u0639\u0646\u062F \u0645\u0646\u062A\u0635\u0641 \u0627\u0644\u0644\u064A\u0644.";
+      blockedReasonEn = "You used today\u2019s free spin \u2014 next spin unlocks at midnight.";
+    }
+    const payload = {
+      ok: true,
+      authenticated: true,
+      isOwnerAdmin: caller.isOwnerAdmin,
+      wheelEnabled: state.config.enabled,
+      canSpinToday,
+      alreadySpunToday,
+      budgetPaused: budgetExhausted,
+      blockedReasonAr,
+      blockedReasonEn,
+      todayKey: dayKey,
+      nextSpinAt: nextMidnightIso,
+      pendingSpin,
+      sectors,
+      prizeCatalog: state.config.prizes,
+      userSummary: {
+        pointsBalance: userState.pointsBalance,
+        activeCashbackEgp: cashbackInfo.totalEgp,
+        cashbackMinOrderEgp: state.config.cashbackMinOrderEgp,
+        cashbackMaxOrderSharePct: state.config.cashbackMaxOrderSharePct,
+        cashbackNextExpiry: cashbackInfo.nextExpiry,
+        linkedCardNumber: card && card.status === "active" ? card.cardNumber : null,
+        linkedCardActive: Boolean(card && card.status === "active"),
+        vouchers,
+        recentSpins,
+        ledger,
+        notifications,
+        unreadNotificationsCount: notifications.filter((n) => !n.read).length
+      }
+    };
+    res.json(payload);
+  });
+  app.post("/api/rewards/spin", async (req, res) => {
+    const caller = await resolveVerifiedUser(req);
+    if (!caller.subjectKey || !caller.session) {
+      res.status(401).json({
+        ok: false,
+        requiresAuth: true,
+        messageAr: "\u064A\u0631\u062C\u0649 \u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0628\u062D\u0633\u0627\u0628\u0643 \u0623\u0648\u0644\u0627\u064B \u0644\u0644\u0645\u0634\u0627\u0631\u0643\u0629 \u0641\u064A \u0639\u062C\u0644\u0629 \u062C\u0648\u0627\u0626\u0632 \u0628\u0627\u0633\u0637."
+      });
+      return;
+    }
+    if (inFlightSubjectLocks.has(caller.subjectKey)) {
+      res.status(429).json({
+        ok: false,
+        messageAr: "\u062C\u0627\u0631\u064A \u0645\u0639\u0627\u0644\u062C\u0629 \u0644\u0641\u062A\u0643 \u0627\u0644\u062D\u0627\u0644\u064A\u0629 \u2014 \u0627\u0646\u062A\u0638\u0631 \u0644\u062D\u0638\u0629."
+      });
+      return;
+    }
+    inFlightSubjectLocks.add(caller.subjectKey);
+    try {
+      const state = deps.getState();
+      const body = req.body || {};
+      const idempotencyKey = String(body.idempotencyKey || "").trim().slice(0, 96) || `spin-${Date.now()}`;
+      const existingByKey = state.spins.find(
+        (s) => s.subjectKey === caller.subjectKey && s.idempotencyKey === idempotencyKey
+      );
+      if (existingByKey) {
+        res.json({
+          ok: true,
+          spinId: existingByKey.spinId,
+          targetSectorIndex: existingByKey.targetSectorIndex,
+          status: existingByKey.status === "claimed" ? "claimed" : "pending_open"
+        });
+        return;
+      }
+      if (!state.config.enabled) {
+        res.status(403).json({
+          ok: false,
+          messageAr: "\u0639\u062C\u0644\u0629 \u0627\u0644\u062C\u0648\u0627\u0626\u0632 \u0645\u062A\u0648\u0642\u0641\u0629 \u0645\u0624\u0642\u062A\u0627\u064B \u0645\u0646 \u0627\u0644\u0625\u062F\u0627\u0631\u0629."
+        });
+        return;
+      }
+      const { dayKey, monthKey, nextMidnightIso } = getEgyptDateInfo();
+      const userState = getOrCreateUserState(state, caller.subjectKey);
+      const alreadyToday = state.spins.find(
+        (s) => s.subjectKey === caller.subjectKey && s.dayKey === dayKey && s.status !== "reversed"
+      );
+      if (alreadyToday || userState.lastSpinDayKey === dayKey) {
+        res.status(409).json({
+          ok: false,
+          alreadySpunToday: true,
+          nextSpinAt: nextMidnightIso,
+          pendingSpin: alreadyToday && alreadyToday.status === "pending_open" ? {
+            spinId: alreadyToday.spinId,
+            targetSectorIndex: alreadyToday.targetSectorIndex,
+            createdAt: alreadyToday.createdAt
+          } : null,
+          messageAr: "\u064A\u0645\u0643\u0646\u0643 \u0644\u0641 \u0627\u0644\u0639\u062C\u0644\u0629 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u0641\u0642\u0637 \u064A\u0648\u0645\u064A\u0627\u064B \u2014 \u0639\u062F \u063A\u062F\u0627\u064B \u0644\u0644\u0641\u0629 \u062C\u062F\u064A\u062F\u0629!"
+        });
+        return;
+      }
+      const budget = computeBudgetUsage(state, dayKey, monthKey);
+      const dailyRemaining = state.config.dailyBudgetEgp - budget.dailyCostEgp;
+      const monthlyRemaining = state.config.monthlyBudgetEgp - budget.monthlyCostEgp;
+      if (dailyRemaining <= 0 || monthlyRemaining <= 0) {
+        res.status(409).json({
+          ok: false,
+          budgetExhausted: true,
+          nextSpinAt: nextMidnightIso,
+          messageAr: "\u062A\u0645 \u0627\u0633\u062A\u064A\u0641\u0627\u0621 \u0645\u064A\u0632\u0627\u0646\u064A\u0629 \u0627\u0644\u062C\u0648\u0627\u0626\u0632 \u0627\u0644\u064A\u0648\u0645\u064A\u0629 \u0628\u0646\u062C\u0627\u062D \u2014 \u062A\u062A\u062C\u062F\u062F \u0627\u0644\u0641\u0631\u0635 \u063A\u062F\u0627\u064B."
+        });
+        return;
+      }
+      let eligible = state.config.prizes.filter((p) => {
+        if (!p.enabled || p.probabilityPct <= 0) return false;
+        if (p.estimatedCostEgp > state.config.maxSinglePrizeCostEgp) return false;
+        if (state.config.autoPauseExpensiveOnBudgetCap) {
+          if (p.estimatedCostEgp > dailyRemaining || p.estimatedCostEgp > monthlyRemaining) {
+            return false;
+          }
+        }
+        return true;
+      });
+      if (eligible.length === 0) {
+        const fallback = state.config.prizes.filter(
+          (p) => p.enabled && p.category === "points" && p.estimatedCostEgp <= dailyRemaining && p.estimatedCostEgp <= monthlyRemaining
+        ).sort((a, b) => a.estimatedCostEgp - b.estimatedCostEgp)[0];
+        if (!fallback) {
+          res.status(409).json({
+            ok: false,
+            budgetExhausted: true,
+            nextSpinAt: nextMidnightIso,
+            messageAr: "\u0648\u0635\u0644\u062A \u0627\u0644\u0645\u064A\u0632\u0627\u0646\u064A\u0629 \u0627\u0644\u062A\u0631\u0648\u064A\u062C\u064A\u0629 \u0644\u0644\u062D\u062F \u0627\u0644\u0623\u0642\u0635\u0649 \u0627\u0644\u064A\u0648\u0645 \u2014 \u0639\u062F \u063A\u062F\u0627\u064B."
+          });
+          return;
+        }
+        eligible = [fallback];
+      }
+      const chosenTier = selectWeightedPrizeTier(eligible);
+      if (!chosenTier) {
+        res.status(503).json({
+          ok: false,
+          messageAr: "\u0644\u0627 \u062A\u0648\u062C\u062F \u062C\u0648\u0627\u0626\u0632 \u0646\u0634\u0637\u0629 \u0645\u062A\u0627\u062D\u0629 \u062D\u0627\u0644\u064A\u0627\u064B."
+        });
+        return;
+      }
+      const targetSectorIndex = pickSectorIndexForTier(chosenTier.tierId);
+      const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+      const spinId = `SPIN-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(3).toString("hex").toUpperCase()}`;
+      const spinRecord = {
+        spinId,
+        idempotencyKey,
+        subjectKey: caller.subjectKey,
+        userEmail: caller.session.email,
+        userName: caller.session.fullName || caller.session.email,
+        dayKey,
+        monthKey,
+        tierId: chosenTier.tierId,
+        category: chosenTier.category,
+        targetSectorIndex,
+        titleAr: chosenTier.titleAr,
+        titleEn: chosenTier.titleEn,
+        pointsAwarded: 0,
+        cashbackAwardedEgp: 0,
+        voucherCode: null,
+        estimatedCostEgp: chosenTier.estimatedCostEgp,
+        status: "pending_open",
+        createdAt: nowIso,
+        claimedAt: null
+      };
+      userState.lastSpinDayKey = dayKey;
+      userState.lastSpinAt = nowIso;
+      state.spins.unshift(spinRecord);
+      if (state.spins.length > 2e3) {
+        state.spins = state.spins.slice(0, 2e3);
+      }
+      deps.saveState();
+      res.json({
+        ok: true,
+        spinId: spinRecord.spinId,
+        targetSectorIndex: spinRecord.targetSectorIndex,
+        status: "pending_open"
+      });
+    } finally {
+      inFlightSubjectLocks.delete(caller.subjectKey);
+    }
+  });
+  app.post("/api/rewards/open-gift", async (req, res) => {
+    const caller = await resolveVerifiedUser(req);
+    if (!caller.subjectKey || !caller.session) {
+      res.status(401).json({
+        ok: false,
+        requiresAuth: true,
+        messageAr: "\u064A\u0631\u062C\u0649 \u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0644\u0641\u062A\u062D \u0635\u0646\u062F\u0648\u0642 \u0627\u0644\u062C\u0627\u0626\u0632\u0629."
+      });
+      return;
+    }
+    if (inFlightSubjectLocks.has(caller.subjectKey)) {
+      res.status(429).json({ ok: false, messageAr: "\u062C\u0627\u0631\u064A \u062A\u0633\u0644\u064A\u0645 \u062C\u0627\u0626\u0632\u062A\u0643..." });
+      return;
+    }
+    inFlightSubjectLocks.add(caller.subjectKey);
+    try {
+      const state = deps.getState();
+      const body = req.body || {};
+      const spinId = String(body.spinId || "").trim();
+      if (!spinId) {
+        res.status(400).json({ ok: false, messageAr: "\u0645\u0639\u0631\u0641 \u0627\u0644\u0644\u0641\u0629 \u0645\u0637\u0644\u0648\u0628." });
+        return;
+      }
+      const spin = state.spins.find((s) => s.spinId === spinId);
+      if (!spin || spin.subjectKey !== caller.subjectKey) {
+        res.status(404).json({ ok: false, messageAr: "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0647\u0630\u0647 \u0627\u0644\u062C\u0627\u0626\u0632\u0629 \u0644\u062D\u0633\u0627\u0628\u0643." });
+        return;
+      }
+      const userState = getOrCreateUserState(state, caller.subjectKey);
+      const card = deps.getBasetCardBySubject(caller.subjectKey);
+      const linkedCardNumber = card && card.status === "active" ? card.cardNumber : null;
+      if (spin.status === "claimed") {
+        const existingVoucher = spin.voucherCode ? state.vouchers.find((v) => v.code === spin.voucherCode) || null : null;
+        const cashbackInfo2 = getActiveCashbackTotal(userState);
+        res.json({
+          ok: true,
+          alreadyClaimed: true,
+          spin,
+          voucher: existingVoucher,
+          pointsBalance: userState.pointsBalance,
+          activeCashbackEgp: cashbackInfo2.totalEgp,
+          linkedCardNumber,
+          congratsAr: `\u0645\u0628\u0631\u0648\u0643! \u062D\u0635\u0644\u062A \u0639\u0644\u0649 ${spin.titleAr}.`,
+          congratsEn: `Congratulations! You won ${spin.titleEn}.`,
+          notification: null
+        });
+        return;
+      }
+      if (spin.status === "reversed") {
+        res.status(409).json({ ok: false, messageAr: "\u062A\u0645 \u0625\u0644\u063A\u0627\u0621 \u0647\u0630\u0647 \u0627\u0644\u0645\u0643\u0627\u0641\u0623\u0629." });
+        return;
+      }
+      const tierConfig = state.config.prizes.find((p) => p.tierId === spin.tierId) || DEFAULT_PRIZE_TIERS.find((p) => p.tierId === spin.tierId);
+      const nowMs = Date.now();
+      const nowIso = new Date(nowMs).toISOString();
+      const expiresIso = new Date(
+        nowMs + Math.max(1, tierConfig.validityDays) * 24 * 60 * 60 * 1e3
+      ).toISOString();
+      let issuedVoucher = null;
+      let congratsAr = `\u0645\u0628\u0631\u0648\u0643! \u0631\u0628\u062D\u062A ${tierConfig.titleAr}`;
+      let congratsEn = `Congratulations! You won ${tierConfig.titleEn}`;
+      let notifKind = "prize_won";
+      let notifBodyAr = tierConfig.descriptionAr;
+      let notifBodyEn = tierConfig.descriptionEn;
+      if (tierConfig.category === "points") {
+        const pts = Math.max(1, tierConfig.pointsValue);
+        userState.pointsBalance += pts;
+        spin.pointsAwarded = pts;
+        notifKind = "points_added";
+        congratsAr = `\u0645\u0628\u0631\u0648\u0643! \u0623\u064F\u0636\u064A\u0641\u062A ${pts} \u0646\u0642\u0637\u0629 \u0625\u0644\u0649 \u0631\u0635\u064A\u062F \u0643\u0627\u0631\u062A \u0628\u0627\u0633\u0637 \u0627\u0644\u062E\u0627\u0635 \u0628\u0643.`;
+        congratsEn = `Congrats! ${pts} BASIT Card points were added to your balance.`;
+        notifBodyAr = `\u062A\u0645\u062A \u0625\u0636\u0627\u0641\u0629 ${pts} \u0646\u0642\u0637\u0629 \u0625\u0644\u0649 \u0631\u0635\u064A\u062F\u0643${linkedCardNumber ? ` (${linkedCardNumber})` : ""}. \u0625\u062C\u0645\u0627\u0644\u064A \u0646\u0642\u0627\u0637 \u0627\u0644\u0639\u062C\u0644\u0629 \u0627\u0644\u0622\u0646: ${userState.pointsBalance} \u0646\u0642\u0637\u0629.`;
+        notifBodyEn = `${pts} points added to your BASIT account. Total reward points: ${userState.pointsBalance}.`;
+        state.ledger.unshift({
+          entryId: `RWL-${nowMs.toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+          subjectKey: caller.subjectKey,
+          spinId: spin.spinId,
+          kind: "points_awarded",
+          titleAr: `\u0625\u0636\u0627\u0641\u0629 ${pts} \u0646\u0642\u0637\u0629 \u0643\u0627\u0631\u062A \u0628\u0627\u0633\u0637 \u0645\u0646 \u0627\u0644\u0639\u062C\u0644\u0629 \u0627\u0644\u064A\u0648\u0645\u064A\u0629`,
+          titleEn: `Added ${pts} BASIT Card Points from Daily Wheel`,
+          pointsDelta: pts,
+          cashbackDeltaEgp: 0,
+          estimatedCostEgp: tierConfig.estimatedCostEgp,
+          cardNumber: linkedCardNumber,
+          createdAt: nowIso
+        });
+      } else if (tierConfig.category === "cashback") {
+        const amt = Math.max(5, tierConfig.cashbackEgp);
+        const credit = {
+          creditId: `RWC-${nowMs.toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+          spinId: spin.spinId,
+          amountEgp: amt,
+          remainingEgp: amt,
+          status: "active",
+          minOrderEgp: tierConfig.minOrderEgp || state.config.cashbackMinOrderEgp,
+          expiresAt: expiresIso,
+          createdAt: nowIso
+        };
+        userState.cashbackCredits.unshift(credit);
+        spin.cashbackAwardedEgp = amt;
+        notifKind = "cashback_added";
+        congratsAr = `\u0645\u0628\u0631\u0648\u0643! \u062D\u0635\u0644\u062A \u0639\u0644\u0649 \u0643\u0627\u0634 \u0628\u0627\u0643 \u062A\u0631\u0648\u064A\u062C\u064A \u0628\u0642\u064A\u0645\u0629 ${amt} \u062C.\u0645 \u0635\u0627\u0644\u062D \u0639\u0644\u0649 \u0627\u0644\u0637\u0644\u0628\u0627\u062A \u0641\u0648\u0642 ${credit.minOrderEgp} \u062C.\u0645.`;
+        congratsEn = `Congrats! ${amt} EGP promotional cashback added (orders >= ${credit.minOrderEgp} EGP).`;
+        notifBodyAr = `\u062A\u0645\u062A \u0625\u0636\u0627\u0641\u0629 ${amt} \u062C.\u0645 \u0631\u0635\u064A\u062F \u0643\u0627\u0634 \u0628\u0627\u0643 \u062A\u0631\u0648\u064A\u062C\u064A \u063A\u064A\u0631 \u0642\u0627\u0628\u0644 \u0644\u0644\u0633\u062D\u0628\u060C \u0635\u0627\u0644\u062D \u0644\u0645\u062F\u0629 ${tierConfig.validityDays} \u0623\u064A\u0627\u0645 \u0639\u0644\u0649 \u0627\u0644\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0645\u0624\u0647\u0644\u0629.`;
+        notifBodyEn = `${amt} EGP non-withdrawable promo cashback added, valid for ${tierConfig.validityDays} days on eligible orders.`;
+        state.ledger.unshift({
+          entryId: `RWL-${nowMs.toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+          subjectKey: caller.subjectKey,
+          spinId: spin.spinId,
+          kind: "cashback_awarded",
+          titleAr: `\u0643\u0627\u0634 \u0628\u0627\u0643 \u062A\u0631\u0648\u064A\u062C\u064A \u0628\u0642\u064A\u0645\u0629 ${amt} \u062C.\u0645 (\u0635\u0627\u0644\u062D ${tierConfig.validityDays} \u0623\u064A\u0627\u0645)`,
+          titleEn: `Promotional Cashback ${amt} EGP`,
+          pointsDelta: 0,
+          cashbackDeltaEgp: amt,
+          estimatedCostEgp: tierConfig.estimatedCostEgp,
+          cardNumber: linkedCardNumber,
+          createdAt: nowIso
+        });
+      } else {
+        const prefix = tierConfig.category === "coupon" ? "BASIT-RW" : tierConfig.category === "gift_item" ? "BASIT-GIFT" : "BASIT-VIP";
+        const code = `${prefix}-${crypto2.randomBytes(3).toString("hex").toUpperCase()}`;
+        issuedVoucher = {
+          voucherId: `RWV-${nowMs.toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+          code,
+          spinId: spin.spinId,
+          subjectKey: caller.subjectKey,
+          holderEmail: caller.session.email,
+          tierId: tierConfig.tierId,
+          category: tierConfig.category,
+          titleAr: tierConfig.titleAr,
+          titleEn: tierConfig.titleEn,
+          giftItemLabelAr: tierConfig.giftItemLabelAr,
+          giftItemLabelEn: tierConfig.giftItemLabelEn,
+          discountPct: tierConfig.discountPct,
+          maxDiscountEgp: tierConfig.maxDiscountEgp,
+          minOrderEgp: tierConfig.minOrderEgp,
+          status: "active",
+          expiresAt: expiresIso,
+          createdAt: nowIso,
+          usedAt: null,
+          usedOrderRef: null
+        };
+        state.vouchers.unshift(issuedVoucher);
+        spin.voucherCode = code;
+        let bonusPts = 0;
+        if (tierConfig.category === "card_perk" && tierConfig.pointsValue > 0) {
+          bonusPts = tierConfig.pointsValue;
+          userState.pointsBalance += bonusPts;
+          spin.pointsAwarded = bonusPts;
+        }
+        congratsAr = tierConfig.category === "coupon" ? `\u0645\u0628\u0631\u0648\u0643! \u0631\u0628\u062D\u062A \u0642\u0633\u064A\u0645\u0629 \u062E\u0635\u0645 ${tierConfig.discountPct}% (\u0628\u062D\u062F \u0623\u0642\u0635\u0649 ${tierConfig.maxDiscountEgp} \u062C.\u0645) \u2014 \u0627\u0644\u0643\u0648\u062F: ${code}` : tierConfig.category === "gift_item" ? `\u0645\u0628\u0631\u0648\u0643! \u0631\u0628\u062D\u062A \u0647\u062F\u064A\u0629 \u063A\u0630\u0627\u0626\u064A\u0629 \u0625\u0636\u0627\u0641\u064A\u0629 \u0645\u062C\u0627\u0646\u064A\u0629 \u0645\u0639 \u0637\u0644\u0628\u0643 \u0627\u0644\u0642\u0627\u062F\u0645 \u2014 \u0627\u0644\u0643\u0648\u062F: ${code}` : `\u0645\u0628\u0631\u0648\u0643! \u062D\u0635\u0644\u062A \u0639\u0644\u0649 \u0645\u064A\u0632\u0629 VIP \u0644\u0643\u0627\u0631\u062A \u0628\u0627\u0633\u0637 (+${bonusPts} \u0646\u0642\u0637\u0629 \u0648\u0642\u0633\u064A\u0645\u0629 \u062E\u0635\u0645 ${tierConfig.discountPct}% \u0628\u0643\u0648\u062F ${code})`;
+        congratsEn = `Congrats! You won ${tierConfig.titleEn} \u2014 Code: ${code}`;
+        notifBodyAr = `${congratsAr}. \u0635\u0627\u0644\u062D \u0644\u0645\u062F\u0629 ${tierConfig.validityDays} \u0623\u064A\u0627\u0645 \u0639\u0644\u0649 \u0627\u0644\u0637\u0644\u0628\u0627\u062A \u0641\u0648\u0642 ${tierConfig.minOrderEgp} \u062C.\u0645.`;
+        notifBodyEn = `${congratsEn}. Valid ${tierConfig.validityDays} days on orders >= ${tierConfig.minOrderEgp} EGP.`;
+        state.ledger.unshift({
+          entryId: `RWL-${nowMs.toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+          subjectKey: caller.subjectKey,
+          spinId: spin.spinId,
+          kind: "voucher_issued",
+          titleAr: `\u0625\u0635\u062F\u0627\u0631 ${tierConfig.titleAr} (${code})${bonusPts ? ` + ${bonusPts} \u0646\u0642\u0637\u0629` : ""}`,
+          titleEn: `Issued ${tierConfig.titleEn} (${code})`,
+          pointsDelta: bonusPts,
+          cashbackDeltaEgp: 0,
+          estimatedCostEgp: tierConfig.estimatedCostEgp,
+          cardNumber: linkedCardNumber,
+          createdAt: nowIso
+        });
+      }
+      spin.status = "claimed";
+      spin.claimedAt = nowIso;
+      const createdNotif = addNotification(state, {
+        subjectKey: caller.subjectKey,
+        kind: notifKind,
+        titleAr: `\u0641\u0648\u0632 \u0641\u064A \u0639\u062C\u0644\u0629 \u0627\u0644\u062C\u0648\u0627\u0626\u0632: ${tierConfig.titleAr}`,
+        titleEn: `Daily Wheel Win: ${tierConfig.titleEn}`,
+        bodyAr: notifBodyAr,
+        bodyEn: notifBodyEn
+      });
+      if (state.vouchers.length > 2e3) state.vouchers = state.vouchers.slice(0, 2e3);
+      if (state.ledger.length > 3e3) state.ledger = state.ledger.slice(0, 3e3);
+      deps.saveState();
+      const cashbackInfo = getActiveCashbackTotal(userState);
+      res.json({
+        ok: true,
+        alreadyClaimed: false,
+        spin,
+        voucher: issuedVoucher,
+        pointsBalance: userState.pointsBalance,
+        activeCashbackEgp: cashbackInfo.totalEgp,
+        linkedCardNumber,
+        congratsAr,
+        congratsEn,
+        notification: createdNotif
+      });
+    } finally {
+      inFlightSubjectLocks.delete(caller.subjectKey);
+    }
+  });
+  app.post("/api/rewards/notifications/mark-read", async (req, res) => {
+    const caller = await resolveVerifiedUser(req);
+    if (!caller.subjectKey) {
+      res.status(401).json({ ok: false });
+      return;
+    }
+    const state = deps.getState();
+    const body = req.body || {};
+    let changed = false;
+    for (const n of state.notifications) {
+      if (n.subjectKey === caller.subjectKey && (!body.notifId || n.notifId === body.notifId) && !n.read) {
+        n.read = true;
+        changed = true;
+      }
+    }
+    if (changed) deps.saveState();
+    res.json({ ok: true });
+  });
+  app.post("/api/rewards/validate-benefit", async (req, res) => {
+    const caller = await resolveVerifiedUser(req);
+    if (!caller.subjectKey) {
+      res.status(401).json({
+        ok: false,
+        valid: false,
+        messageAr: "\u064A\u0631\u062C\u0649 \u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645 \u0642\u0633\u0627\u0626\u0645 \u0648\u0631\u0635\u064A\u062F \u0645\u0643\u0627\u0641\u0622\u062A \u0628\u0627\u0633\u0637."
+      });
+      return;
+    }
+    const state = deps.getState();
+    if (maintainExpiriesAndAlerts(state, caller.subjectKey)) {
+      deps.saveState();
+    }
+    const body = req.body || {};
+    const subtotalEgp = Math.max(0, Number(body.subtotalEgp) || 0);
+    const code = String(body.couponCode || "").trim().toUpperCase();
+    const applyCashback = Boolean(body.applyCashback);
+    const userState = getOrCreateUserState(state, caller.subjectKey);
+    const cashbackInfo = getActiveCashbackTotal(userState);
+    let couponValid = false;
+    let couponDiscountEgp = 0;
+    let couponCodeApplied = null;
+    let couponTitleAr;
+    let couponErrorAr = null;
+    let giftItemLabelAr = null;
+    if (code) {
+      const voucher = state.vouchers.find((v) => v.code.toUpperCase() === code);
+      if (!voucher) {
+        couponErrorAr = "\u0643\u0648\u062F \u0627\u0644\u0642\u0633\u064A\u0645\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F \u0641\u064A \u0633\u062C\u0644 \u0627\u0644\u0645\u0643\u0627\u0641\u0622\u062A.";
+      } else if (voucher.subjectKey !== caller.subjectKey) {
+        couponErrorAr = "\u0647\u0630\u0647 \u0627\u0644\u0642\u0633\u064A\u0645\u0629 \u0645\u062E\u0635\u0635\u0629 \u0644\u062D\u0633\u0627\u0628 \u0641\u0627\u0626\u0632 \u0622\u062E\u0631 \u0648\u0644\u0627 \u064A\u0645\u0643\u0646 \u0646\u0642\u0644\u0647\u0627.";
+      } else if (voucher.status === "used") {
+        couponErrorAr = "\u062A\u0645 \u0627\u0633\u062A\u062E\u062F\u0627\u0645 \u0647\u0630\u0647 \u0627\u0644\u0642\u0633\u064A\u0645\u0629 \u0628\u0627\u0644\u0641\u0639\u0644 \u2014 \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u0641\u0642\u0637.";
+      } else if (voucher.status === "cancelled" || voucher.status === "reversed") {
+        couponErrorAr = "\u062A\u0645 \u0625\u0644\u063A\u0627\u0621 \u0647\u0630\u0647 \u0627\u0644\u0642\u0633\u064A\u0645\u0629 \u0645\u0646 \u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0623\u0648 \u0628\u0633\u0628\u0628 \u0627\u0633\u062A\u0631\u062F\u0627\u062F \u0637\u0644\u0628.";
+      } else if (voucher.status === "expired" || Date.parse(voucher.expiresAt) <= Date.now()) {
+        voucher.status = "expired";
+        deps.saveState();
+        couponErrorAr = "\u0627\u0646\u062A\u0647\u062A \u0635\u0644\u0627\u062D\u064A\u0629 \u0647\u0630\u0647 \u0627\u0644\u0642\u0633\u064A\u0645\u0629.";
+      } else if (subtotalEgp < voucher.minOrderEgp) {
+        couponErrorAr = `\u0627\u0644\u062D\u062F \u0627\u0644\u0623\u062F\u0646\u0649 \u0644\u062A\u0637\u0628\u064A\u0642 \u0647\u0630\u0647 \u0627\u0644\u0642\u0633\u064A\u0645\u0629 \u0647\u0648 ${voucher.minOrderEgp} \u062C.\u0645.`;
+      } else {
+        couponValid = true;
+        couponCodeApplied = voucher.code;
+        couponTitleAr = voucher.titleAr;
+        if (voucher.discountPct > 0) {
+          const pctDiscount = Math.round(subtotalEgp * voucher.discountPct / 100);
+          couponDiscountEgp = Math.min(voucher.maxDiscountEgp || pctDiscount, pctDiscount);
+        }
+        if (voucher.giftItemLabelAr) {
+          giftItemLabelAr = voucher.giftItemLabelAr;
+        }
+      }
+    }
+    let cashbackAppliedEgp = 0;
+    let cashbackErrorAr = null;
+    if (applyCashback) {
+      if (cashbackInfo.totalEgp <= 0) {
+        cashbackErrorAr = "\u0644\u0627 \u064A\u0648\u062C\u062F \u0631\u0635\u064A\u062F \u0643\u0627\u0634 \u0628\u0627\u0643 \u062A\u0631\u0648\u064A\u062C\u064A \u0646\u0634\u0637 \u0641\u064A \u062D\u0633\u0627\u0628\u0643 \u062D\u0627\u0644\u064A\u0627\u064B.";
+      } else if (subtotalEgp < state.config.cashbackMinOrderEgp) {
+        cashbackErrorAr = `\u0627\u0644\u062D\u062F \u0627\u0644\u0623\u062F\u0646\u0649 \u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645 \u0627\u0644\u0643\u0627\u0634 \u0628\u0627\u0643 \u0627\u0644\u062A\u0631\u0648\u064A\u062C\u064A \u0647\u0648 ${state.config.cashbackMinOrderEgp} \u062C.\u0645.`;
+      } else {
+        const afterCoupon = Math.max(0, subtotalEgp - couponDiscountEgp);
+        const maxByShare = Math.floor(
+          subtotalEgp * state.config.cashbackMaxOrderSharePct / 100
+        );
+        cashbackAppliedEgp = Math.max(
+          0,
+          Math.min(cashbackInfo.totalEgp, afterCoupon, maxByShare)
+        );
+      }
+    }
+    const totalDiscountEgp = Math.min(subtotalEgp, couponDiscountEgp + cashbackAppliedEgp);
+    const finalTotalEgp = Math.max(0, subtotalEgp - totalDiscountEgp);
+    res.json({
+      ok: true,
+      valid: (!code || couponValid) && (!applyCashback || cashbackAppliedEgp > 0),
+      couponValid,
+      couponDiscountEgp,
+      couponCodeApplied,
+      couponTitleAr,
+      couponErrorAr,
+      cashbackAppliedEgp,
+      cashbackAvailableEgp: cashbackInfo.totalEgp,
+      cashbackErrorAr,
+      totalDiscountEgp,
+      finalTotalEgp,
+      giftItemLabelAr
+    });
+  });
+  app.post("/api/rewards/consume-benefit", async (req, res) => {
+    const caller = await resolveVerifiedUser(req);
+    if (!caller.subjectKey) {
+      res.status(401).json({ ok: false, messageAr: "\u064A\u062A\u0637\u0644\u0628 \u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644." });
+      return;
+    }
+    if (inFlightSubjectLocks.has(caller.subjectKey)) {
+      res.status(429).json({ ok: false, messageAr: "\u0627\u0644\u0637\u0644\u0628 \u0642\u064A\u062F \u0627\u0644\u062A\u0646\u0641\u064A\u0630." });
+      return;
+    }
+    inFlightSubjectLocks.add(caller.subjectKey);
+    try {
+      const state = deps.getState();
+      maintainExpiriesAndAlerts(state, caller.subjectKey);
+      const body = req.body || {};
+      const orderRef = String(body.orderRef || "").trim().slice(0, 80) || `ORD-${Date.now().toString(36).toUpperCase()}`;
+      const subtotalEgp = Math.max(0, Number(body.subtotalEgp) || 0);
+      const code = String(body.couponCode || "").trim().toUpperCase();
+      const applyCashback = Boolean(body.applyCashback);
+      const userState = getOrCreateUserState(state, caller.subjectKey);
+      const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+      let couponDiscountEgp = 0;
+      let consumedVoucher = null;
+      if (code) {
+        const voucher = state.vouchers.find((v) => v.code.toUpperCase() === code);
+        if (!voucher || voucher.subjectKey !== caller.subjectKey || voucher.status !== "active" || Date.parse(voucher.expiresAt) <= Date.now() || subtotalEgp < voucher.minOrderEgp) {
+          res.status(400).json({
+            ok: false,
+            messageAr: "\u062A\u0639\u0630\u0631 \u062A\u0637\u0628\u064A\u0642 \u0627\u0644\u0642\u0633\u064A\u0645\u0629 \u2014 \u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0635\u0644\u0627\u062D\u064A\u0629 \u0648\u0627\u0644\u062D\u062F \u0627\u0644\u0623\u062F\u0646\u0649 \u0644\u0644\u0637\u0644\u0628."
+          });
+          return;
+        }
+        if (voucher.discountPct > 0) {
+          const pctDiscount = Math.round(subtotalEgp * voucher.discountPct / 100);
+          couponDiscountEgp = Math.min(voucher.maxDiscountEgp || pctDiscount, pctDiscount);
+        }
+        voucher.status = "used";
+        voucher.usedAt = nowIso;
+        voucher.usedOrderRef = orderRef;
+        consumedVoucher = voucher;
+      }
+      let cashbackAppliedEgp = 0;
+      if (applyCashback) {
+        const cashbackInfo = getActiveCashbackTotal(userState);
+        if (cashbackInfo.totalEgp > 0 && subtotalEgp >= state.config.cashbackMinOrderEgp) {
+          const afterCoupon = Math.max(0, subtotalEgp - couponDiscountEgp);
+          const maxByShare = Math.floor(
+            subtotalEgp * state.config.cashbackMaxOrderSharePct / 100
+          );
+          let toDeduct = Math.max(
+            0,
+            Math.min(cashbackInfo.totalEgp, afterCoupon, maxByShare)
+          );
+          cashbackAppliedEgp = toDeduct;
+          for (const credit of userState.cashbackCredits) {
+            if (toDeduct <= 0) break;
+            if (credit.status !== "active" || credit.remainingEgp <= 0) continue;
+            const take = Math.min(credit.remainingEgp, toDeduct);
+            credit.remainingEgp = Math.round((credit.remainingEgp - take) * 100) / 100;
+            credit.usedOrderRef = orderRef;
+            if (credit.remainingEgp <= 0) {
+              credit.status = "used";
+            }
+            toDeduct = Math.round((toDeduct - take) * 100) / 100;
+          }
+        }
+      }
+      if (consumedVoucher || cashbackAppliedEgp > 0) {
+        state.ledger.unshift({
+          entryId: `RWL-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+          subjectKey: caller.subjectKey,
+          orderRef,
+          kind: "benefit_consumed",
+          titleAr: `\u0627\u0633\u062A\u062E\u062F\u0627\u0645 \u0645\u0643\u0627\u0641\u0622\u062A \u0628\u0627\u0633\u0637 \u0641\u064A \u0627\u0644\u0637\u0644\u0628 ${orderRef}`,
+          titleEn: `Redeemed BASIT rewards on order ${orderRef}`,
+          pointsDelta: 0,
+          cashbackDeltaEgp: -cashbackAppliedEgp,
+          estimatedCostEgp: couponDiscountEgp + cashbackAppliedEgp,
+          createdAt: nowIso
+        });
+        deps.saveState();
+      }
+      res.json({
+        ok: true,
+        orderRef,
+        couponDiscountEgp,
+        cashbackAppliedEgp,
+        totalDiscountEgp: couponDiscountEgp + cashbackAppliedEgp,
+        finalTotalEgp: Math.max(0, subtotalEgp - couponDiscountEgp - cashbackAppliedEgp),
+        consumedVoucher
+      });
+    } finally {
+      inFlightSubjectLocks.delete(caller.subjectKey);
+    }
+  });
+  app.post("/api/rewards/reverse-order-benefit", async (req, res) => {
+    const caller = await resolveVerifiedUser(req);
+    if (!caller.subjectKey || !caller.session) {
+      res.status(401).json({ ok: false });
+      return;
+    }
+    const state = deps.getState();
+    const body = req.body || {};
+    const orderRef = String(body.orderRef || "").trim();
+    if (!orderRef) {
+      res.status(400).json({ ok: false, messageAr: "\u0631\u0642\u0645 \u0627\u0644\u0637\u0644\u0628 \u0645\u0637\u0644\u0648\u0628." });
+      return;
+    }
+    const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+    let reversedCount = 0;
+    for (const v of state.vouchers) {
+      if (v.usedOrderRef === orderRef && (caller.isOwnerAdmin || v.subjectKey === caller.subjectKey) && v.status !== "reversed") {
+        v.status = "reversed";
+        reversedCount += 1;
+        state.ledger.unshift({
+          entryId: `RWL-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+          subjectKey: v.subjectKey,
+          orderRef,
+          kind: "reward_reversed",
+          titleAr: `\u0625\u0644\u063A\u0627\u0621 \u0623\u062B\u0631 \u0627\u0644\u0642\u0633\u064A\u0645\u0629 ${v.code} \u0628\u0633\u0628\u0628 \u0625\u0644\u063A\u0627\u0621/\u0627\u0633\u062A\u0631\u062F\u0627\u062F \u0627\u0644\u0637\u0644\u0628 ${orderRef}`,
+          titleEn: `Voucher ${v.code} reversed on cancelled order ${orderRef}`,
+          pointsDelta: 0,
+          cashbackDeltaEgp: 0,
+          estimatedCostEgp: 0,
+          createdAt: nowIso
+        });
+      }
+    }
+    for (const uState of Object.values(state.userStatesBySubject)) {
+      if (!caller.isOwnerAdmin && uState.subjectKey !== caller.subjectKey) continue;
+      for (const c of uState.cashbackCredits || []) {
+        if (c.usedOrderRef === orderRef && c.status !== "reversed") {
+          c.status = "reversed";
+          c.remainingEgp = 0;
+          reversedCount += 1;
+        }
+      }
+    }
+    if (reversedCount > 0) {
+      appendAudit(
+        state,
+        caller.session.email,
+        "\u062D\u0645\u0627\u064A\u0629 \u0627\u0644\u0623\u0631\u0628\u0627\u062D: \u0625\u0628\u0637\u0627\u0644 \u0645\u0643\u0627\u0641\u0622\u062A \u0637\u0644\u0628 \u0645\u0644\u063A\u0649/\u0645\u0633\u062A\u0631\u062F",
+        "Reversed rewards on cancelled/refunded order",
+        `\u0627\u0644\u0637\u0644\u0628 ${orderRef} \u2014 \u0627\u0644\u0633\u0628\u0628: ${String(body.reason || "\u0625\u0644\u063A\u0627\u0621/\u0627\u0633\u062A\u0631\u062F\u0627\u062F").slice(0, 120)}`
+      );
+      deps.saveState();
+    }
+    res.json({
+      ok: true,
+      orderRef,
+      reversedCount,
+      messageAr: reversedCount > 0 ? "\u062A\u0645 \u0625\u0628\u0637\u0627\u0644 \u0645\u0643\u0627\u0641\u0622\u062A \u0627\u0644\u0637\u0644\u0628 \u0627\u0644\u0645\u0644\u063A\u0649/\u0627\u0644\u0645\u0633\u062A\u0631\u062F \u0648\u062D\u0645\u0627\u064A\u0629 \u0627\u0644\u0647\u0627\u0645\u0634 \u0628\u0646\u062C\u0627\u062D." : "\u0644\u0627 \u062A\u0648\u062C\u062F \u0645\u0643\u0627\u0641\u0622\u062A \u0646\u0634\u0637\u0629 \u0645\u0631\u062A\u0628\u0637\u0629 \u0628\u0647\u0630\u0627 \u0627\u0644\u0637\u0644\u0628."
+    });
+  });
+  app.get("/api/rewards/admin/overview", async (req, res) => {
+    const caller = await resolveVerifiedUser(req);
+    if (!caller.isOwnerAdmin) {
+      res.status(403).json({ ok: false, messageAr: "\u0648\u0635\u0648\u0644 \u0645\u0642\u064A\u062F \u0628\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637." });
+      return;
+    }
+    const state = deps.getState();
+    if (maintainExpiriesAndAlerts(state)) {
+      deps.saveState();
+    }
+    const { dayKey, monthKey } = getEgyptDateInfo();
+    const budget = computeBudgetUsage(state, dayKey, monthKey);
+    let totalPointsIssued = 0;
+    let totalCashbackIssuedEgp = 0;
+    let reversedCount = 0;
+    const distMap = /* @__PURE__ */ new Map();
+    for (const tier of state.config.prizes) {
+      distMap.set(tier.tierId, {
+        tierId: tier.tierId,
+        titleAr: tier.titleAr,
+        count: 0,
+        totalCostEgp: 0
+      });
+    }
+    for (const spin of state.spins) {
+      if (spin.status === "reversed") {
+        reversedCount += 1;
+        continue;
+      }
+      totalPointsIssued += spin.pointsAwarded || 0;
+      totalCashbackIssuedEgp += spin.cashbackAwardedEgp || 0;
+      const bucket = distMap.get(spin.tierId);
+      if (bucket) {
+        bucket.count += 1;
+        bucket.totalCostEgp = Math.round((bucket.totalCostEgp + (spin.estimatedCostEgp || 0)) * 100) / 100;
+      }
+    }
+    const payload = {
+      ok: true,
+      config: state.config,
+      metrics: {
+        totalSpinsAllTime: state.spins.filter((s) => s.status !== "reversed").length,
+        todaySpinsCount: budget.todaySpins,
+        monthSpinsCount: budget.monthSpins,
+        dailyCostEgp: budget.dailyCostEgp,
+        dailyBudgetEgp: state.config.dailyBudgetEgp,
+        monthlyCostEgp: budget.monthlyCostEgp,
+        monthlyBudgetEgp: state.config.monthlyBudgetEgp,
+        activeVouchersCount: state.vouchers.filter((v) => v.status === "active").length,
+        usedVouchersCount: state.vouchers.filter((v) => v.status === "used").length,
+        expiredVouchersCount: state.vouchers.filter((v) => v.status === "expired").length,
+        reversedCount,
+        totalPointsIssued,
+        totalCashbackIssuedEgp
+      },
+      tierDistribution: Array.from(distMap.values()),
+      recentSpins: state.spins.slice(0, 60),
+      vouchers: state.vouchers.slice(0, 80),
+      auditLogs: state.auditLogs.slice(0, 60)
+    };
+    res.json(payload);
+  });
+  app.put("/api/rewards/admin/config", async (req, res) => {
+    const caller = await resolveVerifiedUser(req);
+    if (!caller.isOwnerAdmin || !caller.session) {
+      res.status(403).json({ ok: false, messageAr: "\u0635\u0644\u0627\u062D\u064A\u0629 \u062A\u0639\u062F\u064A\u0644 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u0643\u0627\u0641\u0622\u062A \u0644\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637." });
+      return;
+    }
+    const state = deps.getState();
+    const body = req.body || {};
+    const nextPrizes = state.config.prizes.map((existing) => {
+      const patch = Array.isArray(body.prizes) ? body.prizes.find((p) => p.tierId === existing.tierId) : void 0;
+      if (!patch) return existing;
+      return {
+        ...existing,
+        enabled: typeof patch.enabled === "boolean" ? patch.enabled : existing.enabled,
+        probabilityPct: typeof patch.probabilityPct === "number" && patch.probabilityPct >= 0 ? Math.round(patch.probabilityPct * 100) / 100 : existing.probabilityPct,
+        pointsValue: typeof patch.pointsValue === "number" && patch.pointsValue >= 0 ? Math.round(patch.pointsValue) : existing.pointsValue,
+        cashbackEgp: typeof patch.cashbackEgp === "number" && patch.cashbackEgp >= 0 ? Math.round(patch.cashbackEgp) : existing.cashbackEgp,
+        discountPct: typeof patch.discountPct === "number" && patch.discountPct >= 0 ? Math.min(60, Math.round(patch.discountPct)) : existing.discountPct,
+        maxDiscountEgp: typeof patch.maxDiscountEgp === "number" && patch.maxDiscountEgp >= 0 ? Math.round(patch.maxDiscountEgp) : existing.maxDiscountEgp,
+        minOrderEgp: typeof patch.minOrderEgp === "number" && patch.minOrderEgp >= 0 ? Math.round(patch.minOrderEgp) : existing.minOrderEgp,
+        validityDays: typeof patch.validityDays === "number" && patch.validityDays >= 1 ? Math.round(patch.validityDays) : existing.validityDays,
+        estimatedCostEgp: typeof patch.estimatedCostEgp === "number" && patch.estimatedCostEgp >= 0 ? Math.round(patch.estimatedCostEgp * 100) / 100 : existing.estimatedCostEgp
+      };
+    });
+    const activeProbabilitySum = nextPrizes.filter((p) => p.enabled).reduce((sum, p) => sum + p.probabilityPct, 0);
+    if (Math.abs(activeProbabilitySum - 100) > 0.05) {
+      res.status(400).json({
+        ok: false,
+        messageAr: `\u0645\u062C\u0645\u0648\u0639 \u0627\u062D\u062A\u0645\u0627\u0644\u0627\u062A \u0627\u0644\u062C\u0648\u0627\u0626\u0632 \u0627\u0644\u0646\u0634\u0637\u0629 \u064A\u062C\u0628 \u0623\u0646 \u064A\u0633\u0627\u0648\u064A 100% (\u0627\u0644\u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u062D\u0627\u0644\u064A: ${Math.round(activeProbabilitySum * 100) / 100}%).`
+      });
+      return;
+    }
+    const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+    state.config = {
+      enabled: typeof body.enabled === "boolean" ? body.enabled : state.config.enabled,
+      dailyBudgetEgp: typeof body.dailyBudgetEgp === "number" && body.dailyBudgetEgp >= 0 ? Math.round(body.dailyBudgetEgp) : state.config.dailyBudgetEgp,
+      monthlyBudgetEgp: typeof body.monthlyBudgetEgp === "number" && body.monthlyBudgetEgp >= 0 ? Math.round(body.monthlyBudgetEgp) : state.config.monthlyBudgetEgp,
+      maxSinglePrizeCostEgp: typeof body.maxSinglePrizeCostEgp === "number" && body.maxSinglePrizeCostEgp >= 0 ? Math.round(body.maxSinglePrizeCostEgp) : state.config.maxSinglePrizeCostEgp,
+      cashbackMinOrderEgp: typeof body.cashbackMinOrderEgp === "number" && body.cashbackMinOrderEgp >= 0 ? Math.round(body.cashbackMinOrderEgp) : state.config.cashbackMinOrderEgp,
+      cashbackMaxOrderSharePct: typeof body.cashbackMaxOrderSharePct === "number" && body.cashbackMaxOrderSharePct >= 1 ? Math.min(50, Math.round(body.cashbackMaxOrderSharePct)) : state.config.cashbackMaxOrderSharePct,
+      autoPauseExpensiveOnBudgetCap: typeof body.autoPauseExpensiveOnBudgetCap === "boolean" ? body.autoPauseExpensiveOnBudgetCap : state.config.autoPauseExpensiveOnBudgetCap,
+      updatedAt: nowIso,
+      updatedBy: caller.session.email,
+      prizes: nextPrizes
+    };
+    appendAudit(
+      state,
+      caller.session.email,
+      "\u062A\u062D\u062F\u064A\u062B \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0648\u0646\u0633\u0628 \u0639\u062C\u0644\u0629 \u0627\u0644\u062C\u0648\u0627\u0626\u0632 \u0627\u0644\u064A\u0648\u0645\u064A\u0629",
+      "Updated Daily Rewards config & probabilities",
+      `\u062D\u0627\u0644\u0629 \u0627\u0644\u0639\u062C\u0644\u0629: ${state.config.enabled ? "\u0645\u0641\u0639\u0644\u0629" : "\u0645\u062A\u0648\u0642\u0641\u0629"} \xB7 \u062D\u062F \u064A\u0648\u0645\u064A: ${state.config.dailyBudgetEgp} \u062C.\u0645 \xB7 \u062D\u062F \u0634\u0647\u0631\u064A: ${state.config.monthlyBudgetEgp} \u062C.\u0645`
+    );
+    deps.saveState();
+    res.json({
+      ok: true,
+      config: state.config,
+      messageAr: "\u062A\u0645 \u062D\u0641\u0638 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0639\u062C\u0644\u0629 \u0627\u0644\u062C\u0648\u0627\u0626\u0632 \u0648\u0646\u0633\u0628 \u0627\u0644\u0627\u062D\u062A\u0645\u0627\u0644\u0627\u062A \u0648\u062A\u0648\u062B\u064A\u0642\u0647\u0627 \u0641\u064A \u0633\u062C\u0644 \u0627\u0644\u062A\u062F\u0642\u064A\u0642."
+    });
+  });
+  app.post("/api/rewards/admin/vouchers/:voucherId/status", async (req, res) => {
+    const caller = await resolveVerifiedUser(req);
+    if (!caller.isOwnerAdmin || !caller.session) {
+      res.status(403).json({ ok: false });
+      return;
+    }
+    const state = deps.getState();
+    const { voucherId } = req.params;
+    const body = req.body || {};
+    const voucher = state.vouchers.find((v) => v.voucherId === voucherId);
+    if (!voucher) {
+      res.status(404).json({ ok: false, messageAr: "\u0627\u0644\u0642\u0633\u064A\u0645\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629." });
+      return;
+    }
+    const nextStatus = body.status === "reversed" ? "reversed" : "cancelled";
+    voucher.status = nextStatus;
+    appendAudit(
+      state,
+      caller.session.email,
+      `\u062A\u062D\u062F\u064A\u062B \u062D\u0627\u0644\u0629 \u0642\u0633\u064A\u0645\u0629 \u0645\u0643\u0627\u0641\u0623\u0629 (${voucher.code}) \u0625\u0644\u0649 ${nextStatus}`,
+      `Updated voucher ${voucher.code} status to ${nextStatus}`,
+      `\u062D\u0633\u0627\u0628 \u0627\u0644\u0645\u0633\u062A\u0641\u064A\u062F: ${voucher.holderEmail}`
+    );
+    deps.saveState();
+    res.json({ ok: true, voucher });
+  });
+  app.post("/api/rewards/admin/spins/:spinId/reverse", async (req, res) => {
+    const caller = await resolveVerifiedUser(req);
+    if (!caller.isOwnerAdmin || !caller.session) {
+      res.status(403).json({ ok: false });
+      return;
+    }
+    const state = deps.getState();
+    const { spinId } = req.params;
+    const body = req.body || {};
+    const spin = state.spins.find((s) => s.spinId === spinId);
+    if (!spin) {
+      res.status(404).json({ ok: false, messageAr: "\u0627\u0644\u0644\u0641\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629." });
+      return;
+    }
+    if (spin.status === "reversed") {
+      res.json({ ok: true, spin, messageAr: "\u062A\u0645 \u0625\u0644\u063A\u0627\u0621 \u0647\u0630\u0647 \u0627\u0644\u062C\u0627\u0626\u0632\u0629 \u0645\u0633\u0628\u0642\u0627\u064B." });
+      return;
+    }
+    const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+    const userState = getOrCreateUserState(state, spin.subjectKey);
+    if (spin.pointsAwarded > 0) {
+      userState.pointsBalance = Math.max(0, userState.pointsBalance - spin.pointsAwarded);
+    }
+    for (const credit of userState.cashbackCredits) {
+      if (credit.spinId === spin.spinId) {
+        credit.status = "reversed";
+        credit.remainingEgp = 0;
+      }
+    }
+    if (spin.voucherCode) {
+      const v = state.vouchers.find((item) => item.code === spin.voucherCode);
+      if (v) v.status = "reversed";
+    }
+    spin.status = "reversed";
+    spin.reversedAt = nowIso;
+    spin.reversalReason = String(body.reason || "\u0637\u0644\u0628 \u0645\u0644\u063A\u0649 / \u0645\u0631\u0627\u062C\u0639\u0629 \u0625\u062F\u0627\u0631\u0629").slice(0, 160);
+    state.ledger.unshift({
+      entryId: `RWL-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+      subjectKey: spin.subjectKey,
+      spinId: spin.spinId,
+      kind: "reward_reversed",
+      titleAr: `\u0639\u0643\u0633/\u0625\u0644\u063A\u0627\u0621 \u062C\u0627\u0626\u0632\u0629 \u0627\u0644\u0644\u0641\u0629 ${spin.spinId}`,
+      titleEn: `Reversed spin reward ${spin.spinId}`,
+      pointsDelta: -spin.pointsAwarded,
+      cashbackDeltaEgp: -spin.cashbackAwardedEgp,
+      estimatedCostEgp: -spin.estimatedCostEgp,
+      createdAt: nowIso
+    });
+    appendAudit(
+      state,
+      caller.session.email,
+      `\u0625\u0644\u063A\u0627\u0621 \u0648\u0639\u0643\u0633 \u0645\u0643\u0627\u0641\u0623\u0629 \u0627\u0644\u0644\u0641\u0629 (${spin.spinId})`,
+      `Reversed spin reward ${spin.spinId}`,
+      `\u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645: ${spin.userEmail} \xB7 \u0627\u0644\u0633\u0628\u0628: ${spin.reversalReason}`
+    );
+    deps.saveState();
+    res.json({ ok: true, spin, messageAr: "\u062A\u0645 \u0639\u0643\u0633 \u0627\u0644\u0645\u0643\u0627\u0641\u0623\u0629 \u0648\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u0623\u0631\u0635\u062F\u0629." });
+  });
+  app.get("/api/rewards/admin/export", async (req, res) => {
+    const caller = await resolveVerifiedUser(req);
+    if (!caller.isOwnerAdmin) {
+      res.status(403).json({ ok: false });
+      return;
+    }
+    const state = deps.getState();
+    const { dayKey, monthKey } = getEgyptDateInfo();
+    const budget = computeBudgetUsage(state, dayKey, monthKey);
+    const format = String(req.query.format || "csv").toLowerCase();
+    if (format === "json") {
+      res.json({
+        ok: true,
+        exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
+        summary: budget,
+        config: state.config,
+        spins: state.spins,
+        vouchers: state.vouchers,
+        auditLogs: state.auditLogs
+      });
+      return;
+    }
+    const escapeCsv = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+    const rows = [
+      ["\u062A\u0642\u0631\u064A\u0631 \u0627\u0633\u062A\u062E\u062F\u0627\u0645 \u0639\u062C\u0644\u0629 \u062C\u0648\u0627\u0626\u0632 \u0628\u0627\u0633\u0637 \u0627\u0644\u064A\u0648\u0645\u064A\u0629"],
+      ["\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0635\u062F\u064A\u0631", (/* @__PURE__ */ new Date()).toISOString()],
+      ["\u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u064A\u0648\u0645 (\u062C.\u0645)", String(budget.dailyCostEgp), "\u0627\u0644\u062D\u062F \u0627\u0644\u064A\u0648\u0645\u064A", String(state.config.dailyBudgetEgp)],
+      ["\u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u0634\u0647\u0631 (\u062C.\u0645)", String(budget.monthlyCostEgp), "\u0627\u0644\u062D\u062F \u0627\u0644\u0634\u0647\u0631\u064A", String(state.config.monthlyBudgetEgp)],
+      [],
+      ["Spin ID", "\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u064A\u0648\u0645", "\u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645", "\u0627\u0644\u062C\u0627\u0626\u0632\u0629", "\u0627\u0644\u0646\u0642\u0627\u0637", "\u0627\u0644\u0643\u0627\u0634 \u0628\u0627\u0643 (\u062C.\u0645)", "\u0627\u0644\u0643\u0648\u062F", "\u0627\u0644\u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u062A\u0642\u062F\u064A\u0631\u064A\u0629 (\u062C.\u0645)", "\u0627\u0644\u062D\u0627\u0644\u0629", "\u0648\u0642\u062A \u0627\u0644\u0625\u0646\u0634\u0627\u0621"],
+      ...state.spins.map((s) => [
+        s.spinId,
+        s.dayKey,
+        s.userEmail,
+        s.titleAr,
+        String(s.pointsAwarded),
+        String(s.cashbackAwardedEgp),
+        s.voucherCode || "-",
+        String(s.estimatedCostEgp),
+        s.status,
+        s.createdAt
+      ])
+    ];
+    const csv = "\uFEFF" + rows.map((r) => r.map(escapeCsv).join(",")).join("\n");
+    res.setHeader("Content-Type", "text/csv; charset=utf-8");
+    res.setHeader(
+      "Content-Disposition",
+      `attachment; filename="basit-daily-rewards-report-${dayKey}.csv"`
+    );
+    res.send(csv);
+  });
+}
+
 // server.ts
 var __filename = fileURLToPath(import.meta.url);
 var __dirname = path2.dirname(__filename);
@@ -1988,8 +4191,8 @@ var OWNER_PIN_MAX_ATTEMPTS = 5;
 var OWNER_PIN_LOCK_MS = 15 * 60 * 1e3;
 var LOGIN_MAX_ATTEMPTS = 5;
 var LOGIN_LOCK_MS = 15 * 60 * 1e3;
-var SERVER_SECRET = process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 16 ? process.env.SESSION_SECRET : crypto2.randomBytes(32).toString("hex");
-var SANDBOX_HMAC_KEY = process.env.SANDBOX_HMAC_SECRET || crypto2.createHmac("sha256", SERVER_SECRET).update("sandbox").digest("hex");
+var SERVER_SECRET = process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 16 ? process.env.SESSION_SECRET : crypto3.randomBytes(32).toString("hex");
+var SANDBOX_HMAC_KEY = process.env.SANDBOX_HMAC_SECRET || crypto3.createHmac("sha256", SERVER_SECRET).update("sandbox").digest("hex");
 var RUNTIME_STATE_PATH = path2.resolve(__dirname, ".runtime-security-state.json");
 function createInitialSecurityState() {
   return {
@@ -2069,14 +4272,14 @@ function createInitialSecurityState() {
         createdAt: "2026-01-17T08:00:00.000Z",
         updatedAt: "2026-01-17T08:00:00.000Z"
       },
-      tenant_client_habe: {
-        tenantId: "tenant_client_habe",
-        name: "\u0634\u0631\u0643\u0629 \u0647\u0627-\u0628\u064A \u0627\u0644\u0645\u0635\u0631\u064A\u0629 (H.A.B.E)",
+      tenant_client_gnh: {
+        tenantId: "tenant_client_gnh",
+        name: "\u062D\u0635\u0627\u062F \u0627\u0644\u0646\u064A\u0644 \u0627\u0644\u0623\u062E\u0636\u0631 \u0644\u0644\u062A\u0635\u062F\u064A\u0631 \u0627\u0644\u0632\u0631\u0627\u0639\u064A",
         kind: "client_company",
-        ownerUid: "seed_client_habe",
-        ownerEmail: "ops@habe-egypt.local",
-        commercialRegRef: "CONTRACT-HABE-2026",
-        city: "\u0627\u0644\u0639\u0627\u0634\u0631 \u0645\u0646 \u0631\u0645\u0636\u0627\u0646 / \u0628\u062F\u0631",
+        ownerUid: "seed_client_gnh",
+        ownerEmail: "export@greennileharvest.com",
+        commercialRegRef: "GNH-EXPORT-2026",
+        city: "\u0645\u062F\u064A\u0646\u0629 \u0628\u062F\u0631 / \u0627\u0644\u0645\u0648\u0627\u0646\u0626 \u0627\u0644\u0645\u0635\u0631\u064A\u0629",
         countryCode: "EG",
         contractedKitchenIds: ["tenant_kitchen_alain", "tenant_kitchen_hanger"],
         status: "active",
@@ -2086,8 +4289,6 @@ function createInitialSecurityState() {
     },
     invitationsById: {},
     tenantOrdersById: {},
-    habeOrdersById: {},
-    habeCustomEmployees: [],
     ledgerEntries: [],
     auditLogs: [],
     ownerFinance: {
@@ -2208,7 +4409,8 @@ function createInitialSecurityState() {
         publishedByEmail: BOOTSTRAPPED_OWNER_EMAIL,
         createdAt: "2026-11-25T10:30:00.000Z"
       }
-    ]
+    ],
+    dailyRewards: createInitialDailyRewardsState()
   };
 }
 function loadSecurityState() {
@@ -2244,8 +4446,13 @@ function loadSecurityState() {
       if (!mergedTenants.tenant_kitchen_catering_egypt) {
         mergedTenants.tenant_kitchen_catering_egypt = base.tenantsById.tenant_kitchen_catering_egypt;
       }
-      if (!mergedTenants.tenant_client_habe) {
-        mergedTenants.tenant_client_habe = base.tenantsById.tenant_client_habe;
+      if (!mergedTenants.tenant_client_gnh) {
+        mergedTenants.tenant_client_gnh = base.tenantsById.tenant_client_gnh;
+      }
+      for (const k of Object.keys(mergedTenants)) {
+        if (!(k in base.tenantsById)) {
+          delete mergedTenants[k];
+        }
       }
       return {
         ownerPin: parsed.ownerPin || null,
@@ -2256,8 +4463,6 @@ function loadSecurityState() {
         tenantsById: mergedTenants,
         invitationsById: parsed.invitationsById || {},
         tenantOrdersById: parsed.tenantOrdersById || {},
-        habeOrdersById: parsed.habeOrdersById || {},
-        habeCustomEmployees: Array.isArray(parsed.habeCustomEmployees) ? parsed.habeCustomEmployees : [],
         ledgerEntries: Array.isArray(parsed.ledgerEntries) ? parsed.ledgerEntries : [],
         auditLogs: Array.isArray(parsed.auditLogs) ? parsed.auditLogs : [],
         ownerFinance: {
@@ -2295,7 +4500,8 @@ function loadSecurityState() {
         activationCodes: Array.isArray(parsed.activationCodes) ? parsed.activationCodes : [],
         clientRequests: Array.isArray(parsed.clientRequests) ? parsed.clientRequests : [],
         clientOfferClaims: Array.isArray(parsed.clientOfferClaims) ? parsed.clientOfferClaims : [],
-        clientAnnouncements: Array.isArray(parsed.clientAnnouncements) && parsed.clientAnnouncements.length > 0 ? parsed.clientAnnouncements : base.clientAnnouncements
+        clientAnnouncements: Array.isArray(parsed.clientAnnouncements) && parsed.clientAnnouncements.length > 0 ? parsed.clientAnnouncements : base.clientAnnouncements,
+        dailyRewards: hydrateDailyRewardsState(parsed.dailyRewards)
       };
     }
   } catch {
@@ -2321,8 +4527,8 @@ function seedExecutiveGovernanceAccounts(state) {
     if (envPw.length >= 8) {
       const envAlreadyMatches = Boolean(passwordHash && passwordSalt) && timingSafeHexEquals(hashOwnerPin(envPw, passwordSalt), passwordHash);
       if (!envAlreadyMatches) {
-        passwordSalt = crypto2.randomBytes(16).toString("hex");
-        passwordHash = crypto2.scryptSync(envPw, passwordSalt, 64).toString("hex");
+        passwordSalt = crypto3.randomBytes(16).toString("hex");
+        passwordHash = crypto3.scryptSync(envPw, passwordSalt, 64).toString("hex");
         changed = true;
       }
     }
@@ -2332,7 +4538,6 @@ function seedExecutiveGovernanceAccounts(state) {
       username: spec.username,
       usernameAliases: spec.usernameAliases || [],
       employeeCode: spec.employeeCode,
-      canApproveHabe: spec.canApproveHabe,
       phone: existing?.phone || spec.phone || "",
       fullName: existing?.fullName || spec.fullNameAr,
       passwordSalt,
@@ -2340,9 +4545,9 @@ function seedExecutiveGovernanceAccounts(state) {
       canonicalRole: spec.canonicalRole,
       requestedKind: "client_company",
       approvalStatus: "approved",
-      tenantId: existing?.tenantId || (spec.canonicalRole === "super_admin" ? "" : "tenant_client_habe"),
+      tenantId: existing?.tenantId || (spec.canonicalRole === "super_admin" ? "" : "tenant_client_gnh"),
       customPermissions: existing?.customPermissions || [],
-      businessName: existing?.businessName || "BASIT | H-A-B-E Governance",
+      businessName: existing?.businessName || "BASIT | \u0628\u0627\u0633\u0637",
       commercialRegRef: existing?.commercialRegRef || spec.employeeCode || "GOV-EXEC",
       city: existing?.city || "\u0627\u0644\u0642\u0627\u0647\u0631\u0629",
       countryCode: existing?.countryCode || "EG",
@@ -2350,7 +4555,7 @@ function seedExecutiveGovernanceAccounts(state) {
       createdAt: existing?.createdAt || nowIso,
       updatedAt: existing?.updatedAt || nowIso
     };
-    if (!existing || existing.username !== nextAccount.username || existing.canApproveHabe !== nextAccount.canApproveHabe || existing.canonicalRole !== nextAccount.canonicalRole || existing.employeeCode !== nextAccount.employeeCode) {
+    if (!existing || existing.username !== nextAccount.username || existing.canonicalRole !== nextAccount.canonicalRole || existing.employeeCode !== nextAccount.employeeCode) {
       changed = true;
     }
     state.accountsByEmail[email] = nextAccount;
@@ -2370,7 +4575,7 @@ seedExecutiveGovernanceAccounts(securityState);
 function appendAuditEntry(entry) {
   const rec = {
     ...entry,
-    logId: `AUD-${Date.now().toString(36)}-${crypto2.randomBytes(3).toString("hex")}`,
+    logId: `AUD-${Date.now().toString(36)}-${crypto3.randomBytes(3).toString("hex")}`,
     timestamp: (/* @__PURE__ */ new Date()).toISOString()
   };
   securityState.auditLogs.unshift(rec);
@@ -2480,17 +4685,17 @@ function escapeHtml(raw) {
   return raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 function hashOtpCode(salt, email, code) {
-  return crypto2.createHmac("sha256", SERVER_SECRET).update(`${salt}::${email.toLowerCase()}::${code}`).digest("hex");
+  return crypto3.createHmac("sha256", SERVER_SECRET).update(`${salt}::${email.toLowerCase()}::${code}`).digest("hex");
 }
 function hashOwnerPin(pin, salt) {
-  return crypto2.scryptSync(pin, salt, 64).toString("hex");
+  return crypto3.scryptSync(pin, salt, 64).toString("hex");
 }
 function timingSafeHexEquals(aHex, bHex) {
   try {
     const aBuf = Buffer.from(aHex, "hex");
     const bBuf = Buffer.from(bHex, "hex");
     if (aBuf.length === 0 || aBuf.length !== bBuf.length) return false;
-    return crypto2.timingSafeEqual(aBuf, bBuf);
+    return crypto3.timingSafeEqual(aBuf, bBuf);
   } catch {
     return false;
   }
@@ -2499,10 +4704,10 @@ function timingSafeTextEquals(a, b) {
   const aBuf = Buffer.from(a, "utf8");
   const bBuf = Buffer.from(b, "utf8");
   if (aBuf.length === 0 || aBuf.length !== bBuf.length) return false;
-  return crypto2.timingSafeEqual(aBuf, bBuf);
+  return crypto3.timingSafeEqual(aBuf, bBuf);
 }
 function computeSandboxHmac(payload, secret) {
-  return crypto2.createHmac("sha256", secret).update(payload).digest("hex");
+  return crypto3.createHmac("sha256", secret).update(payload).digest("hex");
 }
 function parseCookies(req) {
   const header = req.headers.cookie;
@@ -2586,7 +4791,6 @@ function serializePublicSessionUser(session) {
     uid: session.uid,
     username: session.username,
     employeeCode: session.employeeCode,
-    canApproveHabe: session.canApproveHabe,
     fullName: session.fullName,
     authKind: session.authKind,
     role: session.role,
@@ -2600,17 +4804,6 @@ function serializePublicSessionUser(session) {
     ownerPinVerified: session.ownerPinVerified,
     expiresAt: new Date(session.expiresAtMs).toISOString()
   };
-}
-function isHabeApproverAccount(email, acct) {
-  const cleanEmail = email.trim().toLowerCase();
-  return Boolean(
-    cleanEmail === BOOTSTRAPPED_OWNER_EMAIL || EXECUTIVE_HABE_APPROVER_EMAILS.includes(cleanEmail) || acct?.canApproveHabe || acct?.canonicalRole === "super_admin" || acct?.canonicalRole === "platform_admin" || securityState.designatedRoles[cleanEmail] === "basit_admin"
-  );
-}
-function isHabeApproverSession(session) {
-  return Boolean(
-    session.canonicalRole === "super_admin" || session.canonicalRole === "platform_admin" || session.canApproveHabe || EXECUTIVE_HABE_APPROVER_EMAILS.includes(session.email.toLowerCase())
-  );
 }
 function findAccountByIdentifier(rawIdentifier) {
   const trimmed = rawIdentifier.trim();
@@ -2646,40 +4839,6 @@ var WEAK_PASSWORDS_SET = /* @__PURE__ */ new Set([
 ]);
 function isStrongPassword(password) {
   return password.length >= 8 && !WEAK_PASSWORDS_SET.has(password.toLowerCase());
-}
-function getMergedHabeEmployees() {
-  const byCode = /* @__PURE__ */ new Map();
-  for (const emp of CORPORATE_HABE_EMPLOYEES) {
-    byCode.set(emp.code.toUpperCase(), {
-      id: emp.id,
-      code: emp.code,
-      name: emp.nameAr || emp.nameEn,
-      nameEn: emp.nameEn,
-      department: emp.departmentAr || emp.department,
-      phone: emp.compNumber
-    });
-  }
-  for (const custom of securityState.habeCustomEmployees) {
-    byCode.set(custom.code.toUpperCase(), custom);
-  }
-  return Array.from(byCode.values());
-}
-function resolveSessionHabeEmployee(sess) {
-  const all = getMergedHabeEmployees();
-  const acct = securityState.accountsByEmail[sess.email.toLowerCase()];
-  const codeCandidate = (sess.employeeCode || acct?.employeeCode || "").trim().toUpperCase();
-  if (codeCandidate) {
-    const byCode = all.find((e) => e.code.toUpperCase() === codeCandidate);
-    if (byCode) return byCode;
-  }
-  const phoneCandidate = normalizePhone(acct?.phone || "");
-  if (phoneCandidate) {
-    const byPhone = all.find((e) => e.phone && normalizePhone(e.phone) === phoneCandidate);
-    if (byPhone) return byPhone;
-  }
-  const emailLower = sess.email.toLowerCase();
-  const byEmail = all.find((e) => e.email && e.email.toLowerCase() === emailLower);
-  return byEmail || null;
 }
 function terminateUserSessions(email, uid) {
   const cleanEmail = email.trim().toLowerCase();
@@ -3043,7 +5202,7 @@ async function createConfiguredApp() {
         assignedRole = resolveCanonicalToLegacyServerRole(canonicalRole);
       }
       const tenantRec = existingAccount?.tenantId ? securityState.tenantsById[existingAccount.tenantId] : void 0;
-      const token = crypto2.randomBytes(32).toString("base64url");
+      const token = crypto3.randomBytes(32).toString("base64url");
       const nowMs = Date.now();
       const session = {
         sessionId: token,
@@ -3051,7 +5210,6 @@ async function createConfiguredApp() {
         uid,
         username: existingAccount?.username,
         employeeCode: existingAccount?.employeeCode,
-        canApproveHabe: isHabeApproverAccount(email, existingAccount),
         fullName: verifiedUser.displayName || existingAccount?.fullName || email.split("@")[0],
         authKind: "google_firebase",
         role: assignedRole,
@@ -3165,8 +5323,8 @@ async function createConfiguredApp() {
         });
         return;
       }
-      const code = String(crypto2.randomInt(1e5, 1e6));
-      const salt = crypto2.randomBytes(16).toString("hex");
+      const code = String(crypto3.randomInt(1e5, 1e6));
+      const salt = crypto3.randomBytes(16).toString("hex");
       const codeHash = hashOtpCode(salt, rawEmail, code);
       try {
         const dispatch = await sendOtpEmailViaConfiguredTransport(rawEmail, fullName, code);
@@ -3302,15 +5460,14 @@ async function createConfiguredApp() {
       cRole = "finance_manager";
     }
     const tenantRec = existingAcct?.tenantId ? securityState.tenantsById[existingAcct.tenantId] : void 0;
-    const token = crypto2.randomBytes(32).toString("base64url");
+    const token = crypto3.randomBytes(32).toString("base64url");
     const nowMs = Date.now();
     const session = {
       sessionId: token,
       email: record.email,
-      uid: existingAcct?.uid || `otp_${crypto2.createHash("sha256").update(record.email).digest("hex").slice(0, 24)}`,
+      uid: existingAcct?.uid || `otp_${crypto3.createHash("sha256").update(record.email).digest("hex").slice(0, 24)}`,
       username: existingAcct?.username,
       employeeCode: existingAcct?.employeeCode,
-      canApproveHabe: isHabeApproverAccount(record.email, existingAcct),
       fullName: existingAcct?.fullName || record.fullName,
       authKind: "email_otp",
       role: resolveCanonicalToLegacyServerRole(cRole),
@@ -3429,7 +5586,7 @@ async function createConfiguredApp() {
     }
     let matchedInvite = null;
     if (inviteToken) {
-      const tokenHash = crypto2.createHash("sha256").update(inviteToken).digest("hex");
+      const tokenHash = crypto3.createHash("sha256").update(inviteToken).digest("hex");
       matchedInvite = Object.values(securityState.invitationsById).find(
         (inv) => inv.status === "pending" && inv.inviteTokenHash === tokenHash && inv.invitedEmail === email
       ) || null;
@@ -3443,10 +5600,10 @@ async function createConfiguredApp() {
         return;
       }
     }
-    const salt = crypto2.randomBytes(16).toString("hex");
+    const salt = crypto3.randomBytes(16).toString("hex");
     const passwordHash = hashOwnerPin(password, salt);
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
-    const uid = `usr_${crypto2.createHash("sha256").update(email).digest("hex").slice(0, 20)}`;
+    const uid = `usr_${crypto3.createHash("sha256").update(email).digest("hex").slice(0, 20)}`;
     const approvalStatus = matchedInvite || accountKind === "customer" ? "approved" : "pending_review";
     const canonicalRole = matchedInvite ? matchedInvite.assignedRole : "customer";
     const derivedUsername = rawUsername || `${email.split("@")[0].replace(/[^a-z0-9._-]/g, "").slice(0, 18) || "user"}_${uid.slice(4, 8)}`;
@@ -3501,7 +5658,7 @@ async function createConfiguredApp() {
       return;
     }
     const tenantRec = account.tenantId ? securityState.tenantsById[account.tenantId] : void 0;
-    const token = crypto2.randomBytes(32).toString("base64url");
+    const token = crypto3.randomBytes(32).toString("base64url");
     const nowMs = Date.now();
     const session = {
       sessionId: token,
@@ -3509,7 +5666,6 @@ async function createConfiguredApp() {
       uid: account.uid,
       username: account.username,
       employeeCode: account.employeeCode,
-      canApproveHabe: isHabeApproverAccount(account.email, account),
       fullName: account.fullName,
       authKind: "password",
       role: resolveCanonicalToLegacyServerRole(account.canonicalRole),
@@ -3541,7 +5697,7 @@ async function createConfiguredApp() {
         username: spec.username,
         fullNameAr: spec.fullNameAr,
         fullNameEn: spec.fullNameEn,
-        roleLabelAr: spec.canonicalRole === "super_admin" ? "\u0627\u0644\u0645\u0627\u0644\u0643 \u0648\u0645\u062F\u064A\u0631 \u0627\u0644\u0646\u0638\u0627\u0645 \u0627\u0644\u0623\u0639\u0644\u0649" : "\u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u062A\u0646\u0641\u064A\u0630\u064A\u0629 \u0627\u0644\u0645\u0639\u062A\u0645\u062F\u0629 (H-A-B-E)",
+        roleLabelAr: spec.canonicalRole === "super_admin" ? "\u0627\u0644\u0645\u0627\u0644\u0643 \u0648\u0645\u062F\u064A\u0631 \u0627\u0644\u0646\u0638\u0627\u0645 \u0627\u0644\u0623\u0639\u0644\u0649" : "\u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u062A\u0646\u0641\u064A\u0630\u064A\u0629 \u0627\u0644\u0645\u0639\u062A\u0645\u062F\u0629",
         canonicalRole: spec.canonicalRole,
         hasPassword: Boolean(acct?.passwordHash)
       };
@@ -3580,14 +5736,14 @@ async function createConfiguredApp() {
       });
       return;
     }
-    const salt = crypto2.randomBytes(16).toString("hex");
+    const salt = crypto3.randomBytes(16).toString("hex");
     acct.passwordSalt = salt;
     acct.passwordHash = hashOwnerPin(newPassword, salt);
     acct.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
     securityState.accountsByEmail[acct.email] = acct;
     saveSecurityState(securityState);
     const tenantRec = acct.tenantId ? securityState.tenantsById[acct.tenantId] : void 0;
-    const token = crypto2.randomBytes(32).toString("base64url");
+    const token = crypto3.randomBytes(32).toString("base64url");
     const nowMs = Date.now();
     const session = {
       sessionId: token,
@@ -3595,7 +5751,6 @@ async function createConfiguredApp() {
       uid: acct.uid,
       username: acct.username,
       employeeCode: acct.employeeCode,
-      canApproveHabe: isHabeApproverAccount(acct.email, acct),
       fullName: acct.fullName,
       authKind: "password",
       role: resolveCanonicalToLegacyServerRole(acct.canonicalRole),
@@ -3656,7 +5811,7 @@ async function createConfiguredApp() {
       });
       return;
     }
-    const salt = crypto2.randomBytes(16).toString("hex");
+    const salt = crypto3.randomBytes(16).toString("hex");
     acct.passwordSalt = salt;
     acct.passwordHash = hashOwnerPin(newPassword, salt);
     acct.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
@@ -3808,14 +5963,13 @@ async function createConfiguredApp() {
       });
       return;
     }
-    const token = crypto2.randomBytes(32).toString("base64url");
+    const token = crypto3.randomBytes(32).toString("base64url");
     const session = {
       sessionId: token,
       email: account.email,
       uid: account.uid,
       username: account.username,
       employeeCode: account.employeeCode,
-      canApproveHabe: isHabeApproverAccount(account.email, account),
       fullName: account.fullName,
       authKind: "password",
       role: resolveCanonicalToLegacyServerRole(cRole),
@@ -3887,8 +6041,8 @@ async function createConfiguredApp() {
       });
       return;
     }
-    const code = String(crypto2.randomInt(1e5, 1e6));
-    const salt = crypto2.randomBytes(16).toString("hex");
+    const code = String(crypto3.randomInt(1e5, 1e6));
+    const salt = crypto3.randomBytes(16).toString("hex");
     const codeHash = hashOtpCode(salt, email, code);
     try {
       const dispatch = await sendOtpEmailViaConfiguredTransport(email, account.fullName, code);
@@ -3952,7 +6106,7 @@ async function createConfiguredApp() {
       return;
     }
     otpChallengeStore.delete(email);
-    const nextSalt = crypto2.randomBytes(16).toString("hex");
+    const nextSalt = crypto3.randomBytes(16).toString("hex");
     account.passwordSalt = nextSalt;
     account.passwordHash = hashOwnerPin(newPassword, nextSalt);
     account.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
@@ -4043,7 +6197,6 @@ async function createConfiguredApp() {
           sessionId: sessionKey,
           uid: uid || email,
           email,
-          canApproveHabe: isOwner,
           fullName: verifiedUser.displayName || email,
           role: isOwner ? "owner" : "customer",
           canonicalRole: isOwner ? "super_admin" : "customer",
@@ -4134,7 +6287,7 @@ async function createConfiguredApp() {
         return;
       }
     }
-    const salt = crypto2.randomBytes(16).toString("hex");
+    const salt = crypto3.randomBytes(16).toString("hex");
     const hash = hashOwnerPin(pin, salt);
     securityState.ownerPin = {
       salt,
@@ -4432,8 +6585,6 @@ async function createConfiguredApp() {
         bucket.expensesEGP = round2(bucket.expensesEGP + (Number(e.amountEGP) || 0));
       }
     }
-    const canViewHabeSummary = isGovernanceFinance || sess.tenantId === "tenant_client_habe";
-    const habeEntries = canViewHabeSummary ? filteredEntries.filter((e) => e.sourceChannel === "habe" || e.clientTenantId === "tenant_client_habe") : [];
     const incompleteNotices = [];
     if (supplyEntries.length === 0) {
       incompleteNotices.push("\u0644\u0627 \u062A\u0648\u062C\u062F \u0637\u0644\u0628\u0627\u062A \u062A\u0648\u0631\u064A\u062F \u0623\u0648 \u0625\u064A\u0631\u0627\u062F\u0627\u062A \u0645\u0633\u062C\u0644\u0629 \u0641\u064A \u0627\u0644\u0646\u0637\u0627\u0642 \u0627\u0644\u0645\u062D\u062F\u062F \u2014 \u0623\u0636\u0641 \u0642\u064A\u062F \u062A\u0648\u0631\u064A\u062F \u0641\u0639\u0644\u064A \u0623\u0648 \u0632\u0627\u0645\u0646 \u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0639\u0642\u0648\u062F.");
@@ -4466,11 +6617,6 @@ async function createConfiguredApp() {
         hasRecordedPayables,
         payablesEGP
       },
-      habeSummary: canViewHabeSummary ? {
-        recordsCount: habeEntries.length,
-        totalValueEGP: round2(habeEntries.reduce((s, e) => s + (Number(e.amountEGP) || 0), 0)),
-        collectedEGP: round2(habeEntries.reduce((s, e) => s + (Number(e.paidAmountEGP) || 0), 0))
-      } : null,
       incompleteNotices,
       entries: filteredEntries,
       availableClients,
@@ -4532,7 +6678,7 @@ async function createConfiguredApp() {
     const notes = String(body.notes || "").trim().slice(0, 300);
     const unitPrice = mealsCount > 0 ? round2(amountEGP / mealsCount) : 0;
     const entry = {
-      entryId: `FIN-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+      entryId: `FIN-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
       entryType: body.entryType,
       clientTenantId: clientTenantId || "unassigned_client",
       clientName,
@@ -4566,465 +6712,6 @@ async function createConfiguredApp() {
       entry,
       messageAr: `\u062A\u0645 \u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u0642\u064A\u062F \u0627\u0644\u0645\u0627\u0644\u064A [${entry.entryId}] \u0628\u0646\u062C\u0627\u062D \u0641\u064A \u0627\u0644\u062F\u0641\u062A\u0631 \u0627\u0644\u0645\u0631\u0643\u0632\u064A.`,
       messageEn: "Financial ledger entry recorded."
-    });
-  });
-  app.post("/api/habe/ledger-sync", requireAuthenticatedSession, (req, res) => {
-    const sess = req.authSession;
-    const isAllowed = isHabeApproverSession(sess) || sess.canonicalRole === "finance_manager" || sess.role === "finance_admin" || sess.tenantId === "tenant_client_habe";
-    if (!isAllowed) {
-      appendAuditEntry({
-        actorUid: sess.uid,
-        actorEmail: sess.email,
-        actorUsername: sess.username,
-        actorRole: sess.canonicalRole,
-        action: "\u0631\u0641\u0636 \u0645\u062D\u0627\u0648\u0644\u0629 \u0645\u0632\u0627\u0645\u0646\u0629 \u0645\u0627\u0644\u064A\u0629 \u0645\u0639 \u0628\u0648\u0627\u0628\u0629 H.A.B.E \u0628\u062F\u0648\u0646 \u0635\u0644\u0627\u062D\u064A\u0629",
-        targetType: "habe_sync",
-        targetId: "tenant_client_habe",
-        severity: "security_alert",
-        details: `Blocked role ${sess.canonicalRole} (${sess.tenantId || "none"}) from /api/habe/ledger-sync`
-      });
-      res.status(403).json({
-        ok: false,
-        code: "HABE_SYNC_FORBIDDEN",
-        messageAr: "\u0645\u0632\u0627\u0645\u0646\u0629 \u0633\u062C\u0644\u0627\u062A H.A.B.E \u0645\u0639 \u0627\u0644\u062D\u0633\u0627\u0628\u0627\u062A \u0645\u0642\u0635\u0648\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0645\u062E\u0648\u0644\u0629 \u0623\u0648 \u0645\u0645\u062B\u0644 \u062D\u0633\u0627\u0628 H.A.B.E \u0641\u0642\u0637.",
-        messageEn: "Unauthorized H.A.B.E financial ledger sync."
-      });
-      return;
-    }
-    const body = req.body;
-    const incoming = Array.isArray(body.orders) ? body.orders : [];
-    if (incoming.length === 0) {
-      res.status(400).json({ ok: false, messageAr: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0637\u0644\u0628\u0627\u062A H.A.B.E \u0645\u0639\u062A\u0645\u062F\u0629 \u0644\u0644\u0645\u0632\u0627\u0645\u0646\u0629.", messageEn: "No orders supplied." });
-      return;
-    }
-    const kitchenTenant = securityState.tenantsById.tenant_kitchen_alain;
-    let addedCount = 0;
-    for (const item of incoming.slice(0, 200)) {
-      const orderId = String(item.orderId || "").trim();
-      const totalEGP = Number(item.totalEGP || 0);
-      const isApprovedOrPaid = item.approvalStatus === "confirmed_paid" || item.approvalStatus === "approved";
-      if (!orderId || !isApprovedOrPaid || !Number.isFinite(totalEGP) || totalEGP <= 0) continue;
-      const entryId = `HABE-${orderId}`;
-      if (securityState.ledgerEntries.some((e) => e.entryId === entryId)) continue;
-      const mealsCount = Math.max(1, Math.round(Number(item.mealsCount || 1)));
-      const isImmediatePaid = item.paymentMethod !== "payroll_deduction";
-      const entryDate = /^\d{4}-\d{2}-\d{2}$/.test(String(item.isoDate || "")) ? String(item.isoDate) : (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
-      securityState.ledgerEntries.unshift({
-        entryId,
-        entryType: "supply_revenue",
-        clientTenantId: "tenant_client_habe",
-        clientName: "\u0634\u0631\u0643\u0629 \u0647\u0627-\u0628\u064A \u0627\u0644\u0645\u0635\u0631\u064A\u0629 (H.A.B.E)",
-        kitchenTenantId: kitchenTenant?.tenantId || "tenant_kitchen_alain",
-        kitchenName: kitchenTenant?.name || "\u0645\u0637\u0628\u062E \u0648\u0645\u0631\u0643\u0632 \u0627\u0644\u0639\u064A\u0646 \u2014 \u0645\u062F\u064A\u0646\u0629 \u0628\u062F\u0631",
-        contractRef: "HABE-PORTAL-2026",
-        mealsCount,
-        mealUnitPriceEGP: round2(totalEGP / mealsCount),
-        amountEGP: round2(totalEGP),
-        paidAmountEGP: isImmediatePaid ? round2(totalEGP) : 0,
-        entryDate,
-        sourceChannel: "habe",
-        notes: `\u0637\u0644\u0628 H.A.B.E [${orderId}] \u2014 ${String(item.employeeName || "\u0645\u0648\u0638\u0641")} (${String(item.trxRef || orderId)})`,
-        createdByEmail: sess.email,
-        createdAt: (/* @__PURE__ */ new Date()).toISOString()
-      });
-      addedCount += 1;
-    }
-    if (addedCount > 0) {
-      saveSecurityState(securityState);
-      appendAuditEntry({
-        actorUid: sess.uid,
-        actorEmail: sess.email,
-        actorUsername: sess.username,
-        actorRole: sess.canonicalRole,
-        action: `\u0645\u0632\u0627\u0645\u0646\u0629 ${addedCount} \u0633\u062C\u0644 \u0645\u0627\u0644\u064A \u0645\u0639\u062A\u0645\u062F \u0645\u0646 \u0628\u0648\u0627\u0628\u0629 H.A.B.E`,
-        targetType: "habe_sync",
-        targetId: "tenant_client_habe",
-        severity: "info",
-        details: `Synced ${addedCount} approved/paid H.A.B.E orders into isolated tenant ledger`
-      });
-    }
-    res.json({
-      ok: true,
-      syncedCount: addedCount,
-      messageAr: addedCount > 0 ? `\u062A\u0645\u062A \u0645\u0632\u0627\u0645\u0646\u0629 ${addedCount} \u0645\u0639\u0627\u0645\u0644\u0629 H.A.B.E \u0645\u0639\u062A\u0645\u062F\u0629 \u0641\u064A \u0627\u0644\u062F\u0641\u062A\u0631 \u0627\u0644\u0645\u0627\u0644\u064A \u0627\u0644\u0645\u0639\u0632\u0648\u0644 \u0628\u0646\u062C\u0627\u062D.` : "\u0643\u0627\u0641\u0629 \u0645\u0639\u0627\u0645\u0644\u0627\u062A H.A.B.E \u0627\u0644\u0645\u0639\u062A\u0645\u062F\u0629 \u0645\u0632\u0627\u0645\u0646\u0629 \u0628\u0627\u0644\u0641\u0639\u0644 \u0641\u064A \u0627\u0644\u062F\u0641\u062A\u0631 \u0627\u0644\u0645\u0627\u0644\u064A."
-    });
-  });
-  app.get("/api/habe/employees", requireAuthenticatedSession, (req, res) => {
-    const sess = req.authSession;
-    const approver = isHabeApproverSession(sess);
-    if (approver) {
-      res.json({ ok: true, isApprover: true, employees: getMergedHabeEmployees() });
-      return;
-    }
-    const selfEmp = resolveSessionHabeEmployee(sess);
-    res.json({ ok: true, isApprover: false, employees: selfEmp ? [selfEmp] : [] });
-  });
-  app.post("/api/habe/employees", requireAuthenticatedSession, (req, res) => {
-    const sess = req.authSession;
-    if (!isHabeApproverSession(sess)) {
-      appendAuditEntry({
-        actorUid: sess.uid,
-        actorEmail: sess.email,
-        actorUsername: sess.username,
-        actorRole: sess.canonicalRole,
-        action: "\u0631\u0641\u0636 \u0645\u062D\u0627\u0648\u0644\u0629 \u0625\u0636\u0627\u0641\u0629 \u0645\u0648\u0638\u0641 \u0641\u064A \u0643\u0634\u0641 H-A-B-E \u0628\u062F\u0648\u0646 \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0639\u062A\u0645\u0627\u062F",
-        targetType: "habe_isolation",
-        targetId: "habe_employees",
-        severity: "security_alert",
-        details: `Blocked non-approver ${sess.email} from POST /api/habe/employees`
-      });
-      res.status(403).json({
-        ok: false,
-        code: "HABE_APPROVER_ONLY",
-        messageAr: "\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0645\u0648\u0638\u0641\u064A\u0646 \u0648\u0625\u062F\u0627\u0631\u0629 \u0643\u0634\u0648\u0641 H-A-B-E \u0645\u0642\u062A\u0635\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u062A\u0646\u0641\u064A\u0630\u064A\u0629 \u0627\u0644\u0645\u0639\u062A\u0645\u062F\u0629 \u0641\u0642\u0637.",
-        messageEn: "H-A-B-E employee management restricted to approved executives."
-      });
-      return;
-    }
-    const body = req.body;
-    const name = String(body.name || "").trim().slice(0, 120);
-    const code = String(body.code || "").trim().toUpperCase().slice(0, 32);
-    const department = String(body.department || "\u0627\u0644\u0625\u0646\u062A\u0627\u062C \u0648\u0627\u0644\u062A\u0634\u063A\u064A\u0644 \u2014 H-A-B-E").trim().slice(0, 100);
-    const phone = body.phone ? normalizePhone(String(body.phone)) : "";
-    const email = body.email ? String(body.email).trim().toLowerCase() : "";
-    const monthlyPayrollCapEGP = Math.min(2e4, Math.max(100, Number(body.monthlyPayrollCapEGP || 2500)));
-    if (name.length < 2 || code.length < 2) {
-      res.status(400).json({ ok: false, messageAr: "\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u0627\u0644\u0627\u0633\u0645 \u0648\u0643\u0648\u062F \u0627\u0644\u0645\u0648\u0638\u0641.", messageEn: "Name and code required." });
-      return;
-    }
-    if (getMergedHabeEmployees().some((e) => e.code.toUpperCase() === code)) {
-      res.status(409).json({ ok: false, code: "EMP_CODE_EXISTS", messageAr: "\u0643\u0648\u062F \u0627\u0644\u0645\u0648\u0638\u0641 \u0645\u0633\u062C\u0644 \u0628\u0627\u0644\u0641\u0639\u0644.", messageEn: "Employee code already exists." });
-      return;
-    }
-    const rec = {
-      id: `hb_emp_${crypto2.randomBytes(4).toString("hex")}`,
-      name,
-      code,
-      department,
-      ...phone ? { phone } : {},
-      ...email ? { email } : {},
-      monthlyPayrollCapEGP
-    };
-    securityState.habeCustomEmployees.push(rec);
-    saveSecurityState(securityState);
-    appendAuditEntry({
-      actorUid: sess.uid,
-      actorEmail: sess.email,
-      actorUsername: sess.username,
-      actorRole: sess.canonicalRole,
-      action: `\u0625\u0636\u0627\u0641\u0629 \u0645\u0648\u0638\u0641 \u062C\u062F\u064A\u062F \u0644\u0643\u0634\u0641 H-A-B-E (${rec.name} - ${rec.code})`,
-      targetType: "habe_employee",
-      targetId: rec.id,
-      severity: "info",
-      details: `Department: ${rec.department}, Cap: ${rec.monthlyPayrollCapEGP}`
-    });
-    res.status(201).json({ ok: true, employee: rec, messageAr: "\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0645\u0648\u0638\u0641 \u0641\u064A \u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u062E\u0627\u062F\u0645 \u0628\u0646\u062C\u0627\u062D." });
-  });
-  app.get("/api/habe/orders", requireAuthenticatedSession, (req, res) => {
-    const sess = req.authSession;
-    const approver = isHabeApproverSession(sess);
-    const allOrders = Object.values(securityState.habeOrdersById).sort(
-      (a, b) => b.createdAt.localeCompare(a.createdAt)
-    );
-    if (approver) {
-      res.json({ ok: true, scope: "approver_all", orders: allOrders });
-      return;
-    }
-    const ownEmp = resolveSessionHabeEmployee(sess);
-    const ownOrders = allOrders.filter(
-      (o) => o.placedByUid === sess.uid || sess.email && o.placedByEmail === sess.email.toLowerCase() || ownEmp && o.employeeCode.toUpperCase() === ownEmp.code.toUpperCase()
-    );
-    res.json({ ok: true, scope: "personal_only", orders: ownOrders });
-  });
-  app.post("/api/habe/orders", requireAuthenticatedSession, (req, res) => {
-    const sess = req.authSession;
-    const approver = isHabeApproverSession(sess);
-    const body = req.body;
-    const allowedMethods = /* @__PURE__ */ new Set(["vodafone_cash", "instapay", "payroll_deduction", "cash"]);
-    const paymentMethod = body.paymentMethod && allowedMethods.has(body.paymentMethod) ? body.paymentMethod : "cash";
-    const rawItems = Array.isArray(body.items) ? body.items : [];
-    if (rawItems.length === 0 || rawItems.length > 60) {
-      res.status(400).json({ ok: false, messageAr: "\u0627\u0644\u0633\u0644\u0629 \u0641\u0627\u0631\u063A\u0629 \u0623\u0648 \u062A\u062C\u0627\u0648\u0632\u062A \u0627\u0644\u062D\u062F \u0627\u0644\u0645\u0633\u0645\u0648\u062D.", messageEn: "Valid items required." });
-      return;
-    }
-    const verifiedItems = [];
-    let totalEGP = 0;
-    for (const rawIt of rawItems) {
-      const qty = Math.floor(Number(rawIt.qty || 0));
-      if (!Number.isFinite(qty) || qty < 1 || qty > 100) {
-        res.status(400).json({ ok: false, messageAr: "\u0643\u0645\u064A\u0629 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D\u0629 \u0641\u064A \u0627\u0644\u0637\u0644\u0628.", messageEn: "Invalid item quantity." });
-        return;
-      }
-      const catalogItem = findHabeCatalogItem(String(rawIt.id || rawIt.code || ""));
-      if (!catalogItem) {
-        res.status(400).json({
-          ok: false,
-          code: "INVALID_CATALOG_ITEM",
-          messageAr: `\u0627\u0644\u0635\u0646\u0641 (${String(rawIt.id || rawIt.code || "")}) \u063A\u064A\u0631 \u0645\u0639\u062A\u0645\u062F \u0641\u064A \u0642\u0627\u0626\u0645\u0629 H-A-B-E.`,
-          messageEn: "Catalog item not found or unauthorized."
-        });
-        return;
-      }
-      const lineTotal = round2(catalogItem.priceEGP * qty);
-      verifiedItems.push({
-        id: catalogItem.id,
-        code: catalogItem.code,
-        nameAr: catalogItem.nameAr,
-        unitPriceEGP: catalogItem.priceEGP,
-        qty,
-        lineTotalEGP: lineTotal
-      });
-      totalEGP = round2(totalEGP + lineTotal);
-    }
-    const ownEmp = resolveSessionHabeEmployee(sess);
-    const allEmps = getMergedHabeEmployees();
-    const requestedEmpRef = String(body.employeeId || body.employeeCode || "").trim();
-    const requestedEmp = requestedEmpRef ? allEmps.find((e) => e.id === requestedEmpRef || e.code.toUpperCase() === requestedEmpRef.toUpperCase()) : null;
-    if (!approver && requestedEmp) {
-      const matchesOwn = ownEmp && (requestedEmp.id === ownEmp.id || requestedEmp.code.toUpperCase() === ownEmp.code.toUpperCase());
-      if (!matchesOwn) {
-        appendAuditEntry({
-          actorUid: sess.uid,
-          actorEmail: sess.email,
-          actorUsername: sess.username,
-          actorRole: sess.canonicalRole,
-          action: "\u0645\u062D\u0627\u0648\u0644\u0629 \u0627\u0644\u0637\u0644\u0628 \u0623\u0648 \u0627\u0646\u062A\u062D\u0627\u0644 \u0628\u064A\u0627\u0646\u0627\u062A \u0645\u0648\u0638\u0641 \u0622\u062E\u0631 \u0641\u064A H-A-B-E",
-          targetType: "habe_isolation",
-          targetId: requestedEmp.code,
-          severity: "security_alert",
-          details: `Blocked ${sess.email} from ordering on behalf of ${requestedEmp.code}`
-        });
-        res.status(403).json({
-          ok: false,
-          code: "CROSS_EMPLOYEE_ORDER_BLOCKED",
-          messageAr: "\u0645\u0645\u0646\u0648\u0639: \u0644\u0627 \u064A\u0645\u0643\u0646\u0643 \u062A\u0633\u062C\u064A\u0644 \u0637\u0644\u0628 \u0628\u0627\u0633\u0645 \u0645\u0648\u0638\u0641 \u0622\u062E\u0631 \u0644\u062D\u0645\u0627\u064A\u0629 \u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629 \u0627\u0644\u0645\u0627\u0644\u064A\u0629.",
-          messageEn: "Cross-employee ordering/impersonation blocked."
-        });
-        return;
-      }
-    }
-    const targetEmp = approver ? requestedEmp || ownEmp : ownEmp;
-    if (paymentMethod === "payroll_deduction" && !targetEmp) {
-      res.status(403).json({
-        ok: false,
-        code: "PAYROLL_REQUIRES_EMPLOYEE_LINK",
-        messageAr: "\u0627\u0644\u062E\u0635\u0645 \u0645\u0646 \u0627\u0644\u0631\u0627\u062A\u0628 \u0645\u062A\u0627\u062D \u0641\u0642\u0637 \u0644\u0644\u0645\u0648\u0638\u0641\u064A\u0646 \u0627\u0644\u0645\u0633\u062C\u0644\u064A\u0646 \u0648\u0627\u0644\u0645\u0631\u062A\u0628\u0637\u064A\u0646 \u0628\u0643\u0648\u062F H-A-B-E \u0627\u0644\u0645\u0639\u062A\u0645\u062F.",
-        messageEn: "Payroll deduction requires verified employee link."
-      });
-      return;
-    }
-    const employeeId = targetEmp?.id || sess.uid;
-    const employeeName = targetEmp?.name || sess.fullName;
-    const employeeCode = targetEmp?.code || sess.employeeCode || "SELF";
-    const department = targetEmp?.department || "\u0639\u0645\u064A\u0644 / \u0645\u0633\u062A\u062E\u062F\u0645 \u0645\u0633\u062C\u0644";
-    const nowIso = (/* @__PURE__ */ new Date()).toISOString();
-    const orderId = `HBE-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`;
-    const trxRef = `TRX-${crypto2.randomBytes(3).toString("hex").toUpperCase()}`;
-    const approvalStatus = paymentMethod === "payroll_deduction" ? "pending_approval" : "confirmed_paid";
-    const order = {
-      orderId,
-      trxRef,
-      employeeId,
-      employeeName,
-      employeeCode,
-      department,
-      placedByUid: sess.uid,
-      placedByEmail: sess.email.toLowerCase(),
-      placedByUsername: sess.username,
-      placedByName: sess.fullName,
-      paymentMethod,
-      paymentAccountOrNote: String(body.paymentAccountOrNote || "").trim().slice(0, 180),
-      approvalStatus,
-      kitchenName: String(body.kitchenName || "\u0646\u0642\u0637\u0629 \u0647\u0627-\u0628\u064A \u2014 \u0645\u062F\u064A\u0646\u0629 \u0628\u062F\u0631").trim().slice(0, 120),
-      items: verifiedItems,
-      totalEGP,
-      createdAt: nowIso,
-      updatedAt: nowIso
-    };
-    securityState.habeOrdersById[orderId] = order;
-    if (approvalStatus === "confirmed_paid") {
-      const kitchenTenant = securityState.tenantsById.tenant_kitchen_alain;
-      const mealsCount = verifiedItems.reduce((s, it) => s + it.qty, 0);
-      securityState.ledgerEntries.unshift({
-        entryId: `HABE-${orderId}`,
-        entryType: "supply_revenue",
-        clientTenantId: "tenant_client_habe",
-        clientName: "\u0634\u0631\u0643\u0629 \u0647\u0627-\u0628\u064A \u0627\u0644\u0645\u0635\u0631\u064A\u0629 (H.A.B.E)",
-        kitchenTenantId: kitchenTenant?.tenantId || "tenant_kitchen_alain",
-        kitchenName: kitchenTenant?.name || "\u0645\u0637\u0628\u062E \u0648\u0645\u0631\u0643\u0632 \u0627\u0644\u0639\u064A\u0646 \u2014 \u0645\u062F\u064A\u0646\u0629 \u0628\u062F\u0631",
-        contractRef: "HABE-PORTAL-2026",
-        mealsCount,
-        mealUnitPriceEGP: round2(totalEGP / Math.max(1, mealsCount)),
-        amountEGP: totalEGP,
-        paidAmountEGP: totalEGP,
-        entryDate: nowIso.slice(0, 10),
-        sourceChannel: "habe",
-        notes: `\u0637\u0644\u0628 H.A.B.E [${orderId}] \u2014 ${employeeName} (${trxRef})`,
-        createdByEmail: sess.email,
-        createdAt: nowIso
-      });
-      const ch = paymentMethod === "cash" ? "treasury" : paymentMethod === "vodafone_cash" || paymentMethod === "instapay" ? "e_wallet" : "bank";
-      const pct = paymentMethod === "vodafone_cash" ? 1.5 : 0;
-      recordOwnerFinancialInflow({
-        source: `\u0628\u0648\u0627\u0628\u0629 H.A.B.E \u2014 ${employeeName}`,
-        purpose: `\u0637\u0644\u0628 \u0645\u0648\u0638\u0641 \u0641\u0648\u0631\u064A \u0631\u0642\u0645 ${orderId}`,
-        grossEGP: totalEGP,
-        commissionPct: pct,
-        channel: ch,
-        orderRef: `HABE-${orderId}`,
-        actorEmail: sess.email
-      });
-    }
-    saveSecurityState(securityState);
-    appendAuditEntry({
-      actorUid: sess.uid,
-      actorEmail: sess.email,
-      actorUsername: sess.username,
-      actorRole: sess.canonicalRole,
-      action: `\u062A\u0633\u062C\u064A\u0644 \u0637\u0644\u0628 H-A-B-E (${orderId}) \u0628\u0642\u064A\u0645\u0629 ${totalEGP} \u062C.\u0645`,
-      targetType: "habe_order",
-      targetId: orderId,
-      severity: "info",
-      details: `${employeeName} (${employeeCode}) \xB7 ${paymentMethod} \xB7 ${approvalStatus}`
-    });
-    res.status(201).json({
-      ok: true,
-      order,
-      messageAr: approvalStatus === "pending_approval" ? `\u062A\u0645 \u062A\u0633\u062C\u064A\u0644 \u0637\u0644\u0628 \u0627\u0644\u062E\u0635\u0645 \u0645\u0646 \u0627\u0644\u0631\u0627\u062A\u0628 [${orderId}] \u0648\u0647\u0648 \u0628\u0627\u0646\u062A\u0638\u0627\u0631 \u0627\u0639\u062A\u0645\u0627\u062F \u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u062A\u0646\u0641\u064A\u0630\u064A\u0629.` : `\u062A\u0645 \u062A\u0623\u0643\u064A\u062F \u0627\u0644\u0637\u0644\u0628 [${orderId}] \u0648\u062A\u0633\u062C\u064A\u0644\u0647 \u0641\u064A \u0627\u0644\u062D\u0633\u0627\u0628\u0627\u062A.`
-    });
-  });
-  app.post("/api/habe/orders/:orderId/decide", requireAuthenticatedSession, (req, res) => {
-    const sess = req.authSession;
-    if (!isHabeApproverSession(sess)) {
-      appendAuditEntry({
-        actorUid: sess.uid,
-        actorEmail: sess.email,
-        actorUsername: sess.username,
-        actorRole: sess.canonicalRole,
-        action: "\u0631\u0641\u0636 \u0645\u062D\u0627\u0648\u0644\u0629 \u0627\u0639\u062A\u0645\u0627\u062F \u0623\u0648 \u0631\u0641\u0636 \u0637\u0644\u0628 H-A-B-E \u0628\u062F\u0648\u0646 \u0635\u0644\u0627\u062D\u064A\u0629",
-        targetType: "habe_approval",
-        targetId: String(req.params.orderId || ""),
-        severity: "security_alert",
-        details: `Blocked ${sess.email} (${sess.canonicalRole}) from deciding H-A-B-E order`
-      });
-      res.status(403).json({
-        ok: false,
-        code: "HABE_APPROVER_ONLY",
-        messageAr: "\u0627\u0639\u062A\u0645\u0627\u062F \u0648\u0631\u0641\u0636 \u0637\u0644\u0628\u0627\u062A \u0627\u0644\u062E\u0635\u0645 \u0645\u0642\u062A\u0635\u0631 \u062D\u0635\u0631\u064A\u0627\u064B \u0639\u0644\u0649 \u062D\u0645\u0632\u0629 \u0623\u0648 \u0623\u062D\u0645\u062F \u0639\u062F\u0644\u064A \u0623\u0648 \u0623\u062D\u0645\u062F \u0648\u062D\u064A\u062F.",
-        messageEn: "H-A-B-E approval restricted to designated governance executives."
-      });
-      return;
-    }
-    const orderId = String(req.params.orderId || "").trim();
-    const order = securityState.habeOrdersById[orderId];
-    if (!order) {
-      res.status(404).json({ ok: false, messageAr: "\u0637\u0644\u0628 H-A-B-E \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.", messageEn: "Order not found." });
-      return;
-    }
-    const body = req.body;
-    const decision = body.decision === "rejected" ? "rejected" : "approved";
-    const nowIso = (/* @__PURE__ */ new Date()).toISOString();
-    order.approvalStatus = decision;
-    order.decidedByName = sess.fullName;
-    order.decidedByEmail = sess.email;
-    order.decidedByUsername = sess.username;
-    order.decisionNote = String(body.note || "").trim().slice(0, 200);
-    order.updatedAt = nowIso;
-    securityState.habeOrdersById[orderId] = order;
-    if (decision === "approved") {
-      const entryId = `HABE-${orderId}`;
-      if (!securityState.ledgerEntries.some((e) => e.entryId === entryId)) {
-        const kitchenTenant = securityState.tenantsById.tenant_kitchen_alain;
-        const mealsCount = order.items.reduce((s, it) => s + it.qty, 0);
-        securityState.ledgerEntries.unshift({
-          entryId,
-          entryType: "supply_revenue",
-          clientTenantId: "tenant_client_habe",
-          clientName: "\u0634\u0631\u0643\u0629 \u0647\u0627-\u0628\u064A \u0627\u0644\u0645\u0635\u0631\u064A\u0629 (H.A.B.E)",
-          kitchenTenantId: kitchenTenant?.tenantId || "tenant_kitchen_alain",
-          kitchenName: kitchenTenant?.name || "\u0645\u0637\u0628\u062E \u0648\u0645\u0631\u0643\u0632 \u0627\u0644\u0639\u064A\u0646 \u2014 \u0645\u062F\u064A\u0646\u0629 \u0628\u062F\u0631",
-          contractRef: "HABE-PORTAL-2026",
-          mealsCount: Math.max(1, mealsCount),
-          mealUnitPriceEGP: round2(order.totalEGP / Math.max(1, mealsCount)),
-          amountEGP: order.totalEGP,
-          paidAmountEGP: 0,
-          entryDate: order.createdAt.slice(0, 10),
-          sourceChannel: "habe",
-          notes: `\u062E\u0635\u0645 \u0631\u0627\u062A\u0628 \u0645\u0639\u062A\u0645\u062F H.A.B.E [${orderId}] \u2014 ${order.employeeName} (\u0628\u0648\u0627\u0633\u0637\u0629 ${sess.fullName})`,
-          createdByEmail: sess.email,
-          createdAt: nowIso
-        });
-      }
-    }
-    saveSecurityState(securityState);
-    appendAuditEntry({
-      actorUid: sess.uid,
-      actorEmail: sess.email,
-      actorUsername: sess.username,
-      actorRole: sess.canonicalRole,
-      action: `${decision === "approved" ? "\u0627\u0639\u062A\u0645\u0627\u062F" : "\u0631\u0641\u0636"} \u0637\u0644\u0628 \u062E\u0635\u0645 H-A-B-E (${orderId})`,
-      targetType: "habe_approval",
-      targetId: orderId,
-      severity: "info",
-      details: `${order.employeeName} (${order.totalEGP} EGP) decided by ${sess.fullName} (${sess.username || sess.email})`
-    });
-    res.json({
-      ok: true,
-      order,
-      messageAr: decision === "approved" ? `\u062A\u0645 \u0627\u0639\u062A\u0645\u0627\u062F \u0637\u0644\u0628 [${orderId}] \u0648\u062A\u0631\u062D\u064A\u0644\u0647 \u0644\u0644\u062D\u0633\u0627\u0628\u0627\u062A.` : `\u062A\u0645 \u0631\u0641\u0636 \u0637\u0644\u0628 [${orderId}].`
-    });
-  });
-  app.get("/api/habe/reports/monthly", requireAuthenticatedSession, (req, res) => {
-    const sess = req.authSession;
-    const allowed = isHabeApproverSession(sess) || sess.canonicalRole === "finance_manager" || sess.role === "finance_admin";
-    if (!allowed) {
-      appendAuditEntry({
-        actorUid: sess.uid,
-        actorEmail: sess.email,
-        actorUsername: sess.username,
-        actorRole: sess.canonicalRole,
-        action: "\u0631\u0641\u0636 \u0645\u062D\u0627\u0648\u0644\u0629 \u0627\u0633\u062A\u062E\u0631\u0627\u062C \u0643\u0634\u0641 \u0627\u0644\u062E\u0635\u0648\u0645\u0627\u062A \u0627\u0644\u0634\u0647\u0631\u064A \u0627\u0644\u0645\u062C\u0645\u0639 \u0641\u064A H-A-B-E",
-        targetType: "habe_payroll_report",
-        targetId: "monthly_payroll",
-        severity: "security_alert",
-        details: `Blocked ${sess.email} (${sess.canonicalRole}) from /api/habe/reports/monthly`
-      });
-      res.status(403).json({
-        ok: false,
-        code: "PAYROLL_REPORT_FORBIDDEN",
-        messageAr: "\u0627\u0644\u062A\u0642\u0627\u0631\u064A\u0631 \u0627\u0644\u0645\u062C\u0645\u0639\u0629 \u0644\u062E\u0635\u0648\u0645\u0627\u062A \u0627\u0644\u0631\u0648\u0627\u062A\u0628 \u0645\u062D\u062C\u0648\u0628\u0629 \u062A\u0645\u0627\u0645\u0627\u064B \u0639\u0646 \u0627\u0644\u0645\u0648\u0638\u0641\u064A\u0646 \u0648\u0645\u0642\u062A\u0635\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u0625\u062F\u0627\u0631\u0629 \u0648\u0627\u0644\u0645\u0627\u0644\u064A\u0629 \u0627\u0644\u0645\u0639\u062A\u0645\u062F\u0629.",
-        messageEn: "Consolidated payroll reports restricted to approvers and finance managers."
-      });
-      return;
-    }
-    const monthPrefix = /^\d{4}-\d{2}$/.test(String(req.query.month || "")) ? String(req.query.month) : (/* @__PURE__ */ new Date()).toISOString().slice(0, 7);
-    const eligibleOrders = Object.values(securityState.habeOrdersById).filter(
-      (o) => o.createdAt.startsWith(monthPrefix) && o.paymentMethod === "payroll_deduction" && o.approvalStatus === "approved"
-    );
-    const byEmployeeMap = /* @__PURE__ */ new Map();
-    for (const o of eligibleOrders) {
-      const key = o.employeeCode.toUpperCase();
-      if (!byEmployeeMap.has(key)) {
-        byEmployeeMap.set(key, {
-          employeeCode: o.employeeCode,
-          employeeName: o.employeeName,
-          department: o.department,
-          ordersCount: 0,
-          totalEGP: 0
-        });
-      }
-      const bucket = byEmployeeMap.get(key);
-      bucket.ordersCount += 1;
-      bucket.totalEGP = round2(bucket.totalEGP + o.totalEGP);
-    }
-    const rows = Array.from(byEmployeeMap.values()).sort((a, b) => b.totalEGP - a.totalEGP);
-    res.json({
-      ok: true,
-      month: monthPrefix,
-      totalEmployees: rows.length,
-      totalDeductionsEGP: round2(rows.reduce((s, r) => s + r.totalEGP, 0)),
-      rows,
-      orders: eligibleOrders
     });
   });
   function requireOwnerOnly(req, res, next) {
@@ -5160,7 +6847,7 @@ async function createConfiguredApp() {
       });
       return;
     }
-    const salt = crypto2.randomBytes(16).toString("hex");
+    const salt = crypto3.randomBytes(16).toString("hex");
     acct.passwordSalt = salt;
     acct.passwordHash = hashOwnerPin(newPassword, salt);
     acct.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
@@ -5304,7 +6991,7 @@ async function createConfiguredApp() {
     const nextRole = body.assignedRole && ALL_CANONICAL_ROLES.includes(body.assignedRole) && body.assignedRole !== "super_admin" ? body.assignedRole : defaultRoleForKind;
     let tenantId = account.tenantId;
     if ((account.requestedKind === "client_company" || account.requestedKind === "central_kitchen") && !tenantId) {
-      tenantId = `tenant_${crypto2.createHash("sha256").update(`${account.uid}:${account.businessName}`).digest("hex").slice(0, 12)}`;
+      tenantId = `tenant_${crypto3.createHash("sha256").update(`${account.uid}:${account.businessName}`).digest("hex").slice(0, 12)}`;
       const kitchenIds = account.requestedKind === "client_company" ? Array.isArray(body.contractedKitchenIds) && body.contractedKitchenIds.length > 0 ? body.contractedKitchenIds : ["tenant_kitchen_hanger"] : [];
       securityState.tenantsById[tenantId] = {
         tenantId,
@@ -5496,9 +7183,9 @@ async function createConfiguredApp() {
     }
     const allowedRolesForKind = tenant.kind === "central_kitchen" ? ["kitchen_manager", "kitchen_staff"] : ["client_manager", "client_employee"];
     const assignedRole = body.assignedRole && allowedRolesForKind.includes(body.assignedRole) ? body.assignedRole : allowedRolesForKind[1];
-    const rawInviteToken = crypto2.randomBytes(16).toString("hex");
-    const inviteTokenHash = crypto2.createHash("sha256").update(rawInviteToken).digest("hex");
-    const inviteId = `INV-${Date.now().toString(36)}-${crypto2.randomBytes(3).toString("hex")}`;
+    const rawInviteToken = crypto3.randomBytes(16).toString("hex");
+    const inviteTokenHash = crypto3.createHash("sha256").update(rawInviteToken).digest("hex");
+    const inviteId = `INV-${Date.now().toString(36)}-${crypto3.randomBytes(3).toString("hex")}`;
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     const record = {
       inviteId,
@@ -5628,7 +7315,7 @@ async function createConfiguredApp() {
       return;
     }
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
-    const orderId = `TORD-${Date.now().toString(36)}-${crypto2.randomBytes(2).toString("hex")}`;
+    const orderId = `TORD-${Date.now().toString(36)}-${crypto3.randomBytes(2).toString("hex")}`;
     const order = {
       orderId,
       clientTenantId: tenant.tenantId,
@@ -5743,8 +7430,8 @@ async function createConfiguredApp() {
         });
         return;
       }
-      const txId = `tx_sbx_${Date.now().toString(36)}_${crypto2.randomBytes(3).toString("hex")}`;
-      const gatewayReference = `${provider.toUpperCase()}-SBX-${crypto2.randomBytes(4).toString("hex").toUpperCase()}`;
+      const txId = `tx_sbx_${Date.now().toString(36)}_${crypto3.randomBytes(3).toString("hex")}`;
+      const gatewayReference = `${provider.toUpperCase()}-SBX-${crypto3.randomBytes(4).toString("hex").toUpperCase()}`;
       const hmacSignature = computeSandboxHmac(
         `${txId}|${provider}|${orderId}|${amount}|${currency}`,
         SANDBOX_HMAC_KEY
@@ -5940,8 +7627,8 @@ async function createConfiguredApp() {
     ].join("\n");
     try {
       const genaiPkg = ["@google", "genai"].join("/");
-      const { GoogleGenAI } = await import(genaiPkg);
-      const ai = new GoogleGenAI({
+      const { GoogleGenAI: GoogleGenAI2 } = await import(genaiPkg);
+      const ai = new GoogleGenAI2({
         apiKey,
         httpOptions: { headers: { "User-Agent": "aistudio-build" } }
       });
@@ -5973,10 +7660,282 @@ async function createConfiguredApp() {
       });
     }
   });
+  app.get("/api/ai/status", (_req, res) => {
+    res.json({
+      ok: true,
+      configured: Boolean(process.env.GEMINI_API_KEY?.trim()),
+      model: "gemini-4-hydrogen",
+      transcribeModel: "gemini-4-hydrogen"
+    });
+  });
+  function normalizeAudioMimeType(raw) {
+    const base = typeof raw === "string" ? raw.split(";")[0].trim().toLowerCase() : "";
+    if (base === "audio/x-wav" || base === "audio/wave") return "audio/wav";
+    if (base === "audio/x-m4a" || base === "audio/m4a") return "audio/mp4";
+    if (base === "video/webm") return "audio/webm";
+    if (base === "video/mp4") return "audio/mp4";
+    if (base.startsWith("audio/")) return base;
+    return "audio/webm";
+  }
+  async function generateContentWithRetry(invoke, maxAttempts = 3) {
+    let lastErr;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        return await invoke();
+      } catch (err) {
+        lastErr = err;
+        const status = typeof err === "object" && err !== null && "status" in err && typeof err.status === "number" ? err.status : 0;
+        const msg = err instanceof Error ? err.message : "";
+        const isTransient = status === 503 || status === 429 || status === 500 || msg.includes('"code":503') || msg.includes("UNAVAILABLE");
+        if (!isTransient || attempt >= maxAttempts) {
+          throw err;
+        }
+        await new Promise((r) => setTimeout(r, 450 * attempt));
+      }
+    }
+    throw lastErr;
+  }
+  function sanitizeAiRouteError(raw) {
+    const lower = (raw || "").toLowerCase();
+    if (lower.includes("api_key") || lower.includes("not configured")) {
+      return "\u062E\u062F\u0645\u0629 \u0627\u0644\u0645\u0633\u0627\u0639\u062F \u0627\u0644\u0630\u0643\u064A \u063A\u064A\u0631 \u0645\u0647\u064A\u0623\u0629 \u062D\u0627\u0644\u064A\u0627\u064B \u0639\u0644\u0649 \u0627\u0644\u062E\u0627\u062F\u0645.";
+    }
+    if (lower.includes("503") || lower.includes("high demand") || lower.includes("unavailable") || lower.includes("429")) {
+      return "\u0627\u0644\u0645\u0633\u0627\u0639\u062F \u0627\u0644\u0630\u0643\u064A \u0645\u0634\u063A\u0648\u0644 \u0645\u0624\u0642\u062A\u0627\u064B \u0646\u0638\u0631\u0627\u064B \u0644\u0627\u0631\u062A\u0641\u0627\u0639 \u0627\u0644\u0637\u0644\u0628\u060C \u064A\u0631\u062C\u0649 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649 \u0628\u0639\u062F \u0644\u062D\u0638\u0627\u062A.";
+    }
+    return (raw || "\u062A\u0639\u0630\u0631 \u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0645\u0633\u0627\u0639\u062F \u0627\u0644\u0635\u0648\u062A\u064A \u062D\u0627\u0644\u064A\u0627\u064B.").replace(/gemini-[\w.-]+/gi, "\u0627\u0644\u0645\u0633\u0627\u0639\u062F \u0627\u0644\u0630\u0643\u064A").replace(/GEMINI_API_KEY/gi, "\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u062E\u0627\u062F\u0645").replace(/\bGemini\b/gi, "\u0627\u0644\u0645\u0633\u0627\u0639\u062F \u0627\u0644\u0630\u0643\u064A");
+  }
+  app.post("/api/ai/voice-assistant", async (req, res) => {
+    const apiKey = process.env.GEMINI_API_KEY?.trim();
+    if (!apiKey) {
+      res.status(503).json({
+        ok: false,
+        messageAr: "\u062E\u062F\u0645\u0629 \u0627\u0644\u0645\u0633\u0627\u0639\u062F \u0627\u0644\u0630\u0643\u064A \u063A\u064A\u0631 \u0645\u0647\u064A\u0623\u0629 \u062D\u0627\u0644\u064A\u0627\u064B \u0639\u0644\u0649 \u0627\u0644\u062E\u0627\u062F\u0645.",
+        messageEn: "Smart assistant service is currently unavailable."
+      });
+      return;
+    }
+    const body = req.body || {};
+    const audioBase64 = typeof body.audioBase64 === "string" ? body.audioBase64.trim() : "";
+    const mimeType = normalizeAudioMimeType(body.mimeType);
+    const rawText = typeof body.message === "string" && body.message.trim() ? body.message.trim() : typeof body.textTranscript === "string" ? body.textTranscript.trim() : "";
+    const lang = body.lang === "en" ? "en" : "ar";
+    const contextLabel = typeof body.context === "string" ? body.context.trim().slice(0, 200) : "general";
+    const docSummary = typeof body.activeDocumentSummary === "string" ? body.activeDocumentSummary.trim().slice(0, 1500) : "";
+    if (!audioBase64 && !rawText) {
+      res.status(400).json({
+        ok: false,
+        messageAr: "\u064A\u0631\u062C\u0649 \u0627\u0644\u062A\u062D\u062F\u062B \u0641\u064A \u0627\u0644\u0645\u0627\u064A\u0643 \u0623\u0648 \u0643\u062A\u0627\u0628\u0629 \u0637\u0644\u0628\u0643 \u0644\u0644\u0645\u0633\u0627\u0639\u062F \u0627\u0644\u0630\u0643\u064A.",
+        messageEn: "Please provide audio or a text prompt."
+      });
+      return;
+    }
+    if (audioBase64.length > 7e6) {
+      res.status(413).json({
+        ok: false,
+        messageAr: "\u062D\u062C\u0645 \u0627\u0644\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u0635\u0648\u062A\u064A \u0643\u0628\u064A\u0631 \u062C\u062F\u0627\u064B.",
+        messageEn: "Audio payload exceeds limit."
+      });
+      return;
+    }
+    try {
+      const genaiPkg = ["@google", "genai"].join("/");
+      const { GoogleGenAI: GoogleGenAI2, Type } = await import(genaiPkg);
+      const ai = new GoogleGenAI2({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
+      let transcript = rawText.slice(0, 3e3);
+      if (audioBase64) {
+        const cleanBase64 = audioBase64.includes(",") ? audioBase64.split(",").pop() || "" : audioBase64;
+        if (!cleanBase64) {
+          res.status(400).json({
+            ok: false,
+            messageAr: "\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0635\u0648\u062A \u0627\u0644\u0645\u0631\u0633\u0644\u0629 \u0641\u0627\u0631\u063A\u0629."
+          });
+          return;
+        }
+        const invokeTranscribe = (modelName) => ai.models.generateContent({
+          model: modelName,
+          contents: {
+            parts: [
+              {
+                inlineData: {
+                  mimeType,
+                  data: cleanBase64
+                }
+              },
+              {
+                text: "Transcribe the spoken audio verbatim in its original language (Arabic or English) without extra commentary. If there is no clear human speech or only silence/noise, respond with exactly: [SILENT]"
+              }
+            ]
+          }
+        });
+        let transcribeResp;
+        try {
+          transcribeResp = await generateContentWithRetry(() => invokeTranscribe("gemini-4-hydrogen"), 2);
+        } catch {
+          transcribeResp = await generateContentWithRetry(() => invokeTranscribe("gemini-3.5-flash-lite"), 2);
+        }
+        const spoken = (transcribeResp.text || "").trim();
+        if (spoken && spoken.toUpperCase() !== "[SILENT]" && spoken.toUpperCase() !== "SILENT") {
+          transcript = spoken;
+        }
+      }
+      if (!transcript) {
+        res.status(422).json({
+          ok: false,
+          messageAr: "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u062A\u0642\u0627\u0637 \u0643\u0644\u0627\u0645 \u0648\u0627\u0636\u062D \u0641\u064A \u0627\u0644\u062A\u0633\u062C\u064A\u0644. \u062D\u0627\u0648\u0644 \u0627\u0644\u062A\u062D\u062F\u062B \u0628\u0648\u0636\u0648\u062D \u0628\u0627\u0644\u0642\u0631\u0628 \u0645\u0646 \u0627\u0644\u0645\u064A\u0643\u0631\u0648\u0641\u0648\u0646."
+        });
+        return;
+      }
+      const rawHistory = Array.isArray(body.history) ? body.history.slice(-8) : [];
+      const historyLines = rawHistory.map((h) => {
+        if (!h || typeof h !== "object") return "";
+        const r = h.role === "model" ? "Assistant" : "User";
+        const t = typeof h.text === "string" ? h.text.trim() : "";
+        return t ? `${r}: ${t.slice(0, 400)}` : "";
+      }).filter(Boolean).join("\n");
+      const prompt = [
+        "You are the interactive Gemini Smart Assistant inside BASIT (\u0628\u0627\u0633\u0637 | \u0644\u0644\u0634\u0631\u0643\u0629 \u0627\u0644\u0648\u0637\u0646\u064A\u0629 \u0627\u0644\u0644\u0648\u062C\u0633\u062A\u064A\u0629 & Green Nile Harvest Export).",
+        `Respond warmly and concisely in ${lang === "en" ? "English" : "Arabic"} in replyText.`,
+        `Screen context: ${contextLabel}.`,
+        docSummary ? `Current open document summary:
+${docSummary}` : "",
+        historyLines ? `Recent conversation:
+${historyLines}` : "",
+        `User command / speech:
+"${transcript}"`,
+        "Return strict JSON matching the schema:",
+        '- intent: choose "create_commercial_invoice" if user asks to create/draft a commercial invoice/export bill of lading; "add_invoice_item" if adding a line item/goods row to a document/invoice; "update_invoice_fields" if changing consignee, exporter, port, BL no, freight, insurance, or dates; "open_document" if asking to open quotation/HACCP/test sample/menu catalog/operations order; "navigate" if asking to go to a section (menus, healthy, baset_meals, gnh_export, basit_zero, central_kitchens, business, card, orders); "finance_parse" if dictating an accounting entry; otherwise "chat".',
+        "- Fill invoiceAction fields ONLY when relevant to the user command."
+      ].filter(Boolean).join("\n\n");
+      const invokeAssistantJson = (modelName) => ai.models.generateContent({
+        model: modelName,
+        contents: prompt,
+        config: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              replyText: { type: Type.STRING },
+              intent: { type: Type.STRING },
+              route: { type: Type.STRING },
+              docType: { type: Type.STRING },
+              parsedFinance: {
+                type: Type.OBJECT,
+                properties: {
+                  amountEGP: { type: Type.NUMBER },
+                  partyName: { type: Type.STRING },
+                  purpose: { type: Type.STRING },
+                  originLabel: { type: Type.STRING },
+                  direction: { type: Type.STRING },
+                  category: { type: Type.STRING },
+                  urgency: { type: Type.STRING }
+                }
+              },
+              invoiceAction: {
+                type: Type.OBJECT,
+                properties: {
+                  consigneeName: { type: Type.STRING },
+                  consigneeAddress: { type: Type.STRING },
+                  consigneeVat: { type: Type.STRING },
+                  notifyPartyName: { type: Type.STRING },
+                  blNumber: { type: Type.STRING },
+                  bookingRef: { type: Type.STRING },
+                  acidNumber: { type: Type.STRING },
+                  vesselVoyage: { type: Type.STRING },
+                  portOfLoading: { type: Type.STRING },
+                  portOfDischarge: { type: Type.STRING },
+                  incoterms: { type: Type.STRING },
+                  paymentTerms: { type: Type.STRING },
+                  currency: { type: Type.STRING },
+                  seaFreight: { type: Type.NUMBER },
+                  marineInsurance: { type: Type.NUMBER },
+                  itemDescription: { type: Type.STRING },
+                  itemMarks: { type: Type.STRING },
+                  itemHsCode: { type: Type.STRING },
+                  itemSpec: { type: Type.STRING },
+                  itemQty: { type: Type.NUMBER },
+                  itemUnitPrice: { type: Type.NUMBER }
+                }
+              }
+            }
+          }
+        }
+      });
+      let aiResp;
+      try {
+        aiResp = await generateContentWithRetry(() => invokeAssistantJson("gemini-4-hydrogen"), 2);
+      } catch {
+        aiResp = await generateContentWithRetry(() => invokeAssistantJson("gemini-3.5-flash-lite"), 2);
+      }
+      let parsedJson = {};
+      try {
+        parsedJson = JSON.parse((aiResp.text || "{}").trim());
+      } catch {
+        parsedJson = { replyText: aiResp.text || transcript, intent: "chat" };
+      }
+      const parsedFinRaw = parsedJson.parsedFinance && typeof parsedJson.parsedFinance === "object" ? parsedJson.parsedFinance : {};
+      const invRaw = parsedJson.invoiceAction && typeof parsedJson.invoiceAction === "object" ? parsedJson.invoiceAction : {};
+      res.json({
+        ok: true,
+        transcript,
+        replyText: String(parsedJson.replyText || "\u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 \u0637\u0644\u0628\u0643 \u0648\u062A\u0646\u0641\u064A\u0630\u0647 \u0639\u0628\u0631 \u0645\u0633\u0627\u0639\u062F \u0628\u0627\u0633\u0637 \u0627\u0644\u0630\u0643\u064A.").trim(),
+        intent: String(parsedJson.intent || "chat"),
+        route: String(parsedJson.route || ""),
+        docType: String(parsedJson.docType || ""),
+        parsed: {
+          transcript,
+          amountEGP: Number(parsedFinRaw.amountEGP || invRaw.itemUnitPrice || 0) || 0,
+          partyName: String(parsedFinRaw.partyName || invRaw.consigneeName || "").trim(),
+          purpose: String(parsedFinRaw.purpose || invRaw.itemDescription || transcript).trim(),
+          originLabel: String(parsedFinRaw.originLabel || parsedFinRaw.purpose || transcript).trim(),
+          direction: parsedFinRaw.direction === "outflow" ? "outflow" : "inflow",
+          category: String(parsedFinRaw.category || "other"),
+          urgency: parsedFinRaw.urgency === "emergency" || parsedFinRaw.urgency === "urgent" ? parsedFinRaw.urgency : "normal"
+        },
+        invoiceAction: {
+          consigneeName: String(invRaw.consigneeName || "").trim(),
+          consigneeAddress: String(invRaw.consigneeAddress || "").trim(),
+          consigneeVat: String(invRaw.consigneeVat || "").trim(),
+          notifyPartyName: String(invRaw.notifyPartyName || "").trim(),
+          blNumber: String(invRaw.blNumber || "").trim(),
+          bookingRef: String(invRaw.bookingRef || "").trim(),
+          acidNumber: String(invRaw.acidNumber || "").trim(),
+          vesselVoyage: String(invRaw.vesselVoyage || "").trim(),
+          portOfLoading: String(invRaw.portOfLoading || "").trim(),
+          portOfDischarge: String(invRaw.portOfDischarge || "").trim(),
+          incoterms: String(invRaw.incoterms || "").trim(),
+          paymentTerms: String(invRaw.paymentTerms || "").trim(),
+          currency: String(invRaw.currency || "").trim(),
+          seaFreight: Number(invRaw.seaFreight || 0) || 0,
+          marineInsurance: Number(invRaw.marineInsurance || 0) || 0,
+          itemDescription: String(invRaw.itemDescription || "").trim(),
+          itemMarks: String(invRaw.itemMarks || "").trim(),
+          itemHsCode: String(invRaw.itemHsCode || "").trim(),
+          itemSpec: String(invRaw.itemSpec || "").trim(),
+          itemQty: Number(invRaw.itemQty || 0) || 0,
+          itemUnitPrice: Number(invRaw.itemUnitPrice || 0) || 0
+        }
+      });
+    } catch (err) {
+      const status = typeof err === "object" && err !== null && "status" in err && typeof err.status === "number" ? err.status : 502;
+      const errMsg = err instanceof Error ? err.message : "Smart voice assistant failed";
+      const safeMsg = sanitizeAiRouteError(errMsg);
+      console.error("[api/ai/voice-assistant] error:", status, errMsg);
+      res.status(status >= 400 && status < 600 ? status : 502).json({
+        ok: false,
+        messageAr: `\u062A\u0639\u0630\u0631 \u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0645\u0633\u0627\u0639\u062F \u0627\u0644\u0635\u0648\u062A\u064A \u0627\u0644\u0630\u0643\u064A: ${safeMsg}`,
+        messageEn: "Unable to run smart voice assistant right now. Please try again."
+      });
+    }
+  });
+  mountGeminiStudioRoutes(app);
   function appendOwnerFinanceAudit(entry) {
     const rec = {
       ...entry,
-      logId: `OFA-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+      logId: `OFA-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
       createdAt: (/* @__PURE__ */ new Date()).toISOString()
     };
     securityState.ownerFinance.auditLogs.unshift(rec);
@@ -5989,7 +7948,7 @@ async function createConfiguredApp() {
   function syncBolRowFromMutation(row) {
     const newRow = {
       ...row,
-      rowId: `BOL-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+      rowId: `BOL-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
       updatedAt: (/* @__PURE__ */ new Date()).toISOString()
     };
     securityState.ownerFinance.bolRows.unshift(newRow);
@@ -6014,7 +7973,7 @@ async function createConfiguredApp() {
     const originLabel = String(params.originLabel || params.purpose || "\u0645\u062A\u062D\u0635\u0644\u0627\u062A \u0646\u0634\u0627\u0637 \u0628\u0627\u0633\u0637").trim().slice(0, 180);
     const urgency = params.urgency === "urgent" || params.urgency === "emergency" ? params.urgency : "normal";
     const entry = {
-      entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+      entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
       direction: "inflow",
       sourceOrBeneficiary: String(params.source || "\u0645\u0628\u064A\u0639\u0627\u062A \u0628\u0627\u0633\u0637").trim().slice(0, 160),
       purpose: String(params.purpose || "\u062A\u062D\u0635\u064A\u0644 \u0637\u0644\u0628").trim().slice(0, 280),
@@ -6043,7 +8002,7 @@ async function createConfiguredApp() {
         (securityState.ownerFinance.lockedTreasury.balanceEGP || 0) + lockedSlice
       );
       securityState.ownerFinance.lockedTreasury.transfers.unshift({
-        transferId: `LKT-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+        transferId: `LKT-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
         sourceEntryId: entry.entryId,
         sourceLabel: `${entry.sourceOrBeneficiary} \u2014 ${originLabel}`,
         netProfitBaseEGP: netEGP,
@@ -6245,7 +8204,7 @@ async function createConfiguredApp() {
     }
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     const report = {
-      reportId: `AMA-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+      reportId: `AMA-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
       generatedAt: nowIso,
       cycleDays: 45,
       totalEntriesReviewed: scopeEntries.length,
@@ -6266,7 +8225,7 @@ async function createConfiguredApp() {
       securityState.ownerFinance.aiManagerAuditReports = securityState.ownerFinance.aiManagerAuditReports.slice(0, 50);
     }
     securityState.ownerFinance.ownerAuditAlerts.unshift({
-      alertId: `OAL-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+      alertId: `OAL-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
       titleAr: autoTriggered ? "\u062A\u0642\u0631\u064A\u0631 \u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0630\u0643\u064A\u0629 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A (\u062F\u0648\u0631\u0629 45 \u064A\u0648\u0645\u0627\u064B)" : "\u062A\u0642\u0631\u064A\u0631 \u0641\u062D\u0635 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A \u0644\u062E\u0632\u064A\u0646\u0629 \u0627\u0644\u0645\u062F\u0631\u0627\u0621 \u0627\u0644\u0645\u0627\u0644\u064A\u064A\u0646",
       bodyAr: report.summaryAr,
       severity: flaggedCount > 0 ? "warning" : "info",
@@ -6367,7 +8326,7 @@ async function createConfiguredApp() {
     }
     const email = BOOTSTRAPPED_OWNER_EMAIL;
     const existing = securityState.accountsByEmail[email];
-    const salt = crypto2.randomBytes(16).toString("hex");
+    const salt = crypto3.randomBytes(16).toString("hex");
     const passwordHash = hashOwnerPin(newPassword, salt);
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     const updatedAcct = {
@@ -6376,7 +8335,6 @@ async function createConfiguredApp() {
       username: existing?.username || "hamza",
       usernameAliases: existing?.usernameAliases || ["hamzaelhelaly08", "owner", "admin"],
       employeeCode: existing?.employeeCode || "GOV-OWNER-01",
-      canApproveHabe: true,
       phone: existing?.phone || "+201010430347",
       fullName: existing?.fullName || "\u062D\u0645\u0632\u0629 \u0627\u0644\u0647\u0644\u0627\u0644\u064A (\u0627\u0644\u0645\u0627\u0644\u0643)",
       passwordSalt: salt,
@@ -6386,7 +8344,7 @@ async function createConfiguredApp() {
       approvalStatus: "approved",
       tenantId: existing?.tenantId || "",
       customPermissions: existing?.customPermissions || [],
-      businessName: existing?.businessName || "BASIT | H-A-B-E Governance",
+      businessName: existing?.businessName || "BASIT | Group Governance",
       commercialRegRef: existing?.commercialRegRef || "GOV-OWNER-01",
       city: existing?.city || "\u0627\u0644\u0642\u0627\u0647\u0631\u0629",
       countryCode: existing?.countryCode || "EG",
@@ -6421,7 +8379,7 @@ async function createConfiguredApp() {
     const pickBlock = (len) => {
       let out = "";
       for (let i = 0; i < len; i += 1) {
-        out += alphabet[crypto2.randomInt(0, alphabet.length)];
+        out += alphabet[crypto3.randomInt(0, alphabet.length)];
       }
       return out;
     };
@@ -6470,7 +8428,7 @@ async function createConfiguredApp() {
     const nowIso = new Date(nowMs).toISOString();
     const expiresAt = expiresDays ? new Date(nowMs + expiresDays * 24 * 60 * 60 * 1e3).toISOString() : null;
     const record = {
-      codeId: `AC-${nowMs.toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+      codeId: `AC-${nowMs.toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
       code,
       label,
       assignedRole,
@@ -6657,14 +8615,13 @@ async function createConfiguredApp() {
     }
     const canonicalRole = matched.assignedRole === "basit_admin" ? "platform_admin" : "customer";
     const existingAcct = securityState.accountsByEmail[memberEmail];
-    const uid = existingAcct?.uid || `act_${crypto2.createHash("sha256").update(`${matched.codeId}:${useIndex}:${memberEmail}`).digest("hex").slice(0, 20)}`;
+    const uid = existingAcct?.uid || `act_${crypto3.createHash("sha256").update(`${matched.codeId}:${useIndex}:${memberEmail}`).digest("hex").slice(0, 20)}`;
     const memberAcct = {
       uid,
       email: memberEmail,
       username: existingAcct?.username || `basit_${uid.slice(4, 10)}`,
       usernameAliases: existingAcct?.usernameAliases || [],
       employeeCode: matched.code,
-      canApproveHabe: existingAcct?.canApproveHabe || false,
       phone: phoneInput || existingAcct?.phone || "",
       fullName: effectiveName,
       passwordSalt: existingAcct?.passwordSalt || "",
@@ -6687,14 +8644,13 @@ async function createConfiguredApp() {
     matched.lastRedeemedAt = nowIso;
     matched.updatedAt = nowIso;
     matched.redeemedByLabels = [`${effectiveName}${phoneInput ? ` (${phoneInput})` : ""}`, ...matched.redeemedByLabels].slice(0, 50);
-    const token = crypto2.randomBytes(32).toString("base64url");
+    const token = crypto3.randomBytes(32).toString("base64url");
     const session = {
       sessionId: token,
       email: memberAcct.email,
       uid: memberAcct.uid,
       username: memberAcct.username,
       employeeCode: matched.code,
-      canApproveHabe: isHabeApproverAccount(memberAcct.email, memberAcct),
       fullName: memberAcct.fullName,
       authKind: "password",
       role: resolveCanonicalToLegacyServerRole(memberAcct.canonicalRole),
@@ -6714,8 +8670,8 @@ async function createConfiguredApp() {
     if (matched.grantBasitCard) {
       const subjectKey = `auth:${memberAcct.uid.toLowerCase()}`;
       const existingCard = securityState.basetCards[subjectKey];
-      const cardNumber = existingCard?.cardNumber || `BASET-FAM-${crypto2.randomInt(1e3, 9999)}-${crypto2.randomInt(1e3, 9999)}`;
-      const cardId = existingCard?.cardId || `BC-${crypto2.randomBytes(4).toString("hex").toUpperCase()}`;
+      const cardNumber = existingCard?.cardNumber || `BASET-FAM-${crypto3.randomInt(1e3, 9999)}-${crypto3.randomInt(1e3, 9999)}`;
+      const cardId = existingCard?.cardId || `BC-${crypto3.randomBytes(4).toString("hex").toUpperCase()}`;
       issuedCard = {
         cardId,
         subjectKey,
@@ -6758,7 +8714,7 @@ async function createConfiguredApp() {
   });
   app.post("/api/owner-finance/webauthn/challenge", requireStrictAppOwnerSession, (req, res) => {
     const sess = req.authSession;
-    const challenge = crypto2.randomBytes(32).toString("base64url");
+    const challenge = crypto3.randomBytes(32).toString("base64url");
     sess.webauthnChallenge = challenge;
     sessionStore.set(sess.sessionId, sess);
     res.json({
@@ -7059,7 +9015,7 @@ async function createConfiguredApp() {
       const allowedCats = /* @__PURE__ */ new Set(["salaries", "raw_materials", "marketing", "commissions", "logistics", "other"]);
       const expenseCategory = body.expenseCategory && allowedCats.has(body.expenseCategory) ? body.expenseCategory : "other";
       const entry = {
-        entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+        entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
         direction: "outflow",
         sourceOrBeneficiary,
         purpose,
@@ -7225,7 +9181,7 @@ async function createConfiguredApp() {
     }
     const invoiceNumber = `PUR-${Date.now().toString().slice(-6)}`;
     const invoice = {
-      invoiceId: `PINV-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+      invoiceId: `PINV-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
       invoiceNumber,
       supplierName,
       supplierScope,
@@ -7251,7 +9207,7 @@ async function createConfiguredApp() {
     if (paidEGP > 0) {
       securityState.ownerFinance.accounts[channel] = round2((securityState.ownerFinance.accounts[channel] || 0) - paidEGP);
       securityState.ownerFinance.entries.unshift({
-        entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+        entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
         direction: "outflow",
         sourceOrBeneficiary: supplierName,
         purpose: `\u0633\u062F\u0627\u062F \u0641\u0627\u062A\u0648\u0631\u0629 \u0645\u0634\u062A\u0631\u064A\u0627\u062A (${invoiceNumber}) \u2014 ${stockItem.nameAr}`,
@@ -7271,7 +9227,7 @@ async function createConfiguredApp() {
     }
     if (remainingEGP > 0) {
       securityState.ownerFinance.payables.unshift({
-        payableId: `PAY-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+        payableId: `PAY-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
         supplierName,
         purpose: `\u0645\u062A\u0628\u0642\u064A \u0641\u0627\u062A\u0648\u0631\u0629 \u0645\u0634\u062A\u0631\u064A\u0627\u062A ${invoiceNumber} (${stockItem.nameAr})`,
         supplierScope,
@@ -7345,7 +9301,7 @@ async function createConfiguredApp() {
     } else {
       securityState.ownerFinance.accounts[channel] = round2((securityState.ownerFinance.accounts[channel] || 0) + refundAmountEGP);
       securityState.ownerFinance.entries.unshift({
-        entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+        entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
         direction: "inflow",
         sourceOrBeneficiary: invoice.supplierName,
         purpose: `\u0627\u0633\u062A\u0631\u062F\u0627\u062F \u0646\u0642\u062F\u064A \u0644\u0645\u0631\u062A\u062C\u0639 \u0645\u0634\u062A\u0631\u064A\u0627\u062A (${invoice.invoiceNumber})`,
@@ -7364,7 +9320,7 @@ async function createConfiguredApp() {
       });
     }
     const retRecord = {
-      returnId: `PRET-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+      returnId: `PRET-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
       invoiceId: invoice.invoiceId,
       invoiceNumber: invoice.invoiceNumber,
       supplierName: invoice.supplierName,
@@ -7418,7 +9374,7 @@ async function createConfiguredApp() {
     const glAccountCode = partyType === "supplier" ? `2100-AP -> ${channel === "treasury" ? "1010-CASH" : "1020-BANK"}` : `${channel === "treasury" ? "1010-CASH" : "1020-BANK"} -> 1200-AR`;
     const refCode = `PMT-${Date.now().toString().slice(-6)}`;
     const payment = {
-      paymentId: `PAYREC-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+      paymentId: `PAYREC-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
       partyType,
       partyName,
       direction,
@@ -7434,7 +9390,7 @@ async function createConfiguredApp() {
     if (partyType === "supplier") {
       securityState.ownerFinance.accounts[channel] = round2((securityState.ownerFinance.accounts[channel] || 0) - amountEGP);
       securityState.ownerFinance.entries.unshift({
-        entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+        entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
         direction: "outflow",
         sourceOrBeneficiary: partyName,
         purpose: payment.notes || `\u0633\u062F\u0627\u062F \u062F\u0641\u0639\u0629 \u0645\u0648\u0631\u062F (${refCode})`,
@@ -7691,8 +9647,8 @@ async function createConfiguredApp() {
     if (apiKey && emergencyItems.length > 0) {
       try {
         const genaiPkg = ["@google", "genai"].join("/");
-        const { GoogleGenAI } = await import(genaiPkg);
-        const ai = new GoogleGenAI({ apiKey, httpOptions: { headers: { "User-Agent": "aistudio-build" } } });
+        const { GoogleGenAI: GoogleGenAI2 } = await import(genaiPkg);
+        const ai = new GoogleGenAI2({ apiKey, httpOptions: { headers: { "User-Agent": "aistudio-build" } } });
         const resp = await ai.models.generateContent({
           model: "gemini-4-hydrogen",
           contents: `\u0623\u0646\u062A \u0627\u0644\u0645\u0633\u062A\u0634\u0627\u0631 \u0627\u0644\u0645\u0627\u0644\u064A \u0644\u0644\u0637\u0648\u0627\u0631\u0626 \u0641\u064A \u0634\u0631\u0643\u0629 \u0628\u0627\u0633\u0637. \u0623\u0639\u0637\u0650 \u062A\u0648\u0635\u064A\u0629 \u0639\u0631\u0628\u064A\u0629 \u0645\u062E\u062A\u0635\u0631\u0629 \u062C\u062F\u0627\u064B (\u0633\u0637\u0631\u064A\u0646 \u0641\u0642\u0637) \u0644\u062A\u0631\u062A\u064A\u0628 \u0623\u0648\u0644\u0648\u064A\u0629 \u0627\u0644\u0633\u062F\u0627\u062F \u0628\u0646\u0627\u0621\u064B \u0639\u0644\u0649:
@@ -7752,7 +9708,7 @@ async function createConfiguredApp() {
       return;
     }
     const existingSlot = activeManagers.find((m) => m.slotNumber === slotNumber);
-    const salt = crypto2.randomBytes(16).toString("hex");
+    const salt = crypto3.randomBytes(16).toString("hex");
     const hash = hashOwnerPin(password, salt);
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     if (existingSlot) {
@@ -7861,8 +9817,8 @@ async function createConfiguredApp() {
     if (apiKey) {
       try {
         const genaiPkg = ["@google", "genai"].join("/");
-        const { GoogleGenAI } = await import(genaiPkg);
-        const ai = new GoogleGenAI({ apiKey, httpOptions: { headers: { "User-Agent": "aistudio-build" } } });
+        const { GoogleGenAI: GoogleGenAI2 } = await import(genaiPkg);
+        const ai = new GoogleGenAI2({ apiKey, httpOptions: { headers: { "User-Agent": "aistudio-build" } } });
         const sampleEntries = securityState.ownerFinance.managerSubTreasuryEntries.slice(0, 40);
         const resp = await ai.models.generateContent({
           model: "gemini-4-hydrogen",
@@ -7914,7 +9870,7 @@ ${JSON.stringify(sampleEntries)}`
     }
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     const rec = {
-      receivableId: `RCV-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+      receivableId: `RCV-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
       clientName,
       purpose,
       totalAmountEGP,
@@ -7987,7 +9943,7 @@ ${JSON.stringify(sampleEntries)}`
     }
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     const payRec = {
-      payableId: `PAY-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+      payableId: `PAY-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
       supplierName,
       purpose,
       supplierScope: body.supplierScope === "internal_platform" ? "internal_platform" : "external_supplier",
@@ -8031,7 +9987,7 @@ ${JSON.stringify(sampleEntries)}`
     rec.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     securityState.ownerFinance.entries.unshift({
-      entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+      entryId: `OFE-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
       direction: "outflow",
       sourceOrBeneficiary: rec.supplierName,
       purpose: `\u0633\u062F\u0627\u062F \u062F\u0641\u0639\u0629 \u0645\u0648\u0631\u062F: ${rec.purpose}`,
@@ -8111,7 +10067,7 @@ ${JSON.stringify(sampleEntries)}`
     passwordLoginFailStore.delete(rateKey);
     acct.lastLoginAt = new Date(nowMs).toISOString();
     saveSecurityState(securityState);
-    const token = crypto2.randomBytes(32).toString("base64url");
+    const token = crypto3.randomBytes(32).toString("base64url");
     const fmSess = {
       sessionId: token,
       managerId: acct.managerId,
@@ -8167,7 +10123,7 @@ ${JSON.stringify(sampleEntries)}`
       res.status(400).json({ ok: false, messageAr: "\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062C\u062F\u064A\u062F\u0629 \u064A\u062C\u0628 \u0623\u0646 \u062A\u0643\u0648\u0646 8 \u0623\u062D\u0631\u0641/\u0623\u0631\u0642\u0627\u0645 \u0642\u0648\u064A\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644." });
       return;
     }
-    const nextSalt = crypto2.randomBytes(16).toString("hex");
+    const nextSalt = crypto3.randomBytes(16).toString("hex");
     acct.passwordSalt = nextSalt;
     acct.passwordHash = hashOwnerPin(newPassword, nextSalt);
     acct.mustChangePassword = false;
@@ -8238,7 +10194,7 @@ ${JSON.stringify(sampleEntries)}`
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     const entryDate = /^\d{4}-\d{2}-\d{2}$/.test(String(body.entryDate || "")) ? String(body.entryDate) : nowIso.slice(0, 10);
     const entry = {
-      entryId: `MSE-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+      entryId: `MSE-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
       managerId: sess.managerId,
       managerUsername: sess.username,
       managerName: sess.fullName,
@@ -8296,13 +10252,13 @@ ${JSON.stringify(sampleEntries)}`
     if (!apiKey) {
       res.status(503).json({
         ok: false,
-        messageAr: "\u062E\u062F\u0645\u0629 \u0627\u0644\u062A\u062D\u0648\u064A\u0644 \u0627\u0644\u0635\u0648\u062A\u064A \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A \u063A\u064A\u0631 \u0645\u062A\u0627\u062D\u0629 \u0644\u0639\u062F\u0645 \u0636\u0628\u0637 GEMINI_API_KEY \u0639\u0644\u0649 \u0627\u0644\u062E\u0627\u062F\u0645."
+        messageAr: "\u062E\u062F\u0645\u0629 \u0627\u0644\u062A\u062D\u0648\u064A\u0644 \u0627\u0644\u0635\u0648\u062A\u064A \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A \u063A\u064A\u0631 \u0645\u0647\u064A\u0623\u0629 \u062D\u0627\u0644\u064A\u0627\u064B \u0639\u0644\u0649 \u0627\u0644\u062E\u0627\u062F\u0645."
       });
       return;
     }
     const body = req.body || {};
     const audioBase64 = typeof body.audioBase64 === "string" ? body.audioBase64.trim() : "";
-    const mimeType = typeof body.mimeType === "string" && body.mimeType.startsWith("audio/") ? body.mimeType.split(";")[0].trim() : "audio/webm";
+    const mimeType = normalizeAudioMimeType(body.mimeType);
     let transcript = typeof body.textTranscript === "string" ? body.textTranscript.trim().slice(0, 2e3) : "";
     if (!audioBase64 && !transcript) {
       res.status(400).json({ ok: false, messageAr: "\u064A\u0631\u062C\u0649 \u062A\u0633\u062C\u064A\u0644 \u0631\u0633\u0627\u0644\u0629 \u0635\u0648\u062A\u064A\u0629 \u0623\u0648 \u062A\u0645\u0631\u064A\u0631 \u0646\u0635 \u0627\u0644\u0643\u0644\u0627\u0645." });
@@ -8314,56 +10270,67 @@ ${JSON.stringify(sampleEntries)}`
     }
     try {
       const genaiPkg = ["@google", "genai"].join("/");
-      const { GoogleGenAI, Type } = await import(genaiPkg);
-      const ai = new GoogleGenAI({
+      const { GoogleGenAI: GoogleGenAI2, Type } = await import(genaiPkg);
+      const ai = new GoogleGenAI2({
         apiKey,
         httpOptions: { headers: { "User-Agent": "aistudio-build" } }
       });
       if (audioBase64) {
         const cleanBase64 = audioBase64.includes(",") ? audioBase64.split(",").pop() || "" : audioBase64;
-        const transcribeResp = await ai.models.generateContent({
-          model: "gemini-3.5-transcribe",
-          contents: {
-            parts: [
-              {
-                inlineData: {
-                  mimeType,
-                  data: cleanBase64
+        if (!cleanBase64) {
+          res.status(400).json({ ok: false, messageAr: "\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0635\u0648\u062A \u0627\u0644\u0645\u0631\u0633\u0644\u0629 \u0641\u0627\u0631\u063A\u0629." });
+          return;
+        }
+        const transcribeResp = await generateContentWithRetry(
+          () => ai.models.generateContent({
+            model: "gemini-4-hydrogen",
+            contents: {
+              parts: [
+                {
+                  inlineData: {
+                    mimeType,
+                    data: cleanBase64
+                  }
+                },
+                {
+                  text: "\u062D\u0648\u0651\u0644 \u0627\u0644\u0643\u0644\u0627\u0645 \u0627\u0644\u0635\u0648\u062A\u064A \u0628\u062F\u0642\u0629 \u062A\u0627\u0645\u0629 \u0625\u0644\u0649 \u0646\u0635 \u0648\u0627\u0636\u062D \u0643\u0645\u0627 \u0646\u0637\u0642\u0647 \u0627\u0644\u0645\u062A\u062D\u062F\u062B \u062F\u0648\u0646 \u0625\u0636\u0627\u0641\u0629 \u062A\u0639\u0644\u064A\u0642\u0627\u062A. \u0625\u0630\u0627 \u0643\u0627\u0646 \u0627\u0644\u062A\u0633\u062C\u064A\u0644 \u0635\u0627\u0645\u062A\u0627\u064B \u0623\u0648 \u0628\u062F\u0648\u0646 \u0643\u0644\u0627\u0645 \u0648\u0627\u0636\u062D \u0623\u062C\u0628 \u0641\u0642\u0637 \u0628\u0640: [SILENT]"
                 }
-              },
-              {
-                text: "\u062D\u0648\u0651\u0644 \u0627\u0644\u0643\u0644\u0627\u0645 \u0627\u0644\u0635\u0648\u062A\u064A \u0628\u062F\u0642\u0629 \u062A\u0627\u0645\u0629 \u0625\u0644\u0649 \u0646\u0635 \u0639\u0631\u0628\u064A \u0648\u0627\u0636\u062D \u0643\u0645\u0627 \u0646\u0637\u0642\u0647 \u0627\u0644\u0645\u062A\u062D\u062F\u062B \u062F\u0648\u0646 \u0625\u0636\u0627\u0641\u0629 \u062A\u0639\u0644\u064A\u0642\u0627\u062A."
-              }
-            ]
-          }
-        });
-        transcript = (transcribeResp.text || "").trim();
+              ]
+            }
+          })
+        );
+        const spoken = (transcribeResp.text || "").trim();
+        if (spoken && spoken.toUpperCase() !== "[SILENT]" && spoken.toUpperCase() !== "SILENT") {
+          transcript = spoken;
+        }
       }
       if (!transcript) {
         res.status(422).json({ ok: false, messageAr: "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u062A\u0639\u0631\u0641 \u0639\u0644\u0649 \u0643\u0644\u0627\u0645 \u0648\u0627\u0636\u062D \u0641\u064A \u0627\u0644\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u0635\u0648\u062A\u064A." });
         return;
       }
-      const parseResp = await ai.models.generateContent({
-        model: "gemini-4-hydrogen",
-        contents: `\u0627\u0633\u062A\u062E\u0631\u062C \u0627\u0644\u062D\u0642\u0648\u0644 \u0627\u0644\u0645\u0627\u0644\u064A\u0629 \u0645\u0646 \u0627\u0644\u062C\u0645\u0644\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629 \u0641\u064A \u0646\u0638\u0627\u0645 \u0628\u0627\u0633\u0637 \u0627\u0644\u0645\u062D\u0627\u0633\u0628\u064A (\u0633\u064A\u0627\u0642 \u0627\u0644\u0634\u0627\u0634\u0629: ${String(body.context || "\u0639\u0627\u0645")}):
+      const parseResp = await generateContentWithRetry(
+        () => ai.models.generateContent({
+          model: "gemini-4-hydrogen",
+          contents: `\u0627\u0633\u062A\u062E\u0631\u062C \u0627\u0644\u062D\u0642\u0648\u0644 \u0627\u0644\u0645\u0627\u0644\u064A\u0629 \u0645\u0646 \u0627\u0644\u062C\u0645\u0644\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629 \u0641\u064A \u0646\u0638\u0627\u0645 \u0628\u0627\u0633\u0637 \u0627\u0644\u0645\u062D\u0627\u0633\u0628\u064A (\u0633\u064A\u0627\u0642 \u0627\u0644\u0634\u0627\u0634\u0629: ${String(body.context || "\u0639\u0627\u0645")}):
 "${transcript}"`,
-        config: {
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              transcript: { type: Type.STRING },
-              amountEGP: { type: Type.NUMBER },
-              partyName: { type: Type.STRING },
-              purpose: { type: Type.STRING },
-              originLabel: { type: Type.STRING },
-              direction: { type: Type.STRING },
-              category: { type: Type.STRING },
-              urgency: { type: Type.STRING }
+          config: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
+                transcript: { type: Type.STRING },
+                amountEGP: { type: Type.NUMBER },
+                partyName: { type: Type.STRING },
+                purpose: { type: Type.STRING },
+                originLabel: { type: Type.STRING },
+                direction: { type: Type.STRING },
+                category: { type: Type.STRING },
+                urgency: { type: Type.STRING }
+              }
             }
           }
-        }
-      });
+        })
+      );
       let extracted = { transcript };
       try {
         extracted = JSON.parse((parseResp.text || "{}").trim());
@@ -8394,17 +10361,18 @@ ${JSON.stringify(sampleEntries)}`
         }
       });
     } catch (err) {
+      const status = typeof err === "object" && err !== null && "status" in err && typeof err.status === "number" ? err.status : 502;
       const errMsg = err instanceof Error ? err.message : "Voice transcription failed";
-      console.error("[api/finance/voice-transcribe] error:", errMsg);
-      res.status(502).json({
+      console.error("[api/finance/voice-transcribe] error:", status, errMsg);
+      res.status(status >= 400 && status < 600 ? status : 502).json({
         ok: false,
-        messageAr: `\u062A\u0639\u0630\u0631 \u0645\u0639\u0627\u0644\u062C\u0629 \u0627\u0644\u0635\u0648\u062A \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A: ${errMsg}`
+        messageAr: `\u062A\u0639\u0630\u0631 \u0645\u0639\u0627\u0644\u062C\u0629 \u0627\u0644\u0635\u0648\u062A \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A: ${sanitizeAiRouteError(errMsg)}`
       });
     }
   });
   const BASET_CARD_COOKIE_NAME = "baset_card_token";
   function signBasetCardSid(sid) {
-    const mac = crypto2.createHmac("sha256", SERVER_SECRET).update(`baset-card:${sid}`).digest("hex");
+    const mac = crypto3.createHmac("sha256", SERVER_SECRET).update(`baset-card:${sid}`).digest("hex");
     return `${sid}.${mac}`;
   }
   function verifyBasetCardToken(rawToken) {
@@ -8416,7 +10384,7 @@ ${JSON.stringify(sampleEntries)}`
     if (!/^[a-zA-Z0-9_-]{8,64}$/.test(sid) || !/^[a-f0-9]{64}$/.test(sig)) {
       return null;
     }
-    const expected = crypto2.createHmac("sha256", SERVER_SECRET).update(`baset-card:${sid}`).digest("hex");
+    const expected = crypto3.createHmac("sha256", SERVER_SECRET).update(`baset-card:${sid}`).digest("hex");
     return timingSafeHexEquals(sig, expected) ? sid : null;
   }
   function setBasetCardCookie(req, res, signedToken) {
@@ -8517,7 +10485,7 @@ ${JSON.stringify(sampleEntries)}`
     let subjectKey = resolved.subjectKey;
     let issuedToken = null;
     if (!subjectKey) {
-      const sid = crypto2.randomBytes(16).toString("base64url");
+      const sid = crypto3.randomBytes(16).toString("base64url");
       subjectKey = `member:${sid}`;
       issuedToken = signBasetCardSid(sid);
       setBasetCardCookie(req, res, issuedToken);
@@ -8569,10 +10537,10 @@ ${JSON.stringify(sampleEntries)}`
     } else if (submittedCode) {
       matchedActivationCode = securityState.activationCodes.find((c) => c.code === submittedCode) || await lookupFirestoreActivationCode(submittedCode);
     }
-    const cardSerialBlockA = crypto2.randomInt(1e3, 9999);
-    const cardSerialBlockB = crypto2.randomInt(1e3, 9999);
+    const cardSerialBlockA = crypto3.randomInt(1e3, 9999);
+    const cardSerialBlockB = crypto3.randomInt(1e3, 9999);
     const cardNumber = existing?.cardNumber || `BASET-FAM-${cardSerialBlockA}-${cardSerialBlockB}`;
-    const cardId = existing?.cardId || `BC-${crypto2.randomBytes(4).toString("hex").toUpperCase()}`;
+    const cardId = existing?.cardId || `BC-${crypto3.randomBytes(4).toString("hex").toUpperCase()}`;
     const qrPayload = `BASET:FAM:${cardNumber}:10PCT:VERIFIED`;
     if (matchedActivationCode && submittedCode && matchedActivationCode.code !== (session?.employeeCode || "").toUpperCase()) {
       matchedActivationCode.usedCount += 1;
@@ -8636,7 +10604,7 @@ ${JSON.stringify(sampleEntries)}`
       return;
     }
     const redemption = {
-      redemptionId: `RED-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+      redemptionId: `RED-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
       subjectKey,
       cardNumber: card.cardNumber,
       destination,
@@ -8708,7 +10676,7 @@ ${JSON.stringify(sampleEntries)}`
     const country = rawCountry === "QA" || rawCountry === "OM" || rawCountry === "GB" ? rawCountry : "EG";
     const providedId = String(body.id || "").trim().toUpperCase();
     const isEmergencyReq = providedId.startsWith("EMG-") || String(body.serviceCategory || "").includes("\u0637\u0648\u0627\u0631\u0626") || String(body.notes || "").includes("\u0637\u0648\u0627\u0631\u0626");
-    const safeId = /^(QT|TST|KTC|EMG)-2026-[A-Z0-9]{4,8}$/.test(providedId) && !securityState.clientRequests.some((r) => r.id === providedId) ? providedId : `${reqType === "join_kitchen" ? "KTC" : isEmergencyReq ? "EMG" : "QT"}-2026-${crypto2.randomInt(1e3, 9999)}`;
+    const safeId = /^(QT|TST|KTC|EMG)-2026-[A-Z0-9]{4,8}$/.test(providedId) && !securityState.clientRequests.some((r) => r.id === providedId) ? providedId : `${reqType === "join_kitchen" ? "KTC" : isEmergencyReq ? "EMG" : "QT"}-2026-${crypto3.randomInt(1e3, 9999)}`;
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     const record = {
       id: safeId,
@@ -9074,35 +11042,11 @@ ${JSON.stringify(sampleEntries)}`
         source: "account"
       });
     }
-    if (tenant.tenantId === "tenant_client_habe") {
-      for (const emp of getMergedHabeEmployees()) {
-        const key = (emp.code || emp.id).toUpperCase();
-        if (rosterMap.has(key)) continue;
-        const card = findMatchedCard({
-          email: emp.email,
-          code: emp.code,
-          phone: emp.phone
-        });
-        if (card) matchedCardIds.add(card.cardId);
-        rosterMap.set(key, {
-          rosterId: emp.id,
-          fullName: emp.name,
-          departmentOrRole: emp.department || "\u0645\u0648\u0638\u0641 \u0645\u062A\u0639\u0627\u0642\u062F",
-          employeeCode: emp.code,
-          phone: emp.phone || "",
-          email: emp.email || "",
-          cardStatus: card && card.status === "active" ? "active" : "inactive",
-          cardNumber: card && card.status === "active" ? card.cardNumber : null,
-          activatedAt: card && card.status === "active" ? card.activatedAt : null,
-          source: "corporate_roster"
-        });
-      }
-    }
     for (const card of allCards) {
       if (matchedCardIds.has(card.cardId)) continue;
       const entityLower = (card.entityName || "").toLowerCase();
       const tenantNameLower = tenant.name.toLowerCase();
-      const belongsToTenant = entityLower === tenantNameLower || tenant.tenantId === "tenant_client_habe" && (entityLower.includes("ha-be") || entityLower.includes("\u0647\u0627-\u0628\u064A")) || caller.isGovernance && entityLower.includes(tenantNameLower.slice(0, 8));
+      const belongsToTenant = entityLower === tenantNameLower || caller.isGovernance && entityLower.includes(tenantNameLower.slice(0, 8));
       if (!belongsToTenant) continue;
       const key = card.cardId;
       rosterMap.set(key, {
@@ -9192,7 +11136,7 @@ ${JSON.stringify(sampleEntries)}`
       res.status(403).json({ ok: false, messageAr: "\u0645\u0645\u0646\u0648\u0639: \u0644\u0627 \u064A\u0645\u0643\u0646\u0643 \u0627\u0644\u0625\u0631\u0633\u0627\u0644 \u0628\u0627\u0633\u0645 \u0645\u0646\u0634\u0623\u0629 \u0623\u062E\u0631\u0649." });
       return;
     }
-    const targetTenantId = caller.isGovernance ? requestedTenantId || caller.tenantId || "tenant_client_habe" : caller.tenantId;
+    const targetTenantId = caller.isGovernance ? requestedTenantId || caller.tenantId || "tenant_client_gnh" : caller.tenantId;
     const tenant = targetTenantId ? securityState.tenantsById[targetTenantId] : void 0;
     if (!caller.isGovernance && (caller.approvalStatus !== "approved" || !tenant || tenant.status !== "active")) {
       res.status(403).json({ ok: false, messageAr: "\u064A\u062A\u0637\u0644\u0628 \u0647\u0630\u0627 \u0627\u0644\u0625\u062C\u0631\u0627\u0621 \u062D\u0633\u0627\u0628 \u0639\u0645\u064A\u0644 \u0645\u062A\u0639\u0627\u0642\u062F \u0646\u0634\u0637 \u0648\u0645\u0639\u062A\u0645\u062F." });
@@ -9211,7 +11155,7 @@ ${JSON.stringify(sampleEntries)}`
     }
     const nowIso = (/* @__PURE__ */ new Date()).toISOString();
     const claim = {
-      claimId: `CLM-${Date.now().toString(36).toUpperCase()}-${crypto2.randomBytes(2).toString("hex").toUpperCase()}`,
+      claimId: `CLM-${Date.now().toString(36).toUpperCase()}-${crypto3.randomBytes(2).toString("hex").toUpperCase()}`,
       tenantId: tenant.tenantId,
       tenantName: tenant.name,
       offerId,
@@ -9249,6 +11193,15 @@ ${JSON.stringify(sampleEntries)}`
     baseDir: __dirname,
     resolveSessionOrFirebaseBearer,
     resolveEffectiveCallerAccount
+  });
+  mountDailyRewardsRoutes(app, {
+    getState: () => securityState.dailyRewards,
+    saveState: () => saveSecurityState(securityState),
+    resolveSessionOrFirebaseBearer,
+    isStrictOwnerOrAdmin: (session) => Boolean(
+      session && (session.email.toLowerCase() === BOOTSTRAPPED_OWNER_EMAIL || session.canonicalRole === "super_admin" || session.role === "owner")
+    ),
+    getBasetCardBySubject: (subjectKey) => securityState.basetCards[subjectKey] || null
   });
   return app;
 }
@@ -9307,6 +11260,28 @@ async function startServer() {
   });
   if (!isProd) {
     try {
+      app.get(["/dev-sw.js", "/dev-dist/sw.js"], (_req, res) => {
+        res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+        res.type("application/javascript; charset=utf-8");
+        res.send(`
+self.addEventListener('install', function () {
+  self.skipWaiting();
+});
+self.addEventListener('activate', function (event) {
+  event.waitUntil((async function () {
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+      await self.registration.unregister();
+      const clients = await self.clients.matchAll({ type: 'window' });
+      clients.forEach(function (client) {
+        if ('navigate' in client) client.navigate(client.url);
+      });
+    } catch (_) {}
+  })());
+});
+`);
+      });
       app.get("/@vite/client", (_req, res) => {
         res.type("application/javascript; charset=utf-8");
         res.send(`
@@ -9397,16 +11372,6 @@ export class ErrorOverlay extends BaseHTMLElement {
         server: { middlewareMode: true, hmr: false, ws: false },
         appType: "spa"
       });
-      app.get(["/habe", "/habe/*"], async (req, res, next) => {
-        try {
-          const htmlPath = path2.resolve(__dirname, "habe.html");
-          const rawHtml = await fs2.promises.readFile(htmlPath, "utf-8");
-          const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
-          res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(transformed);
-        } catch (err) {
-          next(err);
-        }
-      });
       app.use(vite.middlewares);
       mountedViteDev = true;
     } catch (viteErr) {
@@ -9431,14 +11396,6 @@ export class ErrorOverlay extends BaseHTMLElement {
   if (!mountedViteDev) {
     if (hasBuiltDist) {
       app.use(express.static(distDir));
-      app.get(["/habe", "/habe/*"], (_req, res) => {
-        const habePath = path2.join(distDir, "habe.html");
-        if (fs2.existsSync(habePath)) {
-          res.sendFile(habePath);
-          return;
-        }
-        res.sendFile(distIndexPath);
-      });
       app.use((req, res, next) => {
         if (req.method !== "GET" && req.method !== "HEAD") {
           next();
@@ -9465,6 +11422,7 @@ export class ErrorOverlay extends BaseHTMLElement {
   const server = app.listen(port, "0.0.0.0", () => {
     console.log(`\u0627\u0644\u0648\u0637\u0646\u064A\u0629 \u0627\u0644\u0644\u0648\u062C\u0633\u062A\u064A\u0629 \u0627\u0644\u0645\u0627\u0644\u064A\u0629 | BASIT server running on http://0.0.0.0:${port}`);
   });
+  attachGeminiLiveWebSockets(server);
   server.on("error", (err) => {
     console.error("HTTP server listen error:", err);
     process.exit(1);

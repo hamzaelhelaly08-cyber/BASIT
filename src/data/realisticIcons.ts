@@ -43,7 +43,7 @@ import { BASIT_OFFICIAL_LOGO_PNG } from '../components/BasitBrandMark';
 
 /** Official attached BASIT ZERO emblem (render as-is with no border or frame) */
 export const BASIT_ZERO_OFFICIAL_EMBLEM = '/assets/aistudio/image.png__3__cbbd644a.png';
-export const GNH_OFFICIAL_EMBLEM = '/assets/aistudio/Gemini_Generated_Image_ef6bz4ef6bz4ef6b_bd9c7b43.png';
+export const GNH_OFFICIAL_EMBLEM = '/assets/aistudio/gnh_official_icon_transparent.png';
 export const HACCP_OFFICIAL_EMBLEM = '/assets/aistudio/image_51eee4e8.png';
 
 export const REAL_ICON_IMAGES = {

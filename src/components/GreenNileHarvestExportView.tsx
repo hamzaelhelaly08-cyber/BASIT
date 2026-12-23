@@ -31,6 +31,11 @@ import {
 } from 'lucide-react';
 import type { Phase1RfqSubmission } from './Phase1ServicesHub';
 import { submitClientRequestHybrid } from '../services/clientRequestFirestoreService';
+import {
+  GnhExportMembershipCard,
+  GNH_OFFICIAL_LOGO_SRC,
+} from './GnhExportMembershipCard';
+import { GnhExportAppIcon } from './GnhExportAppIcon';
 
 export interface GreenNileHarvestExportViewProps {
   isRtl: boolean;
@@ -78,9 +83,6 @@ interface GnhQuoteCartItem {
   fobUsdPerTon: number;
   image: string;
 }
-
-const GNH_OFFICIAL_LOGO_SRC =
-  '/assets/aistudio/Gemini_Generated_Image_ef6bz4ef6bz4ef6b_bd9c7b43.png';
 
 const GNH_PACKAGING_CATALOG: GnhCropProduct[] = [
   {
@@ -271,9 +273,9 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
     holderName: userDisplayName || '',
     company: '',
     country: 'EG / EU / GCC',
-    tier: 'GOLD EXPORTER',
+    tier: 'PLATINUM EXPORTER MEMBER',
   });
-  const [issuedMemberCode] = useState('GNH-EXP-2026-841');
+  const [issuedMemberCode] = useState('GNH-882410-INTL');
 
   useEffect(() => {
     if (userDisplayName) {
@@ -469,16 +471,10 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
           </button>
         </div>
 
-        {/* Center Brand Crest: GNH + حصاد النيل الأخضر */}
-        <div className="flex flex-col items-center text-center min-w-0 px-1">
-          <div className="w-12 h-9 flex items-center justify-center overflow-hidden">
-            <img
-              src={GNH_OFFICIAL_LOGO_SRC}
-              alt="GNH — Green Nile Harvest"
-              className="w-12 h-12 object-contain"
-            />
-          </div>
-          <h1 className="text-[15px] font-black text-[#68005F] tracking-tight leading-none">
+        {/* Center Brand Crest: Official GNH Squircle Icon + حصاد النيل الأخضر */}
+        <div className="flex flex-col items-center text-center min-w-0 px-1 gap-0.5">
+          <GnhExportAppIcon size={44} showCaption={false} />
+          <h1 className="text-[14px] font-black text-[#063B2B] tracking-tight leading-none">
             {isRtl ? 'حصاد النيل الأخضر' : 'Green Nile Harvest'}
           </h1>
           <p className="text-[8.5px] font-bold text-[#4A4A4A] mt-0.5 truncate max-w-[180px]">
@@ -549,115 +545,43 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
           </div>
         </section>
 
-        {/* 3. CENTER VISUAL SHOWCASE: MINI APP PREVIEW + EXPORT MEMBERSHIP CARD */}
+        {/* 3. PRIMARY HERO CARD: OFFICIAL GNH EXPORT MEMBERSHIP CARD (FRONT ↔ BACK) */}
         <section
-          aria-label={isRtl ? 'منظومة مساعد التصدير وبطاقة مصدر معتمد' : 'Export Assistant & Membership Card'}
-          className="relative py-2 flex items-center justify-center min-h-[210px]"
+          aria-label={isRtl ? 'بطاقة عضوية التصدير لحصاد النيل الأخضر' : 'Green Nile Harvest Export Membership Card'}
+          className="space-y-3 py-1"
         >
-          <div className="relative w-full max-w-[380px] h-[204px] flex items-center justify-center">
-            {/* Tilted Smartphone Preview (Left / Start in visual layout) */}
-            <button
-              type="button"
-              onClick={() => setActiveModal('assistant')}
-              className="group relative -translate-x-10 sm:-translate-x-12 -rotate-[7deg] w-[142px] h-[202px] rounded-[22px] bg-white border-[2px] border-[#D000A8]/35 shadow-lg overflow-hidden flex flex-col text-start cursor-pointer hover:scale-[1.03] active:scale-95 transition-transform z-10"
-              title={isRtl ? 'افتح منظومة مساعد التصدير' : 'Open Export Assistant'}
-            >
-              {/* Phone Top Bar */}
-              <div className="bg-[#FFFFFF] px-2 pt-2 pb-1.5 flex items-center justify-between border-b border-[#D000A8]/18">
-                <img src={GNH_OFFICIAL_LOGO_SRC} alt="GNH" className="w-7 h-5 object-contain" />
-                <div className="w-6 h-1.5 rounded-full bg-[#D000A8]/20" />
-                <span className="text-[7px] font-black text-[#68005F]">GNH</span>
-              </div>
+          <div className="w-full max-w-[460px] sm:max-w-[700px] mx-auto">
+            <GnhExportMembershipCard
+              holderName={membershipCardForm.holderName || userDisplayName}
+              company={membershipCardForm.company}
+              tier={membershipCardForm.tier}
+              validUntil="DECEMBER 2028"
+              memberId={issuedMemberCode}
+              isRtl={isRtl}
+            />
+          </div>
 
-              {/* Phone Hero Box */}
-              <div className="relative bg-white p-2 border-b border-[#D000A8]/15">
-                <div className="text-[8px] font-black text-[#68005F] leading-tight">
-                  {isRtl ? 'منظومة مساعد التصدير' : 'Export Assistant'}
-                </div>
-                <div className="mt-1 inline-block px-1.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#D000A8]/25 text-[#68005F] text-[6.5px] font-black">
-                  {isRtl ? 'الحاصلات الزراعية' : 'Fresh Produce'}
-                </div>
-              </div>
-
-              {/* Phone 3 Quick Icons + Crop Thumbnails */}
-              <div className="flex-1 bg-[#FFFFFF] text-[#111111] p-1.5 flex flex-col justify-between">
-                <div className="grid grid-cols-3 gap-1 text-center">
-                  <div className="rounded-md bg-white border border-[#D000A8]/20 p-1 shadow-2xs">
-                    <ShieldCheck className="w-3 h-3 text-[#68005F] mx-auto" />
-                    <div className="text-[5.5px] font-black mt-0.5 truncate">جودة</div>
-                  </div>
-                  <div className="rounded-md bg-white border border-[#D000A8]/20 p-1 shadow-2xs">
-                    <FileCheck2 className="w-3 h-3 text-[#68005F] mx-auto" />
-                    <div className="text-[5.5px] font-black mt-0.5 truncate">عقود</div>
-                  </div>
-                  <div className="rounded-md bg-white border border-[#D000A8]/20 p-1 shadow-2xs">
-                    <Ship className="w-3 h-3 text-[#68005F] mx-auto" />
-                    <div className="text-[5.5px] font-black mt-0.5 truncate">شحن</div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-1">
-                  <img
-                    src={GNH_PACKAGING_CATALOG[0].image}
-                    alt="Strawberries"
-                    className="w-full h-11 object-cover rounded-md"
-                  />
-                  <img
-                    src={GNH_PACKAGING_CATALOG[2].image}
-                    alt="Watermelon"
-                    className="w-full h-11 object-cover rounded-md"
-                  />
-                </div>
-
-                <div className="flex items-center justify-around pt-0.5 border-t border-[#D000A8]/15 text-[5.5px] font-black text-[#111111]">
-                  <span>الرئيسية</span>
-                  <span>الحاصلات</span>
-                  <span>الطلبات</span>
-                  <span>حسابي</span>
-                </div>
-              </div>
-            </button>
-
-            {/* Overlapping White & Gold/Plum Export Membership Card */}
+          <div className="grid grid-cols-2 gap-2.5 max-w-[390px] mx-auto">
             <button
               type="button"
               onClick={() => setActiveModal('membership')}
-              className="group relative translate-x-10 sm:translate-x-12 translate-y-2 w-[224px] h-[138px] rounded-[14px] overflow-hidden bg-white border-2 border-[#D000A8]/35 shadow-lg cursor-pointer hover:scale-[1.03] active:scale-95 transition-transform z-20 text-start flex flex-col"
-              title={isRtl ? 'عرض / إصدار بطاقة مصدر معتمد' : 'View Export Membership Card'}
+              className="min-h-[42px] px-3 rounded-xl bg-[#063B2B] text-[#F5DE93] border border-[#C9A24B]/60 text-[11.5px] font-black shadow-sm flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
             >
-              {/* Top Half: Crisp White with Official Crest & Metallic Gold EMV Chip */}
-              <div className="relative h-[58%] w-full bg-white p-2.5 flex flex-col justify-between border-b border-[#D000A8]/18">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1">
-                    <img src={GNH_OFFICIAL_LOGO_SRC} alt="GNH" className="w-8 h-6 object-contain" />
-                  </div>
-                  <span className="text-[7.5px] font-black text-[#68005F] tracking-wider uppercase">
-                    GNH VERIFIED
-                  </span>
-                </div>
+              <CreditCard className="w-4 h-4 shrink-0" />
+              <span className="truncate">
+                {isRtl ? 'تخصيص وإصدار البطاقة' : 'Issue My Card'}
+              </span>
+            </button>
 
-                <div className="flex items-center justify-between pt-1">
-                  {/* Gold Metallic EMV Chip */}
-                  <div className="w-7 h-5 rounded-[4px] bg-[linear-gradient(135deg,#FFF0A8_0%,#D4AF37_50%,#9B7419_100%)] border border-[#D4AF37] shadow-xs grid grid-cols-3 gap-[1px] p-[2px]">
-                    <span className="border border-[#5A4109]/45 rounded-[1px]" />
-                    <span className="border border-[#5A4109]/45 rounded-[1px]" />
-                    <span className="border border-[#5A4109]/45 rounded-[1px]" />
-                  </div>
-                  <div className="basit-icon-frame-3d w-7 h-7 rounded-full flex items-center justify-center text-[#68005F]">
-                    <Award className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Bottom Half: Milky White Label Strip */}
-              <div className="h-[42%] w-full bg-[#FFFFFF] px-3 py-1.5 flex flex-col justify-center items-center text-center">
-                <span className="text-[11px] font-black leading-tight text-[#68005F]">
-                  {isRtl ? 'بطاقة مصدر معتمد' : 'Certified Exporter Card'}
-                </span>
-                <span className="text-[8.5px] font-extrabold tracking-wide text-[#111111]">
-                  Export Membership Card
-                </span>
-              </div>
+            <button
+              type="button"
+              onClick={() => setActiveModal('assistant')}
+              className="min-h-[42px] px-3 rounded-xl bg-white text-[#063B2B] border border-[#063B2B]/25 text-[11.5px] font-black shadow-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-transform hover:bg-[#063B2B]/5"
+            >
+              <Headset className="w-4 h-4 shrink-0" />
+              <span className="truncate">
+                {isRtl ? 'مساعد التصدير' : 'Export Assistant'}
+              </span>
             </button>
           </div>
         </section>
@@ -996,7 +920,7 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
             {/* Modal Header */}
             <div className="px-4 py-3 border-b border-[#D000A8]/18 bg-[#FFFFFF] flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2 min-w-0">
-                <img src={GNH_OFFICIAL_LOGO_SRC} alt="GNH" className="w-8 h-6 object-contain shrink-0" />
+                <img src={GNH_OFFICIAL_LOGO_SRC} alt="GNH" className="w-8 h-8 object-contain shrink-0" />
                 <h3 className="text-sm font-black text-[#68005F] truncate">
                   {activeModal === 'rep' && (isRtl ? 'ممثل التصدير الخاص بك داخل مصر' : 'Dedicated Export Representative')}
                   {activeModal === 'assistant' && (isRtl ? 'منظومة مساعد التصدير والحاسبة' : 'Export Assistant & FOB/CIF Calculator')}
@@ -1531,23 +1455,15 @@ export const GreenNileHarvestExportView: React.FC<GreenNileHarvestExportViewProp
               {/* 7. CERTIFIED EXPORT MEMBERSHIP CARD ISSUANCE */}
               {activeModal === 'membership' && (
                 <div className="space-y-3">
-                  <div className="rounded-2xl overflow-hidden border-2 border-[#D000A8]/30 bg-white shadow-sm">
-                    <div className="p-4 space-y-3">
-                      <div className="flex items-center justify-between">
-                        <img src={GNH_OFFICIAL_LOGO_SRC} alt="GNH" className="w-10 h-8 object-contain" />
-                        <span className="text-[10px] font-black text-[#68005F]">{membershipCardForm.tier}</span>
-                      </div>
-                      <div className="text-sm font-black text-[#111111]">{membershipCardForm.holderName}</div>
-                      <div className="flex items-center justify-between text-[10px] font-bold text-[#4A4A4A]">
-                        <span>{membershipCardForm.company}</span>
-                        <span className="text-[#68005F] font-black tabular-nums">{issuedMemberCode}</span>
-                      </div>
-                    </div>
-                    <div className="bg-[#FFFFFF] border-t border-[#D000A8]/18 px-4 py-2 text-[#68005F] flex items-center justify-between text-xs font-black">
-                      <span>{isRtl ? 'بطاقة مصدر معتمد' : 'Export Membership Card'}</span>
-                      <CreditCard className="w-4 h-4" />
-                    </div>
-                  </div>
+                  <GnhExportMembershipCard
+                    holderName={membershipCardForm.holderName || userDisplayName}
+                    company={membershipCardForm.company}
+                    tier={membershipCardForm.tier}
+                    validUntil="DECEMBER 2028"
+                    memberId={issuedMemberCode}
+                    isRtl={isRtl}
+                    showFlipHint
+                  />
 
                   <div className="space-y-2">
                     <input

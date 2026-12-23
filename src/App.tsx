@@ -29,56 +29,115 @@ import {
 } from './services/basetBenefitsService';
 import { submitClientRequestHybrid } from './services/clientRequestFirestoreService';
 import { SplashScreenView } from './components/phase1/SplashScreenView';
-import { AboutBasitModal } from './components/phase1/AboutBasitModal';
 import {
   MobileHeader,
   type ExtendedAppRoute,
 } from './components/phase1/MobileHeader';
 import { BottomNavBar } from './components/phase1/BottomNavBar';
-import { SectorsHubView } from './components/phase1/SectorsHubView';
-import { BasitHealthySectorView } from './components/phase1/BasitHealthySectorView';
-import {
-  FactorySystemSectorView,
-  type FactoryTab,
-} from './components/phase1/FactorySystemSectorView';
-import { OwnerFinanceSectorGateView } from './components/phase1/OwnerFinanceSectorGateView';
+import type { FactoryTab } from './components/phase1/FactorySystemSectorView';
 import { Phase1HomeView } from './components/Phase1HomeView';
-import { Phase1KitchensView } from './components/Phase1KitchensView';
-import {
-  Phase1ServicesHub,
-  type Phase1RfqSubmission,
-} from './components/Phase1ServicesHub';
-import { MenusHubView } from './components/MenusHubView';
-import { BasetMealsView } from './components/BasetMealsView';
-import { BasetCardShowcaseView } from './components/BasetCardShowcaseView';
-import { BasetFoodBenefitsView } from './components/BasetFoodBenefitsView';
-import { BasetFamilyEntertainmentView } from './components/BasetFamilyEntertainmentView';
+import type { Phase1RfqSubmission } from './components/Phase1ServicesHub';
 import type { BasetProgramTab } from './components/BasetBenefitsHeaderNav';
-import { AlAinVisitorWorldView } from './components/AlAinVisitorWorldView';
-import {
-  Phase1CartDrawer,
-  type Phase1CartItem,
-} from './components/Phase1CartDrawer';
-import {
-  AndroidCateringModals,
-  type AndroidModalType,
-} from './components/AndroidCateringModals';
-import { InteractivePaymentModal } from './components/InteractivePaymentModal';
-import {
-  Phase1LoginView,
-  type OtpCustomerSession,
-} from './components/Phase1LoginView';
-import { GreenNileHarvestExportView } from './components/GreenNileHarvestExportView';
-import { BasitZeroHub } from './components/basitZero/BasitZeroHub';
+import type { Phase1CartItem } from './components/Phase1CartDrawer';
+import type { AndroidModalType } from './components/AndroidCateringModals';
+import type { OtpCustomerSession } from './components/Phase1LoginView';
 import type { BzCartItem } from './components/basitZero/BasitZeroCustomerView';
-import { ExclusivePromoModule } from './components/promo/ExclusivePromoModule';
-import { OrdersHubView } from './components/OrdersHubView';
-import { GeminiAssistantModal } from './components/GeminiAssistantModal';
-import { BasitDailyRewardsView } from './components/rewards/BasitDailyRewardsView';
-import { SmartNotificationsCenterView } from './components/SmartNotificationsCenterView';
 import { MealReminderFloatingBanner } from './components/MealReminderFloatingBanner';
-import { OffersZoneView } from './components/OffersZoneView';
 import { FRIDAY_EXCLUSIVE_OFFER_META } from './data/basetBenefitsData';
+
+const AboutBasitModal = React.lazy(() =>
+  import('./components/phase1/AboutBasitModal').then((m) => ({ default: m.AboutBasitModal }))
+);
+const SectorsHubView = React.lazy(() =>
+  import('./components/phase1/SectorsHubView').then((m) => ({ default: m.SectorsHubView }))
+);
+const BasitHealthySectorView = React.lazy(() =>
+  import('./components/phase1/BasitHealthySectorView').then((m) => ({
+    default: m.BasitHealthySectorView,
+  }))
+);
+const FactorySystemSectorView = React.lazy(() =>
+  import('./components/phase1/FactorySystemSectorView').then((m) => ({
+    default: m.FactorySystemSectorView,
+  }))
+);
+const OwnerFinanceSectorGateView = React.lazy(() =>
+  import('./components/phase1/OwnerFinanceSectorGateView').then((m) => ({
+    default: m.OwnerFinanceSectorGateView,
+  }))
+);
+const Phase1KitchensView = React.lazy(() =>
+  import('./components/Phase1KitchensView').then((m) => ({ default: m.Phase1KitchensView }))
+);
+const Phase1ServicesHub = React.lazy(() =>
+  import('./components/Phase1ServicesHub').then((m) => ({ default: m.Phase1ServicesHub }))
+);
+const MenusHubView = React.lazy(() =>
+  import('./components/MenusHubView').then((m) => ({ default: m.MenusHubView }))
+);
+const BasetMealsView = React.lazy(() =>
+  import('./components/BasetMealsView').then((m) => ({ default: m.BasetMealsView }))
+);
+const BasetCardShowcaseView = React.lazy(() =>
+  import('./components/BasetCardShowcaseView').then((m) => ({ default: m.BasetCardShowcaseView }))
+);
+const BasetFoodBenefitsView = React.lazy(() =>
+  import('./components/BasetFoodBenefitsView').then((m) => ({ default: m.BasetFoodBenefitsView }))
+);
+const BasetFamilyEntertainmentView = React.lazy(() =>
+  import('./components/BasetFamilyEntertainmentView').then((m) => ({
+    default: m.BasetFamilyEntertainmentView,
+  }))
+);
+const AlAinVisitorWorldView = React.lazy(() =>
+  import('./components/AlAinVisitorWorldView').then((m) => ({ default: m.AlAinVisitorWorldView }))
+);
+const Phase1CartDrawer = React.lazy(() =>
+  import('./components/Phase1CartDrawer').then((m) => ({ default: m.Phase1CartDrawer }))
+);
+const AndroidCateringModals = React.lazy(() =>
+  import('./components/AndroidCateringModals').then((m) => ({ default: m.AndroidCateringModals }))
+);
+const InteractivePaymentModal = React.lazy(() =>
+  import('./components/InteractivePaymentModal').then((m) => ({
+    default: m.InteractivePaymentModal,
+  }))
+);
+const Phase1LoginView = React.lazy(() =>
+  import('./components/Phase1LoginView').then((m) => ({ default: m.Phase1LoginView }))
+);
+const GreenNileHarvestExportView = React.lazy(() =>
+  import('./components/GreenNileHarvestExportView').then((m) => ({
+    default: m.GreenNileHarvestExportView,
+  }))
+);
+const BasitZeroHub = React.lazy(() =>
+  import('./components/basitZero/BasitZeroHub').then((m) => ({ default: m.BasitZeroHub }))
+);
+const ExclusivePromoModule = React.lazy(() =>
+  import('./components/promo/ExclusivePromoModule').then((m) => ({
+    default: m.ExclusivePromoModule,
+  }))
+);
+const OrdersHubView = React.lazy(() =>
+  import('./components/OrdersHubView').then((m) => ({ default: m.OrdersHubView }))
+);
+const GeminiAssistantModal = React.lazy(() =>
+  import('./components/GeminiAssistantModal').then((m) => ({ default: m.GeminiAssistantModal }))
+);
+const BasitDailyRewardsView = React.lazy(() =>
+  import('./components/rewards/BasitDailyRewardsView').then((m) => ({
+    default: m.BasitDailyRewardsView,
+  }))
+);
+const SmartNotificationsCenterView = React.lazy(() =>
+  import('./components/SmartNotificationsCenterView').then((m) => ({
+    default: m.SmartNotificationsCenterView,
+  }))
+);
+const OffersZoneView = React.lazy(() =>
+  import('./components/OffersZoneView').then((m) => ({ default: m.OffersZoneView }))
+);
 import { fetchDailyRewardsState } from './services/dailyRewardsService';
 import {
   addMinutesToHHMM,
@@ -115,7 +174,6 @@ import type { PublicDailyRewardsStateResponse } from './types/dailyRewards';
 import type { NotificationDoc, NotificationStatus } from './types/faydEcosystem';
 import {
   buildFactoryVoiceAnnouncementText,
-  computeFactoryShiftCountdowns,
   setFactoryVoiceAlertEnabled,
   triggerFactoryVoiceAnnouncement,
 } from './utils/factoryVoiceAlerts';
@@ -195,6 +253,7 @@ export default function App() {
 
   const [routeHistory, setRouteHistory] = useState<ExtendedAppRoute[]>(['home']);
   const activeRoute = routeHistory[routeHistory.length - 1] || 'home';
+  const [routeTransitionDir, setRouteTransitionDir] = useState<'forward' | 'back' | 'fade'>('fade');
 
   // Preserved sub-navigation states inside sectors
   const [rfqInitialSection, setRfqInitialSection] = useState<'quotation' | 'join_kitchen'>('quotation');
@@ -627,7 +686,10 @@ export default function App() {
           markAlertKeyFired(fireKey);
           const title = lang === 'ar' ? rem.titleAr : rem.titleEn;
           const body = lang === 'ar' ? bodyAr : bodyEn;
-          if (rem.kind === 'factory_shift' && reminderSettings.factoryVoiceAlertsEnabled) {
+          if (
+            (rem.kind === 'factory_shift' || rem.kind === 'catering_order') &&
+            reminderSettings.factoryVoiceAlertsEnabled
+          ) {
             const spoken = buildFactoryVoiceAnnouncementText({
               lang,
               shiftName: title,
@@ -638,66 +700,6 @@ export default function App() {
           }
           if (reminderSettings.browserPushEnabled) {
             dispatchBrowserNotification(title, body);
-          }
-        }
-      }
-
-      if (reminderSettings.factoryVoiceAlertsEnabled) {
-        const dueShifts = computeFactoryShiftCountdowns(
-          reminderSettings.factoryLeadMinutesBefore,
-          now
-        );
-        for (const shift of dueShifts) {
-          if (!shift.isDueNow) continue;
-          const alertId = `factory_${shift.shiftId}_${todayKey}`;
-          if (dismissedAlertIds.includes(alertId)) continue;
-
-          const snoozeUntil = nextSnoozeMap[alertId];
-          if (snoozeUntil && snoozeUntil > nowMs) continue;
-
-          const isSnoozeWakeup = Boolean(snoozeUntil && snoozeUntil <= nowMs);
-          if (isSnoozeWakeup) {
-            nextSnoozeMap = clearSnoozedMealAlertMap(nextSnoozeMap, alertId);
-            snoozeMapChanged = true;
-            shownBannerIdsRef.current.delete(alertId);
-          }
-
-          if (!shownBannerIdsRef.current.has(alertId)) {
-            shownBannerIdsRef.current.add(alertId);
-            enqueueMealBanner(
-              {
-                id: alertId,
-                sourceType: 'factory_delivery',
-                titleAr: `تسليم وجبات المصانع: ${shift.nameAr}`,
-                titleEn: `Factory Meal Delivery: ${shift.nameEn}`,
-                bodyAr: `${shift.defaultGateAr} — ${shift.focusAr}`,
-                bodyEn: `${shift.defaultGateEn} — Delivery window due now`,
-                timeLabel: shift.deliveryTime,
-                badgeAr: 'تنبيه تسليم المصانع',
-                badgeEn: 'Factory Delivery Alert',
-                targetRoute: 'factory',
-                createdAtMs: nowMs,
-                isSnoozeWakeup,
-              },
-              isSnoozeWakeup
-            );
-          }
-
-          const fireKey = `factory_shift_${shift.shiftId}_${todayKey}_${shift.deliveryTime}`;
-          if (isSnoozeWakeup || !hasFiredAlertKey(fireKey)) {
-            markAlertKeyFired(fireKey);
-            const shiftName = lang === 'ar' ? shift.nameAr : shift.nameEn;
-            const gateName = lang === 'ar' ? shift.defaultGateAr : shift.defaultGateEn;
-            const spoken = buildFactoryVoiceAnnouncementText({
-              lang,
-              shiftName,
-              deliveryTime: shift.deliveryTime,
-              gateOrFactory: gateName,
-            });
-            triggerFactoryVoiceAnnouncement({ lang, message: spoken });
-            if (reminderSettings.browserPushEnabled) {
-              dispatchBrowserNotification(shiftName, spoken);
-            }
           }
         }
       }
@@ -782,6 +784,27 @@ export default function App() {
     };
   }, []);
 
+  const getTabOrder = (route: ExtendedAppRoute): number | null => {
+    if (route === 'home') return 0;
+    if (route === 'card') return 1;
+    if (route === 'orders') return 2;
+    if (
+      route === 'sectors' ||
+      route === 'central_kitchens' ||
+      route === 'menus' ||
+      route === 'baset_meals' ||
+      route === 'healthy' ||
+      route === 'factory' ||
+      route === 'business' ||
+      route === 'al_ain' ||
+      route === 'gnh_export' ||
+      route === 'basit_zero'
+    ) {
+      return 3;
+    }
+    return 4;
+  };
+
   const navigateTo = useCallback(
     (nextRoute: ExtendedAppRoute) => {
       if (nextRoute === 'ai_studio' && !canAccessSmartStudio) {
@@ -795,15 +818,23 @@ export default function App() {
       if (nextRoute === 'basit_zero') {
         setBzLaunchTrigger((prev) => prev + 1);
       }
+      if (activeRoute === nextRoute) return;
+      const currTab = getTabOrder(activeRoute);
+      const nextTab = getTabOrder(nextRoute);
+      if (currTab !== null && nextTab !== null && currTab !== nextTab) {
+        setRouteTransitionDir(nextTab > currTab ? 'forward' : 'back');
+      } else {
+        setRouteTransitionDir(nextRoute === 'home' ? 'back' : 'forward');
+      }
       setRouteHistory((prev) => {
         const current = prev[prev.length - 1];
         if (current === nextRoute) return prev;
         if (nextRoute === 'home') return ['home'];
         return [...prev.slice(-10), nextRoute];
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
     },
-    [canAccessSmartStudio, lang, showToast]
+    [activeRoute, canAccessSmartStudio, lang, showToast]
   );
 
   useEffect(() => {
@@ -857,11 +888,12 @@ export default function App() {
       setSelectedKitchenId(null);
       return;
     }
+    setRouteTransitionDir('back');
     setRouteHistory((prev) => {
       if (prev.length <= 1) return ['home'];
       return prev.slice(0, -1);
     });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [activeRoute, selectedKitchenId]);
 
   const handleLegacySectionNavigate = useCallback(
@@ -891,7 +923,7 @@ export default function App() {
       } else if (section === 'join_kitchen') {
         navigateTo('central_kitchens');
         setActiveCateringModal('kitchen_partner_apply');
-      } else if (section === 'baset_card') {
+      } else if (section === 'baset_card' || section === 'card') {
         setBasetTab('baset_card');
         navigateTo('card');
       } else if (section === 'baset_food_benefits') {
@@ -902,7 +934,7 @@ export default function App() {
       } else if (section === 'quotation') {
         setRfqInitialSection('quotation');
         navigateTo('business');
-      } else if (section === 'b2b_tracking') {
+      } else if (section === 'b2b_tracking' || section === 'factory') {
         navigateTo('factory');
       } else if (section === 'healthy' || section === 'healthy_programs') {
         navigateTo('healthy');
@@ -1069,12 +1101,22 @@ export default function App() {
           )}
 
           <main
-            className={`flex-1 w-full ${
+            className={`flex-1 w-full overflow-x-clip ${
               activeRoute === 'auth_gate' || activeRoute === 'home' || activeRoute === 'gnh_export'
                 ? 'px-0 pt-0 pb-0'
                 : 'px-4 sm:px-6 pt-4 sm:pt-6 pb-8'
             }`}
           >
+            <div
+              key={activeRoute}
+              className={`w-full ${
+                routeTransitionDir === 'forward'
+                  ? 'basit-route-forward'
+                  : routeTransitionDir === 'back'
+                    ? 'basit-route-back'
+                    : 'basit-route-fade'
+              }`}
+            >
             {/* HOME SCREEN: Clean Single-Screen Mobile App Layout */}
             {activeRoute === 'home' && (
               <Phase1HomeView
@@ -1102,6 +1144,16 @@ export default function App() {
             )}
 
             {/* SMART NOTIFICATIONS & DAILY MEAL / CATERING REMINDERS CENTER */}
+            <React.Suspense
+              fallback={
+                <div className="min-h-[45dvh] bg-[#FFFFFF] flex flex-col items-center justify-center gap-2.5 p-6">
+                  <div className="w-7 h-7 rounded-full border-2 border-[#D000A8]/25 border-t-[#68005F] animate-spin" />
+                  <span className="text-[11px] font-bold text-[#68005F]">
+                    {lang === 'ar' ? 'جارٍ التحميل...' : 'Loading...'}
+                  </span>
+                </div>
+              }
+            >
             {activeRoute === 'notifications' && (
               <SmartNotificationsCenterView
                 lang={lang}
@@ -1797,64 +1849,74 @@ export default function App() {
               onShowToast={showToast}
             />
           )}
+            </React.Suspense>
+            </div>
         </main>
 
         {/* Phase 1 Non-Transactional Cart Preview Drawer */}
-        <Phase1CartDrawer
-          isOpen={cartOpen}
-          onClose={() => setCartOpen(false)}
-          lang={lang}
-          currencyLabel={currencyLabel}
-          items={cartItems}
-          onUpdateQty={handleUpdateQty}
-          onRemoveItem={(id) =>
-            setCartItems((prev) => prev.filter((item) => item.id !== id))
-          }
-          onClearCart={() => setCartItems([])}
-          onBrowseMenus={() => {
-            setCartOpen(false);
-            navigateTo('menus');
-          }}
-          prefilledCouponCode={cartPrefilledCoupon}
-          onRewardBenefitChanged={() => {
-            setCartPrefilledCoupon(null);
-            void refreshRewardsState();
-          }}
-          onShowToast={showToast}
-          onConvertToQuote={() => {
-            setCartOpen(false);
-            navigateTo('business');
-            showToast('تم تحويل الأصناف لطلب عرض السعر الرسمي.');
-          }}
-        />
+        {cartOpen && (
+          <React.Suspense fallback={null}>
+            <Phase1CartDrawer
+              isOpen={cartOpen}
+              onClose={() => setCartOpen(false)}
+              lang={lang}
+              currencyLabel={currencyLabel}
+              items={cartItems}
+              onUpdateQty={handleUpdateQty}
+              onRemoveItem={(id) =>
+                setCartItems((prev) => prev.filter((item) => item.id !== id))
+              }
+              onClearCart={() => setCartItems([])}
+              onBrowseMenus={() => {
+                setCartOpen(false);
+                navigateTo('menus');
+              }}
+              prefilledCouponCode={cartPrefilledCoupon}
+              onRewardBenefitChanged={() => {
+                setCartPrefilledCoupon(null);
+                void refreshRewardsState();
+              }}
+              onShowToast={showToast}
+              onConvertToQuote={() => {
+                setCartOpen(false);
+                navigateTo('business');
+                showToast('تم تحويل الأصناف لطلب عرض السعر الرسمي.');
+              }}
+            />
+          </React.Suspense>
+        )}
 
         {/* Preserved Catering Menu & Quote Modals */}
-        <AndroidCateringModals
-          lang={lang}
-          country={country}
-          activeModal={activeCateringModal}
-          selectedMenu={selectedMenu}
-          preselectedKitchenName={preselectedKitchenName}
-          isGuestMode={!firebaseUser && !otpSession}
-          onCloseModal={() => setActiveCateringModal(null)}
-          onCloseMenu={() => setSelectedMenu(null)}
-          onSubmitRfq={(rfq) => {
-            setRfqSubmissions((prev) => [rfq, ...prev]);
-            void submitClientRequestHybrid(rfq).then((res) => {
-              if (res.ok) {
-                showToast(
-                  rfq.id.startsWith('EMG-')
-                    ? 'تم تسجيل طلب وجبات الطوارئ وتوجيهه للتنفيذ الفوري بجميع المحافظات.'
-                    : 'تم إرسال وحفظ طلب عرض السعر بنجاح.'
-                );
-              } else {
-                showToast(res.errorMessageAr || 'تعذر إرسال الطلب.');
-              }
-            });
-          }}
-          onOpenAuthGate={openAuthGate}
-          onShowToast={showToast}
-        />
+        {(activeCateringModal || selectedMenu) && (
+          <React.Suspense fallback={null}>
+            <AndroidCateringModals
+              lang={lang}
+              country={country}
+              activeModal={activeCateringModal}
+              selectedMenu={selectedMenu}
+              preselectedKitchenName={preselectedKitchenName}
+              isGuestMode={!firebaseUser && !otpSession}
+              onCloseModal={() => setActiveCateringModal(null)}
+              onCloseMenu={() => setSelectedMenu(null)}
+              onSubmitRfq={(rfq) => {
+                setRfqSubmissions((prev) => [rfq, ...prev]);
+                void submitClientRequestHybrid(rfq).then((res) => {
+                  if (res.ok) {
+                    showToast(
+                      rfq.id.startsWith('EMG-')
+                        ? 'تم تسجيل طلب وجبات الطوارئ وتوجيهه للتنفيذ الفوري بجميع المحافظات.'
+                        : 'تم إرسال وحفظ طلب عرض السعر بنجاح.'
+                    );
+                  } else {
+                    showToast(res.errorMessageAr || 'تعذر إرسال الطلب.');
+                  }
+                });
+              }}
+              onOpenAuthGate={openAuthGate}
+              onShowToast={showToast}
+            />
+          </React.Suspense>
+        )}
 
           {/* Floating Top Daily Meal Reminder Banner (Confirm Now / Snooze) */}
           {!showSplash && !replayingWelcome && activeMealBanners.length > 0 && (
@@ -1939,25 +2001,29 @@ export default function App() {
                   : 'top-[calc(4rem+env(safe-area-inset-top,0px))]'
               }`}
             >
-              <div className="pointer-events-auto rounded-2xl bg-white text-[#111111] px-4 py-3 shadow-[0_12px_28px_-8px_rgba(208,0,168,0.28)] border border-[#D000A8]/45 flex items-center gap-2.5 text-xs font-bold">
+              <div className="basit-toast-in pointer-events-auto rounded-2xl bg-white text-[#111111] px-4 py-3 shadow-[0_12px_28px_-8px_rgba(208,0,168,0.28)] border border-[#D000A8]/45 flex items-center gap-2.5 text-xs font-bold">
                 <CheckCircle2 className="w-4 h-4 shrink-0 text-[#D000A8]" />
                 <span>{toastMsg}</span>
               </div>
             </div>
           )}
 
-          <ExclusivePromoModule
-            lang={lang}
-            isActiveShell={!showSplash && !replayingWelcome && activeRoute !== 'gnh_export'}
-            isAuthGateActive={activeRoute === 'auth_gate'}
-            firebaseUser={firebaseUser}
-            otpSession={otpSession}
-            isOwnerAdmin={isOwnerAdmin}
-            cardActivated={cardActivated}
-            cardRecord={cardRecord}
-            onOpenAuthGate={openAuthGate}
-            onShowToast={showToast}
-          />
+          {!showSplash && !replayingWelcome && activeRoute !== 'gnh_export' && (
+            <React.Suspense fallback={null}>
+              <ExclusivePromoModule
+                lang={lang}
+                isActiveShell
+                isAuthGateActive={activeRoute === 'auth_gate'}
+                firebaseUser={firebaseUser}
+                otpSession={otpSession}
+                isOwnerAdmin={isOwnerAdmin}
+                cardActivated={cardActivated}
+                cardRecord={cardRecord}
+                onOpenAuthGate={openAuthGate}
+                onShowToast={showToast}
+              />
+            </React.Suspense>
+          )}
 
           <OfflineIndicator isRtl={lang === 'ar'} />
           {activeRoute !== 'gnh_export' && (
@@ -1970,20 +2036,28 @@ export default function App() {
             />
           )}
 
-          <AboutBasitModal
-            isOpen={aboutModalOpen}
-            lang={lang}
-            onClose={() => setAboutModalOpen(false)}
-            onReplayWelcomeVideo={() => setReplayingWelcome(true)}
-          />
+          {aboutModalOpen && (
+            <React.Suspense fallback={null}>
+              <AboutBasitModal
+                isOpen={aboutModalOpen}
+                lang={lang}
+                onClose={() => setAboutModalOpen(false)}
+                onReplayWelcomeVideo={() => setReplayingWelcome(true)}
+              />
+            </React.Suspense>
+          )}
 
-          <InteractivePaymentModal
-            isOpen={paymentHubModalOpen}
-            onClose={() => setPaymentHubModalOpen(false)}
-            isRtl={lang === 'ar'}
-            totalAmount={0}
-            currencyLabel={currencyLabel}
-          />
+          {paymentHubModalOpen && (
+            <React.Suspense fallback={null}>
+              <InteractivePaymentModal
+                isOpen={paymentHubModalOpen}
+                onClose={() => setPaymentHubModalOpen(false)}
+                isRtl={lang === 'ar'}
+                totalAmount={0}
+                currencyLabel={currencyLabel}
+              />
+            </React.Suspense>
+          )}
 
           {operationsOrderModalOpen && (
             <React.Suspense fallback={null}>
@@ -2009,15 +2083,17 @@ export default function App() {
             </React.Suspense>
           )}
 
-          {isOwnerAdmin && (
-            <GeminiAssistantModal
-              isOpen={geminiModalOpen}
-              onClose={() => setGeminiModalOpen(false)}
-              lang={lang}
-              contextLabel={`basit_route_${activeRoute}`}
-              onExecuteAction={handleGeminiGlobalAction}
-              onOpenAiStudio={() => navigateTo('ai_studio')}
-            />
+          {isOwnerAdmin && geminiModalOpen && (
+            <React.Suspense fallback={null}>
+              <GeminiAssistantModal
+                isOpen={geminiModalOpen}
+                onClose={() => setGeminiModalOpen(false)}
+                lang={lang}
+                contextLabel={`basit_route_${activeRoute}`}
+                onExecuteAction={handleGeminiGlobalAction}
+                onOpenAiStudio={() => navigateTo('ai_studio')}
+              />
+            </React.Suspense>
           )}
         </div>
       </div>

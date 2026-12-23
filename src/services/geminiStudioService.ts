@@ -1,4 +1,4 @@
-export type StudioChatModelId = 'gemini-4-hydrogen' | 'gemini-3.5-flash-lite';
+export type StudioChatModelId = 'gemini-helium' | 'gemini-4-hydrogen' | 'gemini-3.5-flash-lite';
 export type StudioChatPresetId = 'general' | 'catering' | 'basit_zero' | 'export' | 'healthy';
 export type StudioDecisionPresetId = 'catering_rfq' | 'basit_zero_onboarding' | 'export_shipment';
 
@@ -171,6 +171,8 @@ export async function runSemanticSearch(payload: {
   query?: string;
   imageBase64?: string;
   mimeType?: string;
+  audioBase64?: string;
+  audioMimeType?: string;
 }): Promise<{ model: string; results: StudioSemanticMatch[] }> {
   const res = await fetch('/api/ai-studio/semantic-search', {
     method: 'POST',

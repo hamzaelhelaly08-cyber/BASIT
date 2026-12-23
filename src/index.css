@@ -304,6 +304,247 @@ svg {
   will-change: transform, opacity;
 }
 
+/* =========================================================
+   MOBILE SECTION SLIDE TRANSITIONS & MICRO-INTERACTIONS
+   GPU-composited transform + opacity only (60/120fps)
+   ========================================================= */
+@keyframes basitSlideInForwardLTR {
+  0% {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes basitSlideInForwardRTL {
+  0% {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes basitSlideInBackLTR {
+  0% {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes basitSlideInBackRTL {
+  0% {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes basitRouteFadeRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.basit-route-forward {
+  animation: basitSlideInForwardLTR 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+[dir="rtl"] .basit-route-forward {
+  animation-name: basitSlideInForwardRTL;
+}
+
+.basit-route-back {
+  animation: basitSlideInBackLTR 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+[dir="rtl"] .basit-route-back {
+  animation-name: basitSlideInBackRTL;
+}
+
+.basit-route-fade {
+  animation: basitRouteFadeRise 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes basitHeaderTitleIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.basit-header-title-in {
+  animation: basitHeaderTitleIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes basitNavIconPop {
+  0% {
+    transform: scale(0.84) translate3d(0, 2px, 0);
+  }
+  55% {
+    transform: scale(1.14) translate3d(0, -3px, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(0, -2px, 0);
+  }
+}
+
+.basit-nav-icon-active {
+  animation: basitNavIconPop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  will-change: transform;
+}
+
+@keyframes basitBadgePop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.basit-badge-pop {
+  animation: basitBadgePop 260ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes basitBackdropFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.basit-backdrop-in {
+  animation: basitBackdropFadeIn 200ms ease-out both;
+}
+
+@keyframes basitSheetSlideUp {
+  0% {
+    opacity: 0.4;
+    transform: translate3d(0, 48px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes basitSheetModalIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.basit-sheet-up {
+  animation: basitSheetSlideUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@media (min-width: 640px) {
+  .basit-sheet-up {
+    animation-name: basitSheetModalIn;
+    animation-duration: 240ms;
+  }
+}
+
+@keyframes basitIconPopIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.86);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.basit-icon-pop-in {
+  animation: basitIconPopIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes basitToastIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0) scale(0.94);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.basit-toast-in {
+  animation: basitToastIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.basit-pressable {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease;
+}
+
+.basit-pressable:active {
+  transform: scale(0.92);
+}
+
+.basit-pressable-soft {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+}
+
+.basit-pressable-soft:active {
+  transform: scale(0.975);
+}
+
+.basit-nav-indicator {
+  transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform;
+}
+
 .basit-scrim-plum {
   background: linear-gradient(
     180deg,

@@ -157,8 +157,11 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
               </button>
             </div>
 
-            <div className="min-w-0 flex-1 flex items-center justify-center px-2">
-              <h1 className="text-[13px] sm:text-sm font-black text-[#68005F] text-center leading-tight line-clamp-1 max-w-full">
+            <div className="min-w-0 flex-1 flex items-center justify-center px-2 overflow-hidden">
+              <h1
+                key={activeRoute}
+                className="basit-header-title-in text-[13px] sm:text-sm font-black text-[#68005F] text-center leading-tight line-clamp-1 max-w-full"
+              >
                 {displayTitle}
               </h1>
             </div>
@@ -181,7 +184,10 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
               >
                 <Bell className="w-4 h-4" />
                 {unreadAlertsCount > 0 && (
-                  <span className="absolute top-0.5 end-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#D000A8] border border-[#FFD966] text-white text-[9px] font-black flex items-center justify-center tabular-nums">
+                  <span
+                    key={unreadAlertsCount}
+                    className="basit-badge-pop absolute top-0.5 end-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#D000A8] border border-[#FFD966] text-white text-[9px] font-black flex items-center justify-center tabular-nums"
+                  >
                     {unreadAlertsCount}
                   </span>
                 )}
@@ -195,7 +201,10 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
                   className="relative min-h-[36px] min-w-[36px] rounded-xl basit-icon-frame-3d text-[#68005F] flex items-center justify-center cursor-pointer active:scale-95"
                 >
                   <ShoppingCart className="w-4 h-4" />
-                  <span className="absolute -top-1 -end-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#68005F] border border-[#FFD966] text-white text-[9px] font-black flex items-center justify-center tabular-nums">
+                  <span
+                    key={cartCount}
+                    className="basit-badge-pop absolute -top-1 -end-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#68005F] border border-[#FFD966] text-white text-[9px] font-black flex items-center justify-center tabular-nums"
+                  >
                     {cartCount}
                   </span>
                 </button>
