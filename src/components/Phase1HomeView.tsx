@@ -10,15 +10,6 @@ import {
   X,
   Menu,
   ShoppingCart,
-  ChefHat,
-  Handshake,
-  Leaf,
-  Factory,
-  ClipboardList,
-  CreditCard,
-  CookingPot,
-  Heart,
-  FileCheck2,
 } from 'lucide-react';
 
 const Clock247Icon: React.FC<{ className?: string; strokeWidth?: number }> = ({
@@ -501,54 +492,66 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
     () => [
       {
         id: 'core_startup_restaurants',
-        Icon: ChefHat,
-        colorClass: 'text-[#68005F]',
-        fillClass: 'fill-[#68005F]/12',
+        kind: 'img3d' as const,
+        src: '/assets/aistudio/core_3d_restaurant_growth.png',
+        imgClass: 'w-[68px] h-[68px] sm:w-[78px] sm:h-[78px] object-contain',
+        gradientClass: 'bg-[linear-gradient(155deg,#D0C4FF_0%,#A288FF_48%,#6D4AF6_100%)]',
+        shadowClass: 'shadow-[0_10px_22px_-12px_rgba(109,74,246,0.62)]',
         labelAr: 'تطوير المطاعم',
         labelEn: 'Restaurant Growth',
         onClick: () => onNavigateSection('basit_zero'),
       },
       {
         id: 'core_agri_export',
-        Icon: Handshake,
-        colorClass: 'text-[#065F46]',
-        fillClass: 'fill-[#065F46]/12',
+        kind: 'img3d' as const,
+        src: GNH_OFFICIAL_EMBLEM,
+        imgClass: 'w-[54px] h-[54px] sm:w-[62px] sm:h-[62px] object-contain rounded-[13px]',
+        gradientClass: 'bg-[linear-gradient(155deg,#9FF2D3_0%,#41D39E_50%,#0DA36E_100%)]',
+        shadowClass: 'shadow-[0_10px_22px_-12px_rgba(13,163,110,0.58)]',
         labelAr: 'استشارات وتصدير',
         labelEn: 'Export & Advisory',
         onClick: () => onNavigateSection('gnh_export'),
       },
       {
         id: 'core_healthy',
-        Icon: Leaf,
-        colorClass: 'text-[#16A34A]',
-        fillClass: 'fill-[#16A34A]/18',
+        kind: 'img3d' as const,
+        src: '/assets/aistudio/core_3d_healthy_meal.png',
+        imgClass: 'w-[70px] h-[70px] sm:w-[80px] sm:h-[80px] object-contain',
+        gradientClass: 'bg-[linear-gradient(155deg,#B8EE85_0%,#63D959_48%,#1FAF3B_100%)]',
+        shadowClass: 'shadow-[0_10px_22px_-12px_rgba(31,175,59,0.58)]',
         labelAr: 'باقات الهيلثي',
         labelEn: 'Healthy Plans',
         onClick: () => onNavigateSection('healthy'),
       },
       {
         id: 'core_factory_supply',
-        Icon: Factory,
-        colorClass: 'text-[#68005F]',
-        fillClass: 'fill-[#68005F]/12',
+        kind: 'img3d' as const,
+        src: '/assets/aistudio/core_3d_factory_supply.png',
+        imgClass: 'w-[70px] h-[70px] sm:w-[80px] sm:h-[80px] object-contain',
+        gradientClass: 'bg-[linear-gradient(155deg,#B6DDFF_0%,#6BB2F8_48%,#2B78E4_100%)]',
+        shadowClass: 'shadow-[0_10px_22px_-12px_rgba(43,120,228,0.62)]',
         labelAr: 'باقات توريد للشركات',
         labelEn: 'Corporate Supply',
         onClick: () => onNavigateSection('factory'),
       },
       {
         id: 'core_meal_menu_order',
-        Icon: ClipboardList,
-        colorClass: 'text-[#7E22CE]',
-        fillClass: 'fill-[#7E22CE]/12',
+        kind: 'img3d' as const,
+        src: '/assets/aistudio/core_3d_menu_order.png',
+        imgClass: 'w-[68px] h-[68px] sm:w-[78px] sm:h-[78px] object-contain',
+        gradientClass: 'bg-[linear-gradient(155deg,#FCE290_0%,#F3B83A_50%,#D8840B_100%)]',
+        shadowClass: 'shadow-[0_10px_22px_-12px_rgba(216,132,11,0.58)]',
         labelAr: 'طلب منيو توريد',
         labelEn: 'Order Supply Menu',
         onClick: () => onNavigateSection('menus'),
       },
       {
         id: 'core_emergency_meals',
-        Icon: Clock247Icon,
-        colorClass: 'text-[#DC2626]',
-        fillClass: '',
+        kind: 'clock247' as const,
+        src: '',
+        imgClass: '',
+        gradientClass: 'bg-[linear-gradient(155deg,#FFB8A3_0%,#F57461_50%,#DC3B2B_100%)]',
+        shadowClass: 'shadow-[0_10px_22px_-12px_rgba(220,59,43,0.58)]',
         labelAr: 'وجبات طارئة',
         labelEn: 'Emergency Meals',
         onClick: () =>
@@ -558,18 +561,22 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
       },
       {
         id: 'core_activate_card',
-        Icon: CreditCard,
-        colorClass: 'text-[#68005F]',
-        fillClass: 'fill-[#68005F]/14',
+        kind: 'card3d' as const,
+        src: BASIT_OFFICIAL_CARD_ASSET,
+        imgClass: 'w-[74px] sm:w-[82px] h-auto object-contain rounded-[8px] -rotate-6',
+        gradientClass: 'bg-[linear-gradient(155deg,#E2BEFF_0%,#B060E8_48%,#68005F_100%)]',
+        shadowClass: 'shadow-[0_10px_22px_-12px_rgba(104,0,95,0.58)]',
         labelAr: 'كارت باسط',
         labelEn: 'BASIT Card',
         onClick: () => onNavigateSection('baset_card'),
       },
       {
         id: 'core_apply_kitchen',
-        Icon: CookingPot,
-        colorClass: 'text-[#475569]',
-        fillClass: 'fill-[#475569]/12',
+        kind: 'img3d' as const,
+        src: '/assets/aistudio/core_3d_central_kitchen.png',
+        imgClass: 'w-[66px] h-[66px] sm:w-[76px] sm:h-[76px] object-contain',
+        gradientClass: 'bg-[linear-gradient(155deg,#FFC58A_0%,#F89036_50%,#DF6108_100%)]',
+        shadowClass: 'shadow-[0_10px_22px_-12px_rgba(223,97,8,0.58)]',
         labelAr: 'قدم مطبخ مركزي',
         labelEn: 'Join as Kitchen',
         onClick: () =>
@@ -579,18 +586,22 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
       },
       {
         id: 'core_charity_menu',
-        Icon: Heart,
-        colorClass: 'text-[#D000A8]',
-        fillClass: 'fill-[#D000A8]/85',
+        kind: 'img3d' as const,
+        src: '/assets/aistudio/core_3d_charity_meal.png',
+        imgClass: 'w-[66px] h-[66px] sm:w-[76px] sm:h-[76px] object-contain',
+        gradientClass: 'bg-[linear-gradient(155deg,#FFB8C0_0%,#F56F82_50%,#DA2F50_100%)]',
+        shadowClass: 'shadow-[0_10px_22px_-12px_rgba(218,47,80,0.58)]',
         labelAr: 'منيو أعمال الخير',
         labelEn: 'Charity Menu',
         onClick: () => onNavigateSection('baset_meals'),
       },
       {
         id: 'core_quote_tasting',
-        Icon: FileCheck2,
-        colorClass: 'text-[#68005F]',
-        fillClass: 'fill-[#68005F]/12',
+        kind: 'img3d' as const,
+        src: '/assets/aistudio/core_3d_quote_tasting.png',
+        imgClass: 'w-[70px] h-[70px] sm:w-[80px] sm:h-[80px] object-contain',
+        gradientClass: 'bg-[linear-gradient(155deg,#92ECFA_0%,#34C6EB_48%,#0B90CD_100%)]',
+        shadowClass: 'shadow-[0_10px_22px_-12px_rgba(11,144,205,0.60)]',
         labelAr: 'طلب عرض سعر وتيست',
         labelEn: 'Quote & Tasting',
         onClick: () =>
@@ -977,7 +988,7 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
         </div>
       </header>
 
-      <div className="pt-4 pb-10 space-y-7 sm:space-y-9">
+      <div className="pt-3 pb-8 space-y-4 sm:space-y-6 bg-[#FFFFFF]">
         {/* 2. GOLD-PLUM EDGED SEARCH BAR + ACCOUNT CONTEXT SELECTOR */}
         <section className="relative z-30 px-4 sm:px-7 flex flex-col items-center">
           <div className="w-full max-w-[720px] flex items-center gap-2.5 h-12 px-4 rounded-2xl bg-white border-[1.5px] border-[#C88C16]/55 shadow-[0_8px_24px_-12px_rgba(104,0,95,0.18)] focus-within:border-[#D000A8] transition-colors">
@@ -1179,35 +1190,67 @@ export const Phase1HomeView: React.FC<Phase1HomeViewProps> = ({
           </div>
         </section>
 
-        {/* 3. PRIMARY APP IDENTITY: COMPACT FRAMELESS FLAT BOLD 4+4+2 CORE ICONS */}
+        {/* 3. PRIMARY APP IDENTITY: GRADIENT HORIZONTAL CATEGORY CARDS WITH FLOATING 3D MINIATURES */}
         <section
           aria-label={isRtl ? 'الأيقونات الأساسية لتطبيق باسط' : 'BASIT Core App Services'}
-          className="px-3 sm:px-7 pt-1 pb-2"
+          className="px-3.5 sm:px-7 pt-0.5 pb-2 bg-[#FFFFFF]"
         >
-          <div className="grid grid-cols-4 gap-x-2 gap-y-4 sm:gap-x-4 sm:gap-y-5 bg-[#FFFFFF]">
-            {coreHomeIcons.map((item, idx) => {
-              const IconComp = item.Icon;
-              const positionClass =
-                idx === 8 ? 'col-start-2' : idx === 9 ? 'col-start-3' : '';
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={item.onClick}
-                  style={{ animationDelay: `${idx * 28}ms` }}
-                  aria-label={isRtl ? item.labelAr : item.labelEn}
-                  className={`basit-icon-pop-in group flex flex-col items-center justify-start gap-1.5 bg-transparent border-0 shadow-none p-1 cursor-pointer active:scale-[0.86] transition-transform duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D000A8]/50 rounded-xl ${positionClass}`}
-                >
-                  <IconComp
-                    strokeWidth={2.25}
-                    className={`w-7 h-7 sm:w-8 sm:h-8 shrink-0 ${item.colorClass} ${item.fillClass} group-hover:scale-110 group-hover:-translate-y-0.5 transition-transform duration-200`}
-                  />
-                  <span className="text-[10.5px] sm:text-[11.5px] font-extrabold text-[#111111] leading-[1.2] text-center max-w-[84px]">
-                    {isRtl ? item.labelAr : item.labelEn}
-                  </span>
-                </button>
-              );
-            })}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 bg-[#FFFFFF]">
+            {coreHomeIcons.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={item.onClick}
+                style={{ animationDelay: `${idx * 30}ms` }}
+                aria-label={isRtl ? item.labelAr : item.labelEn}
+                className={`basit-icon-pop-in group relative h-[90px] sm:h-[104px] rounded-[20px] overflow-hidden border-0 cursor-pointer text-start active:scale-[0.95] transition-transform duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D000A8]/50 ${item.gradientClass} ${item.shadowClass}`}
+              >
+                {/* Soft upper studio bounce light behind the floating 3D object */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-3 end-1 w-20 h-20 rounded-full bg-white/25 blur-xl"
+                />
+
+                {/* Subtle bottom scrim to keep bold white Arabic label crisp */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-11 bg-gradient-to-t from-black/22 via-black/6 to-transparent"
+                />
+
+                {/* Floating 3D isometric miniature / brand icon */}
+                <div className="pointer-events-none absolute top-0.5 end-1.5 flex items-center justify-center transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-105">
+                  {item.kind === 'clock247' ? (
+                    <div className="mt-1.5 me-1 w-[54px] h-[54px] sm:w-[62px] sm:h-[62px] rounded-full bg-white/20 backdrop-blur-[2px] flex items-center justify-center shadow-[0_8px_18px_-6px_rgba(120,10,0,0.35)]">
+                      <Clock247Icon
+                        strokeWidth={2.35}
+                        className="w-[46px] h-[46px] sm:w-[54px] sm:h-[54px] text-white drop-shadow-[0_2px_4px_rgba(120,10,0,0.28)]"
+                      />
+                    </div>
+                  ) : item.kind === 'card3d' ? (
+                    <img
+                      src={item.src}
+                      alt=""
+                      draggable={false}
+                      referrerPolicy="no-referrer"
+                      className={`mt-2.5 me-0.5 select-none drop-shadow-[0_8px_14px_rgba(40,0,40,0.34)] ${item.imgClass}`}
+                    />
+                  ) : (
+                    <img
+                      src={item.src}
+                      alt=""
+                      draggable={false}
+                      referrerPolicy="no-referrer"
+                      className={`select-none drop-shadow-[0_7px_12px_rgba(0,0,0,0.22)] ${item.imgClass}`}
+                    />
+                  )}
+                </div>
+
+                {/* Bold white category label anchored bottom-start (bottom-right in RTL) */}
+                <span className="absolute bottom-2.5 start-3 end-2.5 z-10 text-[12px] sm:text-[13px] font-black text-white leading-[1.18] tracking-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.24)] line-clamp-2">
+                  {isRtl ? item.labelAr : item.labelEn}
+                </span>
+              </button>
+            ))}
           </div>
         </section>
       </div>
